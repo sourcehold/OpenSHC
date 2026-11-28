@@ -19,6 +19,7 @@ namespace Map {
             ET_TREBUCHET = 3, // 0x00000003
             ET_MANGONEL = 4, // 0x00000004
             ET_CROSSBOWARROW = 7, // 0x00000007
+            ET_UNKNOWN_8 = 8, // 0x00000008
             ET_FIRE = 9, // 0x00000009
             ET_FLAG_1 = 10, // 0x0000000A
             ET_FLAG_4 = 11, // 0x0000000B
