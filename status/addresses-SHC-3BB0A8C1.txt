@@ -527,7 +527,7 @@ SHC_3BB0A8C1_0x00402E20 | 8.2% | Ported from gynt, asm differs
 
 SHC_3BB0A8C1_0x00403200 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004036F0 | 24.2% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x004036F0 | 98.0% | Default arm scales x and y in the opposite order
 
 SHC_3BB0A8C1_0x00403790 | 100.0% | Pending
 
