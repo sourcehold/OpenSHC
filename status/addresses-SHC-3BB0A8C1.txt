@@ -49291,7 +49291,7 @@ SHC_3BB0A8C1_0x0052DDF0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052DF10 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052DF30 | 50.3% | this kept in ecx across calls (LTCG)
+SHC_3BB0A8C1_0x0052DF30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052DF50 | 0.0% | Pending
 
