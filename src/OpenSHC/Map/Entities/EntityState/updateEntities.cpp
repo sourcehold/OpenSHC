@@ -107,7 +107,7 @@ namespace Map {
                         if (this->entityArray[DAT_CurrentEntityID::instance].screenDirection < 0) {
                             *psVar4 = *psVar4 + 0x10;
                         }
-                        if ((((float)this->entityArray[DAT_CurrentEntityID::instance].speedUnk != 0.0)
+                        if (((this->entityArray[DAT_CurrentEntityID::instance].speedUnk != 0.0)
                                 && (_gmLookupValue = this->entityArray[DAT_CurrentEntityID::instance].gmLookupValue,
                                     _gmLookupValue != 0))
                             && (this->entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround == 0)) {

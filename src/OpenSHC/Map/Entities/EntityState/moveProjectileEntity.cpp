@@ -53,7 +53,7 @@ namespace Map {
             int _entityID;
             float _speed_2;
             _entityID = entityID;
-            _speed = (float)this->entityArray[entityID].speedUnk;
+            _speed = this->entityArray[entityID].speedUnk;
             _vCos = this->entityArray[entityID].vCos;
             _vSin = (double)this->entityArray[entityID].vSin;
             _height = (int)this->entityArray[entityID].height - (int)this->entityArray[entityID].startingHeight;
@@ -83,10 +83,10 @@ namespace Map {
             }
             iVar6 = (long)(fVar7);
             _accum_2 = this->entityArray[entityID]._elapsedTimeOrGravityAccumulator;
-            _speed_2 = (float)this->entityArray[entityID].speedUnk;
+            _speed_2 = this->entityArray[entityID].speedUnk;
             this->entityArray[entityID].graphicRotationUnk = (word)iVar6;
             iVar6 = _dx - this->entityArray[entityID].travelledDistance;
-            this->entityArray[entityID].speedUnk = (int)(_accum_2 + _speed_2);
+            this->entityArray[entityID].speedUnk = _accum_2 + _speed_2;
             if (iVar6) {
                 local_10 = (iVar5 - _height) / iVar6;
             }
