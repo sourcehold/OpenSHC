@@ -15,24 +15,21 @@ namespace Map {
             int europeanArcherCount = 0;
             int arabArcherCount = 0;
             int const size = this->tribes[tribeID].size;
-            if (size > 0) {
-                int i = 0;
-                do {
-                    int const unitID = MACRO_CALL_MEMBER(TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, i);
-                    ++i;
-                    if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
-                        && DAT_UnitsState::instance.units[unitID].dying == 0) {
-                        if (DAT_UnitsState::instance.units[unitID].unitType == UT_A_ARCHER) {
-                            ++arabArcherCount;
-                        }
-                        if (DAT_UnitsState::instance.units[unitID].unitType == UT_E_ARCHER) {
-                            ++europeanArcherCount;
-                        }
+            for (int i = 0; i < size;) {
+                int const unitID = MACRO_CALL_MEMBER(TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, i);
+                ++i;
+                if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
+                    && DAT_UnitsState::instance.units[unitID].dying == 0) {
+                    if (DAT_UnitsState::instance.units[unitID].unitType == UT_A_ARCHER) {
+                        ++arabArcherCount;
                     }
-                } while (i < size);
-                if (arabArcherCount > europeanArcherCount) {
-                    return UT_A_ARCHER;
+                    if (DAT_UnitsState::instance.units[unitID].unitType == UT_E_ARCHER) {
+                        ++europeanArcherCount;
+                    }
                 }
+            }
+            if (arabArcherCount > europeanArcherCount) {
+                return UT_A_ARCHER;
             }
             return UT_E_ARCHER;
         }
