@@ -26,11 +26,14 @@ namespace Map {
     {
         uint const randomJitter = (uint)SEC_RNG::instance.currentNumber2;
         MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-        int const microX = miniTileX + DAT_EntityDefinedData::instance.XYOffsetsInAllDirections[randomJitter & 0x3f][0];
-        int const microY = miniTileY + DAT_EntityDefinedData::instance.XYOffsetsInAllDirections[randomJitter & 0x3f][1];
-        uint const x = microX / 8;
-        uint const y = microY / 8;
-        if (x > 399 || y > 399 || *(char*)(y * 400 + 0x21aec98 + x) == '\0') {
+        miniTileX += DAT_EntityDefinedData::instance.XYOffsetsInAllDirections[randomJitter & 0x3f][0];
+        miniTileY += DAT_EntityDefinedData::instance.XYOffsetsInAllDirections[randomJitter & 0x3f][1];
+        uint const x = miniTileX / 8;
+        uint const y = miniTileY / 8;
+        if (x > 399 || y > 399) {
+            return 0;
+        }
+        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
             return 0;
         }
         int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
@@ -67,10 +70,10 @@ namespace Map {
             }
             uint const entityID
                 = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(
-                    0, playerID, 0, microX, microY, tileHeightMin8, 0, 0, 0, Map::Entities::ET_FIRE, 0);
-            if (two > 2 && !(DAT_TileMapState::instance.RandomLayer[tile] & 3)) {
+                    0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0, Map::Entities::ET_FIRE, 0);
+            if (two >= 3 && !(DAT_TileMapState::instance.RandomLayer[tile] & 3)) {
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(
-                    0, playerID, 0, microX, microY, tileHeightMin8, 0, 0, 0, (EntityType)26, 0);
+                    0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0, (EntityType)26, 0);
             }
             if (entityID) {
                 DAT_EntityState::instance.entityArray[entityID].fireParameter_0xb6 = (short)two;
