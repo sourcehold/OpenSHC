@@ -9,7 +9,9 @@
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
+#include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
+#include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 #include "OpenSHC/Globals/SEC_RNG.hpp"
 
 namespace OpenSHC {
@@ -22,41 +24,32 @@ namespace Map {
         uint EntityState::spawnProjectileEntity(int unitID, undefined4 playerID1, uint ownerColorUnk, int microX,
             int microY, int totalHeight, int targetX, int targetY, int targetZUnk, EntityType entityType, int param_11)
         {
-            bool bVar1;
+            BOOL bVar1;
             dword dVar2;
-            short* psVar3;
-            EntityTypeShort* pEVar4;
             uint uVar5;
             uint uVar6;
             short sVar7;
             uint entityID;
-            bVar1 = false;
+            bVar1 = FALSE;
             if (((0x2b < (int)entityType) && ((int)entityType < 0x5b)) || (0x5e < (int)entityType)) {
                 return 0;
             }
-            if (entityType == ~Map::Entities::ET_UNKNOWN) {
-                entityID = 0;
-                entityType = ((EntityType)8);
-            } else if (entityType - ((EntityType)0x28) < 8) {
-                entityID = 1;
-                psVar3 = &this->entityArray[1].logicalState;
-                do {
-                    if (*psVar3 == 0)
-                        break;
-                    if (0x17 < (int)entityID) {
-                        return 0;
-                    }
-                    entityID = entityID + 1;
-                    psVar3 = psVar3 + 0x74;
-                } while ((int)entityID < 0x19);
-            } else {
-                entityID = this->everyTenTicks;
-                if (this->everyTenTicks < 3000) {
-                    psVar3 = &this->entityArray[this->everyTenTicks].logicalState;
-                    do {
-                        if (*psVar3 == 0)
+            if (entityType != ~Map::Entities::ET_UNKNOWN) {
+                if ((uint)(entityType - ((EntityType)0x28)) <= 7) {
+                    for (entityID = 1; (int)entityID < 25; entityID++) {
+                        if (this->entityArray[entityID].logicalState == 0) {
                             break;
-                        if (0xbb6 < (int)entityID) {
+                        }
+                        if ((int)entityID >= 24) {
+                            return 0;
+                        }
+                    }
+                } else {
+                    for (entityID = this->everyTenTicks; (int)entityID < 3000; entityID++) {
+                        if (this->entityArray[entityID].logicalState == 0) {
+                            break;
+                        }
+                        if ((int)entityID >= 2999) {
                             switch (entityType) {
                             case Map::Entities::ET_ARROW_AND_DEFAULT:
                             case Map::Entities::ET_CATAPULT:
@@ -79,48 +72,60 @@ namespace Map {
                             case ((EntityType)0x5d):
                             case ((EntityType)0x5e):
                                 this->maxEntityCount = 3000;
-                                entityID = 0x19;
-                                pEVar4 = &this->entityArray[0x19].entityType;
-                                break;
-                            default:
-                                goto switchD_00404bac_caseD_5;
+                                for (entityID = 25; (int)entityID < 3000; entityID++) {
+                                    if (this->entityArray[entityID].logicalState == 0) {
+                                        goto found;
+                                    }
+                                    switch (this->entityArray[entityID].entityType) {
+                                    case Map::Entities::ET_FIRE:
+                                    case Map::Entities::ET_DUST_CLOUD:
+                                    case ((EntityType)0x1b):
+                                    case ((EntityType)0x1e):
+                                    case ((EntityType)0x1f):
+                                        MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::deleteEntity, this)(
+                                            entityID);
+                                        goto found;
+                                    }
+                                }
                             }
-                            goto LAB_00404bc5;
+                            this->everyTenTicks = 2999;
+                            return 0;
                         }
-                        entityID = entityID + 1;
-                        psVar3 = psVar3 + 0x74;
-                    } while ((int)entityID < 3000);
+                    }
+                    if ((int)entityID >= this->maxEntityCount) {
+                        this->maxEntityCount = entityID + 1;
+                    }
+                    this->everyTenTicks = entityID;
                 }
-                this->everyTenTicks = entityID;
-                if (this->maxEntityCount <= (int)entityID) {
-                    this->maxEntityCount = entityID + 1;
-                }
+            } else {
+                entityID = 0;
+                entityType = ((EntityType)8);
             }
-        LAB_00404c16:
+        found:
             this->entityArray[entityID].rng_2 = 0;
             if (entityType == ((EntityType)0x5b)) {
-                bVar1 = true;
+                bVar1 = TRUE;
                 this->entityArray[entityID].rng_2 = 1;
                 entityType = Map::Entities::ET_ARROW_AND_DEFAULT;
             } else if (entityType == Map::Entities::ET_FIREBALLISTA) {
-                bVar1 = true;
+                bVar1 = TRUE;
                 this->entityArray[entityID].field_0xd0 = 1;
                 entityType = Map::Entities::ET_BALLISTA;
             } else {
                 if ((entityType == Map::Entities::ET_FIRETHROWER)
                     || (entityType == Map::Entities::ET_FIRETHROWER_UNTARGETED)) {
-                    bVar1 = true;
+                    bVar1 = TRUE;
                 }
                 if (entityType == ((EntityType)0x5c)) {
-                    bVar1 = true;
+                    bVar1 = TRUE;
                     this->entityArray[entityID].rng_2 = 1;
                     entityType = ((EntityType)0x18);
                 } else if (entityType == ((EntityType)0x5d)) {
-                    bVar1 = true;
+                    bVar1 = TRUE;
                     this->entityArray[entityID].rng_2 = 2;
                     entityType = Map::Entities::ET_ARROW_AND_DEFAULT;
                 } else if (entityType == ((EntityType)0x5e)) {
-                    bVar1 = true;
+                    bVar1 = TRUE;
                     this->entityArray[entityID].rng_2 = 2;
                     entityType = ((EntityType)0x18);
                 } else if (entityType == ((EntityType)0x1b)) {
@@ -152,13 +157,13 @@ namespace Map {
             case ((EntityType)0x5c):
             case ((EntityType)0x5d):
             case ((EntityType)0x5e):
-                uVar5 = microX / 8;
                 uVar6 = microY / 8;
+                uVar5 = microX / 8;
                 if (((399 < uVar5) || (399 < uVar6)) || (*(char*)(uVar6 * 400 + 0x21aec98 + uVar5) == '\0')) {
                     return 0;
                 }
-                uVar5 = targetX / 8;
                 uVar6 = targetY / 8;
+                uVar5 = targetX / 8;
                 if (399 < uVar5) {
                     return 0;
                 }
@@ -177,17 +182,17 @@ namespace Map {
             }
             dVar2 = DAT_GameCore::instance.mapTimeInTicks;
             this->entityArray[entityID].unitID_OR_seaGullID = (short)unitID;
-            this->entityArray[entityID].targetX = (short)targetX;
             this->entityArray[entityID].targetY = (short)targetY;
             this->entityArray[entityID].targetZ = (short)targetZUnk;
-            this->entityArray[entityID].heightDifference = targetZUnk - totalHeight;
             this->entityArray[entityID].field_0x34 = dVar2;
             this->entityArray[entityID].unitID = (short)param_11;
             this->entityArray[entityID].owner = (short)playerID1;
             this->entityArray[entityID].microX = (short)microX;
+            this->entityArray[entityID].heightDifference = targetZUnk - totalHeight;
             this->entityArray[entityID].x_2 = (short)microX;
             this->entityArray[entityID].logicalState = 1;
             this->entityArray[entityID].microY = (short)microY;
+            this->entityArray[entityID].targetX = (short)targetX;
             this->entityArray[entityID].y_2 = (short)microY;
             sVar7 = (short)totalHeight;
             this->entityArray[entityID].height = sVar7;
@@ -201,7 +206,11 @@ namespace Map {
             MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::somethingWithProjectileDistance,
                 DAT_DirectionAlgorithmState::ptr)(microX, microY, targetX, targetY);
             this->entityArray[entityID].orientation = DAT_DirectionAlgorithmState::instance.orientation;
-            this->entityArray[entityID].colorUnk = 0;
+            if (DAT_GameSynchronyState::instance.currentGameMode != 0) {
+                this->entityArray[entityID].colorUnk = 0;
+            } else {
+                this->entityArray[entityID].colorUnk = 0;
+            }
             if ((((entityType == Map::Entities::ET_FLAG_1) || (entityType == Map::Entities::ET_FLAG_4))
                     || (entityType == Map::Entities::ET_FLAG_2))
                 || (entityType == Map::Entities::ET_FLAG_3)) {
@@ -217,31 +226,25 @@ namespace Map {
                 if (param_11 == 1) {
                     this->entityArray[entityID].unknownAnimationFrameRelated = 200;
                 }
-            LAB_00404efa:
+            }
+            if (entityType == ((EntityType)8)) {
+                this->entityArray[entityID].rng_1 = DAT_UnitsState::instance.units[unitID].fixedRng;
+            } else {
                 this->entityArray[entityID].rng_1 = (int)SEC_RNG::instance.currentNumber2;
-                if (25 < (int)entityID) {
+                if ((int)entityID >= 25) {
                     MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
                 }
                 if (entityType == Map::Entities::ET_SEAGULLUnk) {
                     this->entityArray[entityID].rng_2 = SEC_RNG::instance.currentNumber2 % 100 + 120;
-                    goto LAB_00404f8c;
-                }
-                if (entityType == ((EntityType)0x1f)) {
+                } else if (entityType == ((EntityType)0x1f)) {
                     if (unitID) {
                         this->entityArray[entityID].unkOne_1 = 2;
                     }
-                    goto LAB_00404f8c;
+                } else if (entityType == Map::Entities::ET_HEADS_ON_SPIKES) {
+                    this->entityArray[entityID].rng_2 = SEC_RNG::instance.currentNumber2 % 500 + 300;
+                    this->entityArray[entityID].rng_1 = ownerColorUnk;
                 }
-                if (entityType != Map::Entities::ET_HEADS_ON_SPIKES)
-                    goto LAB_00404f8c;
-                this->entityArray[entityID].rng_2 = SEC_RNG::instance.currentNumber2 % 500 + 300;
-            } else {
-                if (entityType != ((EntityType)8))
-                    goto LAB_00404efa;
-                ownerColorUnk = DAT_UnitsState::instance.units[unitID].fixedRng;
             }
-            this->entityArray[entityID].rng_1 = ownerColorUnk;
-        LAB_00404f8c:
             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::initializeProjectileVelocities, this)(
                 entityID, microX, microY, totalHeight, targetX, targetY, targetZUnk);
             if (this->entityArray[entityID].entityType == ((EntityType)0x18)) {
@@ -270,27 +273,6 @@ namespace Map {
                 DAT_CurrentEntityID::instance = uVar5;
             }
             return entityID;
-        LAB_00404bc5:
-            if (pEVar4[-1] == 0)
-                goto LAB_00404c16;
-            switch (*pEVar4) {
-            case Map::Entities::ET_FIRE:
-            case Map::Entities::ET_DUST_CLOUD:
-            case ((EntityType)0x1b):
-            case ((EntityType)0x1e):
-            case ((EntityType)0x1f):
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::deleteEntity, this)(entityID);
-                goto LAB_00404c16;
-            default:
-                entityID = entityID + 1;
-                pEVar4 = pEVar4 + 0x74;
-                if (2999 < (int)entityID) {
-                switchD_00404bac_caseD_5:
-                    this->everyTenTicks = 2999;
-                    return 0;
-                }
-            }
-            goto LAB_00404bc5;
         }
 
     }
