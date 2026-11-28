@@ -63,7 +63,6 @@ namespace Map {
          */
         this->trees[_treeID].size = (short)size;
         this->trees[_treeID].xPosition = (ushort)x;
-        this->trees[_treeID].yPosition = (ushort)y;
         this->trees[_treeID].treeType = (TreeTypeShort)treeType;
         _tile
             = (int)(short)(ushort)x + DAT_ViewportRenderState::instance.translationMatrix[(short)(ushort)y].addXgetTile;
@@ -73,6 +72,7 @@ namespace Map {
         this->trees[_treeID].rng1 = DAT_TileMapState::instance.RandomLayer[_tile] & 0x7ff;
         this->trees[_treeID].appleTreeColorVariation = stageRelatedValue;
         this->trees[_treeID].param_6 = (short)param_6;
+        this->trees[_treeID].yPosition = (ushort)y;
         this->trees[_treeID].treeTypeBasedValue1
             = (short)DAT_OrganismDefinedData::instance.TreeTypeBasedValueMapping[treeType];
         uVar1 = (undefined2)DAT_OrganismDefinedData::instance.TreeRelated1[treeType][stage];
