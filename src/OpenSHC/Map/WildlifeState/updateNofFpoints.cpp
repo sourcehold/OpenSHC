@@ -45,17 +45,16 @@ namespace Map {
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][1] = 0;
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][0] = 0;
         }
-        for (int gridY = 0; gridY < 40; gridY++) {
-            uint const y = gridY * 10 + 5;
+        for (int gridY = 0, y = 5; y < 405; gridY++, y += 10) {
             for (int gridX = 0; gridX < 40; gridX++) {
-                uint const x = gridX * 10 + 5;
+                int const x = gridX * 10 + 5;
                 if (!this->grid[gridX][gridY].field_0x6c || this->grid[gridX][gridY].firstMember <= 0) {
                     continue;
                 }
                 int const areaID
                     = (short)DAT_TileMapState::instance
                           .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
-                if (separateAreaID != areaID || x > 399 || y > 399
+                if (separateAreaID != areaID || (uint)x > 399 || (uint)y > 399
                     || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == '\0') {
                     continue;
                 }
@@ -85,13 +84,13 @@ namespace Map {
                     = DAT_TroopValueState::instance.attackInfo.nof_fpoints + 1;
             }
         }
-        bool swapped;
+        BOOL swapped;
         do {
-            swapped = false;
+            swapped = FALSE;
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.nof_fpoints - 1; i++) {
                 if (DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i + 1][6]
                     < DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][6]) {
-                    swapped = true;
+                    swapped = TRUE;
                     MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(16,
                         DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i],
                         DAT_TroopValueState::instance.attackInfo.nof_fpointsArrayCopy);
