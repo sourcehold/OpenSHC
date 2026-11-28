@@ -39,7 +39,7 @@ namespace Map {
         }
         MACRO_CALL_MEMBER(Map::WildlifeState_Func::floodFillCasDisFromSignpost, this)();
         DAT_TroopValueState::instance.attackInfo.nof_fpoints = 0;
-        for (int i = 0; i < 50; i++) {
+        for (int i = 0; i < 100; i++) {
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][3] = 0;
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][2] = 0;
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][1] = 0;
