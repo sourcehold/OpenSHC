@@ -523,7 +523,7 @@ SHC_3BB0A8C1_0x00402C50 | 57.1% | Parameter slots reused for fild temporaries
 
 SHC_3BB0A8C1_0x00402DA0 | 100.0% | Reimplemented (counted: only float constant names and the CRT math helpers (_CIcos, _CItan, _CIsqrt) differ)
 
-SHC_3BB0A8C1_0x00402E20 | 8.2% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x00402E20 | 29.6% | block layout: the original moves each walk's tail after the horizontal walk
 
 SHC_3BB0A8C1_0x00403200 | 0.0% | Pending
 
