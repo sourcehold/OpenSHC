@@ -26,9 +26,9 @@ namespace Map {
         DAT_GameCore::instance.uniqueGameObjectTracker = DAT_GameCore::instance.uniqueGameObjectTracker + 1;
         this->rocks[_rockID].size = (short)size;
         this->rocks[_rockID].y = (ushort)y;
-        this->rocks[_rockID].x = (ushort)x;
         this->rocks[_rockID].one = 1;
         this->rocks[_rockID].type = (short)rockType;
+        this->rocks[_rockID].x = (ushort)x;
         this->rocks[_rockID].tile
             = (int)(short)(ushort)x + DAT_ViewportRenderState::instance.translationMatrix[(short)(ushort)y].addXgetTile;
         this->rocks[_rockID].orientation = (short)orientation;
