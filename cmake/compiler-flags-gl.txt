@@ -264,3 +264,9 @@ src/OpenSHC/Map/Units/UpdateMinerIronFetcher.cpp
 src/OpenSHC/Map/Units/UpdateWorker_ConsiderTakingABreakUnk.cpp
 src/OpenSHC/Map/Units/UnitsState/isWorkplaceBuildingOnAdjacentTile.cpp
 src/OpenSHC/Map/Units/ConsiderHavingABreakNowUnk.cpp
+src/OpenSHC/Map/WildlifeState/hasAdjacentCellWithField24Or25.cpp
+src/OpenSHC/Map/WildlifeState/isAttackStagingCandidateCell.cpp
+src/OpenSHC/Map/WildlifeState/floodFillZoneProximityFromCell.cpp
+src/OpenSHC/Map/WildlifeState/floodFillCasDisFromSignpost.cpp
+src/OpenSHC/Map/WildlifeState/updateSection1034Info.cpp
+src/OpenSHC/Map/WildlifeState/updateNofFpoints.cpp
