@@ -85,8 +85,7 @@ namespace Map {
         BOOLEnum attackAlarmPlayed; // 0x00020F9C length: 4
         int someCounter1; // 0x00020FA0 length: 4
         undefined1 padding_0x20fa4[4]; // 0x00020FA4 length: 4
-        short nof_fpointsArray[50][8]; // 0x00020FA8 length: 800
-        undefined1 padding_0x212c8[800]; // 0x000212C8 length: 800
+        short nof_fpointsArray[100][8]; // 0x00020FA8 length: 1600
         short nof_fpointsArrayCopy[8]; // 0x000215E8 length: 16
         undefined1 padding_0x215f8[1600]; // 0x000215F8 length: 1600
         int nof_fpoints; // 0x00021C38 length: 4
