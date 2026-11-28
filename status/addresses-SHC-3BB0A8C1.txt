@@ -1707,7 +1707,7 @@ SHC_3BB0A8C1_0x00405C00 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00405CF0 | 100.0% | Pending
 
-SHC_3BB0A8C1_0x00405DA0 | 78.9% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x00405DA0 | 90.5% | Reflect-y arm laid out in the first case instead of after the straight case
 
 SHC_3BB0A8C1_0x0040612C | 0.0% | Pending
 
