@@ -270,3 +270,6 @@ src/OpenSHC/Map/WildlifeState/floodFillZoneProximityFromCell.cpp
 src/OpenSHC/Map/WildlifeState/floodFillCasDisFromSignpost.cpp
 src/OpenSHC/Map/WildlifeState/updateSection1034Info.cpp
 src/OpenSHC/Map/WildlifeState/updateNofFpoints.cpp
+src/OpenSHC/Map/WildlifeState/floodFillField13FromCell.cpp
+src/OpenSHC/Map/WildlifeState/floodFillField20FromCell.cpp
+src/OpenSHC/Map/WildlifeState/updateWildlife.cpp
