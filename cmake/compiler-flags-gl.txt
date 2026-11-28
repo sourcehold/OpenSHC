@@ -273,3 +273,5 @@ src/OpenSHC/Map/WildlifeState/updateNofFpoints.cpp
 src/OpenSHC/Map/WildlifeState/floodFillField13FromCell.cpp
 src/OpenSHC/Map/WildlifeState/floodFillField20FromCell.cpp
 src/OpenSHC/Map/WildlifeState/updateWildlife.cpp
+src/OpenSHC/Map/LandscapeState/getValueFrom0UpTo3ForTreeTypeAndTreeStage.cpp
+src/OpenSHC/Map/LandscapeState/updateTreeStage.cpp
