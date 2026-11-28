@@ -30,62 +30,51 @@ namespace Map {
             int iVar11;
             double fVar12;
             double fVar13;
-            sVar5 = (short)targetY;
-            if (targetY < y) {
-                this->entityArray[entityID].pathDeltaY = (short)y - sVar5;
+            if (y > targetY) {
+                this->entityArray[entityID].pathDeltaY = y - targetY;
             } else {
-                this->entityArray[entityID].pathDeltaY = sVar5 - (short)y;
+                this->entityArray[entityID].pathDeltaY = targetY - y;
             }
-            sVar10 = (short)targetX;
-            if (targetX < x) {
-                sVar9 = (short)x - sVar10;
+            if (x > targetX) {
+                sVar9 = x - targetX;
             } else {
-                sVar9 = sVar10 - (short)x;
+                sVar9 = targetX - x;
             }
-            sVar2 = this->entityArray[entityID].targetZ;
             this->entityArray[entityID].pathDeltaX = sVar9;
-            sVar9 = this->entityArray[entityID].height;
-            if (sVar9 < sVar2) {
-                this->entityArray[entityID].pathDeltaZ = sVar2 - sVar9;
+            if (this->entityArray[entityID].height >= this->entityArray[entityID].targetZ) {
+                this->entityArray[entityID].pathDeltaZ
+                    = this->entityArray[entityID].height - this->entityArray[entityID].targetZ;
             } else {
-                this->entityArray[entityID].pathDeltaZ = sVar9 - sVar2;
+                this->entityArray[entityID].pathDeltaZ
+                    = this->entityArray[entityID].targetZ - this->entityArray[entityID].height;
             }
             sVar9 = this->entityArray[entityID].pathDeltaX;
-            this->entityArray[entityID].pathTargetX = sVar10;
-            this->entityArray[entityID].pathTargetY = sVar5;
-            this->entityArray[entityID].someMicroX = (ushort)(x <= targetX) * 2 + -1;
-            this->entityArray[entityID].someMicroY = (ushort)(y <= targetY) * 2 + -1;
-            if (!sVar9) {
-                if (this->entityArray[entityID].pathDeltaY == 0) {
-                    this->entityArray[entityID].pathAxisCase = 0;
-                } else {
-                    this->entityArray[entityID].pathAxisCase = 1;
-                }
+            this->entityArray[entityID].pathTargetX = (short)targetX;
+            this->entityArray[entityID].pathTargetY = (short)targetY;
+            this->entityArray[entityID].someMicroX = x <= targetX ? 1 : -1;
+            this->entityArray[entityID].someMicroY = y <= targetY ? 1 : -1;
+            if (sVar9 == 0 && this->entityArray[entityID].pathDeltaY == 0) {
+                this->entityArray[entityID].pathAxisCase = 0;
+            } else if (sVar9 == 0) {
+                this->entityArray[entityID].pathAxisCase = 1;
+            } else if (this->entityArray[entityID].pathDeltaY == 0) {
+                this->entityArray[entityID].pathAxisCase = 2;
+            } else if (this->entityArray[entityID].pathDeltaY > sVar9) {
+                this->entityArray[entityID].pathAxisCase = 3;
             } else {
-                sVar5 = this->entityArray[entityID].pathDeltaY;
-                if (!sVar5) {
-                    this->entityArray[entityID].pathAxisCase = 2;
-                } else if (sVar9 < sVar5) {
-                    this->entityArray[entityID].pathAxisCase = 3;
-                } else {
-                    this->entityArray[entityID].pathAxisCase = 4;
-                }
+                this->entityArray[entityID].pathAxisCase = 4;
             }
-            sVar5 = this->entityArray[entityID].pathAxisCase;
-            if (sVar5 == 3) {
-                sVar10 = sVar9 * 2;
-                sVar9 = this->entityArray[entityID].pathDeltaY;
-                this->entityArray[entityID].pathErrorStepStraight = sVar10;
-                sVar5 = this->entityArray[entityID].pathDeltaY;
-                this->entityArray[entityID].pathErrorStepDiagonal = sVar10 + sVar9 * -2;
-            LAB_00403b64:
-                this->entityArray[entityID].pathError = sVar10 - sVar5;
-            } else if (sVar5 == 4) {
-                sVar10 = this->entityArray[entityID].pathDeltaY * 2;
-                this->entityArray[entityID].pathErrorStepStraight = sVar10;
-                sVar5 = this->entityArray[entityID].pathDeltaX;
-                this->entityArray[entityID].pathErrorStepDiagonal = sVar10 + sVar9 * -2;
-                goto LAB_00403b64;
+            if (this->entityArray[entityID].pathAxisCase == 3) {
+                short const straight = sVar9 * 2;
+                this->entityArray[entityID].pathErrorStepStraight = straight;
+                this->entityArray[entityID].pathErrorStepDiagonal
+                    = straight - this->entityArray[entityID].pathDeltaY * 2;
+                this->entityArray[entityID].pathError = straight - this->entityArray[entityID].pathDeltaY;
+            } else if (this->entityArray[entityID].pathAxisCase == 4) {
+                short const straight = this->entityArray[entityID].pathDeltaY * 2;
+                this->entityArray[entityID].pathErrorStepStraight = straight;
+                this->entityArray[entityID].pathErrorStepDiagonal = straight - sVar9 * 2;
+                this->entityArray[entityID].pathError = straight - this->entityArray[entityID].pathDeltaX;
             }
             iVar7 = DAT_EntityDefinedData::instance
                         .EntityArrayCurveTypeForProjectileType[(short)this->entityArray[entityID].entityType];
@@ -115,13 +104,11 @@ namespace Map {
                 if (iVar7 == 2) {
                     uVar6 = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::computeLineOfSightDistance, this)(
                         x, y, height, targetX, targetY, targetZ, 1);
-                    sVar5 = this->entityArray[entityID].height;
-                    sVar10 = this->entityArray[entityID].targetZ;
                     sVar9 = (short)uVar6;
                     this->entityArray[entityID].field_0x94 = sVar9;
                     this->entityArray[entityID].totalFlightDistance = sVar9;
                     this->entityArray[entityID].clearanceStepsRemaining = (short)this->lineOfSightClearanceSteps;
-                    if (sVar10 < sVar5) {
+                    if (this->entityArray[entityID].height > this->entityArray[entityID].targetZ) {
                         this->entityArray[entityID].startingAngle = 3;
                     }
                     iVar7 = this->entityArray[entityID].heightDifference;
