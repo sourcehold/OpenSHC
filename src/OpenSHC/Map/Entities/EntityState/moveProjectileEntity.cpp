@@ -28,136 +28,98 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004084A0
         BOOLEnum EntityState::moveProjectileEntity(int entityID)
         {
-            short* psVar1;
-            short sVar2;
-            EntityTypeShort EVar3;
-            short sVar4;
-            int _dx;
-            int iVar5;
-            int iVar6;
-            int _height;
-            double _vSin;
-            double _dxRaw;
-            double _gravityConstantDiv2;
-            double _gravConstant_2;
-            double extraout_ST0;
-            double fVar7;
-            double extraout_ST1;
-            double extraout_ST1_00;
-            double fVar8;
-            int iVar9;
-            int local_10;
-            float _vCos;
-            float _speed;
-            float _accum_2;
-            int _entityID;
-            float _speed_2;
-            _entityID = entityID;
-            _speed = this->entityArray[entityID].speedUnk;
-            _vCos = this->entityArray[entityID].vCos;
-            _vSin = (double)this->entityArray[entityID].vSin;
-            _height = (int)this->entityArray[entityID].height - (int)this->entityArray[entityID].startingHeight;
-            local_10 = 0;
+            double const speed = this->entityArray[entityID].speedUnk;
+            double const vCos = this->entityArray[entityID].vCos;
+            double const vSin = this->entityArray[entityID].vSin;
+            int height = this->entityArray[entityID].height - this->entityArray[entityID].startingHeight;
+            int heightStep = 0;
             if (this->entityArray[entityID].someCounter_OR_hitGround != 0) {
                 return FALSE;
             }
             if (this->entityArray[entityID].pathAxisCase == 0) {
-                this->entityArray[entityID].someCounter_OR_hitGround = 0x28;
+                this->entityArray[entityID].someCounter_OR_hitGround = 40;
             }
-            _dxRaw = (double)_vCos * (double)_speed;
-            /*
-              9.812 / 2 (gravity!)
-             */
-            _gravityConstantDiv2 = (double)4.906;
-            _dx = (long)(_dxRaw * (double)0.25);
-            fVar7 = extraout_ST1;
-            iVar5 = (long)(_gravConstant_2 + _gravConstant_2);
-            if ((double)0 == _vSin) {
-                fVar7 = (double)(int)this->entityArray[entityID].startingAngle;
+            double const distance = vCos * speed;
+            double const rise = vSin * speed - speed * speed * 4.906;
+            int const dx = (long)(distance * 0.25);
+            int const targetHeight = (long)(rise + rise);
+            double angle;
+            if (speed != 0) {
+                double const before = speed - this->entityArray[entityID]._elapsedTimeOrGravityAccumulator;
+                angle = atan((rise - (vSin * before - before * before * 4.906)) / (distance - vCos * before) * 3.0)
+                    * 180.0 / 3.1415926535;
             } else {
-                fVar8 = _vSin - (double)this->entityArray[entityID]._elapsedTimeOrGravityAccumulator;
-                fVar7 = atan(((extraout_ST0 - (_gravityConstantDiv2 * fVar8 - fVar8 * fVar8 * extraout_ST1_00))
-                                 / (fVar7 - _dxRaw * fVar8))
-                    * (double)3.0);
-                fVar7 = (fVar7 * (double)180.0) / (double)3.1415926535;
+                angle = this->entityArray[entityID].startingAngle;
             }
-            iVar6 = (long)(fVar7);
-            _accum_2 = this->entityArray[entityID]._elapsedTimeOrGravityAccumulator;
-            _speed_2 = this->entityArray[entityID].speedUnk;
-            this->entityArray[entityID].graphicRotationUnk = (word)iVar6;
-            iVar6 = _dx - this->entityArray[entityID].travelledDistance;
-            this->entityArray[entityID].speedUnk = _accum_2 + _speed_2;
-            if (iVar6) {
-                local_10 = (iVar5 - _height) / iVar6;
+            this->entityArray[entityID].graphicRotationUnk = (long)angle;
+            this->entityArray[entityID].speedUnk
+                = this->entityArray[entityID]._elapsedTimeOrGravityAccumulator + this->entityArray[entityID].speedUnk;
+            int const remaining = dx - this->entityArray[entityID].travelledDistance;
+            if (remaining != 0) {
+                heightStep = (targetHeight - height) / remaining;
             }
-            sVar2 = this->entityArray[entityID].travelledDistance;
-            while (sVar2 < _dx) {
-                psVar1 = &this->entityArray[entityID].travelledDistance;
-                *psVar1 = *psVar1 + 1;
-                psVar1 = &this->entityArray[entityID].clearanceStepsRemaining;
-                *psVar1 = *psVar1 + -1;
-                if (entityID) {
+            while (this->entityArray[entityID].travelledDistance < dx) {
+                this->entityArray[entityID].travelledDistance = this->entityArray[entityID].travelledDistance + 1;
+                this->entityArray[entityID].clearanceStepsRemaining
+                    = this->entityArray[entityID].clearanceStepsRemaining - 1;
+                if (entityID != 0) {
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::doSomethingWithOtherEntitiesOnTile, this)(
                         entityID);
                 }
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateEntityMicroMovement, this)(entityID);
-                if ((DAT_EntityDefinedData::instance
-                            .EntityArrayCurveTypeForProjectileType[(short)this->entityArray[entityID].entityType]
-                        != 9)
-                    && (DAT_EntityDefinedData::instance
-                            .EntityArrayCurveTypeForProjectileType[(short)this->entityArray[entityID].entityType]
-                        != 10)) {
-                    _height = _height + local_10;
-                    iVar9 = 1;
-                    iVar6 = (long)((double)fVar7);
+                if (DAT_EntityDefinedData::instance
+                            .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
+                        != 9
+                    && DAT_EntityDefinedData::instance
+                            .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
+                        != 10) {
+                    height = height + heightStep;
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
-                        entityID, (undefined4)((int)(_height)), iVar6, iVar9);
+                        entityID, height, (long)angle, 1);
                 }
-                iVar6 = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processEntityHitBuildingOrUnit, this)(
-                    entityID);
-                if (!iVar6) {
+                if (!MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processEntityHitBuildingOrUnit, this)(
+                        entityID)) {
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::calculateEntityDrawOffset, this)(entityID);
                     return TRUE;
                 }
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::calculateEntityDrawOffset, this)(entityID);
-                if (this->entityArray[entityID].someCounter_OR_hitGround != 0)
+                if (this->entityArray[entityID].someCounter_OR_hitGround != 0) {
                     break;
-                sVar2 = this->entityArray[entityID].travelledDistance;
+                }
             }
-            EVar3 = this->entityArray[entityID].entityType;
-            (*(short*)&entityID) = (short)_dx;
-            this->entityArray[_entityID].travelledDistance = (short)entityID;
-            if (DAT_EntityDefinedData::instance.EntityArrayCurveTypeForProjectileType[(short)EVar3] == 9) {
-                sVar2 = this->entityArray[_entityID].height;
-                sVar4 = this->entityArray[_entityID].targetZ;
-                if (sVar2 < sVar4) {
-                    this->entityArray[_entityID].height = sVar2 + 1;
+            this->entityArray[entityID].travelledDistance = dx;
+            if (DAT_EntityDefinedData::instance
+                    .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
+                == 9) {
+                if (this->entityArray[entityID].height < this->entityArray[entityID].targetZ) {
+                    this->entityArray[entityID].height = this->entityArray[entityID].height + 1;
                     return TRUE;
                 }
-                if ((sVar4 < sVar2) && (this->entityArray[_entityID].height = sVar2 + -8, (short)(sVar2 + -8) < 1)) {
-                    iVar5 = (int)this->entityArray[_entityID].microY;
-                    iVar6 = (int)this->entityArray[_entityID].microX;
-                    this->entityArray[_entityID].someMicroY = 0;
-                    this->entityArray[_entityID].someMicroX = 0;
-                    this->entityArray[_entityID].height = 0;
-                    MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(
-                        0, 0, 0, iVar6, iVar5, 0, iVar6, iVar5, 0, ((EntityType)0x1f), 0);
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        (int)this->entityArray[_entityID].xPosition,
-                        (int)((int)(this->entityArray[_entityID].yPosition)), DE::SHCDE::FX_GULL_DIVE);
-                    return TRUE;
+                if (this->entityArray[entityID].height > this->entityArray[entityID].targetZ) {
+                    this->entityArray[entityID].height = this->entityArray[entityID].height - 8;
+                    if (this->entityArray[entityID].height <= 0) {
+                        int const microY = this->entityArray[entityID].microY;
+                        int const microX = this->entityArray[entityID].microX;
+                        this->entityArray[entityID].someMicroY = 0;
+                        this->entityArray[entityID].someMicroX = 0;
+                        this->entityArray[entityID].height = 0;
+                        MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(
+                            0, 0, 0, microX, microY, 0, microX, microY, 0, ((EntityType)0x1f), 0);
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
+                            DE::SHCDE::FX_GULL_DIVE);
+                    }
                 }
-            } else {
-                if (DAT_EntityDefinedData::instance.EntityArrayCurveTypeForProjectileType[(short)EVar3] == 10) {
-                    psVar1 = &this->entityArray[_entityID].height;
-                    *psVar1 = *psVar1 + 1;
-                    return TRUE;
-                }
-                iVar9 = 0;
-                iVar6 = (long)((double)fVar7);
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
-                    _entityID, (undefined4)((int)(iVar5)), iVar6, iVar9);
+                return TRUE;
             }
+            if (DAT_EntityDefinedData::instance
+                    .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
+                == 10) {
+                this->entityArray[entityID].height = this->entityArray[entityID].height + 1;
+                return TRUE;
+            }
+            MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
+                entityID, targetHeight, (long)angle, 0);
             return TRUE;
         }
 
