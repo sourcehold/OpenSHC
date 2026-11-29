@@ -93,9 +93,7 @@ namespace Map {
                 == 9) {
                 if (this->entityArray[entityID].height < this->entityArray[entityID].targetZ) {
                     this->entityArray[entityID].height = this->entityArray[entityID].height + 1;
-                    return TRUE;
-                }
-                if (this->entityArray[entityID].height > this->entityArray[entityID].targetZ) {
+                } else if (this->entityArray[entityID].height > this->entityArray[entityID].targetZ) {
                     this->entityArray[entityID].height = this->entityArray[entityID].height - 8;
                     if (this->entityArray[entityID].height <= 0) {
                         int const microY = this->entityArray[entityID].microY;
@@ -110,16 +108,14 @@ namespace Map {
                             DE::SHCDE::FX_GULL_DIVE);
                     }
                 }
-                return TRUE;
-            }
-            if (DAT_EntityDefinedData::instance
-                    .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
+            } else if (DAT_EntityDefinedData::instance
+                           .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                 == 10) {
                 this->entityArray[entityID].height = this->entityArray[entityID].height + 1;
-                return TRUE;
+            } else {
+                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
+                    entityID, targetHeight, (long)angle, 0);
             }
-            MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
-                entityID, targetHeight, (long)angle, 0);
             return TRUE;
         }
 
