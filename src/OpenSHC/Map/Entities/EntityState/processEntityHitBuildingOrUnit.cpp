@@ -453,10 +453,10 @@ namespace Map {
                                         ((EntityType)0x1b), 0);
                                 }
                                 {
-                                    int const microY = this->entityArray[entityID].microY;
-                                    int const microX = this->entityArray[entityID].microX;
                                     int const splashHeight
                                         = DAT_TileMapState::instance.HeightLayer[this->entityArray[entityID].tile] + 2;
+                                    int const microY = this->entityArray[entityID].microY;
+                                    int const microX = this->entityArray[entityID].microX;
                                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(0,
                                         0, 0, microX, microY, splashHeight, microX, microY, splashHeight,
                                         ((EntityType)0x1f), 0);
@@ -468,8 +468,8 @@ namespace Map {
                                 DE::SHCDE::FX_ROCK_HIT_GROUND);
                             this->entityArray[entityID].someCounter_OR_hitGround = 40;
                             for (int i = 0; i < this->entityArray[entityID].rng_1 % 8 + 5; i++) {
-                                int const microY = this->entityArray[entityID].microY;
                                 int const microX = this->entityArray[entityID].microX;
+                                int const microY = this->entityArray[entityID].microY;
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(2, 0, 0,
                                     microX, microY,
                                     DAT_TileMapState::instance.HeightLayer[this->entityArray[entityID].tile] + 2,
