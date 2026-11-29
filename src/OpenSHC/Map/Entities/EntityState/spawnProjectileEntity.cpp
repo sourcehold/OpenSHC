@@ -181,8 +181,8 @@ namespace Map {
                 DAT_GameCore::instance.uniqueGameObjectTracker = DAT_GameCore::instance.uniqueGameObjectTracker + 1;
             }
             dVar2 = DAT_GameCore::instance.mapTimeInTicks;
-            this->entityArray[entityID].unitID_OR_seaGullID = (short)unitID;
             this->entityArray[entityID].targetY = (short)targetY;
+            this->entityArray[entityID].unitID_OR_seaGullID = (short)unitID;
             this->entityArray[entityID].targetZ = (short)targetZUnk;
             this->entityArray[entityID].field_0x34 = dVar2;
             this->entityArray[entityID].unitID = (short)param_11;
