@@ -325,10 +325,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 MACRO_CALL_MEMBER(
                     Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf3);
             } else {
-                _newMapRotation = DAT_TileMapState::instance.mapOrientation + 6U & 0x80000007;
-                if ((int)_newMapRotation < 0) {
-                    _newMapRotation = (_newMapRotation - 1 | 0xfffffff8) + 1;
-                }
+                _newMapRotation = (DAT_TileMapState::instance.mapOrientation + 6) % 8;
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(_newMapRotation);
                 MACRO_CALL_MEMBER(
                     Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf3);
@@ -352,10 +349,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 MACRO_CALL_MEMBER(
                     Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf2);
             } else {
-                uVar10 = DAT_TileMapState::instance.mapOrientation + 2U & 0x80000007;
-                if ((int)uVar10 < 0) {
-                    uVar10 = (uVar10 - 1 | 0xfffffff8) + 1;
-                }
+                uVar10 = (DAT_TileMapState::instance.mapOrientation + 2) % 8;
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(uVar10);
                 MACRO_CALL_MEMBER(
                     Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf2);
@@ -1298,10 +1292,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
             if (((BVar2) && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
                 && (!DAT_MouseState::instance.rightClickState)) {
-                uVar10 = DAT_TileMapState::instance.mapOrientation + 2U & 0x80000007;
-                if ((int)uVar10 < 0) {
-                    uVar10 = (uVar10 - 1 | 0xfffffff8) + 1;
-                }
+                uVar10 = (DAT_TileMapState::instance.mapOrientation + 2) % 8;
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(uVar10);
             }
             break;
@@ -1312,10 +1303,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
             if (((BVar2) && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
                 && (!DAT_MouseState::instance.rightClickState)) {
-                uVar10 = DAT_TileMapState::instance.mapOrientation + 6U & 0x80000007;
-                if ((int)uVar10 < 0) {
-                    uVar10 = (uVar10 - 1 | 0xfffffff8) + 1;
-                }
+                uVar10 = (DAT_TileMapState::instance.mapOrientation + 6) % 8;
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(uVar10);
             }
             break;
@@ -1830,10 +1818,10 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 DAT_GameState::instance.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6]
                     = *(XYPairShort*)(DAT_ViewportRenderState::instance.screenPointToTileNumber
                         + (DAT_ViewportRenderState::instance.viewportState.viewportX / 32)
-                        + ((int)DAT_ViewportRenderState::instance.viewportState.mbr_0xb0 / 2
-                              + (DAT_ViewportRenderState::instance.viewportState.viewportY / 16))
+                        + (DAT_ViewportRenderState::instance.viewportState.viewportY / 16
+                              + DAT_ViewportRenderState::instance.viewportState.mbr_0xb0 / 2)
                             * 401
-                        + DAT_ViewportRenderState::instance.viewportState.mbr_0xac + _screenOffset + -8);
+                        + DAT_ViewportRenderState::instance.viewportState.mbr_0xac + _screenOffset);
             }
             break;
         case VK_F10:

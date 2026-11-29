@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 72.0% | remaining arm shapes, register naming and the size-shifted jump tables
+SHC_3BB0A8C1_0x004B2AE0 | 74.6% | remaining arm shapes, register naming and the size-shifted jump tables
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 
