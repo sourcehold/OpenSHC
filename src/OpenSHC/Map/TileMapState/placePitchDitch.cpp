@@ -1,6 +1,8 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Random/RNG.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
@@ -10,14 +12,16 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
+    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_EDGEUnk;
+    using OpenSHC::Map::LogicHelpers::MD_RUBBLE_INNERUnk;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005116E0
-    int TileMapState::placePitchDitch(undefined4 playerID, uint x, uint y)
+    int TileMapState::placePitchDitch(int playerID, uint x, uint y)
     {
-        if (x > 399 || y > 399) {
+        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return 0;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return 0;
         }
 
@@ -27,7 +31,7 @@ namespace Map {
             return existingPitchDitchID;
         }
 
-        for (int pitchDitchID = 1; pitchDitchID < 4000; pitchDitchID++) {
+        for (int pitchDitchID = 1; pitchDitchID < countof(this->pitchDitches); pitchDitchID++) {
             if (this->pitchDitches[pitchDitchID].owner != 0) {
                 continue;
             }
@@ -53,8 +57,8 @@ namespace Map {
             }
             MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
             this->LogicLayer[pitchDitch.tile] |= L_PLAIN2_AND_PITCH;
-            this->MiscDisplayLayer[pitchDitch.tile] &= 0xbfff;
-            this->MiscDisplayLayer[pitchDitch.tile] &= 0xdfff;
+            this->MiscDisplayLayer[pitchDitch.tile] &= ~MD_RUBBLE_INNERUnk;
+            this->MiscDisplayLayer[pitchDitch.tile] &= ~MD_RUBBLE_EDGEUnk;
             this->ChangedLayer[pitchDitch.tile] = 2;
             return pitchDitchID;
         }

@@ -16,13 +16,13 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00506F40
-    void TileMapState::placePositiveFearfactor(int playerID, uint x, uint y, undefined4 buildingType,
-        undefined4 variation, uint buildingSize, undefined4 orientation, undefined4 averageHeight)
+    void TileMapState::placePositiveFearfactor(int playerID, uint x, uint y, BuildingTypeShort buildingType,
+        short variation, uint buildingSize, int orientation, int averageHeight)
     {
         int index = 0;
         int buildingID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
-            playerID, x, y, averageHeight, (BuildingType)(short)buildingType, buildingSize, playerID, (short)variation);
+            playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, variation);
         this->placedBuildingID = buildingID;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(

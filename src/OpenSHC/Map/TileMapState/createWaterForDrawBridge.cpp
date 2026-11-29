@@ -17,11 +17,11 @@ namespace Map {
     {
         Buildings::Building const& building = DAT_BuildingsState::instance.buildings[buildingID];
         int const xPosition = building.x;
-        int const variation = building.buildingVariation / 2;
         int const yPosition = building.y;
-        uint const widthOrHeight = building.widthOrHeight;
+        int const widthOrHeight = building.widthOrHeight;
         int buildingSizeTileIndex = 0;
-        int const* drawbridgeMapping = DAT_TerrainDefinedData::instance.DrawbridgeOrientationMapping[variation];
+        int const* drawbridgeMapping
+            = DAT_TerrainDefinedData::instance.DrawbridgeOrientationMapping[building.buildingVariation / 2];
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 buildingSizeTileIndex, 5);
@@ -31,7 +31,7 @@ namespace Map {
             if (*drawbridgeMapping != 0) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::createMoatData, this)(
                     DAT_BuildingsState::instance.buildings[buildingID].owner, this->buildingX + xPosition,
-                    yPosition + this->buildingY, 1);
+                    yPosition + this->buildingY, TRUE);
                 this->LogicLayer[tile] &= ~L_MOAT;
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMoatVisualStateAtTile, this)(tile, 0);
                 this->HeightLayer[tile] = 0;

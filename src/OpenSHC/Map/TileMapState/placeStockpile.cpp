@@ -22,8 +22,8 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00508540
-    void TileMapState::placeStockpile(int playerID, int x, int y, undefined4 buildingType,
-        undefined4 unusedBuildingSize, int variation, int averageHeight)
+    void TileMapState::placeStockpile(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+        int variation, int averageHeight)
     {
         int const uid = DAT_GameCore::instance.uniqueGameObjectTracker;
 
@@ -33,7 +33,7 @@ namespace Map {
                 OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(playerID,
                 DAT_TerrainDefinedData::instance.Stockpile_BuildingPartsOffsets[part].x + x,
                 DAT_TerrainDefinedData::instance.Stockpile_BuildingPartsOffsets[part].y + y, averageHeight + 10,
-                (BuildingType)(short)buildingType, 2, playerID, variation);
+                (BuildingType)buildingType, 2, playerID, variation);
             DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uid;
             DAT_BuildingsState::instance.buildings[buildingID].field_0x190 = part + 1;
             int index = 0;
@@ -46,7 +46,6 @@ namespace Map {
                           .addXgetTile
                     + DAT_TerrainDefinedData::instance.Stockpile_BuildingPartsOffsets[part].x + x + this->buildingX;
                 this->HeightLayer[tile] = averageHeight + 10;
-                // the stockpile body itself cannot be walked over
                 this->LogicLayer[tile] |= L_STOCKPILEUnk | L_WALL_OR_GATEHOUSE | L_BUILDING;
                 this->WallOwnerLayer[tile] = this->WallOwnerLayer[tile] & ~WO_OWNER_MASK | (playerID - 1);
                 this->BuildingLayer[tile] = buildingID;
@@ -58,7 +57,6 @@ namespace Map {
         }
 
         this->placedBuildingID = buildingID;
-        // the surrounding tiles carry the stockpile graphic but stay walkable
         for (int slot = 0; slot != countof(DAT_TerrainDefinedData::instance.StockpilePathableOffsets); slot++) {
             Navigation::Algorithms::XYPair const& offset
                 = DAT_TerrainDefinedData::instance.StockpilePathableOffsets[slot];

@@ -19,17 +19,16 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005151C0
-    void TileMapState::placeHopfarm(int playerID, uint x, uint y, undefined4 buildingType, undefined4 buildingSize,
+    void TileMapState::placeHopfarm(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int variation, int averageHeight)
     {
         int index = 0;
-        int const buildingID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
-            playerID, x, y, averageHeight, (BuildingType)(short)buildingType, 3, playerID, variation);
+        int const buildingID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
+            DAT_BuildingsState::ptr)(playerID, x, y, averageHeight, (BuildingType)buildingType, 3, playerID, variation);
         this->placedBuildingID = buildingID;
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::markBuildingFootprintFlag, this)(x, y, 9);
         int const layout = DAT_GameState::instance.playerDataArray[playerID].unkHopFarmVariation;
-        for (int i = 0; i < 24; i++) {
+        for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.HopFarmProperty1[0]); i++) {
             DAT_BuildingsState::instance.buildings[buildingID].tileRefs[i]
                 = DAT_ViewportRenderState::instance
                       .translationMatrix[DAT_TerrainDefinedData::instance.HopFarmProperty1[layout][i].y + y]
@@ -50,7 +49,7 @@ namespace Map {
                 OpenSHC::Map::LogicHelpers::L_NONE, OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB);
             index++;
         } while (index < this->constructionTileCount);
-        for (int i = 0; i < 24; i++) {
+        for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.HopFarmProperty1[0]); i++) {
             int const tile
                 = DAT_ViewportRenderState::instance
                       .translationMatrix[DAT_TerrainDefinedData::instance
