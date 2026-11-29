@@ -1,6 +1,7 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -28,11 +29,11 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005024F0
-    BOOLEnum TileMapState::isValidCastleSiteLocation(int x, uint y, int cbt)
+    BOOLEnum TileMapState::isValidCastleSiteLocation(int x, int y, MappersEnum commandBuildingType)
     {
         int tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
         int const baseTile = tile;
-        uint const baseY = y;
+        int const baseY = y;
         int validTiles = 0;
 
         int enemyRange;
@@ -47,7 +48,7 @@ namespace Map {
 
         for (int index = 0; index < 9; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                0, index, &tile, (int*)&y, baseTile, baseY);
+                0, index, &tile, &y, baseTile, baseY);
             int const brushTile = *(int volatile*)&tile;
             if (this->OrganismLayer[brushTile] != 0) {
                 continue;
@@ -66,7 +67,7 @@ namespace Map {
                 continue;
             }
 
-            uint const brushY = *(uint volatile*)&y;
+            int const brushY = *(int volatile*)&y;
             int const tileX = brushTile - DAT_ViewportRenderState::instance.translationMatrix[brushY].addXgetTile;
             if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
                 && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
@@ -85,16 +86,19 @@ namespace Map {
                 }
             }
 
-            // a moat site must be clear of moat, a moat-fill site must sit on one
-            if (cbt == 106) {
+            if (commandBuildingType == OpenSHC::Commands::M_MAPPER_MOAT) {
                 if ((this->LogicLayer[brushTile] & (L_MOAT | L_MOAT_DUG_OR_PLANNED)) == 0) {
                     validTiles += 1;
                 }
-            } else if (cbt != 107 || (this->LogicLayer[brushTile] & L_MOAT_DUG_OR_PLANNED) != 0) {
+            } else if (commandBuildingType != OpenSHC::Commands::M_MAPPER_ANTIMOAT
+                || (this->LogicLayer[brushTile] & L_MOAT_DUG_OR_PLANNED) != 0) {
                 validTiles += 1;
             }
         }
-        return (BOOLEnum)(validTiles != 0);
+        if (validTiles != 0) {
+            return TRUE;
+        }
+        return FALSE;
     }
 
 }
