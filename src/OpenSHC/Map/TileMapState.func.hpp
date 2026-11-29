@@ -3,7 +3,9 @@
 */
 
 #include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Commands/MappersEnumShort.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
+#include "OpenSHC/Map/Buildings/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
@@ -19,7 +21,9 @@ namespace Map {
     namespace TileMapState_Func {
 
         using OpenSHC::Commands::MappersEnum;
+        using OpenSHC::Commands::MappersEnumShort;
         using OpenSHC::IO::PackagedFileMagicNum;
+        using OpenSHC::Map::Buildings::BuildingTilePlacementResult;
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::Map::Buildings::BuildingTypeShort;
         using OpenSHC::Map::Enums::CardinalDirection;
@@ -192,7 +196,7 @@ namespace Map {
             &TileMapState::storeMinAndMaxHeightOfArea)
         storeMinAndMaxHeightOfArea;
 
-        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, int, MappersEnum, int), false,
+        MACRO_FUNCTION_RESOLVER(BuildingTilePlacementResult (TileMapState::*)(int, int, MappersEnum, BOOLEnum), false,
             Address::SHC_3BB0A8C1_0x004F9A60, &TileMapState::isBuildingPlacementAllowedAtTile)
         isBuildingPlacementAllowedAtTile;
 
@@ -516,8 +520,8 @@ namespace Map {
             void (TileMapState::*)(int, uint, uint), false, Address::SHC_3BB0A8C1_0x00502390, &TileMapState::setLand)
         setLand;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int, uint, int), false, Address::SHC_3BB0A8C1_0x005024F0,
-            &TileMapState::isValidCastleSiteLocation)
+        MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int, int, MappersEnum), false,
+            Address::SHC_3BB0A8C1_0x005024F0, &TileMapState::isValidCastleSiteLocation)
         isValidCastleSiteLocation;
 
         MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, short), false, Address::SHC_3BB0A8C1_0x00502680,
@@ -528,7 +532,7 @@ namespace Map {
             &TileMapState::getMaxWallHeightInBrushArea)
         getMaxWallHeightInBrushArea;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, uint, uint, short), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int, int, int, MappersEnumShort), false,
             Address::SHC_3BB0A8C1_0x005029D0, &TileMapState::validateWallBuildPath)
         validateWallBuildPath;
 
@@ -544,7 +548,7 @@ namespace Map {
             &TileMapState::setupBuildingSizeIndexMapping)
         setupBuildingSizeIndexMapping;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, MappersEnum, int), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, MappersEnumShort, int), false,
             Address::SHC_3BB0A8C1_0x005037B0, &TileMapState::checkBuildingCanBePlacedHere)
         checkBuildingCanBePlacedHere;
 
@@ -556,8 +560,8 @@ namespace Map {
             &TileMapState::updateBuildingPlacementRotationPreview)
         updateBuildingPlacementRotationPreview;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, short, int), false, Address::SHC_3BB0A8C1_0x00504F10,
-            &TileMapState::setConstructionGFXLayerBasedOnPlacementChecks)
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, MappersEnumShort, int), false,
+            Address::SHC_3BB0A8C1_0x00504F10, &TileMapState::setConstructionGFXLayerBasedOnPlacementChecks)
         setConstructionGFXLayerBasedOnPlacementChecks;
 
         MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int), false, Address::SHC_3BB0A8C1_0x00506370,
@@ -762,7 +766,7 @@ namespace Map {
             &TileMapState::placeTree)
         placeTree;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int, uint, uint, MappersEnum, int), false,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int, uint, uint, MappersEnumShort, int), false,
             Address::SHC_3BB0A8C1_0x005160C0, &TileMapState::prepareAreaForBuildingPlacement)
         prepareAreaForBuildingPlacement;
 

@@ -77,7 +77,7 @@ namespace Map {
         int MapSizes[5]; // 0x00001D74 length: 20
         undefined1 padding_0x1d88[164]; // 0x00001D88 length: 164
         CardinalDirection SomeOrientationOrderArray[8]; // 0x00001E2C length: 32
-        int field_0x1e4c[32]; // 0x00001E4C length: 128
+        XYPair footprintSideOffsets[4][4]; // 0x00001E4C length: 128
         XYPair drawBridgeOffsets[4][9]; // 0x00001ECC length: 288
         int field_0x1fec[4][25]; // 0x00001FEC length: 400
         int TowerTileOffsetsBySize[7][4]; // 0x0000217C length: 112

@@ -9,8 +9,12 @@
 #pragma once
 
 #include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Commands/MappersEnumShort.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnumInt.hpp"
+#include "OpenSHC/Map/Buildings/BuildingPlacementFailStateInt.hpp"
+#include "OpenSHC/Map/Buildings/BuildingPlacementWarningInt.hpp"
+#include "OpenSHC/Map/Buildings/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
@@ -30,10 +34,14 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Commands::MappersEnum;
+    using OpenSHC::Commands::MappersEnumShort;
     using OpenSHC::IO::PackagedFileMagicNum;
     using OpenSHC::Map::Moat;
     using OpenSHC::Map::PitchDitch;
     using OpenSHC::Map::Buildings::BuildingFailReasonEnumInt;
+    using OpenSHC::Map::Buildings::BuildingPlacementFailStateInt;
+    using OpenSHC::Map::Buildings::BuildingPlacementWarningInt;
+    using OpenSHC::Map::Buildings::BuildingTilePlacementResult;
     using OpenSHC::Map::Buildings::BuildingType;
     using OpenSHC::Map::Buildings::BuildingTypeShort;
     using OpenSHC::Map::Enums::CardinalDirection;
@@ -162,9 +170,9 @@ namespace Map {
         undefined4 DAT_ClickedTileX; // 0x00554928 length: 4
         undefined4 DAT_ClickedTileY; // 0x0055492C length: 4
         undefined4 skipPlacementCheck; // 0x00554930 length: 4
-        int buildingPlacementFail; // 0x00554934 length: 4
+        BuildingPlacementFailStateInt buildingPlacementFail; // 0x00554934 length: 4
         BuildingFailReasonEnumInt buildingPlacementFailReason; // 0x00554938 length: 4
-        undefined4 placementWarning; // 0x0055493C length: 4
+        BuildingPlacementWarningInt placementWarning; // 0x0055493C length: 4
         undefined4 uiBuildingRotation; // 0x00554940 length: 4
         undefined4 field_0x554944; // 0x00554944 length: 4
         undefined4 buildingSpriteSheetID_1; // 0x00554948 length: 4
@@ -187,8 +195,8 @@ namespace Map {
         undefined4 buildingX; // 0x0055498C length: 4
         undefined4 buildingY; // 0x00554990 length: 4
         undefined4 buildingOrientedPartIndex; // 0x00554994 length: 4
-        undefined4 placementOnWall; // 0x00554998 length: 4
-        undefined4 placementOnMoat; // 0x0055499C length: 4
+        BOOLEnum placementOnWall; // 0x00554998 length: 4
+        BOOLEnum placementOnMoat; // 0x0055499C length: 4
         undefined4 savedCursorTile; // 0x005549A0 length: 4
         int showNoRubbleWhenDestroyingBuilding; // 0x005549A4 length: 4
         int destinationNearTargetX; // 0x005549A8 length: 4
@@ -338,13 +346,14 @@ namespace Map {
 
         void storeMinAndMaxHeightOfArea(uint x, uint y, int buildingWidthAndHeight);
 
-        int isBuildingPlacementAllowedAtTile(int tile, int playerID, MappersEnum commandBuildingType, int param_4);
+        BuildingTilePlacementResult isBuildingPlacementAllowedAtTile(
+            int tile, int playerID, MappersEnum commandBuildingType, BOOLEnum ignoreFarmland);
 
         void validateBuildingPlacementAtTile(int param_1, int param_2, int param_3);
 
         void spawnEraserTileEffect(undefined4 param_1, int param_2);
 
-        void determineBuildingPlacementRotation(int param_1, int param_2);
+        void determineBuildingPlacementRotation(int x, int y);
 
         void checkDrawbridgePlacement(int x, int y);
 
@@ -501,13 +510,13 @@ namespace Map {
 
         void setLand(int tile, uint y, uint brushType_y);
 
-        BOOLEnum isValidCastleSiteLocation(int x, uint y, int cbt);
+        BOOLEnum isValidCastleSiteLocation(int x, int y, MappersEnum commandBuildingType);
 
         void useTerrainHeightBrush(int param_1, uint param_2, uint param_3, short param_4);
 
         int getMaxWallHeightInBrushArea(int param_1, int param_2);
 
-        void validateWallBuildPath(int playerID, uint x1, uint y1, uint x2, uint y2, short command);
+        void validateWallBuildPath(int playerID, int x1, int y1, int x2, int y2, MappersEnumShort command);
 
         void placeWalls(int playerID, uint x1, uint y1, uint x2, uint y2, MappersEnum wallType, int tileCountUnk);
 
@@ -516,13 +525,13 @@ namespace Map {
         void setupBuildingSizeIndexMapping();
 
         void checkBuildingCanBePlacedHere(
-            int playerID, uint x, uint y, MappersEnum commandBuildingType, int buildingSize);
+            int playerID, uint x, uint y, MappersEnumShort commandBuildingType, int buildingSize);
 
         void evaluateBuildingPlacementAtCursor(int playerID, uint x, uint y);
 
         void updateBuildingPlacementRotationPreview(int param_1, int param_2);
 
-        void setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, short type, int size);
+        void setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, MappersEnumShort command, int size);
 
         void updateBuildingGraphicsLayer(int buildingID);
 
@@ -646,7 +655,7 @@ namespace Map {
         void placeTree(uint x, uint y, undefined4 treeType);
 
         BOOLEnum prepareAreaForBuildingPlacement(
-            int playerID, uint x, uint y, MappersEnum commandBuildingType, int buildingWidthOrHeight);
+            int playerID, uint x, uint y, MappersEnumShort commandBuildingType, int buildingWidthOrHeight);
 
         void placeBuilding(int playerID, int x, int y, MappersEnum cbt, int buildingSize, int buildingOrientation);
 
