@@ -46,8 +46,8 @@ namespace Map {
                         % 500
                     == 123) {
                     int const newMicroY = this->entityArray[entityID].someMicroY + this->entityArray[entityID].microY;
-                    int const newMicroX = this->entityArray[entityID].someMicroX + this->entityArray[entityID].microX;
                     int const newY = newMicroY / 8;
+                    int const newMicroX = this->entityArray[entityID].someMicroX + this->entityArray[entityID].microX;
                     int const newX = newMicroX / 8;
                     if (MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::xyAreValid,
                             DAT_ViewportRenderState::ptr)(newX, newY)) {
