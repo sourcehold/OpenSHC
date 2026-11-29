@@ -434,3 +434,4 @@ src/OpenSHC/Map/Units/UpdateMother.cpp
 src/OpenSHC/Map/Units/UpdateFireEater.cpp
 src/OpenSHC/Map/Units/UpdatePitchman.cpp
 src/OpenSHC/Map/Units/UpdateEngineer.cpp
+src/OpenSHC/Map/Units/UpdateDairyFarmer.cpp
