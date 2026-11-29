@@ -85,7 +85,7 @@ namespace Map {
             short velocityUnk; // 0x00000096 length: 2
             float _elapsedTimeOrGravityAccumulator; // 0x00000098 length: 4
             short startingAngle; // 0x0000009C length: 2
-            word graphicRotationUnk; // 0x0000009E length: 2
+            short graphicRotationUnk; // 0x0000009E length: 2
             short unitID; // 0x000000A0 length: 2
             short unitID_OR_seaGullID; // 0x000000A2 length: 2
             undefined1 padding_0xa4[2]; // 0x000000A4 length: 2
