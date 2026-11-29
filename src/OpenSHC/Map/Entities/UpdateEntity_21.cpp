@@ -10,7 +10,7 @@ namespace Map {
     void Entities::UpdateEntity_21()
     {
         if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unitID != 2) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
                 = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated * 15
                     / 400
                 + 16;
@@ -32,7 +32,7 @@ namespace Map {
                 return;
             }
         } else {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
                 = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated * 7
                     / 200
                 + 24;
@@ -48,7 +48,7 @@ namespace Map {
                     - DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
                         / 4
                     + 15;
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 31
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 31
                     - DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
                         / 4;
                 return;

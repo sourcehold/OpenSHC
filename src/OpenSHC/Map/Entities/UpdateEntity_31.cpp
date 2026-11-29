@@ -18,7 +18,7 @@ namespace Map {
             }
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
                 = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated + 1;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
                 = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated * 2;
             return;
         }
@@ -31,7 +31,7 @@ namespace Map {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
                 = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
                 + 17;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
                 = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated * 3;
         }
     }

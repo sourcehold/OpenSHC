@@ -5,7 +5,7 @@ namespace Map {
     namespace Entities {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00402BD0
-        undefined4 EntityState::angleToRotationFrameIndex(int angleDegrees)
+        int EntityState::angleToRotationFrameIndex(int angleDegrees)
         {
             if (angleDegrees <= 5) {
                 if (angleDegrees <= -50) {

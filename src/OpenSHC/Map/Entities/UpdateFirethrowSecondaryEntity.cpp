@@ -18,7 +18,7 @@ namespace Map {
                 + DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
         }
         if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmLookupValue == 1) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 16;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 16;
         }
     }
 

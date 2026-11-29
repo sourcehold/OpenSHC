@@ -12,7 +12,7 @@ namespace Map {
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
             = (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_1 & 7)
             + DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 0;
+        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 0;
         if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround != 0) {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
         }

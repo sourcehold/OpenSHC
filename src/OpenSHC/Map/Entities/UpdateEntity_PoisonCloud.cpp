@@ -12,7 +12,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00401FF0
     void Entities::UpdateEntity_PoisonCloud()
     {
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = -1;
+        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = -1;
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_2++;
         short const animFrame
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
@@ -27,15 +27,15 @@ namespace Map {
                 DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
                     = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset
                     + animFrame - 1008;
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
                     = (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
                           - 1016)
                     * 4;
-                if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne > 31) {
-                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 31;
+                if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength > 31) {
+                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 31;
                 }
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne
-                    = -1 - DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
+                    = -1 - DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength;
             }
         } else {
             if (animFrame >= 16) {

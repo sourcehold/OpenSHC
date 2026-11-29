@@ -9,10 +9,10 @@ namespace Map {
     namespace Entities {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00401570
-        int EntityState::updateAllFireEntitiesAtTile(int tileUnk)
+        BOOLEnum EntityState::updateAllFireEntitiesAtTile(int tile)
         {
             int iteration = 0;
-            for (int entityID = DAT_TileMapState::instance.EntityLayer[tileUnk]; entityID != 0;
+            for (int entityID = DAT_TileMapState::instance.EntityLayer[tile]; entityID != 0;
                 entityID = this->entityArray[entityID].nextEntityOnThisTileByID) {
                 if (++iteration >= 10) {
                     break;
@@ -26,7 +26,7 @@ namespace Map {
                     break;
                 }
             }
-            return 0;
+            return FALSE;
         }
 
     }

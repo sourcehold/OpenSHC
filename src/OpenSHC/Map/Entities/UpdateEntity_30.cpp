@@ -25,7 +25,7 @@ namespace Map {
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated + 1;
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].imageID
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated + 9;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = -1;
+        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = -1;
     }
 
 }

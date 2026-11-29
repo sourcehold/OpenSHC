@@ -12,19 +12,19 @@ namespace Map {
         short const animTick
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
         if (animTick < 20) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 20 - animTick;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 20 - animTick;
         } else if (animTick < 40) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 0;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 0;
         } else if (animTick < 72) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = animTick - 40;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = animTick - 40;
         } else {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 31;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 31;
         }
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne > 31) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 31;
+        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength > 31) {
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 31;
         }
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne < 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 0;
+        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength < 0) {
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 0;
         }
         int const nextFrame
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated + 1;
@@ -35,8 +35,8 @@ namespace Map {
         }
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].imageID
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 + 80;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne
-            = -1 - DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne;
+        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
+            = -1 - DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength;
     }
 
 }

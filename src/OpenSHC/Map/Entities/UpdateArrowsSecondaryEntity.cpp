@@ -16,7 +16,7 @@ namespace Map {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
             return;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne
+        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
             = (animFrame * 32) / frameCount;
     }
 
