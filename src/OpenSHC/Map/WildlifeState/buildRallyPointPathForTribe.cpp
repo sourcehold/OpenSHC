@@ -24,8 +24,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052CFE0
     BOOLEnum WildlifeState::buildRallyPointPathForTribe(int param_1, int param_2)
     {
-        int x = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[param_1].selectionTargetUnitID].x / 10;
         int y = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[param_1].selectionTargetUnitID].y / 10;
+        int x = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[param_1].selectionTargetUnitID].x / 10;
         this->casDisRelated = param_2;
         this->candidateIndex = 0;
         this->candidateIndex2 = 1;
