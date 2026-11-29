@@ -36277,7 +36277,7 @@ SHC_3BB0A8C1_0x004DE300 | 72.5% | furthest-mission bound kept in a register
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DFB90 | 71.7% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x004DFB90 | 73.2% | Register and stack-slot allocation in the row loop
 
 SHC_3BB0A8C1_0x004E0A50 | 0.0% | Pending
 
