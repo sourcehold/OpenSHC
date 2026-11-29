@@ -220,7 +220,7 @@ namespace Map {
             &TileMapState::getBuildingSizeForCommandBuildingType)
         getBuildingSizeForCommandBuildingType;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(undefined4, int, int, undefined4, int, int, int), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int, BuildingType, int, int, int), false,
             Address::SHC_3BB0A8C1_0x004FA760, &TileMapState::demolishBuildingsInKeepsConstructionFootprint)
         demolishBuildingsInKeepsConstructionFootprint;
 
@@ -277,7 +277,7 @@ namespace Map {
         spawnFloatingNumberAroundTile;
 
         MACRO_FUNCTION_RESOLVER(
-            void (TileMapState::*)(uint, uint, uint), false, Address::SHC_3BB0A8C1_0x004FB4D0, &TileMapState::placeRock)
+            void (TileMapState::*)(uint, uint, int), false, Address::SHC_3BB0A8C1_0x004FB4D0, &TileMapState::placeRock)
         placeRock;
 
         MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int), false, Address::SHC_3BB0A8C1_0x004FB770,
@@ -484,7 +484,7 @@ namespace Map {
             void (TileMapState::*)(), false, Address::SHC_3BB0A8C1_0x005017A0, &TileMapState::forceFullTileMapRedraw)
         forceFullTileMapRedraw;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, uint, int), false, Address::SHC_3BB0A8C1_0x005017C0,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, int, int), false, Address::SHC_3BB0A8C1_0x005017C0,
             &TileMapState::useEraserBrush)
         useEraserBrush;
 
@@ -500,7 +500,7 @@ namespace Map {
             &TileMapState::increaseHeightForTunnelWithBrush)
         increaseHeightForTunnelWithBrush;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, int), false, Address::SHC_3BB0A8C1_0x00501D90,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, uint, int), false, Address::SHC_3BB0A8C1_0x00501D90,
             &TileMapState::raiseLand)
         raiseLand;
 
@@ -513,7 +513,7 @@ namespace Map {
         useLevelBrush;
 
         MACRO_FUNCTION_RESOLVER(
-            void (TileMapState::*)(int, uint, uint), false, Address::SHC_3BB0A8C1_0x00502390, &TileMapState::setLand)
+            void (TileMapState::*)(int, int, uint), false, Address::SHC_3BB0A8C1_0x00502390, &TileMapState::setLand)
         setLand;
 
         MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int, uint, int), false, Address::SHC_3BB0A8C1_0x005024F0,
@@ -654,7 +654,7 @@ namespace Map {
             &TileMapState::applyTreeBrushToLogicalLayer)
         applyTreeBrushToLogicalLayer;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, uint, uint), false, Address::SHC_3BB0A8C1_0x00508EC0,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, int, uint), false, Address::SHC_3BB0A8C1_0x00508EC0,
             &TileMapState::eraseAreaWithBrush)
         eraseAreaWithBrush;
 
@@ -758,8 +758,8 @@ namespace Map {
             &TileMapState::createWaterForDrawBridge)
         createWaterForDrawBridge;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, uint, undefined4), false, Address::SHC_3BB0A8C1_0x00515DA0,
-            &TileMapState::placeTree)
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, uint, MappersEnumShort), false,
+            Address::SHC_3BB0A8C1_0x00515DA0, &TileMapState::placeTree)
         placeTree;
 
         MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int, uint, uint, MappersEnum, int), false,
@@ -774,7 +774,7 @@ namespace Map {
             Address::SHC_3BB0A8C1_0x00516B80, &TileMapState::processDamageToBuilding)
         processDamageToBuilding;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, int, int, undefined4, int), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, int, int, int, undefined4, int), false,
             Address::SHC_3BB0A8C1_0x00517790, &TileMapState::processEntityDamageToBuildingCollateral)
         processEntityDamageToBuildingCollateral;
 

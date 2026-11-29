@@ -9,6 +9,7 @@
 #pragma once
 
 #include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Commands/MappersEnumShort.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnumInt.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
@@ -30,6 +31,7 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Commands::MappersEnum;
+    using OpenSHC::Commands::MappersEnumShort;
     using OpenSHC::IO::PackagedFileMagicNum;
     using OpenSHC::Map::Moat;
     using OpenSHC::Map::PitchDitch;
@@ -229,7 +231,7 @@ namespace Map {
         int DAT_SomeTile; // 0x00554A3C length: 4
         undefined1 bitFlag; // 0x00554A40 length: 1
         undefined1 padding_0x554a41[3]; // 0x00554A41 length: 3
-        undefined4 DAT_CardinalTilesAroundTile; // 0x00554A44 length: 4
+        int DAT_CardinalTilesAroundTile; // 0x00554A44 length: 4
         undefined4 field_0x554a48; // 0x00554A48 length: 4
         undefined1 padding_0x554a4c[4]; // 0x00554A4C length: 4
         undefined2 gfxTileHeight; // 0x00554A50 length: 2
@@ -353,7 +355,7 @@ namespace Map {
         int getBuildingSizeForCommandBuildingType(MappersEnum commandBuildingType);
 
         void demolishBuildingsInKeepsConstructionFootprint(
-            undefined4 param_1, int param_2, int param_3, undefined4 param_4, int param_5, int param_6, int param_7);
+            int playerID, int x, int y, BuildingType buildingType, int size, int orientation, int height);
 
         void markBuildingFootprintFlag(int param_1, int param_2, int param_3);
 
@@ -381,7 +383,7 @@ namespace Map {
 
         void spawnFloatingNumberAroundTile(int x, int y, int type);
 
-        void placeRock(uint x, uint y, uint param_3);
+        void placeRock(uint x, uint y, int kind);
 
         void applyRockGraphicsToFootprint(int rockID);
 
@@ -389,7 +391,7 @@ namespace Map {
 
         void clearRockFootprintFlags(int rockID);
 
-        void renderWallPlacementPreview(uint x, uint y, short param_3);
+        void renderWallPlacementPreview(uint x, uint y, short rockKind);
 
         int getCastleBuildRangeForMapSize();
 
@@ -485,7 +487,7 @@ namespace Map {
 
         void forceFullTileMapRedraw();
 
-        void useEraserBrush(uint param_1, uint param_2, int param_3);
+        void useEraserBrush(uint x, int y, int brush);
 
         void updateShowHiLayerOrResetChangedLayer();
 
@@ -493,13 +495,13 @@ namespace Map {
 
         void increaseHeightForTunnelWithBrush(int tile, int x, int y, int increment);
 
-        void raiseLand(int tile, uint y, uint brush, int change);
+        void raiseLand(int tile, int y, uint brush, int change);
 
         void createPlateau(int tile, uint the_y, int param_3, int plateauHeightSetting);
 
         void useLevelBrush(int param_1, uint param_2, uint param_3, int param_4);
 
-        void setLand(int tile, uint y, uint brushType_y);
+        void setLand(int tile, int y, uint brushType);
 
         BOOLEnum isValidCastleSiteLocation(int x, uint y, int cbt);
 
@@ -580,11 +582,11 @@ namespace Map {
 
         void floodMoatUnderRemovedBuilding(int param_1);
 
-        void renderPreviewMapperWithBrush(uint x, uint y, MappersEnum param_3);
+        void renderPreviewMapperWithBrush(uint x, uint y, MappersEnum mapper);
 
         void applyTreeBrushToLogicalLayer(int treeID, BOOLEnum noVariation);
 
-        void eraseAreaWithBrush(uint param_1, uint param_2, uint param_3);
+        void eraseAreaWithBrush(uint x, int y, uint brush);
 
         void updateGfxLayer();
 
@@ -643,18 +645,18 @@ namespace Map {
 
         void createWaterForDrawBridge(int buildingID);
 
-        void placeTree(uint x, uint y, undefined4 treeType);
+        void placeTree(uint x, uint y, MappersEnumShort treeType);
 
         BOOLEnum prepareAreaForBuildingPlacement(
             int playerID, uint x, uint y, MappersEnum commandBuildingType, int buildingWidthOrHeight);
 
         void placeBuilding(int playerID, int x, int y, MappersEnum cbt, int buildingSize, int buildingOrientation);
 
-        BOOLEnum processDamageToBuilding(int tile, uint xPosition, uint yPosition, int damageUnk, int param_5,
+        BOOLEnum processDamageToBuilding(int tile, uint xPosition, uint yPosition, int damageUnk, int suppressDamage,
             int playerID, BOOLEnum aiBuildDelayRelated, int unitID);
 
         void processEntityDamageToBuildingCollateral(
-            int tile, uint x_2, uint y_2, int damage, int playerID, undefined4 unused, int unitID);
+            int tile, uint x, int y, int damage, int playerID, undefined4 unused, int unitID);
     };
 
     static_assert_cpp98_obj(sizeof(TileMapState) == 5589640, TileMapState);
