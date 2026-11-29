@@ -257,6 +257,7 @@ namespace Map {
                                 .playerDeathRelated = 1;
                             DAT_GameCore::instance.unknownAlwaysZero = 0;
                             DAT_GameState::instance.mapAndTime.unknownCountdown01 = 10;
+                            return;
                         }
                         _pConditionIsMet = DAT_GameState::instance.mapAndTime.scenarioEventTimers;
                         do {
