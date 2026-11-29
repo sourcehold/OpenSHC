@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/LandscapeState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/Enums/TerrainHeightBrushMode.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
 #include "OpenSHC/Map/TileMapState/NeighbourFlagsGlobalAsm.hpp"
 
@@ -13,6 +14,10 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::THBM_FLAT;
+    using OpenSHC::Map::Enums::THBM_MAXIMUM;
+    using OpenSHC::Map::Enums::THBM_MINIMUM;
+    using OpenSHC::Map::Enums::THBM_SCALE;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_MEDIUM;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
@@ -28,17 +33,17 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00502680
-    void TileMapState::useTerrainHeightBrush(int tile, uint y, uint brush, short mapper)
+    void TileMapState::useTerrainHeightBrush(int tile, int y, uint brush, TerrainHeightBrushModeShort mode)
     {
         int const baseTile = tile;
-        uint const baseY = y;
+        int const baseY = y;
         int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
 
         int highest = 0;
         int lowest = 200;
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, baseY);
+                1, index, &tile, &y, baseTile, baseY);
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;
             }
@@ -55,7 +60,7 @@ namespace Map {
         y = baseY;
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, baseY);
+                1, index, &tile, &y, baseTile, baseY);
             int const brushTile = *(int volatile*)&tile;
             if ((this->LogicLayer[brushTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;
@@ -71,18 +76,15 @@ namespace Map {
 
             this->HeightLayer[brushTile] += 1;
             byte& height = this->HeightLayer[brushTile];
-            if (mapper == 0) {
-                // mapper min
+            if (mode == THBM_MINIMUM) {
                 height = 8;
                 this->Logic2Layer[brushTile] &= ~(L2_PLATEAU_MEDIUM | L2_PLATEAU_HIGH);
-            } else if (mapper == 1) {
-                // mapper max, bug:fixme: is 156 really the maximum height?
+            } else if (mode == THBM_MAXIMUM) {
                 height = 156;
                 this->LogicLayer[brushTile] |= L_DEFAULT_EARTH_OR_TEXTURE;
-            } else if (mapper == 5) {
+            } else if (mode == THBM_FLAT) {
                 height = 100;
-            } else if (mapper == 2) {
-                // scale towards the brush average, in eighths of the ratio to it
+            } else if (mode == THBM_SCALE) {
                 int ratio = 100;
                 if (average != 0) {
                     ratio = height * 100 / average;
@@ -112,11 +114,10 @@ namespace Map {
             if ((this->LogicLayer[brushTile] & L_RIVER) != 0) {
                 this->HeightLayer[brushTile] -= 8;
             }
-            uint const brushY = *(uint volatile*)&y;
+            int const brushY = *(int volatile*)&y;
             this->DAT_SomeTile = brushTile;
             this->DAT_SomeY = brushY;
 
-            // handwritten assembly in the original: mark this tile and its eight neighbours changed
             MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL();
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
                 DAT_PathFindingState::ptr)(brushY, brushTile);

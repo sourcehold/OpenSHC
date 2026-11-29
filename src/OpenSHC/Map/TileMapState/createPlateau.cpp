@@ -9,6 +9,8 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
+    using OpenSHC::Map::LogicHelpers::L2_PLATEAU_MEDIUM;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
@@ -22,16 +24,16 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00501F50
-    void TileMapState::createPlateau(int tile, uint y, int brush, int plateauHeightSetting)
+    void TileMapState::createPlateau(int tile, int y, int brush, Logic2 plateauType)
     {
         int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
         int maxHeightInBrush = 0;
         int const baseTile = tile;
-        uint const baseY = y;
+        int const baseY = y;
 
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, baseY);
+                1, index, &tile, &y, baseTile, baseY);
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) == 0
                 && this->HeightLayer[tile] > maxHeightInBrush) {
                 maxHeightInBrush = this->HeightLayer[tile];
@@ -42,7 +44,7 @@ namespace Map {
         y = baseY;
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, baseY);
+                1, index, &tile, &y, baseTile, baseY);
             int const brushTile = *(int volatile*)&tile;
             if ((this->LogicLayer[brushTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;
@@ -58,22 +60,23 @@ namespace Map {
                 != 0) {
                 continue;
             }
-            *(uint volatile*)&this->LogicLayer[brushTile] &= ~L_ROCKY;
-            if (plateauHeightSetting == 4) {
+            int& logic = this->LogicLayer[brushTile];
+            logic &= ~L_ROCKY;
+            if (plateauType == L2_PLATEAU_MEDIUM) {
                 this->HeightLayer[brushTile] = 80;
-            } else if (plateauHeightSetting == 8) {
+            } else if (plateauType == L2_PLATEAU_HIGH) {
                 this->HeightLayer[brushTile] = 130;
             }
-            this->DefaultHeightLayer[brushTile] = *(byte volatile*)&this->HeightLayer[brushTile];
+            byte& height = this->HeightLayer[brushTile];
+            this->DefaultHeightLayer[brushTile] = height;
             if ((this->LogicLayer[brushTile] & L_RIVER) != 0) {
-                this->HeightLayer[brushTile] -= 8;
+                height -= 8;
             }
-            uint const brushY = *(uint volatile*)&y;
-            this->Logic2Layer[brushTile] = plateauHeightSetting;
+            int const brushY = *(int volatile*)&y;
+            this->Logic2Layer[brushTile] = plateauType;
             this->DAT_SomeTile = brushTile;
             this->DAT_SomeY = brushY;
 
-            // handwritten assembly in the original: mark this tile and its eight neighbours changed
             MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL()
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
                 DAT_PathFindingState::ptr)(brushY, brushTile);
