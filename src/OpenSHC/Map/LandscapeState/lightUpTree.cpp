@@ -33,7 +33,7 @@ namespace Map {
                 return FALSE;
             }
             this->trees[treeID].stage = 6;
-            this->trees[treeID].stageTracker = DAT_OrganismDefinedData::instance.TreeStageLevels[0][treeType * 8];
+            this->trees[treeID].stageTracker = DAT_OrganismDefinedData::instance.TreeStageLevels[treeType][treeType];
             this->trees[treeID].field_0x98 = 20;
             this->trees[treeID].igniterPlayer = playerID;
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::igniteFireAtTilesDistanceAway,
@@ -53,7 +53,7 @@ namespace Map {
         case OpenSHC::Map::Trees::TT_SHRUB_SUCCULENT:
         case OpenSHC::Map::Trees::TT_SHRUB_CYCAD:
         case OpenSHC::Map::Trees::TT_SHRUB_PRICKLYPEAR:
-            this->trees[treeID].state = 3;
+            this->trees[treeID].state = OpenSHC::Map::Trees::TS_TO_BE_REMOVED;
             return TRUE;
         case OpenSHC::Map::Trees::TT_TREE_APPLE:
             this->trees[treeID].stageTracker = 0;

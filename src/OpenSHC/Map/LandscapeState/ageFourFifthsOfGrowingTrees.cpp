@@ -9,7 +9,7 @@ namespace Map {
     void LandscapeState::ageFourFifthsOfGrowingTrees()
     {
         for (int treeID = 1; treeID < this->maxTreeCount; treeID++) {
-            if (this->trees[treeID].state == 0) {
+            if (this->trees[treeID].state == OpenSHC::Map::Trees::TS_UNUSED) {
                 continue;
             }
             int const treeType = this->trees[treeID].treeType;

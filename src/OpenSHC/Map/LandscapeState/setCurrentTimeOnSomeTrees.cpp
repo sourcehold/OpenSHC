@@ -12,8 +12,8 @@ namespace Map {
         DAT_00ed31a0::instance = timeGetTime();
         for (DAT_CurrentTreeID::instance = 1; DAT_CurrentTreeID::instance < countof(this->trees);
             DAT_CurrentTreeID::instance++) {
-            short const state = this->trees[DAT_CurrentTreeID::instance].state;
-            if (state != 0 && state != 3) {
+            OpenSHC::Map::Trees::TreeStateShort const state = this->trees[DAT_CurrentTreeID::instance].state;
+            if (state != OpenSHC::Map::Trees::TS_UNUSED && state != OpenSHC::Map::Trees::TS_TO_BE_REMOVED) {
                 this->trees[DAT_CurrentTreeID::instance].field_0x14 = DAT_00ed31a0::instance;
             }
         }
