@@ -19,8 +19,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052CAB0
     void WildlifeState::findAndSetNewRallyPointForDeerAndLions(int tribeID, int always2or3or5, int always0or1)
     {
-        int x = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID].x / 10;
         int y = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID].y / 10;
+        int x = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID].x / 10;
         this->casDisRelated = always2or3or5;
         this->candidateIndex = 0;
         this->candidateIndex2 = 1;
