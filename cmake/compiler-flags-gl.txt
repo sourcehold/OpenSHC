@@ -285,3 +285,4 @@ src/OpenSHC/Rendering/ViewportRenderState/xyAreValid.cpp
 src/OpenSHC/Map/Units/UpdateCamel.cpp
 src/OpenSHC/Map/Units/UpdateLady.cpp
 src/OpenSHC/Map/Units/UpdateMother.cpp
+src/OpenSHC/Map/Units/UpdateFireEater.cpp
