@@ -1,6 +1,8 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "OpenSHC/Map/Enums/OrganismLayerConstants.hpp"
+#include "OpenSHC/Map/Rocks/Enums/RockType.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -9,10 +11,13 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::OLC_ROCK_ID_OFFSET;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
     using OpenSHC::Map::LogicHelpers::L_ROCKY;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
+    using OpenSHC::Map::Rocks::Enums::RT_3X3_A;
+    using OpenSHC::Map::Rocks::Enums::RT_4X4_A;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FF990
     uint TileMapState::returnSomeHeight(int tile, int ignoreHuntersHut)
@@ -59,13 +64,12 @@ namespace Map {
                 break;
             }
         } else if ((logic & L_ROCKY) != 0 && (logic & L_WALL_OR_GATEHOUSE) == 0) {
-            // rock ids are biased by 2000
             int organism = this->OrganismLayer[tile];
-            if (organism >= 2000) {
-                organism -= 2000;
-                if (DAT_LandscapeState::instance.rocks[organism].type >= 13) {
+            if (organism >= OLC_ROCK_ID_OFFSET) {
+                organism -= OLC_ROCK_ID_OFFSET;
+                if (DAT_LandscapeState::instance.rocks[organism].type >= RT_4X4_A) {
                     extraHeight = 70;
-                } else if (DAT_LandscapeState::instance.rocks[organism].type >= 9) {
+                } else if (DAT_LandscapeState::instance.rocks[organism].type >= RT_3X3_A) {
                     extraHeight = 50;
                 }
             }

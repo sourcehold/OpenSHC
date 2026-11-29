@@ -33,7 +33,6 @@ namespace Map {
         }
 
         for (int i = 0; i < this->temporaryTerrainTypeIndex; i++) {
-            // one tile out of every 64 puffs, selected by the tile's own random value
             if ((this->RandomLayer[this->temporaryTerrainTypeArray[i]] ^ seed) % 64 != this->SEC_Section1052 % 64) {
                 continue;
             }
@@ -41,20 +40,20 @@ namespace Map {
                                   .tileTranslationMatrix_YComponent[this->temporaryTerrainTypeArray[i]];
             int const tileX = this->temporaryTerrainTypeArray[i]
                 - DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
-            int const stage = this->temporaryTerrainTypeBinaryArray[i];
-            if (stage == 0) {
+            int const variant = this->temporaryTerrainTypeBinaryArray[i];
+            if (variant == 0) {
                 if (this->SEC_Section1054 == 0) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, 0, 0,
                         tileX * 8 + 4, tileY * 8 + 4, this->HeightLayer[this->temporaryTerrainTypeArray[i]], 0, 0, 0,
-                        OpenSHC::Map::Entities::ET_DUST_CLOUD, stage);
+                        OpenSHC::Map::Entities::ET_DUST_CLOUD, variant);
                 }
             } else if (this->SEC_Section1053 == 0) {
-                if (stage == 1) {
+                if (variant == 1) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, 0, 0,
                         tileX * 8 + 4, tileY * 8 + 4, this->HeightLayer[this->temporaryTerrainTypeArray[i]], 0, 0, 0,
-                        OpenSHC::Map::Entities::ET_DUST_CLOUD, stage);
+                        OpenSHC::Map::Entities::ET_DUST_CLOUD, variant);
                 } else {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, 0, 0,

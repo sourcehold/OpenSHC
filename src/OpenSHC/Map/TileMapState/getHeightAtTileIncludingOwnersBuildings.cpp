@@ -1,6 +1,8 @@
 #include "../TileMapState.func.hpp"
 
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
+#include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -9,13 +11,15 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::CD_EAST;
+    using OpenSHC::Map::Enums::CD_NORTH;
+    using OpenSHC::Map::Enums::CD_SOUTH;
+    using OpenSHC::Map::Enums::CD_WEST;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::MD_DECORATION_ENTITY;
+    using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
     namespace {
-        // The original's gatehouse arm calls a second function with getTotalHeightAtTile's body, which its linker
-        // folded into the same address. Calling one function from both arms lets MSVC merge the gatehouse arm into the
-        // keep/tower arm, so the gatehouse arm goes through this forwarder instead.
         struct GatehouseTotalHeight : TileMapState {
             __declspec(noinline) int getTotalHeightAtTile(int tile)
             {
@@ -27,8 +31,6 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FFF10
     uint TileMapState::getHeightAtTileIncludingOwnersBuildings(int tile, int playerID)
     {
-        // The early layer reads go through the global instance's absolute address, while the
-        // BuildingLayer reads inside the switch arms go through this; follow each one separately.
         if (DAT_TileMapState::instance.PathConnectionLayer[tile] == 0) {
             return 0;
         }
@@ -37,7 +39,7 @@ namespace Map {
         }
 
         if ((DAT_TileMapState::instance.LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0) {
-            if (playerID != 0 && (this->WallOwnerLayer[tile] & 7) + 1 != playerID) {
+            if (playerID != 0 && (this->WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 != playerID) {
                 return 0;
             }
             return DAT_TileMapState::instance.HeightLayer[tile];
@@ -76,11 +78,11 @@ namespace Map {
             int firstDirection;
             int secondDirection;
             if (DAT_BuildingsState::instance.buildings[building].buildingVariation == 80) {
-                firstDirection = 2;
-                secondDirection = 6;
+                firstDirection = CD_EAST;
+                secondDirection = CD_WEST;
             } else {
-                firstDirection = 0;
-                secondDirection = 4;
+                firstDirection = CD_NORTH;
+                secondDirection = CD_SOUTH;
             }
             int const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
             if (this->BuildingLayer[DAT_TileMapState::instance.directionTranslationMatrix[tileY][firstDirection] + tile]

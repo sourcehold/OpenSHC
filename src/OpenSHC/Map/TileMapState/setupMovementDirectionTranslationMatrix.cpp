@@ -1,58 +1,71 @@
 #include "../TileMapState.func.hpp"
 
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
+
 namespace OpenSHC {
 namespace Map {
+
+    using OpenSHC::Map::Enums::CD_EAST;
+    using OpenSHC::Map::Enums::CD_NORTH;
+    using OpenSHC::Map::Enums::CD_NORTHEAST;
+    using OpenSHC::Map::Enums::CD_NORTHWEST;
+    using OpenSHC::Map::Enums::CD_SOUTH;
+    using OpenSHC::Map::Enums::CD_SOUTHEAST;
+    using OpenSHC::Map::Enums::CD_SOUTHWEST;
+    using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+    using OpenSHC::Map::Enums::CD_WEST;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6B20
     void TileMapState::setupMovementDirectionTranslationMatrix()
     {
-        // the map is a diamond: rows grow by two tiles up to the two middle rows 199 and 200, then shrink
         int width = 2;
-        for (int row = 0, offsetIndex = 0; width < 400; row++, width += 2, offsetIndex += 8) {
+        for (int row = 0, offsetIndex = 0; width < MC_MAP_XY_LIMIT; row++, width += 2, offsetIndex += CD_UPPER_LIMIT) {
             int* const offsets = this->directionTranslationMatrix[0] + offsetIndex;
-            offsets[0] = 1 - width;
-            offsets[1] = 2 - width;
-            offsets[2] = 1;
-            offsets[3] = width + 2;
-            offsets[4] = width + 1;
-            offsets[5] = width;
-            offsets[6] = -1;
-            offsets[7] = -width;
+            offsets[CD_NORTH] = 1 - width;
+            offsets[CD_NORTHEAST] = 2 - width;
+            offsets[CD_EAST] = 1;
+            offsets[CD_SOUTHEAST] = width + 2;
+            offsets[CD_SOUTH] = width + 1;
+            offsets[CD_SOUTHWEST] = width;
+            offsets[CD_WEST] = -1;
+            offsets[CD_NORTHWEST] = -width;
             this->yArray1[row] = width;
         }
 
-        int (&upperMiddle)[8] = this->directionTranslationMatrix[199];
-        upperMiddle[0] = 1 - width;
-        upperMiddle[1] = 2 - width;
-        upperMiddle[2] = 1;
-        upperMiddle[3] = width + 1;
-        upperMiddle[4] = width;
-        upperMiddle[5] = width - 1;
-        upperMiddle[6] = -1;
-        upperMiddle[7] = -width;
-        this->yArray1[199] = width;
-        int (&lowerMiddle)[8] = this->directionTranslationMatrix[200];
-        lowerMiddle[0] = -width;
-        lowerMiddle[1] = 1 - width;
-        lowerMiddle[2] = 1;
-        lowerMiddle[3] = width;
-        lowerMiddle[4] = width - 1;
-        lowerMiddle[5] = width - 2;
-        lowerMiddle[6] = -1;
-        lowerMiddle[7] = -1 - width;
-        this->yArray1[200] = width;
+        int (&upperMiddle)[CD_UPPER_LIMIT] = this->directionTranslationMatrix[MC_MAP_XY_LIMIT / 2 - 1];
+        upperMiddle[CD_NORTH] = 1 - width;
+        upperMiddle[CD_NORTHEAST] = 2 - width;
+        upperMiddle[CD_EAST] = 1;
+        upperMiddle[CD_SOUTHEAST] = width + 1;
+        upperMiddle[CD_SOUTH] = width;
+        upperMiddle[CD_SOUTHWEST] = width - 1;
+        upperMiddle[CD_WEST] = -1;
+        upperMiddle[CD_NORTHWEST] = -width;
+        this->yArray1[MC_MAP_XY_LIMIT / 2 - 1] = width;
+        int (&lowerMiddle)[CD_UPPER_LIMIT] = this->directionTranslationMatrix[MC_MAP_XY_LIMIT / 2];
+        lowerMiddle[CD_NORTH] = -width;
+        lowerMiddle[CD_NORTHEAST] = 1 - width;
+        lowerMiddle[CD_EAST] = 1;
+        lowerMiddle[CD_SOUTHEAST] = width;
+        lowerMiddle[CD_SOUTH] = width - 1;
+        lowerMiddle[CD_SOUTHWEST] = width - 2;
+        lowerMiddle[CD_WEST] = -1;
+        lowerMiddle[CD_NORTHWEST] = -1 - width;
+        this->yArray1[MC_MAP_XY_LIMIT / 2] = width;
 
-        for (int row = 201, lowerWidth = width - 2, offsetIndex = 201 * 8; lowerWidth > 0;
-            row++, lowerWidth -= 2, offsetIndex += 8) {
+        for (int row = MC_MAP_XY_LIMIT / 2 + 1, lowerWidth = width - 2,
+                 offsetIndex = (MC_MAP_XY_LIMIT / 2 + 1) * CD_UPPER_LIMIT;
+            lowerWidth > 0; row++, lowerWidth -= 2, offsetIndex += CD_UPPER_LIMIT) {
             int* const offsets = this->directionTranslationMatrix[0] + offsetIndex;
-            offsets[0] = -1 - lowerWidth;
-            offsets[1] = -lowerWidth;
-            offsets[2] = 1;
-            offsets[3] = lowerWidth;
-            offsets[4] = lowerWidth - 1;
-            offsets[5] = lowerWidth - 2;
-            offsets[6] = -1;
-            offsets[7] = -2 - lowerWidth;
+            offsets[CD_NORTH] = -1 - lowerWidth;
+            offsets[CD_NORTHEAST] = -lowerWidth;
+            offsets[CD_EAST] = 1;
+            offsets[CD_SOUTHEAST] = lowerWidth;
+            offsets[CD_SOUTH] = lowerWidth - 1;
+            offsets[CD_SOUTHWEST] = lowerWidth - 2;
+            offsets[CD_WEST] = -1;
+            offsets[CD_NORTHWEST] = -2 - lowerWidth;
             this->yArray1[row] = lowerWidth;
         }
     }

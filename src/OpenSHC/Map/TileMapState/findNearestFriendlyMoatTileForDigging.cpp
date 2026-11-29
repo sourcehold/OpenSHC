@@ -1,6 +1,7 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/Enums/MoatStage.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -13,11 +14,13 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::MS_DUG;
+    using OpenSHC::Map::Enums::MS_PLANNED;
     using OpenSHC::Map::LogicHelpers::L_MOAT;
     using OpenSHC::Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005111D0
-    BOOLEnum TileMapState::findNearestFriendlyMoatTileForDigging(int playerID, int unitID, int number)
+    BOOLEnum TileMapState::findNearestFriendlyMoatTileForDigging(int playerID, int unitID, MoatStageInt stage)
     {
         int best = 1000;
         int bestMoatID = -1;
@@ -26,21 +29,19 @@ namespace Map {
         int const area
             = this->PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[unitY].addXgetTile + unitX];
         for (int moatID = 0; moatID < this->currentMoatCount; moatID++) {
-            // digging works on own moat, filling in works on anyone else's
-            if (number == 1) {
+            if (stage == MS_PLANNED) {
                 if (DAT_GameState::instance.mapAndTime.playerTeams[this->moats[moatID].owner]
                     == DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
-                    // the moat belongs to the digger's team
                 } else {
                     continue;
                 }
-            } else if (number == 2) {
+            } else if (stage == MS_DUG) {
                 if (DAT_GameState::instance.mapAndTime.playerTeams[this->moats[moatID].owner]
                     == DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
                     continue;
                 }
             }
-            if (this->moats[moatID].stage != number) {
+            if (this->moats[moatID].stage != stage) {
                 continue;
             }
             if (this->BuildingLayer[this->moats[moatID].tile] != 0 && this->moats[moatID].zeroOrTwo == 0) {
@@ -57,7 +58,7 @@ namespace Map {
                 && DAT_UnitsState::instance.units[this->UnitLayer[tile]].someUnitStat4 == 0) {
                 continue;
             }
-            if (number == 2
+            if (stage == MS_DUG
                 && !MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::findTileInSameAreaAndNoTooHeightDifference,
                     this)(area, tile, this->moats[moatID].y)) {
                 continue;
@@ -87,7 +88,6 @@ namespace Map {
             }
         }
 
-        // bug:fixme: when no moat qualifies (or there are none) the original indexes moats[-1] here
         if (bestMoatID != 0) {
             this->moats[bestMoatID].someCountDown += 20;
         }

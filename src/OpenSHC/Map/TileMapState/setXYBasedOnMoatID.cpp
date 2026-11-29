@@ -1,5 +1,7 @@
 #include "../TileMapState.func.hpp"
 
+#include "OpenSHC/Map/MapConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
@@ -9,8 +11,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x005003D0
     int TileMapState::setXYBasedOnMoatID(int moatID, int mode, uint x, uint y)
     {
-        bool const isOnMap
-            = x <= 399 && y <= 399 && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] != 0;
+        bool const isOnMap = x <= MC_MAP_XY_LIMIT_INCLUSIVE && y <= MC_MAP_XY_LIMIT_INCLUSIVE
+            && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
         if (!isOnMap) {
             return 0;
         }

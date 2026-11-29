@@ -2,17 +2,28 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/LandscapeState.func.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 
-// the original takes the larger of the building height and 16 with a max macro, which calls the getter twice
-#define MAX_OF(A, B) ((A) < (B) ? (B) : (A))
-
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::CD_EAST;
+    using OpenSHC::Map::Enums::CD_NORTH;
+    using OpenSHC::Map::Enums::CD_NORTHEAST;
+    using OpenSHC::Map::Enums::CD_NORTHWEST;
+    using OpenSHC::Map::Enums::CD_SOUTH;
+    using OpenSHC::Map::Enums::CD_SOUTHEAST;
+    using OpenSHC::Map::Enums::CD_SOUTHWEST;
+    using OpenSHC::Map::Enums::CD_WEST;
+    using OpenSHC::Map::Enums::MO_EAST;
+    using OpenSHC::Map::Enums::MO_NORTH;
+    using OpenSHC::Map::Enums::MO_SOUTH;
+    using OpenSHC::Map::Enums::MO_WEST;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
@@ -38,31 +49,30 @@ namespace Map {
             return;
         }
 
-        // the light comes from one corner of the screen, so the rays turn with the map
         switch (this->mapOrientation) {
-        case 0:
-            diagonal = 5;
-            opposite = 1;
-            along = 4;
-            across = 6;
+        case MO_NORTH:
+            diagonal = CD_SOUTHWEST;
+            opposite = CD_NORTHEAST;
+            along = CD_SOUTH;
+            across = CD_WEST;
             break;
-        case 2:
-            diagonal = 7;
-            opposite = 3;
-            along = 6;
-            across = 0;
+        case MO_EAST:
+            diagonal = CD_NORTHWEST;
+            opposite = CD_SOUTHEAST;
+            along = CD_WEST;
+            across = CD_NORTH;
             break;
-        case 4:
-            diagonal = 1;
-            opposite = 5;
-            along = 0;
-            across = 2;
+        case MO_SOUTH:
+            diagonal = CD_NORTHEAST;
+            opposite = CD_SOUTHWEST;
+            along = CD_NORTH;
+            across = CD_EAST;
             break;
-        case 6:
-            diagonal = 3;
-            opposite = 7;
-            along = 2;
-            across = 4;
+        case MO_WEST:
+            diagonal = CD_SOUTHEAST;
+            opposite = CD_NORTHWEST;
+            along = CD_EAST;
+            across = CD_SOUTH;
         }
 
         int ownHeight = this->HeightLayer[tile];
@@ -78,7 +88,6 @@ namespace Map {
             shade = stage;
         }
 
-        // first ray: along the light's diagonal, shading hardest close to the tile
         int rayTile = tile;
         for (int i = 0; i < 5; i++) {
             rayTile += this->directionTranslationMatrix[rayY][diagonal];
@@ -92,10 +101,10 @@ namespace Map {
                         &DAT_BuildingsState::instance)(building)
                     == 0) {
                     high = this->HeightLayer[rayTile]
-                        + MAX_OF(MACRO_CALL_MEMBER(
-                                     OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                     &DAT_BuildingsState::instance)(building),
-                            16);
+                        + max(16,
+                            MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                                &DAT_BuildingsState::instance)(building));
                 }
             } else {
                 high = this->HeightLayer[rayTile];
@@ -129,7 +138,6 @@ namespace Map {
             }
         }
 
-        // second ray: one cardinal step off the diagonal
         int alongTile = this->directionTranslationMatrix[y][along] + tile;
         int alongY = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[along].int_.yOffset + y;
         for (int reach = 4; reach > -1; reach--) {
@@ -142,10 +150,10 @@ namespace Map {
                         &DAT_BuildingsState::instance)(building)
                     == 0) {
                     high = this->HeightLayer[alongTile]
-                        + MAX_OF(MACRO_CALL_MEMBER(
-                                     OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                     &DAT_BuildingsState::instance)(building),
-                            16);
+                        + max(16,
+                            MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                                &DAT_BuildingsState::instance)(building));
                 }
             } else {
                 high = this->HeightLayer[alongTile];
@@ -177,7 +185,6 @@ namespace Map {
             alongY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
         }
 
-        // third ray: the same, one cardinal step the other way
         int acrossTile = this->directionTranslationMatrix[y][across] + tile;
         int acrossY = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[across].int_.yOffset + y;
         for (int reach = 4; reach > -1; reach--) {
@@ -190,10 +197,10 @@ namespace Map {
                         &DAT_BuildingsState::instance)(building)
                     == 0) {
                     high = this->HeightLayer[acrossTile]
-                        + MAX_OF(MACRO_CALL_MEMBER(
-                                     OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                     &DAT_BuildingsState::instance)(building),
-                            16);
+                        + max(16,
+                            MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                                &DAT_BuildingsState::instance)(building));
                 }
             } else {
                 high = this->HeightLayer[acrossTile];
@@ -230,7 +237,6 @@ namespace Map {
             shade = sum < 7 ? sum : 7;
         }
         if (shade == 2) {
-            // nothing casts onto the tile, so shade it by the slope it sits on
             int diagonalTile = this->directionTranslationMatrix[y][diagonal] + tile;
             if ((this->LogicLayer[diagonalTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 high = ownHeight;
@@ -241,10 +247,10 @@ namespace Map {
                             &DAT_BuildingsState::instance)(building)
                         == 0) {
                         high = this->HeightLayer[diagonalTile]
-                            + MAX_OF(MACRO_CALL_MEMBER(
-                                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                         &DAT_BuildingsState::instance)(building),
-                                16);
+                            + max(16,
+                                MACRO_CALL_MEMBER(
+                                    OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                                    &DAT_BuildingsState::instance)(building));
                     }
                 } else {
                     high = this->HeightLayer[diagonalTile];

@@ -1,4 +1,3 @@
-// disable deprecation warnings for strcpy
 #pragma warning(disable : 4996)
 
 #include "../TileMapState.func.hpp"
@@ -63,7 +62,6 @@ namespace Map {
             DAT_GameSynchronyState::instance.isHost = TRUE;
             char* name = MACRO_CALL_MEMBER(
                 OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0);
-            // the human player's name goes into slot 1
             strcpy(DAT_GameSynchronyState::instance.DAT_PlayerNames[1], name);
             MACRO_CALL_MEMBER(OpenSHC::AI::AIVState_Func::syncAIPlayerNamesAndBuildIntervals, DAT_AIVState::ptr)();
             DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
@@ -106,7 +104,6 @@ namespace Map {
         this->forceUpdateMacroLayerFlag = 1;
         this->field_0x55487c = 500;
 
-        // every subsystem gets a chance to migrate what it loaded from an older map format
         MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::upgradeTribeArrayLayoutForMapVersion,
             DAT_TribesState::ptr)((PackagedFileMagicNum)FilePackagerObj::instance.versionNumOfCurrentFileTypeUnk,
             (PackagedFileMagicNum)FilePackagerObj::instance.packagerMapVersionNumUnk);
@@ -161,8 +158,8 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageLayerForAllBuildings,
             DAT_BuildingsState::ptr)();
 
-        for (int grid = 0; grid < 40; grid++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateWildlifeGrid, DAT_WildlifeState::ptr)(grid);
+        for (int row = 0; row < countof(DAT_WildlifeState::instance.grid); row++) {
+            MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateWildlifeGrid, DAT_WildlifeState::ptr)(row);
         }
         MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateWildlife, DAT_WildlifeState::ptr)();
         MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateSection1034Info, DAT_WildlifeState::ptr)();

@@ -19,12 +19,11 @@ namespace Map {
     {
         int const radius = type / 2;
         int index = 0;
-        // x and y become the corner of the square the offset table is measured from
         x -= radius;
         y -= radius;
-        for (int xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius * 60 + index].x; xOffset != -1;
-            xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius * 60 + index].x) {
-            int const yOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius * 60 + index].y;
+        for (int xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].x; xOffset != -1;
+            xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].x) {
+            int const yOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].y;
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[yOffset + y].addXgetTile + xOffset + x;
             if ((this->LogicLayer[tile] & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) == 0
                 && (index & 1) == 0) {

@@ -2,6 +2,10 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/Enums/OrganismLayerConstants.hpp"
+#include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
+#include "OpenSHC/Map/Rocks/Enums/RockType.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -12,12 +16,21 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::CD_EAST;
+    using OpenSHC::Map::Enums::CD_NORTH;
+    using OpenSHC::Map::Enums::CD_SOUTH;
+    using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+    using OpenSHC::Map::Enums::CD_WEST;
+    using OpenSHC::Map::Enums::OLC_ROCK_ID_OFFSET;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
     using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
     using OpenSHC::Map::LogicHelpers::L_ROCKY;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
+    using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
+    using OpenSHC::Map::Rocks::Enums::RT_3X3_A;
+    using OpenSHC::Map::Rocks::Enums::RT_4X4_A;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FFBA0
     int TileMapState::getTotalHeightAt(int tile, int playerID)
@@ -29,7 +42,7 @@ namespace Map {
             int const buildingID = this->BuildingLayer[tile];
             extra = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                 DAT_BuildingsState::ptr)(buildingID);
-            for (int i = 0; i < 8; i++) {
+            for (int i = 0; i < CD_UPPER_LIMIT; i++) {
                 if (this->BuildingLayer[DAT_TileMapState::instance.directionTranslationMatrix[DAT_ViewportRenderState::
                                                 instance.tileTranslationMatrix_YComponent[tile]][i]
                         + tile]
@@ -65,7 +78,7 @@ namespace Map {
                     DAT_BuildingsState::ptr)(buildingID);
                 if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
                     != OpenSHC::Map::Buildings::BT_MANORHOUSE) {
-                    for (int i = 0; i < 8; i++) {
+                    for (int i = 0; i < CD_UPPER_LIMIT; i++) {
                         if (this->BuildingLayer[DAT_TileMapState::instance
                                                     .directionTranslationMatrix[DAT_ViewportRenderState::instance
                                                             .tileTranslationMatrix_YComponent[tile]][i]
@@ -91,29 +104,28 @@ namespace Map {
                 exposed = FALSE;
             }
         } else if ((logic & L_ROCKY) != 0 && (logic & L_WALL_OR_GATEHOUSE) == 0) {
-            // rock ids are biased by 2000
             int organism = this->OrganismLayer[tile];
-            if (organism >= 2000) {
-                organism -= 2000;
-                if (DAT_LandscapeState::instance.rocks[organism].type >= 13) {
+            if (organism >= OLC_ROCK_ID_OFFSET) {
+                organism -= OLC_ROCK_ID_OFFSET;
+                if (DAT_LandscapeState::instance.rocks[organism].type >= RT_4X4_A) {
                     extra = 70;
-                } else if (DAT_LandscapeState::instance.rocks[organism].type >= 9) {
+                } else if (DAT_LandscapeState::instance.rocks[organism].type >= RT_3X3_A) {
                     extra = 50;
                 }
             }
-            if (playerID != 0 && (this->WallOwnerLayer[tile] & 7) + 1 != playerID) {
+            if (playerID != 0 && (this->WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 != playerID) {
                 exposed = FALSE;
             }
         } else if ((logic & L_CRENEL_VARIATIONUnk) != 0) {
             extra = 20;
             exposed = TRUE;
-            if (playerID != 0 && (this->WallOwnerLayer[tile] & 7) + 1 != playerID) {
+            if (playerID != 0 && (this->WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 != playerID) {
                 exposed = FALSE;
             }
         } else if ((logic & L_CRENEL) != 0) {
             extra = 10;
             exposed = TRUE;
-            if (playerID != 0 && (this->WallOwnerLayer[tile] & 7) + 1 != playerID) {
+            if (playerID != 0 && (this->WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 != playerID) {
                 exposed = FALSE;
             }
         } else if (this->BuildingLayer[tile] != 0) {
@@ -123,15 +135,14 @@ namespace Map {
                     == OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
                 || DAT_BuildingsState::instance.buildings[buildingID].buildingType
                     == OpenSHC::Map::Buildings::BT_GATEHOUSESMALL) {
-                // a gatehouse only counts as cover while both of its span tiles are still standing
                 int first;
                 int second;
                 if (DAT_BuildingsState::instance.buildings[buildingID].buildingVariation == 80) {
-                    first = 2;
-                    second = 6;
+                    first = CD_EAST;
+                    second = CD_WEST;
                 } else {
-                    first = 0;
-                    second = 4;
+                    first = CD_NORTH;
+                    second = CD_SOUTH;
                 }
                 int const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
                 if (this->BuildingLayer[DAT_TileMapState::instance.directionTranslationMatrix[tileY][first] + tile]

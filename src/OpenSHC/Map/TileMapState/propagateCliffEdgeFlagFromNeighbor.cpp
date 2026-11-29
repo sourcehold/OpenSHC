@@ -1,5 +1,7 @@
 #include "../TileMapState.func.hpp"
 
+#include "OpenSHC/Map/MapConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
@@ -25,10 +27,11 @@ namespace Map {
             offset.y = DAT_TerrainDefinedData::instance.field_0x372c[index].y;
             uint const neighbourY = offset.y + y;
             uint const neighbourX = offset.x + x;
-            if (neighbourX > 399 || neighbourY > 399) {
+            if (neighbourX > MC_MAP_XY_LIMIT_INCLUSIVE || neighbourY > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 continue;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[neighbourY * 400 + neighbourX] == 0) {
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[neighbourY * MC_MAP_XY_LIMIT + neighbourX]
+                == 0) {
                 continue;
             }
             int const neighbour

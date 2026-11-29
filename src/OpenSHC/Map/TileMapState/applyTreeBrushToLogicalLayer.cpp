@@ -18,7 +18,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_TREE_VARIATION;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00508DD0
-    void TileMapState::applyTreeBrushToLogicalLayer(int treeID, int noVariation)
+    void TileMapState::applyTreeBrushToLogicalLayer(int treeID, BOOLEnum noVariation)
     {
         int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[MACRO_CALL_MEMBER(
             OpenSHC::Map::LandscapeState_Func::getValueFrom0UpTo3ForTreeTypeAndTreeStage, DAT_LandscapeState::ptr)(
@@ -38,7 +38,7 @@ namespace Map {
             if ((this->LogicLayer[tile] & (L_SEA | L_MARSH | L_MOAT)) != 0) {
                 continue;
             }
-            if (noVariation != 0) {
+            if (noVariation) {
                 this->LogicLayer[tile] &= ~L_TREE_VARIATION;
             } else {
                 this->LogicLayer[tile] |= L_TREE_VARIATION;

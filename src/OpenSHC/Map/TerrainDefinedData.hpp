@@ -84,9 +84,10 @@ namespace Map {
         int field_0x21ec[4][25]; // 0x000021EC length: 400
         int DrawbridgeOrientationMapping[4][25]; // 0x0000237C length: 400
         int DrawbridgeTileMoatProperty[26]; // 0x0000250C length: 104
-        int orientationRelativeBuildingTileOffset2[60]; // 0x00002574 length: 240
-        int orientationRelativeBuildingTileOffset1[64]; // 0x00002664 length: 256
-        XYPair field_0x2764[501]; // 0x00002764 length: 4008
+        int orientationRelativeBuildingTileOffset2[15][4]; // 0x00002574 length: 240
+        int orientationRelativeBuildingTileOffset1[16][4]; // 0x00002664 length: 256
+        XYPair field_0x2764[8][60]; // 0x00002764 length: 3840
+        XYPair field_0x3664[21]; // 0x00003664 length: 168
         int field_0x370c[8]; // 0x0000370C length: 32
         XYPair field_0x372c[8]; // 0x0000372C length: 64
         XYPair field_0x376c[4]; // 0x0000376C length: 32

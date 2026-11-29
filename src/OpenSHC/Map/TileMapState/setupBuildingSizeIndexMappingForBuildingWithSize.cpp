@@ -14,12 +14,12 @@ namespace Map {
         int const tileCount = buildingSize * buildingSize;
         int const maxCoord = buildingSize - 1;
         MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            4056, 0, DAT_BuildingSizeIndexMapping::instance + buildingSize);
+            sizeof(DAT_BuildingSizeIndexMapping::instance[buildingSize]), 0,
+            DAT_BuildingSizeIndexMapping::instance + buildingSize);
         if (buildingSize <= 1) {
             return;
         }
 
-        // pass 0: the unrotated footprint, in reading order
         for (int y = 0; y < buildingSize; y++) {
             for (int x = 0; x < buildingSize; x++) {
                 DAT_BuildingSizeIndexMapping::instance[buildingSize][y * buildingSize + x].x = x;
@@ -27,7 +27,6 @@ namespace Map {
             }
         }
 
-        // passes 1 to 4: the same tiles walked diagonally, one pass per rotation
         int const last = tileCount - 1;
         int x = 0;
         int y = 0;

@@ -22,7 +22,7 @@ namespace Map {
                 if (DAT_BuildingsState::instance.buildings[building].owner != newOwner) {
                     continue;
                 }
-            } else if ((this->WallOwnerLayer[tile] & 7) + 1 != playerID) {
+            } else if ((this->WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 != playerID) {
                 continue;
             }
             this->WallOwnerLayer[tile] = (this->WallOwnerLayer[tile] & ~WO_OWNER_MASK) | (newOwner - 1);
