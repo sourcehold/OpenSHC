@@ -14,12 +14,12 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00519850
-        void TroopValueState::initializeAttackZoneSearch(int param_1)
+        void TroopValueState::initializeAttackZoneSearch(int attackID)
         {
             DAT_TroopValueState::instance.attackInfo.biggestZone = 0;
             int const tile
                 = DAT_GameState::instance.mapAndTime
-                      .signpostEntryData[DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[param_1]]
+                      .signpostEntryData[DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[attackID]]
                       .tile;
             DAT_TroopValueState::instance.attackInfo.startZone = DAT_TileMapState::instance.AIZoneLayer[tile];
             DAT_TroopValueState::instance.attackInfo.startCon = DAT_TileMapState::instance.PathConnectionLayer[tile];

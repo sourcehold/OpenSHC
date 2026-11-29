@@ -17,7 +17,7 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BE60
-        void TroopValueState::registerSpottedEnemyTile(int param_1)
+        void TroopValueState::registerSpottedEnemyTile(int enemyTile)
         {
             if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
                 || 0 < DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -25,7 +25,7 @@ namespace Map {
                         .id) {
                 return;
             }
-            int const unitID = DAT_TileMapState::instance.UnitLayer[param_1];
+            int const unitID = DAT_TileMapState::instance.UnitLayer[enemyTile];
             if (unitID <= 0
                 || DAT_GameSynchronyState::instance
                         .currentPlayerFullIDArray[DAT_UnitsState::instance.units[unitID].owner]
@@ -33,14 +33,14 @@ namespace Map {
                 || DAT_UnitsState::instance.units[unitID].isSelectable_OR_matchTime == 0) {
                 return;
             }
-            int const entityID = DAT_TileMapState::instance.EntityLayer[param_1];
+            int const entityID = DAT_TileMapState::instance.EntityLayer[enemyTile];
             if (entityID && DAT_EntityState::instance.entityArray[entityID].entityType == Map::Entities::ET_FIRE) {
                 return;
             }
             int freeSlot = -1;
             for (int slot = 0; slot < countof(DAT_TroopValueState::instance.attackInfo.spottedEnemyTiles); ++slot) {
                 int const tile = DAT_TroopValueState::instance.attackInfo.spottedEnemyTiles[slot].tile;
-                if (tile == param_1) {
+                if (tile == enemyTile) {
                     return;
                 }
                 if (!tile && freeSlot == -1) {
@@ -48,7 +48,7 @@ namespace Map {
                 }
             }
             if (-1 < freeSlot) {
-                DAT_TroopValueState::instance.attackInfo.spottedEnemyTiles[freeSlot].tile = param_1;
+                DAT_TroopValueState::instance.attackInfo.spottedEnemyTiles[freeSlot].tile = enemyTile;
                 DAT_TroopValueState::instance.attackInfo.spottedEnemyTiles[freeSlot].value = 100;
             }
         }

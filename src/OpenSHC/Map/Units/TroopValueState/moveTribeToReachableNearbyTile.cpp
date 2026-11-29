@@ -17,9 +17,9 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D1C0
-        void TroopValueState::moveTribeToReachableNearbyTile(int param_1)
+        void TroopValueState::moveTribeToReachableNearbyTile(int tribeID)
         {
-            int const unitID = DAT_TribesState::instance.tribes[param_1].selectionTargetUnitID;
+            int const unitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
             MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(
                 1);
             int tile = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::pathfindingRelated49ff20,
@@ -38,7 +38,7 @@ namespace Map {
             MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(
                 0);
             if (0 < tile) {
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(param_1,
+                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(tribeID,
                     tile
                         - DAT_ViewportRenderState::instance
                             .translationMatrix[DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile]]

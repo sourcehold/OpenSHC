@@ -11,15 +11,15 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051A8A0
-        int TroopValueState::findNearestDiggableMoatPoint(int param_1)
+        int TroopValueState::findNearestDiggableMoatPoint(int unitID)
         {
             int const moatTile = MACRO_CALL_MEMBER(Map::TileMapState_Func::findNearestFriendlyMoatTileForDigging,
-                DAT_TileMapState::ptr)(DAT_UnitsState::instance.units[param_1].owner, param_1, 2);
+                DAT_TileMapState::ptr)(DAT_UnitsState::instance.units[unitID].owner, unitID, 2);
             if (moatTile <= -1) {
                 return 0;
             }
             int const result = MACRO_CALL_MEMBER(Map::TileMapState_Func::setXYBasedOnMoatID, DAT_TileMapState::ptr)(
-                moatTile, 2, DAT_UnitsState::instance.units[param_1].x, DAT_UnitsState::instance.units[param_1].y);
+                moatTile, 2, DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y);
             if (result <= 0) {
                 return 0;
             }

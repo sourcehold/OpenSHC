@@ -19,7 +19,7 @@ namespace Map {
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00519790
-        void TroopValueState::setRallyPointForLaddermenTribe(int param_1)
+        void TroopValueState::setRallyPointForLaddermenTribe(int laddermenTribeID)
         {
             int laddermenTribeCount = 0;
             for (int tribeID = 1; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
@@ -28,15 +28,16 @@ namespace Map {
                             DAT_TribesState::instance.tribes[tribeID].owner)
                         && DAT_TribesState::instance.tribes[tribeID].tribeType == AI::Tribes::AITT_LADDERMEN) {
                         ++laddermenTribeCount;
-                        if (laddermenTribeCount == DAT_TribesState::instance.tribes[param_1].someCounter1 + 1) {
+                        if (laddermenTribeCount
+                            == DAT_TribesState::instance.tribes[laddermenTribeID].someCounter1 + 1) {
                             int const _unitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
                             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::computeNextRallyPointDestination,
                                 DAT_PathFindingState::ptr)(-1, (int)(DAT_UnitsState::instance.units[_unitID].x),
                                 (int)(DAT_UnitsState::instance.units[_unitID].y));
                             short const _rallyPointY = (short)DAT_PathFindingState::instance.ALG_ResultY;
-                            DAT_TribesState::instance.tribes[param_1].rallyPointArray[0][0]
+                            DAT_TribesState::instance.tribes[laddermenTribeID].rallyPointArray[0][0]
                                 = (short)DAT_PathFindingState::instance.ALG_ResultX;
-                            DAT_TribesState::instance.tribes[param_1].rallyPointArray[0][1] = _rallyPointY;
+                            DAT_TribesState::instance.tribes[laddermenTribeID].rallyPointArray[0][1] = _rallyPointY;
                             return;
                         }
                     }

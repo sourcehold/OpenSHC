@@ -15,9 +15,9 @@ namespace Map {
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x005182A0
-        BOOLEnum TroopValueState::searchTribeWithProperties(int param_1)
+        BOOLEnum TroopValueState::searchTribeWithProperties(int attackID)
         {
-            if (DAT_TroopValueState::instance.attackInfo.nof_tribes[param_1] == 0) {
+            if (DAT_TroopValueState::instance.attackInfo.nof_tribes[attackID] == 0) {
                 return FALSE;
             }
             int owner = 0;
@@ -31,15 +31,15 @@ namespace Map {
                 }
             }
             if (!owner) {
-                DAT_TroopValueState::instance.attackInfo.nof_tribes[param_1] = 0;
-                DAT_TroopValueState::instance.attackInfo.unknownByteArray02[param_1] = 0;
+                DAT_TroopValueState::instance.attackInfo.nof_tribes[attackID] = 0;
+                DAT_TroopValueState::instance.attackInfo.unknownByteArray02[attackID] = 0;
                 return FALSE;
             }
-            DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[param_1] = owner;
+            DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackID] = owner;
             DAT_TroopValueState::instance.attackInfo.attacker
-                = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[param_1];
-            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[param_1] = 10000;
-            DAT_TroopValueState::instance.attackInfo.value3Array01[param_1] = Map::Enums::AWS_ASSIGNING_TARGETS;
+                = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackID];
+            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID] = 10000;
+            DAT_TroopValueState::instance.attackInfo.value3Array01[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
             DAT_TroopValueState::instance.attackInfo.value10 = 10;
             return TRUE;
         }

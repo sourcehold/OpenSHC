@@ -25,7 +25,7 @@ namespace Map {
                 for (; direction < 4; ++direction) {
                     if (!(DAT_TileMapState::instance.AIInfoLayer[tile
                               + DAT_TileMapState::instance.directionTranslationMatrix[y][direction * 2]]
-                            & 15)) {
+                            & 0xf)) {
                         MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::recomputeALGPathFindingTileMapUnk,
                             DAT_PathFindingState::ptr)(15,
                             DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction * 2]
