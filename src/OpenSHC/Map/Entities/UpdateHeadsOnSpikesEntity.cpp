@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Entities.func.hpp"
+#include "../Entities.func.hpp"
+
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"

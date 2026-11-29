@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Entities.func.hpp"
+#include "../Entities.func.hpp"
+
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"

@@ -1,5 +1,6 @@
+#include "../Entities.func.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/Map/Entities.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
