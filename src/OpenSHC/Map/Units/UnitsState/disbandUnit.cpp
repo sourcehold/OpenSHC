@@ -17,11 +17,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Game::GameMode2;
-        using OpenSHC::Map::Units::UnitLogicState;
         using OpenSHC::Map::Units::UnitType;
-        using OpenSHC::Map::Units::States::UnitState;
-        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0052EDC0
         void UnitsState::disbandUnit(int unitID)
@@ -47,8 +43,7 @@ namespace Map {
                 return;
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::playerHasACampground, DAT_GameState::ptr)(
-                    this->units[unitID].owner)
-                != FALSE) {
+                    this->units[unitID].owner)) {
                 this->units[unitID].disappearFadeAlphaCountdown = 0;
                 this->units[unitID].state_2 = 0;
                 this->units[unitID].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;

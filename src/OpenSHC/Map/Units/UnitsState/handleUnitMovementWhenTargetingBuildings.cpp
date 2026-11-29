@@ -1,5 +1,6 @@
 #include "../UnitsState.func.hpp"
 
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -9,8 +10,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
-
         // FUNCTION: STRONGHOLDCRUSADER 0x0054C4F0
         int UnitsState::handleUnitMovementWhenTargetingBuildings(int unitID)
         {
@@ -19,7 +18,8 @@ namespace Map {
             if (_targetedBuildingTile == 0) {
                 return 0;
             }
-            if ((DAT_TileMapState::instance.LogicLayer[_targetedBuildingTile] & 0x100U) != 0) {
+            if ((DAT_TileMapState::instance.LogicLayer[_targetedBuildingTile] & LogicHelpers::L_WALL_OR_GATEHOUSE)
+                != 0) {
                 _directionStep = 2;
             }
             uint _buildingTile = 0;
@@ -35,16 +35,16 @@ namespace Map {
             if (_directionOfBuilding >= 8) {
                 return 0;
             }
-            uint _isDefensiveStructure = DAT_TileMapState::instance.LogicLayer[_buildingTile] & 0x100;
+            uint _isDefensiveStructure
+                = DAT_TileMapState::instance.LogicLayer[_buildingTile] & LogicHelpers::L_WALL_OR_GATEHOUSE;
             if (_isDefensiveStructure != 0) {
-            } else if ((DAT_TileMapState::instance.LogicLayer[_buildingTile] & 0x40000000U) != 0) {
+            } else if ((DAT_TileMapState::instance.LogicLayer[_buildingTile] & LogicHelpers::L_MOAT) != 0) {
             } else if (DAT_TileMapState::instance.BuildingLayer[_buildingTile] != 0) {
             } else {
                 return -1;
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::ifAnyUnitOnSameTileIsLadder, this)(
-                    this->units[unitID].tile)
-                != FALSE) {
+                    this->units[unitID].tile)) {
                 if (_isDefensiveStructure != 0) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationNearTargetedBuilding,
                         DAT_UnitsState::ptr)(unitID, 0);

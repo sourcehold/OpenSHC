@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -22,7 +23,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Commands::GameCommandType;
         using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -40,18 +40,18 @@ namespace Map {
                 = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getMajoritySelectedUnitType,
                     DAT_TribesState::ptr)(tribeID, (int*)0);
             dword _areaAtDestination
-                = (short)DAT_TileMapState::instance
+                = DAT_TileMapState::instance
                       .PathConnectionLayer[DAT_ViewportRenderState::instance.viewportState.cursorTile];
             uint _blockedAtDestination
                 = DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance.viewportState.cursorTile]
-                & 0x10000100;
+                & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE);
             BOOLEnum _canReachDestination = FALSE;
             int _combatUnitID
                 = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::selectionContainsCombatUnit, this)(1);
-            dword _areaAtUnit = (short)DAT_TileMapState::instance
-                                    .PathConnectionLayer[DAT_UnitsState::instance.units[_combatUnitID].tile];
+            dword _areaAtUnit
+                = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[_combatUnitID].tile];
             if ((DAT_TileMapState::instance.LogicLayer[DAT_UnitsState::instance.units[_combatUnitID].tile]
-                    & 0x40000000U)
+                    & LogicHelpers::L_MOAT)
                 != 0) {
                 return;
             }
@@ -103,8 +103,7 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::playUnitSelectionSound, DAT_TribesState::ptr)(
                     tribeID);
                 if (MACRO_CALL_MEMBER(
-                        OpenSHC::Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
-                    != FALSE) {
+                        OpenSHC::Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()) {
                     return;
                 }
                 if (DAT_UnitsState::instance.units[_combatUnitID].unitType == OpenSHC::Map::Units::UT_E_ENGINEER

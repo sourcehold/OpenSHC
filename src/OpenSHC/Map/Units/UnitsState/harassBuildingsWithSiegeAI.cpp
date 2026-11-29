@@ -4,6 +4,9 @@
 #include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
@@ -22,29 +25,23 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Game::GameMode;
-        using OpenSHC::Map::Units::UnitInstructionType;
-        using OpenSHC::Map::Units::UnitType;
-        using OpenSHC::Map::Units::Pathfinding::DestinationNeededEnum;
-        using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0053D030
         BOOLEnum UnitsState::harassBuildingsWithSiegeAI(int unitID)
         {
             int _playerID = this->units[unitID].owner;
-            int _siegeKind = 0;
+            int _siegeKind = OpenSHC::Map::Entities::ET_UNKNOWN;
             int _searchRange = 200;
             BOOLEnum _isFireBallista = FALSE;
             switch (this->units[unitID].unitType) {
             case OpenSHC::Map::Units::UT_S_CATAPULT:
-                _siegeKind = 2;
+                _siegeKind = OpenSHC::Map::Entities::ET_CATAPULT;
                 _searchRange = 80;
                 if (this->units[unitID].stoneAmmunition <= 0) {
                     if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer,
-                               DAT_GameSynchronyState::ptr)(_playerID)
-                            != FALSE) {
+                            DAT_GameSynchronyState::ptr)(_playerID)) {
                         MACRO_CALL(OpenSHC::Synchrony::Actions_Func::TryAcquireAmmunitionOrPlanToBuyStone)(
                             _playerID, unitID);
                     }
@@ -52,12 +49,11 @@ namespace Map {
                 }
                 break;
             case OpenSHC::Map::Units::UT_S_TREBUCHET:
-                _siegeKind = 3;
+                _siegeKind = OpenSHC::Map::Entities::ET_TREBUCHET;
                 if (this->units[unitID].stoneAmmunition <= 0) {
                     if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer,
-                               DAT_GameSynchronyState::ptr)(_playerID)
-                            != FALSE) {
+                            DAT_GameSynchronyState::ptr)(_playerID)) {
                         MACRO_CALL(OpenSHC::Synchrony::Actions_Func::TryAcquireAmmunitionOrPlanToBuyStone)(
                             _playerID, unitID);
                     }
@@ -66,10 +62,10 @@ namespace Map {
                 break;
             case OpenSHC::Map::Units::UT_S_MANGONEL:
             case OpenSHC::Map::Units::UT_S_BALLISTA:
-                _siegeKind = 4;
+                _siegeKind = OpenSHC::Map::Entities::ET_MANGONEL;
                 break;
             case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                _siegeKind = 37;
+                _siegeKind = OpenSHC::Map::Entities::ET_FIREBALLISTA;
                 _isFireBallista = TRUE;
             }
             uint _defaultHeightAtTarget = 0;
@@ -91,14 +87,10 @@ namespace Map {
                               * 8)
                         / 2;
                     _shootAtMicroX = _halfBuildingSize
-                        + (short)DAT_BuildingsState::instance
-                                .buildings[this->units[unitID].targetID_OR_targetBuildingID]
-                                .x
+                        + DAT_BuildingsState::instance.buildings[this->units[unitID].targetID_OR_targetBuildingID].x
                             * 8;
                     _shootAtMicroY = _halfBuildingSize
-                        + (short)DAT_BuildingsState::instance
-                                .buildings[this->units[unitID].targetID_OR_targetBuildingID]
-                                .y
+                        + DAT_BuildingsState::instance.buildings[this->units[unitID].targetID_OR_targetBuildingID].y
                             * 8;
                     _shootAtZ = DAT_BuildingsState::instance.buildings[this->units[unitID].targetID_OR_targetBuildingID]
                                     .terrainHeightUnk;
@@ -107,11 +99,15 @@ namespace Map {
                     return FALSE;
                 }
             } else if (this->units[unitID].field_0x3bc > 0
-                && (DAT_TileMapState::instance.LogicLayer[this->units[unitID].field_0x3bc] & 0x100U) != 0
-                && (int)(_heightAtTarget - _defaultHeightAtTarget) > 30 && _siegeKind != 37
+                && (DAT_TileMapState::instance.LogicLayer[this->units[unitID].field_0x3bc]
+                       & LogicHelpers::L_WALL_OR_GATEHOUSE)
+                    != 0
+                && (int)(_heightAtTarget - _defaultHeightAtTarget) > 30
+                && _siegeKind != OpenSHC::Map::Entities::ET_FIREBALLISTA
                 && DAT_GameState::instance.mapAndTime.playerTeams[_playerID]
                     != DAT_GameState::instance.mapAndTime
-                        .playerTeams[(DAT_TileMapState::instance.WallOwnerLayer[this->units[unitID].field_0x3bc] & 7)
+                        .playerTeams[(DAT_TileMapState::instance.WallOwnerLayer[this->units[unitID].field_0x3bc]
+                                         & LogicHelpers::WO_OWNER_MASK)
                             + 1]) {
                 _shootAtZ = (int)(_heightAtTarget - _defaultHeightAtTarget) / 2 + _defaultHeightAtTarget;
                 _shootAtMicroY = DAT_ViewportRenderState::instance
@@ -133,34 +129,32 @@ namespace Map {
                     _maxTargetDistance = 200;
                 }
                 int _searchFlags;
-                if (_siegeKind == 37) {
+                if (_siegeKind == OpenSHC::Map::Entities::ET_FIREBALLISTA) {
                     _searchFlags = 52;
+                } else if (_siegeKind == OpenSHC::Map::Entities::ET_TREBUCHET) {
+                    _searchFlags = 83;
                 } else {
-                    _searchFlags = _siegeKind == 3 ? 83 : 73;
+                    _searchFlags = 73;
                 }
                 int _attackFacingDirection = this->units[unitID].attackFacingDirection;
                 if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-                    /* fixme: a per-player table (stride 0x177bc) inside attackInfo that the header does not describe
-                     * yet */
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::findBestAttackTargetTileWithHeightAndOwner,
                         DAT_PathFindingState::ptr)(_searchFlags, this->units[unitID].x, this->units[unitID].y,
-                        (uint)(ushort)this->units[unitID].facingDirection + _attackFacingDirection & 7, _searchRange,
+                        this->units[unitID].facingDirection + _attackFacingDirection & 7, _searchRange,
                         _attackFacingDirection, this->units[unitID].siegeTargetPlayerID,
-                        *(int*)((int)DAT_TroopValueState::instance.attackInfo.scaleValuesArray + _playerID * 0x177bc
-                            - 28)
-                            + 15,
+                        DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].someMinimumDistance + 15,
                         _isFireBallista);
                 } else {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::findBestAttackTargetTileWithHeightAndOwner,
                         DAT_PathFindingState::ptr)(_searchFlags, this->units[unitID].x, this->units[unitID].y,
-                        (uint)(ushort)this->units[unitID].facingDirection + _attackFacingDirection & 7, _searchRange,
+                        this->units[unitID].facingDirection + _attackFacingDirection & 7, _searchRange,
                         _attackFacingDirection, this->units[unitID].siegeTargetPlayerID, _maxTargetDistance,
                         _isFireBallista);
                 }
                 if (DAT_PathFindingState::instance.ALG_TargetTile == 0) {
-                    this->units[unitID].attackFacingDirection = this->units[unitID].attackFacingDirection + 1;
+                    ++this->units[unitID].attackFacingDirection;
                     if (this->units[unitID].attackFacingDirection >= 16
                         && (this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_CATAPULT
                             || this->units[unitID].unitType == OpenSHC::Map::Units::UT_S_FBALLISTA)
@@ -173,16 +167,14 @@ namespace Map {
                             = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;
                     }
                 } else {
-                    this->units[unitID].facingDirection
-                        = this->units[unitID].facingDirection + (short)this->units[unitID].attackFacingDirection;
+                    this->units[unitID].facingDirection += this->units[unitID].attackFacingDirection;
                     this->units[unitID].attackFacingDirection = 0;
-                    this->units[unitID].facingDirection = this->units[unitID].facingDirection & 7;
+                    this->units[unitID].facingDirection &= 7;
                     this->units[unitID].shootTargetedUnit = 0;
                     this->units[unitID].facingDirectionMapOrientationCorrected
-                        = this->units[unitID].facingDirection - (short)DAT_TileMapState::instance.mapOrientation;
+                        = this->units[unitID].facingDirection - DAT_TileMapState::instance.mapOrientation;
                     if (this->units[unitID].facingDirectionMapOrientationCorrected < 0) {
-                        this->units[unitID].facingDirectionMapOrientationCorrected
-                            = this->units[unitID].facingDirectionMapOrientationCorrected + 8;
+                        this->units[unitID].facingDirectionMapOrientationCorrected += 8;
                     }
                 }
                 _shootAtMicroX = DAT_PathFindingState::instance.ALG_TargetX * 8;

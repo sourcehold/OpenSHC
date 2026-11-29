@@ -15,15 +15,14 @@ namespace Map {
                 return;
             }
             if (DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow < 100) {
-                DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow
-                    = DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow + 1;
+                ++DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow;
                 if (DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow >= 50) {
                     DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow = 0;
                 }
                 return;
             }
             DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow = 0;
-            for (int tile = 0; tile < 0x13a10; ++tile) {
+            for (int tile = 0; tile < countof(DAT_TileMapState::instance.UnitLayer); ++tile) {
                 int unitID = DAT_TileMapState::instance.UnitLayer[tile];
                 /* the window was reset to 0 above; comparing against it keeps the signed jl/jge pair */
                 if (unitID < DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow

@@ -1,6 +1,8 @@
 #include "../UnitsState.func.hpp"
 
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
+#include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
@@ -15,18 +17,19 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Map::Units::UnitLogicState;
-        using OpenSHC::Map::Units::UnitType;
-
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F7E0
         void UnitsState::calculateUnitMovementSpeed(int unitID)
         {
-            this->units[unitID].field_0x440 = this->units[unitID].field_0x440 + 1;
+            ++this->units[unitID].field_0x440;
             int _tile = this->units[unitID].tile;
             int _buildingID = DAT_TileMapState::instance.BuildingLayer[_tile];
             uint _logicFlags = DAT_TileMapState::instance.LogicLayer[_tile];
             if (this->units[unitID].unknownCountdown_0x402 == 0) {
-                if (_buildingID != 0 || (_logicFlags & 0x10000500) != 0) {
+                if (_buildingID != 0
+                    || (_logicFlags
+                           & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_BUILDING
+                               | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
+                        != 0) {
                     if ((this->units[unitID].field_0x440 + unitID & 3) != 0) {
                         return;
                     }
@@ -36,17 +39,17 @@ namespace Map {
             }
             this->units[unitID].isMatchingSpeed = false;
             int _organismID = DAT_TileMapState::instance.OrganismLayer[_tile];
-            uint _isOnRoad = _logicFlags & 0x800000;
-            uint _isInMoat = _logicFlags & 0x20000000;
-            uint _isFord = _logicFlags & 0x200000;
+            uint _isOnRoad = _logicFlags & LogicHelpers::L_CLIMBABLE;
+            uint _isInMoat = _logicFlags & LogicHelpers::L_MARSH;
+            uint _isFord = _logicFlags & LogicHelpers::L_FORD;
             int _tileHeight = DAT_TileMapState::instance.HeightLayer[_tile];
-            if (_organismID != 0 && _organismID < 2000) {
+            if (_organismID != 0 && _organismID < countof(DAT_LandscapeState::instance.trees)) {
                 DAT_LandscapeState::instance.trees[_organismID].state = 3;
             }
             if (_isInMoat != 0 && (DAT_TileMapState::instance.MacroLayer[_tile] & 0x3f) == 1) {
                 _isInMoat = 0;
             }
-            if ((DAT_TileMapState::instance.LogicLayer[_tile] & 0x40000000) != 0) {
+            if ((DAT_TileMapState::instance.LogicLayer[_tile] & LogicHelpers::L_MOAT) != 0) {
                 _isInMoat = 1;
             }
             if (_isOnRoad != 0) {
@@ -117,39 +120,41 @@ namespace Map {
             }
             if (_isInMoat != 0) {
                 if ((char)this->units[unitID].negativeHeight < 24) {
-                    this->units[unitID].negativeHeight = this->units[unitID].negativeHeight + 4;
+                    this->units[unitID].negativeHeight += 4;
                 }
                 if ((char)this->units[unitID].negativeHeight < 5) {
-                    this->units[unitID].calculatedMovementSpeed = this->units[unitID].calculatedMovementSpeed + 3;
+                    this->units[unitID].calculatedMovementSpeed += 3;
                 } else if ((char)this->units[unitID].negativeHeight < 10) {
-                    this->units[unitID].calculatedMovementSpeed = this->units[unitID].calculatedMovementSpeed + 4;
+                    this->units[unitID].calculatedMovementSpeed += 4;
                 } else {
-                    this->units[unitID].calculatedMovementSpeed = this->units[unitID].calculatedMovementSpeed + 6;
+                    this->units[unitID].calculatedMovementSpeed += 6;
                 }
             } else if (_isFord != 0) {
                 if ((char)this->units[unitID].negativeHeight < 16) {
-                    this->units[unitID].negativeHeight = this->units[unitID].negativeHeight + 4;
+                    this->units[unitID].negativeHeight += 4;
                 }
-                this->units[unitID].calculatedMovementSpeed = this->units[unitID].calculatedMovementSpeed + 2;
+                this->units[unitID].calculatedMovementSpeed += 2;
             } else if (this->units[unitID].negativeHeight != 0) {
-                this->units[unitID].negativeHeight = this->units[unitID].negativeHeight - 8;
+                this->units[unitID].negativeHeight -= 8;
                 if ((char)this->units[unitID].negativeHeight < 0) {
                     this->units[unitID].negativeHeight = 0;
                 }
-                this->units[unitID].calculatedMovementSpeed = this->units[unitID].calculatedMovementSpeed + 3;
+                this->units[unitID].calculatedMovementSpeed += 3;
             }
             this->units[unitID].field_0x3ff = 0;
-            if ((DAT_TileMapState::instance.LogicLayer[_tile] & 8) != 0) {
+            if ((DAT_TileMapState::instance.LogicLayer[_tile] & LogicHelpers::L_PLAIN2_AND_PITCH) != 0) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::registerSpottedEnemyTile,
                     DAT_TroopValueState::ptr)(_tile);
             }
             if (_buildingID == 0) {
                 return;
             }
-            if (DAT_BuildingsState::instance.buildings[_buildingID].buildingType < 41) {
+            if (DAT_BuildingsState::instance.buildings[_buildingID].buildingType
+                < OpenSHC::Map::Buildings::BT_STONEKEEP) {
                 return;
             }
-            if (DAT_BuildingsState::instance.buildings[_buildingID].buildingType > 44) {
+            if (DAT_BuildingsState::instance.buildings[_buildingID].buildingType
+                > OpenSHC::Map::Buildings::BT_KEEPFIVE) {
                 return;
             }
             int _owner = this->units[unitID].owner;
@@ -169,8 +174,7 @@ namespace Map {
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[_owner] != -1) {
                 return;
             }
-            DAT_TroopValueState::instance.attackInfo.enemyUnitsInsideCastleCount
-                = DAT_TroopValueState::instance.attackInfo.enemyUnitsInsideCastleCount + 1;
+            ++DAT_TroopValueState::instance.attackInfo.enemyUnitsInsideCastleCount;
         }
 
     }

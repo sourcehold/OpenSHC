@@ -14,8 +14,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Map::Units::UnitLogicState;
-        using OpenSHC::Map::Units::UnitType;
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00539DF0
@@ -41,7 +39,7 @@ namespace Map {
                 case OpenSHC::Map::Units::UT_MOTHER:
                     if (this->units[unitID].firstNameIndex >= 52 && _womenCount < 100) {
                         _womenIDs[_womenCount] = unitID;
-                        _womenCount = _womenCount + 1;
+                        ++_womenCount;
                     }
                     break;
                 case OpenSHC::Map::Units::UT_WOODCUTTER:
@@ -70,7 +68,7 @@ namespace Map {
                 case OpenSHC::Map::Units::UT_JESTER:
                     if (this->units[unitID].firstNameIndex < 51 && _menCount < 100) {
                         _menIDs[_menCount] = unitID;
-                        _menCount = _menCount + 1;
+                        ++_menCount;
                     }
                 }
             }

@@ -1,5 +1,6 @@
 #include "../UnitsState.func.hpp"
 
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -15,35 +16,51 @@ namespace Map {
         {
             /* the original is written out per direction rather than looped */
             int _neighbourTile = DAT_TileMapState::instance.directionTranslationMatrix[y][0] + tile;
-            if ((DAT_TileMapState::instance.LogicLayer[_neighbourTile] & 0x4a5015b1U) == 0
+            if ((DAT_TileMapState::instance.LogicLayer[_neighbourTile]
+                    & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
+                        | LogicHelpers::L_ROCKY | LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_BUILDING
+                        | LogicHelpers::L_TREE | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                        | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
+                    == 0
                 && DAT_TileMapState::instance.UnitLayer[_neighbourTile] != 0
                 && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::ifAnyUnitOnSameTileIsLadder, this)(
-                       _neighbourTile)
-                    != FALSE) {
+                    _neighbourTile)) {
                 return TRUE;
             }
             _neighbourTile = DAT_TileMapState::instance.directionTranslationMatrix[y][2] + tile;
-            if ((DAT_TileMapState::instance.LogicLayer[_neighbourTile] & 0x4a5015b1U) == 0
+            if ((DAT_TileMapState::instance.LogicLayer[_neighbourTile]
+                    & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
+                        | LogicHelpers::L_ROCKY | LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_BUILDING
+                        | LogicHelpers::L_TREE | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                        | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
+                    == 0
                 && DAT_TileMapState::instance.UnitLayer[_neighbourTile] != 0
                 && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::ifAnyUnitOnSameTileIsLadder, this)(
-                       _neighbourTile)
-                    != FALSE) {
+                    _neighbourTile)) {
                 return TRUE;
             }
             _neighbourTile = DAT_TileMapState::instance.directionTranslationMatrix[y][4] + tile;
-            if ((DAT_TileMapState::instance.LogicLayer[_neighbourTile] & 0x4a5015b1U) == 0
+            if ((DAT_TileMapState::instance.LogicLayer[_neighbourTile]
+                    & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
+                        | LogicHelpers::L_ROCKY | LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_BUILDING
+                        | LogicHelpers::L_TREE | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                        | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
+                    == 0
                 && DAT_TileMapState::instance.UnitLayer[_neighbourTile] != 0
                 && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::ifAnyUnitOnSameTileIsLadder, this)(
-                       _neighbourTile)
-                    != FALSE) {
+                    _neighbourTile)) {
                 return TRUE;
             }
             _neighbourTile = DAT_TileMapState::instance.directionTranslationMatrix[y][6] + tile;
-            if ((DAT_TileMapState::instance.LogicLayer[_neighbourTile] & 0x4a5015b1U) == 0
+            if ((DAT_TileMapState::instance.LogicLayer[_neighbourTile]
+                    & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
+                        | LogicHelpers::L_ROCKY | LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_BUILDING
+                        | LogicHelpers::L_TREE | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                        | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
+                    == 0
                 && DAT_TileMapState::instance.UnitLayer[_neighbourTile] != 0
                 && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::ifAnyUnitOnSameTileIsLadder, this)(
-                       _neighbourTile)
-                    != FALSE) {
+                    _neighbourTile)) {
                 return TRUE;
             }
             return FALSE;

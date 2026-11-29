@@ -17,7 +17,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Game::GameMode;
         using OpenSHC::Map::Units::UnitInstructionType;
         using OpenSHC::Map::Units::UnitLogicState;
         using OpenSHC::Map::Units::UnitType;
@@ -28,7 +27,7 @@ namespace Map {
         {
             /* Loop until we find free slot. */
             int _unitID = 1;
-            for (; _unitID < 2500; ++_unitID) {
+            for (; _unitID < countof(this->units); ++_unitID) {
                 if (this->units[_unitID].logicalState == OpenSHC::Map::Units::ULS_INVISIBLE) {
                     break;
                 }
@@ -41,13 +40,13 @@ namespace Map {
             }
             this->units[_unitID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
             dword _time = DAT_GameCore::instance.mapTimeInTicks;
-            DAT_GameCore::instance.uniqueGameObjectTracker = DAT_GameCore::instance.uniqueGameObjectTracker + 1;
+            ++DAT_GameCore::instance.uniqueGameObjectTracker;
             this->units[_unitID].logicalState = (UnitLogicState)1;
             this->units[_unitID].owner = playerID;
             this->units[_unitID].terrainOrClimbHeight = terrainHeight;
-            this->units[_unitID].microXPosition = (short)microXPosition + 4;
+            this->units[_unitID].microXPosition = microXPosition + 4;
             this->units[_unitID].time = _time;
-            this->units[_unitID].microYPosition = (short)microYPosition + 4;
+            this->units[_unitID].microYPosition = microYPosition + 4;
             this->units[_unitID].calculatedOwnerPlayerIndex = (short)displayColor;
             this->units[_unitID].facingDirection = 0;
             this->units[_unitID].displayColorPlayerID = displayColor;
@@ -76,16 +75,18 @@ namespace Map {
             if (unitType == OpenSHC::Map::Units::UT_S_CATAPULT) {
                 if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
                     this->units[_unitID].stoneAmmunition = 20;
+                } else if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+                    this->units[_unitID].stoneAmmunition = 40;
                 } else {
-                    this->units[_unitID].stoneAmmunition
-                        = DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY ? 40 : 20;
+                    this->units[_unitID].stoneAmmunition = 20;
                 }
             } else if (unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
                 if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
                     this->units[_unitID].stoneAmmunition = 20;
+                } else if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+                    this->units[_unitID].stoneAmmunition = 40;
                 } else {
-                    this->units[_unitID].stoneAmmunition
-                        = DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY ? 40 : 20;
+                    this->units[_unitID].stoneAmmunition = 20;
                 }
             } else if (unitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
                 int const buildingID = DAT_TileMapState::instance.BuildingLayer[this->units[_unitID].tile];

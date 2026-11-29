@@ -14,8 +14,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Map::Units::UnitType;
-        using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00533630
@@ -37,9 +35,8 @@ namespace Map {
                     if (this->units[_enemyUnitID].state.generic != OpenSHC::Map::Units::States::US_STATE_3Unk) {
                         continue;
                     }
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isUsableClimbWithinArea,
-                            DAT_PathFindingState::ptr)(_areaOfUnit, this->units[_enemyUnitID].wallDataID)
-                        == FALSE) {
+                    if (!MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isUsableClimbWithinArea,
+                            DAT_PathFindingState::ptr)(_areaOfUnit, this->units[_enemyUnitID].wallDataID)) {
                         continue;
                     }
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findPositionForGivenClimbArea,
@@ -62,7 +59,7 @@ namespace Map {
                         _distanceX = _distanceY;
                     }
                     if (this->units[_enemyUnitID].targetShootRelated != 0) {
-                        _distanceX = _distanceX + 10;
+                        _distanceX += 10;
                     }
                     if (_distanceX < _minDistance) {
                         this->climbX2 = DAT_PathFindingState::instance.climbX;

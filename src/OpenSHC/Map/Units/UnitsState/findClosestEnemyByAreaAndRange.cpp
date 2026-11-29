@@ -1,6 +1,7 @@
 #include "../UnitsState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
@@ -13,20 +14,17 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Map::Units::UnitLogicState;
-        using OpenSHC::Map::Units::States::UnitState;
-
         // FUNCTION: STRONGHOLDCRUSADER 0x00537C10
         int UnitsState::findClosestEnemyByAreaAndRange(int range, uint x, uint y, int playerID)
         {
             int _bestScore = 10000;
             int _bestUnitID = 0;
-            if (x > 399) {
-            } else if (y > 399) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+            if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            } else if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             } else {
                 dword _areaOfOrigin
-                    = (short)DAT_TileMapState::instance
+                    = DAT_TileMapState::instance
                           .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
                 this->unusedUnitIDArrayIndex = 0;
                 for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {
@@ -59,7 +57,7 @@ namespace Map {
                     if (DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile] != _areaOfOrigin) {
                         continue;
                     }
-                    _distance = _distance + this->units[unitID].huntedBy * 3;
+                    _distance += this->units[unitID].huntedBy * 3;
                     if (_distance < _bestScore) {
                         _bestScore = _distance;
                         _bestUnitID = unitID;

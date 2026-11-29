@@ -259,7 +259,7 @@ src/OpenSHC/Map/Units/UnitsState/updateUnitFadeAndVisibilityNearStructures.cpp
 src/OpenSHC/Map/Units/UnitsState/updateUnits.cpp
 src/OpenSHC/Map/Buildings/UpdateBadBuildingGibbet.cpp
 src/OpenSHC/Map/Buildings/UpdateBadBuildingStretchingRack.cpp
-src/OpenSHC/Map/Units/UnitsState/ComputeDamageFearFactorBonus.cpp
+src/OpenSHC/Map/Units/UnitsState/computeDamageFearFactorBonus.cpp
 src/OpenSHC/Map/Units/UnitsState/Constructor_UnitsState.cpp
 src/OpenSHC/Map/Units/UnitsState/adjustUnitMapOrientationRelatedPositionBasedOnMapOrientationCorrectedFacingDirection.cpp
 src/OpenSHC/Map/Units/UnitsState/applyDragBoxSelectionByPriority.cpp

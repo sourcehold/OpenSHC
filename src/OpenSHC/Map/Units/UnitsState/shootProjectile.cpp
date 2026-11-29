@@ -13,7 +13,6 @@ namespace Map {
     namespace Units {
 
         using OpenSHC::Map::Entities::EntityType;
-        using OpenSHC::Map::Units::UnitType;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00532700
         void UnitsState::shootProjectile(

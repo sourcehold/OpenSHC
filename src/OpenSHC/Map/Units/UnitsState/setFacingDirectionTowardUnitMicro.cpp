@@ -28,9 +28,9 @@ namespace Map {
             if (_unitType != OpenSHC::Map::Units::UT_E_KNIGHT) {
                 return;
             }
-            this->units[unitID].orientation = this->units[unitID].orientation - 1;
+            --this->units[unitID].orientation;
             if (this->units[unitID].orientation < 0) {
-                this->units[unitID].orientation = this->units[unitID].orientation + 8;
+                this->units[unitID].orientation += 8;
             }
         }
 

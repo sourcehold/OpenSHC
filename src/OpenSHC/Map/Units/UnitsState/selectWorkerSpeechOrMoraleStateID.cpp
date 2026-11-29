@@ -17,9 +17,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Game::GameMode2;
-        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
-
         // FUNCTION: STRONGHOLDCRUSADER 0x0053DDD0
         int UnitsState::selectWorkerSpeechOrMoraleStateID(int unitID)
         {
@@ -48,7 +45,7 @@ namespace Map {
             }
             int _worstPopularityReason = -1;
             int _worstPopularityValue = 0;
-            for (int i = 0; i < 32; ++i) {
+            for (int i = 0; i < countof(DAT_GameState::instance.mapAndTime.scenarioEventTimers); ++i) {
                 if (i < 5) {
                     continue;
                 }
@@ -66,7 +63,7 @@ namespace Map {
             }
             if (_worstPopularityReason != -1) {
                 if (DAT_UnitPropertiesDefinedData::instance.field_0x1225c == _worstPopularityReason) {
-                    DAT_00ee1034::instance = DAT_00ee1034::instance + 1;
+                    ++DAT_00ee1034::instance;
                     if ((int)DAT_00ee1034::instance >= 2) {
                         DAT_GameState::instance.mapAndTime.scenarioEventTimers[_worstPopularityReason] = 0;
                     }
@@ -115,7 +112,7 @@ namespace Map {
             } else {
                 _candidateSpeechID = _rngMod4 + 98;
                 int _startWeight = 80;
-                DAT_00ee1030::instance = DAT_00ee1030::instance + 1;
+                ++DAT_00ee1030::instance;
                 if ((int)DAT_00ee1030::instance > 2) {
                     _startWeight = (4 - DAT_00ee1030::instance) * 20;
                     if (_startWeight < 20) {
@@ -144,8 +141,8 @@ namespace Map {
                 _candidateSpeechID = _rngMod4 + 68;
             }
             if (_weight != 0) {
-                _weight = _weight + DAT_UnitPropertiesDefinedData::instance.field_0x12260;
-                _candidateCount = _candidateCount + 1;
+                _weight += DAT_UnitPropertiesDefinedData::instance.field_0x12260;
+                ++_candidateCount;
                 if (_bestSpeechID == -1 || _weight > _bestWeight) {
                     _bestSpeechID = _candidateSpeechID;
                     _bestWeight = _weight;
@@ -176,8 +173,8 @@ namespace Map {
                     _weight = 20;
                 }
                 if (_weight != 0) {
-                    _candidateCount = _candidateCount + 1;
-                    _weight = _weight + DAT_UnitPropertiesDefinedData::instance.field_0x12264;
+                    ++_candidateCount;
+                    _weight += DAT_UnitPropertiesDefinedData::instance.field_0x12264;
                     if (_bestSpeechID == -1 || _weight > _bestWeight) {
                         _bestSpeechID = _candidateSpeechID;
                         _bestWeight = _weight;
@@ -189,7 +186,7 @@ namespace Map {
                       .fearFactorProductivityUnk;
             _weight = 0;
             if (_productivity < 100) {
-                _candidateCount = _candidateCount + 1;
+                ++_candidateCount;
                 if (_productivity < 60) {
                     _weight = 25;
                     _candidateSpeechID = _rngMod4 + 18;
@@ -208,7 +205,7 @@ namespace Map {
                 }
             }
             if (_productivity > 100) {
-                _candidateCount = _candidateCount + 1;
+                ++_candidateCount;
                 if (this->units[unitID].productivityDiv100 == 0
                     || MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::isWorkerAtProductionIdleState, this)(
                            unitID)

@@ -20,11 +20,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Game::GameMode;
-        using OpenSHC::Map::Units::UnitLogicState;
-        using OpenSHC::Map::Units::UnitType;
-        using OpenSHC::Map::Units::States::UnitState;
-
         // FUNCTION: STRONGHOLDCRUSADER 0x00549C70
         void UnitsState::processMeleeInitiation(int unitID)
 
@@ -39,9 +34,11 @@ namespace Map {
                 int _distanceThreshold;
                 if (this->units[unitID].stateBasedSpeed > 0) {
                     _distanceThreshold = 270;
-                } else {
+                } else if (this->units[unitID].isSelectable_OR_matchTime != 0) {
                     /* 50 or 150 depending on selectable */
-                    _distanceThreshold = this->units[unitID].isSelectable_OR_matchTime != 0 ? 150 : 50;
+                    _distanceThreshold = 150;
+                } else {
+                    _distanceThreshold = 50;
                 }
                 if (this->units[unitID].closestEnemyMicroDistance <= _distanceThreshold
                     || this->units[unitID].attackedUnitID != 0
@@ -237,45 +234,45 @@ namespace Map {
                         }
                     }
                     if ((DAT_TileMapState::instance.field_0x554a48 != 0) || (_hasEnemyOnOwnTile)) {
-                        for (int i = 0; i < 24; ++i) {
+                        for (int i = 0; i < countof(_adjacentTiles); ++i) {
                             _adjacentTiles[i] = 0;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 1) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 0)) != 0) {
                             _adjacentTiles[0] = DAT_TileMapState::instance
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][7]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 2) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 1)) != 0) {
                             _adjacentTiles[1] = DAT_TileMapState::instance
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][6]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 4) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 2)) != 0) {
                             _adjacentTiles[2] = DAT_TileMapState::instance
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][5]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 8) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 3)) != 0) {
                             _adjacentTiles[3] = DAT_TileMapState::instance
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x10) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 4)) != 0) {
                             _adjacentTiles[4] = DAT_TileMapState::instance
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][3]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x20) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 5)) != 0) {
                             _adjacentTiles[5] = DAT_TileMapState::instance
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][2]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x40) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 6)) != 0) {
                             _adjacentTiles[6] = DAT_TileMapState::instance
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][1]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x80) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 7)) != 0) {
                             _adjacentTiles[7] = DAT_TileMapState::instance
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][0]
                                 + this->units[unitID].tile;
@@ -322,7 +319,7 @@ namespace Map {
                             + this->units[unitID].tile);
                         /* the row above is reached through negative columns of this row, as the original addresses it
                          */
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x100) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 8)) != 0) {
                             _adjacentTiles[8]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][-1]
@@ -330,7 +327,7 @@ namespace Map {
                                 + DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][0];
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x200) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 9)) != 0) {
                             _adjacentTiles[9]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][-2]
@@ -340,7 +337,7 @@ namespace Map {
                                 + DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][0];
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x400) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 10)) != 0) {
                             _adjacentTiles[10]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][6]
@@ -348,13 +345,13 @@ namespace Map {
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][7]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x800) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 11)) != 0) {
                             _adjacentTiles[11] = this->units[unitID].tile
                                 + DAT_TileMapState::instance
                                         .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][6]
                                     * 2;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x1000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 12)) != 0) {
                             _adjacentTiles[12]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][5]
@@ -362,7 +359,7 @@ namespace Map {
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][6]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x2000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 13)) != 0) {
                             _adjacentTiles[13]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY + 1][6]
@@ -372,7 +369,7 @@ namespace Map {
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x4000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 14)) != 0) {
                             _adjacentTiles[14]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY + 1][5]
@@ -380,7 +377,7 @@ namespace Map {
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x8000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 15)) != 0) {
                             _adjacentTiles[15]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY + 1][4]
@@ -388,7 +385,7 @@ namespace Map {
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x10000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 16)) != 0) {
                             _adjacentTiles[16]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY + 1][3]
@@ -396,7 +393,7 @@ namespace Map {
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x20000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 17)) != 0) {
                             _adjacentTiles[17]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY + 1][2]
@@ -406,7 +403,7 @@ namespace Map {
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][4]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x40000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 18)) != 0) {
                             _adjacentTiles[18]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][2]
@@ -414,13 +411,13 @@ namespace Map {
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][3]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x80000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 19)) != 0) {
                             _adjacentTiles[19] = this->units[unitID].tile
                                 + DAT_TileMapState::instance
                                         .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][2]
                                     * 2;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x100000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 20)) != 0) {
                             _adjacentTiles[20]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][1]
@@ -428,7 +425,7 @@ namespace Map {
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][2]
                                 + this->units[unitID].tile;
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x200000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 21)) != 0) {
                             _adjacentTiles[21]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][-7]
@@ -438,7 +435,7 @@ namespace Map {
                                 + DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][0];
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x400000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 22)) != 0) {
                             _adjacentTiles[22]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][-7]
@@ -446,7 +443,7 @@ namespace Map {
                                 + DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][0];
                         }
-                        if ((DAT_TileMapState::instance.field_0x554a48 & 0x800000) != 0) {
+                        if ((DAT_TileMapState::instance.field_0x554a48 & (1 << 23)) != 0) {
                             _adjacentTiles[23]
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY - 1][0]
@@ -454,7 +451,7 @@ namespace Map {
                                 + DAT_TileMapState::instance
                                       .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY][0];
                         }
-                        int _keepsTarget = 0;
+                        BOOLEnum _keepsTarget = FALSE;
                         if (this->units[unitID].attackedUnitID != 0) {
                             _otherUnitID = this->units[unitID].attackedUnitID;
                             if (this->units[_otherUnitID].uid == this->units[unitID].field_0x340
@@ -484,7 +481,7 @@ namespace Map {
                                     if (_otherUnitID
                                         == MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getEnemyUnitIDNearby,
                                             this)(unitID, _candidateTile, _totalHeight)) {
-                                        _keepsTarget = 1;
+                                        _keepsTarget = TRUE;
                                         break;
                                     }
                                 }

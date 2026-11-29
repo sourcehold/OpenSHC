@@ -15,10 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::DE::SHCDE::eSFX;
-        using OpenSHC::Map::Units::UnitLogicState;
-        using OpenSHC::Map::Units::UnitType;
-        using OpenSHC::Map::Units::States::UnitState;
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00532460
@@ -42,7 +38,7 @@ namespace Map {
                 damage = 100;
             }
             if (halfTheDamage != 0) {
-                damage = damage / 2;
+                damage /= 2;
             }
             if (playerID != 0 && playerID != this->units[unitID].owner) {
                 this->units[unitID].lastEncounteredEnemyPlayerID = playerID;

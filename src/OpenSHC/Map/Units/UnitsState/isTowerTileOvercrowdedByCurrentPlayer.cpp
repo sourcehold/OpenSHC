@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::Map::Buildings::BuildingTypeShort;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -49,7 +48,7 @@ namespace Map {
                         MACRO_CALL_MEMBER(
                             OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, DAT_TileMapState::ptr)(
                             _constructionTile, DAT_BuildingsState::instance.buildings[_buildingID].widthOrHeight);
-                        for (int _otherUnitID = (short)DAT_TileMapState::instance
+                        for (int _otherUnitID = DAT_TileMapState::instance
                                  .UnitLayer[DAT_ViewportRenderState::instance
                                                 .translationMatrix[DAT_TileMapState::instance.buildingY + _buildingY]
                                                 .addXgetTile
@@ -58,22 +57,22 @@ namespace Map {
                             _otherUnitID = DAT_UnitsState::instance.units[_otherUnitID].nextUnitOnTheSameTile) {
                             if (DAT_UnitsState::instance.units[_otherUnitID].owner
                                 == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                                tile = tile + 1;
+                                ++tile;
                             }
                         }
-                        _constructionTile++;
+                        ++_constructionTile;
                     } while (_constructionTile < DAT_TileMapState::instance.constructionTileCount);
                     if (tile >= _tileCapacity / 2) {
                         if (tile >= _tileCapacity) {
                             return TRUE;
                         }
-                        _tileCapacity = _tileCapacity - tile;
+                        _tileCapacity -= tile;
                         int _selectedUnitCount = 0;
-                        for (int i = 0; i <= 26; ++i) {
+                        for (int i = 0; i <= countof(this->selectionUnitType) - 1; ++i) {
                             if (i != Selection::USE_E_KNIGHTS && i != Selection::USE_E_LADDERMEN
                                 && i != Selection::USE_E_BATTERING_RAMS && i != Selection::USE_E_TREBUCHETS
                                 && i != Selection::USE_E_CATAPULTS && i != Selection::USE_E_SIEGETOWERS) {
-                                _selectedUnitCount = _selectedUnitCount + this->selectionUnitType[i];
+                                _selectedUnitCount += this->selectionUnitType[i];
                             }
                         }
                         return _selectedUnitCount > _tileCapacity * 2;

@@ -42,37 +42,25 @@ namespace Map {
                         = this->units[targetID].buildingHeight + this->units[targetID].terrainOrClimbHeight;
                     short _targetFacing = this->units[targetID].facingDirection;
                     if (_targetFacing == 0) {
-                        this->units[shooterID].shootTargetMicroY
-                            = this->units[shooterID].shootTargetMicroY - _adjustment;
+                        this->units[shooterID].shootTargetMicroY -= _adjustment;
                     } else if (_targetFacing == 1) {
-                        this->units[shooterID].shootTargetMicroY
-                            = this->units[shooterID].shootTargetMicroY - _adjustment;
-                        this->units[shooterID].shootTargetMicroX
-                            = this->units[shooterID].shootTargetMicroX + _adjustment;
+                        this->units[shooterID].shootTargetMicroY -= _adjustment;
+                        this->units[shooterID].shootTargetMicroX += _adjustment;
                     } else if (_targetFacing == 2) {
-                        this->units[shooterID].shootTargetMicroX
-                            = this->units[shooterID].shootTargetMicroX + _adjustment;
+                        this->units[shooterID].shootTargetMicroX += _adjustment;
                     } else if (_targetFacing == 3) {
-                        this->units[shooterID].shootTargetMicroY
-                            = this->units[shooterID].shootTargetMicroY + _adjustment;
-                        this->units[shooterID].shootTargetMicroX
-                            = this->units[shooterID].shootTargetMicroX + _adjustment;
+                        this->units[shooterID].shootTargetMicroY += _adjustment;
+                        this->units[shooterID].shootTargetMicroX += _adjustment;
                     } else if (_targetFacing == 4) {
-                        this->units[shooterID].shootTargetMicroY
-                            = this->units[shooterID].shootTargetMicroY + _adjustment;
+                        this->units[shooterID].shootTargetMicroY += _adjustment;
                     } else if (_targetFacing == 5) {
-                        this->units[shooterID].shootTargetMicroY
-                            = this->units[shooterID].shootTargetMicroY + _adjustment;
-                        this->units[shooterID].shootTargetMicroX
-                            = this->units[shooterID].shootTargetMicroX - _adjustment;
+                        this->units[shooterID].shootTargetMicroY += _adjustment;
+                        this->units[shooterID].shootTargetMicroX -= _adjustment;
                     } else if (_targetFacing == 6) {
-                        this->units[shooterID].shootTargetMicroX
-                            = this->units[shooterID].shootTargetMicroX - _adjustment;
+                        this->units[shooterID].shootTargetMicroX -= _adjustment;
                     } else if (_targetFacing == 7) {
-                        this->units[shooterID].shootTargetMicroY
-                            = this->units[shooterID].shootTargetMicroY - _adjustment;
-                        this->units[shooterID].shootTargetMicroX
-                            = this->units[shooterID].shootTargetMicroX - _adjustment;
+                        this->units[shooterID].shootTargetMicroY -= _adjustment;
+                        this->units[shooterID].shootTargetMicroX -= _adjustment;
                     }
                 }
             }
@@ -108,18 +96,18 @@ namespace Map {
             } else {
                 _scatter = this->units[shooterID].shootTargetZ - this->units[shooterID].terrainOrClimbHeight;
                 if (_scatter > 75) {
-                    _scatter = _scatter + _scatter / 2;
+                    _scatter += _scatter / 2;
                 }
                 switch (this->units[shooterID].unitType) {
                 case OpenSHC::Map::Units::UT_S_CATAPULT:
                 case OpenSHC::Map::Units::UT_S_BALLISTA:
-                    _scatter = _scatter + 40;
+                    _scatter += 40;
                     break;
                 case OpenSHC::Map::Units::UT_S_TREBUCHET:
-                    _scatter = _scatter + 60;
+                    _scatter += 60;
                     break;
                 case OpenSHC::Map::Units::UT_S_MANGONEL:
-                    _scatter = _scatter + 70;
+                    _scatter += 70;
                     break;
                 case OpenSHC::Map::Units::UT_S_FBALLISTA:
                     _scatter = 0;
@@ -143,20 +131,18 @@ namespace Map {
                 return _unhandledTypeResult;
             }
             if ((_rng & 7) < 2) {
-                _scatter = _scatter / 4;
+                _scatter /= 4;
                 if (_scatter == 0) {
                     _scatter = 1;
                 }
                 int _horizontalRng = abs((_rng / 512) + this->units[shooterID].fixedRng);
-                this->units[shooterID].shootTargetMicroX = this->units[shooterID].shootTargetMicroX
-                    + ((short)(_horizontalRng % _scatter) - (short)(_scatter / 2));
+                this->units[shooterID].shootTargetMicroX += ((_horizontalRng % _scatter) - (_scatter / 2));
                 int _verticalRng = abs(_rng + _targetFixedRng);
-                this->units[shooterID].shootTargetMicroY = this->units[shooterID].shootTargetMicroY
-                    + ((short)(_verticalRng % _scatter) - (short)(_scatter / 2));
+                this->units[shooterID].shootTargetMicroY += ((_verticalRng % _scatter) - (_scatter / 2));
                 return _verticalRng / _scatter;
             }
             if ((_rng & 7) < 6) {
-                _scatter = _scatter / 6;
+                _scatter /= 6;
                 if (_scatter == 0) {
                     _scatter = 1;
                 }
@@ -172,13 +158,12 @@ namespace Map {
                 this->units[shooterID].shootTargetZ = _unhandledTypeResult;
                 return _unhandledTypeResult;
             }
-            _scatter = _scatter / 6;
+            _scatter /= 6;
             if (_scatter == 0) {
                 _scatter = 1;
             }
             int _heightRng = abs(_rng + _targetFixedRng);
-            this->units[shooterID].shootTargetZ
-                = this->units[shooterID].shootTargetZ + (short)(_heightRng % _scatter) + 40;
+            this->units[shooterID].shootTargetZ = this->units[shooterID].shootTargetZ + (_heightRng % _scatter) + 40;
             return _heightRng / _scatter;
         }
 

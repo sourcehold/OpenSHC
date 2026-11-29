@@ -10,8 +10,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00534030
         void UnitsState::updateMicroPosition(int unitID)
         {
-            uint _microPartX = (byte)this->units[unitID].microXPosition & 7;
-            uint _microPartY = (byte)this->units[unitID].microYPosition & 7;
+            uint _microPartX = this->units[unitID].microXPosition & 7;
+            uint _microPartY = this->units[unitID].microYPosition & 7;
             switch (DAT_TileMapState::instance.mapOrientation) {
             case 4:
                 _microPartX = (7 - _microPartX) * 2;
@@ -19,15 +19,15 @@ namespace Map {
                 break;
             case 2:
                 _microPartX = (7 - _microPartX) * 16;
-                _microPartY = _microPartY * 2;
+                _microPartY *= 2;
                 break;
             case 6:
                 _microPartY = (7 - _microPartY) * 2;
-                _microPartX = _microPartX * 16;
+                _microPartX *= 16;
                 break;
             case 0:
-                _microPartX = _microPartX * 2;
-                _microPartY = _microPartY * 16;
+                _microPartX *= 2;
+                _microPartY *= 16;
                 break;
             }
             this->units[unitID].orientationRelatedPositionX

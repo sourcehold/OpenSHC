@@ -6,6 +6,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/EntityTypeShort.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -26,12 +27,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::DE::SHCDE::eSFX;
-        using OpenSHC::Game::GameMode;
-        using OpenSHC::Map::Entities::EntityType;
         using OpenSHC::Map::Entities::EntityTypeShort;
-        using OpenSHC::Map::Units::UnitType;
-        using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00531920
@@ -76,7 +72,9 @@ namespace Map {
                   if the tile that the unit is on has some properties, don't bother either.
                  */
 
-                if ((DAT_TileMapState::instance.LogicLayer[_unitTile] & 0x10000100U) != 0) {
+                if ((DAT_TileMapState::instance.LogicLayer[_unitTile]
+                        & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
+                    != 0) {
                     return FALSE;
                 }
                 /*
@@ -129,7 +127,7 @@ namespace Map {
                     /* * 80 */
                     _cowDiseaseDamage = (_cowDiseaseDamage * 80) / 100;
                 }
-                this->units[unitID].health = this->units[unitID].health - _cowDiseaseDamage;
+                this->units[unitID].health -= _cowDiseaseDamage;
                 if (this->units[unitID].health <= 0) {
                     this->units[unitID].health = 0;
                     this->units[unitID].dying = 1;
@@ -239,7 +237,7 @@ namespace Map {
                     _damage = DAT_UnitPropertiesDefinedData::instance.ARROW_DAMAGE[_targetUnitType];
                     if (_targetUnitType == OpenSHC::Map::Units::UT_E_LADDER
                         && this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_STATE_3Unk) {
-                        _damage = _damage / 4;
+                        _damage /= 4;
                     }
                 } else if (_projectileType == OpenSHC::Map::Entities::ET_SLINGER) {
                     _damage = DAT_UnitPropertiesDefinedData::instance.STONE_DAMAGE[this->units[unitID].unitType];
@@ -249,10 +247,10 @@ namespace Map {
                 _damage = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::computeDamageFearFactorBonus, this)(
                     _damage, DAT_EntityState::instance.entityArray[entityID].owner);
                 if (_unitIsSiegeEngine) {
-                    _damage = _damage / 2;
+                    _damage /= 2;
                 }
                 if (this->units[unitID].isStalked == 0) {
-                    DAT_GameCore::instance.cowPoisonTrackerUnk = DAT_GameCore::instance.cowPoisonTrackerUnk + 50;
+                    DAT_GameCore::instance.cowPoisonTrackerUnk += 50;
                 }
             } else {
                 if (_projectileType == OpenSHC::Map::Entities::ET_COW_FLYING) {
@@ -319,7 +317,7 @@ namespace Map {
                     /* every other siege projectile: 50 against the lord, 30000 otherwise */
                     _damage = this->units[unitID].unitType == OpenSHC::Map::Units::UT_LORD ? 50 : 30000;
                 }
-                DAT_GameCore::instance.cowPoisonTrackerUnk = DAT_GameCore::instance.cowPoisonTrackerUnk + 50;
+                DAT_GameCore::instance.cowPoisonTrackerUnk += 50;
                 if (_damage > 20000) {
                     this->units[unitID].dying = 1;
                     if (_tribeID > 0) {
@@ -339,24 +337,23 @@ namespace Map {
                 /* shot down from above */
                 if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_E_ENGINEER
                     && this->units[unitID].resourceToDeposit != 0) {
-                    _damage = _damage / 20;
+                    _damage /= 20;
                 } else if (_projectileType == OpenSHC::Map::Entities::ET_BALLISTA) {
-                    _damage = _damage / 2;
+                    _damage /= 2;
                 } else {
-                    _damage = _damage / 3;
+                    _damage /= 3;
                 }
             }
-            this->units[unitID].health = this->units[unitID].health - _damage;
+            this->units[unitID].health -= _damage;
             if (this->units[unitID].health <= 0) {
                 this->units[unitID].health = 0;
             }
             if (_shooterID != 0) {
                 if (this->units[unitID].field_0xd0 < 1000) {
-                    this->units[unitID].field_0xd0 = this->units[unitID].field_0xd0 + 200;
+                    this->units[unitID].field_0xd0 += 200;
                 }
                 /* the tribe remembers the last ten units that shot at it */
-                DAT_TribesState::instance.tribes[_tribeID].someUnitArrayIndex
-                    = DAT_TribesState::instance.tribes[_tribeID].someUnitArrayIndex + 1;
+                ++DAT_TribesState::instance.tribes[_tribeID].someUnitArrayIndex;
                 DAT_TribesState::instance.tribes[_tribeID].countdown = 100;
                 if (DAT_TribesState::instance.tribes[_tribeID].someUnitArrayIndex >= 10) {
                     DAT_TribesState::instance.tribes[_tribeID].someUnitArrayIndex = 0;

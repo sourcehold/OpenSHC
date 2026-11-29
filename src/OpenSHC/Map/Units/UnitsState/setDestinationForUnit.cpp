@@ -2,6 +2,8 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -22,12 +24,13 @@ namespace Map {
             /* check by unit type */
             int _ableToClimbTowers
                 = DAT_UnitPropertiesDefinedData::instance.ABLE_TO_CLIMB_TOWERS[this->units[unitID].unitType];
-            if (x > 399 || y > 399 || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+            if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE
+                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
                 DAT_PathFindingState::instance.allAssassinsUnk = 0;
                 return FALSE;
             }
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::teleportUnitToUnitXAndY, this)(unitID);
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::unitIsInMoat, this)(unitID) != FALSE) {
+            if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::unitIsInMoat, this)(unitID)) {
                 DAT_PathFindingState::instance.climbIsIllegal = 1;
             }
             int _unitX = this->units[unitID].x;
@@ -52,17 +55,21 @@ namespace Map {
                 return TRUE;
             }
             dword _fromArea
-                = (short)DAT_TileMapState::instance.PathConnectionLayer
+                = DAT_TileMapState::instance.PathConnectionLayer
                       [DAT_ViewportRenderState::instance.translationMatrix[this->units[unitID].y].addXgetTile + _unitX];
             int _destinationTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
             dword _toArea = DAT_TileMapState::instance.PathConnectionLayer[_destinationTile];
-            if ((DAT_TileMapState::instance.LogicLayer[_destinationTile] & 0x30) != 0) {
+            if ((DAT_TileMapState::instance.LogicLayer[_destinationTile]
+                    & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
+                != 0) {
                 DAT_PathFindingState::instance.allAssassinsUnk = 0;
                 return FALSE;
             }
             this->units[unitID].field_0x2a8 = _toArea;
             if (_ableToClimbTowers == 0
-                && (DAT_TileMapState::instance.LogicLayer[_destinationTile] & 0x10000100U) != 0) {
+                && (DAT_TileMapState::instance.LogicLayer[_destinationTile]
+                       & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
+                    != 0) {
                 DAT_PathFindingState::instance.allAssassinsUnk = 0;
                 return FALSE;
             }

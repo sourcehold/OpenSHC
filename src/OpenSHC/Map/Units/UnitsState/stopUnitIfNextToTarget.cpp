@@ -1,5 +1,6 @@
 #include "../UnitsState.func.hpp"
 
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -54,7 +55,7 @@ namespace Map {
                     return 0;
                 }
             }
-            if ((DAT_TileMapState::instance.LogicLayer[_tile] & 0x100U) != 0) {
+            if ((DAT_TileMapState::instance.LogicLayer[_tile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
             } else if (DAT_TileMapState::instance.BuildingLayer[_tile] != 0) {
             } else {
                 return -1;

@@ -40,7 +40,7 @@ namespace Map {
             DAT_UnitsState::instance.units[unitID_1]
                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                 = DAT_UnitsState::instance.units[unitID_2].uid;
-            DAT_UnitsState::instance.units[unitID_2].huntedBy = DAT_UnitsState::instance.units[unitID_2].huntedBy + 1;
+            ++DAT_UnitsState::instance.units[unitID_2].huntedBy;
             DAT_UnitsState::instance.units[unitID_1].state.generic = OpenSHC::Map::Units::States::US_UNKNOWN_207;
             DAT_UnitsState::instance.units[unitID_1].destinationNeeded
                 = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_NEEDED;

@@ -20,11 +20,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Audio::SFX::SoundEffectID;
-        using OpenSHC::DE::SHCDE::eSFX;
-        using OpenSHC::Game::GameMode;
-        using OpenSHC::Map::Units::UnitType;
-        using OpenSHC::Map::Units::States::UnitState;
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00531220
@@ -47,7 +42,7 @@ namespace Map {
                 this->units[unit2ID].lastEncounteredEnemyUnitIDUnk = unitID;
             }
             /* decrement the health of unit 2 by damage */
-            this->units[unit2ID].health = this->units[unit2ID].health - _damage;
+            this->units[unit2ID].health -= _damage;
             if (this->units[unit2ID].health <= 0) {
                 this->units[unit2ID].health = 0;
             }

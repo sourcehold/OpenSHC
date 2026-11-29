@@ -21,9 +21,6 @@ namespace Map {
     namespace Units {
 
         using OpenSHC::Map::Units::UnitInstructionType;
-        using OpenSHC::Map::Units::UnitType;
-        using OpenSHC::Map::Units::Behavior::UnitStanceEnum;
-        using OpenSHC::Map::Units::States::UnitState;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0054A7B0
         dword UnitsState::findNearestEnemyAndHeadTowardsIt(int unitID)
@@ -99,7 +96,7 @@ namespace Map {
                         && this->units[unitID].state.generic != OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
                         if (this->units[unitID].attackAtTileX == this->units[unitID].x
                             && this->units[unitID].attackAtTileY == this->units[unitID].y) {
-                            this->units[unitID].targetingType = (UnitInstructionType)0;
+                            this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NONE;
                             break;
                         }
                         this->units[unitID].plannedDestinationY = this->units[unitID].attackAtTileY;
@@ -186,10 +183,9 @@ namespace Map {
                     != DAT_GameState::instance.mapAndTime.playerEnemenyUnitUIDShortList[_playerID][_enemyIndex]) {
                     continue;
                 }
-                _score = _score
-                    + DAT_UnitPropertiesDefinedData::instance
-                            .UnitVisionBonus[(this->units[unitID].fixedRng + _enemyUnitID) % 10]
-                        / _visionDivisor;
+                _score += DAT_UnitPropertiesDefinedData::instance
+                              .UnitVisionBonus[(this->units[unitID].fixedRng + _enemyUnitID) % 10]
+                    / _visionDivisor;
                 if (this->units[_enemyUnitID].state.generic == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
                     _score = (this->units[_enemyUnitID].attackedBy * 50 + _score) * 2;
                     if (this->units[_enemyUnitID].attackedBy > 2) {
@@ -197,7 +193,7 @@ namespace Map {
                     }
                 }
                 if (this->units[_enemyUnitID].huntedBy > 1) {
-                    _score = _score + this->units[_enemyUnitID].huntedBy * 50;
+                    _score += this->units[_enemyUnitID].huntedBy * 50;
                     if (this->units[_enemyUnitID].huntedBy >= 3
                         && this->units[unitID].movementType_OR_targetUnitID != _enemyUnitID) {
                         continue;
@@ -210,7 +206,7 @@ namespace Map {
                 }
                 switch (this->units[_enemyUnitID].unitType) {
                 case OpenSHC::Map::Units::UT_LORD:
-                    _score = _score / 4;
+                    _score /= 4;
                     break;
                 case OpenSHC::Map::Units::UT_E_ENGINEER:
                 case OpenSHC::Map::Units::UT_S_CATAPULT:
@@ -221,7 +217,7 @@ namespace Map {
                 case OpenSHC::Map::Units::UT_S_SHIELD:
                 case OpenSHC::Map::Units::UT_S_BALLISTA:
                 case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                    _score = _score + 25;
+                    _score += 25;
                     break;
                 case OpenSHC::Map::Units::UT_E_SPEAR:
                 case OpenSHC::Map::Units::UT_E_PIKE:
@@ -250,7 +246,7 @@ namespace Map {
                     break;
                 }
                 if (this->units[unitID].movementType_OR_targetUnitID == _enemyUnitID) {
-                    _score = _score / 2;
+                    _score /= 2;
                 }
                 if (_score >= _bestScore) {
                     continue;
@@ -336,8 +332,7 @@ namespace Map {
                             this->units[unitID].lookForEnemy = _lookAhead;
                             if (this->units[unitID].movementType_OR_targetUnitID != _foundEnemyID) {
                                 this->units[unitID].movementType_OR_targetUnitID = _foundEnemyID;
-                                DAT_UnitsState::instance.units[_foundEnemyID].huntedBy
-                                    = DAT_UnitsState::instance.units[_foundEnemyID].huntedBy + 1;
+                                ++DAT_UnitsState::instance.units[_foundEnemyID].huntedBy;
                             }
                         } else {
                             this->units[unitID].lookForEnemy = -8;

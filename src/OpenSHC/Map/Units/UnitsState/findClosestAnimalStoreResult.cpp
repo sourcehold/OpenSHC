@@ -1,6 +1,7 @@
 #include "../UnitsState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -14,9 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Map::Units::UnitLogicState;
-        using OpenSHC::Map::Units::UnitType;
-        using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00537AA0
@@ -24,12 +22,12 @@ namespace Map {
         {
             int _bestScore = 10000;
             int _bestUnitID = 0;
-            if (x > 399) {
-            } else if (y > 399) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+            if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            } else if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             } else {
                 dword _areaOfOrigin
-                    = (short)DAT_TileMapState::instance
+                    = DAT_TileMapState::instance
                           .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
                 this->unusedUnitIDArrayIndex = 0;
                 for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {
@@ -45,7 +43,7 @@ namespace Map {
                     if (this->units[unitID].state.generic == OpenSHC::Map::Units::States::US_MELEE_ATTACK) {
                         continue;
                     }
-                    if (excludeCows == FALSE) {
+                    if (!excludeCows) {
                         if (this->units[unitID].unitType != OpenSHC::Map::Units::UT_ANTELOPESHDEER
                             && this->units[unitID].unitType != OpenSHC::Map::Units::UT_RABBIT
                             && this->units[unitID].unitType != OpenSHC::Map::Units::UT_COW) {
@@ -65,8 +63,8 @@ namespace Map {
                         continue;
                     }
                     this->unusedUnitIDArray[this->unusedUnitIDArrayIndex] = unitID;
-                    this->unusedUnitIDArrayIndex = this->unusedUnitIDArrayIndex + 1;
-                    _distance = _distance + this->units[unitID].huntedBy * 3;
+                    ++this->unusedUnitIDArrayIndex;
+                    _distance += this->units[unitID].huntedBy * 3;
                     if (_distance < _bestScore) {
                         _bestScore = _distance;
                         _bestUnitID = unitID;

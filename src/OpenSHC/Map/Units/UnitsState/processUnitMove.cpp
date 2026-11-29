@@ -23,9 +23,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Map::Buildings::BuildingType;
-        using OpenSHC::Map::Units::UnitType;
-        using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00578C40
@@ -56,7 +53,7 @@ namespace Map {
                 this->units[unitID].movementRelated = 8;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::updateMicroPosition, this)(unitID);
                 if (this->units[unitID].climbDataID != 0
-                    && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::updateClimbing, this)(unitID) == FALSE) {
+                    && !MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::updateClimbing, this)(unitID)) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(
                         unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::changeDestinationByLeftover, this)(unitID);
@@ -65,15 +62,14 @@ namespace Map {
             }
             this->units[unitID].field_0x58 = 0;
             if (this->units[unitID].moveInstructionSpeedDelayTracker != 0) {
-                this->units[unitID].moveInstructionSpeedDelayTracker
-                    = this->units[unitID].moveInstructionSpeedDelayTracker - 1;
+                --this->units[unitID].moveInstructionSpeedDelayTracker;
             }
             if (this->units[unitID].moveDelay > 1) {
-                this->units[unitID].moveDelay = this->units[unitID].moveDelay - 2;
+                this->units[unitID].moveDelay -= 2;
             } else {
                 this->units[unitID].moveDelay = 0;
             }
-            speedCategory = speedCategory + this->units[unitID].field_0x3d2;
+            speedCategory += this->units[unitID].field_0x3d2;
             for (int _step = 0; _step <= speedCategory; ++_step) {
                 if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x32d == 1) {
                     if (this->units[DAT_CurrentUnitSlotID::instance].field_0x37e <= 3
@@ -92,7 +88,7 @@ namespace Map {
                     }
                 }
                 this->units[unitID].field_0xe8 = 0;
-                this->units[unitID].movementRelated = this->units[unitID].movementRelated + 1;
+                ++this->units[unitID].movementRelated;
                 if (this->units[unitID].movementRelated >= 8) {
                     short _pathIndex = this->units[unitID].currentIndexInPathPlan;
                     if (_pathIndex >= this->units[unitID].totalSizeOfPathPlan && this->units[unitID].field_0x3f4 == 0) {
@@ -108,7 +104,7 @@ namespace Map {
                     if ((_pathIndex & 1) != 0) {
                         _direction = (int)_direction >> 4;
                     } else {
-                        _direction = _direction & 0xf;
+                        _direction &= 0xf;
                     }
                     this->units[unitID].facingDirection = _direction;
                     if (this->units[unitID].field_0x3f4 == 0) {
@@ -126,33 +122,30 @@ namespace Map {
                     }
                     if (this->units[unitID].moveRelatedFlag != 1) {
                         if (this->units[unitID].field_0x3f4 != 0
-                            || MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::doMoveFromTileToTile,
-                                   DAT_PathFindingState::ptr)(unitID, this->units[unitID].tile, this->units[unitID].y,
-                                   _direction, this->units[unitID].moveRelatedFlag, this->units[unitID].cannotClimb)
-                                == FALSE) {
+                            || !MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::doMoveFromTileToTile,
+                                DAT_PathFindingState::ptr)(unitID, this->units[unitID].tile, this->units[unitID].y,
+                                _direction, this->units[unitID].moveRelatedFlag, this->units[unitID].cannotClimb)) {
                             this->units[unitID].movementRelated = 8;
                             if (this->units[unitID].field_0x3f4 > 0) {
-                                this->units[unitID].field_0x3f4 = this->units[unitID].field_0x3f4 - 1;
+                                --this->units[unitID].field_0x3f4;
                                 if (this->units[unitID].field_0x3f4 > 0) {
                                     return FALSE;
                                 }
                             }
-                            this->unknownInitially0_01 = this->unknownInitially0_01 + 1;
+                            ++this->unknownInitially0_01;
                             int _destinationY = this->units[unitID].destinationYPosition;
                             int _destinationX = this->units[unitID].destinationXPosition;
                             /* an invalid destination keeps area 0 and is handled as an unreachable one */
                             int _currentArea = 0;
                             int _destinationArea = 0;
-                            if (MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
-                                    DAT_ViewportRenderState::ptr)(_destinationX, _destinationY)
-                                == FALSE) {
+                            if (!MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
+                                    DAT_ViewportRenderState::ptr)(_destinationX, _destinationY)) {
                                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::
                                                       makeUnitStopWalkingByClearingPathProgressState,
                                     this)(unitID);
                             } else {
-                                _currentArea
-                                    = (short)DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile];
-                                _destinationArea = (short)DAT_TileMapState::instance
+                                _currentArea = DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile];
+                                _destinationArea = DAT_TileMapState::instance
                                                        .PathConnectionLayer[DAT_ViewportRenderState::instance
                                                                                 .translationMatrix[_destinationY]
                                                                                 .addXgetTile
@@ -199,11 +192,10 @@ namespace Map {
                                     return FALSE;
                                 }
                             }
-                            if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit,
+                            if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit,
                                     DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance,
                                     this->units[unitID].destinationXPosition, this->units[unitID].destinationYPosition,
-                                    0)
-                                == FALSE) {
+                                    0)) {
                                 this->units[unitID].field_0x3f4 = 40;
                                 return FALSE;
                             }
@@ -234,31 +226,31 @@ namespace Map {
                     unitID);
                 switch (this->units[unitID].facingDirection) {
                 case 0:
-                    this->units[unitID].microYPosition = this->units[unitID].microYPosition - 1;
+                    --this->units[unitID].microYPosition;
                     break;
                 case 1:
-                    this->units[unitID].microYPosition = this->units[unitID].microYPosition - 1;
+                    --this->units[unitID].microYPosition;
                 case 2:
-                    this->units[unitID].microXPosition = this->units[unitID].microXPosition + 1;
+                    ++this->units[unitID].microXPosition;
                     break;
                 case 3:
-                    this->units[unitID].microYPosition = this->units[unitID].microYPosition + 1;
-                    this->units[unitID].microXPosition = this->units[unitID].microXPosition + 1;
+                    ++this->units[unitID].microYPosition;
+                    ++this->units[unitID].microXPosition;
                     break;
                 case 4:
-                    this->units[unitID].microYPosition = this->units[unitID].microYPosition + 1;
+                    ++this->units[unitID].microYPosition;
                     break;
                 case 5:
-                    this->units[unitID].microYPosition = this->units[unitID].microYPosition + 1;
+                    ++this->units[unitID].microYPosition;
                 case 6:
-                    this->units[unitID].microXPosition = this->units[unitID].microXPosition - 1;
+                    --this->units[unitID].microXPosition;
                     break;
                 case 7:
-                    this->units[unitID].microYPosition = this->units[unitID].microYPosition - 1;
-                    this->units[unitID].microXPosition = this->units[unitID].microXPosition - 1;
+                    --this->units[unitID].microYPosition;
+                    --this->units[unitID].microXPosition;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::commitPendingUnitPosition, this)(unitID);
-                if (this->units[unitID].field_0xe8 != 0) {
+                if (this->units[unitID].field_0xe8) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::updateMicroPosition, this)(unitID);
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processDamageFromKillingPit,
                         DAT_BuildingsState::ptr)(unitID);

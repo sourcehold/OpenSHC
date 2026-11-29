@@ -4,6 +4,21 @@
 #include "OpenSHC/Map/Units.func.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_AppleFarmer.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_Baker.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_DairyFarmer.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_Fletcher.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_HopsFarmer.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_Hunter.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_Miller.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_OxState.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_Peasant.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_PitchMan.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_QuarryMason.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_QuarryWorker.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_Tunneler.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_WheatFarmer.hpp"
+#include "OpenSHC/Map/Units/States/UnitState_Woodcutter.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -15,8 +30,6 @@ namespace Map {
     namespace Units {
 
         using OpenSHC::Game::Resources::ResourceType;
-        using OpenSHC::Map::Buildings::BuildingType;
-        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00537F60
         int UnitsState::getUnitStateTextParameterAndResourceType(int unitIndex, ResourceType* pResourceType)
@@ -31,7 +44,7 @@ namespace Map {
 
                 return 12;
             }
-            if (_state == 121 || MACRO_CALL(OpenSHC::Map::Units_Func::CheckUnitProductionPaused)(unitIndex) != FALSE) {
+            if (_state == 121 || MACRO_CALL(OpenSHC::Map::Units_Func::CheckUnitProductionPaused)(unitIndex)) {
                 /*
                   This is an optimized % 4, producing -3 to 3
                  */
@@ -58,8 +71,8 @@ namespace Map {
             }
             switch (this->units[unitIndex].unitType) {
             case OpenSHC::Map::Units::UT_PEASANT:
-                if (_state != 5) {
-                    if (_state == 8) {
+                if (_state != OpenSHC::Map::Units::States::USP_SWEARING_LOYALTY) {
+                    if (_state == OpenSHC::Map::Units::States::USP_CAMPFIRE_WAITING) {
                         /*
                           "Listening
                            Waiting for job
@@ -132,42 +145,42 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
+                case OpenSHC::Map::Units::States::USWC_WAITING:
                     return 1;
-                case 1:
+                case OpenSHC::Map::Units::States::USWC_GOING_TO_CHOP_WOOD:
                     /*
                       "Going to chop wood"
                      */
 
                     return 107;
-                case 2:
+                case OpenSHC::Map::Units::States::USWC_FELLING_A_TREE:
                     /*
                       "Felling a tree"
                      */
 
                     return 108;
-                case 3:
+                case OpenSHC::Map::Units::States::USWC_CHOPPING_A_TREE:
                     /*
                       "Chopping a tree"
                      */
 
                     return 109;
-                case 4:
+                case OpenSHC::Map::Units::States::USWC_RETURNING_WITH_LOG:
                     /*
                       "Returning with log"
                      */
 
                     return 110;
-                case 5:
-                case 6:
+                case OpenSHC::Map::Units::States::USWC_WORKING_5:
+                case OpenSHC::Map::Units::States::USWC_WORKING_6:
                     return 7;
-                case 7:
+                case OpenSHC::Map::Units::States::USWC_AWAITING_STORE_SPACE:
                     return 2;
-                case 8:
+                case OpenSHC::Map::Units::States::USWC_TAKING_GOODS_TO_STORE:
                     return 10;
-                case 9:
+                case OpenSHC::Map::Units::States::USWC_GOING_TO_WORKPLACE:
                     return 5;
-                case 10:
+                case OpenSHC::Map::Units::States::USWC_RESTING:
                     return 4;
                 }
                 break;
@@ -176,23 +189,23 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
+                case OpenSHC::Map::Units::States::USF_WAITING:
                     return 1;
-                case 1:
+                case OpenSHC::Map::Units::States::USF_GOING_TO_GET_SUPPLIES:
                     return 9;
-                case 2:
+                case OpenSHC::Map::Units::States::USF_RETURNING_WITH_SUPPLIES:
                     return 6;
-                case 3:
+                case OpenSHC::Map::Units::States::USF_GOING_TO_WORKPLACE:
                     return 5;
-                case 4:
-                case 5:
+                case OpenSHC::Map::Units::States::USF_WORKING_4:
+                case OpenSHC::Map::Units::States::USF_WORKING_5:
                     return 7;
-                case 6:
+                case OpenSHC::Map::Units::States::USF_AWAITING_STORE_SPACE:
                     return 2;
-                case 7:
+                case OpenSHC::Map::Units::States::USF_TAKING_GOODS_TO_STORE:
                     *pResourceType = OpenSHC::Game::Resources::RT_BOW;
                     return 10;
-                case 8:
+                case OpenSHC::Map::Units::States::USF_WAITING_OR_RESTING:
                     if (MACRO_CALL_MEMBER(
                             OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
                             DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_WOOD, 1, this->units[unitIndex].owner)
@@ -206,18 +219,18 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
-                case 1:
-                case 4:
-                case 5:
-                case 6:
+                case OpenSHC::Map::Units::States::UST_WAITING_0:
+                case OpenSHC::Map::Units::States::UST_WAITING_1:
+                case OpenSHC::Map::Units::States::UST_WAITING_4:
+                case OpenSHC::Map::Units::States::UST_WAITING_5:
+                case OpenSHC::Map::Units::States::UST_WAITING_6:
                     return 1;
-                case 2:
-                case 3:
-                case 8:
-                case 9:
+                case OpenSHC::Map::Units::States::UST_WORKING_2:
+                case OpenSHC::Map::Units::States::UST_WORKING_3:
+                case OpenSHC::Map::Units::States::UST_WORKING_8:
+                case OpenSHC::Map::Units::States::UST_WORKING_9:
                     return 7;
-                case 7:
+                case OpenSHC::Map::Units::States::UST_MOVING:
                     return 11;
                 }
                 break;
@@ -243,34 +256,33 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
-                case 8:
+                case OpenSHC::Map::Units::States::USH_WAITING_0:
+                case OpenSHC::Map::Units::States::USH_WAITING_8:
                     return 1;
-                case 2:
+                case OpenSHC::Map::Units::States::USH_RETURNING_WITH_KILL:
                     return 114;
-                case 3:
+                case OpenSHC::Map::Units::States::USH_WORKING_3:
                     return 7;
-                case 4:
+                case OpenSHC::Map::Units::States::USH_AWAITING_STORE_SPACE:
                     return 2;
-                case 5:
+                case OpenSHC::Map::Units::States::USH_TAKING_GOODS_TO_STORE:
                     return 10;
-                case 6:
+                case OpenSHC::Map::Units::States::USH_GOING_TO_WORKPLACE:
                     return 5;
-                case 7:
+                case OpenSHC::Map::Units::States::USH_RESTING_7:
                     return 4;
-                case 9:
-                    /*
-                      115 or 112
-                     */
-
-                    return this->units[DAT_UnitsState::instance.units[unitIndex].shootTargetedUnit].isStalked != 0
-                        ? 112
-                        : 115;
-                case 10:
-                    return (this->units[DAT_UnitsState::instance.units[unitIndex].shootTargetedUnit].isStalked == 0) * 2
-                        + 113;
-                case 1:
-                case 11:
+                case OpenSHC::Map::Units::States::USH_STALKING_AND_FIGHTING:
+                    if (this->units[DAT_UnitsState::instance.units[unitIndex].shootTargetedUnit].isStalked != 0) {
+                        return 112;
+                    }
+                    return 115;
+                case OpenSHC::Map::Units::States::USH_HUNTING_AND_FIGHTING:
+                    if (this->units[DAT_UnitsState::instance.units[unitIndex].shootTargetedUnit].isStalked == 0) {
+                        return 115;
+                    }
+                    return 113;
+                case OpenSHC::Map::Units::States::USH_HUNTING_1:
+                case OpenSHC::Map::Units::States::USH_HUNTING_11:
                     return 113;
                 }
                 break;
@@ -295,11 +307,11 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
+                case OpenSHC::Map::Units::States::USQM_WAITING:
                     return 1;
                 case 1:
                     return 7;
-                case 2:
+                case OpenSHC::Map::Units::States::USQM_AWAITING_STORE_SPACE:
                     return 5;
                 }
                 return 7;
@@ -308,18 +320,18 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
+                case OpenSHC::Map::Units::States::USQW_WORKING_0:
                     return 7;
-                case 1:
-                case 6:
+                case OpenSHC::Map::Units::States::USQW_WAITING_1:
+                case OpenSHC::Map::Units::States::USQW_WAITING_6:
                     return 1;
-                case 2:
+                case OpenSHC::Map::Units::States::USQW_AWAITING_STORE_SPACE:
                     return 2;
-                case 3:
+                case OpenSHC::Map::Units::States::USQW_TAKING_GOODS_TO_STORE:
                     return 10;
-                case 4:
+                case OpenSHC::Map::Units::States::USQW_GOING_TO_WORKPLACE:
                     return 5;
-                case 5:
+                case OpenSHC::Map::Units::States::USQW_RESTING:
                     return 4;
                 }
                 return 7;
@@ -328,13 +340,13 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 1:
+                case OpenSHC::Map::Units::States::USOS_TAKING_GOODS_TO_STORE:
                     return 10;
-                case 2:
+                case OpenSHC::Map::Units::States::USOS_WAITING:
                     return 1;
-                case 3:
+                case OpenSHC::Map::Units::States::USOS_GOING_TO_WORKPLACE:
                     return 5;
-                case 4:
+                case OpenSHC::Map::Units::States::USOS_EATING_GRASS:
                     return 40;
                 }
                 break;
@@ -343,15 +355,15 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
+                case OpenSHC::Map::Units::States::USPM_WAITING:
                     return 1;
-                case 1:
+                case OpenSHC::Map::Units::States::USPM_WORKING:
                     return 7;
-                case 2:
+                case OpenSHC::Map::Units::States::USPM_AWAITING_STORE_SPACE:
                     return 2;
-                case 3:
+                case OpenSHC::Map::Units::States::USPM_TAKING_GOODS_TO_STORE:
                     return 10;
-                case 4:
+                case OpenSHC::Map::Units::States::USPM_GOING_TO_WORKPLACE:
                     return 5;
                 }
                 break;
@@ -360,21 +372,21 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
-                case 1:
+                case OpenSHC::Map::Units::States::USWF_WAITING_0:
+                case OpenSHC::Map::Units::States::USWF_WAITING_1:
                     return 1;
-                case 2:
+                case OpenSHC::Map::Units::States::USWF_GOING_TO_WORKPLACE:
                     return 5;
-                case 3:
-                case 4:
-                case 5:
-                case 6:
-                case 7:
-                case 8:
+                case OpenSHC::Map::Units::States::USWF_WORKING_3:
+                case OpenSHC::Map::Units::States::USWF_WORKING_4:
+                case OpenSHC::Map::Units::States::USWF_WORKING_5:
+                case OpenSHC::Map::Units::States::USWF_WORKING_6:
+                case OpenSHC::Map::Units::States::USWF_WORKING_7:
+                case OpenSHC::Map::Units::States::USWF_WORKING_8:
                     return 7;
-                case 9:
+                case OpenSHC::Map::Units::States::USWF_AWAITING_STORE_SPACE:
                     return 2;
-                case 10:
+                case OpenSHC::Map::Units::States::USWF_TAKING_GOODS_TO_STORE:
                     return 10;
                 }
                 break;
@@ -383,19 +395,19 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
-                case 1:
+                case OpenSHC::Map::Units::States::USHF_WAITING_0:
+                case OpenSHC::Map::Units::States::USHF_WAITING_1:
                     return 1;
-                case 2:
+                case OpenSHC::Map::Units::States::USHF_GOING_TO_WORKPLACE:
                     return 5;
-                case 3:
-                case 4:
-                case 5:
-                case 6:
+                case OpenSHC::Map::Units::States::USHF_WORKING_3:
+                case OpenSHC::Map::Units::States::USHF_WORKING_4:
+                case OpenSHC::Map::Units::States::USHF_WORKING_5:
+                case OpenSHC::Map::Units::States::USHF_WORKING_6:
                     return 7;
-                case 7:
+                case OpenSHC::Map::Units::States::USHF_AWAIT_STORE_SPACE:
                     return 2;
-                case 8:
+                case OpenSHC::Map::Units::States::USHF_TAKING_GOODS_TO_STORE:
                     return 10;
                 }
                 break;
@@ -404,19 +416,19 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
-                case 1:
+                case OpenSHC::Map::Units::States::USAF_WAITING_0:
+                case OpenSHC::Map::Units::States::USAF_WAITING_1:
                     return 1;
-                case 2:
-                case 3:
-                case 4:
-                case 8:
+                case OpenSHC::Map::Units::States::USAF_START_TAKING_APPLES:
+                case OpenSHC::Map::Units::States::USAF_PICKING_APPLES:
+                case OpenSHC::Map::Units::States::USAF_WALKING:
+                case OpenSHC::Map::Units::States::USAF_GATHER_APPLES:
                     return 7;
-                case 5:
+                case OpenSHC::Map::Units::States::USAF_GOING_TO_WORKPLACE:
                     return 5;
-                case 6:
+                case OpenSHC::Map::Units::States::USAF_WORKSHOP_TIMER_CHECK:
                     return 2;
-                case 7:
+                case OpenSHC::Map::Units::States::USAF_TAKE_RESOURCE_TO_GRANARY:
                     return 10;
                 }
                 break;
@@ -425,16 +437,16 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
-                case 1:
+                case OpenSHC::Map::Units::States::USDF_WAITING_0:
+                case OpenSHC::Map::Units::States::USDF_WAITING_1:
                     return 1;
-                case 2:
+                case OpenSHC::Map::Units::States::USDF_GOING_TO_WORKPLACE:
                     return 5;
-                case 3:
+                case OpenSHC::Map::Units::States::USDF_WORKING:
                     return 7;
-                case 4:
+                case OpenSHC::Map::Units::States::USDF_AWAIT_STORE_SPACE:
                     return 2;
-                case 5:
+                case OpenSHC::Map::Units::States::USDF_TAKING_GOODS_TO_STORE:
                     return 10;
                 }
                 break;
@@ -442,22 +454,22 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
-                case 1:
-                case 6:
+                case OpenSHC::Map::Units::States::USM_WAITING_0:
+                case OpenSHC::Map::Units::States::USM_WAITING_1:
+                case OpenSHC::Map::Units::States::USM_WAITING_6:
                     return 1;
-                case 2:
+                case OpenSHC::Map::Units::States::USM_GOING_TO_WORKPLACE:
                     return 5;
-                case 3:
+                case OpenSHC::Map::Units::States::USM_GOING_TO_GET_SUPPLIES:
                     return 9;
-                case 4:
+                case OpenSHC::Map::Units::States::USM_RETURNING_WITH_SUPPLIES:
                     *pResourceType = OpenSHC::Game::Resources::RT_WHEAT;
                     return 6;
-                case 5:
+                case OpenSHC::Map::Units::States::USM_WORKING:
                     return 7;
-                case 7:
+                case OpenSHC::Map::Units::States::USM_AWAITING_STORE_SPACE:
                     return 2;
-                case 8:
+                case OpenSHC::Map::Units::States::USM_TAKING_GOODS_TO_STORE:
                     *pResourceType = OpenSHC::Game::Resources::RT_FLOUR;
                     return 10;
                 }
@@ -467,24 +479,24 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
                     return 8;
-                case 0:
-                case 1:
+                case OpenSHC::Map::Units::States::USB_WAITING_0:
+                case OpenSHC::Map::Units::States::USB_WAITING_1:
                     return 1;
-                case 2:
+                case OpenSHC::Map::Units::States::USB_GOING_TO_WORKPLACE:
                     return 5;
                 case 3:
                 case 4:
                     return 7;
                 default:
                     return 7;
-                case 5:
+                case OpenSHC::Map::Units::States::USB_AWAITING_STORE_SPACE:
                     return 2;
-                case 6:
+                case OpenSHC::Map::Units::States::USB_TAKING_GOODS_TO_STORE:
                     return 10;
-                case 7:
+                case OpenSHC::Map::Units::States::USB_GOING_TO_GET_SUPPLIES:
                     *pResourceType = OpenSHC::Game::Resources::RT_FLOUR;
                     return 9;
-                case 8:
+                case OpenSHC::Map::Units::States::USB_RETURNING_WITH_SUPPLIES:
                     *pResourceType = OpenSHC::Game::Resources::RT_FLOUR;
                     return 6;
                 }
