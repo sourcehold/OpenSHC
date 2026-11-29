@@ -5,8 +5,8 @@
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
+#include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
 #include "OpenSHC/Globals/GMFirstPictureIndex.hpp"
-#include "OpenSHC/Globals/PTR_ARRAY_Unknown_UnitGMHeights.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -32,12 +32,12 @@ namespace Map {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayOffsetX = 38 - tick;
         }
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayOffsetY = 45
-            - *(short*)((int)PTR_ARRAY_Unknown_UnitGMHeights::instance
-                  + (GMFirstPictureIndex::instance[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
-                             .overlayGmID]
-                        + DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmPictureIndex)
-                      * 16
-                  + 114)
+            - DAT_GMImageHeaders::instance
+                    .imh[GMFirstPictureIndex::instance
+                             [DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmID]
+                        + DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmPictureIndex
+                        - 1]
+                    .height
                 / 2;
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].displayValueOffsetX = 50;
         tick = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;

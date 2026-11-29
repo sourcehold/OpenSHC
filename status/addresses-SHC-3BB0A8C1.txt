@@ -489,7 +489,7 @@ SHC_3BB0A8C1_0x00402660 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00402730 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402820 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00402820 | 97.5% | Reimplemented, normalized 100%: the image height read is DAT_GMImageHeaders.imh[i - 1].height, whose folded address 0xB98782 lies 14 bytes before imh, and reccmp cannot name that address on our side
 
 SHC_3BB0A8C1_0x00402900 | 0.0% | Pending
 
