@@ -83,8 +83,8 @@ namespace UI {
             if (DAT_00ed2780::instance == 2) {
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
                     DAT_ArrayOfStoredMenuStrings::instance[DAT_00eb9b2c::instance],
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + DAT_00eb9b30::instance,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + DAT_00eb9b34::instance,
+                    DAT_00eb9b30::instance + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth,
+                    DAT_00eb9b34::instance + DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight,
                     DAT_00eb9b38::instance, DAT_00eb9b3c::instance, DAT_00eb9b40::instance, iVar2);
             } else if (!DAT_00ed2780::instance) {
                 MACRO_CALL(UI::Credits_Func::RenderScrollingCreditsTextFrame)(30.0);
