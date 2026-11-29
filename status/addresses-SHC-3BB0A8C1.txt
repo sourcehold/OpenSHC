@@ -33245,7 +33245,7 @@ SHC_3BB0A8C1_0x004C1760 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1764 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C1770 | 46.3% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x004C1770 | 86.3% | zero register ebx vs ebp; tail-merge choices
 
 SHC_3BB0A8C1_0x004C1A7B | 0.0% | Pending
 
