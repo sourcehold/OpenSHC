@@ -13,7 +13,7 @@ namespace OpenSHC {
 namespace UI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004917C0
-    void MenuTextInputState::meth_0x4917c0()
+    void MenuTextInputState::closeAllModalDialogs()
     {
         this->currentModalDialog = OpenSHC::UI::Enums::MMT_NO_MENU;
         MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
