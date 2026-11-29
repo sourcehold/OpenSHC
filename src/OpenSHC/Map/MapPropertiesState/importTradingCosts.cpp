@@ -15,16 +15,18 @@ namespace Map {
         DAT_GameState::instance.mapAndTime.traderRelatedCounter2 = 6;
         DAT_GameState::instance.mapAndTime.traderRelated2 = 0;
         DAT_GameState::instance.mapAndTime.traderRelatedCounter1 = 0;
-        for (int i = 0; i < 25; i++) {
-            DAT_GameState::instance.mapAndTime.copyOfBuyAndSalesPrice[i].buyPrice
-                = DAT_GameState::instance.mapAndTime.copyOfBuyAndSalesPrice[i + 25].buyPrice
-                = DAT_RenderingDefinedData::instance.BuyPricePerResource[i];
-            DAT_GameState::instance.mapAndTime.copyOfBuyAndSalesPrice[i].salesPrice
-                = DAT_GameState::instance.mapAndTime.copyOfBuyAndSalesPrice[i + 25].salesPrice
-                = DAT_RenderingDefinedData::instance.SalesPricePerResource[i];
-            DAT_GameState::instance.mapAndTime.unknownResouceFlagArray1[i] = 0;
-            DAT_GameState::instance.mapAndTime.unknownResourceFlagArray2[i] = 0;
-            DAT_GameState::instance.mapAndTime.isResourceTradeable[i] = this->SEC_Section1065.tradeabilityArray[i];
+        for (int resourceType = 0; resourceType < countof(DAT_GameState::instance.mapAndTime.isResourceTradeable);
+            ++resourceType) {
+            DAT_GameState::instance.mapAndTime.copyOfBuyAndSalesPrice[resourceType].buyPrice
+                = DAT_GameState::instance.mapAndTime.buyAndSalesPriceArray[resourceType].buyPrice
+                = DAT_RenderingDefinedData::instance.BuyPricePerResource[resourceType];
+            DAT_GameState::instance.mapAndTime.copyOfBuyAndSalesPrice[resourceType].salesPrice
+                = DAT_GameState::instance.mapAndTime.buyAndSalesPriceArray[resourceType].salesPrice
+                = DAT_RenderingDefinedData::instance.SalesPricePerResource[resourceType];
+            DAT_GameState::instance.mapAndTime.unknownResouceFlagArray1[resourceType] = 0;
+            DAT_GameState::instance.mapAndTime.unknownResourceFlagArray2[resourceType] = 0;
+            DAT_GameState::instance.mapAndTime.isResourceTradeable[resourceType]
+                = this->SEC_Section1065.tradeabilityArray[resourceType];
         }
     }
 
