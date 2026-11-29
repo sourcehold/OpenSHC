@@ -41,9 +41,9 @@ namespace Map {
             int engineerTotal = 0;
             DAT_TroopValueState::instance.attackInfo.createTribeAmount = 0;
             for (int k = 0; k <= 4; k++) {
-                int const count = (char)DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[param_1][k];
                 Commands::MappersEnum const buildingType = DAT_AttackInfoDefinedData::instance.field_0xc8[k];
                 int const engineers = DAT_AttackInfoDefinedData::instance.field_0x9ec[k];
+                int const count = (char)DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[param_1][k];
                 for (int n = 0; n < count; n++) {
                     DAT_TroopValueState::instance.attackInfo
                         .engineerBuildQueue[DAT_TroopValueState::instance.attackInfo.createTribeAmount]

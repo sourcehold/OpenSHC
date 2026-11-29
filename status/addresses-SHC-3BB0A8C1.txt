@@ -45893,7 +45893,7 @@ SHC_3BB0A8C1_0x0051B708 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051B70C | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0051B710 | 90.1% | the k loop walks a pointer: field_0xc8 and field_0x9ec share one struct here, the original indexes both by k*4
+SHC_3BB0A8C1_0x0051B710 | 91.0% | table loop anchored on a pointer, both arrays share one resolver struct
 
 SHC_3BB0A8C1_0x0051B770 | 0.0% | Pending
 
