@@ -10,8 +10,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC110
     void MapPropertiesState::adjustEventMonthAndYearForSection1047()
     {
-        DAT_GameState::instance.mapAndTime.monthCopy = (short)DAT_GameState::instance.mapAndTime.month;
         DAT_GameState::instance.mapAndTime.militaryCampaignStage = 0;
+        DAT_GameState::instance.mapAndTime.monthCopy = (short)DAT_GameState::instance.mapAndTime.month;
         DAT_GameState::instance.mapAndTime.field3183_0x27dc = 0;
         DAT_GameState::instance.mapAndTime.militaryCampaignFlags = 0;
         DAT_GameState::instance.mapAndTime.yearCopy = (short)DAT_GameState::instance.mapAndTime.year;
