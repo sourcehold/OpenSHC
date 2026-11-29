@@ -439,3 +439,4 @@ src/OpenSHC/Map/Units/UpdateChild.cpp
 src/OpenSHC/Map/Units/UpdateWheatFarmer.cpp
 src/OpenSHC/Map/Units/UpdateCrossbowman.cpp
 src/OpenSHC/Map/Units/UpdateLadderman.cpp
+src/OpenSHC/Map/Units/UpdateTunneler.cpp
