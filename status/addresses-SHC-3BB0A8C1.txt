@@ -523,7 +523,7 @@ SHC_3BB0A8C1_0x00402C50 | 66.0% | scaled ints spilled to a temp, not the param s
 
 SHC_3BB0A8C1_0x00402DA0 | 100.0% | Reimplemented (counted: only float constant names and the CRT math helpers (_CIcos, _CItan, _CIsqrt) differ)
 
-SHC_3BB0A8C1_0x00402E20 | 35.3% | loop bodies split out of line in the original, ours contiguous
+SHC_3BB0A8C1_0x00402E20 | 36.8% | loop bodies split out of line in the original, ours contiguous
 
 SHC_3BB0A8C1_0x00403200 | 0.0% | Pending
 

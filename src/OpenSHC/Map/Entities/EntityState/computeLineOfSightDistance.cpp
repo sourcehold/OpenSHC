@@ -26,8 +26,8 @@ namespace Map {
             if (height > targetHeight + 54) {
                 clearance = 100;
             }
-            int const tileY = y / 8;
             int const tileX = x / 8;
+            int const tileY = y / 8;
             int const startTile = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + tileX;
             int curX = x;
             int curY = y;
