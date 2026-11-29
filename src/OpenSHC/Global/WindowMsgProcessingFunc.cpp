@@ -1873,6 +1873,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             return LVar1;
         }
         break;
+    case WM_SYSKEYUP:
+        LVar1 = DefWindowProcA(_hwnd, message, wParam, lParam);
+        return LVar1;
     case WM_CHAR:
         /*
          **** Note that keydown events are translated in char events if not swalloed   ****      WM_CHAR
