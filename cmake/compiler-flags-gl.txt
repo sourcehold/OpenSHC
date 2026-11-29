@@ -436,3 +436,4 @@ src/OpenSHC/Map/Units/UpdatePitchman.cpp
 src/OpenSHC/Map/Units/UpdateEngineer.cpp
 src/OpenSHC/Map/Units/UpdateDairyFarmer.cpp
 src/OpenSHC/Map/Units/UpdateChild.cpp
+src/OpenSHC/Map/Units/UpdateWheatFarmer.cpp
