@@ -20,7 +20,7 @@
 #include "OpenSHC/Globals/DAT_MissionDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_MouseState.hpp"
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2DataArray.hpp"
+#include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
@@ -34,6 +34,7 @@ namespace UI {
 
         using OpenSHC::DE::SHCDE::eGM;
         using OpenSHC::DE::SHCDE::eTextSections;
+        using OpenSHC::IO::SkMasterDataEntry;
         using OpenSHC::IO::Graphics::GmID;
         using OpenSHC::Rendering::Colors::BGR24;
         using OpenSHC::Rendering::Enums::RenderTarget;
@@ -99,8 +100,8 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
                         DAT_TextManagerObject::ptr)(INT_00ed3120::instance + row + 1, x + 5, numberY,
                         OpenSHC::Text::TTA_CENTER, 0xccfaff, 0x11, FALSE, 0);
-                    SkMasterDataEntry& entry
-                        = DAT_SkMasters2DataArray::instance[INT_ARRAY_00eb96d8::instance[INT_00ed3120::instance + row]];
+                    SkMasterDataEntry& entry = DAT_SkMasters2Data::instance
+                                                   .entries[INT_ARRAY_00eb96d8::instance[INT_00ed3120::instance + row]];
                     x = x + 0x26;
                     if (entry.score == 0) {
                         char* const name = MACRO_CALL(OpenSHC::Global_Func::GetStringBasedOnHardcodedMaps)(
@@ -327,8 +328,8 @@ namespace UI {
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x1c2,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x20a, 300, 0xccfaff, 0x12, 0);
                 SkMasterDataEntry& hovered
-                    = DAT_SkMasters2DataArray::instance[INT_ARRAY_00eb96d8::instance[INT_00ed3120::instance
-                        + hoveredRow]];
+                    = DAT_SkMasters2Data::instance
+                          .entries[INT_ARRAY_00eb96d8::instance[INT_00ed3120::instance + hoveredRow]];
                 if (hovered.score != 0) {
                     if (hovered.score >= 0x51) {
                         MACRO_CALL_MEMBER(
