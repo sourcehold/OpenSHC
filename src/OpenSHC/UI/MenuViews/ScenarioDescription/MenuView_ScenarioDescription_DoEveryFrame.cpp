@@ -70,9 +70,8 @@ namespace UI {
             if (frame >= 60) {
                 frame = 0;
                 INT_00ed3130::instance = timeGetTime();
-                MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(
-                    DAT_MissionDefinedData::instance.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
-            } else if (frame < 26) {
+            }
+            if (frame < 26) {
                 MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(
                     DAT_MissionDefinedData::instance.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
@@ -96,18 +95,17 @@ namespace UI {
                     return;
                 }
                 if (DAT_00ed2798::instance == 2) {
+                    int const mission = DAT_GameCore::instance.missionNumber1to20;
                     int hintCount;
                     eTextSections hintSection;
                     if (DAT_GameCore::instance.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
-                        hintCount = *(int*)(DAT_MissionDefinedData::instance.MissionSpeechFileNames[0xf]
-                            + DAT_GameCore::instance.missionNumber1to20 * 4 + 0x1c);
-                        hintSection = (eTextSections)(DAT_GameCore::instance.missionNumber1to20
-                            + DE::SHCDE::TEXT_MISSION15_HINTS);
+                        hintSection = (eTextSections)(mission + DE::SHCDE::TEXT_MISSION15_HINTS);
+                        // one entry per economic mission (33 .. 37)
+                        hintCount = DAT_MissionDefinedData::instance.field_0xae4[mission - 0x21];
                     } else {
-                        hintCount = DAT_MissionDefinedData::instance
-                                        .MissionHintCounts[DAT_GameCore::instance.missionNumber1to20 - 1];
-                        hintSection = (eTextSections)(DAT_GameCore::instance.missionNumber1to20 * 4
-                            + (DE::SHCDE::TEXT_TUTORIAL_BUTTONS | DE::SHCDE::TEXT_GOODS));
+                        hintCount = DAT_MissionDefinedData::instance.MissionHintCounts[mission - 1];
+                        hintSection
+                            = (eTextSections)(mission * 4 + (DE::SHCDE::TEXT_TUTORIAL_BUTTONS | DE::SHCDE::TEXT_GOODS));
                     }
                     int y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x32;
                     DAT_TextManagerObject::instance.field_0x24 = 1;
