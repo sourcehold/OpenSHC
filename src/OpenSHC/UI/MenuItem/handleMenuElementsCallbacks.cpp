@@ -320,16 +320,16 @@ namespace UI {
         if (this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc <= -1000) {
             return 0;
         }
-        left = *max - *min;
-        if (left <= 0) {
+        int const lowest3 = *min;
+        int const steps = *max - lowest3;
+        if (steps <= 0) {
             return 0;
         }
-        *value = (((size - thumb) / left / 2 - this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc - start
-                      + mouse)
-                     * left)
+        *value = (((size - thumb) / steps / 2 - this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc
+                      - start + mouse)
+                     * steps)
                 / (size - thumb)
-            + *min;
-        int const lowest3 = *min;
+            + lowest3;
         if (*max < lowest3) {
             *max = lowest3;
         }
