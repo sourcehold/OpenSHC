@@ -966,8 +966,8 @@ namespace Map {
                                                         <= DAT_GameState::instance.mapAndTime.year
                                                     && (DAT_GameState::instance.mapAndTime.year
                                                             != this->scenarioEvents[iVar18].header.year
-                                                        || this->scenarioEvents[iVar18].header.month
-                                                            < DAT_GameState::instance.mapAndTime.month))
+                                                        || DAT_GameState::instance.mapAndTime.month
+                                                            > this->scenarioEvents[iVar18].header.month))
                                                     goto switchD_004c382e_caseD_2;
                                             }
                                             if (((DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION)
@@ -1002,6 +1002,7 @@ namespace Map {
                                                     MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState,
                                                         DAT_MouseState::ptr)();
                                                 }
+                                                this->field133_0x145d8 = 0;
                                                 if (*(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x13)
                                                     != 0) {
                                                     this->field133_0x145d8 = 1;
@@ -2054,8 +2055,8 @@ namespace Map {
                                                         <= DAT_GameState::instance.mapAndTime.year
                                                     && (DAT_GameState::instance.mapAndTime.year
                                                             != this->scenarioEvents[iVar18].header.year
-                                                        || this->scenarioEvents[iVar18].header.month
-                                                            < DAT_GameState::instance.mapAndTime.month))
+                                                        || DAT_GameState::instance.mapAndTime.month
+                                                            > this->scenarioEvents[iVar18].header.month))
                                                     goto switchD_004c382e_caseD_2;
                                             }
                                             this->scenarioEvents[_eventIndex].header.done = 0;
