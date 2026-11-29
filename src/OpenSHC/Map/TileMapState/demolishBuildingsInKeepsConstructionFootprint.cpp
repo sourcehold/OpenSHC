@@ -14,14 +14,14 @@ namespace Map {
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA760
-    void TileMapState::demolishBuildingsInKeepsConstructionFootprint(undefined4 unusedPlayerID, int x, int y,
-        undefined4 buildingType, int sizeIndex, int unusedOrientation, int unusedAverageHeight)
+    void TileMapState::demolishBuildingsInKeepsConstructionFootprint(
+        int playerID, int x, int y, BuildingType buildingType, int size, int orientation, int height)
     {
         int index = 0;
         int const keepX = x;
         int const keepY = y;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, sizeIndex);
+            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
             if (this->BuildingLayer[tile] != 0) {
@@ -32,8 +32,7 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
 
-        // the keep drags three towers and two outbuildings with it, laid out per keep variant
-        buildingType = (short)buildingType - OpenSHC::Map::Buildings::BT_MANORHOUSE;
+        buildingType = (BuildingType)((short)buildingType - OpenSHC::Map::Buildings::BT_MANORHOUSE);
         {
             int const tile = DAT_ViewportRenderState::instance
                                  .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[buildingType][0].y + y]
@@ -100,7 +99,7 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
 
-        for (int buildingID = 1; buildingID < 2000; buildingID++) {
+        for (int buildingID = 1; buildingID < countof(DAT_BuildingsState::instance.buildings); buildingID++) {
             if (DAT_BuildingsState::instance.buildings[buildingID].logicalState
                 == OpenSHC::Map::Buildings::BLS_REMOVE) {
                 MACRO_CALL_MEMBER(

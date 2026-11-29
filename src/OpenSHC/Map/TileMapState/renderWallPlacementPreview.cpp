@@ -1,5 +1,9 @@
 #include "../TileMapState.func.hpp"
 
+#include "OpenSHC/DE/SHCDE/eGM.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Rocks/Enums/EditorRockType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
@@ -13,75 +17,74 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB9E0
-    void TileMapState::renderWallPlacementPreview(uint x, uint y, short kind)
+    void TileMapState::renderWallPlacementPreview(uint x, uint y, short rockKind)
     {
         int variationStep = 0;
         int base = 0;
         int size = 0;
         int index = 0;
-        if (x > 399 || y > 399 || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE
+            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
         this->buildingPlacementFail = FALSE;
-        // every wall kind has its own footprint size and first graphic
-        if (kind == 0) {
+        if (rockKind == 0) {
             size = 1;
             base = 529;
-        } else if (kind == 1) {
+        } else if (rockKind == 1) {
             size = 1;
             base = 533;
-        } else if (kind == 2) {
+        } else if (rockKind == 2) {
             size = 1;
             base = 537;
-        } else if (kind == 3) {
+        } else if (rockKind == 3) {
             size = 1;
             base = 541;
-        } else if (kind == 4) {
+        } else if (rockKind == 4) {
             size = 2;
             base = 465;
-        } else if (kind == 5) {
+        } else if (rockKind == 5) {
             size = 2;
             base = 481;
-        } else if (kind == 6) {
+        } else if (rockKind == 6) {
             size = 2;
             base = 497;
-        } else if (kind == 7) {
+        } else if (rockKind == 7) {
             size = 2;
             base = 513;
-        } else if (kind == 8) {
+        } else if (rockKind == 8) {
             size = 3;
             base = 321;
-        } else if (kind == 9) {
+        } else if (rockKind == 9) {
             size = 3;
             base = 357;
-        } else if (kind == 10) {
+        } else if (rockKind == 10) {
             size = 3;
             base = 393;
-        } else if (kind == 11) {
+        } else if (rockKind == 11) {
             size = 3;
             base = 429;
-        } else if (kind == 12) {
+        } else if (rockKind == 12) {
             base = 65;
             size = 4;
-        } else if (kind == 13) {
+        } else if (rockKind == 13) {
             base = 129;
             size = 4;
-        } else if (kind == 14) {
+        } else if (rockKind == 14) {
             base = 193;
             size = 4;
-        } else if (kind == 15) {
+        } else if (rockKind == 15) {
             base = 257;
             size = 4;
         }
 
         int rotation = this->rockOrientation + this->mapOrientation;
-        if (this->editorRockType == 5) {
+        if (this->editorRockType == OpenSHC::Map::Rocks::Enums::ERT_BIGROCK5) {
             rotation = this->mapOrientation;
         }
-        if (rotation >= 8) {
-            rotation -= 8;
+        if (rotation >= OpenSHC::Map::Enums::MO_UPPER_LIMIT) {
+            rotation -= OpenSHC::Map::Enums::MO_UPPER_LIMIT;
         }
-        // the rotation part of the graphic index does not change over the footprint
         variationStep = rotation / 2 * size * size;
 
         do {
@@ -106,8 +109,8 @@ namespace Map {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
             this->ConstructionGFXLayer[DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y]
                                            .addXgetTile
-                + this->buildingX + x]
-                = this->buildingOrientedPartIndex + GMFirstPictureIndex::instance[56] + variationStep + base - 1;
+                + this->buildingX + x] = this->buildingOrientedPartIndex
+                + GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_ROCKS] + variationStep + base - 1;
             index++;
         } while (index < this->constructionTileCount);
     }

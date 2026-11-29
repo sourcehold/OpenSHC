@@ -21,14 +21,14 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00501D90
-    void TileMapState::raiseLand(int tile, uint y, uint brush, int change)
+    void TileMapState::raiseLand(int tile, int y, uint brush, int change)
     {
         int const baseTile = tile;
         int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
-        uint const baseY = y;
+        int const baseY = y;
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, baseY);
+                TRUE, index, &tile, &y, baseTile, baseY);
             int const brushTile = *(int volatile*)&tile;
             uint const logic = this->LogicLayer[brushTile];
             if ((logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
