@@ -4,7 +4,9 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/Buildings/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -16,13 +18,15 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Buildings::BTPR_BLOCKED;
+
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_APPLE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005160C0
     BOOLEnum TileMapState::prepareAreaForBuildingPlacement(
-        int playerID, uint x, uint y, MappersEnum commandBuildingType, int buildingWidthOrHeight)
+        int playerID, uint x, uint y, MappersEnumShort commandBuildingType, int buildingWidthOrHeight)
     {
         BOOLEnum result = FALSE;
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::storeMinAndMaxHeightOfArea, this)(
@@ -34,13 +38,13 @@ namespace Map {
                 index, buildingWidthOrHeight);
             uint const tileY = y + this->buildingY;
             uint const tileX = x + this->buildingX;
-            if (tileX > 399) {
+            if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return FALSE;
             }
-            if (tileY > 399) {
+            if (tileY > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return FALSE;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * 400 + tileX] == 0) {
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
                 return FALSE;
             }
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
@@ -49,18 +53,17 @@ namespace Map {
                 return FALSE;
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                    tile, playerID, (MappersEnum)(short)commandBuildingType, 1)
-                == 1) {
+                    tile, playerID, (MappersEnum)commandBuildingType, TRUE)
+                == BTPR_BLOCKED) {
                 return FALSE;
             }
             index++;
         } while (index < this->constructionTileCount);
 
-        // the original walks the footprint again through the command parameter
-        commandBuildingType = OpenSHC::Commands::M_MAPPER_NULL;
+        index = 0;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                commandBuildingType, buildingWidthOrHeight);
+                index, buildingWidthOrHeight);
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
                 + this->buildingX;
             int buildingID = DAT_TileMapState::instance.BuildingLayer[tile];
@@ -112,8 +115,8 @@ namespace Map {
                     result = TRUE;
                 }
             }
-            commandBuildingType = (MappersEnum)(commandBuildingType + 1);
-        } while (commandBuildingType < this->constructionTileCount);
+            index++;
+        } while (index < this->constructionTileCount);
         return result;
     }
 
