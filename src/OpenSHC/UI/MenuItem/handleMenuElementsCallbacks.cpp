@@ -37,371 +37,318 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4290
     int MenuItem::handleMenuElementsCallbacks()
     {
-        int* piVar1;
-        int* piVar2;
-        MenuItemSecondItemTypeData* pMVar3;
-        Menu* pMVar4;
-        DWORD DVar5;
-        BOOLEnum BVar6;
-        int iVar7;
-        int iVar8;
-        int yPos;
-        int xPos;
-        int iVar9;
-        MenuItemTypeInt MVar10;
-        int heigth;
-        int iStack_1c;
-        int iStack_18;
-        int iStack_14;
-        int iStack_10;
-        int iStack_c;
-        MenuItemTypeInt local_8;
-        int iStack_4;
-        MVar10 = this->menuItemType & OpenSHC::UI::Enums::MIT_MENU_ITEM_TYPE_ID_PARTUnk;
-        if ((!this->iconDeactivatedUnk_0x36) && (!this->unknownZero)) {
-            this->hovering = 0;
-            local_8 = MVar10;
-            if (MVar10 != ((MenuItemType)0)) {
-                if ((MVar10 == ((MenuItemType)1)) && (DAT_ScrollingHandler::instance.isScrolling_0x0)) {
-                    (*(this->menuItemActionHandler).simple)((this->callbackParameter).parameter);
-                    return 0;
-                }
-                if ((this->clicked)
-                    && (DVar5 = timeGetTime(),
-                        this->menuPointer->thousand
-                            < (int)(DVar5 - (this->secondItemTypeData).buttonState.clickTimestamp_0x4))) {
-                    this->clicked = 0;
-                }
-                if ((MVar10 == OpenSHC::UI::Enums::MIT_SLIDERUnk) || (MVar10 == OpenSHC::UI::Enums::MIT_SCROLLBARUnk)) {
-                    if (!this->menuPointer->one) {
-                        iVar8 = (this->secondItemTypeData).buttonState.someTimestamp_1_0x0;
-                        pMVar3 = &this->secondItemTypeData;
-                        piVar1 = &(this->secondItemTypeData).buttonState.countTo100;
-                        if ((this->secondItemTypeData).buttonState.countTo100 < iVar8) {
-                            *piVar1 = iVar8;
-                        }
-                        iVar8 = (this->secondItemTypeData).buttonState.clickTimestamp_0x4;
-                        piVar2 = &(this->secondItemTypeData).buttonState.clickTimestamp_0x4;
-                        if (iVar8 < *piVar1) {
-                            *piVar1 = iVar8;
-                        }
-                        (*(this->menuItemActionHandler).slider)(
-                            (this->callbackParameter).parameter, 4, (int*)pMVar3, piVar2, piVar1);
-                        if (DAT_MouseState::instance.scrollEventData == 7) {
-                            (*(this->menuItemActionHandler).slider)(
-                                (this->callbackParameter).parameter, 6, (int*)pMVar3, piVar2, piVar1);
-                        } else if (DAT_MouseState::instance.scrollEventData == 8) {
-                            (*(this->menuItemActionHandler).slider)(
-                                (this->callbackParameter).parameter, 5, (int*)pMVar3, piVar2, piVar1);
-                        }
-                        iStack_c = (pMVar3->buttonState).someTimestamp_1_0x0;
-                        if (*piVar2 < iStack_c) {
-                            *piVar2 = iStack_c;
-                        }
-                        if (*piVar1 < iStack_c) {
-                            *piVar1 = iStack_c;
-                        }
-                        iVar8 = *piVar2;
-                        if (iVar8 < *piVar1) {
-                            *piVar1 = iVar8;
-                        }
-                        if ((!DAT_MouseState::instance.leftClickStart) && (!DAT_MouseState::instance.leftClickState)) {
-                            (this->secondItemTypeData).buttonState.currentButtonPictureInGm_0xc = -1000;
-                            return 0;
-                        }
-                        iVar9 = this->itemWidth;
-                        iStack_1c = 0;
-                        iStack_10 = 0;
-                        iStack_14 = DAT_MouseState::instance.screenSpaceX;
-                        iStack_4 = this->menuPointer->xPosition + (this->position).position.x;
-                        iStack_18 = iStack_4;
-                        if (local_8 == OpenSHC::UI::Enums::MIT_SCROLLBARUnk) {
-                            iStack_18 = this->menuPointer->yPosition + (this->position).position.y;
-                            iVar9 = this->itemHeight;
-                            iStack_14 = DAT_MouseState::instance.screenSpaceY;
-                        }
-                        iVar8 = iVar8 - iStack_c;
-                        iVar7 = iVar9;
-                        if (0 < iVar8) {
-                            iVar7 = iVar9 / (iVar8 + 1);
-                            if (iVar7 <= (this->firstItemTypeData).itemsToSkip) {
-                                iVar7 = (this->firstItemTypeData).itemsToSkip;
-                            }
-                            iStack_1c = ((*piVar1 - iStack_c) * (iVar9 - iVar7)) / iVar8;
-                        }
-                        BVar6 = MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox,
-                            DAT_MouseState::ptr)(iStack_4, this->menuPointer->yPosition + (this->position).position.y,
-                            this->itemWidth, this->itemHeight);
-                        if (BVar6) {
-                            this->hovering = 1;
-                        }
-                        pMVar4 = this->menuPointer;
-                        if (local_8 == OpenSHC::UI::Enums::MIT_SLIDERUnk) {
-                            yPos = pMVar4->yPosition + (this->position).position.y;
-                            xPos = pMVar4->xPosition + (this->position).position.x + iStack_1c;
-                            iVar8 = iVar7;
-                            heigth = this->itemHeight;
-                        } else {
-                            iVar8 = this->itemWidth;
-                            yPos = pMVar4->yPosition + (this->position).position.y + iStack_1c;
-                            xPos = pMVar4->xPosition + (this->position).position.x;
-                            heigth = iVar7;
-                        }
-                        BVar6 = MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox,
-                            DAT_MouseState::ptr)(xPos, yPos, iVar8, heigth);
-                        if (BVar6) {
-                            iStack_10 = 1;
-                        }
-                        if (!DAT_MouseState::instance.leftClickStart) {
-                            if ((DAT_MouseState::instance.leftClickState)
-                                && (-1000 < (this->secondItemTypeData).buttonState.currentButtonPictureInGm_0xc)) {
-                                iVar8 = (pMVar3->buttonState).someTimestamp_1_0x0;
-                                iStack_4 = *piVar2 - iVar8;
-                                if (0 < iStack_4) {
-                                    *piVar1
-                                        = ((((((iVar9 - iVar7) / iStack_4) / 2
-                                                 - (this->secondItemTypeData).buttonState.currentButtonPictureInGm_0xc)
-                                                - iStack_18)
-                                               + iStack_14)
-                                              * iStack_4)
-                                            / (iVar9 - iVar7)
-                                        + iVar8;
-                                    if (*piVar2 < iVar8) {
-                                        *piVar2 = iVar8;
-                                    }
-                                    if (*piVar1 < iVar8) {
-                                        *piVar1 = iVar8;
-                                    }
-                                    if (*piVar2 < *piVar1) {
-                                        *piVar1 = *piVar2;
-                                    }
-                                    (*(this->menuItemActionHandler).slider)(
-                                        (this->callbackParameter).parameter, 3, (int*)pMVar3, piVar2, piVar1);
-                                    iVar8 = (pMVar3->buttonState).someTimestamp_1_0x0;
-                                    if (*piVar2 < iVar8) {
-                                        *piVar2 = iVar8;
-                                    }
-                                    if (*piVar1 < iVar8) {
-                                        *piVar1 = iVar8;
-                                    }
-                                    if (*piVar2 < *piVar1) {
-                                        *piVar1 = *piVar2;
-                                    }
-                                }
-                            }
-                        } else if (this->hovering) {
-                            if (!iStack_10) {
-                                if (iStack_14 < iStack_18 + iStack_1c) {
-                                    iStack_10 = ((*piVar2 - (pMVar3->buttonState).someTimestamp_1_0x0) * iVar7)
-                                        / (iVar9 - iVar7);
-                                    if (!iStack_10) {
-                                        iStack_10 = 1;
-                                    }
-                                    (*(this->menuItemActionHandler).slider)(
-                                        (this->callbackParameter).parameter, 7, (int*)pMVar3, piVar2, &iStack_10);
-                                    *piVar1 = *piVar1 - iStack_10;
-                                    if (*piVar1 < (pMVar3->buttonState).someTimestamp_1_0x0) {
-                                        *piVar1 = (pMVar3->buttonState).someTimestamp_1_0x0;
-                                    }
-                                    (*(this->menuItemActionHandler).slider)(
-                                        (this->callbackParameter).parameter, 2, (int*)pMVar3, piVar2, piVar1);
-                                } else {
-                                    iStack_10 = ((*piVar2 - (pMVar3->buttonState).someTimestamp_1_0x0) * iVar7)
-                                        / (iVar9 - iVar7);
-                                    if (!iStack_10) {
-                                        iStack_10 = 1;
-                                    }
-                                    (*(this->menuItemActionHandler).slider)(
-                                        (this->callbackParameter).parameter, 7, (int*)pMVar3, piVar2, &iStack_10);
-                                    *piVar1 = *piVar1 + iStack_10;
-                                    if (*piVar2 < *piVar1) {
-                                        *piVar1 = *piVar2;
-                                    }
-                                    (*(this->menuItemActionHandler).slider)(
-                                        (this->callbackParameter).parameter, 2, (int*)pMVar3, piVar2, piVar1);
-                                }
-                            } else {
-                                (this->secondItemTypeData).buttonState.currentButtonPictureInGm_0xc
-                                    = (iStack_14 - iStack_18) - iStack_1c;
-                                if (*piVar1 < (pMVar3->buttonState).someTimestamp_1_0x0) {
-                                    *piVar1 = (pMVar3->buttonState).someTimestamp_1_0x0;
-                                }
-                                if (*piVar2 < *piVar1) {
-                                    *piVar1 = *piVar2;
-                                }
-                                (*(this->menuItemActionHandler).slider)(
-                                    (this->callbackParameter).parameter, 3, (int*)pMVar3, piVar2, piVar1);
-                            }
-                            iVar8 = (pMVar3->buttonState).someTimestamp_1_0x0;
-                            if (*piVar2 < iVar8) {
-                                *piVar2 = iVar8;
-                            }
-                            if (*piVar1 < iVar8) {
-                                *piVar1 = iVar8;
-                            }
-                            if (*piVar2 < *piVar1) {
-                                *piVar1 = *piVar2;
-                                return 0;
-                            }
-                        }
-                    } else {
-                        piVar1 = &(this->secondItemTypeData).buttonState.countTo100;
-                        piVar2 = &(this->secondItemTypeData).buttonState.clickTimestamp_0x4;
-                        (*(this->menuItemActionHandler).slider)(
-                            (this->callbackParameter).parameter, 1, (int*)&this->secondItemTypeData, piVar2, piVar1);
-                        iVar8 = (this->secondItemTypeData).buttonState.someTimestamp_1_0x0;
-                        (this->secondItemTypeData).buttonState.currentButtonPictureInGm_0xc = -1000;
-                        if (*piVar2 < iVar8) {
-                            *piVar2 = iVar8;
-                        }
-                        if (*piVar1 < iVar8) {
-                            *piVar1 = iVar8;
-                        }
-                        if (*piVar2 < *piVar1) {
-                            *piVar1 = *piVar2;
-                            return 0;
-                        }
-                    }
-                } else {
-                    DAT_StopHandlingMenuItems::instance = 1;
-                    BVar6 = MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
-                        this->menuPointer->xPosition + (this->position).position.x,
-                        this->menuPointer->yPosition + (this->position).position.y, this->itemWidth, this->itemHeight);
-                    if (BVar6) {
-                        DAT_MenuHandlerState::instance.field_0x3c = 1;
-                        DAT_ButtonX::instance = this->menuPointer->xPosition + (this->position).position.x;
-                        DAT_ButtonY::instance = this->menuPointer->yPosition + (this->position).position.y;
-                        BOOL_CurrentMenuClickState::instance = (BOOLEnum)this->clicked;
-                        if ((this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_GM_DATA_IMAGE)
-                            && (((this->firstItemTypeData).gmDataIndex
-                                    & OpenSHC::Rendering::Enums::GDI_USE_PIXEL_MOUSE_HIT_CHECKUnk)
-                                != OpenSHC::Rendering::Enums::GDI_NONE_0)) {
-                            DAT_CurrentButtonGmDataIndex::instance = (this->firstItemTypeData).gmDataIndex & 0x7fffff;
-                            DAT_ButtonCurrentlyInteracting::instance
-                                = (BOOLEnum)(short)(this->hovering | this->clicked);
-                            DAT_CurrentButtonPictureInGm::instance
-                                = (this->secondItemTypeData).buttonState.currentButtonPictureInGm_0xc;
-                            BVar6 = MACRO_CALL_MEMBER(
-                                OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::isMouseOnButtonImageUnk,
-                                AlphaAndButtonSurfaceObj::ptr)();
-                            if (!BVar6) {
-                                return 0;
-                            }
-                        }
-                        if (((*(int*)&this->textMessageLookupIndex) != -1)
-                            && (!DAT_MenuModalComposition1::instance.mbr_0x78)) {
-                            this->menuPointer->hoveredItem = this;
-                        }
-                        pMVar4 = this->menuPointer;
-                        if ((pMVar4->someMenuItemPtr_0x3c != this) && (!pMVar4->field_0x40)) {
-                            iVar8 = (int)(this->textMessageLookupIndex).field_0x2;
-                            if (iVar8 == 1) {
-                                pMVar4->someMenuItemPtr_0x3c = this;
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk,
-                                    DAT_SFXState::ptr)(((SoundEffectID)0x88));
-                                this->menuPointer->field_0x40 = 1;
-                            } else if (iVar8 - 2U < 6) {
-                                pMVar4->someMenuItemPtr_0x3c = this;
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                                    (OpenSHC::Audio::SFX::SoundEffectID)(this->textMessageLookupIndex.field_0x2
-                                        + (OpenSHC::Audio::SFX::SEID_SIEGE_EQUIPMENT_DESTROYED
-                                            | OpenSHC::Audio::SFX::SEID_QUARRY_STONE_LIFT_01)));
-                                this->menuPointer->field_0x40 = 1;
-                            }
-                        }
-                        this->hovering = 1;
-                        if (MVar10 == OpenSHC::UI::Enums::MIT_TEXT_OR_STATE_OR_PLAYER_DEPENDENTUnk) {
-                            if (DAT_MouseState::instance.rightClickStart) {
-                            LAB_004f444b:
-                                DVar5 = timeGetTime();
-                                (this->secondItemTypeData).buttonState.clickTimestamp_0x4 = DVar5;
-                                (this->secondItemTypeData).buttonState.someTimestamp_1_0x0 = DVar5;
-                                this->clicked = 1;
-                                BOOL_CurrentMenuClickState::instance = TRUE;
-                                (*(this->menuItemActionHandler).simple)((this->callbackParameter).parameter);
-                                (this->secondItemTypeData).buttonState.countTo100 = 0;
-                                this->clicked = (undefined2)BOOL_CurrentMenuClickState::instance;
-                                return (int)(DAT_StopHandlingMenuItems::instance);
-                            }
-                        } else {
-                            if (DAT_MouseState::instance.leftClickStart)
-                                goto LAB_004f444b;
-                            if ((!DAT_MouseState::instance.leftClickState) || (MVar10 != ((MenuItemType)2))) {
-                                if ((DAT_MouseState::instance.draggingStopped) && (MVar10 == ((MenuItemType)10))) {
-                                    DVar5 = timeGetTime();
-                                    (this->secondItemTypeData).buttonState.clickTimestamp_0x4 = DVar5;
-                                    (this->secondItemTypeData).buttonState.someTimestamp_1_0x0 = DVar5;
-                                    this->clicked = 1;
-                                    BOOL_CurrentMenuClickState::instance = TRUE;
-                                    (*(this->menuItemActionHandler).simple)((this->callbackParameter).parameter);
-                                    (this->secondItemTypeData).buttonState.countTo100 = 0;
-                                    this->clicked = (undefined2)BOOL_CurrentMenuClickState::instance;
-                                    DAT_StopHandlingMenuItems::instance = 0;
-                                    return 0;
-                                }
-                                if (this->menuItemRenderFunctionType == ((MenuItemRenderFunctionType)2)) {
-                                    if (DAT_MouseState::instance.scrollEventData == 7) {
-                                        iVar8 = 2;
-                                    } else {
-                                        if (DAT_MouseState::instance.scrollEventData != 8) {
-                                            return 0;
-                                        }
-                                        iVar8 = 1;
-                                    }
-                                    DVar5 = timeGetTime();
-                                    (this->secondItemTypeData).buttonState.clickTimestamp_0x4 = DVar5;
-                                    (this->secondItemTypeData).buttonState.someTimestamp_1_0x0 = DVar5;
-                                    this->clicked = 1;
-                                    BOOL_CurrentMenuClickState::instance = TRUE;
-                                    if (!DAT_MouseState::instance.midClickState) {
-                                        iVar9 = 10;
-                                        do {
-                                            (*(this->menuItemActionHandler).simple)(iVar8);
-                                            iVar9 = iVar9 + -1;
-                                        } while (iVar9);
-                                    } else {
-                                        iVar9 = 100;
-                                        do {
-                                            (*(this->menuItemActionHandler).simple)(iVar8);
-                                            iVar9 = iVar9 + -1;
-                                        } while (iVar9);
-                                    }
-                                    (this->secondItemTypeData).buttonState.countTo100 = 0;
-                                    this->clicked = (undefined2)BOOL_CurrentMenuClickState::instance;
-                                    return (int)(DAT_StopHandlingMenuItems::instance);
-                                }
-                            } else {
-                                DVar5 = timeGetTime();
-                                (this->secondItemTypeData).buttonState.clickTimestamp_0x4 = DVar5;
-                                iVar8 = (this->secondItemTypeData).buttonState.someTimestamp_1_0x0;
-                                this->clicked = 1;
-                                BOOL_CurrentMenuClickState::instance = TRUE;
-                                if (0x27 < (int)(DVar5 - iVar8)) {
-                                    (this->secondItemTypeData).buttonState.countTo100
-                                        = (this->secondItemTypeData).buttonState.countTo100 + 1;
-                                    (this->secondItemTypeData).buttonState.someTimestamp_1_0x0
-                                        = (this->secondItemTypeData).buttonState.clickTimestamp_0x4;
-                                    if (99 < (this->secondItemTypeData).buttonState.countTo100) {
-                                        (this->secondItemTypeData).buttonState.countTo100 = 99;
-                                    }
-                                    DAT_00ed31d0::instance = (this->secondItemTypeData).buttonState.countTo100;
-                                    if (DAT_UIDragDropDefinedData::instance
-                                            .UI_DragTicks[(this->secondItemTypeData).buttonState.countTo100]
-                                        != 0) {
-                                        (*(this->menuItemActionHandler).simple)((this->callbackParameter).parameter);
-                                        this->clicked = (undefined2)BOOL_CurrentMenuClickState::instance;
-                                        (this->secondItemTypeData).buttonState.countTo100 = DAT_00ed31d0::instance;
-                                        return (int)(DAT_StopHandlingMenuItems::instance);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+        MenuItemTypeInt const type = this->menuItemType & OpenSHC::UI::Enums::MIT_MENU_ITEM_TYPE_ID_PARTUnk;
+        if (this->iconDeactivatedUnk_0x36 || this->unknownZero) {
+            return 0;
+        }
+        this->hovering = 0;
+        if (type == ((MenuItemType)0)) {
+            (*this->menuItemActionHandler.simple)(this->callbackParameter.parameter);
+            return 0;
+        }
+        if (type == ((MenuItemType)1) && DAT_ScrollingHandler::instance.isScrolling_0x0) {
+            (*this->menuItemActionHandler.simple)(this->callbackParameter.parameter);
+            return 0;
+        }
+        if (this->clicked
+            && (int)(timeGetTime() - this->secondItemTypeData.buttonState.clickTimestamp_0x4)
+                > this->menuPointer->thousand) {
+            this->clicked = 0;
+        }
+        if (type != OpenSHC::UI::Enums::MIT_SLIDERUnk && type != OpenSHC::UI::Enums::MIT_SCROLLBARUnk) {
+            DAT_StopHandlingMenuItems::instance = 1;
+            if (!MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
+                    this->menuPointer->xPosition + this->position.position.x,
+                    this->menuPointer->yPosition + this->position.position.y, this->itemWidth, this->itemHeight)) {
                 return 0;
             }
-            (*(this->menuItemActionHandler).simple)((this->callbackParameter).parameter);
+            DAT_MenuHandlerState::instance.field_0x3c = 1;
+            DAT_ButtonX::instance = this->menuPointer->xPosition + this->position.position.x;
+            DAT_ButtonY::instance = this->menuPointer->yPosition + this->position.position.y;
+            BOOL_CurrentMenuClickState::instance = (BOOLEnum)this->clicked;
+            if (this->menuItemRenderFunctionType == OpenSHC::UI::Enums::MIRFT_GM_DATA_IMAGE
+                && (this->firstItemTypeData.gmDataIndex & OpenSHC::Rendering::Enums::GDI_USE_PIXEL_MOUSE_HIT_CHECKUnk)
+                    != OpenSHC::Rendering::Enums::GDI_NONE_0) {
+                DAT_CurrentButtonGmDataIndex::instance = this->firstItemTypeData.gmDataIndex & 0x7fffff;
+                DAT_ButtonCurrentlyInteracting::instance = (BOOLEnum)(this->hovering | this->clicked);
+                DAT_CurrentButtonPictureInGm::instance
+                    = this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc;
+                if (!MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::isMouseOnButtonImageUnk,
+                        AlphaAndButtonSurfaceObj::ptr)()) {
+                    return 0;
+                }
+            }
+            if (*(int*)&this->textMessageLookupIndex != -1 && !DAT_MenuModalComposition1::instance.mbr_0x78) {
+                this->menuPointer->hoveredItem = this;
+            }
+            if (this->menuPointer->someMenuItemPtr_0x3c != this && !this->menuPointer->field_0x40) {
+                int const sound = this->textMessageLookupIndex.field_0x2;
+                if (sound != 1) {
+                    if ((uint)(sound - 2) <= 5) {
+                        this->menuPointer->someMenuItemPtr_0x3c = this;
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
+                            (SoundEffectID)(this->textMessageLookupIndex.field_0x2 + 0x7f));
+                        this->menuPointer->field_0x40 = 1;
+                    }
+                } else {
+                    this->menuPointer->someMenuItemPtr_0x3c = this;
+                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
+                        ((SoundEffectID)0x88));
+                    this->menuPointer->field_0x40 = 1;
+                }
+            }
+            this->hovering = 1;
+            if (type == OpenSHC::UI::Enums::MIT_TEXT_OR_STATE_OR_PLAYER_DEPENDENTUnk
+                    ? DAT_MouseState::instance.rightClickStart
+                    : DAT_MouseState::instance.leftClickStart) {
+                DWORD const now = timeGetTime();
+                this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
+                this->secondItemTypeData.buttonState.someTimestamp_1_0x0 = now;
+                this->clicked = 1;
+                BOOL_CurrentMenuClickState::instance = TRUE;
+                (*this->menuItemActionHandler.simple)(this->callbackParameter.parameter);
+                this->secondItemTypeData.buttonState.countTo100 = 0;
+                this->clicked = (short)BOOL_CurrentMenuClickState::instance;
+                return DAT_StopHandlingMenuItems::instance;
+            }
+            if (type == OpenSHC::UI::Enums::MIT_TEXT_OR_STATE_OR_PLAYER_DEPENDENTUnk) {
+                return 0;
+            }
+            if (DAT_MouseState::instance.leftClickState && type == ((MenuItemType)2)) {
+                DWORD const now = timeGetTime();
+                this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
+                this->clicked = 1;
+                BOOL_CurrentMenuClickState::instance = TRUE;
+                if ((int)(now - this->secondItemTypeData.buttonState.someTimestamp_1_0x0) < 0x28) {
+                    return 0;
+                }
+                this->secondItemTypeData.buttonState.countTo100 = this->secondItemTypeData.buttonState.countTo100 + 1;
+                this->secondItemTypeData.buttonState.someTimestamp_1_0x0
+                    = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
+                if (this->secondItemTypeData.buttonState.countTo100 >= 100) {
+                    this->secondItemTypeData.buttonState.countTo100 = 99;
+                }
+                DAT_00ed31d0::instance = this->secondItemTypeData.buttonState.countTo100;
+                if (DAT_UIDragDropDefinedData::instance.UI_DragTicks[this->secondItemTypeData.buttonState.countTo100]
+                    == 0) {
+                    return 0;
+                }
+                (*this->menuItemActionHandler.simple)(this->callbackParameter.parameter);
+                this->clicked = (short)BOOL_CurrentMenuClickState::instance;
+                this->secondItemTypeData.buttonState.countTo100 = DAT_00ed31d0::instance;
+                return DAT_StopHandlingMenuItems::instance;
+            }
+            if (DAT_MouseState::instance.draggingStopped && type == ((MenuItemType)10)) {
+                DWORD const now = timeGetTime();
+                this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
+                this->secondItemTypeData.buttonState.someTimestamp_1_0x0 = now;
+                this->clicked = 1;
+                BOOL_CurrentMenuClickState::instance = TRUE;
+                (*this->menuItemActionHandler.simple)(this->callbackParameter.parameter);
+                this->secondItemTypeData.buttonState.countTo100 = 0;
+                this->clicked = (short)BOOL_CurrentMenuClickState::instance;
+                DAT_StopHandlingMenuItems::instance = 0;
+                return 0;
+            }
+            if (this->menuItemRenderFunctionType != ((MenuItemRenderFunctionType)2)) {
+                return 0;
+            }
+            int direction;
+            if (DAT_MouseState::instance.scrollEventData == 7) {
+                direction = 2;
+            } else if (DAT_MouseState::instance.scrollEventData == 8) {
+                direction = 1;
+            } else {
+                return 0;
+            }
+            DWORD const now = timeGetTime();
+            this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
+            this->secondItemTypeData.buttonState.someTimestamp_1_0x0 = now;
+            this->clicked = 1;
+            BOOL_CurrentMenuClickState::instance = TRUE;
+            if (DAT_MouseState::instance.midClickState) {
+                for (int i = 100; i != 0; i--) {
+                    (*this->menuItemActionHandler.simple)(direction);
+                }
+            } else {
+                for (int i = 10; i != 0; i--) {
+                    (*this->menuItemActionHandler.simple)(direction);
+                }
+            }
+            this->secondItemTypeData.buttonState.countTo100 = 0;
+            this->clicked = (short)BOOL_CurrentMenuClickState::instance;
+            return DAT_StopHandlingMenuItems::instance;
+        }
+        if (this->menuPointer->one) {
+            int* const min = &this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
+            int* const max = &this->secondItemTypeData.buttonState.clickTimestamp_0x4;
+            int* const value = &this->secondItemTypeData.buttonState.countTo100;
+            (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 1, min, max, value);
+            int const lowest = *min;
+            this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc = -1000;
+            if (*max < lowest) {
+                *max = lowest;
+            }
+            if (*value < lowest) {
+                *value = lowest;
+            }
+            int const highest = *max;
+            if (*value > highest) {
+                *value = highest;
+            }
+            return 0;
+        }
+        if (this->secondItemTypeData.buttonState.countTo100
+            < this->secondItemTypeData.buttonState.someTimestamp_1_0x0) {
+            this->secondItemTypeData.buttonState.countTo100 = this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
+        }
+        if (this->secondItemTypeData.buttonState.countTo100 > this->secondItemTypeData.buttonState.clickTimestamp_0x4) {
+            this->secondItemTypeData.buttonState.countTo100 = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
+        }
+        int* const min = &this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
+        int* const max = &this->secondItemTypeData.buttonState.clickTimestamp_0x4;
+        int* const value = &this->secondItemTypeData.buttonState.countTo100;
+        (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 4, min, max, value);
+        if (DAT_MouseState::instance.scrollEventData == 7) {
+            (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 6, min, max, value);
+        } else if (DAT_MouseState::instance.scrollEventData == 8) {
+            (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 5, min, max, value);
+        }
+        int const lowest = *min;
+        if (*max < lowest) {
+            *max = lowest;
+        }
+        if (*value < lowest) {
+            *value = lowest;
+        }
+        int const highest = *max;
+        if (*value > highest) {
+            *value = highest;
+        }
+        if (!DAT_MouseState::instance.leftClickStart && !DAT_MouseState::instance.leftClickState) {
+            this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc = -1000;
+            return 0;
+        }
+        int size = this->itemWidth;
+        int offset = 0;
+        int insideThumb = 0;
+        int mouse = DAT_MouseState::instance.screenSpaceX;
+        int left = this->menuPointer->xPosition + this->position.position.x;
+        int start = left;
+        if (type == OpenSHC::UI::Enums::MIT_SCROLLBARUnk) {
+            start = this->menuPointer->yPosition + this->position.position.y;
+            size = this->itemHeight;
+            mouse = DAT_MouseState::instance.screenSpaceY;
+        }
+        int const range = highest - lowest;
+        int thumb = size;
+        if (range > 0) {
+            thumb = size / (range + 1);
+            if (thumb <= this->firstItemTypeData.itemsToSkip) {
+                thumb = this->firstItemTypeData.itemsToSkip;
+            }
+            offset = ((*value - lowest) * (size - thumb)) / range;
+        }
+        if (MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
+                left, this->menuPointer->yPosition + this->position.position.y, this->itemWidth, this->itemHeight)) {
+            this->hovering = 1;
+        }
+        BOOLEnum insideBox;
+        if (type == OpenSHC::UI::Enums::MIT_SLIDERUnk) {
+            insideBox = MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
+                this->menuPointer->xPosition + this->position.position.x + offset,
+                this->menuPointer->yPosition + this->position.position.y, thumb, this->itemHeight);
+        } else {
+            insideBox = MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
+                this->menuPointer->xPosition + this->position.position.x,
+                this->menuPointer->yPosition + this->position.position.y + offset, this->itemWidth, thumb);
+        }
+        if (insideBox) {
+            insideThumb = 1;
+        }
+        if (DAT_MouseState::instance.leftClickStart) {
+            if (!this->hovering) {
+                return 0;
+            }
+            if (insideThumb) {
+                this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc = mouse - start - offset;
+                if (*value < *min) {
+                    *value = *min;
+                }
+                if (*value > *max) {
+                    *value = *max;
+                }
+                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 3, min, max, value);
+            } else if (mouse < start + offset) {
+                insideThumb = ((*max - *min) * thumb) / (size - thumb);
+                if (!insideThumb) {
+                    insideThumb = 1;
+                }
+                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7, min, max, &insideThumb);
+                *value = *value - insideThumb;
+                if (*value < *min) {
+                    *value = *min;
+                }
+                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 2, min, max, value);
+            } else {
+                insideThumb = ((*max - *min) * thumb) / (size - thumb);
+                if (!insideThumb) {
+                    insideThumb = 1;
+                }
+                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7, min, max, &insideThumb);
+                *value = *value + insideThumb;
+                if (*value > *max) {
+                    *value = *max;
+                }
+                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 2, min, max, value);
+            }
+            int const lowest2 = *min;
+            if (*max < lowest2) {
+                *max = lowest2;
+            }
+            if (*value < lowest2) {
+                *value = lowest2;
+            }
+            if (*value > *max) {
+                *value = *max;
+            }
+            return 0;
+        }
+        if (!DAT_MouseState::instance.leftClickState) {
+            return 0;
+        }
+        if (this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc <= -1000) {
+            return 0;
+        }
+        left = *max - *min;
+        if (left <= 0) {
+            return 0;
+        }
+        *value = (((size - thumb) / left / 2 - this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc - start
+                      + mouse)
+                     * left)
+                / (size - thumb)
+            + *min;
+        int const lowest3 = *min;
+        if (*max < lowest3) {
+            *max = lowest3;
+        }
+        if (*value < lowest3) {
+            *value = lowest3;
+        }
+        if (*value > *max) {
+            *value = *max;
+        }
+        (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 3, min, max, value);
+        int const lowest4 = *min;
+        if (*max < lowest4) {
+            *max = lowest4;
+        }
+        if (*value < lowest4) {
+            *value = lowest4;
+        }
+        if (*value > *max) {
+            *value = *max;
         }
         return 0;
     }
