@@ -1,7 +1,9 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
+#include "OpenSHC/Map/Buildings/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -11,34 +13,41 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Buildings::BPFS_BLOCKED;
+    using OpenSHC::Map::Buildings::BPFS_NONE;
+
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
 
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
-    // FUNCTION: STRONGHOLDCRUSADER 0x004FA2D0
-    void TileMapState::checkDrawbridgePlacement(int x, int volatile y)
+    static __forceinline BOOLEnum isOnMap(uint x, uint y)
     {
-        if (this->buildingPlacementFail != FALSE) {
+        return x <= MC_MAP_XY_LIMIT_INCLUSIVE && y <= MC_MAP_XY_LIMIT_INCLUSIVE
+            && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x];
+    }
+
+    // FUNCTION: STRONGHOLDCRUSADER 0x004FA2D0
+    void TileMapState::checkDrawbridgePlacement(int x, int y)
+    {
+        if (this->buildingPlacementFail != BPFS_NONE) {
             return;
         }
-        this->buildingPlacementFail = TRUE;
+        this->buildingPlacementFail = BPFS_BLOCKED;
 
-        for (int rotation = 0; rotation < 4; rotation++) {
-            int buildings[9];
-            for (int count = 0; count < 9; count++) {
-                int const baseY = y;
-                uint const tileY = baseY + DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].y;
-                int const offsetX = DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].x;
-                uint const tileX = offsetX + x;
+        for (int rotation = 0; rotation < countof(DAT_TerrainDefinedData::instance.drawBridgeOffsets); rotation++) {
+            int buildings[countof(DAT_TerrainDefinedData::instance.drawBridgeOffsets[0])];
+            for (int count = 0; count < countof(buildings); count++) {
                 buildings[count] = 0;
-                if (tileX > 399 || tileY > 399) {
+                if (!isOnMap(DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].x + x,
+                        DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].y + y)) {
                     break;
                 }
-                if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * 400 + tileX] == 0) {
-                    break;
-                }
-                int const tile = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + offsetX + x;
+                int const tile
+                    = DAT_ViewportRenderState::instance
+                          .translationMatrix[DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].y + y]
+                          .addXgetTile
+                    + DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].x + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                     break;
                 }
@@ -62,7 +71,6 @@ namespace Map {
             } else {
                 continue;
             }
-            // the gatehouse faces along one axis, so only two of the four rotations can carry a bridge
             if (DAT_BuildingsState::instance.buildings[buildings[0]].buildingVariation == 81) {
                 if (rotation == 1 || rotation == 3) {
                     continue;
@@ -85,7 +93,7 @@ namespace Map {
             }
             this->uiBuildingRotation = rotation * 2;
             this->field_0x554944 = this->uiBuildingRotation * 25;
-            this->buildingPlacementFail = FALSE;
+            this->buildingPlacementFail = BPFS_NONE;
             return;
         }
     }
