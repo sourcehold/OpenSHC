@@ -2044,12 +2044,11 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.year
                                                 = DAT_GameState::instance.mapAndTime.year;
                                         LAB_004c4072:
-                                            iVar18 = DAT_GameState::instance.mapAndTime.month;
                                             iVar22 = DAT_GameState::instance.mapAndTime.month + 1;
                                             this->scenarioEvents[_eventIndex].header.month = iVar22;
                                             if (iVar22 >= 12) {
                                                 this->scenarioEvents[_eventIndex].header.year++;
-                                                this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xb;
+                                                this->scenarioEvents[_eventIndex].header.month = iVar22 - 12;
                                                 MACRO_CALL_MEMBER(
                                                     Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                                 break;
