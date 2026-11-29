@@ -284,3 +284,4 @@ src/OpenSHC/Map/Units/UpdatePikeman.cpp
 src/OpenSHC/Rendering/ViewportRenderState/xyAreValid.cpp
 src/OpenSHC/Map/Units/UpdateCamel.cpp
 src/OpenSHC/Map/Units/UpdateLady.cpp
+src/OpenSHC/Map/Units/UpdateMother.cpp
