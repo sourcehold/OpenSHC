@@ -1234,8 +1234,8 @@ namespace Map {
                                             + ((int)uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (0xb < iVar18) {
-                                            _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                            *_pConditionIsMet = *_pConditionIsMet + 1;
+                                            this->scenarioEvents[_eventIndex].header.year
+                                                = this->scenarioEvents[_eventIndex].header.year + 1;
                                             this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         }
                                     LAB_004c4621:
@@ -1351,8 +1351,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -1398,8 +1398,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -1445,8 +1445,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -1497,8 +1497,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -1536,8 +1536,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -1597,8 +1597,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -1676,8 +1676,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -1759,8 +1759,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -1814,8 +1814,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -1955,8 +1955,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -2067,8 +2067,8 @@ namespace Map {
                                             iVar22 = DAT_GameState::instance.mapAndTime.month + 1;
                                             this->scenarioEvents[_eventIndex].header.month = iVar22;
                                             if (0xb < iVar22) {
-                                                _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                                *_pConditionIsMet = *_pConditionIsMet + 1;
+                                                this->scenarioEvents[_eventIndex].header.year
+                                                    = this->scenarioEvents[_eventIndex].header.year + 1;
                                                 this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xb;
                                                 MACRO_CALL_MEMBER(
                                                     Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -2155,8 +2155,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -2215,8 +2215,8 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + 1;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + 1;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
@@ -2502,8 +2502,8 @@ namespace Map {
                                     if (!_repeatMonths) {
                                         this->scenarioEvents[_eventIndex].header.done = 1;
                                     } else {
-                                        _pConditionIsMet = &this->scenarioEvents[_eventIndex].header.year;
-                                        *_pConditionIsMet = *_pConditionIsMet + _repeatMonths / 0xc;
+                                        this->scenarioEvents[_eventIndex].header.year
+                                            = this->scenarioEvents[_eventIndex].header.year + _repeatMonths / 0xc;
                                         iVar18 = this->scenarioEvents[_eventIndex].header.year;
                                         this->scenarioEvents[_eventIndex].header.month
                                             = this->scenarioEvents[_eventIndex].header.month + _repeatMonths % 0xc;
