@@ -716,7 +716,18 @@ namespace Map {
                                         case 0xd:
                                             cVar17 = *(char*)((int)&this->scenarioEvents[_eventIndex].data
                                                 + _conditionOffset + 0xe);
-                                            if (cVar17 == '\0') {
+                                            if (cVar17 != '\0') {
+                                                if (((byte)(cVar17 - 1U) < 4)
+                                                    && ((int)this->scenarioEvents[_eventIndex]
+                                                            .data.scenario.conditions[0xd]
+                                                            .value
+                                                        <= DAT_GameState::instance.mapAndTime
+                                                            .emenyHitArray[cVar17 + -8])) {
+                                                    DAT_GameState::instance.mapAndTime.emenyHitArray[cVar17 + -8] = 0;
+                                                    *_pConditionIsMet = 1;
+                                                    local_a0 = local_a0 + 1;
+                                                }
+                                            } else {
                                                 if ((int)this->scenarioEvents[_eventIndex]
                                                         .data.scenario.conditions[0xd]
                                                         .value
@@ -742,20 +753,23 @@ namespace Map {
                                                     this->SEC_EventsExtra[_eventIndex].conditionIsTrue[13] = 1;
                                                     local_a0 = local_a0 + 1;
                                                 }
-                                            } else if (((byte)(cVar17 - 1U) < 4)
-                                                && ((int)this->scenarioEvents[_eventIndex]
-                                                        .data.scenario.conditions[0xd]
-                                                        .value
-                                                    <= DAT_GameState::instance.mapAndTime.emenyHitArray[cVar17 + -8])) {
-                                                DAT_GameState::instance.mapAndTime.emenyHitArray[cVar17 + -8] = 0;
-                                                *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
                                             }
                                             break;
                                         case 0xe:
                                             cVar17 = *(char*)((int)&this->scenarioEvents[_eventIndex].data
                                                 + _conditionOffset + 0xe);
-                                            if (cVar17 == '\0') {
+                                            if (cVar17 != '\0') {
+                                                if (((byte)(cVar17 - 1U) < 4)
+                                                    && ((int)this->scenarioEvents[_eventIndex]
+                                                            .data.scenario.conditions[0xe]
+                                                            .value
+                                                        <= DAT_GameState::instance.mapAndTime
+                                                            .emenyHitArray[cVar17 + 1])) {
+                                                    DAT_GameState::instance.mapAndTime.emenyHitArray[cVar17 + 1] = 0;
+                                                    *_pConditionIsMet = 1;
+                                                    local_a0 = local_a0 + 1;
+                                                }
+                                            } else {
                                                 if ((int)this->scenarioEvents[_eventIndex]
                                                         .data.scenario.conditions[0xe]
                                                         .value
@@ -780,14 +794,6 @@ namespace Map {
                                                     this->SEC_EventsExtra[_eventIndex].conditionIsTrue[14] = 1;
                                                     local_a0 = local_a0 + 1;
                                                 }
-                                            } else if (((byte)(cVar17 - 1U) < 4)
-                                                && ((int)this->scenarioEvents[_eventIndex]
-                                                        .data.scenario.conditions[0xe]
-                                                        .value
-                                                    <= DAT_GameState::instance.mapAndTime.emenyHitArray[cVar17 + 1])) {
-                                                DAT_GameState::instance.mapAndTime.emenyHitArray[cVar17 + 1] = 0;
-                                                *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
                                             }
                                             break;
                                         case 0x14:
@@ -982,38 +988,28 @@ namespace Map {
                                                         DAT_MouseState::ptr)();
                                                 }
                                                 if (*(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x13)
-                                                    == '\0') {
-                                                    if (*(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x1f)
-                                                        == '\0') {
-                                                        if ((((*(char*)((int)&this->scenarioEvents[_eventIndex].data
-                                                                   + 0x23)
-                                                                  == '\0')
-                                                                 && (*(char*)((int)&this->scenarioEvents[_eventIndex]
-                                                                                  .data
-                                                                         + 0x27)
-                                                                     == '\0'))
-                                                                && (*(char*)((int)&this->scenarioEvents[_eventIndex]
-                                                                                 .data
-                                                                        + 0x2b)
-                                                                    == '\0'))
-                                                            && (*(char*)((int)&this->scenarioEvents[_eventIndex].data
-                                                                    + 0x53)
-                                                                == '\0')) {
-                                                            this->field133_0x145d8 = 1;
-                                                            MACRO_CALL_MEMBER(
-                                                                Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                                        } else {
-                                                            this->field133_0x145d8 = 3;
-                                                            MACRO_CALL_MEMBER(
-                                                                Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                                        }
-                                                    } else {
-                                                        this->field133_0x145d8 = 2;
-                                                        MACRO_CALL_MEMBER(
-                                                            Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                                    }
-                                                } else {
+                                                    != 0) {
                                                     this->field133_0x145d8 = 1;
+                                                    MACRO_CALL_MEMBER(
+                                                        Map::MapPropertiesState_Func::sortEventsByDate, this)();
+                                                } else if (*(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x1f)
+                                                    != 0) {
+                                                    this->field133_0x145d8 = 2;
+                                                    MACRO_CALL_MEMBER(
+                                                        Map::MapPropertiesState_Func::sortEventsByDate, this)();
+                                                } else if (*(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x23)
+                                                        == 0
+                                                    && *(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x27)
+                                                        == 0
+                                                    && *(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x2b)
+                                                        == 0
+                                                    && *(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x53)
+                                                        == 0) {
+                                                    this->field133_0x145d8 = 1;
+                                                    MACRO_CALL_MEMBER(
+                                                        Map::MapPropertiesState_Func::sortEventsByDate, this)();
+                                                } else {
+                                                    this->field133_0x145d8 = 3;
                                                     MACRO_CALL_MEMBER(
                                                         Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                                 }
