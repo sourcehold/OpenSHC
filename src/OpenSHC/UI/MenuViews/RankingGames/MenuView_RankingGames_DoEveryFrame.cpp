@@ -410,6 +410,8 @@ namespace UI {
             }
             if (DAT_00ed27a0::instance != 0) {
                 if (DAT_00ed27a0::instance == 0x1e) {
+                    int const textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                    int const textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa;
                     if (DAT_00ed3124::instance == 1) {
                         /*
                           added by script: "Turn off"
@@ -418,9 +420,7 @@ namespace UI {
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 0xc),
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa,
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
-                            0xccfaff, 0x11, FALSE, 0);
+                            textX, textY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                         /*
                           added by script: "Crusader Trail Only"
                          */
@@ -436,9 +436,7 @@ namespace UI {
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 8),
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa,
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
-                            0xccfaff, 0x11, FALSE, 0);
+                            textX, textY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                     }
                 }
                 if (DAT_00ed27a0::instance == 0x1f) {
