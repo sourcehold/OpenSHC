@@ -29,97 +29,89 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004968A0
     void MenuTextInputState::loadOrSaveGame(int action)
     {
-        int iVar1;
-        int iVar2;
-        int* puVar5;
-        int iVar6;
-        if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY
-            || DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER
-            || DAT_GameSynchronyState::instance.saveRelated != 1 || action != 10) {
-            DAT_MouseState::instance.waitCursorToggle = 1;
-            MACRO_CALL(UI::Helpers_Func::SetCursorDependingOnProgramState)();
-            MACRO_CALL(OS_Func::_memset)(DAT_MinimapViewState::instance.loadedMiniMap, 0, 80000);
-            INT_00b95b64::instance = 1;
-            if ((DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY)
-                || (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER)) {
-                std::string _savesPath
-                    = MACRO_CALL_MEMBER(IO::ResourceManager_Func::paths_getSavesPath, DAT_ResourceManager::ptr)(true);
-                _savesPath.append("*.sav", 5);
-                MACRO_CALL_MEMBER(IO::ResourceManager_Func::discoverMapFiles, DAT_ResourceManager::ptr)(
-                    _savesPath.c_str());
-                this->fileListEntryCount = DAT_ResourceManager::instance.mapFileCounter;
-                for (int _mapIndex = 0; _mapIndex < DAT_ResourceManager::instance.mapFileCounter; _mapIndex++) {
-                    this->DAT_ArrayOfMapIndices[_mapIndex] = _mapIndex;
-                }
-            } else {
-                std::string _savesPath
-                    = MACRO_CALL_MEMBER(IO::ResourceManager_Func::paths_getSavesPath, DAT_ResourceManager::ptr)(true);
-                _savesPath.append("*.msv", 5);
-                MACRO_CALL_MEMBER(IO::ResourceManager_Func::discoverMapFiles, DAT_ResourceManager::ptr)(
-                    _savesPath.c_str());
-                this->fileListEntryCount = DAT_ResourceManager::instance.mapFileCounter;
-                iVar6 = 0;
-                if (0 < DAT_ResourceManager::instance.mapFileCounter) {
-                    puVar5 = this->DAT_ArrayOfMapIndices + 499;
-                    do {
-                        puVar5[-500] = iVar6;
-                        *puVar5 = 1;
-                        if (action != 10) {
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = iVar6;
-                            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)((Commands::GameCommandType)(Commands::GCT_LOAD_MAP_HEADER
-                                | Commands::GCT_MULTIPLAYER_INITIATE_ANNOUNCE_HOST));
-                        }
-                        iVar6 = iVar6 + 1;
-                        puVar5 = puVar5 + 1;
-                    } while (iVar6 < DAT_ResourceManager::instance.mapFileCounter);
+        if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
+            && DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
+            && DAT_GameSynchronyState::instance.saveRelated == 1 && action == 10) {
+            MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, this)();
+            return;
+        }
+        DAT_MouseState::instance.waitCursorToggle = 1;
+        MACRO_CALL(UI::Helpers_Func::SetCursorDependingOnProgramState)();
+        MACRO_CALL(OS_Func::_memset)(DAT_MinimapViewState::instance.loadedMiniMap, 0, 80000);
+        INT_00b95b64::instance = 1;
+        if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
+            && DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
+            std::string savesPath(DAT_ResourceManager::instance.paths_getSavesPath(true));
+            savesPath.append("*.msv", 5);
+            MACRO_CALL_MEMBER(IO::ResourceManager_Func::discoverMapFiles, DAT_ResourceManager::ptr)(savesPath.c_str());
+            this->fileListEntryCount = DAT_ResourceManager::instance.mapFileCounter;
+            for (int i = 0; i < DAT_ResourceManager::instance.mapFileCounter; i++) {
+                this->DAT_ArrayOfMapIndices[i] = i;
+                // indexed by map number, which counts from 1
+                this->DAT_ArrayOfMapIndices2[i - 1] = 1;
+                if (action != 10) {
+                    DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = i;
+                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+                        (Commands::GameCommandType)(Commands::GCT_LOAD_MAP_HEADER
+                            | Commands::GCT_MULTIPLAYER_INITIATE_ANNOUNCE_HOST));
                 }
             }
-            DAT_MouseState::instance.waitCursorToggle = 0;
-            this->fileListSortOrder = 0;
-            this->menuLoadGameRelativeSelectionOffset = 0;
-            if (!this->fileListEntryCount) {
-                this->menuLoadGameRelativeSelectionIndex = -1;
-            } else {
-                this->menuLoadGameRelativeSelectionIndex = 0;
+        } else {
+            std::string savesPath(DAT_ResourceManager::instance.paths_getSavesPath(true));
+            savesPath.append("*.sav", 5);
+            MACRO_CALL_MEMBER(IO::ResourceManager_Func::discoverMapFiles, DAT_ResourceManager::ptr)(savesPath.c_str());
+            this->fileListEntryCount = DAT_ResourceManager::instance.mapFileCounter;
+            for (int i = 0; i < DAT_ResourceManager::instance.mapFileCounter; i++) {
+                this->DAT_ArrayOfMapIndices[i] = i;
             }
-            this->lastListClickTime = 0;
-            this->lastClickedListIndex = 0xffffffff;
-            this->DAT_ArrayOfMapU3EndInt2 = 0;
-            this->previewedListIndex = 0xffffffff;
-            this->fileListVisibleRowCount = 0x10;
-            if (action == 9) {
-                MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText, this)(
-                    UI::Enums::MMT_LOAD_MAP);
-                this->fileListContext = 1;
-                iVar6 = this->savedListOffset1;
-                iVar1 = this->savedListSelection1;
-                iVar2 = this->savedListSortOrder1;
-            } else {
-                MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText, this)(
-                    UI::Enums::MMT_SAVE_MAP);
-                DAT_UserTextHandlerState::instance.allowUserTextInput = 0;
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(2);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::moveCursorToEnd, DAT_UserTextHandlerState::ptr)();
-                DAT_UserTextHandlerState::instance.allowUserTextInput = 1;
-                this->fileListContext = 3;
-                iVar6 = this->savedListOffset2;
-                iVar1 = this->savedListSelection2;
-                iVar2 = this->savedListSortOrder2;
-            }
-            if ((this->menuLoadGameRelativeSelectionIndex != -1)
-                && (this->fileListSortOrder = iVar2, this->menuLoadGameRelativeSelectionIndex = iVar1,
-                    this->menuLoadGameRelativeSelectionOffset = iVar6, iVar6 + iVar1 >= this->fileListEntryCount)) {
+        }
+        DAT_MouseState::instance.waitCursorToggle = 0;
+        this->fileListSortOrder = 0;
+        this->menuLoadGameRelativeSelectionOffset = 0;
+        if (!this->fileListEntryCount) {
+            this->menuLoadGameRelativeSelectionIndex = -1;
+        } else {
+            this->menuLoadGameRelativeSelectionIndex = 0;
+        }
+        this->lastListClickTime = 0;
+        this->lastClickedListIndex = 0xffffffff;
+        this->DAT_ArrayOfMapU3EndInt2 = 0;
+        this->previewedListIndex = 0xffffffff;
+        this->fileListVisibleRowCount = 0x10;
+        int offset;
+        int selection;
+        int sortOrder;
+        if (action == 9) {
+            MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText, this)(
+                UI::Enums::MMT_LOAD_MAP);
+            this->fileListContext = 1;
+            offset = this->savedListOffset1;
+            selection = this->savedListSelection1;
+            sortOrder = this->savedListSortOrder1;
+        } else {
+            MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText, this)(
+                UI::Enums::MMT_SAVE_MAP);
+            DAT_UserTextHandlerState::instance.allowUserTextInput = 0;
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(2);
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::moveCursorToEnd, DAT_UserTextHandlerState::ptr)();
+            DAT_UserTextHandlerState::instance.allowUserTextInput = 1;
+            this->fileListContext = 3;
+            offset = this->savedListOffset2;
+            selection = this->savedListSelection2;
+            sortOrder = this->savedListSortOrder2;
+        }
+        // restore where the list was left, unless that is past its end now
+        if (this->menuLoadGameRelativeSelectionIndex != -1) {
+            this->fileListSortOrder = sortOrder;
+            this->menuLoadGameRelativeSelectionIndex = selection;
+            this->menuLoadGameRelativeSelectionOffset = offset;
+            if (offset + selection >= this->fileListEntryCount) {
                 this->menuLoadGameRelativeSelectionIndex = 0;
                 this->menuLoadGameRelativeSelectionOffset = 0;
             }
-            MACRO_CALL(UI::MenuItems::SaveLoadMap_Func::MenuItemActionHandler_SaveLoadMap_TableHeader)(
-                -1 - this->fileListSortOrder);
-        } else {
-            MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, this)();
-        };
-        return;
+        }
+        MACRO_CALL(UI::MenuItems::SaveLoadMap_Func::MenuItemActionHandler_SaveLoadMap_TableHeader)(
+            -1 - this->fileListSortOrder);
     }
-
 }
 }
