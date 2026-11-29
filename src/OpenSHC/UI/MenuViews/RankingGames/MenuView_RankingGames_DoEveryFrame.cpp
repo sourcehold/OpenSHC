@@ -62,45 +62,46 @@ namespace UI {
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0xc, 0x300, 0x240);
             int y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x8a;
-            int numberY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x92;
-            int separatorY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x96;
-            int dateY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0xa2;
-            int nameY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x8e;
-            int iconY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x85;
-            int boxBottom = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0xb3;
-            int boxTop = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x84;
+            int numberY = y + 8;
+            int separatorY = y + 0xc;
+            int dateY = y + 0x18;
+            int nameY = y + 4;
+            int iconY = y - 5;
+            int boxBottom = y + 0x29;
+            int boxTop = y - 6;
             for (int row = 0; row < 8; row++) {
-                int const left = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-                if (mouseX < left + 0x18 || mouseX >= left + 0x2f2 || mouseY < boxTop || mouseY >= boxBottom
+                int x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
+                if (mouseX < x + 0x18 || mouseX >= x + 0x2f2 || mouseY < boxTop || mouseY >= boxBottom
                     || INT_00ed3120::instance + row >= INT_00eb9b60::instance) {
-                    if ((row & 0xfffffffe) == row) {
+                    if (row == (row & 0xfffffffe)) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(
-                            OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2d8, left + 0x18, iconY, 0xe);
+                            OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2d8, x + 0x18, iconY, 0xe);
                     } else {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(
-                            OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2d9, left + 0x18, iconY, 0xe);
+                            OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2d9, x + 0x18, iconY, 0xe);
                     }
                 } else {
                     hoveredRow = row;
-                    if ((row & 0xfffffffe) == row) {
+                    if (row == (row & 0xfffffffe)) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(
-                            OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2ed, left + 0x18, iconY, 0xe);
+                            OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2ed, x + 0x18, iconY, 0xe);
                     } else {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(
-                            OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2ee, left + 0x18, iconY, 0xe);
+                            OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2ee, x + 0x18, iconY, 0xe);
                     }
                 }
+                x = x + 0x28;
                 if (INT_00ed3120::instance + row < INT_00eb9b60::instance) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                        DAT_TextManagerObject::ptr)(INT_00ed3120::instance + row + 1, left + 0x2d, numberY,
+                        DAT_TextManagerObject::ptr)(INT_00ed3120::instance + row + 1, x + 5, numberY,
                         OpenSHC::Text::TTA_CENTER, 0xccfaff, 0x11, FALSE, 0);
                     SkMasterDataEntry& entry
                         = DAT_SkMasters2DataArray::instance[INT_ARRAY_00eb96d8::instance[INT_00ed3120::instance + row]];
-                    int x = left + 0x4e;
+                    x = x + 0x26;
                     if (entry.score == 0) {
                         char* const name = MACRO_CALL(OpenSHC::Global_Func::GetStringBasedOnHardcodedMaps)(
                             entry.mapName, &hardcodedMapGroup0);
