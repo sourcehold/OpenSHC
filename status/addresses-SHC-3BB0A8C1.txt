@@ -35567,7 +35567,7 @@ SHC_3BB0A8C1_0x004D5180 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D52A0 | 87.4% | Count/entries struct aliasing
 
-SHC_3BB0A8C1_0x004D5370 | 16.4% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x004D5370 | 34.5% | count and entries are one struct in the original
 
 SHC_3BB0A8C1_0x004D53A0 | 0.0% | Pending
 
