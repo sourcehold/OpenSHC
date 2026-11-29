@@ -1600,6 +1600,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
          */
         DAT_ModifierKeyState::instance.keyDownUnk = 1;
         switch (wParam) {
+        case VK_RETURN:
+            LVar1 = DefWindowProcA(_hwnd, message, wParam, lParam);
+            return LVar1;
         case VK_MENU:
             LVar1 = 1;
             /*
@@ -1869,6 +1872,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             wParam = VK_SPACE;
             break;
+        default:
+            LVar1 = DefWindowProcA(_hwnd, message, wParam, lParam);
+            return LVar1;
         }
         break;
     case WM_CHAR:
