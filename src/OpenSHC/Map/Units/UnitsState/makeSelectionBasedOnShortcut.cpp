@@ -13,14 +13,14 @@ namespace Map {
         void UnitsState::makeSelectionBasedOnShortcut(int section1099ID)
         {
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 if (this->units[DAT_CurrentUnitSlotID::instance].logicalState == OpenSHC::Map::Units::ULS_NORMAL
                     && !this->units[DAT_CurrentUnitSlotID::instance].dying) {
                     this->units[DAT_CurrentUnitSlotID::instance].isSelected = 0;
                 }
             }
             this->totalUnitsInSelection = 0;
-            for (int i = 0; i < 2500; ++i) {
+            for (int i = 0; i < countof(DAT_GameState::instance.hotkeyTribes[section1099ID].units); ++i) {
                 int _unitID = DAT_GameState::instance.hotkeyTribes[section1099ID].units[i].id;
                 if (_unitID == -1) {
                     continue;

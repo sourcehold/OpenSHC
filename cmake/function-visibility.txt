@@ -169,6 +169,17 @@ OpenSHC::Map::Units::UpdateFireEater
     OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
 OpenSHC::Map::Units::UpdateQuarryMason
     OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+OpenSHC::Map::Units::UpdatePitchman
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingTileIDs
+    OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
+    OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+    OpenSHC::Map::Units::SetStateToFreetimeWalking
+    OpenSHC::Map::Units::ComputeGoodsProduced
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
+    OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
+    OpenSHC::Map::Units::UnitsState::commitUnitLocation
 OpenSHC::Map::Units::UpdateHopsFarmer
     OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
     OpenSHC::Map::Units::SetStateToFreetimeWalking
@@ -200,6 +211,15 @@ OpenSHC::Map::Units::UpdateSwordsman
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateKnight
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::UpdateEngineer
+    OpenSHC::Rendering::ViewportRenderState::xyAreValid
+    OpenSHC::Synchrony::GameSynchronyState::isAIPlayer
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
+    OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
+    OpenSHC::Map::Units::UnitsState::sitDownIfStanding
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+    OpenSHC::Map::Units::UnitsState::deselectUnit
 OpenSHC::Map::Units::UpdateMinerIronFetcher
     OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
     OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
