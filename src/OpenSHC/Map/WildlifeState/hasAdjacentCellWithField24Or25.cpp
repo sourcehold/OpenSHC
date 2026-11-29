@@ -6,7 +6,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0052D620
-    undefined4 WildlifeState::hasAdjacentCellWithField24Or25(int cellX, int cellY)
+    BOOLEnum WildlifeState::hasAdjacentCellWithField24Or25(int cellX, int cellY)
     {
         for (int direction = 0; direction < 8; direction += 2) {
             uint const x

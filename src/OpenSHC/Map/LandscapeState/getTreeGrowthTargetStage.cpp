@@ -4,7 +4,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2C20
-    undefined4 LandscapeState::getTreeGrowthTargetStage(int treeID)
+    int LandscapeState::getTreeGrowthTargetStage(int treeID)
     {
         switch (this->trees[treeID].treeType) {
         case OpenSHC::Map::Trees::TT_TREE_OLIVE:
