@@ -284,7 +284,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (!(lParam & 0x40000000U)) {
                 if (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL) {
                     _tutorialStep = MACRO_CALL(UI::Helpers_Func::GetCurrentTutorialStep)();
-                    if (0x1c < _tutorialStep) {
+                    if (_tutorialStep >= 0x1d) {
                         MACRO_CALL_MEMBER(Map::TileMapState_Func::toggleFlatView, DAT_TileMapState::ptr)(
                             DAT_TileMapState::instance.flatViewToggleValue1 ^ 1);
                     }
@@ -954,18 +954,18 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         (int)((short)DAT_BuildingsState::instance.buildings[iVar4].y + 1));
                 }
                 DAT_00df5538::instance = DAT_00df5538::instance + 1;
-                if (7 < DAT_00df5538::instance) {
+                if ((int)DAT_00df5538::instance >= 8) {
                     DAT_00df5538::instance = 0;
                 }
                 iVar3 = 1;
                 iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
                 while (!iVar4) {
                     DAT_00df5538::instance = DAT_00df5538::instance + 1;
-                    if (7 < DAT_00df5538::instance) {
+                    if ((int)DAT_00df5538::instance >= 8) {
                         DAT_00df5538::instance = 0;
                     }
                     iVar3 = iVar3 + 1;
-                    if (7 < iVar3)
+                    if (iVar3 >= 8)
                         break;
                     iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
                 }
