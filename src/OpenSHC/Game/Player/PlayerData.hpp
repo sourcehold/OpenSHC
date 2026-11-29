@@ -203,7 +203,7 @@ namespace Game {
             int someCount03; // 0x00002258 length: 4
             short freshUnitTribeIDs[4]; // 0x0000225C length: 8
             int freshUnitTribeUIDs[4]; // 0x00002264 length: 16
-            int aiControlStatusRelated; // 0x00002274 length: 4
+            int aiHoldBackTicks; // 0x00002274 length: 4
             int availableCows; // 0x00002278 length: 4
             short pitchDitchCounterTo4; // 0x0000227C length: 2
             short previousBlessedPeoplePercentage; // 0x0000227E length: 2
