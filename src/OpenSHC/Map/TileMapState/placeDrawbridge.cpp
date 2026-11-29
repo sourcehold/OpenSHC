@@ -15,17 +15,18 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_MOAT;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00514DE0
-    void TileMapState::placeDrawbridge(
-        int playerID, uint x, uint y, undefined4 buildingType, uint width, int orientation, undefined4 averageHeight)
+    void TileMapState::placeDrawbridge(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+        int orientation, int averageHeight)
     {
         int index = 0;
         int buildingID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
-            playerID, x, y, averageHeight, (BuildingType)(short)buildingType, width, playerID, orientation);
-        int rot = orientation / 2;
+            playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, orientation);
+        int const orientationIndex = orientation / 2;
         this->placedBuildingID = buildingID;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, width);
+            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
+                index, buildingSize);
             int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
             DAT_BuildingsState::instance.buildings[buildingID].tileRefs[index] = tile;
@@ -35,9 +36,9 @@ namespace Map {
             if (DAT_TerrainDefinedData::instance.DrawbridgeTileMoatProperty[index] != 0) {
                 this->LogicLayer[tile] |= L_BUILDING;
             }
-            if (DAT_TerrainDefinedData::instance.DrawbridgeOrientationMapping[rot][index] != 0) {
+            if (DAT_TerrainDefinedData::instance.DrawbridgeOrientationMapping[orientationIndex][index] != 0) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::createMoatData, this)(
-                    playerID, this->buildingX + x, this->buildingY + y, 1);
+                    playerID, this->buildingX + x, this->buildingY + y, TRUE);
                 this->LogicLayer[tile] &= ~L_MOAT;
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMoatVisualStateAtTile, this)(tile, 0);
                 this->HeightLayer[tile] = 0;

@@ -23,18 +23,16 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_NONE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00514F30
-    void TileMapState::placeWheatfarm(int playerID, uint x, uint y, undefined4 buildingType, undefined4 buildingSize,
-        int variation, undefined4 averageHeight)
+    void TileMapState::placeWheatfarm(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+        int variation, int averageHeight)
     {
         int index = 0;
-        int buildingID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
-            playerID, x, y, averageHeight, (BuildingType)(short)buildingType, 3, playerID, variation);
+        int buildingID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
+            DAT_BuildingsState::ptr)(playerID, x, y, averageHeight, (BuildingType)buildingType, 3, playerID, variation);
         this->placedBuildingID = buildingID;
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::markBuildingFootprintFlag, this)(x, y, 9);
 
-        // the 36 field tiles, from one of two alternating layouts
-        for (int i = 0; i < 36; i++) {
+        for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.WheatFarmTiles[0]); i++) {
             DAT_BuildingsState::instance.buildings[buildingID].tileRefs[i]
                 = DAT_ViewportRenderState::instance
                       .translationMatrix[DAT_TerrainDefinedData::instance
@@ -53,7 +51,6 @@ namespace Map {
             DAT_GameState::instance.playerDataArray[playerID].unkWheatFarmOrientation = 0;
         }
 
-        // the farm house
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, 3);
             int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
@@ -68,7 +65,7 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
 
-        for (int i = 0; i < 36; i++) {
+        for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.WheatFarmTiles[0]); i++) {
             int tile = DAT_BuildingsState::instance.buildings[buildingID].tileRefs[i];
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetTileAndClearMoat, this)(tile);
             this->LogicLayer[tile] |= L_FARM_FIELD_WHEAT;
@@ -79,7 +76,6 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
 
-        // not enough idle peasants for the workers: tell the local player
         Game::Player::PlayerData const& player = DAT_GameState::instance.playerDataArray[playerID];
         if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
             && DAT_BuildingsState::instance.buildings[buildingID].buildingTypeBasedEmployeeCount

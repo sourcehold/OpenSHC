@@ -518,9 +518,9 @@ namespace Map {
 
         void validateWallBuildPath(int playerID, int x1, int y1, int x2, int y2, MappersEnumShort command);
 
-        void placeWalls(int playerID, uint x1, uint y1, uint x2, uint y2, MappersEnum wallType, int tileCountUnk);
+        void placeWalls(int playerID, int x1, int y1, int x2, int y2, MappersEnumShort wallType, int tileCountUnk);
 
-        void placeDefensiveStructureTile(int playerID, int x, int y, MappersEnum param_4);
+        void placeDefensiveStructureTile(int playerID, int x, int y, MappersEnum mapper);
 
         void setupBuildingSizeIndexMapping();
 
@@ -537,51 +537,51 @@ namespace Map {
 
         void updatePathLinkagesForBuilding(int buildingID);
 
-        void placeWorkshopOrHovel(
-            int playerID, uint x, uint y, BuildingType type, uint size, int orientation, undefined4 averageHeight);
+        void placeWorkshopOrHovel(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int variation, int averageHeight);
 
-        void placeSiegetowerPlaced(
-            int param_1, uint param_2, uint param_3, short param_4, uint param_5, int param_6, undefined4 param_7);
+        void placeSiegetowerPlaced(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int variation, int averageHeight);
 
-        void placeSiegeTent(
-            int param_1, uint param_2, uint param_3, short param_4, uint param_5, int param_6, undefined4 param_7);
+        void placeSiegeTent(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int variation, int averageHeight);
 
-        void placePositiveFearfactor(int playerID, uint x, uint y, undefined4 buildingType, undefined4 variation,
-            uint buildingSize, undefined4 param_7, undefined4 height);
+        void placePositiveFearfactor(int playerID, uint x, uint y, BuildingTypeShort buildingType, short variation,
+            uint buildingSize, int orientation, int averageHeight);
 
-        void stampBuildingOntoTileMap(int param_1, uint param_2, uint param_3, undefined4 param_4, undefined4 param_5,
-            uint param_6, undefined4 param_7, undefined4 param_8);
+        void stampBuildingOntoTileMap(int playerID, uint x, uint y, BuildingTypeShort buildingType, short variation,
+            uint buildingSize, int orientation, int averageHeight);
 
-        void placeTower(
-            int param_1, uint param_2, uint param_3, undefined4 param_4, uint size, int param_6, undefined4 param_7);
+        void placeTower(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize, int variation,
+            int averageHeight);
 
         void upgradeTowerLogicLayer(int param_1);
 
         void resetTileAndClearMoat(int tile);
 
-        void placeGatehouseSmall(
-            int param_1, uint param_2, uint param_3, undefined4 param_4, uint param_5, int param_6, undefined4 param_7);
+        void placeGatehouseSmall(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int variation, int averageHeight);
 
-        void placeGatehouseLarge(
-            int param_1, uint param_2, uint param_3, undefined4 param_4, uint param_5, int param_6, undefined4 param_7);
+        void placeGatehouseLarge(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int variation, int averageHeight);
 
-        void placeBarracks(int playerID, uint xPosition, uint yPosition, undefined4 buildingType, uint buildingSize,
-            int buildingOrientation, undefined4 param_7);
+        void placeBarracks(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int orientation, int averageHeight);
 
-        void placeEngineersguild(
-            int param_1, uint param_2, uint param_3, undefined4 param_4, uint param_5, int param_6, undefined4 param_7);
+        void placeEngineersguild(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int orientation, int averageHeight);
 
-        void placeTunnelersguild(
-            int param_1, uint param_2, uint param_3, undefined4 param_4, uint param_5, int param_6, undefined4 param_7);
+        void placeTunnelersguild(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int orientation, int averageHeight);
 
-        void placeOilsmelter(
-            int param_1, uint param_2, uint param_3, undefined4 param_4, uint param_5, int param_6, undefined4 param_7);
+        void placeOilsmelter(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int orientation, int averageHeight);
 
-        void placeQuarry(int playerID, uint x, uint y, undefined4 buildingType, uint buildingSize,
-            int buildingOrientation, uint heightUnk);
+        void placeQuarry(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize, int variation,
+            int averageHeight);
 
-        void placeStockpile(
-            int playerID, int x, int y, undefined4 buildingType, undefined4 param_5, int variation, int averageHeight);
+        void placeStockpile(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int variation, int averageHeight);
 
         void clearSizeFiveBuildingFootprintAndMoats(int param_1, int param_2);
 
@@ -607,7 +607,7 @@ namespace Map {
 
         void updatePitchDitches();
 
-        int placePitchDitch(undefined4 playerID, uint x, uint y);
+        int placePitchDitch(int playerID, uint x, uint y);
 
         void updateGameRelatedValue();
 
@@ -631,22 +631,23 @@ namespace Map {
         void placeKillingPit(
             int playerID, uint x, uint y, BuildingTypeShort buildingType, uint width, int variation, int height);
 
-        void placeKeep(int playerID, uint x, uint y, BuildingType type, uint size, int orientation, int xyValue);
+        void placeKeep(int playerID, uint x, uint y, BuildingType buildingType, uint buildingSize, int orientation,
+            int averageHeight);
 
-        void placeDrawbridge(int playerID, uint x, uint y, undefined4 buildingType, uint width, int orientation,
-            undefined4 averageHeight);
+        void placeDrawbridge(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int orientation, int averageHeight);
 
-        void placeWheatfarm(int playerID, uint x, uint y, undefined4 buildingType, undefined4 param_5, int variation,
-            undefined4 averageHeight);
+        void placeWheatfarm(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int variation, int averageHeight);
 
-        void placeHopfarm(
-            int param_1, uint param_2, uint param_3, undefined4 param_4, undefined4 param_5, int param_6, int param_7);
+        void placeHopfarm(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int variation, int averageHeight);
 
-        void placeDairyfarm(int param_1, uint param_2, uint param_3, undefined4 param_4, undefined4 param_5,
-            int param_6, undefined4 param_7);
+        void placeDairyfarm(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int variation, int averageHeight);
 
-        void placeApplefarm(
-            int playerID, uint x, uint y, BuildingTypeShort buildingType, undefined4 param_5, int param_6, int param_7);
+        void placeApplefarm(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+            int variation, int averageHeight);
 
         void clearBuildingFromTerrain(int buildingID);
 

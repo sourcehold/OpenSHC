@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 
 #include "OpenSHC/Globals/DAT_BottomLeftTextDisplayState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -18,25 +19,26 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::MO_NONE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005076A0
-    void TileMapState::placeBarracks(int playerID, uint x, uint y, undefined4 buildingType, uint buildingSize,
-        int buildingOrientation, undefined4 averageHeight)
+    void TileMapState::placeBarracks(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+        int orientation, int averageHeight)
     {
         uint const baseX = x;
         uint const baseY = y;
         int const uniqueID = DAT_GameCore::instance.uniqueGameObjectTracker;
         int index = 0;
         int partIndex;
-        if (buildingOrientation == 15) {
+        if (orientation == MO_NONE) {
             partIndex = 0;
         } else {
-            partIndex = buildingOrientation / 2;
+            partIndex = orientation / 2;
         }
         ushort placedID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
-            playerID, x, y, averageHeight, (BuildingType)(short)buildingType, buildingSize, playerID, 15);
+            playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, 15);
         int buildingID = (short)placedID;
         this->placedBuildingID = buildingID;
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
@@ -143,7 +145,7 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
             DAT_PathFindingState::ptr)(8, x, y);
 
-        if ((short)buildingType == OpenSHC::Map::Buildings::BT_MERCENARYPOST) {
+        if (buildingType == OpenSHC::Map::Buildings::BT_MERCENARYPOST) {
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupMercenaryPostCampgroundPositions,
                 DAT_BuildingsState::ptr)(playerID);
         } else {
@@ -151,7 +153,6 @@ namespace Map {
                 DAT_BuildingsState::ptr)(playerID);
         }
 
-        // not enough idle peasants for the workers: tell the local player
         if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
             && DAT_BuildingsState::instance.buildings[buildingID].buildingTypeBasedEmployeeCount
                 > DAT_GameState::instance.playerDataArray[playerID].availablePeasantsAtFire

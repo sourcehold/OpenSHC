@@ -11,8 +11,8 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00506D40
-    void TileMapState::placeSiegetowerPlaced(
-        int playerID, uint x, uint y, short buildingType, uint buildingSize, int variation, undefined4 averageHeight)
+    void TileMapState::placeSiegetowerPlaced(int playerID, uint x, uint y, BuildingTypeShort buildingType,
+        uint buildingSize, int variation, int averageHeight)
     {
         int index = 0;
         int buildingID = MACRO_CALL_MEMBER(
@@ -31,7 +31,7 @@ namespace Map {
             this->LogicLayer[tile] |= L_KEEP_NON_MANOR_HOUSE;
             this->BuildingLayer[tile] = buildingID;
             index++;
-            this->BuildingWasLayer[tile] = (uchar)buildingType;
+            this->BuildingWasLayer[tile] = buildingType;
             this->ChangedLayer[tile] = 2;
         } while (index < this->constructionTileCount);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);

@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -13,23 +14,24 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::MO_NONE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00507BD0
-    void TileMapState::placeEngineersguild(int playerID, uint x, uint y, undefined4 buildingType, uint buildingSize,
-        int orientation, undefined4 averageHeight)
+    void TileMapState::placeEngineersguild(int playerID, uint x, uint y, BuildingTypeShort buildingType,
+        uint buildingSize, int orientation, int averageHeight)
     {
         int const uniqueID = DAT_GameCore::instance.uniqueGameObjectTracker;
         int index = 0;
         int partIndex;
-        if (orientation == 15) {
+        if (orientation == MO_NONE) {
             partIndex = 0;
         } else {
             partIndex = orientation / 2;
         }
         ushort placedID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
-            playerID, x, y, averageHeight, (BuildingType)(short)buildingType, buildingSize, playerID, 15);
+            playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, 15);
         int buildingID = (short)placedID;
         this->placedBuildingID = buildingID;
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;

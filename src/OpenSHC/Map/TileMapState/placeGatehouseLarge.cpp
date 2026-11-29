@@ -18,14 +18,14 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00507560
-    void TileMapState::placeGatehouseLarge(int playerID, uint x, uint y, undefined4 buildingType, uint buildingSize,
-        int variation, undefined4 averageHeight)
+    void TileMapState::placeGatehouseLarge(int playerID, uint x, uint y, BuildingTypeShort buildingType,
+        uint buildingSize, int variation, int averageHeight)
     {
         int uniqueID = DAT_GameCore::instance.uniqueGameObjectTracker;
         int index = 0;
         int buildingID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
-            playerID, x, y, averageHeight, (BuildingType)(short)buildingType, buildingSize, playerID, variation);
+            playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, variation);
         this->placedBuildingID = buildingID;
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
         do {
@@ -38,7 +38,7 @@ namespace Map {
             }
             this->HeightLayer[tile] = averageHeight + 90;
             this->LogicLayer[tile] |= L_WALL_OR_GATEHOUSE;
-            this->WallOwnerLayer[tile] = this->WallOwnerLayer[tile] & ~WO_OWNER_MASK | playerID - 1U;
+            this->WallOwnerLayer[tile] = this->WallOwnerLayer[tile] & ~WO_OWNER_MASK | (playerID - 1);
             this->MiscDisplayLayer[tile] |= MD_GATEHOUSE_RAISED;
             this->BuildingLayer[tile] = buildingID;
             index++;

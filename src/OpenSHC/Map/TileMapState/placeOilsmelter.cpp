@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -13,23 +14,24 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::MO_NONE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00508030
-    void TileMapState::placeOilsmelter(int playerID, uint x, uint y, undefined4 buildingType, uint buildingSize,
-        int orientation, undefined4 averageHeight)
+    void TileMapState::placeOilsmelter(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
+        int orientation, int averageHeight)
     {
         int const uniqueID = DAT_GameCore::instance.uniqueGameObjectTracker;
         int index = 0;
         int partIndex;
-        if (orientation == 15) {
+        if (orientation == MO_NONE) {
             partIndex = 0;
         } else {
             partIndex = orientation / 2;
         }
         ushort tileBuildingID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
-            playerID, x, y, averageHeight, (BuildingType)(short)buildingType, buildingSize, playerID, 15);
+            playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, 15);
         int buildingID = (short)tileBuildingID;
         this->placedBuildingID = buildingID;
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
@@ -49,7 +51,6 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
 
-        // the campfire sits at a fixed offset from the smelter, chosen by its orientation
         x += DAT_TerrainDefinedData::instance.field_0x19c[partIndex].x;
         y += DAT_TerrainDefinedData::instance.field_0x19c[partIndex].y;
         tileBuildingID = MACRO_CALL_MEMBER(
