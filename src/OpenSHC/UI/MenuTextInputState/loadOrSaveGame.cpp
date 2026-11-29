@@ -84,10 +84,11 @@ namespace UI {
             this->fileListContext = 1;
             // restore where the list was left, unless that is past its end now
             if (this->menuLoadGameRelativeSelectionIndex != -1) {
-                this->fileListSortOrder = this->savedListSortOrder1;
                 this->menuLoadGameRelativeSelectionIndex = this->savedListSelection1;
                 this->menuLoadGameRelativeSelectionOffset = this->savedListOffset1;
-                if (this->savedListOffset1 + this->savedListSelection1 >= this->fileListEntryCount) {
+                this->fileListSortOrder = this->savedListSortOrder1;
+                if (this->menuLoadGameRelativeSelectionOffset + this->menuLoadGameRelativeSelectionIndex
+                    >= this->fileListEntryCount) {
                     this->menuLoadGameRelativeSelectionIndex = 0;
                     this->menuLoadGameRelativeSelectionOffset = 0;
                 }
@@ -102,10 +103,11 @@ namespace UI {
             this->fileListContext = 3;
             // restore where the list was left, unless that is past its end now
             if (this->menuLoadGameRelativeSelectionIndex != -1) {
-                this->fileListSortOrder = this->savedListSortOrder2;
                 this->menuLoadGameRelativeSelectionIndex = this->savedListSelection2;
                 this->menuLoadGameRelativeSelectionOffset = this->savedListOffset2;
-                if (this->savedListOffset2 + this->savedListSelection2 >= this->fileListEntryCount) {
+                this->fileListSortOrder = this->savedListSortOrder2;
+                if (this->menuLoadGameRelativeSelectionOffset + this->menuLoadGameRelativeSelectionIndex
+                    >= this->fileListEntryCount) {
                     this->menuLoadGameRelativeSelectionIndex = 0;
                     this->menuLoadGameRelativeSelectionOffset = 0;
                 }
