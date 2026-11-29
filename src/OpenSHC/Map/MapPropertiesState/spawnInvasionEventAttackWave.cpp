@@ -167,25 +167,32 @@ namespace Map {
                 break;
             }
             // siege engines are only counted
-            if (troopType == 0x16) {
+            switch (troopType) {
+            case 0x16:
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][0] += count;
-            } else if (troopType == 0x17) {
+                break;
+            case 0x17:
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][1] += count;
-            } else if (troopType == 0x13) {
+                break;
+            case 0x13:
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][2] += count;
-            } else if (troopType == 0x14) {
+                break;
+            case 0x14:
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][3] += count;
-            } else if (troopType == 0x15) {
+                break;
+            case 0x15:
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][4] += count;
-            } else if (troopType == 0x18) {
+                break;
+            case 0x18:
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][8] += count;
-            } else {
+                break;
+            default:
                 // split the troops into groups of about a tenth, one per map edge signpost in turn
                 int perTribe = count / (count / divisor + 1);
                 while (count > 0) {
@@ -206,6 +213,7 @@ namespace Map {
                         edge = 0;
                     }
                 }
+                break;
             }
         }
         switch (this->invasionEventContent.crusaderArabian) {
