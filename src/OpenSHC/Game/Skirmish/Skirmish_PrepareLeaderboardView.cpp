@@ -52,9 +52,9 @@ namespace Game {
                     }
                 }
             } else if (!DAT_MissionDefinedData::instance.descending) {
-                for (int left = DAT_SkMasters2Data_Count::instance, i = DAT_SkMasters2Data_Count::instance - 1;
-                    left != 0; left--, i--) {
-                    if (INT_ARRAY_00eb0e48::instance[i] != 0) {
+                for (int left = DAT_SkMasters2Data_Count::instance, i = DAT_SkMasters2Data_Count::instance - 1; i >= 0;
+                    left--, i--) {
+                    if (INT_ARRAY_00eb0e48::instance[left - 1] != 0) {
                         INT_ARRAY_00eb96d8::instance[INT_00eb9b60::instance] = i;
                         INT_00eb9b60::instance = INT_00eb9b60::instance + 1;
                     }
