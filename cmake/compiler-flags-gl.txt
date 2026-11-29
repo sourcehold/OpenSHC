@@ -282,3 +282,4 @@ src/OpenSHC/Map/Units/UpdatePriest.cpp
 src/OpenSHC/Map/Units/UpdateMerchantHorse.cpp
 src/OpenSHC/Map/Units/UpdatePikeman.cpp
 src/OpenSHC/Rendering/ViewportRenderState/xyAreValid.cpp
+src/OpenSHC/Map/Units/UpdateCamel.cpp
