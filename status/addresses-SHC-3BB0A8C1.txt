@@ -49251,7 +49251,7 @@ SHC_3BB0A8C1_0x0052C810 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052C870 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052CAB0 | 71.5% | Register and stack-slot allocation
+SHC_3BB0A8C1_0x0052CAB0 | 75.8% | x and y swap registers; x stays in a stack slot in the walk
 
 SHC_3BB0A8C1_0x0052CBB0 | 0.0% | Pending
 

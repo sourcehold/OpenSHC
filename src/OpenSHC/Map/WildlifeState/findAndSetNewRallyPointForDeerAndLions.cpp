@@ -58,15 +58,22 @@ namespace Map {
                         continue;
                     }
                     // 13: the wildlife tribe
-                    if (DAT_TribesState::instance.tribes[tribeID].tribeType == 13
-                        && (this->grid[neighbourX][neighbourY].deerCount != 0
-                            || this->grid[neighbourX][neighbourY].lionCount != 0)) {
+                    if (DAT_TribesState::instance.tribes[tribeID].tribeType == 13) {
+                        if (this->grid[neighbourX][neighbourY].deerCount != 0) {
+                            continue;
+                        }
+                        if (this->grid[neighbourX][neighbourY].lionCount != 0) {
+                            continue;
+                        }
+                    }
+                } else {
+                    if (this->grid[neighbourX][neighbourY].unstalkedUnitCount != 0
+                        || this->grid[neighbourX][neighbourY].buildingTiles != 0) {
                         continue;
                     }
-                } else if (this->grid[neighbourX][neighbourY].unstalkedUnitCount != 0
-                    || this->grid[neighbourX][neighbourY].buildingTiles != 0
-                    || this->grid[neighbourX][neighbourY].lionCount != 0) {
-                    continue;
+                    if (this->grid[neighbourX][neighbourY].lionCount != 0) {
+                        continue;
+                    }
                 }
                 if (this->grid[neighbourX][neighbourY].casDisRelated2 < level) {
                     this->grid[neighbourX][neighbourY].casDisRelated2 = level;
