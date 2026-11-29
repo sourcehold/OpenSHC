@@ -45,12 +45,12 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00407190
         undefined4 EntityState::processEntityHitBuildingOrUnit(int entityID)
         {
-            this->entityArray[entityID].yPosition = this->entityArray[entityID].microY / 8;
             this->entityArray[entityID].xPosition = this->entityArray[entityID].microX / 8;
+            this->entityArray[entityID].yPosition = this->entityArray[entityID].microY / 8;
             uint const y = this->entityArray[entityID].yPosition;
             uint const x = this->entityArray[entityID].xPosition;
-            short const entityType = this->entityArray[entityID].entityType;
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            short const entityType = this->entityArray[entityID].entityType;
             int result = 1;
             this->entityArray[entityID].tile = tile;
             if (entityType == Map::Entities::ET_SEAGULLUnk) {
@@ -64,7 +64,11 @@ namespace Map {
                 this->entityArray[entityID].tile = 0;
                 return 0;
             }
-            if (x > 399 || y > 399 || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+            if (x > 399 || y > 399) {
+                this->entityArray[entityID].logicalState = 3;
+                return 0;
+            }
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
                 this->entityArray[entityID].logicalState = 3;
                 return 0;
             }
@@ -145,14 +149,13 @@ namespace Map {
                             if (this->entityArray[entityID].logicalState == 2
                                 && MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::processEntityDamageToUnit,
                                     DAT_UnitsState::ptr)(unit, entityID, 0)) {
-                                if (this->entityArray[entityID].entityType != Map::Entities::ET_COW_FLYING) {
-                                    MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::markEntityDestroyed, this)(
-                                        entityID);
-                                    return 0;
+                                if (this->entityArray[entityID].entityType == Map::Entities::ET_COW_FLYING) {
+                                    this->entityArray[entityID].height = MACRO_CALL_MEMBER(
+                                        Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 0);
+                                    goto cowSplat;
                                 }
-                                this->entityArray[entityID].height = MACRO_CALL_MEMBER(
-                                    Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 0);
-                                goto cowSplat;
+                                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::markEntityDestroyed, this)(entityID);
+                                return 0;
                             }
                         }
                     }
@@ -427,19 +430,18 @@ namespace Map {
                     uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
                     int damage = 10;
                     int collateral = 10;
-                    uint const water = flags & 0x40100001;
-                    if (water) {
+                    if (flags & 0x40100001) {
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                             this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                             DE::SHCDE::FX_ROCK_SPLASH);
                     }
-                    uint const wall = flags & 0x100;
-                    if (!wall && !(flags & 0x10000400) && DAT_TileMapState::instance.BuildingLayer[tile] == 0) {
+                    if (!(flags & 0x100) && !(flags & 0x10000400)
+                        && DAT_TileMapState::instance.BuildingLayer[tile] == 0) {
                         DAT_UnitsState::instance.units[this->entityArray[entityID].unitID_OR_seaGullID].field_0xd2
                             = DAT_UnitsState::instance.units[this->entityArray[entityID].unitID_OR_seaGullID].field_0xd2
                             + 1;
                         if (flags & 0x4a5014b1) {
-                            if (water) {
+                            if (flags & 0x40100001) {
                                 for (int i = 0; i < this->entityArray[entityID].rng_1 % 16 + 10; i++) {
                                     int const microY = this->entityArray[entityID].microY;
                                     int const microX = this->entityArray[entityID].microX;
@@ -496,7 +498,7 @@ namespace Map {
                                 damage = 0;
                                 collateral = 0;
                             }
-                        } else if (wall
+                        } else if ((flags & 0x100)
                             && DAT_GameState::instance.mapAndTime.playerTeams[this->entityArray[entityID].owner]
                                 == DAT_GameState::instance.mapAndTime
                                     .playerTeams[(DAT_TileMapState::instance.WallOwnerLayer[tile] & 7) + 1]) {

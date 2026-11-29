@@ -2351,7 +2351,7 @@ SHC_3BB0A8C1_0x00407130 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00407190 | 72.7% | unit-hit loops laid out after the fire-arrow arm; rock-arm register assignment
+SHC_3BB0A8C1_0x00407190 | 78.4% | unit-hit loops laid out after the fire-arrow arm; rock-arm register naming
 
 SHC_3BB0A8C1_0x00407570 | 0.0% | Pending
 
