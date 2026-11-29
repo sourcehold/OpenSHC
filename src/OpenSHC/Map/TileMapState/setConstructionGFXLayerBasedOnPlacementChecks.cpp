@@ -2,7 +2,10 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/Buildings/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -17,6 +20,19 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Buildings::BPFS_NONE;
+    using OpenSHC::Map::Buildings::BPFS_OFF_MAP;
+
+    using OpenSHC::Map::Enums::CD_EAST;
+    using OpenSHC::Map::Enums::CD_NORTH;
+    using OpenSHC::Map::Enums::CD_SOUTH;
+    using OpenSHC::Map::Enums::CD_UNSPECIFIED;
+    using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+    using OpenSHC::Map::Enums::CD_WEST;
+    using OpenSHC::Map::Enums::MO_EAST;
+    using OpenSHC::Map::Enums::MO_UPPER_LIMIT;
+    using OpenSHC::Map::Enums::MO_WEST;
+
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
@@ -24,7 +40,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00504F10
-    void TileMapState::setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, short command, int size)
+    void TileMapState::setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, MappersEnumShort command, int size)
     {
         int const skipPlacementFailChecks = this->skipPlacementFailChecks;
         int keepSpriteVariant = 0;
@@ -43,11 +59,10 @@ namespace Map {
             this->buildingSpriteID2 = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getSpriteID2,
                 DAT_BuildingsState::ptr)((MappersEnum)command);
         } else {
-            if (this->buildingPlacementFail == 2) {
+            if (this->buildingPlacementFail == BPFS_OFF_MAP) {
                 return;
             }
-            if (this->buildingPlacementFail != FALSE) {
-                // colour every tile of the footprint by whether it can be built on
+            if (this->buildingPlacementFail != BPFS_NONE) {
                 do {
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(i, size);
                     int const tile
@@ -56,8 +71,8 @@ namespace Map {
                     if ((this->LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_BUILDING | L_WALL_OR_GATEHOUSE)) == 0) {
                         this->ConstructionGFXLayer[tile]
                             = MACRO_CALL_MEMBER(
-                                  OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                                  tile, DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, 0)
+                                  OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
+                                  DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
                             ? 55
                             : 62;
                     }
@@ -76,7 +91,7 @@ namespace Map {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, 0)
+                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -94,7 +109,7 @@ namespace Map {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, 0)
+                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -113,7 +128,7 @@ namespace Map {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, 0)
+                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -167,7 +182,7 @@ namespace Map {
                             : 62;
                         j++;
                     } while (j < this->constructionTileCount);
-                    for (int j = 0; j != 6; j++) {
+                    for (int j = 0; j != countof(DAT_TerrainDefinedData::instance.gateHouseTiles[0]); j++) {
                         int const tile = DAT_ViewportRenderState::instance
                                              .translationMatrix[DAT_TerrainDefinedData::instance
                                                                     .gateHouseTiles[gateCommand
@@ -199,7 +214,7 @@ namespace Map {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, 0)
+                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -217,7 +232,7 @@ namespace Map {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, 0)
+                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -234,7 +249,7 @@ namespace Map {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, 0)
+                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -254,7 +269,7 @@ namespace Map {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, 0)
+                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -273,7 +288,7 @@ namespace Map {
                             this->ConstructionGFXLayer[tile]
                                 = MACRO_CALL_MEMBER(
                                       OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(tile,
-                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, 0)
+                                      DAT_GameSynchronyState::instance.currentPlayerSlotID, (MappersEnum)command, FALSE)
                                 ? 55
                                 : 62;
                         }
@@ -304,14 +319,14 @@ namespace Map {
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(i, size);
             int rotation = this->uiBuildingRotation;
-            if (rotation != 15 && rotation != 8) {
+            if (rotation != CD_UNSPECIFIED && rotation != CD_UPPER_LIMIT) {
                 rotation -= this->mapOrientation;
                 if (rotation < 0) {
-                    rotation += 8;
+                    rotation += CD_UPPER_LIMIT;
                 }
             }
             int sprite;
-            if (this->mapOrientation == 2 || this->mapOrientation == 6) {
+            if (this->mapOrientation == MO_EAST || this->mapOrientation == MO_WEST) {
                 if (this->gateOrientationVariant == 81) {
                     sprite = this->buildingSpriteID1;
                 } else {
@@ -322,12 +337,12 @@ namespace Map {
             } else {
                 sprite = this->buildingSpriteID1;
             }
-            if (command == OpenSHC::Commands::M_MAPPER_DRAWBRIDGE && rotation != 0) {
-                if (rotation == 2) {
+            if (command == OpenSHC::Commands::M_MAPPER_DRAWBRIDGE && rotation != CD_NORTH) {
+                if (rotation == CD_EAST) {
                     rotation = 3;
-                } else if (rotation == 4) {
+                } else if (rotation == CD_SOUTH) {
                     rotation = 2;
-                } else if (rotation == 6) {
+                } else if (rotation == CD_WEST) {
                     rotation = 1;
                 }
             }
@@ -347,7 +362,7 @@ namespace Map {
                         .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                         .hovelCountUpToEight];
             }
-            if (this->uiBuildingRotation != 15) {
+            if (this->uiBuildingRotation != CD_UNSPECIFIED) {
                 this->ConstructionGFXLayer[tile] = (rotation * size * size)
                     + GMFirstPictureIndex::instance[this->buildingSpriteSheetID_1] + sprite
                     + this->buildingOrientedPartIndex - 1;
@@ -380,7 +395,7 @@ namespace Map {
                 }
                 j++;
             } while (j < this->constructionTileCount);
-            for (j = 0; j < 5; j++) {
+            for (j = 0; j < countof(DAT_TerrainDefinedData::instance.gateTowerTileOffsets[0]); j++) {
                 XYPair const& offset = DAT_TerrainDefinedData::instance.gateTowerTileOffsets[tower1Rotation][j];
                 int const tile
                     = DAT_ViewportRenderState::instance.translationMatrix[offset.y + tower1Y + originY].addXgetTile
@@ -392,7 +407,7 @@ namespace Map {
                         = DAT_TerrainDefinedData::instance.constructionSpriteRotationTable[tower1Rotation][j - 1]
                         - this->mapOrientation;
                     if (towerRotation < 0) {
-                        towerRotation += 8;
+                        towerRotation += MO_UPPER_LIMIT;
                     }
                     this->ConstructionGFXLayer[tile]
                         = GMFirstPictureIndex::instance[52] + (towerRotation / 2) * 4 + j + 1550;
@@ -417,7 +432,7 @@ namespace Map {
                 }
                 j++;
             } while (j < this->constructionTileCount);
-            for (j = 0; j < 5; j++) {
+            for (j = 0; j < countof(DAT_TerrainDefinedData::instance.gateTowerTileOffsets[0]); j++) {
                 XYPair const& offset = DAT_TerrainDefinedData::instance.gateTowerTileOffsets[tower2Rotation][j];
                 int const tile
                     = DAT_ViewportRenderState::instance.translationMatrix[offset.y + tower2Y + originY].addXgetTile
@@ -429,7 +444,7 @@ namespace Map {
                         = DAT_TerrainDefinedData::instance.constructionSpriteRotationTable[tower2Rotation][j - 1]
                         - this->mapOrientation;
                     if (towerRotation < 0) {
-                        towerRotation += 8;
+                        towerRotation += MO_UPPER_LIMIT;
                     }
                     this->ConstructionGFXLayer[tile]
                         = GMFirstPictureIndex::instance[52] + (towerRotation / 2) * 4 + j + 1550;
@@ -438,7 +453,7 @@ namespace Map {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
             }
-            for (int j = 0; j != 6; j++) {
+            for (int j = 0; j != countof(DAT_TerrainDefinedData::instance.gateHouseTiles[0]); j++) {
                 int const tile
                     = DAT_ViewportRenderState::instance
                           .translationMatrix[DAT_TerrainDefinedData::instance.gateHouseTiles[gateIndex][j].y + originY]
@@ -474,7 +489,7 @@ namespace Map {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
                 j++;
-            } while (j < 36);
+            } while (j < countof(DAT_TerrainDefinedData::instance.WheatFarmTiles[0]));
         } else if (command == OpenSHC::Commands::M_MAPPER_HOPSFARM) {
             int j = 0;
             do {
@@ -482,14 +497,14 @@ namespace Map {
                     = DAT_ViewportRenderState::instance
                           .translationMatrix
                               [DAT_TerrainDefinedData::instance
-                                      .HopFarmProperty1[*(int*)&DAT_GameState::instance
+                                      .HopFarmProperty1[DAT_GameState::instance
                                               .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                               .unkHopFarmVariation][j]
                                       .y
                                   + originY]
                           .addXgetTile
                     + DAT_TerrainDefinedData::instance
-                          .HopFarmProperty1[*(int*)&DAT_GameState::instance
+                          .HopFarmProperty1[DAT_GameState::instance
                                   .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                   .unkHopFarmVariation][j]
                           .x
@@ -500,7 +515,7 @@ namespace Map {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
                 j++;
-            } while (j < 24);
+            } while (j < countof(DAT_TerrainDefinedData::instance.HopFarmProperty1[0]));
         } else if (command == OpenSHC::Commands::M_MAPPER_CATTLEFARM) {
             for (int j = 0; j < 23; j++) {
                 int const tile
@@ -542,7 +557,7 @@ namespace Map {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
                 j++;
-            } while (j < 8);
+            } while (j < countof(DAT_TerrainDefinedData::instance.AppleFarmOffsets));
         } else if (command == OpenSHC::Commands::M_MAPPER_BARRACKS_EURO
             || command == OpenSHC::Commands::M_MAPPER_BARRACKS_ARAB) {
             x = originX + 5;
@@ -627,7 +642,7 @@ namespace Map {
                 j++;
             } while (j < this->constructionTileCount);
         } else if (command == OpenSHC::Commands::M_MAPPER_KEEP1) {
-            if (this->mapOrientation == 2) {
+            if (this->mapOrientation == MO_EAST) {
                 keepSpriteVariant = 1;
             }
             int const tile1 = DAT_ViewportRenderState::instance
@@ -689,7 +704,7 @@ namespace Map {
                 j++;
             } while (j < this->constructionTileCount);
         } else if (command == OpenSHC::Commands::M_MAPPER_KEEP2 || command == OpenSHC::Commands::M_MAPPER_KEEP3) {
-            if (this->mapOrientation == 2) {
+            if (this->mapOrientation == MO_EAST) {
                 keepSpriteVariant = 1;
             }
             int const keepIndex = buildingCommand - OpenSHC::Commands::M_MAPPER_KEEP1;
