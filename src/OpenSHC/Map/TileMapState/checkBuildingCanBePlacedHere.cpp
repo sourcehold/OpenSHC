@@ -9,7 +9,11 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
+#include "OpenSHC/Map/Buildings/BuildingPlacementFailState.hpp"
+#include "OpenSHC/Map/Buildings/BuildingPlacementWarning.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -24,7 +28,12 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Buildings::BPFS_BLOCKED;
+    using OpenSHC::Map::Buildings::BPFS_NONE;
+    using OpenSHC::Map::Buildings::BPFS_OFF_MAP;
+    using OpenSHC::Map::Buildings::BPW_NONE;
     using OpenSHC::Map::Buildings::BuildingFailReasonEnum;
+    using OpenSHC::Map::Enums::CD_UNSPECIFIED;
     using OpenSHC::Map::LogicHelpers::L2_OASIS_GRASS;
     using OpenSHC::Map::LogicHelpers::L2_SCRUB;
     using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
@@ -37,7 +46,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005037B0
     void TileMapState::checkBuildingCanBePlacedHere(
-        int playerID, uint x, uint y, MappersEnum commandBuildingType, int buildingSize)
+        int playerID, uint x, uint y, MappersEnumShort commandBuildingType, int buildingSize)
     {
         int tileIndex;
         uint const startX = x;
@@ -48,11 +57,11 @@ namespace Map {
             buildingSize = 2;
             sizeDefaulted = TRUE;
         }
-        this->buildingPlacementFail = FALSE;
-        this->placementWarning = 0;
+        this->buildingPlacementFail = BPFS_NONE;
+        this->placementWarning = BPW_NONE;
         this->field_0x554944 = 0;
-        this->uiBuildingRotation = 15;
-        MappersEnum const command = (MappersEnum)(short)commandBuildingType;
+        this->uiBuildingRotation = CD_UNSPECIFIED;
+        MappersEnum const command = (MappersEnum)commandBuildingType;
         this->buildingSpriteSheetID_1
             = DAT_BuildingDefinedData::instance
                   .Building_SpriteSheet_ID_Array_1[MACRO_CALL_MEMBER(
@@ -95,7 +104,7 @@ namespace Map {
             = DAT_BuildingDefinedData::instance.BuildingPlacement_Property_7[MACRO_CALL_MEMBER(
                 OpenSHC::Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
                 DAT_BuildingsState::ptr)(command)];
-        if ((short)commandBuildingType == OpenSHC::Commands::M_MAPPER_SIEGE_TOWER_BASE) {
+        if (commandBuildingType == OpenSHC::Commands::M_MAPPER_SIEGE_TOWER_BASE) {
             return;
         }
         int boulderCount = 0;
@@ -106,7 +115,7 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::storeMinAndMaxHeightOfArea, this)(x, y, buildingSize);
         if (!sizeDefaulted) {
             BOOLEnum checkSuitability = TRUE;
-            switch ((short)commandBuildingType) {
+            switch (commandBuildingType) {
             case OpenSHC::Commands::M_MAPPER_WOODSMAN:
             case OpenSHC::Commands::M_MAPPER_OXENBASE:
             case OpenSHC::Commands::M_MAPPER_QUARRY:
@@ -123,7 +132,6 @@ namespace Map {
             case OpenSHC::Commands::M_MAPPER_POND2_SMALL:
             case OpenSHC::Commands::M_MAPPER_POND3_LARGE1:
             case OpenSHC::Commands::M_MAPPER_POND4_LARGE2:
-                // resource buildings and ponds skip the enemy and suitability checks
                 checkSuitability = FALSE;
                 break;
             case OpenSHC::Commands::M_MAPPER_STORES:
@@ -137,7 +145,7 @@ namespace Map {
                         if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isEnemyTooCloseUnk,
                                 DAT_PathFindingState::ptr)(playerID, this->buildingX + x, this->buildingY + y, 3)) {
                             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
-                            this->buildingPlacementFail = TRUE;
+                            this->buildingPlacementFail = BPFS_BLOCKED;
                             break;
                         }
                         tileIndex++;
@@ -146,16 +154,14 @@ namespace Map {
                 break;
             case OpenSHC::Commands::M_MAPPER_DOG_CAGE:
                 if (DAT_GameState::instance.playerDataArray[playerID].dogCageCount >= 10) {
-                    this->buildingPlacementFail = TRUE;
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                     this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_1000;
                     return;
                 }
-                // fall through
             case OpenSHC::Commands::M_MAPPER_KILLING_PIT:
             case OpenSHC::Commands::M_MAPPER_PITCH_DITCH:
             case OpenSHC::Commands::M_MAPPER_DRAWBRIDGE:
                 keepRangeBonus = 5;
-                // fall through
             case OpenSHC::Commands::M_MAPPER_GATEHOUSE:
             case OpenSHC::Commands::M_MAPPER_GATE_MAIN:
             case OpenSHC::Commands::M_MAPPER_GATE_INNER:
@@ -239,7 +245,7 @@ namespace Map {
                     } else if (siteClear) {
                         break;
                     }
-                    this->buildingPlacementFail = TRUE;
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                     if (this->buildingPlacementFailReason
                         == OpenSHC::Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE) {
                         this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_18;
@@ -254,7 +260,7 @@ namespace Map {
                                 DAT_PathFindingState::ptr)(
                                 playerID, this->buildingX + x, this->buildingY + y, 7, -1, -1, -1)) {
                             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
-                            this->buildingPlacementFail = TRUE;
+                            this->buildingPlacementFail = BPFS_BLOCKED;
                             break;
                         }
                         tileIndex++;
@@ -276,7 +282,7 @@ namespace Map {
                         if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isEnemyTooCloseUnk,
                                 DAT_PathFindingState::ptr)(playerID, this->buildingX + x, this->buildingY + y, 3)) {
                             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
-                            this->buildingPlacementFail = TRUE;
+                            this->buildingPlacementFail = BPFS_BLOCKED;
                             break;
                         }
                         tileIndex++;
@@ -306,14 +312,14 @@ namespace Map {
                             DAT_PathFindingState::ptr)(
                             x, y, DAT_GameState::instance.mapAndTime.unk_signpostDistance + 5)) {
                         this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_21;
-                        this->buildingPlacementFail = TRUE;
+                        this->buildingPlacementFail = BPFS_BLOCKED;
                     } else if (!noEnemyNearby) {
-                        this->buildingPlacementFail = TRUE;
+                        this->buildingPlacementFail = BPFS_BLOCKED;
                     }
                 }
                 break;
             }
-            if (checkSuitability && this->buildingPlacementFail == FALSE) {
+            if (checkSuitability && this->buildingPlacementFail == BPFS_NONE) {
                 tileIndex = 0;
                 do {
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
@@ -321,15 +327,15 @@ namespace Map {
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSomeSuitableLocationUnk,
                             DAT_PathFindingState::ptr)(playerID, this->buildingX + x, this->buildingY + y, 2)) {
                         this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_17;
-                        this->buildingPlacementFail = TRUE;
+                        this->buildingPlacementFail = BPFS_BLOCKED;
                         break;
                     }
                     tileIndex++;
                 } while (tileIndex < this->constructionTileCount);
             }
         }
-        if ((short)commandBuildingType == OpenSHC::Commands::M_MAPPER_DRAWBRIDGE && this->buildingMaxHeight > 12) {
-            this->buildingPlacementFail = TRUE;
+        if (commandBuildingType == OpenSHC::Commands::M_MAPPER_DRAWBRIDGE && this->buildingMaxHeight > 12) {
+            this->buildingPlacementFail = BPFS_BLOCKED;
         }
         tileIndex = 0;
         do {
@@ -337,23 +343,23 @@ namespace Map {
                 tileIndex, buildingSize);
             uint const tileX = this->buildingX + x;
             uint const tileY = this->buildingY + y;
-            if (tileX > 399) {
-                this->buildingPlacementFail = 2;
+            if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE) {
+                this->buildingPlacementFail = BPFS_OFF_MAP;
                 return;
             }
-            if (tileY > 399) {
-                this->buildingPlacementFail = 2;
+            if (tileY > MC_MAP_XY_LIMIT_INCLUSIVE) {
+                this->buildingPlacementFail = BPFS_OFF_MAP;
                 return;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * 400 + tileX] == 0) {
-                this->buildingPlacementFail = 2;
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+                this->buildingPlacementFail = BPFS_OFF_MAP;
                 return;
             }
             int const tile
                 = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + this->buildingX + x;
             uint const logic = this->LogicLayer[tile];
             if ((logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                this->buildingPlacementFail = 2;
+                this->buildingPlacementFail = BPFS_OFF_MAP;
                 return;
             }
             if ((logic & L_BOULDERS) != 0) {
@@ -380,8 +386,8 @@ namespace Map {
                 }
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                    tile, playerID, command, 0)) {
-                this->buildingPlacementFail = TRUE;
+                    tile, playerID, command, FALSE)) {
+                this->buildingPlacementFail = BPFS_BLOCKED;
             }
             tileIndex++;
         } while (tileIndex < this->constructionTileCount);
@@ -392,18 +398,18 @@ namespace Map {
             || commandShort == OpenSHC::Commands::M_MAPPER_APPLEFARM) {
             if (fertileCount < this->constructionTileCount) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_22;
-                this->buildingPlacementFail = TRUE;
+                this->buildingPlacementFail = BPFS_BLOCKED;
                 return;
             }
             if (grassCount < 50) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_23;
-                this->buildingPlacementFail = TRUE;
+                this->buildingPlacementFail = BPFS_BLOCKED;
             }
             return;
         }
         if (commandShort == OpenSHC::Commands::M_MAPPER_QUARRY) {
             if (boulderCount < 8) {
-                this->buildingPlacementFail = TRUE;
+                this->buildingPlacementFail = BPFS_BLOCKED;
             }
             return;
         }
@@ -415,7 +421,7 @@ namespace Map {
                         OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid, DAT_ViewportRenderState::ptr)(
                         DAT_TerrainDefinedData::instance.field_0x264[keepIndex][part].x + x,
                         DAT_TerrainDefinedData::instance.field_0x264[keepIndex][part].y + y)) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile
@@ -424,12 +430,12 @@ namespace Map {
                           .addXgetTile
                     + DAT_TerrainDefinedData::instance.field_0x264[keepIndex][part].x + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, command, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, command, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
             }
             x += DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[keepIndex][0].xOffset;
@@ -439,20 +445,21 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 7);
                 uint const tileY = this->buildingY + y;
                 uint const tileX = this->buildingX + x;
-                if (tileX > 399 || tileY > 399
-                    || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * 400 + tileX] == 0) {
-                    this->buildingPlacementFail = 2;
+                if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE || tileY > MC_MAP_XY_LIMIT_INCLUSIVE
+                    || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX]
+                        == 0) {
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile
                     = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + this->buildingX + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, command, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, command, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
                 tileIndex++;
             } while (tileIndex < this->constructionTileCount);
@@ -463,18 +470,18 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 5);
                 if (!MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                         DAT_ViewportRenderState::ptr)(x + this->buildingX, this->buildingY + y)) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, command, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, command, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
                 tileIndex++;
             } while (tileIndex < this->constructionTileCount);
@@ -492,18 +499,18 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 3);
                 if (!MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                         DAT_ViewportRenderState::ptr)(this->buildingX + x, this->buildingY + y)) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, command, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, command, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
                 tileIndex++;
             } while (tileIndex < this->constructionTileCount);
@@ -514,22 +521,22 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 3);
                 if (!MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                         DAT_ViewportRenderState::ptr)(x + this->buildingX, this->buildingY + y)) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, command, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, command, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
                 tileIndex++;
             } while (tileIndex < this->constructionTileCount);
-            for (int part = 0; part < 6; part++) {
+            for (int part = 0; part < countof(DAT_TerrainDefinedData::instance.gateHouseTiles[0]); part++) {
                 if (!MACRO_CALL_MEMBER(
                         OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid, DAT_ViewportRenderState::ptr)(startX
                             + DAT_TerrainDefinedData::instance
@@ -539,7 +546,7 @@ namespace Map {
                                 .gateHouseTiles[command - OpenSHC::Commands::M_MAPPER_GATE_WOOD1A][part]
                                 .y
                             + startY)) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile = DAT_ViewportRenderState::instance
@@ -554,12 +561,12 @@ namespace Map {
                           .x
                     + startX;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, command, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, command, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
             }
             return;
@@ -567,14 +574,14 @@ namespace Map {
         if (commandShort == OpenSHC::Commands::M_MAPPER_IRON_MINE) {
             if (ironCount < 4) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_NOT_IRON_ORE;
-                this->buildingPlacementFail = TRUE;
+                this->buildingPlacementFail = BPFS_BLOCKED;
             }
             return;
         }
         if (commandShort == OpenSHC::Commands::M_MAPPER_PITCH_WORKINGS) {
             if (oilCount < 1) {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_NOT_OIL_MARSH;
-                this->buildingPlacementFail = TRUE;
+                this->buildingPlacementFail = BPFS_BLOCKED;
             }
             return;
         }
@@ -588,14 +595,14 @@ namespace Map {
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getEmptyBuildingCount,
                     DAT_BuildingsState::ptr)(playerID, OpenSHC::Map::Buildings::BT_STOCKPILE)
                 >= 32) {
-                this->buildingPlacementFail = TRUE;
+                this->buildingPlacementFail = BPFS_BLOCKED;
                 return;
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasBuildingAsNeighbour,
                     DAT_BuildingsState::ptr)(playerID, x, y, buildingSize, OpenSHC::Map::Buildings::BT_STOCKPILE)) {
                 return;
             }
-            this->buildingPlacementFail = TRUE;
+            this->buildingPlacementFail = BPFS_BLOCKED;
             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_NOT_ADJ_STOCKPILE;
             return;
         }
@@ -609,14 +616,14 @@ namespace Map {
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getEmptyBuildingCount,
                     DAT_BuildingsState::ptr)(playerID, OpenSHC::Map::Buildings::BT_GRANARY)
                 >= 8) {
-                this->buildingPlacementFail = TRUE;
+                this->buildingPlacementFail = BPFS_BLOCKED;
                 return;
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasBuildingAsNeighbour,
                     DAT_BuildingsState::ptr)(playerID, x, y, buildingSize, OpenSHC::Map::Buildings::BT_GRANARY)) {
                 return;
             }
-            this->buildingPlacementFail = TRUE;
+            this->buildingPlacementFail = BPFS_BLOCKED;
             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_NOT_ADJ_GRANARY;
             return;
         }
@@ -630,14 +637,14 @@ namespace Map {
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getEmptyBuildingCount,
                     DAT_BuildingsState::ptr)(playerID, OpenSHC::Map::Buildings::BT_ARMORY)
                 >= 8) {
-                this->buildingPlacementFail = TRUE;
+                this->buildingPlacementFail = BPFS_BLOCKED;
                 return;
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::hasBuildingAsNeighbour,
                     DAT_BuildingsState::ptr)(playerID, x, y, buildingSize, OpenSHC::Map::Buildings::BT_ARMORY)) {
                 return;
             }
-            this->buildingPlacementFail = TRUE;
+            this->buildingPlacementFail = BPFS_BLOCKED;
             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BFRE_NOT_ADJ_ARMORY;
             return;
         }
@@ -650,18 +657,18 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 5);
                 if (!MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                         DAT_ViewportRenderState::ptr)(this->buildingX + x, this->buildingY + y)) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, command, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, command, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
                 tileIndex++;
             } while (tileIndex < this->constructionTileCount);
@@ -672,18 +679,18 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 5);
                 if (!MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                         DAT_ViewportRenderState::ptr)(this->buildingX + x, this->buildingY + y)) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, command, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, command, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
                 tileIndex++;
             } while (tileIndex < this->constructionTileCount);
@@ -694,18 +701,18 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 5);
                 if (!MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                         DAT_ViewportRenderState::ptr)(this->buildingX + x, this->buildingY + y)) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, command, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, command, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
                 tileIndex++;
             } while (tileIndex < this->constructionTileCount);
@@ -720,18 +727,18 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 5);
                 if (!MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                         DAT_ViewportRenderState::ptr)(this->buildingX + x, this->buildingY + y)) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, command, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, command, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
                 tileIndex++;
             } while (tileIndex < this->constructionTileCount);
@@ -745,18 +752,18 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, 4);
                 if (!MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                         DAT_ViewportRenderState::ptr)(this->buildingX + x, this->buildingY + y)) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                    this->buildingPlacementFail = 2;
+                    this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                        tile, playerID, OpenSHC::Commands::M_MAPPER_OIL_SMELTER, 0)) {
-                    this->buildingPlacementFail = TRUE;
+                        tile, playerID, OpenSHC::Commands::M_MAPPER_OIL_SMELTER, FALSE)) {
+                    this->buildingPlacementFail = BPFS_BLOCKED;
                 }
                 tileIndex++;
             } while (tileIndex < this->constructionTileCount);
@@ -766,7 +773,7 @@ namespace Map {
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::algTunnelerFindTarget,
                 DAT_PathFindingState::ptr)(playerID, 0, 76, x, y);
             if (DAT_PathFindingState::instance.ALG_TargetTile == 0) {
-                this->buildingPlacementFail = TRUE;
+                this->buildingPlacementFail = BPFS_BLOCKED;
             }
         }
     }
