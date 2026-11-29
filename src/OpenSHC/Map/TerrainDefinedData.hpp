@@ -65,14 +65,11 @@ namespace Map {
         XYPair AppleFarmOffsets[8]; // 0x00000F1C length: 64
         WheatFarmFieldSpec field_0xf5c[4][27]; // 0x00000F5C length: 1296
         undefined1 padding_0x146c[1280]; // 0x0000146C length: 1280
-        XYPair field_0x196c[4]; // 0x0000196C length: 32
-        XYPair field_0x198c[9]; // 0x0000198C length: 72
-        XYPair MacroLayerScanOffsets[16]; // 0x000019D4 length: 128
-        int field_0x1a54[4][16]; // 0x00001A54 length: 256
-        int field_0x1b54[4][16]; // 0x00001B54 length: 256
-        int field_0x1c54[4][16]; // 0x00001C54 length: 256
-        byte field_0x1d54[4][2]; // 0x00001D54 length: 8
-        byte field_0x1d5c[4][2]; // 0x00001D5C length: 8
+        XYPair MacroLayerScanOffsets2x2[4]; // 0x0000196C length: 32
+        XYPair MacroLayerScanOffsets3x3[9]; // 0x0000198C length: 72
+        XYPair MacroLayerScanOffsets4x4[16]; // 0x000019D4 length: 128
+        int MacroLayerPartFrameOffsets[3][4][16]; // 0x00001A54 length: 768
+        UnkBytePair TerrainEdgeGraphicLookup[8]; // 0x00001D54 length: 16
         UnkBytePair TerrainFlagGraphicLookup[8]; // 0x00001D64 length: 16
         int MapSizes[5]; // 0x00001D74 length: 20
         undefined1 padding_0x1d88[164]; // 0x00001D88 length: 164
