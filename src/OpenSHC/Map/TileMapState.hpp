@@ -19,6 +19,7 @@
 #include "OpenSHC/Map/Enums/LoweredViewTransitionInt.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/Enums/MapOrientationInt.hpp"
+#include "OpenSHC/Map/Enums/MoatStageInt.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
 #include "OpenSHC/Map/Moat.hpp"
@@ -42,6 +43,7 @@ namespace Map {
     using OpenSHC::Map::Enums::LoweredViewTransitionInt;
     using OpenSHC::Map::Enums::MapOrientation;
     using OpenSHC::Map::Enums::MapOrientationInt;
+    using OpenSHC::Map::Enums::MoatStageInt;
     using OpenSHC::Map::LogicHelpers::Logic1;
     using OpenSHC::Map::LogicHelpers::Logic2;
     using OpenSHC::Map::Rocks::Enums::EditorRockType;
@@ -592,7 +594,7 @@ namespace Map {
 
         int createMoatData(undefined4 playerID, uint x, uint y, BOOLEnum filled);
 
-        int findNearestFriendlyMoatTileForDigging(int playerID, int unitID, int number);
+        int findNearestFriendlyMoatTileForDigging(int playerID, int unitID, MoatStageInt stage);
 
         BOOLEnum removeMoat(uint moatID, int param_2);
 
