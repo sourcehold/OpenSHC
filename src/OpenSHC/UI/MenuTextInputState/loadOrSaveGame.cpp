@@ -78,16 +78,20 @@ namespace UI {
         this->DAT_ArrayOfMapU3EndInt2 = 0;
         this->previewedListIndex = 0xffffffff;
         this->fileListVisibleRowCount = 0x10;
-        int offset;
-        int selection;
-        int sortOrder;
         if (action == 9) {
             MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText, this)(
                 UI::Enums::MMT_LOAD_MAP);
             this->fileListContext = 1;
-            offset = this->savedListOffset1;
-            selection = this->savedListSelection1;
-            sortOrder = this->savedListSortOrder1;
+            // restore where the list was left, unless that is past its end now
+            if (this->menuLoadGameRelativeSelectionIndex != -1) {
+                this->fileListSortOrder = this->savedListSortOrder1;
+                this->menuLoadGameRelativeSelectionIndex = this->savedListSelection1;
+                this->menuLoadGameRelativeSelectionOffset = this->savedListOffset1;
+                if (this->savedListOffset1 + this->savedListSelection1 >= this->fileListEntryCount) {
+                    this->menuLoadGameRelativeSelectionIndex = 0;
+                    this->menuLoadGameRelativeSelectionOffset = 0;
+                }
+            }
         } else {
             MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText, this)(
                 UI::Enums::MMT_SAVE_MAP);
@@ -96,18 +100,15 @@ namespace UI {
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::moveCursorToEnd, DAT_UserTextHandlerState::ptr)();
             DAT_UserTextHandlerState::instance.allowUserTextInput = 1;
             this->fileListContext = 3;
-            offset = this->savedListOffset2;
-            selection = this->savedListSelection2;
-            sortOrder = this->savedListSortOrder2;
-        }
-        // restore where the list was left, unless that is past its end now
-        if (this->menuLoadGameRelativeSelectionIndex != -1) {
-            this->fileListSortOrder = sortOrder;
-            this->menuLoadGameRelativeSelectionIndex = selection;
-            this->menuLoadGameRelativeSelectionOffset = offset;
-            if (offset + selection >= this->fileListEntryCount) {
-                this->menuLoadGameRelativeSelectionIndex = 0;
-                this->menuLoadGameRelativeSelectionOffset = 0;
+            // restore where the list was left, unless that is past its end now
+            if (this->menuLoadGameRelativeSelectionIndex != -1) {
+                this->fileListSortOrder = this->savedListSortOrder2;
+                this->menuLoadGameRelativeSelectionIndex = this->savedListSelection2;
+                this->menuLoadGameRelativeSelectionOffset = this->savedListOffset2;
+                if (this->savedListOffset2 + this->savedListSelection2 >= this->fileListEntryCount) {
+                    this->menuLoadGameRelativeSelectionIndex = 0;
+                    this->menuLoadGameRelativeSelectionOffset = 0;
+                }
             }
         }
         MACRO_CALL(UI::MenuItems::SaveLoadMap_Func::MenuItemActionHandler_SaveLoadMap_TableHeader)(
