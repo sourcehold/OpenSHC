@@ -197,11 +197,7 @@ namespace Map {
                         }
                         MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
                             UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
-                        MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-                            UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
-                        return;
-                    }
-                    if (DAT_GameCore::instance.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
+                    } else if (DAT_GameCore::instance.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
                         if (DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .playerDeathRelated
@@ -217,41 +213,35 @@ namespace Map {
                         }
                         MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
                             UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
-                        MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-                            UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
-                        return;
-                    }
-                    if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk) {
+                    } else if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk) {
                         if (DAT_GameCore::instance.field_0x6c) {
                             DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 7;
                             MACRO_CALL(UI::MenuItems::General_Func::
                                     MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(0x16);
-                            MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-                                UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
-                            return;
-                        }
-                        if (DAT_GameState::instance
-                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                .playerDeathRelated
-                            == 1) {
-                            if ((int)DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 < 2) {
-                                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                                    UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
-                            } else {
-                                DAT_GameCore::instance.section1095 = 1;
-                                DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 0x2f;
-                                MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText,
-                                    DAT_MenuTextInputState::ptr)(UI::Enums::MMT_QUIT_DIALOG);
+                        } else {
+                            if (DAT_GameState::instance
+                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                    .playerDeathRelated
+                                == 1) {
+                                if ((int)DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 < 2) {
+                                    MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                                        UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
+                                } else {
+                                    DAT_GameCore::instance.section1095 = 1;
+                                    DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 0x2f;
+                                    MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText,
+                                        DAT_MenuTextInputState::ptr)(UI::Enums::MMT_QUIT_DIALOG);
+                                }
                             }
+                            if (DAT_GameState::instance
+                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                    .playerDeathRelated
+                                == 2) {
+                                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                                    UI::Enums::MVT_GAME_LOSTUnk, 0);
+                            }
+                            DAT_GameCore::instance.section1066 = 2;
                         }
-                        if (DAT_GameState::instance
-                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                .playerDeathRelated
-                            == 2) {
-                            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                                UI::Enums::MVT_GAME_LOSTUnk, 0);
-                        }
-                        DAT_GameCore::instance.section1066 = 2;
                     }
                     MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
                         UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
