@@ -25935,7 +25935,7 @@ SHC_3BB0A8C1_0x004AFDA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AFE10 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B0390 | 62.0% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x004B0390 | 68.2% | Ported from gynt, asm differs
 
 SHC_3BB0A8C1_0x004B07C0 | 100.0% | Reimplemented
 

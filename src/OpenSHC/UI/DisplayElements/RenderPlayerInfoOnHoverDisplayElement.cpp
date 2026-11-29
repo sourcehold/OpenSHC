@@ -171,6 +171,7 @@ namespace UI {
                 DAT_GameSynchronyState::instance.DAT_PlayerNames[DAT_00df5530::instance], posX + 0x28, posY,
                 OpenSHC::Text::TTA_CENTER, 0xc2f0eb, 0, 0x10, FALSE, (int)(blendStrength));
             int iconX = posX + (-0x30 - halfWidth);
+            aiIndex = 0;
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[DAT_00df5530::instance] == -1) {
                 aiIndex = DAT_GameSynchronyState::instance.currentAIArray[DAT_00df5530::instance];
             }
