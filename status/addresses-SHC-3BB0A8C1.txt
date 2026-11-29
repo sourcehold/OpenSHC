@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 31.0% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x004B2AE0 | 37.1% | switch case order and the goto-shared tails still differ
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 
