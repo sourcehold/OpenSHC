@@ -127,8 +127,6 @@ namespace Map {
         bool bVar23;
         bool bVar24;
         char* pcVar25;
-        char* pcVar26;
-        char* pcVar27;
         int local_a0;
         int _eventIndex;
         int _subIndex;
@@ -2108,21 +2106,20 @@ namespace Map {
                                                 DAT_BuildingsState::ptr)(
                                                 DAT_GameSynchronyState::instance.currentPlayerSlotID,
                                                 this->scenarioEvents[_eventIndex].data.scenario.actionData);
-                                            pcVar10 = "general_message3.wav";
                                             if (this->scenarioEvents[_eventIndex].data.scenario.actionData == 100) {
                                                 iVar18 = 0x10;
                                             } else {
                                                 iVar18 = 0xe;
                                             }
-                                            pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent14VideoName;
                                             /*
                                               added by script: "Thieves have stolen some food from our granary."
                                              */
-                                            pcVar25 = MACRO_CALL_MEMBER(
-                                                Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, iVar18);
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                                DAT_VideoBikQueue::ptr)(pcVar25, pcVar26, pcVar10);
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, iVar18),
+                                                DAT_MissionAestheticsDefinedData::instance.RandomEvent14VideoName,
+                                                "general_message3.wav");
                                         }
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
@@ -2559,18 +2556,20 @@ namespace Map {
                                     }
                                     local_70[iVar22] = 1;
                                     if (!iVar22) {
-                                        pcVar26 = (&DAT_MissionAestheticsDefinedData::instance.field_0xec)[numInGroup];
-                                        pcVar10 = "good_arab_nervous.bik";
-                                    } else {
-                                        if (iVar22 != 1)
-                                            goto LAB_004c609a;
-                                        pcVar26 = (&DAT_MissionAestheticsDefinedData::instance.field_0xec)[numInGroup];
-                                        pcVar10 = "good_soldier_nervous.bik";
+                                        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
+                                            DAT_VideoBikQueue::ptr)(
+                                            MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SANDS_OF_TIME, numInGroup),
+                                            "good_arab_nervous.bik",
+                                            (&DAT_MissionAestheticsDefinedData::instance.field_0xec)[numInGroup]);
+                                    } else if (iVar22 == 1) {
+                                        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
+                                            DAT_VideoBikQueue::ptr)(
+                                            MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SANDS_OF_TIME, numInGroup),
+                                            "good_soldier_nervous.bik",
+                                            (&DAT_MissionAestheticsDefinedData::instance.field_0xec)[numInGroup]);
                                     }
-                                    pcVar25 = MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                        DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SANDS_OF_TIME, numInGroup);
-                                    MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                        DAT_VideoBikQueue::ptr)(pcVar25, pcVar10, pcVar26);
                                 }
                             LAB_004c609a:
                                 _eventIndex = _eventIndex + 1;
