@@ -48,6 +48,7 @@
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
+#include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
 #include "OpenSHC/Globals/DAT_MenuModalComposition1.hpp"
 #include "OpenSHC/Globals/DAT_MenuModalComposition2.hpp"
 #include "OpenSHC/Globals/DAT_MenuModalComposition3.hpp"
@@ -164,79 +165,47 @@ namespace Map {
                 if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                         .playerDeathRelated
                     != 0) {
-                    if ((DAT_BinkControlState::instance.binkObjPtrArray[1] == (HBINK)0x0)
-                        && (!DAT_VideoBikQueue::instance.storedMessages_0x924)) {
+                    if (DAT_BinkControlState::instance.binkObjPtrArray[1] == (HBINK)0x0
+                        && !DAT_VideoBikQueue::instance.storedMessages_0x924) {
                         DAT_GameState::instance.mapAndTime.unknownCountdown01
-                            = DAT_GameState::instance.mapAndTime.unknownCountdown01 + -1;
+                            = DAT_GameState::instance.mapAndTime.unknownCountdown01 - 1;
                     }
-                    if (!DAT_GameState::instance.mapAndTime.unknownCountdown01) {
-                        DAT_VideoBikQueue::instance.storedMessages_0x924 = 0;
-                        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
-                            DAT_MenuModalComposition1::ptr)(UI::Enums::MMT_NONE, FALSE);
-                        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
-                            DAT_MenuModalComposition2::ptr)(UI::Enums::MMT_NONE, FALSE);
-                        MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
-                            DAT_MenuModalComposition3::ptr)(UI::Enums::MMT_NONE, FALSE);
-                        DAT_MenuTextInputState::instance.DAT_SomeTextArrayIndex = 9;
-                        MACRO_CALL_MEMBER(
-                            UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
-                        if (DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
-                            if (DAT_GameState::instance
-                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                    .playerDeathRelated
-                                == 1) {
-                                MACRO_CALL_MEMBER(Game::GameCore_Func::incrementMissionProgress, DAT_GameCore::ptr)();
-                                DAT_GameCore::instance.section1066 = 2;
-                            }
-                            if (DAT_GameState::instance
-                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                    .playerDeathRelated
-                                == 2) {
-                                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                                    UI::Enums::MVT_GAME_LOSTUnk, 0);
-                                DAT_GameCore::instance.section1066 = 0;
-                            }
-                            MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-                                UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
-                            MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-                                UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
+                    if (DAT_GameState::instance.mapAndTime.unknownCountdown01 != 0) {
+                        return;
+                    }
+                    DAT_VideoBikQueue::instance.storedMessages_0x924 = 0;
+                    MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
+                        DAT_MenuModalComposition1::ptr)(UI::Enums::MMT_NONE, FALSE);
+                    MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
+                        DAT_MenuModalComposition2::ptr)(UI::Enums::MMT_NONE, FALSE);
+                    MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
+                        DAT_MenuModalComposition3::ptr)(UI::Enums::MMT_NONE, FALSE);
+                    DAT_MenuTextInputState::instance.DAT_SomeTextArrayIndex = 9;
+                    MACRO_CALL_MEMBER(
+                        UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
+                    if (DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
+                        if (DAT_GameState::instance
+                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                .playerDeathRelated
+                            == 1) {
+                            MACRO_CALL_MEMBER(Game::GameCore_Func::incrementMissionProgress, DAT_GameCore::ptr)();
+                            DAT_GameCore::instance.section1066 = 2;
                         }
-                        if (DAT_GameCore::instance.gameMode_2 != Game::GM_ECONOMIC_CAMPAIGN_SH1) {
-                            if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk) {
-                                if (DAT_GameCore::instance.field_0x6c) {
-                                    DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 7;
-                                    MACRO_CALL(UI::MenuItems::General_Func::
-                                            MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(0x16);
-                                    MACRO_CALL(
-                                        UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-                                        UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
-                                }
-                                if (DAT_GameState::instance
-                                        .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                        .playerDeathRelated
-                                    == 1) {
-                                    if ((int)this->SEC_U3_MapType2_1 < 2) {
-                                        MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                                            UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
-                                    } else {
-                                        DAT_GameCore::instance.section1095 = 1;
-                                        DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 0x2f;
-                                        MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText,
-                                            DAT_MenuTextInputState::ptr)(UI::Enums::MMT_QUIT_DIALOG);
-                                    }
-                                }
-                                if (DAT_GameState::instance
-                                        .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                        .playerDeathRelated
-                                    == 2) {
-                                    MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                                        UI::Enums::MVT_GAME_LOSTUnk, 0);
-                                }
-                                DAT_GameCore::instance.section1066 = 2;
-                            }
-                            MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-                                UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
+                        if (DAT_GameState::instance
+                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                .playerDeathRelated
+                            == 2) {
+                            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                                UI::Enums::MVT_GAME_LOSTUnk, 0);
+                            DAT_GameCore::instance.section1066 = 0;
                         }
+                        MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+                            UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
+                        MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+                            UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
+                        return;
+                    }
+                    if (DAT_GameCore::instance.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
                         if (DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .playerDeathRelated
@@ -254,7 +223,43 @@ namespace Map {
                             UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
                         MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
                             UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
+                        return;
                     }
+                    if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk) {
+                        if (DAT_GameCore::instance.field_0x6c) {
+                            DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 7;
+                            MACRO_CALL(UI::MenuItems::General_Func::
+                                    MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(0x16);
+                            MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+                                UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
+                            return;
+                        }
+                        if (DAT_GameState::instance
+                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                .playerDeathRelated
+                            == 1) {
+                            if ((int)DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 < 2) {
+                                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                                    UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
+                            } else {
+                                DAT_GameCore::instance.section1095 = 1;
+                                DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 0x2f;
+                                MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText,
+                                    DAT_MenuTextInputState::ptr)(UI::Enums::MMT_QUIT_DIALOG);
+                            }
+                        }
+                        if (DAT_GameState::instance
+                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                .playerDeathRelated
+                            == 2) {
+                            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                                UI::Enums::MVT_GAME_LOSTUnk, 0);
+                        }
+                        DAT_GameCore::instance.section1066 = 2;
+                    }
+                    MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+                        UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER, 0);
+                    return;
                 } else {
                     if ((this->SEC_Section1081) && (0 < this->SEC_Section1080)) {
                         this->SEC_Section1080 = this->SEC_Section1080 + -1;
@@ -583,6 +588,27 @@ namespace Map {
                                                 *_pConditionIsMet = 0;
                                             }
                                             break;
+                                        case 0xf:
+                                            if (DAT_GameState::instance
+                                                    .playerDataArray[DAT_GameSynchronyState::instance
+                                                            .currentPlayerSlotID]
+                                                    .totalEnemyUnitsCount
+                                                == 0) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            } else {
+                                                if (((DAT_GameCore::instance.gameMode_2 != Game::GM_BUILDERUnk)
+                                                        || (this->SEC_U3_MapType2_1 != Map::MT_SIEGE))
+                                                    || ((DAT_GameSynchronyState::instance.currentPlayerSlotID != 1
+                                                        || (BVar11 = MACRO_CALL_MEMBER(
+                                                                Map::Units::TroopValueState_Func::isAttackWaveComplete,
+                                                                DAT_TroopValueState::ptr)(),
+                                                            !BVar11))))
+                                                    goto LAB_004c37cd;
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            }
+                                            break;
                                         case 8:
                                             if (DAT_GameState::instance
                                                     .playerDataArray[DAT_GameSynchronyState::instance
@@ -764,25 +790,78 @@ namespace Map {
                                                 local_a0 = local_a0 + 1;
                                             }
                                             break;
-                                        case 0xf:
+                                        case 0x14:
+                                            sVar7 = DAT_GameState::instance
+                                                        .playerDataArray[DAT_GameSynchronyState::instance
+                                                                .currentPlayerSlotID]
+                                                        .previousBlessedPeoplePercentage;
+                                            sVar8 = this->scenarioEvents[_eventIndex]
+                                                        .data.scenario.conditions[0x14]
+                                                        .value;
+                                            bVar24 = (sVar7 < sVar8);
+                                            bVar23 = (short)(sVar7 - sVar8) < 0;
+                                            goto LAB_004c3deb;
+                                        case 0x16:
                                             if (DAT_GameState::instance
                                                     .playerDataArray[DAT_GameSynchronyState::instance
                                                             .currentPlayerSlotID]
-                                                    .totalEnemyUnitsCount
-                                                == 0) {
+                                                    .fearFactorLevel
+                                                <= -(int)this->scenarioEvents[_eventIndex]
+                                                    .data.scenario.conditions[0x16]
+                                                    .value) {
                                                 *_pConditionIsMet = 1;
                                                 local_a0 = local_a0 + 1;
+                                            }
+                                            break;
+                                        case 0x17:
+                                            iVar22 = (int)this->scenarioEvents[_eventIndex]
+                                                         .data.scenario.conditions[0x17]
+                                                         .value;
+                                            iVar18 = DAT_GameState::instance
+                                                         .playerDataArray[DAT_GameSynchronyState::instance
+                                                                 .currentPlayerSlotID]
+                                                         .fearFactorLevel;
+                                            bVar24 = (iVar18 < iVar22);
+                                            bVar23 = iVar18 - iVar22 < 0;
+                                        LAB_004c3deb:
+                                            if (bVar24 == bVar23) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            }
+                                            break;
+                                        case 0x15:
+                                            iVar18 = MACRO_CALL_MEMBER(
+                                                Game::GameStateStructures_Func::computeAleCoverage, DAT_GameState::ptr)(
+                                                DAT_GameSynchronyState::instance.currentPlayerSlotID);
+                                            iVar22 = (int)this->scenarioEvents[_eventIndex]
+                                                         .data.scenario.conditions[0x15]
+                                                         .value;
+                                            bVar24 = (iVar18 < iVar22);
+                                            bVar23 = iVar18 - iVar22 < 0;
+                                            goto LAB_004c3deb;
+                                        case 0x27:
+                                            if (local_a0 == _spawnUnitCount) {
+                                                MACRO_CALL(UI::DisplayElements_Func::
+                                                        CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+                                                    UI::Enums::DEID_TIME_UNTIL_VICTORY, 1);
+                                                if (!this->SEC_Section1081) {
+                                                    this->SEC_Section1080
+                                                        = *(short*)((int)&this->scenarioEvents[_eventIndex].data + 0xa8)
+                                                        * 800;
+                                                    this->SEC_Section1090 = this->SEC_Section1080;
+                                                }
+                                                this->SEC_Section1081 = 1;
+                                                if (this->SEC_Section1080 < 1) {
+                                                    *_pConditionIsMet = 1;
+                                                    local_a0 = local_a0 + 1;
+                                                }
                                             } else {
-                                                if (((DAT_GameCore::instance.gameMode_2 != Game::GM_BUILDERUnk)
-                                                        || (this->SEC_U3_MapType2_1 != Map::MT_SIEGE))
-                                                    || ((DAT_GameSynchronyState::instance.currentPlayerSlotID != 1
-                                                        || (BVar11 = MACRO_CALL_MEMBER(
-                                                                Map::Units::TroopValueState_Func::isAttackWaveComplete,
-                                                                DAT_TroopValueState::ptr)(),
-                                                            !BVar11))))
-                                                    goto LAB_004c37cd;
-                                                *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                if (this->SEC_Section1081) {
+                                                    MACRO_CALL(UI::DisplayElements_Func::
+                                                            CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+                                                        UI::Enums::DEID_TIME_UNTIL_VICTORY, 0);
+                                                }
+                                                this->SEC_Section1081 = 0;
                                             }
                                             break;
                                         case 0x10:
@@ -834,79 +913,6 @@ namespace Map {
                                                 goto LAB_004c3fc7;
                                             }
                                             break;
-                                        case 0x14:
-                                            sVar7 = DAT_GameState::instance
-                                                        .playerDataArray[DAT_GameSynchronyState::instance
-                                                                .currentPlayerSlotID]
-                                                        .previousBlessedPeoplePercentage;
-                                            sVar8 = this->scenarioEvents[_eventIndex]
-                                                        .data.scenario.conditions[0x14]
-                                                        .value;
-                                            bVar24 = (sVar7 < sVar8);
-                                            bVar23 = (short)(sVar7 - sVar8) < 0;
-                                            goto LAB_004c3deb;
-                                        case 0x15:
-                                            iVar18 = MACRO_CALL_MEMBER(
-                                                Game::GameStateStructures_Func::computeAleCoverage, DAT_GameState::ptr)(
-                                                DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                                            iVar22 = (int)this->scenarioEvents[_eventIndex]
-                                                         .data.scenario.conditions[0x15]
-                                                         .value;
-                                            bVar24 = (iVar18 < iVar22);
-                                            bVar23 = iVar18 - iVar22 < 0;
-                                            goto LAB_004c3deb;
-                                        case 0x16:
-                                            if (DAT_GameState::instance
-                                                    .playerDataArray[DAT_GameSynchronyState::instance
-                                                            .currentPlayerSlotID]
-                                                    .fearFactorLevel
-                                                <= -(int)this->scenarioEvents[_eventIndex]
-                                                    .data.scenario.conditions[0x16]
-                                                    .value) {
-                                                *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
-                                            }
-                                            break;
-                                        case 0x17:
-                                            iVar22 = (int)this->scenarioEvents[_eventIndex]
-                                                         .data.scenario.conditions[0x17]
-                                                         .value;
-                                            iVar18 = DAT_GameState::instance
-                                                         .playerDataArray[DAT_GameSynchronyState::instance
-                                                                 .currentPlayerSlotID]
-                                                         .fearFactorLevel;
-                                            bVar24 = (iVar18 < iVar22);
-                                            bVar23 = iVar18 - iVar22 < 0;
-                                        LAB_004c3deb:
-                                            if (bVar24 == bVar23) {
-                                                *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
-                                            }
-                                            break;
-                                        case 0x27:
-                                            if (local_a0 == _spawnUnitCount) {
-                                                MACRO_CALL(UI::DisplayElements_Func::
-                                                        CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-                                                    UI::Enums::DEID_TIME_UNTIL_VICTORY, 1);
-                                                if (!this->SEC_Section1081) {
-                                                    this->SEC_Section1080
-                                                        = *(short*)((int)&this->scenarioEvents[_eventIndex].data + 0xa8)
-                                                        * 800;
-                                                    this->SEC_Section1090 = this->SEC_Section1080;
-                                                }
-                                                this->SEC_Section1081 = 1;
-                                                if (this->SEC_Section1080 < 1) {
-                                                    *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
-                                                }
-                                            } else {
-                                                if (this->SEC_Section1081) {
-                                                    MACRO_CALL(UI::DisplayElements_Func::
-                                                            CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-                                                        UI::Enums::DEID_TIME_UNTIL_VICTORY, 0);
-                                                }
-                                                this->SEC_Section1081 = 0;
-                                            }
                                         }
                                     switchD_004c3756_caseD_18:
                                         _spawnUnitCount = _counter;
@@ -1060,6 +1066,7 @@ namespace Map {
                                                 break;
                                             }
                                         }
+                                        goto switchD_004c382e_caseD_2;
                                     default:
                                         goto switchD_004c382e_caseD_2;
                                     case 3:
