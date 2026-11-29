@@ -24,23 +24,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004C13F0
     void MapPropertiesState::spawnInvasionEventAttackWave()
     {
-        byte(*pabVar1)[10];
-        byte* pbVar2;
-        int iVar3;
-        char cVar4;
-        int _sliderValue;
-        int _unitCount;
-        int _unitTypeOther;
-        UnitTypeInt _unitType;
-        char* eventVideoBik;
-        char* eventWavFile;
-        int local_10;
-        int local_c;
-        int _sliderIndex;
         DAT_TroopValueState::instance.attackInfo.inv_count = DAT_TroopValueState::instance.attackInfo.inv_count + 1;
-        local_c = 0;
-        local_10 = 0;
-        if (0x31 < DAT_TroopValueState::instance.attackInfo.inv_count) {
+        int tribe = 0;
+        int edge = 0;
+        if (DAT_TroopValueState::instance.attackInfo.inv_count >= 50) {
             DAT_TroopValueState::instance.attackInfo.inv_count = 1;
         }
         MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::initializeAttackWaveSlot, DAT_TroopValueState::ptr)(
@@ -48,193 +35,190 @@ namespace Map {
         DAT_TroopValueState::instance.attackInfo
             .attackWavePlayerIDArray[DAT_TroopValueState::instance.attackInfo.inv_count]
             = (char)this->invasionEventContent.crusaderArabian + 2;
-        _sliderIndex = 0;
-        do {
-            _sliderValue = this->invasionEventContent.unitCountsPerUnitType[_sliderIndex];
-            if (!_sliderValue)
-                goto LAB_004c16b3;
-            _unitTypeOther = 0;
-            _unitType = ((UnitType)0);
-            iVar3 = 0;
-            switch (_sliderIndex) {
+        // 25 sliders over 24 counts: the last one reads invasionPoint, as in the original
+        for (int slider = 0; slider < 25; slider++) {
+            int count = this->invasionEventContent.unitCountsPerUnitType[slider];
+            if (!count) {
+                continue;
+            }
+            int troopType = 0;
+            UnitTypeInt unitType = 0;
+            int divisor = 0;
+            switch (slider) {
             case 0:
-                _unitTypeOther = 3;
-                _unitType = Map::Units::UT_E_ARCHER;
+                troopType = 3;
+                unitType = Map::Units::UT_E_ARCHER;
+                divisor = 10;
                 break;
             case 1:
-                _unitTypeOther = 7;
-                _unitType = Map::Units::UT_E_XBOW;
+                troopType = 7;
+                unitType = Map::Units::UT_E_XBOW;
+                divisor = 10;
                 break;
             case 2:
-                _unitTypeOther = 5;
-                _unitType = Map::Units::UT_E_SPEAR;
+                troopType = 5;
+                unitType = Map::Units::UT_E_SPEAR;
+                divisor = 10;
                 break;
             case 3:
-                _unitTypeOther = 6;
-                _unitType = Map::Units::UT_E_PIKE;
+                troopType = 6;
+                unitType = Map::Units::UT_E_PIKE;
+                divisor = 10;
                 break;
             case 4:
-                _unitTypeOther = 9;
-                _unitType = Map::Units::UT_E_MACE;
+                troopType = 9;
+                unitType = Map::Units::UT_E_MACE;
+                divisor = 10;
                 break;
             case 5:
-                _unitTypeOther = 8;
-                _unitType = Map::Units::UT_E_SWORD;
+                troopType = 8;
+                unitType = Map::Units::UT_E_SWORD;
+                divisor = 10;
                 break;
             case 6:
-                _unitTypeOther = 10;
-                _unitType = Map::Units::UT_E_KNIGHT;
-                iVar3 = 10;
-                goto switchD_004c146e_caseD_18;
+                troopType = 10;
+                unitType = Map::Units::UT_E_KNIGHT;
+                divisor = 10;
+                break;
             case 7:
-                _unitTypeOther = 4;
-                _unitType = Map::Units::UT_E_LADDER;
+                troopType = 4;
+                unitType = Map::Units::UT_E_LADDER;
+                divisor = 10;
                 break;
             case 8:
-                _unitTypeOther = 0xb;
-                _unitType = Map::Units::UT_E_ENGINEER;
+                troopType = 0xb;
+                unitType = Map::Units::UT_E_ENGINEER;
+                divisor = 10;
                 break;
             case 9:
-                _unitTypeOther = 0x16;
-                _unitType = Map::Units::UT_S_CATAPULT;
+                troopType = 0x16;
+                unitType = Map::Units::UT_S_CATAPULT;
+                divisor = 10;
                 break;
             case 10:
-                _unitTypeOther = 0x17;
-                _unitType = Map::Units::UT_S_TREBUCHET;
+                troopType = 0x17;
+                unitType = Map::Units::UT_S_TREBUCHET;
+                divisor = 10;
                 break;
             case 0xb:
-                _unitTypeOther = 0x13;
-                _unitType = Map::Units::UT_S_BATTERINGRAM;
+                troopType = 0x13;
+                unitType = Map::Units::UT_S_BATTERINGRAM;
+                divisor = 10;
                 break;
             case 0xc:
-                _unitTypeOther = 0x14;
-                _unitType = Map::Units::UT_S_TOWER;
+                troopType = 0x14;
+                unitType = Map::Units::UT_S_TOWER;
+                divisor = 10;
                 break;
             case 0xd:
-                _unitTypeOther = 0x15;
-                _unitType = Map::Units::UT_S_SHIELD;
+                troopType = 0x15;
+                unitType = Map::Units::UT_S_SHIELD;
+                divisor = 10;
                 break;
             case 0xe:
-                _unitTypeOther = 0xc;
-                _unitType = Map::Units::UT_E_MONK;
+                troopType = 0xc;
+                unitType = Map::Units::UT_E_MONK;
+                divisor = 10;
                 break;
             case 0xf:
-                _unitTypeOther = 2;
-                _unitType = Map::Units::UT_TUNNELER;
+                troopType = 2;
+                unitType = Map::Units::UT_TUNNELER;
+                divisor = 10;
                 break;
             case 0x10:
-                _unitTypeOther = 0x19;
-                _unitType = Map::Units::UT_A_ARCHER;
+                troopType = 0x19;
+                unitType = Map::Units::UT_A_ARCHER;
+                divisor = 10;
                 break;
             case 0x11:
-                _unitTypeOther = 0x1a;
-                _unitType = Map::Units::UT_A_SLAVE;
+                troopType = 0x1a;
+                unitType = Map::Units::UT_A_SLAVE;
+                divisor = 10;
                 break;
             case 0x12:
-                _unitTypeOther = 0x1b;
-                _unitType = Map::Units::UT_A_SLINGER;
+                troopType = 0x1b;
+                unitType = Map::Units::UT_A_SLINGER;
+                divisor = 10;
                 break;
             case 0x13:
-                _unitTypeOther = 0x1c;
-                _unitType = Map::Units::UT_A_ASSASSIN;
+                troopType = 0x1c;
+                unitType = Map::Units::UT_A_ASSASSIN;
+                divisor = 10;
                 break;
             case 0x14:
-                _unitTypeOther = 0x1d;
-                _unitType = Map::Units::UT_A_HARCHER;
+                troopType = 0x1d;
+                unitType = Map::Units::UT_A_HARCHER;
+                divisor = 10;
                 break;
             case 0x15:
-                _unitTypeOther = 0x1e;
-                _unitType = Map::Units::UT_A_SWORDSMAN;
+                troopType = 0x1e;
+                unitType = Map::Units::UT_A_SWORDSMAN;
+                divisor = 10;
                 break;
             case 0x16:
-                _unitTypeOther = 0x1f;
-                _unitType = Map::Units::UT_A_FIRETHROWER;
+                troopType = 0x1f;
+                unitType = Map::Units::UT_A_FIRETHROWER;
+                divisor = 10;
                 break;
             case 0x17:
-                _unitTypeOther = 0x18;
-                _unitType = Map::Units::UT_S_FBALLISTA;
+                troopType = 0x18;
+                unitType = Map::Units::UT_S_FBALLISTA;
+                divisor = 10;
                 break;
-            default:
-                goto switchD_004c146e_caseD_18;
             }
-            /*
-              if a siege engine...
-             */
-            iVar3 = 10;
-        switchD_004c146e_caseD_18:
-            cVar4 = (char)_sliderValue;
-            if (_unitTypeOther == 0x16) {
-                pabVar1 = DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore
-                    + DAT_TroopValueState::instance.attackInfo.inv_count;
-                (*pabVar1)[0] = (*pabVar1)[0] + cVar4;
-            } else if (_unitTypeOther == 0x17) {
-                pbVar2 = DAT_TroopValueState::instance.attackInfo
-                             .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count]
-                    + 1;
-                *pbVar2 = *pbVar2 + cVar4;
-            } else if (_unitTypeOther == 0x13) {
-                pbVar2 = DAT_TroopValueState::instance.attackInfo
-                             .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count]
-                    + 2;
-                *pbVar2 = *pbVar2 + cVar4;
-            } else if (_unitTypeOther == 0x14) {
-                pbVar2 = DAT_TroopValueState::instance.attackInfo
-                             .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count]
-                    + 3;
-                *pbVar2 = *pbVar2 + cVar4;
-            } else if (_unitTypeOther == 0x15) {
-                pbVar2 = DAT_TroopValueState::instance.attackInfo
-                             .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count]
-                    + 4;
-                *pbVar2 = *pbVar2 + cVar4;
-            } else if (_unitTypeOther == 0x18) {
-                pbVar2 = DAT_TroopValueState::instance.attackInfo
-                             .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count]
-                    + 8;
-                *pbVar2 = *pbVar2 + cVar4;
+            // siege engines are only counted
+            if (troopType == 0x16) {
+                DAT_TroopValueState::instance.attackInfo
+                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][0] += count;
+            } else if (troopType == 0x17) {
+                DAT_TroopValueState::instance.attackInfo
+                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][1] += count;
+            } else if (troopType == 0x13) {
+                DAT_TroopValueState::instance.attackInfo
+                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][2] += count;
+            } else if (troopType == 0x14) {
+                DAT_TroopValueState::instance.attackInfo
+                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][3] += count;
+            } else if (troopType == 0x15) {
+                DAT_TroopValueState::instance.attackInfo
+                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][4] += count;
+            } else if (troopType == 0x18) {
+                DAT_TroopValueState::instance.attackInfo
+                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][8] += count;
             } else {
-                /*
-                  if not a siege engine...
-                 */
-                _unitCount = _sliderValue / (_sliderValue / iVar3 + 1);
-                while (0 < _sliderValue) {
-                    if (_sliderValue < _unitCount) {
-                        _unitCount = _sliderValue;
+                // split the troops into groups of about a tenth, one per map edge signpost in turn
+                int perTribe = count / (count / divisor + 1);
+                while (count > 0) {
+                    if (perTribe > count) {
+                        perTribe = count;
                     }
-                    iVar3 = DAT_TroopValueState::instance.attackInfo
-                                .unknownSignpostRelatedArray[DAT_TroopValueState::instance.attackInfo.inv_count];
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnUnitsIntoNewTribe, DAT_TribesState::ptr)(
-                        local_c, _unitTypeOther, DAT_GameState::instance.mapAndTime.signpostsMapEdge[iVar3][local_10].x,
-                        DAT_GameState::instance.mapAndTime.signpostsMapEdge[iVar3][local_10].y,
-                        this->invasionEventContent.crusaderArabian + 2, (UnitType)((int)(_unitType)), ((UnitType)0),
-                        _unitCount, 0);
-                    local_c = local_c + 1;
-                    local_10 = local_10 + 1;
-                    _sliderValue = _sliderValue - _unitCount;
-                    if (DAT_GameState::instance.mapAndTime.signpostsMapEdgeDataCounter <= local_10) {
-                        local_10 = 0;
+                    int const signpost
+                        = DAT_TroopValueState::instance.attackInfo
+                              .unknownSignpostRelatedArray[DAT_TroopValueState::instance.attackInfo.inv_count];
+                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnUnitsIntoNewTribe, DAT_TribesState::ptr)(tribe,
+                        troopType, DAT_GameState::instance.mapAndTime.signpostsMapEdge[signpost][edge].x,
+                        DAT_GameState::instance.mapAndTime.signpostsMapEdge[signpost][edge].y,
+                        this->invasionEventContent.crusaderArabian + 2, (UnitType)unitType, (UnitType)0, perTribe, 0);
+                    tribe = tribe + 1;
+                    edge = edge + 1;
+                    count = count - perTribe;
+                    if (edge >= DAT_GameState::instance.mapAndTime.signpostsMapEdgeDataCounter) {
+                        edge = 0;
                     }
                 }
             }
-        LAB_004c16b3:
-            _sliderIndex = _sliderIndex + 1;
-            if (0x18 < _sliderIndex) {
-                if (!this->invasionEventContent.crusaderArabian) {
-                    eventWavFile = "infidel_attack.wav";
-                    eventVideoBik = "sultan_nervous.bik";
-                } else {
-                    if (this->invasionEventContent.crusaderArabian != 1) {
-                        this->eventsCount = 0;
-                    }
-                    eventWavFile = "arabian_attack.wav";
-                    eventVideoBik = "good_soldier_nervous.bik";
-                }
-                MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
-                    "", eventVideoBik, eventWavFile);
-                this->eventsCount = 0;
-            }
-        } while (true);
+        }
+        switch (this->invasionEventContent.crusaderArabian) {
+        case 0:
+            MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
+                "", "sultan_nervous.bik", "infidel_attack.wav");
+            break;
+        case 1:
+            MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
+                "", "good_soldier_nervous.bik", "arabian_attack.wav");
+            break;
+        }
+        this->eventsCount = 0;
     }
-
 }
 }

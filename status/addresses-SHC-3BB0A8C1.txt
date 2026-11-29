@@ -33195,7 +33195,7 @@ SHC_3BB0A8C1_0x004C1370 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1390 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C13F0 | 48.1% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x004C13F0 | 47.7% | our compiler threads the switch arms past the siege compare chain
 
 SHC_3BB0A8C1_0x004C1708 | 0.0% | Pending
 
