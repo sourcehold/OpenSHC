@@ -12,6 +12,7 @@
 #include "OpenSHC/Map/Enums/HitSoundMaterialInt.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransitionInt.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
+#include "OpenSHC/Map/Enums/TerrainHeightBrushModeShort.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
 #include "OpenSHC/Map/TileMapState.hpp"
@@ -30,6 +31,7 @@ namespace Map {
         using OpenSHC::Map::Enums::HitSoundMaterialInt;
         using OpenSHC::Map::Enums::LoweredViewTransitionInt;
         using OpenSHC::Map::Enums::MapOrientation;
+        using OpenSHC::Map::Enums::TerrainHeightBrushModeShort;
         using OpenSHC::Map::LogicHelpers::Logic1;
         using OpenSHC::Map::LogicHelpers::Logic2;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
@@ -508,11 +510,11 @@ namespace Map {
             &TileMapState::raiseLand)
         raiseLand;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, int, int), false, Address::SHC_3BB0A8C1_0x00501F50,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int, Logic2), false, Address::SHC_3BB0A8C1_0x00501F50,
             &TileMapState::createPlateau)
         createPlateau;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, int), false, Address::SHC_3BB0A8C1_0x00502110,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, uint, int), false, Address::SHC_3BB0A8C1_0x00502110,
             &TileMapState::useLevelBrush)
         useLevelBrush;
 
@@ -524,8 +526,8 @@ namespace Map {
             Address::SHC_3BB0A8C1_0x005024F0, &TileMapState::isValidCastleSiteLocation)
         isValidCastleSiteLocation;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, short), false, Address::SHC_3BB0A8C1_0x00502680,
-            &TileMapState::useTerrainHeightBrush)
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, uint, TerrainHeightBrushModeShort), false,
+            Address::SHC_3BB0A8C1_0x00502680, &TileMapState::useTerrainHeightBrush)
         useTerrainHeightBrush;
 
         MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00502950,

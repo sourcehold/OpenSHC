@@ -1,6 +1,7 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/Enums/EditorAffectType.hpp"
 #include "OpenSHC/Map/TileMapState/NeighbourFlagsGlobalAsm.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -10,6 +11,8 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::EAT_LAND;
+    using OpenSHC::Map::Enums::EAT_WATER;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
@@ -23,44 +26,43 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00502110
-    void TileMapState::useLevelBrush(int tile, uint y, uint brush, int unused)
+    void TileMapState::useLevelBrush(int tile, int y, uint brush, int unused)
     {
         int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
         int highest = 0;
-        // the original reuses the brush parameter to hold the lowest height seen
-        brush = 200;
+        int lowest = 200;
         int const baseTile = tile;
-        uint const baseY = y;
+        int const baseY = y;
         int index;
         for (index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, baseY);
+                1, index, &tile, &y, baseTile, baseY);
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) == 0) {
                 int const height = this->HeightLayer[tile];
                 if (height > highest) {
                     highest = height;
                 }
-                if (height < (int)brush) {
-                    brush = height;
+                if (height < lowest) {
+                    lowest = height;
                 }
             }
         }
 
-        int const average = (int)(brush + highest) / 2;
+        int const average = (lowest + highest) / 2;
         tile = baseTile;
         y = baseY;
         for (index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, baseY);
+                1, index, &tile, &y, baseTile, baseY);
             int const brushTile = *(int volatile*)&tile;
             uint const logic = this->LogicLayer[brushTile];
             if ((logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;
             }
-            if ((logic & (L_SEA | L_MARSH)) != 0 && this->editorAffectType == 0) {
+            if ((logic & (L_SEA | L_MARSH)) != 0 && this->editorAffectType == EAT_LAND) {
                 continue;
             }
-            if ((logic & (L_SEA | L_MARSH)) == 0 && this->editorAffectType == 1) {
+            if ((logic & (L_SEA | L_MARSH)) == 0 && this->editorAffectType == EAT_WATER) {
                 continue;
             }
             if ((logic & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_MOAT_DUG_OR_PLANNED | L_KEEP_NON_MANOR_HOUSE | L_MOAT))
@@ -75,20 +77,12 @@ namespace Map {
                 this->HeightLayer[brushTile] += 8;
             }
             this->LogicLayer[brushTile] &= ~L_ROCKY;
-            // the tile moves a tenth of the way towards the brush average, plus one
-            byte levelled;
-            bool levelChanged = true;
+            byte& height = this->HeightLayer[brushTile];
             if (this->HeightLayer[brushTile] < average) {
-                byte const height = *(byte volatile*)&this->HeightLayer[brushTile];
-                levelled = ((average - height) / 10) + height + 1;
+                height = ((average - height) / 10) + height + 1;
+                this->Logic2Layer[brushTile] = 0;
             } else if (this->HeightLayer[brushTile] > average) {
-                byte const height = *(byte volatile*)&this->HeightLayer[brushTile];
-                levelled = height - ((height - average) / 10) - 1;
-            } else {
-                levelChanged = false;
-            }
-            if (levelChanged) {
-                this->HeightLayer[brushTile] = levelled;
+                height = height - ((height - average) / 10) - 1;
                 this->Logic2Layer[brushTile] = 0;
             }
             if (this->HeightLayer[brushTile] < 8) {
@@ -97,15 +91,14 @@ namespace Map {
             if (this->HeightLayer[brushTile] > 156) {
                 this->HeightLayer[brushTile] = 156;
             }
-            this->DefaultHeightLayer[brushTile] = *(byte volatile*)&this->HeightLayer[brushTile];
+            this->DefaultHeightLayer[brushTile] = height;
             if ((this->LogicLayer[brushTile] & L_RIVER) != 0) {
-                this->HeightLayer[brushTile] -= 8;
+                height -= 8;
             }
-            uint const brushY = *(uint volatile*)&y;
+            int const brushY = *(int volatile*)&y;
             this->DAT_SomeTile = brushTile;
             this->DAT_SomeY = brushY;
 
-            // handwritten assembly in the original: mark this tile and its eight neighbours changed
             MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL();
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
                 DAT_PathFindingState::ptr)(brushY, brushTile);

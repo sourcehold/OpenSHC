@@ -18,12 +18,14 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/Enums/EditorAffectTypeInt.hpp"
 #include "OpenSHC/Map/Enums/HitSoundMaterialInt.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransition.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransitionInt.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/Enums/MapOrientationInt.hpp"
 #include "OpenSHC/Map/Enums/MoatStageInt.hpp"
+#include "OpenSHC/Map/Enums/TerrainHeightBrushModeShort.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
 #include "OpenSHC/Map/Moat.hpp"
@@ -46,12 +48,14 @@ namespace Map {
     using OpenSHC::Map::Buildings::BuildingType;
     using OpenSHC::Map::Buildings::BuildingTypeShort;
     using OpenSHC::Map::Enums::CardinalDirection;
+    using OpenSHC::Map::Enums::EditorAffectTypeInt;
     using OpenSHC::Map::Enums::HitSoundMaterialInt;
     using OpenSHC::Map::Enums::LoweredViewTransition;
     using OpenSHC::Map::Enums::LoweredViewTransitionInt;
     using OpenSHC::Map::Enums::MapOrientation;
     using OpenSHC::Map::Enums::MapOrientationInt;
     using OpenSHC::Map::Enums::MoatStageInt;
+    using OpenSHC::Map::Enums::TerrainHeightBrushModeShort;
     using OpenSHC::Map::LogicHelpers::Logic1;
     using OpenSHC::Map::LogicHelpers::Logic2;
     using OpenSHC::Map::Rocks::Enums::EditorRockType;
@@ -77,7 +81,7 @@ namespace Map {
         byte unknownData1[1600]; // 0x001B39A0 length: 1600
         char Logic2Layer[80400]; // 0x001B3FE0 length: 80400
         byte unknownData2[400]; // 0x001C79F0 length: 400
-        byte ChangedLayer[80400]; // 0x001C7B80 length: 80400
+        char ChangedLayer[80400]; // 0x001C7B80 length: 80400
         short OrganismLayer[80400]; // 0x001DB590 length: 160800
         short BuildingLayer[80400]; // 0x002029B0 length: 160800
         uchar BuildingWasLayer[80400]; // 0x00229DD0 length: 80400
@@ -160,7 +164,7 @@ namespace Map {
         int unknownBrushRelated; // 0x005548F8 length: 4
         undefined4 editorSnapToMode; // 0x005548FC length: 4
         undefined4 unknownZero_0x554900; // 0x00554900 length: 4
-        int editorAffectType; // 0x00554904 length: 4
+        EditorAffectTypeInt editorAffectType; // 0x00554904 length: 4
         undefined4 wallCornerRotation; // 0x00554908 length: 4
         int dragStartX; // 0x0055490C length: 4
         int dragStartY; // 0x00554910 length: 4
@@ -242,7 +246,7 @@ namespace Map {
         int DAT_CardinalTilesAroundTile; // 0x00554A44 length: 4
         undefined4 field_0x554a48; // 0x00554A48 length: 4
         undefined1 padding_0x554a4c[4]; // 0x00554A4C length: 4
-        undefined2 gfxTileHeight; // 0x00554A50 length: 2
+        short gfxTileHeight; // 0x00554A50 length: 2
         undefined1 padding_0x554a52[6]; // 0x00554A52 length: 6
         pointer ptr_LogicLayer; // 0x00554A58 length: 4
         pointer ptr_TerrainTypeTileMap; // 0x00554A5C length: 4
@@ -506,15 +510,15 @@ namespace Map {
 
         void raiseLand(int tile, int y, uint brush, int change);
 
-        void createPlateau(int tile, uint the_y, int param_3, int plateauHeightSetting);
+        void createPlateau(int tile, int y, int brush, Logic2 plateauType);
 
-        void useLevelBrush(int param_1, uint param_2, uint param_3, int param_4);
+        void useLevelBrush(int tile, int y, uint brush, int unused);
 
         void setLand(int tile, int y, uint brushType);
 
         BOOLEnum isValidCastleSiteLocation(int x, int y, MappersEnum commandBuildingType);
 
-        void useTerrainHeightBrush(int param_1, uint param_2, uint param_3, short param_4);
+        void useTerrainHeightBrush(int tile, int y, uint brush, TerrainHeightBrushModeShort mode);
 
         int getMaxWallHeightInBrushArea(int param_1, int param_2);
 
