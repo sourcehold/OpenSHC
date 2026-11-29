@@ -24,7 +24,7 @@ namespace Map {
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                 sizeof(this->selectedUnitsBitFlags), 0, this->selectedUnitsBitFlags);
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }
@@ -45,7 +45,7 @@ namespace Map {
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToSelected, DAT_TribesState::ptr)(
                     DAT_CurrentUnitSlotID::instance);
-                _selectedCount = _selectedCount + 1;
+                ++_selectedCount;
             }
             if (_selectedCount == 0) {
                 return 0;

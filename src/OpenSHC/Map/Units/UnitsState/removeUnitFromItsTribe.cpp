@@ -24,9 +24,8 @@ namespace Map {
             if (_tribeID <= 0) {
                 return;
             }
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
-                    _tribeID, this->units[unitID].tribeUID)
-                == FALSE) {
+            if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::tribeCorrespondsWithUID,
+                    DAT_TribesState::ptr)(_tribeID, this->units[unitID].tribeUID)) {
                 return;
             }
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(

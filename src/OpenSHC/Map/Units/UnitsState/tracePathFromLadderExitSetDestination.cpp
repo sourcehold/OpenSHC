@@ -25,10 +25,8 @@ namespace Map {
                 } else {
                     _direction = _packedDirections & 15;
                 }
-                _exitY = _exitY
-                    + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset;
-                _exitX = _exitX
-                    + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset;
+                _exitY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset;
+                _exitX += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset;
                 _tile = DAT_ViewportRenderState::instance.translationMatrix[_exitY].addXgetTile + _exitX;
                 if ((DAT_TileMapState::instance.LogicLayer[_tile] & LogicHelpers::L_STAIRS) != 0) {
                     break;
