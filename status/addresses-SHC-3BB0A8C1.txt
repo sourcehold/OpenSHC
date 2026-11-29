@@ -36023,7 +36023,7 @@ SHC_3BB0A8C1_0x004D9270 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D9290 | 100.0% | Reimplemented (counted: only memset/_stricmp call labels and the instance[i - 1] address label differ)
 
-SHC_3BB0A8C1_0x004D9400 | 89.1% | descending loop ends on the counter (jne) in the original, ours on i (jge)
+SHC_3BB0A8C1_0x004D9400 | 93.2% | name loop pointer anchored on mapName, the original on the entry
 
 SHC_3BB0A8C1_0x004D9520 | 0.0% | Pending
 
