@@ -2544,15 +2544,10 @@ namespace Map {
                                     iVar20 = 0;
                                     iVar1 = iVar22 * 4;
                                     numInGroup = iVar1 + 1;
-                                    iVar21 = 5;
-                                    _pConditionIsMet = (psVar21->data).invasion.unitCountsPerUnitType + 3;
-                                    do {
-                                        iVar20 = iVar20 + _pConditionIsMet[-3] + _pConditionIsMet[-2]
-                                            + _pConditionIsMet[-1] + _pConditionIsMet[1] + *_pConditionIsMet;
-                                        iVar21 = iVar21 + -1;
-                                        _pConditionIsMet = _pConditionIsMet + 5;
-                                    } while (iVar21);
-                                    if (0x18 < iVar20) {
+                                    for (int k = 0; k < 25; k++) {
+                                        iVar20 = iVar20 + (psVar21->data).invasion.unitCountsPerUnitType[k];
+                                    }
+                                    if (iVar20 >= 0x19) {
                                         if (iVar20 < 0x4b) {
                                             numInGroup = iVar1 + 2;
                                         } else if (iVar20 < 0x96) {
