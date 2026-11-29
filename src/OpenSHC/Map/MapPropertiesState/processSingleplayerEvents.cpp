@@ -719,13 +719,14 @@ namespace Map {
                                         case 0xd:
                                             cVar17 = condition.subType;
                                             if (cVar17 != '\0') {
-                                                if (((byte)(cVar17 - 1U) < 4)
+                                                if (((byte)(cVar17 - 1U) <= 3)
                                                     && ((int)this->scenarioEvents[_eventIndex]
                                                             .data.scenario.conditions[0xd]
                                                             .value
                                                         <= DAT_GameState::instance.mapAndTime
-                                                            .emenyHitArray[cVar17 + -8])) {
-                                                    DAT_GameState::instance.mapAndTime.emenyHitArray[cVar17 + -8] = 0;
+                                                            .hitsDealtToPlayerArray[cVar17 + 1])) {
+                                                    DAT_GameState::instance.mapAndTime
+                                                        .hitsDealtToPlayerArray[cVar17 + 1] = 0;
                                                     *_pConditionIsMet = 1;
                                                     local_a0 = local_a0 + 1;
                                                 }
@@ -760,7 +761,7 @@ namespace Map {
                                         case 0xe:
                                             cVar17 = condition.subType;
                                             if (cVar17 != '\0') {
-                                                if (((byte)(cVar17 - 1U) < 4)
+                                                if (((byte)(cVar17 - 1U) <= 3)
                                                     && ((int)this->scenarioEvents[_eventIndex]
                                                             .data.scenario.conditions[0xe]
                                                             .value
