@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 83.5% | register naming and the message 0x101..0x105 dispatch form
+SHC_3BB0A8C1_0x004B2AE0 | 83.8% | register naming, mouse-arm cross-jumping and the 0x101..0x105 dispatch form
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 

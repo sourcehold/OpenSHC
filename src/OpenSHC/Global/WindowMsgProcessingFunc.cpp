@@ -119,7 +119,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     LRESULT LVar1;
     BOOLEnum _akeyIngameMenuCheck;
     BOOLEnum BVar2;
-    int* pSVar7;
     BOOL _screenshotInGameMenuCheck;
     BOOL _cheatInGameMenuCheck1;
     BOOL _tauntInGameMenuCheck;
@@ -127,7 +126,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     char* _pCurrentText2;
     int iVar3;
     uint uVar10;
-    int iVar11;
     int _screenOffset;
     int _textIndex;
     HBINK* _hBinkPtr;
@@ -1530,22 +1528,21 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
                         }
                     } else {
-                        iVar3 = *(int*)((int)DAT_GameState::ptr + iVar4 * 20000);
-                        iVar11 = 0;
-                        if (iVar3 == -1) {
-                            pSVar7 = (int*)((int)DAT_GameState::ptr + iVar4 * 20000);
+                        int unitID = DAT_GameState::instance.hotkeyTribes[iVar4].units[0].id;
+                        int i = 0;
+                        if (unitID == -1) {
                             do {
-                                iVar11 = iVar11 + 1;
-                                pSVar7 = pSVar7 + 2;
-                                if (2500 < iVar11)
+                                i = i + 1;
+                                if (i >= 2500) {
                                     break;
-                                iVar3 = *pSVar7;
-                            } while (iVar3 == -1);
+                                }
+                                unitID = DAT_GameState::instance.hotkeyTribes[iVar4].units[i].id;
+                            } while (unitID == -1);
                         }
-                        if (0 < iVar3) {
+                        if (0 < unitID) {
                             MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
-                                DAT_ViewportRenderState::ptr)((int)DAT_UnitsState::instance.units[iVar3].x,
-                                (int)(DAT_UnitsState::instance.units[iVar3].y));
+                                DAT_ViewportRenderState::ptr)((int)DAT_UnitsState::instance.units[unitID].x,
+                                (int)(DAT_UnitsState::instance.units[unitID].y));
                         }
                     }
                 }
@@ -1601,8 +1598,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         DAT_ModifierKeyState::instance.keyDownUnk = 1;
         switch (wParam) {
         case VK_RETURN:
-            LVar1 = DefWindowProcA(_hwnd, message, wParam, lParam);
-            return LVar1;
+            goto switchD_004b4d0c_doDefWindowProcA;
         case VK_MENU:
             LVar1 = 1;
             /*
