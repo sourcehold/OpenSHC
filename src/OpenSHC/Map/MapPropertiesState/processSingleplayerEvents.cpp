@@ -934,23 +934,19 @@ namespace Map {
                                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                                 .playerDeathRelated
                                             == 0) {
-                                            iVar18 = _eventIndex + 1;
-                                            if (iVar18 < this->eventsCount) {
-                                                _pConditionIsMet = &this->scenarioEvents[_eventIndex + 1]
-                                                                        .data.scenario.ScenarioEventType;
-                                                do {
-                                                    if (((_pConditionIsMet[-3] == 3)
-                                                            && (((*_pConditionIsMet == 0 || (*_pConditionIsMet == 0x1a))
-                                                                && (_pConditionIsMet[-4]
-                                                                    <= DAT_GameState::instance.mapAndTime.year))))
-                                                        && ((DAT_GameState::instance.mapAndTime.year
-                                                                != _pConditionIsMet[-4]
-                                                            || (_pConditionIsMet[-5]
-                                                                < DAT_GameState::instance.mapAndTime.month))))
-                                                        goto switchD_004c382e_caseD_2;
-                                                    iVar18 = iVar18 + 1;
-                                                    _pConditionIsMet = _pConditionIsMet + 0x39;
-                                                } while (iVar18 < this->eventsCount);
+                                            for (iVar18 = _eventIndex + 1; iVar18 < this->eventsCount; iVar18++) {
+                                                if (this->scenarioEvents[iVar18].header.tl_type == 3
+                                                    && (this->scenarioEvents[iVar18].data.scenario.ScenarioEventType
+                                                            == 0
+                                                        || this->scenarioEvents[iVar18].data.scenario.ScenarioEventType
+                                                            == 0x1a)
+                                                    && this->scenarioEvents[iVar18].header.year
+                                                        <= DAT_GameState::instance.mapAndTime.year
+                                                    && (DAT_GameState::instance.mapAndTime.year
+                                                            != this->scenarioEvents[iVar18].header.year
+                                                        || this->scenarioEvents[iVar18].header.month
+                                                            < DAT_GameState::instance.mapAndTime.month))
+                                                    goto switchD_004c382e_caseD_2;
                                             }
                                             if (((DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION)
                                                     || (DAT_GameCore::instance.gameMode_2
@@ -2026,23 +2022,19 @@ namespace Map {
                                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                                 .playerDeathRelated
                                             == 0) {
-                                            iVar18 = _eventIndex + 1;
-                                            if (iVar18 < this->eventsCount) {
-                                                _pConditionIsMet = &this->scenarioEvents[_eventIndex + 1]
-                                                                        .data.scenario.ScenarioEventType;
-                                                do {
-                                                    if ((_pConditionIsMet[-3] == 3)
-                                                        && ((((*_pConditionIsMet == 0 || (*_pConditionIsMet == 0x1a))
-                                                                 && (_pConditionIsMet[-4]
-                                                                     <= DAT_GameState::instance.mapAndTime.year))
-                                                            && ((DAT_GameState::instance.mapAndTime.year
-                                                                    != _pConditionIsMet[-4]
-                                                                || (_pConditionIsMet[-5]
-                                                                    < DAT_GameState::instance.mapAndTime.month))))))
-                                                        goto switchD_004c382e_caseD_2;
-                                                    iVar18 = iVar18 + 1;
-                                                    _pConditionIsMet = _pConditionIsMet + 0x39;
-                                                } while (iVar18 < this->eventsCount);
+                                            for (iVar18 = _eventIndex + 1; iVar18 < this->eventsCount; iVar18++) {
+                                                if (this->scenarioEvents[iVar18].header.tl_type == 3
+                                                    && (this->scenarioEvents[iVar18].data.scenario.ScenarioEventType
+                                                            == 0
+                                                        || this->scenarioEvents[iVar18].data.scenario.ScenarioEventType
+                                                            == 0x1a)
+                                                    && this->scenarioEvents[iVar18].header.year
+                                                        <= DAT_GameState::instance.mapAndTime.year
+                                                    && (DAT_GameState::instance.mapAndTime.year
+                                                            != this->scenarioEvents[iVar18].header.year
+                                                        || this->scenarioEvents[iVar18].header.month
+                                                            < DAT_GameState::instance.mapAndTime.month))
+                                                    goto switchD_004c382e_caseD_2;
                                             }
                                             this->scenarioEvents[_eventIndex].header.done = 0;
                                             this->scenarioEvents[_eventIndex].data.scenario.ScenarioEventType = 0;
