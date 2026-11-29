@@ -370,13 +370,14 @@ namespace Map {
                                      */
                                     _spawnUnitCount = 0;
                                     for (_subIndex = 0; _subIndex < 40; _subIndex++) {
-                                        Game::ScenarioEvents::ScenarioEventCondition const& condition
-                                            = this->scenarioEvents[_eventIndex].data.scenario.conditions[_subIndex];
                                         _counter = _spawnUnitCount;
                                         /*
                                           this condition is empty? then move to next condition
                                          */
-                                        if (condition.enabled == 0)
+                                        if (this->scenarioEvents[_eventIndex]
+                                                .data.scenario.conditions[_subIndex]
+                                                .enabled
+                                            == 0)
                                             goto switchD_004c3756_caseD_18;
                                         _counter = _spawnUnitCount + 1;
                                         /*
@@ -413,7 +414,9 @@ namespace Map {
                                                          .lordKilledByPlayerID;
                                             if (!iVar18)
                                                 break;
-                                            cVar17 = condition.subType;
+                                            cVar17 = this->scenarioEvents[_eventIndex]
+                                                         .data.scenario.conditions[_subIndex]
+                                                         .subType;
                                             if (cVar17 == '\0' || iVar18 == 10 || cVar17 + 1 == iVar18)
                                                 goto LAB_004c3fcd;
                                         LAB_004c37cd:
@@ -453,7 +456,9 @@ namespace Map {
                                                 (int)this->scenarioEvents[_eventIndex]
                                                     .data.scenario.conditions[5]
                                                     .value);
-                                            cVar17 = condition.subType;
+                                            cVar17 = this->scenarioEvents[_eventIndex]
+                                                         .data.scenario.conditions[_subIndex]
+                                                         .subType;
                                             if (cVar17 == '\0') {
                                                 iVar22 = DAT_GameState::instance
                                                              .playerDataArray[DAT_GameSynchronyState::instance
@@ -500,8 +505,12 @@ namespace Map {
                                         case 0x11:
                                             iVar18 = MACRO_CALL_MEMBER(
                                                 Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                                                condition.value);
-                                            cVar17 = condition.subType;
+                                                this->scenarioEvents[_eventIndex]
+                                                    .data.scenario.conditions[_subIndex]
+                                                    .value);
+                                            cVar17 = this->scenarioEvents[_eventIndex]
+                                                         .data.scenario.conditions[_subIndex]
+                                                         .subType;
                                             if (cVar17 != '\0')
                                                 goto LAB_004c38d2;
                                             iVar22 = DAT_GameState::instance
@@ -549,7 +558,9 @@ namespace Map {
                                                 (int)this->scenarioEvents[_eventIndex]
                                                     .data.scenario.conditions[7]
                                                     .value);
-                                            cVar17 = condition.subType;
+                                            cVar17 = this->scenarioEvents[_eventIndex]
+                                                         .data.scenario.conditions[_subIndex]
+                                                         .subType;
                                             if (cVar17 != '\0')
                                                 goto LAB_004c38d2;
                                             iVar22 = DAT_GameState::instance
@@ -717,7 +728,9 @@ namespace Map {
                                             local_a0 = local_a0 + 1;
                                             break;
                                         case 0xd:
-                                            cVar17 = condition.subType;
+                                            cVar17 = this->scenarioEvents[_eventIndex]
+                                                         .data.scenario.conditions[_subIndex]
+                                                         .subType;
                                             if (cVar17 != '\0') {
                                                 if (((byte)(cVar17 - 1U) <= 3)
                                                     && ((int)this->scenarioEvents[_eventIndex]
@@ -759,7 +772,9 @@ namespace Map {
                                             }
                                             break;
                                         case 0xe:
-                                            cVar17 = condition.subType;
+                                            cVar17 = this->scenarioEvents[_eventIndex]
+                                                         .data.scenario.conditions[_subIndex]
+                                                         .subType;
                                             if (cVar17 != '\0') {
                                                 if (((byte)(cVar17 - 1U) <= 3)
                                                     && ((int)this->scenarioEvents[_eventIndex]
