@@ -30257,7 +30257,7 @@ SHC_3BB0A8C1_0x004BD980 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BDA80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BDE40 | 62.4% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x004BDE40 | 71.6% | event base pointer anchor, *5 arm shares the default store
 
 SHC_3BB0A8C1_0x004BDE80 | 0.0% | Pending
 
