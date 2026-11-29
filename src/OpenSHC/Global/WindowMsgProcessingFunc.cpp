@@ -166,19 +166,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 if (DAT_WindowAndDirectDraw::instance.runGameAsExclusiveFullscreen)
                     break;
                 DAT_WindowAndDirectDraw::instance.windowMoveEventBlitCountdown = 10;
-                goto LAB_004b2b45;
-            case WM_DESTROY:
-                DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 3;
-                DAT_WindowAndDirectDraw::instance.windowHandle = (HWND__*)0x0;
-                PostQuitMessage(0);
-                break;
-            case WM_SIZE:
-                if (DAT_WindowAndDirectDraw::instance.runGameAsExclusiveFullscreen) {
-                    _yScreenSize = GetSystemMetrics(SM_CYSCREEN);
-                    _xScreenSize = GetSystemMetrics(SM_CXSCREEN);
-                    SetRect(&DAT_WindowAndDirectDraw::instance.clientOnScreenCoords, 0, 0, _xScreenSize, _yScreenSize);
-                    break;
-                }
             LAB_004b2b45:
                 MACRO_CALL_MEMBER(
                     UI::Rendering::WindowAndDirectDraw_Func::reinitWindow, DAT_WindowAndDirectDraw::ptr)();
@@ -192,41 +179,14 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 ClientToScreen(windowHandle,
                     (LPPOINT)((int)((tagPOINT*)&DAT_WindowAndDirectDraw::instance.clientOnScreenCoords.right)));
                 break;
-            case WM_SETFOCUS:
-                MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::resumeAudioSample, DAT_SoundSystemState::ptr)();
-                _hBinkPtr = DAT_BinkControlState::instance.binkObjPtrArray;
-                do {
-                    if (*_hBinkPtr != (HBINK)0x0) {
-                        BinkPause(*_hBinkPtr, 0);
-                    }
-                    _hBinkPtr = _hBinkPtr + 1;
-                } while ((int)_hBinkPtr < 0x2157570);
-                break;
-            case WM_KILLFOCUS:
-                MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::pauseAudioSample, DAT_SoundSystemState::ptr)();
-                _hBinkPtr = DAT_BinkControlState::instance.binkObjPtrArray;
-                do {
-                    if (*_hBinkPtr != (HBINK)0x0) {
-                        BinkPause(*_hBinkPtr, 1);
-                    }
-                    _hBinkPtr = _hBinkPtr + 1;
-                } while ((int)_hBinkPtr < 0x2157570);
-                break;
-            case WM_PAINT:
-                BeginPaint(windowHandle, &_paintstruct);
-                EndPaint(windowHandle, &_paintstruct);
-                _paintInGameMenuCheck
-                    = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-                if (!_paintInGameMenuCheck) {
-                    DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
-                    MACRO_CALL_MEMBER(
-                        UI::Rendering::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(1);
+            case WM_SIZE:
+                if (DAT_WindowAndDirectDraw::instance.runGameAsExclusiveFullscreen) {
+                    _yScreenSize = GetSystemMetrics(SM_CYSCREEN);
+                    _xScreenSize = GetSystemMetrics(SM_CXSCREEN);
+                    SetRect(&DAT_WindowAndDirectDraw::instance.clientOnScreenCoords, 0, 0, _xScreenSize, _yScreenSize);
+                    break;
                 }
-                goto LAB_004b2cfd;
-            case WM_CLOSE:
-            case WM_QUIT:
-                DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 3;
-                break;
+                goto LAB_004b2b45;
             case WM_ACTIVATEAPP:
                 _activation = (short)wParam;
                 if (_activation == 1) {
@@ -264,6 +224,47 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 DAT_WindowAndDirectDraw::instance.screenHorizontalResolutionInPixels = lParam & 0xffff;
                 DAT_WindowAndDirectDraw::instance.screenVerticalResolutionInPixels = (uint)lParam >> 0x10;
                 DAT_WindowAndDirectDraw::instance.depthBitsPerPixel = wParam;
+                break;
+            case WM_SETFOCUS:
+                MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::resumeAudioSample, DAT_SoundSystemState::ptr)();
+                _hBinkPtr = DAT_BinkControlState::instance.binkObjPtrArray;
+                do {
+                    if (*_hBinkPtr != (HBINK)0x0) {
+                        BinkPause(*_hBinkPtr, 0);
+                    }
+                    _hBinkPtr = _hBinkPtr + 1;
+                } while ((int)_hBinkPtr < 0x2157570);
+                break;
+            case WM_KILLFOCUS:
+                MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::pauseAudioSample, DAT_SoundSystemState::ptr)();
+                _hBinkPtr = DAT_BinkControlState::instance.binkObjPtrArray;
+                do {
+                    if (*_hBinkPtr != (HBINK)0x0) {
+                        BinkPause(*_hBinkPtr, 1);
+                    }
+                    _hBinkPtr = _hBinkPtr + 1;
+                } while ((int)_hBinkPtr < 0x2157570);
+                break;
+            case WM_CLOSE:
+            case WM_QUIT:
+                DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 3;
+                break;
+            case WM_PAINT:
+                BeginPaint(windowHandle, &_paintstruct);
+                EndPaint(windowHandle, &_paintstruct);
+                _paintInGameMenuCheck
+                    = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+                if (!_paintInGameMenuCheck) {
+                    DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
+                    MACRO_CALL_MEMBER(
+                        UI::Rendering::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(1);
+                }
+                goto LAB_004b2cfd;
+            case WM_DESTROY:
+                DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 3;
+                DAT_WindowAndDirectDraw::instance.windowHandle = (HWND__*)0x0;
+                PostQuitMessage(0);
+                break;
             }
             goto switchD_004b4d0c_doDefWindowProcA;
         }
@@ -289,13 +290,27 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             DAT_CheatCodeStringTrackerIndex::instance = 0;
         }
         switch (wParam) {
-        case VK_BACK:
+        case VK_SPACE:
             /*
-              VK_BACK (Backspace)
+              VK_SPACE
              */
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleBackspace, DAT_UserTextHandlerState::ptr)();
-            MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf8);
+            if (!(lParam & 0x40000000U)) {
+                if (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL) {
+                    _tutorialStep = MACRO_CALL(UI::Helpers_Func::GetCurrentTutorialStep)();
+                    if (0x1c < _tutorialStep) {
+                        MACRO_CALL_MEMBER(Map::TileMapState_Func::toggleFlatView, DAT_TileMapState::ptr)(
+                            DAT_TileMapState::instance.flatViewToggleValue1 ^ 1);
+                    }
+                } else {
+                    _spaceIngameMenuCheck
+                        = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+                    if ((_spaceIngameMenuCheck)
+                        && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE)) {
+                        MACRO_CALL_MEMBER(Map::TileMapState_Func::toggleFlatView, DAT_TileMapState::ptr)(
+                            DAT_TileMapState::instance.flatViewToggleValue1 ^ 1);
+                    }
+                }
+            }
             break;
         case VK_TAB:
             /*
@@ -304,6 +319,136 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (!(lParam & 0x40000000U)) {
                 MACRO_CALL_MEMBER(Game::GameCore_Func::hideOrUnhideUI, DAT_GameCore::ptr)();
             }
+            break;
+        case VK_RIGHT:
+            /*
+              VK_RIGHT
+             */
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleRightKey, DAT_UserTextHandlerState::ptr)();
+            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+            if ((((!BVar2) || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
+                    || (!DAT_ModifierKeyState::instance.ctrl))
+                || (DAT_MouseState::instance.rightClickState)) {
+                if ((DAT_GameCore::instance.gameMode_2 != Game::GM_SKIRMISH_AND_MULTIPLAYER)
+                    || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_CHAT)) {
+                    DAT_ScrollingHandler::instance.rightKeyDown_0x18 = TRUE;
+                }
+                MACRO_CALL_MEMBER(
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf3);
+            } else {
+                _newMapRotation = DAT_TileMapState::instance.mapOrientation + 6U & 0x80000007;
+                if ((int)_newMapRotation < 0) {
+                    _newMapRotation = (_newMapRotation - 1 | 0xfffffff8) + 1;
+                }
+                MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(_newMapRotation);
+                MACRO_CALL_MEMBER(
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf3);
+            }
+            break;
+        case VK_LEFT:
+            /*
+              VK_LEFT
+             */
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleLeftKey, DAT_UserTextHandlerState::ptr)();
+            _leftKeyIngameMenuCheck
+                = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+            if ((((!_leftKeyIngameMenuCheck)
+                     || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
+                    || (!DAT_ModifierKeyState::instance.ctrl))
+                || (DAT_MouseState::instance.rightClickState)) {
+                if ((DAT_GameCore::instance.gameMode_2 != Game::GM_SKIRMISH_AND_MULTIPLAYER)
+                    || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_CHAT)) {
+                    DAT_ScrollingHandler::instance.leftKeyDown_0x1c = TRUE;
+                }
+                MACRO_CALL_MEMBER(
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf2);
+            } else {
+                uVar10 = DAT_TileMapState::instance.mapOrientation + 2U & 0x80000007;
+                if ((int)uVar10 < 0) {
+                    uVar10 = (uVar10 - 1 | 0xfffffff8) + 1;
+                }
+                MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(uVar10);
+                MACRO_CALL_MEMBER(
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf2);
+            }
+            break;
+        case VK_DOWN:
+            /*
+              VK_DOWN
+             */
+            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+            if (((!BVar2) || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
+                || ((!DAT_ModifierKeyState::instance.ctrl || (DAT_MouseState::instance.rightClickState)))) {
+                if ((DAT_GameCore::instance.gameMode_2 != Game::GM_SKIRMISH_AND_MULTIPLAYER)
+                    || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_CHAT)) {
+                    DAT_ScrollingHandler::instance.downKeyDown_0x20 = TRUE;
+                }
+                MACRO_CALL_MEMBER(
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf5);
+            } else {
+                MACRO_CALL_MEMBER(Map::TileMapState_Func::triggerLoweredView, DAT_TileMapState::ptr)(3);
+                DAT_ModifierKeyState::instance.downArrow = 1;
+                MACRO_CALL_MEMBER(
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf5);
+            }
+            break;
+        case VK_UP:
+            /*
+              VK_UP
+             */
+            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+            if (((BVar2) && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
+                && ((DAT_ModifierKeyState::instance.ctrl && (!DAT_MouseState::instance.rightClickState)))) {
+                /*
+                  zoom
+                 */
+                MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(
+                    (uint)(!DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk));
+                DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
+                DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
+            }
+            if ((DAT_GameCore::instance.gameMode_2 != Game::GM_SKIRMISH_AND_MULTIPLAYER)
+                || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_CHAT)) {
+                DAT_ScrollingHandler::instance.upKeyDown_0x24 = TRUE;
+            }
+            MACRO_CALL_MEMBER(
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf4);
+            break;
+        case VK_INSERT:
+            /*
+              VK_INSERT
+             */
+            DAT_InsertKeyState::instance.insert = DAT_InsertKeyState::instance.insert ^ 1;
+            break;
+        case VK_DELETE:
+            /*
+              VK_DELETE
+             */
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleDeleteKey, DAT_UserTextHandlerState::ptr)();
+            MACRO_CALL_MEMBER(
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf9);
+            break;
+        case VK_BACK:
+            /*
+              VK_BACK (Backspace)
+             */
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleBackspace, DAT_UserTextHandlerState::ptr)();
+            MACRO_CALL_MEMBER(
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf8);
+            break;
+        case VK_PRIOR:
+            /*
+              VK_PRIOR (Page Up)
+             */
+            MACRO_CALL_MEMBER(
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xfa);
+            break;
+        case VK_NEXT:
+            /*
+              VK_NEXT (Page Down)
+             */
+            MACRO_CALL_MEMBER(
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xfb);
             break;
         case VK_RETURN:
             /*
@@ -358,6 +503,75 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 MACRO_CALL(UI::MenuItems::IdentityOptions_Func::MenuItemActionHandler_IdentityOptions_Confirm)(0x11);
             }
             break;
+        case VK_HOME:
+            /*
+              VK_HOME
+             */
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetCursorToStart, DAT_UserTextHandlerState::ptr)();
+            MACRO_CALL_MEMBER(
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf6);
+            break;
+        case VK_END:
+            /*
+              VK_END
+             */
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::moveCursorToEnd, DAT_UserTextHandlerState::ptr)();
+            MACRO_CALL_MEMBER(
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf7);
+            break;
+        case VK_F1:
+            /*
+              VK_F1
+             */
+            if (DAT_ModifierKeyState::instance.shift) {
+                if (((((DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY)
+                          || (DAT_GameState::instance
+                                  .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                  .playerDeathRelated
+                              == 0))
+                         && (DAT_GameCore::instance.gameMode_2 != Game::GM_EDITOR))
+                        && (((((DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT
+                                   && (DAT_MenuTextInputState::instance.currentModalDialog == UI::Enums::MMT_NO_MENU))
+                                  && ((DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU
+                                      || (DAT_GameCore::instance.currentMenuViewType
+                                          == UI::Enums::MVT_BUILDING_AND_STATUS_MENU))))
+                                 && ((DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY
+                                     || (DAT_GameSynchronyState::instance.isHost))))
+                            && (!DAT_GameCore::instance.field_0x6c))))
+                    && (DAT_GameCore::instance.gameMode_2 != Game::GM_CRUSADER_TUTORIAL)) {
+                    MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::loadOrSaveGame, DAT_MenuTextInputState::ptr)(10);
+                }
+                break;
+            }
+            goto keyF3ToF10;
+        case VK_F2:
+            /*
+              VK_F2
+             */
+            if (DAT_ModifierKeyState::instance.shift) {
+                if ((((DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY)
+                         || (DAT_GameState::instance
+                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                 .playerDeathRelated
+                             == 0))
+                        && ((DAT_GameCore::instance.gameMode_2 != Game::GM_EDITOR
+                            && ((DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT
+                                && (DAT_MenuTextInputState::instance.currentModalDialog == UI::Enums::MMT_NO_MENU))))))
+                    && ((DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU
+                        || (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU)))) {
+                    if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
+                        if ((!DAT_GameCore::instance.field_0x6c)
+                            && (DAT_GameCore::instance.gameMode_2 != Game::GM_CRUSADER_TUTORIAL)) {
+                            MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::loadOrSaveGame, DAT_MenuTextInputState::ptr)(
+                                9);
+                        }
+                    } else if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                        MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::loadOrSaveGame, DAT_MenuTextInputState::ptr)(9);
+                    }
+                }
+                break;
+            }
+            goto switchD_004b482b_caseD_79;
         case VK_ESCAPE:
             /*
               ESC
@@ -621,218 +835,146 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             LVar1 = 0;
             ;
             return LVar1;
-        case VK_SPACE:
+        case 'P':
             /*
-              VK_SPACE
+              P
              */
-            if (!(lParam & 0x40000000U)) {
-                if (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL) {
-                    _tutorialStep = MACRO_CALL(UI::Helpers_Func::GetCurrentTutorialStep)();
-                    if (0x1c < _tutorialStep) {
-                        MACRO_CALL_MEMBER(Map::TileMapState_Func::toggleFlatView, DAT_TileMapState::ptr)(
-                            DAT_TileMapState::instance.flatViewToggleValue1 ^ 1);
+            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+            if ((((BVar2) && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
+                    && (DAT_GameCore::instance.gameMode_2 != Game::GM_EDITOR))
+                && ((DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT
+                    && (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_MULTIPLAYER)))) {
+                DAT_GameCore::instance.gamePausedLogical = DAT_GameCore::instance.gamePausedLogical ^ 1;
+                if (!DAT_GameCore::instance.gamePausedLogical) {
+                    if (DAT_GameCore::instance.genieVoiceActive) {
+                        /*
+                          "Game running"
+                         */
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)("game_running.wav");
                     }
                 } else {
-                    _spaceIngameMenuCheck
-                        = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-                    if ((_spaceIngameMenuCheck)
-                        && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE)) {
-                        MACRO_CALL_MEMBER(Map::TileMapState_Func::toggleFlatView, DAT_TileMapState::ptr)(
-                            DAT_TileMapState::instance.flatViewToggleValue1 ^ 1);
+                    MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+                        UI::Enums::DEID_GAME_PAUSED_TEXT, 1);
+                    DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
+                    if (DAT_GameCore::instance.genieVoiceActive) {
+                        /*
+                          "Game paused"
+                         */
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)("game_paused.wav");
                     }
                 }
             }
             break;
-        case VK_PRIOR:
+        case 'H':
             /*
-              VK_PRIOR (Page Up)
-             */
-            MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xfa);
-            break;
-        case VK_NEXT:
-            /*
-              VK_NEXT (Page Down)
-             */
-            MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xfb);
-            break;
-        case VK_END:
-            /*
-              VK_END
-             */
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::moveCursorToEnd, DAT_UserTextHandlerState::ptr)();
-            MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf7);
-            break;
-        case VK_HOME:
-            /*
-              VK_HOME
-             */
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetCursorToStart, DAT_UserTextHandlerState::ptr)();
-            MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf6);
-            break;
-        case VK_LEFT:
-            /*
-              VK_LEFT
-             */
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleLeftKey, DAT_UserTextHandlerState::ptr)();
-            _leftKeyIngameMenuCheck
-                = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-            if ((((!_leftKeyIngameMenuCheck)
-                     || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
-                    || (!DAT_ModifierKeyState::instance.ctrl))
-                || (DAT_MouseState::instance.rightClickState)) {
-                if ((DAT_GameCore::instance.gameMode_2 != Game::GM_SKIRMISH_AND_MULTIPLAYER)
-                    || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_CHAT)) {
-                    DAT_ScrollingHandler::instance.leftKeyDown_0x1c = TRUE;
-                }
-                MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf2);
-            } else {
-                uVar10 = DAT_TileMapState::instance.mapOrientation + 2U & 0x80000007;
-                if ((int)uVar10 < 0) {
-                    uVar10 = (uVar10 - 1 | 0xfffffff8) + 1;
-                }
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(uVar10);
-                MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf2);
-            }
-            break;
-        case VK_UP:
-            /*
-              VK_UP
-             */
-            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-            if (((BVar2) && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
-                && ((DAT_ModifierKeyState::instance.ctrl && (!DAT_MouseState::instance.rightClickState)))) {
-                /*
-                  zoom
-                 */
-                MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(
-                    (uint)(!DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk));
-                DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
-                DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
-            }
-            if ((DAT_GameCore::instance.gameMode_2 != Game::GM_SKIRMISH_AND_MULTIPLAYER)
-                || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_CHAT)) {
-                DAT_ScrollingHandler::instance.upKeyDown_0x24 = TRUE;
-            }
-            MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf4);
-            break;
-        case VK_RIGHT:
-            /*
-              VK_RIGHT
-             */
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleRightKey, DAT_UserTextHandlerState::ptr)();
-            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-            if ((((!BVar2) || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
-                    || (!DAT_ModifierKeyState::instance.ctrl))
-                || (DAT_MouseState::instance.rightClickState)) {
-                if ((DAT_GameCore::instance.gameMode_2 != Game::GM_SKIRMISH_AND_MULTIPLAYER)
-                    || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_CHAT)) {
-                    DAT_ScrollingHandler::instance.rightKeyDown_0x18 = TRUE;
-                }
-                MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf3);
-            } else {
-                _newMapRotation = DAT_TileMapState::instance.mapOrientation + 6U & 0x80000007;
-                if ((int)_newMapRotation < 0) {
-                    _newMapRotation = (_newMapRotation - 1 | 0xfffffff8) + 1;
-                }
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(_newMapRotation);
-                MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf3);
-            }
-            break;
-        case VK_DOWN:
-            /*
-              VK_DOWN
-             */
-            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-            if (((!BVar2) || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
-                || ((!DAT_ModifierKeyState::instance.ctrl || (DAT_MouseState::instance.rightClickState)))) {
-                if ((DAT_GameCore::instance.gameMode_2 != Game::GM_SKIRMISH_AND_MULTIPLAYER)
-                    || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_CHAT)) {
-                    DAT_ScrollingHandler::instance.downKeyDown_0x20 = TRUE;
-                }
-                MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf5);
-            } else {
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::triggerLoweredView, DAT_TileMapState::ptr)(3);
-                DAT_ModifierKeyState::instance.downArrow = 1;
-                MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf5);
-            }
-            break;
-        case VK_INSERT:
-            /*
-              VK_INSERT
-             */
-            DAT_InsertKeyState::instance.insert = DAT_InsertKeyState::instance.insert ^ 1;
-            break;
-        case VK_DELETE:
-            /*
-              VK_DELETE
-             */
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleDeleteKey, DAT_UserTextHandlerState::ptr)();
-            MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf9);
-            break;
-        case '0':
-        case '1':
-        case '2':
-        case '3':
-        case '4':
-        case '5':
-        case '6':
-        case '7':
-        case '8':
-        case '9':
-            goto switchD_004b2d9a_caseD_30;
-        case 'A':
-            /*
-              A
+              H
              */
             if ((((lParam & 0x40000000U))
-                    || (_akeyIngameMenuCheck
-                        = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
-                        !_akeyIngameMenuCheck))
+                    || (BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
+                        !BVar2))
                 || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
                 break;
             if (DAT_ModifierKeyState::instance.shift) {
-                if (DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey != -1) {
+                if (DAT_GameCore::instance.viewportFocusBeforeKeepHotkey != -1) {
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile, DAT_ViewportRenderState::ptr)(
-                        DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey);
+                        DAT_GameCore::instance.viewportFocusBeforeKeepHotkey);
                     if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
                         MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
                             UI::Enums::MVT_BUILD_MENU, 0);
                     }
-                    DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey = -1;
+                    DAT_GameCore::instance.viewportFocusBeforeKeepHotkey = -1;
                 }
                 break;
             }
             if (DAT_ModifierKeyState::instance.ctrl) {
-                _armoryCtrl
-                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                          .id;
-                if (_armoryCtrl) {
+                iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
+                            .id;
+                if (iVar4) {
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                        AlphaAndButtonSurfaceObj::ptr)(_armoryCtrl);
+                        AlphaAndButtonSurfaceObj::ptr)(iVar4);
                 }
                 break;
             }
             _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
+                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                               .id;
             if (!_buildingID)
                 break;
-            DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey
+            DAT_GameCore::instance.viewportFocusBeforeKeepHotkey
+                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+            goto LAB_004b3a17;
+        case 'M':
+            /*
+              M
+             */
+            if ((((lParam & 0x40000000U))
+                    || (BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
+                        !BVar2))
+                || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
+                break;
+            if (DAT_ModifierKeyState::instance.shift) {
+                if (DAT_GameCore::instance.viewportFocusBeforeMarketHotkey != -1) {
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile, DAT_ViewportRenderState::ptr)(
+                        DAT_GameCore::instance.viewportFocusBeforeMarketHotkey);
+                    if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
+                        MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                            UI::Enums::MVT_BUILD_MENU, 0);
+                    }
+                    DAT_GameCore::instance.viewportFocusBeforeMarketHotkey = -1;
+                }
+                break;
+            }
+            if (DAT_ModifierKeyState::instance.ctrl) {
+                iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
+                            .id;
+                if (iVar4) {
+                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                        AlphaAndButtonSurfaceObj::ptr)(iVar4);
+                }
+                break;
+            }
+            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
+                              .id;
+            if (!_buildingID)
+                break;
+            DAT_GameCore::instance.viewportFocusBeforeMarketHotkey
                 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
             goto LAB_004b3b12;
+        case 'S':
+            /*
+              S
+             */
+            if (((!(lParam & 0x40000000U))
+                    && (BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
+                        BVar2))
+                && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE)) {
+                iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
+                if (iVar4) {
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
+                        DAT_ViewportRenderState::ptr)((short)DAT_BuildingsState::instance.buildings[iVar4].x + 1,
+                        (int)((short)DAT_BuildingsState::instance.buildings[iVar4].y + 1));
+                }
+                DAT_00df5538::instance = DAT_00df5538::instance + 1;
+                if (7 < DAT_00df5538::instance) {
+                    DAT_00df5538::instance = 0;
+                }
+                iVar3 = 1;
+                iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
+                while (!iVar4) {
+                    DAT_00df5538::instance = DAT_00df5538::instance + 1;
+                    if (7 < DAT_00df5538::instance) {
+                        DAT_00df5538::instance = 0;
+                    }
+                    iVar3 = iVar3 + 1;
+                    if (7 < iVar3)
+                        break;
+                    iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
+                }
+            }
+            break;
         case 'B':
             /*
               B
@@ -873,110 +1015,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             DAT_GameCore::instance.viewportFocusBeforeBarracksHotkey
                 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
             goto LAB_004b3b12;
-        case 'C':
-            /*
-              C
-             */
-            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-            if (((BVar2) && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
-                && (!DAT_MouseState::instance.rightClickState)) {
-                uVar10 = DAT_TileMapState::instance.mapOrientation + 6U & 0x80000007;
-                if ((int)uVar10 < 0) {
-                    uVar10 = (uVar10 - 1 | 0xfffffff8) + 1;
-                }
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(uVar10);
-            }
-            break;
-        case 'E':
-            /*
-              E
-             */
-            if (((DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE)
-                    && (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU))
-                && ((DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
-                    || (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_SHIELD)))) {
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::queueUnitStance, DAT_TribesState::ptr)(
-                    DAT_TribesState::instance.DAT_CurrentTribeID, 2);
-            }
-            break;
-        case 'G':
-            /*
-              G
-             */
-            if ((((lParam & 0x40000000U))
-                    || (BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
-                        !BVar2))
-                || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
-                break;
-            if (DAT_ModifierKeyState::instance.shift) {
-                if (DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey != -1) {
-                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile, DAT_ViewportRenderState::ptr)(
-                        DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey);
-                    if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
-                        MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                            UI::Enums::MVT_BUILD_MENU, 0);
-                    }
-                    DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey = -1;
-                }
-                break;
-            }
-            if (DAT_ModifierKeyState::instance.ctrl) {
-                iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
-                            .id;
-                if (iVar4) {
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                        AlphaAndButtonSurfaceObj::ptr)(iVar4);
-                }
-                break;
-            }
-            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
-                              .id;
-            if (!_buildingID)
-                break;
-            DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey
-                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            goto LAB_004b3a17;
-        case 'H':
-            /*
-              H
-             */
-            if ((((lParam & 0x40000000U))
-                    || (BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
-                        !BVar2))
-                || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
-                break;
-            if (DAT_ModifierKeyState::instance.shift) {
-                if (DAT_GameCore::instance.viewportFocusBeforeKeepHotkey != -1) {
-                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile, DAT_ViewportRenderState::ptr)(
-                        DAT_GameCore::instance.viewportFocusBeforeKeepHotkey);
-                    if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
-                        MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                            UI::Enums::MVT_BUILD_MENU, 0);
-                    }
-                    DAT_GameCore::instance.viewportFocusBeforeKeepHotkey = -1;
-                }
-                break;
-            }
-            if (DAT_ModifierKeyState::instance.ctrl) {
-                iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                            .id;
-                if (iVar4) {
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                        AlphaAndButtonSurfaceObj::ptr)(iVar4);
-                }
-                break;
-            }
-            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                              .id;
-            if (!_buildingID)
-                break;
-            DAT_GameCore::instance.viewportFocusBeforeKeepHotkey
-                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            goto LAB_004b3a17;
         case 'I':
             /*
               I
@@ -1056,9 +1094,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 }
             }
             break;
-        case 'M':
+        case 'T':
             /*
-              M
+              T
              */
             if ((((lParam & 0x40000000U))
                     || (BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
@@ -1066,20 +1104,20 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
                 break;
             if (DAT_ModifierKeyState::instance.shift) {
-                if (DAT_GameCore::instance.viewportFocusBeforeMarketHotkey != -1) {
+                if (DAT_GameCore::instance.field_0x2364 != -1) {
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile, DAT_ViewportRenderState::ptr)(
-                        DAT_GameCore::instance.viewportFocusBeforeMarketHotkey);
+                        DAT_GameCore::instance.field_0x2364);
                     if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
                         MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
                             UI::Enums::MVT_BUILD_MENU, 0);
                     }
-                    DAT_GameCore::instance.viewportFocusBeforeMarketHotkey = -1;
+                    DAT_GameCore::instance.field_0x2364 = -1;
                 }
                 break;
             }
             if (DAT_ModifierKeyState::instance.ctrl) {
                 iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
+                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                             .id;
                 if (iVar4) {
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
@@ -1088,13 +1126,15 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 break;
             }
             _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
+                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                               .id;
             if (!_buildingID)
                 break;
-            DAT_GameCore::instance.viewportFocusBeforeMarketHotkey
-                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            goto LAB_004b3b12;
+            DAT_GameCore::instance.field_0x2364 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+        LAB_004b3a17:
+            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+            goto LAB_004b3a35;
         case 'N':
             /*
               N
@@ -1145,83 +1185,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                 AlphaAndButtonSurfaceObj::ptr)(_buildingID);
             break;
-        case 'P':
+        case 'G':
             /*
-              P
-             */
-            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-            if ((((BVar2) && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
-                    && (DAT_GameCore::instance.gameMode_2 != Game::GM_EDITOR))
-                && ((DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT
-                    && (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_MULTIPLAYER)))) {
-                DAT_GameCore::instance.gamePausedLogical = DAT_GameCore::instance.gamePausedLogical ^ 1;
-                if (!DAT_GameCore::instance.gamePausedLogical) {
-                    if (DAT_GameCore::instance.genieVoiceActive) {
-                        /*
-                          "Game running"
-                         */
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)("game_running.wav");
-                    }
-                } else {
-                    MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
-                        UI::Enums::DEID_GAME_PAUSED_TEXT, 1);
-                    DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
-                    if (DAT_GameCore::instance.genieVoiceActive) {
-                        /*
-                          "Game paused"
-                         */
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)("game_paused.wav");
-                    }
-                }
-            }
-            break;
-        case 'Q':
-            /*
-              Q
-             */
-            if (((DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE)
-                    && (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU))
-                && ((DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
-                    || (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_SHIELD)))) {
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::queueUnitStance, DAT_TribesState::ptr)(
-                    DAT_TribesState::instance.DAT_CurrentTribeID, 0);
-            }
-            break;
-        case 'S':
-            /*
-              S
-             */
-            if (((!(lParam & 0x40000000U))
-                    && (BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
-                        BVar2))
-                && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE)) {
-                iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
-                if (iVar4) {
-                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
-                        DAT_ViewportRenderState::ptr)((short)DAT_BuildingsState::instance.buildings[iVar4].x + 1,
-                        (int)((short)DAT_BuildingsState::instance.buildings[iVar4].y + 1));
-                }
-                DAT_00df5538::instance = DAT_00df5538::instance + 1;
-                if (7 < DAT_00df5538::instance) {
-                    DAT_00df5538::instance = 0;
-                }
-                iVar3 = 1;
-                iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
-                while (!iVar4) {
-                    DAT_00df5538::instance = DAT_00df5538::instance + 1;
-                    if (7 < DAT_00df5538::instance) {
-                        DAT_00df5538::instance = 0;
-                    }
-                    iVar3 = iVar3 + 1;
-                    if (7 < iVar3)
-                        break;
-                    iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
-                }
-            }
-            break;
-        case 'T':
-            /*
-              T
+              G
              */
             if ((((lParam & 0x40000000U))
                     || (BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
@@ -1229,20 +1195,20 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
                 break;
             if (DAT_ModifierKeyState::instance.shift) {
-                if (DAT_GameCore::instance.field_0x2364 != -1) {
+                if (DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey != -1) {
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile, DAT_ViewportRenderState::ptr)(
-                        DAT_GameCore::instance.field_0x2364);
+                        DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey);
                     if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
                         MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
                             UI::Enums::MVT_BUILD_MENU, 0);
                     }
-                    DAT_GameCore::instance.field_0x2364 = -1;
+                    DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey = -1;
                 }
                 break;
             }
             if (DAT_ModifierKeyState::instance.ctrl) {
                 iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
+                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
                             .id;
                 if (iVar4) {
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
@@ -1251,38 +1217,54 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 break;
             }
             _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
+                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
                               .id;
             if (!_buildingID)
                 break;
-            DAT_GameCore::instance.field_0x2364 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-        LAB_004b3a17:
-            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
-            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-            goto LAB_004b3a35;
-        case 'V':
+            DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey
+                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+            goto LAB_004b3a17;
+        case 'A':
             /*
-              V
+              A
              */
-            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-            if (((BVar2) && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
-                && (!DAT_MouseState::instance.rightClickState)) {
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::triggerLoweredView, DAT_TileMapState::ptr)(3);
-                DAT_ModifierKeyState::instance.v = 1;
+            if ((((lParam & 0x40000000U))
+                    || (_akeyIngameMenuCheck
+                        = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
+                        !_akeyIngameMenuCheck))
+                || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
+                break;
+            if (DAT_ModifierKeyState::instance.shift) {
+                if (DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey != -1) {
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile, DAT_ViewportRenderState::ptr)(
+                        DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey);
+                    if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
+                        MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                            UI::Enums::MVT_BUILD_MENU, 0);
+                    }
+                    DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey = -1;
+                }
+                break;
             }
-            break;
-        case 'W':
-            /*
-              W
-             */
-            if (((DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE)
-                    && (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU))
-                && ((DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
-                    || (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_SHIELD)))) {
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::queueUnitStance, DAT_TribesState::ptr)(
-                    DAT_TribesState::instance.DAT_CurrentTribeID, 1);
+            if (DAT_ModifierKeyState::instance.ctrl) {
+                _armoryCtrl
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
+                          .id;
+                if (_armoryCtrl) {
+                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                        AlphaAndButtonSurfaceObj::ptr)(_armoryCtrl);
+                }
+                break;
             }
-            break;
+            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
+                              .id;
+            if (!_buildingID)
+                break;
+            DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey
+                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+            goto LAB_004b3b12;
         case 'X':
             /*
               X
@@ -1295,6 +1277,31 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     uVar10 = (uVar10 - 1 | 0xfffffff8) + 1;
                 }
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(uVar10);
+            }
+            break;
+        case 'C':
+            /*
+              C
+             */
+            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+            if (((BVar2) && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
+                && (!DAT_MouseState::instance.rightClickState)) {
+                uVar10 = DAT_TileMapState::instance.mapOrientation + 6U & 0x80000007;
+                if ((int)uVar10 < 0) {
+                    uVar10 = (uVar10 - 1 | 0xfffffff8) + 1;
+                }
+                MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(uVar10);
+            }
+            break;
+        case 'V':
+            /*
+              V
+             */
+            BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+            if (((BVar2) && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
+                && (!DAT_MouseState::instance.rightClickState)) {
+                MACRO_CALL_MEMBER(Map::TileMapState_Func::triggerLoweredView, DAT_TileMapState::ptr)(3);
+                DAT_ModifierKeyState::instance.v = 1;
             }
             break;
         case 'Z':
@@ -1318,6 +1325,42 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
             DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
             break;
+        case 'Q':
+            /*
+              Q
+             */
+            if (((DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE)
+                    && (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU))
+                && ((DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
+                    || (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_SHIELD)))) {
+                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::queueUnitStance, DAT_TribesState::ptr)(
+                    DAT_TribesState::instance.DAT_CurrentTribeID, 0);
+            }
+            break;
+        case 'W':
+            /*
+              W
+             */
+            if (((DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE)
+                    && (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU))
+                && ((DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
+                    || (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_SHIELD)))) {
+                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::queueUnitStance, DAT_TribesState::ptr)(
+                    DAT_TribesState::instance.DAT_CurrentTribeID, 1);
+            }
+            break;
+        case 'E':
+            /*
+              E
+             */
+            if (((DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE)
+                    && (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU))
+                && ((DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
+                    || (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_SIEGETENT_SHIELD)))) {
+                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::queueUnitStance, DAT_TribesState::ptr)(
+                    DAT_TribesState::instance.DAT_CurrentTribeID, 2);
+            }
+            break;
         case VK_NUMPAD0:
         case VK_NUMPAD1:
         case VK_NUMPAD2:
@@ -1332,7 +1375,16 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
               numpad numbers
              */
             wParam = wParam - '0';
-        switchD_004b2d9a_caseD_30:
+        case '0':
+        case '1':
+        case '2':
+        case '3':
+        case '4':
+        case '5':
+        case '6':
+        case '7':
+        case '8':
+        case '9':
             /*
               0-9
              */
@@ -1569,30 +1621,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             MACRO_CALL(UI::DisplayElements_Func::ActivateGameSpeedAndResourceLackDisplayElementUnk)(
                 UI::Enums::DEID_GAME_SPEED_TEXT, 1, 5000);
             break;
-        case VK_F1:
-            /*
-              VK_F1
-             */
-            if (DAT_ModifierKeyState::instance.shift) {
-                if (((((DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY)
-                          || (DAT_GameState::instance
-                                  .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                  .playerDeathRelated
-                              == 0))
-                         && (DAT_GameCore::instance.gameMode_2 != Game::GM_EDITOR))
-                        && (((((DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT
-                                   && (DAT_MenuTextInputState::instance.currentModalDialog == UI::Enums::MMT_NO_MENU))
-                                  && ((DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU
-                                      || (DAT_GameCore::instance.currentMenuViewType
-                                          == UI::Enums::MVT_BUILDING_AND_STATUS_MENU))))
-                                 && ((DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY
-                                     || (DAT_GameSynchronyState::instance.isHost))))
-                            && (!DAT_GameCore::instance.field_0x6c))))
-                    && (DAT_GameCore::instance.gameMode_2 != Game::GM_CRUSADER_TUTORIAL)) {
-                    MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::loadOrSaveGame, DAT_MenuTextInputState::ptr)(10);
-                }
-                break;
-            }
         case VK_F3:
         case VK_F4:
         case VK_F5:
@@ -1601,6 +1629,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         case VK_F8:
         case VK_F9:
         case VK_F10:
+        keyF3ToF10:
         switchD_004b482b_caseD_79:
             /*
               F1-F10 without F2
@@ -1645,34 +1674,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             wParam = VK_SPACE;
             break;
-        case VK_F2:
-            /*
-              VK_F2
-             */
-            if (DAT_ModifierKeyState::instance.shift) {
-                if ((((DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY)
-                         || (DAT_GameState::instance
-                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                 .playerDeathRelated
-                             == 0))
-                        && ((DAT_GameCore::instance.gameMode_2 != Game::GM_EDITOR
-                            && ((DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT
-                                && (DAT_MenuTextInputState::instance.currentModalDialog == UI::Enums::MMT_NO_MENU))))))
-                    && ((DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU
-                        || (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU)))) {
-                    if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
-                        if ((!DAT_GameCore::instance.field_0x6c)
-                            && (DAT_GameCore::instance.gameMode_2 != Game::GM_CRUSADER_TUTORIAL)) {
-                            MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::loadOrSaveGame, DAT_MenuTextInputState::ptr)(
-                                9);
-                        }
-                    } else if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                        MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::loadOrSaveGame, DAT_MenuTextInputState::ptr)(9);
-                    }
-                }
-                break;
-            }
-            goto switchD_004b482b_caseD_79;
         }
     } else {
         /*
