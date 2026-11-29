@@ -124,7 +124,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     BOOLEnum _subtractKeyIngameMenu;
     BOOL _screenshotInGameMenuCheck;
     BOOL _cheatInGameMenuCheck1;
-    BOOL _altNumInGameMenuCheck;
     BOOL _tauntInGameMenuCheck;
     BOOLEnum _fkeyIngameMenuCheck;
     char* _pCurrentText2;
@@ -1388,101 +1387,96 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             /*
               0-9
              */
-            if (((!(lParam & 0x40000000U))
-                    && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE))
-                && (BVar2 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
-                    _currentSelectionID = DAT_TribesState::instance.DAT_CurrentTribeID, BVar2)) {
-                if (!DAT_ModifierKeyState::instance.ctrl) {
+            if (!(lParam & 0x40000000U)
+                && DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NONE
+                && MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+                if (DAT_ModifierKeyState::instance.ctrl) {
+                    if (DAT_ModifierKeyState::instance.alt) {
+                        goto LAB_004b4af5;
+                    }
+                    _currentSelectionID = DAT_TribesState::instance.DAT_CurrentTribeID;
+                    if (((_currentSelectionID) && (DAT_TileMapState::instance.shiftRelated0or3 == 1))
+                        && (DAT_TribesState::instance.DAT_CurrentTribeID)) {
+                        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::clearTribeHotKey, DAT_GameState::ptr)(
+                            wParam - '0');
+                        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::assignSelectionToKey, DAT_GameState::ptr)(
+                            wParam - '0', _currentSelectionID);
+                    }
+                } else {
                     if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
                         if (DAT_GameCore::instance.activeMenuTab.tabType
                             == UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
+                            int assemblyPoint;
                             switch (wParam) {
                             case '1':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINT1);
+                                assemblyPoint = 0;
                                 break;
                             case '2':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINT3);
+                                assemblyPoint = 2;
                                 break;
                             case '3':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINT4);
+                                assemblyPoint = 3;
                                 break;
                             case '4':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINT2);
+                                assemblyPoint = 1;
                                 break;
                             case '5':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINT5);
+                                assemblyPoint = 4;
                                 break;
                             case '6':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINT6);
+                                assemblyPoint = 5;
                                 break;
                             case '7':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINT7);
+                                assemblyPoint = 6;
+                                break;
+                            default:
+                                goto switchD_004b4d0c_doDefWindowProcA;
                             }
+                            MACRO_CALL(UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
+                                (Commands::MappersEnum)(Commands::M_MAPPER_PLACE_ASSEMBLY_POINT1 + assemblyPoint));
                             break;
                         }
                         if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_MERCENARYPOST) {
+                            int assemblyPoint;
                             switch (wParam) {
                             case '1':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM1);
+                                assemblyPoint = 0;
                                 break;
                             case '2':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM3);
+                                assemblyPoint = 2;
                                 break;
                             case '3':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM5);
+                                assemblyPoint = 4;
                                 break;
                             case '4':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM4);
+                                assemblyPoint = 3;
                                 break;
                             case '5':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM2);
+                                assemblyPoint = 1;
                                 break;
                             case '6':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM7);
+                                assemblyPoint = 6;
                                 break;
                             case '7':
-                                MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM6);
+                                assemblyPoint = 5;
+                                break;
+                            default:
+                                goto switchD_004b4d0c_doDefWindowProcA;
                             }
+                            MACRO_CALL(UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
+                                (Commands::MappersEnum)(Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM1 + assemblyPoint));
                             break;
                         }
                         if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_ENGINEERSGUILD) {
-                            if (wParam - '1' < 2) {
+                            if (wParam - '1' <= 1) {
                                 MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    (Commands::MappersEnum)(wParam + 0x13e));
+                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)((
+                                    Commands::MappersEnum)(Commands::M_MAPPER_PLACE_ASSEMBLY_POINTE1 + (wParam - '1')));
                             }
                             break;
                         }
                         if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_TUNNELERSGUILD) {
-                            if (wParam == '1') {
+                            if (wParam - '1' == 0) {
                                 MACRO_CALL(
                                     UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
                                     Commands::M_MAPPER_PLACE_ASSEMBLY_POINTT1);
@@ -1490,7 +1484,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             break;
                         }
                         if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_CATHEDRAL) {
-                            if (wParam == '1') {
+                            if (wParam - '1' == 0) {
                                 MACRO_CALL(
                                     UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
                                     Commands::M_MAPPER_PLACE_ASSEMBLY_POINTK1);
@@ -1539,45 +1533,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                                 DAT_ViewportRenderState::ptr)((int)DAT_UnitsState::instance.units[iVar3].x,
                                 (int)(DAT_UnitsState::instance.units[iVar3].y));
                         }
-                    }
-                } else if (!DAT_ModifierKeyState::instance.alt) {
-                    if (((DAT_TribesState::instance.DAT_CurrentTribeID)
-                            && (DAT_TileMapState::instance.shiftRelated0or3 == 1))
-                        && (DAT_TribesState::instance.DAT_CurrentTribeID)) {
-                        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::clearTribeHotKey, DAT_GameState::ptr)(
-                            wParam - '0');
-                        MACRO_CALL_MEMBER(Game::GameStateStructures_Func::assignSelectionToKey, DAT_GameState::ptr)(
-                            wParam - '0', _currentSelectionID);
-                    }
-                } else {
-                LAB_004b4af5:
-                    /*
-                      basically we pressed a number on the keypad or above the letters
-                     */
-                    if (!DAT_ModifierKeyState::instance.ctrl) {
-                        _tile = DAT_GameState::instance.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6];
-                        if (-1 < *(int*)&_tile) {
-                            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile,
-                                DAT_ViewportRenderState::ptr)(*(int*)&_tile);
-                        }
-                    } else {
-                        _screenOffset = 8;
-                        if (DAT_TileMapState::instance.mapOrientation) {
-                            if (DAT_TileMapState::instance.mapOrientation == 6) {
-                                _screenOffset = 0x13a18;
-                            } else if (DAT_TileMapState::instance.mapOrientation == 4) {
-                                _screenOffset = 0x27428;
-                            } else if (DAT_TileMapState::instance.mapOrientation == 2) {
-                                _screenOffset = 0x3ae38;
-                            }
-                        }
-                        DAT_GameState::instance.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6]
-                            = *(XYPairShort*)(DAT_ViewportRenderState::instance.screenPointToTileNumber
-                                + (DAT_ViewportRenderState::instance.viewportState.viewportX / 32)
-                                + ((int)DAT_ViewportRenderState::instance.viewportState.mbr_0xb0 / 2
-                                      + (DAT_ViewportRenderState::instance.viewportState.viewportY / 16))
-                                    * 401
-                                + DAT_ViewportRenderState::instance.viewportState.mbr_0xac + _screenOffset + -8);
                     }
                 }
             }
@@ -1886,11 +1841,39 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     /*
                       ? basically, pressing a number above the letters on keyboard or on the numpad
                      */
-                    _altNumInGameMenuCheck
-                        = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-                    if (!_altNumInGameMenuCheck)
+                    if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
                         break;
-                    goto LAB_004b4af5;
+                    }
+                LAB_004b4af5:
+                    /*
+                      basically we pressed a number on the keypad or above the letters
+                     */
+                    if (!DAT_ModifierKeyState::instance.ctrl) {
+                        _tile = DAT_GameState::instance.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6];
+                        if (-1 < *(int*)&_tile) {
+                            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile,
+                                DAT_ViewportRenderState::ptr)(*(int*)&_tile);
+                        }
+                    } else {
+                        _screenOffset = 8;
+                        if (DAT_TileMapState::instance.mapOrientation) {
+                            if (DAT_TileMapState::instance.mapOrientation == 6) {
+                                _screenOffset = 0x13a18;
+                            } else if (DAT_TileMapState::instance.mapOrientation == 4) {
+                                _screenOffset = 0x27428;
+                            } else if (DAT_TileMapState::instance.mapOrientation == 2) {
+                                _screenOffset = 0x3ae38;
+                            }
+                        }
+                        DAT_GameState::instance.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6]
+                            = *(XYPairShort*)(DAT_ViewportRenderState::instance.screenPointToTileNumber
+                                + (DAT_ViewportRenderState::instance.viewportState.viewportX / 32)
+                                + ((int)DAT_ViewportRenderState::instance.viewportState.mbr_0xb0 / 2
+                                      + (DAT_ViewportRenderState::instance.viewportState.viewportY / 16))
+                                    * 401
+                                + DAT_ViewportRenderState::instance.viewportState.mbr_0xac + _screenOffset + -8);
+                    }
+                    break;
                 case VK_F10:
                     goto switchD_004b482b_caseD_79;
                 case VK_F11:
