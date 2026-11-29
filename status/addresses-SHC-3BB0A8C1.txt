@@ -16371,7 +16371,7 @@ SHC_3BB0A8C1_0x00447CF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00447D30 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00447DC0 | 85.0% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x00447DC0 | 94.3% | /GL: SomeFearFactorComputation clobbers ecx (setge)
 
 SHC_3BB0A8C1_0x00447FA0 | 0.0% | Pending
 

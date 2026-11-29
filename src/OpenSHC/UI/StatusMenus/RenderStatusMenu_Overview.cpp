@@ -30,101 +30,69 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x00447DC0
     void StatusMenus::RenderStatusMenu_Overview()
     {
-        char* pcVar1;
-        int iVar2;
-        int iVar3;
-        int iVar4;
-        TextAlignment TVar5;
-        BGR24 BVar6;
-        BOOLEnum BVar7;
-        int iVar8;
-        int blendStrength;
-        int iVar9;
         INT_00b96120::instance = 0x47;
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         MACRO_CALL_MEMBER(
             OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
             0, DAT_MenuHandlerState::instance.x + 0x12, DAT_MenuHandlerState::instance.y + 0x1c7);
-        iVar3 = DAT_MenuHandlerState::instance.y + 0x1cf;
-        iVar4 = DAT_MenuHandlerState::instance.x + 0x8d;
-        pcVar1 = MACRO_CALL_MEMBER(
+        int const nameY = DAT_MenuHandlerState::instance.y + 0x1cf;
+        int const nameX = DAT_MenuHandlerState::instance.x + 0x8d;
+        char* const name = MACRO_CALL_MEMBER(
             OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0);
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            pcVar1, iVar4, iVar3, OpenSHC::Text::TTA_CENTER, 0, 0x13, FALSE, 0);
+            name, nameX, nameY, OpenSHC::Text::TTA_CENTER, 0, 0x13, FALSE, 0);
+        // the description, "and" and the popularity text are centred as one line
+        int width = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC,
+                (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                .fearFactorLevel
+                            != 0
+                        ? MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeFearFactorComputation)()
+                        : MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeGoldRelatedComputation)())),
+            0x13);
+        width = width
+            + MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 0x28),
+                0x13);
+        int const widthPopularity = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomePopularityRelatedComputation)();
+        int const popWidth
+            = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, widthPopularity),
+                0x13);
+        width = width + 0xc + popWidth;
+        int const x = DAT_MenuHandlerState::instance.x - width / 2 + 0x8d;
         if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                 .fearFactorLevel
-            == 0) {
-            iVar3 = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeGoldRelatedComputation)();
+            != 0) {
+            int const descY = DAT_MenuHandlerState::instance.y + 0x242;
+            int const description = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeFearFactorComputation)();
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, description),
+                x, descY, OpenSHC::Text::TTA_LEFT, 0, 0x13, FALSE, 0);
         } else {
-            iVar3 = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeFearFactorComputation)();
+            int const descY = DAT_MenuHandlerState::instance.y + 0x242;
+            int const description = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeGoldRelatedComputation)();
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, description),
+                x, descY, OpenSHC::Text::TTA_LEFT, 0, 0x13, FALSE, 0);
         }
-        iVar4 = 0x13;
-        iVar4 = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, iVar3),
-            iVar4);
-        iVar3 = 0x13;
-        /*
-          added by script: "and"
-         */
-        iVar2 = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 0x28),
-            iVar3);
-        iVar3 = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomePopularityRelatedComputation)();
-        iVar8 = 0x13;
-        iVar8 = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, iVar3),
-            iVar8);
-        iVar3 = DAT_MenuHandlerState::instance.y;
-        iVar2 = DAT_MenuHandlerState::instance.x - (iVar4 + iVar2 + 0xc + iVar8) / 2;
-        iVar4 = iVar2 + 0x8d;
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .fearFactorLevel
-            == 0) {
-            iVar8 = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeGoldRelatedComputation)();
-        } else {
-            iVar8 = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeFearFactorComputation)();
-        }
-        iVar3 = iVar3 + 0x242;
-        blendStrength = 0;
-        BVar7 = FALSE;
-        iVar9 = 0x13;
-        BVar6 = 0;
-        TVar5 = OpenSHC::Text::TTA_LEFT;
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, iVar8),
-            iVar4, iVar3, TVar5, BVar6, iVar9, BVar7, blendStrength);
-        iVar9 = 0;
-        BVar7 = TRUE;
-        iVar8 = 0x13;
-        BVar6 = 0;
-        TVar5 = OpenSHC::Text::TTA_LEFT;
-        iVar4 = DAT_MenuHandlerState::instance.y + 0x242;
-        iVar3 = iVar2 + 0x93;
-        /*
-          added by script: "and"
-         */
+        // "and"
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 0x28),
-            iVar3, iVar4, TVar5, BVar6, iVar8, BVar7, iVar9);
-        iVar4 = DAT_MenuHandlerState::instance.y + 0x242;
-        iVar3 = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomePopularityRelatedComputation)();
-        iVar9 = 0;
-        BVar7 = TRUE;
-        iVar8 = 0x13;
-        BVar6 = 0;
-        TVar5 = OpenSHC::Text::TTA_LEFT;
-        iVar2 = iVar2 + 0x99;
+            x + 6, DAT_MenuHandlerState::instance.y + 0x242, OpenSHC::Text::TTA_LEFT, 0, 0x13, TRUE, 0);
+        int const popY = DAT_MenuHandlerState::instance.y + 0x242;
+        int const popularity = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomePopularityRelatedComputation)();
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, iVar3),
-            iVar2, iVar4, TVar5, BVar6, iVar8, BVar7, iVar9);
+                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, popularity),
+            x + 0xc, popY, OpenSHC::Text::TTA_LEFT, 0, 0x13, TRUE, 0);
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }
-
 }
 }
