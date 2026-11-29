@@ -78,7 +78,8 @@ namespace Map {
                 engineerTotal = engineerTotal + engineers;
             }
             DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = 0;
-            for (int tribeID = 1; tribeID < 1250; tribeID++) {
+            int tribeID;
+            for (tribeID = 1; tribeID < 1250; tribeID++) {
                 if (DAT_TribesState::instance.tribes[tribeID].tribeState
                     && DAT_TribesState::instance.tribes[tribeID].owner == owner
                     && DAT_TribesState::instance.tribes[tribeID].attackWave == param_1
@@ -92,54 +93,56 @@ namespace Map {
             if (!DAT_TroopValueState::instance.attackInfo.tribeIDArraySize) {
                 return;
             }
-            int engineerTribeID;
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize; i++) {
-                engineerTribeID = DAT_TroopValueState::instance.attackInfo.tribeIDArray[i];
-                while (DAT_TribesState::instance.tribes[engineerTribeID].size && engineerTotal > 0) {
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::popUnitFromTribe, DAT_TribesState::ptr)(
-                        engineerTribeID);
+                tribeID = DAT_TroopValueState::instance.attackInfo.tribeIDArray[i];
+                while (DAT_TribesState::instance.tribes[tribeID].size && engineerTotal > 0) {
+                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::popUnitFromTribe, DAT_TribesState::ptr)(tribeID);
                     engineerTotal = engineerTotal - 1;
                 }
             }
             int unitID = 0;
             for (int q = 0; q < DAT_TroopValueState::instance.attackInfo.createTribeAmount; q++) {
                 int remaining = DAT_TroopValueState::instance.attackInfo.engineerBuildQueue[q].engineerCount;
-                int const tribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(
-                    DAT_TribesState::instance.tribes[engineerTribeID].owner, 0);
-                DAT_TribesState::instance.tribes[tribeID].tribeType = AI::Tribes::AITT_ENGINEERS;
-                DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = 1040;
-                DAT_TribesState::instance.tribes[tribeID].attackWave
-                    = DAT_TribesState::instance.tribes[engineerTribeID].attackWave;
-                DAT_TribesState::instance.tribes[tribeID].attackInfo_someCounter1
-                    = DAT_TribesState::instance.tribes[engineerTribeID].attackInfo_someCounter1;
-                for (; unitID < DAT_UnitsState::instance.maxUnitCount; unitID++) {
+                int const newTribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe,
+                    DAT_TribesState::ptr)(DAT_TribesState::instance.tribes[tribeID].owner, 0);
+                DAT_TribesState::instance.tribes[newTribeID].tribeType = AI::Tribes::AITT_ENGINEERS;
+                DAT_TribesState::instance.tribes[newTribeID].tribeBehaviorType = 1040;
+                DAT_TribesState::instance.tribes[newTribeID].attackWave
+                    = DAT_TribesState::instance.tribes[tribeID].attackWave;
+                DAT_TribesState::instance.tribes[newTribeID].attackInfo_someCounter1
+                    = DAT_TribesState::instance.tribes[tribeID].attackInfo_someCounter1;
+                if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
+                    return;
+                }
+                for (;;) {
                     if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
                         && DAT_UnitsState::instance.units[unitID].owner == owner
                         && !DAT_UnitsState::instance.units[unitID].dying
                         && DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_E_ENGINEER
                         && !DAT_UnitsState::instance.units[unitID].tribeID) {
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
-                            unitID, tribeID);
+                            unitID, newTribeID);
                         remaining = remaining - 1;
                         if (remaining <= 0) {
                             break;
                         }
                     }
-                }
-                if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
-                    return;
+                    unitID = unitID + 1;
+                    if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
+                        return;
+                    }
                 }
                 unitID = unitID + 1;
                 if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                     return;
                 }
                 if (param_2) {
-                    MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::placeSiegeTentAtAttackAngle, this)(
-                        tribeID, DAT_TroopValueState::instance.attackInfo.engineerBuildQueue[q].engineerBuildingType);
+                    MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::placeSiegeTentAtAttackAngle, this)(newTribeID,
+                        DAT_TroopValueState::instance.attackInfo.engineerBuildQueue[q].engineerBuildingType);
                 } else {
                     MACRO_CALL_MEMBER(
                         Map::Units::TroopValueState_Func::placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers,
-                        this)(tribeID,
+                        this)(newTribeID,
                         DAT_TroopValueState::instance.attackInfo.engineerBuildQueue[q].engineerBuildingType, 0,
                         Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED);
                 }
