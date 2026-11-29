@@ -1688,46 +1688,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 goto switchD_004b4d0c_doDefWindowProcA;
             }
             switch (message) {
-            case WM_KEYUP:
-                /*
-                  WM_KEYUP
-                 */
-                switch (wParam) {
-                case VK_LEFT:
-                    /*
-                      VK_LEFT
-                     */
-                    DAT_ScrollingHandler::instance.leftKeyDown_0x1c = FALSE;
-                    break;
-                case VK_UP:
-                    /*
-                      VK_UP
-                     */
-                    DAT_ScrollingHandler::instance.upKeyDown_0x24 = FALSE;
-                    break;
-                case VK_RIGHT:
-                    /*
-                      VK_RIGHT
-                     */
-                    DAT_ScrollingHandler::instance.rightKeyDown_0x18 = FALSE;
-                    break;
-                case VK_DOWN:
-                    /*
-                      VK_DOWN
-                     */
-                    DAT_ModifierKeyState::instance.downArrow = 0;
-                    DAT_ScrollingHandler::instance.downKeyDown_0x20 = FALSE;
-                }
-                break;
-            case WM_CHAR:
-                /*
-                 **** Note that keydown events are translated in char events if not swalloed   ****      WM_CHAR
-                 */
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleCharacterCode, DAT_UserTextHandlerState::ptr)(
-                    (byte)wParam);
-                MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(wParam);
-                break;
             case WM_SYSKEYDOWN:
                 /*
                   WM_SYSKEYDOWN (ALT + ?)
@@ -1741,26 +1701,26 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                      */
                     ;
                     return LVar1;
-                case '0':
-                case '1':
-                case '2':
-                case '3':
-                case '4':
-                case '5':
-                case '6':
-                case '7':
-                case '8':
-                case '9':
-                    goto switchD_004b482b_caseD_30;
-                case 'C':
+                case 'H':
                     /*
-                      c was pressed
+                      H
                      */
-                    if ((DAT_GameCore::instance.cheatModeFlag)
-                        && (_cheatInGameMenuCheck1
-                            = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
-                            _cheatInGameMenuCheck1 == 0)) {
-                        DAT_GameCore::instance.unlockAllHistoricalCampaigns = 1;
+                    if (DAT_GameCore::instance.gameMode_2 == Game::GM_EDITOR) {
+                        DAT_GameCore::instance.isTimeHalted = (BOOLEnum)(!DAT_GameCore::instance.isTimeHalted2);
+                        DAT_GameCore::instance.isTimeHalted2 = DAT_GameCore::instance.isTimeHalted;
+                    }
+                    break;
+                case 'Q':
+                    /*
+                      Q
+                     */
+                    _screenshotInGameMenuCheck
+                        = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+                    if (_screenshotInGameMenuCheck) {
+                        MACRO_CALL_MEMBER(UI::Rendering::WindowAndDirectDraw_Func::takeScreenshot,
+                            DAT_WindowAndDirectDraw::ptr)(DAT_ShortcutDefinedData::instance.ScreenshotFilenameVariant);
+                        DAT_ShortcutDefinedData::instance.ScreenshotFilenameVariant
+                            = DAT_ShortcutDefinedData::instance.ScreenshotFilenameVariant + 1;
                     }
                     break;
                 case 'D':
@@ -1780,6 +1740,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             (dword)((int)(DAT_ViewportRenderState::instance.DAT_MapEditorDisplayLayer)));
                     }
                     break;
+                case 'T':
+                    if ((DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY)
+                        && (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER)) {
+                        MACRO_CALL(UI::DisplayElements_Func::TogglePlayerPingDisplayElementUnk)(
+                            UI::Enums::DEID_PLAYER_PING_Unk_19, 1);
+                    }
+                    break;
                 case 'E':
                     /*
                       key E
@@ -1791,15 +1758,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::killAllUnownedUnits, DAT_UnitsState::ptr)();
                     }
                     break;
-                case 'H':
-                    /*
-                      H
-                     */
-                    if (DAT_GameCore::instance.gameMode_2 == Game::GM_EDITOR) {
-                        DAT_GameCore::instance.isTimeHalted = (BOOLEnum)(!DAT_GameCore::instance.isTimeHalted2);
-                        DAT_GameCore::instance.isTimeHalted2 = DAT_GameCore::instance.isTimeHalted;
-                    }
-                    break;
                 case 'K':
                     /*
                       K
@@ -1808,33 +1766,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         && (DAT_GameCore::instance.cheatModeFlag)) {
                         DAT_GameCore::instance.solitaryAllBuildingsAreFree
                             = (BOOLEnum)(!DAT_GameCore::instance.solitaryAllBuildingsAreFree);
-                    }
-                    break;
-                case 'Q':
-                    /*
-                      Q
-                     */
-                    _screenshotInGameMenuCheck
-                        = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-                    if (_screenshotInGameMenuCheck) {
-                        MACRO_CALL_MEMBER(UI::Rendering::WindowAndDirectDraw_Func::takeScreenshot,
-                            DAT_WindowAndDirectDraw::ptr)(DAT_ShortcutDefinedData::instance.ScreenshotFilenameVariant);
-                        DAT_ShortcutDefinedData::instance.ScreenshotFilenameVariant
-                            = DAT_ShortcutDefinedData::instance.ScreenshotFilenameVariant + 1;
-                    }
-                    break;
-                case 'R':
-                    /*
-                      R
-                     */
-                    DAT_GameCore::instance.altRToggleMinimapHideWildlife
-                        = DAT_GameCore::instance.altRToggleMinimapHideWildlife == 0;
-                    break;
-                case 'T':
-                    if ((DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY)
-                        && (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER)) {
-                        MACRO_CALL(UI::DisplayElements_Func::TogglePlayerPingDisplayElementUnk)(
-                            UI::Enums::DEID_PLAYER_PING_Unk_19, 1);
                     }
                     break;
                 case 'U':
@@ -1848,6 +1779,36 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             == Map::Buildings::BT_DUNGEON)) {
                         DAT_GameCore::instance.solitaryAltUDungeon = TRUE;
                     }
+                    break;
+                case 'C':
+                    /*
+                      c was pressed
+                     */
+                    if ((DAT_GameCore::instance.cheatModeFlag)
+                        && (_cheatInGameMenuCheck1
+                            = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
+                            _cheatInGameMenuCheck1 == 0)) {
+                        DAT_GameCore::instance.unlockAllHistoricalCampaigns = 1;
+                    }
+                    break;
+                case 'X':
+                    /*
+                      X
+                     */
+                    if ((DAT_GameSynchronyState::instance.currentGameMode != Game::GM_MULTIPLAYER)
+                        && (DAT_GameCore::instance.cheatModeFlag)) {
+                        DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            .popularity = 10000;
+                        _pGold = DAT_GameState::instance.playerDataArray[_currentPlayerSlotID].currentResources + 0xf;
+                        *_pGold = *_pGold + 1000;
+                    }
+                    break;
+                case 'R':
+                    /*
+                      R
+                     */
+                    DAT_GameCore::instance.altRToggleMinimapHideWildlife
+                        = DAT_GameCore::instance.altRToggleMinimapHideWildlife == 0;
                     break;
                 case 'V':
                     /*
@@ -1873,46 +1834,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         DAT_GameState::instance.playerDataArray[_currentPlayerSlotID].lordKilledByPlayerID = 0;
                     }
                     break;
-                case 'X':
-                    /*
-                      X
-                     */
-                    if ((DAT_GameSynchronyState::instance.currentGameMode != Game::GM_MULTIPLAYER)
-                        && (DAT_GameCore::instance.cheatModeFlag)) {
-                        DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .popularity = 10000;
-                        _pGold = DAT_GameState::instance.playerDataArray[_currentPlayerSlotID].currentResources + 0xf;
-                        *_pGold = *_pGold + 1000;
-                    }
-                    break;
-                case VK_NUMPAD0:
-                case VK_NUMPAD1:
-                case VK_NUMPAD2:
-                case VK_NUMPAD3:
-                case VK_NUMPAD4:
-                case VK_NUMPAD5:
-                case VK_NUMPAD6:
-                case VK_NUMPAD7:
-                case VK_NUMPAD8:
-                case VK_NUMPAD9:
-                    wParam = wParam - '0';
-                switchD_004b482b_caseD_30:
-                    /*
-                      0 - 9
-                     */
-                    /*
-                      ? basically, pressing a number above the letters on keyboard or on the numpad
-                     */
-                    _altNumInGameMenuCheck
-                        = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-                    if (!_altNumInGameMenuCheck)
-                        break;
-                    goto LAB_004b4af5;
-                case VK_F10:
-                    goto switchD_004b482b_caseD_79;
-                case VK_F11:
-                case VK_F12:
-                    goto switchD_004b482b_caseD_7a;
                 case VK_OEM_COMMA:
                     /*
                       COMMA
@@ -1937,34 +1858,113 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         DAT_GameState::instance.mapAndTime.editScenarioExtraOptions
                             = DAT_GameState::instance.mapAndTime.editScenarioExtraOptions ^ 1;
                     }
+                    break;
+                case VK_NUMPAD0:
+                case VK_NUMPAD1:
+                case VK_NUMPAD2:
+                case VK_NUMPAD3:
+                case VK_NUMPAD4:
+                case VK_NUMPAD5:
+                case VK_NUMPAD6:
+                case VK_NUMPAD7:
+                case VK_NUMPAD8:
+                case VK_NUMPAD9:
+                    wParam = wParam - '0';
+                case '0':
+                case '1':
+                case '2':
+                case '3':
+                case '4':
+                case '5':
+                case '6':
+                case '7':
+                case '8':
+                case '9':
+                    /*
+                      0 - 9
+                     */
+                    /*
+                      ? basically, pressing a number above the letters on keyboard or on the numpad
+                     */
+                    _altNumInGameMenuCheck
+                        = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+                    if (!_altNumInGameMenuCheck)
+                        break;
+                    goto LAB_004b4af5;
+                case VK_F10:
+                    goto switchD_004b482b_caseD_79;
+                case VK_F11:
+                case VK_F12:
+                    goto switchD_004b482b_caseD_7a;
                 }
+                break;
+            case WM_CHAR:
+                /*
+                 **** Note that keydown events are translated in char events if not swalloed   ****      WM_CHAR
+                 */
+                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleCharacterCode, DAT_UserTextHandlerState::ptr)(
+                    (byte)wParam);
+                MACRO_CALL_MEMBER(
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(wParam);
+                break;
+            case WM_KEYUP:
+                /*
+                  WM_KEYUP
+                 */
+                switch (wParam) {
+                case VK_RIGHT:
+                    /*
+                      VK_RIGHT
+                     */
+                    DAT_ScrollingHandler::instance.rightKeyDown_0x18 = FALSE;
+                    break;
+                case VK_LEFT:
+                    /*
+                      VK_LEFT
+                     */
+                    DAT_ScrollingHandler::instance.leftKeyDown_0x1c = FALSE;
+                    break;
+                case VK_UP:
+                    /*
+                      VK_UP
+                     */
+                    DAT_ScrollingHandler::instance.upKeyDown_0x24 = FALSE;
+                    break;
+                case VK_DOWN:
+                    /*
+                      VK_DOWN
+                     */
+                    DAT_ModifierKeyState::instance.downArrow = 0;
+                    DAT_ScrollingHandler::instance.downKeyDown_0x20 = FALSE;
+                }
+                break;
             }
             goto switchD_004b4d0c_doDefWindowProcA;
         }
         switch (message) {
-        case WM_LBUTTONDOWN:
+        case WM_RBUTTONUP:
+            _clickType = Input::Mouse::MCI_RIGHTUP;
+        LAB_004b4d15:
             MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
-                _xMousePos, _yMousePos, Input::Mouse::MCI_LEFTDOWN);
+                _xMousePos, _yMousePos, _clickType);
             break;
-        case WM_LBUTTONUP:
-            _clickType = Input::Mouse::MCI_LEFTUP;
-            goto LAB_004b4d15;
         case WM_RBUTTONDOWN:
             MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
                 _xMousePos, _yMousePos, Input::Mouse::MCI_RIGHTDOWN);
             break;
-        case WM_RBUTTONUP:
-            _clickType = Input::Mouse::MCI_RIGHTUP;
+        case WM_LBUTTONUP:
+            _clickType = Input::Mouse::MCI_LEFTUP;
+            goto LAB_004b4d15;
+        case WM_LBUTTONDOWN:
+            MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
+                _xMousePos, _yMousePos, Input::Mouse::MCI_LEFTDOWN);
+            break;
+        case WM_MBUTTONUP:
+            _clickType = Input::Mouse::MCI_MIDUP;
             goto LAB_004b4d15;
         case WM_MBUTTONDOWN:
             MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
                 _xMousePos, _yMousePos, Input::Mouse::MCI_MIDDOWN);
-            break;
-        case WM_MBUTTONUP:
-            _clickType = Input::Mouse::MCI_MIDUP;
-        LAB_004b4d15:
-            MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
-                _xMousePos, _yMousePos, _clickType);
             break;
         case WM_MOUSEWHEEL:
             MACRO_CALL_MEMBER(Input::MouseState_Func::updateMouseWheelStatus, DAT_MouseState::ptr)(

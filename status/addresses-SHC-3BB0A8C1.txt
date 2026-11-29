@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 50.3% | WM_SYSKEYDOWN and mouse switch case order, goto-shared tails
+SHC_3BB0A8C1_0x004B2AE0 | 51.2% | enregistered zero vs -1 and goto-shared tails differ
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 
