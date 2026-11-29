@@ -114,7 +114,7 @@ namespace Map {
         InGameEventUnionVersion* pIVar16;
         char cVar17;
         int iVar18;
-        uint uVar19;
+        int uVar19;
         int _unitSpawnTotalAdjustment;
         int iVar20;
         int numInGroup;
@@ -1215,15 +1215,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
@@ -1330,15 +1330,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -1376,15 +1376,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -1422,15 +1422,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -1473,15 +1473,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -1511,15 +1511,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -1571,15 +1571,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -1649,15 +1649,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -1731,15 +1731,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -1785,15 +1785,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -1925,15 +1925,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -2122,15 +2122,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
@@ -2181,15 +2181,15 @@ namespace Map {
                                         if (bVar5 != 10) {
                                             this->scenarioEvents[_eventIndex].data.scenario.repeatMonths = bVar5 - 1;
                                         }
-                                        uVar19 = (uint)bVar4;
+                                        uVar19 = bVar4;
                                         this->scenarioEvents[_eventIndex].header.done = 0;
-                                        if (3 < uVar19) {
-                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % ((int)uVar19 / 4);
+                                        if (uVar19 >= 4) {
+                                            uVar19 = uVar19 + (int)SEC_RNG::instance.currentNumber2 % (uVar19 / 4);
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
-                                            = DAT_GameState::instance.mapAndTime.year + (int)uVar19 / 0xc;
-                                        iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
-                                            + ((int)uVar19 / 0xc) * -0xc;
+                                            = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
+                                        iVar18
+                                            = uVar19 + DAT_GameState::instance.mapAndTime.month + (uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
                                         if (iVar18 < 0xc)
                                             goto LAB_004c4621;
