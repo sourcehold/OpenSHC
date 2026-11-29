@@ -1,4 +1,4 @@
-#include "OpenSHC/Map/Navigation.func.hpp"
+#include "../Navigation.func.hpp"
 
 namespace OpenSHC {
 namespace Map {

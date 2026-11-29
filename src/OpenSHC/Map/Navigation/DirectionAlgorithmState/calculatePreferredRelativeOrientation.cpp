@@ -1,8 +1,20 @@
 #include "../DirectionAlgorithmState.func.hpp"
 
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
+
+        using OpenSHC::Map::Enums::CD_EAST;
+        using OpenSHC::Map::Enums::CD_NORTH;
+        using OpenSHC::Map::Enums::CD_NORTHEAST;
+        using OpenSHC::Map::Enums::CD_NORTHWEST;
+        using OpenSHC::Map::Enums::CD_SOUTH;
+        using OpenSHC::Map::Enums::CD_SOUTHEAST;
+        using OpenSHC::Map::Enums::CD_SOUTHWEST;
+        using OpenSHC::Map::Enums::CD_UNSPECIFIED;
+        using OpenSHC::Map::Enums::CD_WEST;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0046C9E0
         void DirectionAlgorithmState::calculatePreferredRelativeOrientation(int fromX, int fromY, int toX, int toY)
@@ -20,30 +32,30 @@ namespace Map {
 
             if (this->distanceX > this->distanceY * 2) {
                 if (fromX > toX) {
-                    this->orientation = 6;
+                    this->orientation = CD_WEST;
                 } else {
-                    this->orientation = 2;
+                    this->orientation = CD_EAST;
                 }
             } else if (this->distanceY > this->distanceX * 2) {
                 if (fromY > toY) {
-                    this->orientation = 0;
+                    this->orientation = CD_NORTH;
                 } else {
-                    this->orientation = 4;
+                    this->orientation = CD_SOUTH;
                 }
             } else if (fromY > toY) {
                 if (fromX > toX) {
-                    this->orientation = 7;
+                    this->orientation = CD_NORTHWEST;
                 } else {
-                    this->orientation = 1;
+                    this->orientation = CD_NORTHEAST;
                 }
             } else if (fromY < toY) {
                 if (fromX > toX) {
-                    this->orientation = 5;
+                    this->orientation = CD_SOUTHWEST;
                 } else {
-                    this->orientation = 3;
+                    this->orientation = CD_SOUTHEAST;
                 }
             } else {
-                this->orientation = 15;
+                this->orientation = CD_UNSPECIFIED;
             }
         }
 

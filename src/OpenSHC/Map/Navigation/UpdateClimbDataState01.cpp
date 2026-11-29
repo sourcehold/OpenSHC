@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Navigation.func.hpp"
+#include "../Navigation.func.hpp"
+
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentClimbDataID.hpp"
@@ -18,12 +19,12 @@ namespace Map {
             = DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].sourceUID
                 == DAT_UnitsState::instance.units[unitID].uid
             && DAT_UnitsState::instance.units[unitID].state.generic == OpenSHC::Map::Units::States::US_STATE_3Unk
-            && DAT_UnitsState::instance.units[unitID].dying == 0;
+            && !DAT_UnitsState::instance.units[unitID].dying;
         if (!ladderStillHeld) {
-            DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].canBeUsed = 0;
+            DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].canBeUsed = FALSE;
             return;
         }
-        DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].isRecognizedByPathfinding = 1;
+        DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].isRecognizedByPathfinding = TRUE;
         DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].ladderDirection
             = DAT_UnitsState::instance.units[unitID].facingDirection;
         DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].topXPosition
