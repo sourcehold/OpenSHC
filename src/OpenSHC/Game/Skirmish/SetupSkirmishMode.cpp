@@ -30,114 +30,80 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004C68D0
     void Skirmish::SetupSkirmishMode(int skirmishTrailMission)
     {
-        char cVar1;
-        int* piVar2;
-        char* pcVar3;
-        int iVar4;
-        int iVar5;
-        char (*pacVar6)[250];
-        CampaignTrailMission* pCVar7;
-        int startDateInMonths;
-        pCVar7 = DAT_SkirmishDefinedData::instance.SkirmishTrailMissions + skirmishTrailMission;
+        CampaignTrailMission* mission = &DAT_SkirmishDefinedData::instance.SkirmishTrailMissions[skirmishTrailMission];
         if (DAT_GameCore::instance.currentTrailType == Game::TT_EXTREME) {
-            pCVar7 = DAT_SkirmishDefinedData::instance.ExtremeTrailMissions + skirmishTrailMission;
+            mission = &DAT_SkirmishDefinedData::instance.ExtremeTrailMissions[skirmishTrailMission];
         } else if (DAT_GameCore::instance.currentTrailType == Game::TT_WARCHEST) {
-            pCVar7 = DAT_SkirmishDefinedData::instance.WarchestTrailMissions + skirmishTrailMission;
+            mission = &DAT_SkirmishDefinedData::instance.WarchestTrailMissions[skirmishTrailMission];
         }
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::setupSkirmishLobby, DAT_GameSynchronyState::ptr)();
         DAT_GameSynchronyState::instance.isHost = TRUE;
         DAT_GameSynchronyState::instance.currentGameMode = Game::GM_SKIRMISH_SINGLE_PLAYER;
         DAT_GameSynchronyState::instance.DPLAYX_ReceivedPlayerID = 1;
         DAT_GameCore::instance.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
-        MACRO_CALL(OS_Func::_memset)(DAT_GameSynchronyState::instance.DAT_PlayerNames, 0, (size_t)((int)(2250)));
-        piVar2 = DAT_GameSynchronyState::instance.currentAIArray;
-        do {
-            piVar2[-0x1b] = -1;
-            *piVar2 = 0;
-            piVar2[9] = -1;
-            piVar2 = piVar2 + 1;
-        } while ((int)piVar2 < 0x191dea0);
-        pcVar3 = MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0);
-        pacVar6 = DAT_GameSynchronyState::instance.DAT_PlayerNames + 1;
-        do {
-            cVar1 = *pcVar3;
-            (*pacVar6)[0] = cVar1;
-            pcVar3 = pcVar3 + 1;
-            pacVar6 = (char (*)[250])(*pacVar6 + 1);
-        } while (cVar1 != '\0');
+        memset(DAT_GameSynchronyState::instance.DAT_PlayerNames, 0,
+            sizeof(DAT_GameSynchronyState::instance.DAT_PlayerNames));
+        for (int i = 0; i != 9; i++) {
+            DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
+            DAT_GameSynchronyState::instance.currentAIArray[i] = 0;
+            DAT_GameSynchronyState::instance.aiVariationArray[i] = -1;
+        }
+        strcpy(DAT_GameSynchronyState::instance.DAT_PlayerNames[1],
+            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
             Commands::GCT_ASK_FOR_SLOT_ASSIGNMENT);
-        DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[0] = 1;
-        DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[1] = 1;
-        DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[2] = 1;
-        DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[3] = 1;
-        DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[4] = 1;
-        DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[5] = 1;
-        DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[6] = 1;
-        DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[7] = 1;
-        DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[8] = 1;
+        for (int i = 0; i < 9; i++) {
+            DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[i] = 1;
+        }
         DAT_GameSynchronyState::instance.skirmishRelated1 = -1;
         DAT_GameCore::instance.mapU4Int0 = 0;
-        for (int i = 1; i < pCVar7->numberOfPlayers; i++) {
-            DAT_GameSynchronyState::instance.currentAIArray[i + 1] = (&pCVar7->player1AI)[i];
+        // the trail mission lists the AI of each player in turn; player 1 is the human
+        for (int i = 1; i < mission->numberOfPlayers; i++) {
+            DAT_GameSynchronyState::instance.currentAIArray[i + 1] = (&mission->player1AI)[i];
             MACRO_CALL(Synchrony_Func::ResetAiVariationArrayValue)(i + 1);
         }
         memset(DAT_GameSynchronyState::instance.playerPositionsArray, -10,
             sizeof(DAT_GameSynchronyState::instance.playerPositionsArray));
-        iVar4 = 0;
-        piVar2 = &pCVar7->position1;
-        do {
-            if (*piVar2 != 0) {
-                DAT_GameSynchronyState::instance.playerPositionsArray[*piVar2 - 1] = (char)iVar4;
+        for (int i = 0; i < 8; i++) {
+            if ((&mission->position1)[i] != 0) {
+                DAT_GameSynchronyState::instance.playerPositionsArray[(&mission->position1)[i] - 1] = (char)i;
             }
-            iVar4 = iVar4 + 1;
-            piVar2 = piVar2 + 1;
-        } while (iVar4 < 8);
-        iVar4 = pCVar7->numberOfPlayers;
-        iVar5 = 0;
-        piVar2 = &pCVar7->team1;
-        do {
-            DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[iVar5 + 1] = (byte)*piVar2;
-            if (iVar5 >= iVar4) {
-                DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[iVar5 + 1] = 0xff;
+        }
+        int const players = mission->numberOfPlayers;
+        for (int i = 0; i < 8; i++) {
+            DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = (char)(&mission->team1)[i];
+            if (i >= players) {
+                DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = -1;
             }
-            iVar5 = iVar5 + 1;
-            piVar2 = piVar2 + 1;
-        } while (iVar5 < 8);
-        pcVar3 = (char*)(pCVar7->mapNameAddress);
-        iVar4 = 0x1a22f9c - (int)pcVar3;
-        do {
-            cVar1 = *pcVar3;
-            pcVar3[iVar4] = cVar1;
-            pcVar3 = pcVar3 + 1;
-        } while (cVar1 != '\0');
-        DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance = pCVar7->fairness;
-        DAT_GameSynchronyState::instance.skirmishGameIntensityType = pCVar7->startLevels;
-        piVar2 = &pCVar7->aiv1;
+        }
+        strcpy(DAT_GameSynchronyState::instance.mapName, (char*)mission->mapNameAddress);
+        DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance = mission->fairness;
+        DAT_GameSynchronyState::instance.skirmishGameIntensityType = mission->startLevels;
         DAT_GameCore::instance.isSkirmishTrail = TRUE;
+        int startDateInMonths;
         if (DAT_GameCore::instance.currentTrailType == Game::TT_EXTREME) {
             DAT_GameCore::instance.extremeTrailProgress = skirmishTrailMission;
-            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)((int)piVar2);
+            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)((int)&mission->aiv1);
             startDateInMonths
                 = DAT_GameCore::instance.extremeTrailStartDatesInMonths[DAT_GameCore::instance.extremeTrailProgress];
             DAT_GameCore::instance.extremeTrailStartDateMonths = startDateInMonths;
         } else if (DAT_GameCore::instance.currentTrailType == Game::TT_WARCHEST) {
             DAT_GameCore::instance.warchestTrailProgress = skirmishTrailMission;
-            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)((int)piVar2);
+            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)((int)&mission->aiv1);
             startDateInMonths
                 = DAT_GameCore::instance.warchestTrailStartDatesInMonths[DAT_GameCore::instance.warchestTrailProgress];
             DAT_GameCore::instance.warchestTrailStartDateMonths = startDateInMonths;
         } else {
             DAT_GameCore::instance.skirmishTrailProgress = skirmishTrailMission;
-            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)((int)piVar2);
+            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)((int)&mission->aiv1);
             startDateInMonths
                 = DAT_GameCore::instance.skirmishTrailStartDateInMonths[DAT_GameCore::instance.skirmishTrailProgress];
             DAT_GameCore::instance.skirmishTrailStartDateMonths = startDateInMonths;
         }
-        DAT_GameState::instance.mapAndTime.year = startDateInMonths / 0xc;
-        DAT_GameState::instance.mapAndTime.month = startDateInMonths % 0xc;
-        DAT_GameSynchronyState::instance.finalResults.tail.tail1.yearStart = startDateInMonths / 0xc;
-        DAT_GameSynchronyState::instance.finalResults.tail.tail1.monthStart = startDateInMonths % 0xc;
+        DAT_GameState::instance.mapAndTime.year = startDateInMonths / 12;
+        DAT_GameState::instance.mapAndTime.month = startDateInMonths % 12;
+        DAT_GameSynchronyState::instance.finalResults.tail.tail1.yearStart = startDateInMonths / 12;
+        DAT_GameSynchronyState::instance.finalResults.tail.tail1.monthStart = startDateInMonths % 12;
     }
 
 }
