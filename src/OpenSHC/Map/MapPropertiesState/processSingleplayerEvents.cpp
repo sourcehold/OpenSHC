@@ -1233,7 +1233,7 @@ namespace Map {
                                         iVar18 = uVar19 + DAT_GameState::instance.mapAndTime.month
                                             + ((int)uVar19 / 0xc) * -0xc;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (0xb < iVar18) {
+                                        if (iVar18 >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year
                                                 = this->scenarioEvents[_eventIndex].header.year + 1;
                                             this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
@@ -1692,7 +1692,7 @@ namespace Map {
                                                 .eventBanditsCountdown = 0x10;
                                             DAT_TroopValueState::instance.attackInfo.inv_count
                                                 = DAT_TroopValueState::instance.attackInfo.inv_count + 1;
-                                            if (0x31 < DAT_TroopValueState::instance.attackInfo.inv_count) {
+                                            if (DAT_TroopValueState::instance.attackInfo.inv_count >= 50) {
                                                 DAT_TroopValueState::instance.attackInfo.inv_count = 1;
                                             }
                                             MACRO_CALL_MEMBER(
@@ -2066,7 +2066,7 @@ namespace Map {
                                             iVar18 = DAT_GameState::instance.mapAndTime.month;
                                             iVar22 = DAT_GameState::instance.mapAndTime.month + 1;
                                             this->scenarioEvents[_eventIndex].header.month = iVar22;
-                                            if (0xb < iVar22) {
+                                            if (iVar22 >= 12) {
                                                 this->scenarioEvents[_eventIndex].header.year
                                                     = this->scenarioEvents[_eventIndex].header.year + 1;
                                                 this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xb;
@@ -2241,7 +2241,7 @@ namespace Map {
                                         == -1) {
                                         DAT_TroopValueState::instance.attackInfo.inv_count
                                             = DAT_TroopValueState::instance.attackInfo.inv_count + 1;
-                                        if (0x31 < DAT_TroopValueState::instance.attackInfo.inv_count) {
+                                        if (DAT_TroopValueState::instance.attackInfo.inv_count >= 50) {
                                             DAT_TroopValueState::instance.attackInfo.inv_count = 1;
                                         }
                                         MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::initializeAttackWaveSlot,
@@ -2509,7 +2509,7 @@ namespace Map {
                                             = this->scenarioEvents[_eventIndex].header.month + _repeatMonths % 0xc;
                                         iVar22 = this->scenarioEvents[_eventIndex].header.month;
                                         this->scenarioEvents[_eventIndex].header.pre_done = 0;
-                                        if (0xb < iVar22) {
+                                        if (iVar22 >= 12) {
                                             this->scenarioEvents[_eventIndex].header.month = iVar22 + -0xc;
                                             this->scenarioEvents[_eventIndex].header.year = iVar18 + 1;
                                         }
@@ -2524,7 +2524,7 @@ namespace Map {
                         }
                         iVar18 = DAT_GameState::instance.mapAndTime.month + 3;
                         local_88 = DAT_GameState::instance.mapAndTime.year;
-                        if (0xb < iVar18) {
+                        if (iVar18 >= 12) {
                             iVar18 = DAT_GameState::instance.mapAndTime.month + -9;
                             local_88 = DAT_GameState::instance.mapAndTime.year + 1;
                         }
@@ -2594,7 +2594,7 @@ namespace Map {
                             && (DAT_GameState::instance.mapAndTime.week == 3)) {
                             iVar22 = DAT_GameState::instance.mapAndTime.month + 1;
                             iVar18 = DAT_GameState::instance.mapAndTime.year;
-                            if (0xb < iVar22) {
+                            if (iVar22 >= 12) {
                                 iVar22 = DAT_GameState::instance.mapAndTime.month + -0xb;
                                 iVar18 = DAT_GameState::instance.mapAndTime.year + 1;
                             }
