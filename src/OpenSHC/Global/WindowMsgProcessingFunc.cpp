@@ -870,31 +870,31 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     }
                     DAT_GameCore::instance.viewportFocusBeforeKeepHotkey = -1;
                 }
-                break;
-            }
-            if (DAT_ModifierKeyState::instance.ctrl) {
-                iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                            .id;
-                if (iVar4) {
+            } else if (DAT_ModifierKeyState::instance.ctrl) {
+                int const buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
+                          .id;
+                if (buildingID) {
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                        AlphaAndButtonSurfaceObj::ptr)(iVar4);
+                        AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
-                break;
+            } else {
+                _buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
+                          .id;
+                if (_buildingID) {
+                    DAT_GameCore::instance.viewportFocusBeforeKeepHotkey
+                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                    _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+                    _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
+                        DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
+                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                        AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+                }
             }
-            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                              .id;
-            if (!_buildingID)
-                break;
-            DAT_GameCore::instance.viewportFocusBeforeKeepHotkey
-                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
-            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
-                (short)_buildingX + 2, (int)((short)_buildingY + 2));
-            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
             break;
         case 'M':
             /*
@@ -915,31 +915,31 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     }
                     DAT_GameCore::instance.viewportFocusBeforeMarketHotkey = -1;
                 }
-                break;
-            }
-            if (DAT_ModifierKeyState::instance.ctrl) {
-                iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
-                            .id;
-                if (iVar4) {
+            } else if (DAT_ModifierKeyState::instance.ctrl) {
+                int const buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
+                          .id;
+                if (buildingID) {
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                        AlphaAndButtonSurfaceObj::ptr)(iVar4);
+                        AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
-                break;
+            } else {
+                _buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
+                          .id;
+                if (_buildingID) {
+                    DAT_GameCore::instance.viewportFocusBeforeMarketHotkey
+                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                    _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+                    _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
+                        DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
+                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                        AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+                }
             }
-            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
-                              .id;
-            if (!_buildingID)
-                break;
-            DAT_GameCore::instance.viewportFocusBeforeMarketHotkey
-                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
-            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
-                (short)_buildingX + 2, (int)((short)_buildingY + 2));
-            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
             break;
         case 'S':
             /*
@@ -992,9 +992,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     }
                     DAT_GameCore::instance.viewportFocusBeforeBarracksHotkey = -1;
                 }
-                break;
-            }
-            if (DAT_ModifierKeyState::instance.ctrl) {
+            } else if (DAT_ModifierKeyState::instance.ctrl) {
                 _barracksCtrl
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
@@ -1003,21 +1001,22 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_barracksCtrl);
                 }
-                break;
+            } else {
+                _buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
+                          .id;
+                if (_buildingID) {
+                    DAT_GameCore::instance.viewportFocusBeforeBarracksHotkey
+                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                    _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+                    _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
+                        DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
+                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                        AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+                }
             }
-            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
-                              .id;
-            if (!_buildingID)
-                break;
-            DAT_GameCore::instance.viewportFocusBeforeBarracksHotkey
-                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
-            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
-                (short)_buildingX + 2, (int)((short)_buildingY + 2));
-            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
             break;
         case 'I':
             /*
@@ -1038,31 +1037,31 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     }
                     DAT_GameCore::instance.viewportFocusBeforeEngineersGuildHotkey = -1;
                 }
-                break;
-            }
-            if (DAT_ModifierKeyState::instance.ctrl) {
-                iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
-                            .id;
-                if (iVar4) {
+            } else if (DAT_ModifierKeyState::instance.ctrl) {
+                int const buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
+                          .id;
+                if (buildingID) {
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                        AlphaAndButtonSurfaceObj::ptr)(iVar4);
+                        AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
-                break;
+            } else {
+                _buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
+                          .id;
+                if (_buildingID) {
+                    DAT_GameCore::instance.viewportFocusBeforeEngineersGuildHotkey
+                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                    _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+                    _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
+                        DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
+                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                        AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+                }
             }
-            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
-                              .id;
-            if (!_buildingID)
-                break;
-            DAT_GameCore::instance.viewportFocusBeforeEngineersGuildHotkey
-                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
-            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
-                (short)_buildingX + 2, (int)((short)_buildingY + 2));
-            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
             break;
         case 'L':
             /*
@@ -1123,30 +1122,30 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     }
                     DAT_GameCore::instance.field_0x2364 = -1;
                 }
-                break;
-            }
-            if (DAT_ModifierKeyState::instance.ctrl) {
-                iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
-                            .id;
-                if (iVar4) {
+            } else if (DAT_ModifierKeyState::instance.ctrl) {
+                int const buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
+                          .id;
+                if (buildingID) {
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                        AlphaAndButtonSurfaceObj::ptr)(iVar4);
+                        AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
-                break;
+            } else {
+                _buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
+                          .id;
+                if (_buildingID) {
+                    DAT_GameCore::instance.field_0x2364 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                    _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+                    _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
+                        DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
+                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                        AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+                }
             }
-            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
-                              .id;
-            if (!_buildingID)
-                break;
-            DAT_GameCore::instance.field_0x2364 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
-            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
-                (short)_buildingX + 2, (int)((short)_buildingY + 2));
-            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
             break;
         case 'N':
             /*
@@ -1167,31 +1166,31 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     }
                     DAT_GameCore::instance.viewportFocusBeforeMercenaryHotkey = -1;
                 }
-                break;
-            }
-            if (DAT_ModifierKeyState::instance.ctrl) {
-                iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
-                            .id;
-                if (iVar4) {
+            } else if (DAT_ModifierKeyState::instance.ctrl) {
+                int const buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
+                          .id;
+                if (buildingID) {
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                        AlphaAndButtonSurfaceObj::ptr)(iVar4);
+                        AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
-                break;
+            } else {
+                _buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
+                          .id;
+                if (_buildingID) {
+                    DAT_GameCore::instance.viewportFocusBeforeMercenaryHotkey
+                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                    _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+                    _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
+                        DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
+                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                        AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+                }
             }
-            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
-                              .id;
-            if (!_buildingID)
-                break;
-            DAT_GameCore::instance.viewportFocusBeforeMercenaryHotkey
-                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
-            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
-                (short)_buildingX + 2, (int)((short)_buildingY + 2));
-            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
             break;
         case 'G':
             /*
@@ -1212,31 +1211,31 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     }
                     DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey = -1;
                 }
-                break;
-            }
-            if (DAT_ModifierKeyState::instance.ctrl) {
-                iVar4 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
-                            .id;
-                if (iVar4) {
+            } else if (DAT_ModifierKeyState::instance.ctrl) {
+                int const buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
+                          .id;
+                if (buildingID) {
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                        AlphaAndButtonSurfaceObj::ptr)(iVar4);
+                        AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
-                break;
+            } else {
+                _buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
+                          .id;
+                if (_buildingID) {
+                    DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey
+                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                    _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+                    _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
+                        DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
+                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                        AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+                }
             }
-            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
-                              .id;
-            if (!_buildingID)
-                break;
-            DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey
-                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
-            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
-                (short)_buildingX + 2, (int)((short)_buildingY + 2));
-            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
             break;
         case 'A':
             /*
@@ -1258,9 +1257,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     }
                     DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey = -1;
                 }
-                break;
-            }
-            if (DAT_ModifierKeyState::instance.ctrl) {
+            } else if (DAT_ModifierKeyState::instance.ctrl) {
                 _armoryCtrl
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
@@ -1269,21 +1266,22 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_armoryCtrl);
                 }
-                break;
+            } else {
+                _buildingID
+                    = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                          .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
+                          .id;
+                if (_buildingID) {
+                    DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey
+                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                    _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+                    _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
+                        DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
+                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                        AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+                }
             }
-            _buildingID = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                              .id;
-            if (!_buildingID)
-                break;
-            DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey
-                = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
-            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
-                (short)_buildingX + 2, (int)((short)_buildingY + 2));
-            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
-                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
             break;
         case 'X':
             /*
