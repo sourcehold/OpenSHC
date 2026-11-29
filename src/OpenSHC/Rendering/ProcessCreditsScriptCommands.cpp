@@ -57,11 +57,13 @@ void Rendering::ProcessCreditsScriptCommands()
             break;
         case 44:
             FLOAT_00ec083c::instance = FLOAT_Between1And5::instance + FLOAT_00ec083c::instance;
-            if (!(FLOAT_00ec083c::instance
-                    > (float)DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream)) {
-                if (!DAT_MouseState::instance.draggingStopped) {
-                    return;
-                }
+            if (FLOAT_00ec083c::instance
+                > (float)DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream) {
+                FLOAT_00ec083c::instance = 0.0f;
+                break;
+            }
+            if (!DAT_MouseState::instance.draggingStopped) {
+                return;
             }
             FLOAT_00ec083c::instance = 0.0f;
             break;
@@ -274,12 +276,12 @@ void Rendering::ProcessCreditsScriptCommands()
             int k;
             for (k = 0; k != 24; k++) {
                 if (DAT_ARRAY_00ec0348::instance[k].type == 3
-                    && DAT_ARRAY_00ec0348::instance[k].x
-                        <= DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
+                    && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
+                        >= DAT_ARRAY_00ec0348::instance[k].x
                     && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
                         < DAT_ARRAY_00ec0348::instance[k].x + DAT_ARRAY_00ec0348::instance[k].width
-                    && DAT_ARRAY_00ec0348::instance[k].y <= DAT_MouseState::instance.screenSpaceY
-                            - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
+                    && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
+                        >= DAT_ARRAY_00ec0348::instance[k].y
                     && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
                         < DAT_ARRAY_00ec0348::instance[k].y + DAT_ARRAY_00ec0348::instance[k].height) {
                     break;
