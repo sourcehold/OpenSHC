@@ -72,7 +72,7 @@ namespace Map {
                             } else if (lastTile != tile) {
                                 blocked = FALSE;
                                 uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                                if ((char)flags < 0
+                                if ((flags & 0x80) != 0
                                     || (building != DAT_TileMapState::instance.BuildingLayer[tile]
                                         && (!clear || !(flags & 0x400200)))) {
                                     blocked = TRUE;
@@ -135,7 +135,7 @@ namespace Map {
                             } else if (lastTile != tile) {
                                 blocked = FALSE;
                                 uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                                if ((char)flags < 0
+                                if ((flags & 0x80) != 0
                                     || (building != DAT_TileMapState::instance.BuildingLayer[tile]
                                         && (!clear || !(flags & 0x400200)))) {
                                     blocked = TRUE;
@@ -195,7 +195,7 @@ namespace Map {
                             } else if (lastTile != tile) {
                                 blocked = FALSE;
                                 uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                                if ((char)flags < 0
+                                if ((flags & 0x80) != 0
                                     || (building != DAT_TileMapState::instance.BuildingLayer[tile]
                                         && (!clear || !(flags & 0x400200)))) {
                                     blocked = TRUE;
@@ -235,7 +235,7 @@ namespace Map {
                         } else if (lastTile != tile) {
                             blocked = FALSE;
                             uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                            if ((char)flags < 0
+                            if ((flags & 0x80) != 0
                                 || (building != DAT_TileMapState::instance.BuildingLayer[tile]
                                     && (!clear || !(flags & 0x400200)))) {
                                 blocked = TRUE;
