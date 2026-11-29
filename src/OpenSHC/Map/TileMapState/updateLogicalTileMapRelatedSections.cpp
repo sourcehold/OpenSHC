@@ -2,7 +2,9 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -12,6 +14,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
     using OpenSHC::Map::LogicHelpers::L2_BEACH;
     using OpenSHC::Map::LogicHelpers::L2_EARTH_AND_STONES;
     using OpenSHC::Map::LogicHelpers::L2_OASIS_GRASS;
@@ -36,7 +39,9 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_TREE_VARIATION;
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::MD_BATCHED_SPRITES;
+    using OpenSHC::Map::LogicHelpers::MD_PILLAR_EAST_SIDEUnk;
     using OpenSHC::Map::LogicHelpers::MD_PILLAR_SIDESUnk;
+    using OpenSHC::Map::LogicHelpers::MD_PILLAR_SOUTH_SIDEUnk;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F70F0
     void TileMapState::updateLogicalTileMapRelatedSections()
@@ -49,7 +54,7 @@ namespace Map {
                        .firstTileOfRow;
         DAT_BuildingsState::instance.field_0x18e074 = 1;
         for (int row = DAT_PathFindingState::instance.mappingYRelated;
-            row < 400 && row <= DAT_PathFindingState::instance.yLimit; row++) {
+            row < MC_MAP_XY_LIMIT && row <= DAT_PathFindingState::instance.yLimit; row++) {
             int const columns = this->yArray1[row];
             for (int column = 0; column < columns; column++, tile++) {
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0 || this->ChangedLayer[tile] == 0) {
@@ -60,7 +65,6 @@ namespace Map {
                 int const screenY = this->heightBasedScreenYOffset[height];
                 this->ShowHiLayer[tile] = 0;
                 this->MiscDisplayLayer[tile] &= ~MD_BATCHED_SPRITES;
-                // whether the tile draws its own texture or the default earth
                 if (height == 0
                     && ((this->LogicLayer[tile] & L_RIVER) != 0 || (this->Logic2Layer[tile] & L2_BEACH) == 0)
                     && (this->LogicLayer[tile] & L_MOAT) == 0) {
@@ -85,8 +89,7 @@ namespace Map {
                     this->LogicLayer[tile] &= ~L_DEFAULT_EARTH_OR_TEXTURE;
                 }
 
-                // a tile level with all eight neighbours keeps its texture
-                for (int i = 0; i < 8; i++) {
+                for (int i = 0; i < CD_UPPER_LIMIT; i++) {
                     int const neighbour = this->directionTranslationMatrix[row][i] + tile;
                     int const neighbourHeight = this->HeightLayer[neighbour];
                     if ((height > 8 || neighbourHeight == 0) && height != neighbourHeight) {
@@ -104,7 +107,6 @@ namespace Map {
                 }
 
                 if (this->disableElevationRendering == 0) {
-                    // look up the light's diagonal for anything standing high enough to shadow us
                     int walkTile = tile;
                     for (int step = 0; step < 8; step++) {
                         walkTile += this->directionTranslationMatrix[row + step * this->orientedRowStep]
@@ -113,14 +115,14 @@ namespace Map {
                             break;
                         }
                         if (screenY <= this->heightBasedScreenYOffset[this->HeightLayer[walkTile]] - step * 16 - 16) {
-                            this->ShowHiLayer[tile] = 0xff;
+                            this->ShowHiLayer[tile] = 255;
                             break;
                         }
                     }
                     if (height == 0) {
                         continue;
                     }
-                    if (this->ShowHiLayer[tile] == 0xff) {
+                    if (this->ShowHiLayer[tile] == 255) {
                         continue;
                     }
                 } else {
@@ -144,7 +146,7 @@ namespace Map {
                     this->MiscDisplayLayer[tile] |= MD_BATCHED_SPRITES;
                     occluded = FALSE;
                 }
-                for (int i = 0; i < 8; i++) {
+                for (int i = 0; i < CD_UPPER_LIMIT; i++) {
                     int const neighbour = this->directionTranslationMatrix[row][i] + tile;
                     if ((height > 8 && height != this->HeightLayer[neighbour])
                         || (this->LogicLayer[neighbour] & L_TREE_VARIATION) != 0) {
@@ -338,10 +340,10 @@ namespace Map {
                     }
                     if ((this->LogicLayer[tile] & L_SEA) == 0) {
                         if (stepLeft) {
-                            this->MiscDisplayLayer[tile] |= 1;
+                            this->MiscDisplayLayer[tile] |= MD_PILLAR_SOUTH_SIDEUnk;
                         }
                         if (stepRight) {
-                            this->MiscDisplayLayer[tile] |= 2;
+                            this->MiscDisplayLayer[tile] |= MD_PILLAR_EAST_SIDEUnk;
                         }
                     }
                 }
