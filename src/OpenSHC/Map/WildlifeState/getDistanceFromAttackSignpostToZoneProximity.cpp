@@ -1,4 +1,4 @@
-#include "OpenSHC/Map/WildlifeState.func.hpp"
+#include "../WildlifeState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"

@@ -1,4 +1,4 @@
-#include "OpenSHC/Map/LandscapeState.func.hpp"
+#include "../LandscapeState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed31a0.hpp"
 #include "OpenSHC/Globals/DAT_CurrentTreeID.hpp"
