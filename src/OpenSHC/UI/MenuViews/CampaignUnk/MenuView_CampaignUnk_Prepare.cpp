@@ -30,7 +30,6 @@ namespace UI {
             if (!INT_00ed3110::instance) {
                 MACRO_CALL(UI::Helpers_Func::ParseCampaignMapHotspotBitmap)();
             }
-            int count = 0;
             INT_00ed27b0::instance = 0;
             INT_00eb9b4c::instance = 0;
             INT_00eb9b44::instance = 0;
@@ -40,8 +39,8 @@ namespace UI {
                     = &(&DAT_MissionDefinedData::instance.field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2];
                 for (int i = 1; i <= 20; i++) {
                     if ((&rows[1].sub.field_0x0)[i - 1] != (&rows[0].sub.field_0x0)[i - 1]) {
-                        INT_ARRAY_00eb9afc::instance[count] = i;
-                        count = count + 1;
+                        INT_ARRAY_00eb9afc::instance[INT_00ed27b0::instance] = i;
+                        INT_00ed27b0::instance = INT_00ed27b0::instance + 1;
                     }
                 }
                 DAT_00ec02f4::instance.field_0x0 = rows->sub.field_0x0;
@@ -64,7 +63,6 @@ namespace UI {
                 DAT_00ec02f4::instance.field_0x44 = rows->sub.field_0x44;
                 DAT_00ec02f4::instance.field_0x48 = rows->sub.field_0x48;
                 DAT_00ec02f4::instance.field_0x4c = rows->sub.field_0x4c;
-                INT_00ed27b0::instance = count;
             } else {
                 DAT_00ec02f4::instance.field_0x0 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0;
                 DAT_00ec02f4::instance.field_0x4 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x4;
