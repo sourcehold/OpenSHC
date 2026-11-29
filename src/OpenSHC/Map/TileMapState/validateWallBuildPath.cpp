@@ -4,6 +4,8 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
+#include "OpenSHC/Map/Buildings/BuildingPlacementFailState.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -17,6 +19,9 @@
 
 namespace OpenSHC {
 namespace Map {
+
+    using OpenSHC::Map::Buildings::BPFS_BLOCKED;
+    using OpenSHC::Map::Buildings::BPFS_NONE;
 
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
@@ -38,7 +43,7 @@ namespace Map {
     using OpenSHC::Map::Units::UnitType;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005029D0
-    void TileMapState::validateWallBuildPath(int playerID, uint x1, uint y1, uint x2, uint y2, short command)
+    void TileMapState::validateWallBuildPath(int playerID, int x1, int y1, int x2, int y2, MappersEnumShort command)
     {
         int overshoot = 2;
         int budget = 0;
@@ -51,31 +56,30 @@ namespace Map {
             enemyRange = 30;
             searchRange = 30;
         }
-        this->buildingPlacementFail = FALSE;
+        this->buildingPlacementFail = BPFS_NONE;
         this->illegalBuild = TRUE;
         this->field_0x554920 = 0;
-        if (x1 > 399 || y1 > 399) {
-            this->buildingPlacementFail = TRUE;
+        if ((uint)x1 > MC_MAP_XY_LIMIT_INCLUSIVE || (uint)y1 > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y1 * 400 + x1] == 0) {
-            this->buildingPlacementFail = TRUE;
+        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1] == 0) {
+            this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
-        bool const endOutsideMap = x2 > 399 || y2 > 399;
+        bool const endOutsideMap = (uint)x2 > MC_MAP_XY_LIMIT_INCLUSIVE || (uint)y2 > MC_MAP_XY_LIMIT_INCLUSIVE;
         if (endOutsideMap) {
-            this->buildingPlacementFail = TRUE;
+            this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * 400 + x2] == 0) {
-            this->buildingPlacementFail = TRUE;
+        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0) {
+            this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
 
         this->DAT_SomeTile = DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile + x1;
         this->DAT_SomeY = y1;
         if (command == OpenSHC::Commands::M_MAPPER_STAIR) {
-            // a stair needs an enclosed wall to lean against, and enough height on it
             if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isTileEnclosedByWallsOrGates, this)(
                     this->DAT_SomeTile, y1)
                 == FALSE) {
@@ -101,8 +105,8 @@ namespace Map {
         int leftX = x1 - x2;
         int downY = y2 - y1;
         int rightX = x2 - x1;
-        uint x = x1;
-        uint y = y1;
+        int x = x1;
+        int y = y1;
         do {
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
             uint const logic = this->LogicLayer[tile];
@@ -118,7 +122,6 @@ namespace Map {
             if ((logic & (L_TREE | L_TREE_VARIATION)) != 0) {
                 int const organism = this->OrganismLayer[tile];
                 if (organism != 0 && organism < 2000) {
-                    // scrub can be built through, a real tree cannot
                     switch (DAT_LandscapeState::instance.trees[organism].treeType) {
                     case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
                     case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:
@@ -212,16 +215,16 @@ namespace Map {
             }
 
             int stepX = leftX;
-            if ((int)x < (int)x2) {
+            if (x < x2) {
                 stepX = rightX;
             }
             int stepY = upY;
-            if ((int)y < (int)y2) {
+            if (y < y2) {
                 stepY = downY;
             }
             if (command == OpenSHC::Commands::M_MAPPER_STAIR) {
                 if (stepX > stepY) {
-                    if ((int)x >= (int)x2) {
+                    if (x >= x2) {
                         leftX -= 1;
                         x -= 1;
                         rightX += 1;
@@ -231,7 +234,7 @@ namespace Map {
                         rightX -= 1;
                     }
                 } else if (stepY > 0) {
-                    if ((int)y >= (int)y2) {
+                    if (y >= y2) {
                         y -= 1;
                         upY -= 1;
                         downY += 1;
@@ -245,7 +248,7 @@ namespace Map {
                 }
             } else {
                 if (stepX != 0) {
-                    if ((int)x >= (int)x2) {
+                    if (x >= x2) {
                         leftX -= 1;
                         x -= 1;
                         rightX += 1;
@@ -256,7 +259,7 @@ namespace Map {
                     }
                 }
                 if (stepY != 0) {
-                    if ((int)y >= (int)y2) {
+                    if (y >= y2) {
                         y -= 1;
                         upY -= 1;
                         downY += 1;
