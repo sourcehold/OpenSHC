@@ -125,7 +125,6 @@ namespace Map {
         uint y1;
         UnitTypeInt _unitType;
         bool bVar23;
-        bool bVar24;
         char* pcVar25;
         int local_a0;
         int _eventIndex;
@@ -409,9 +408,13 @@ namespace Map {
                                                          .playerDataArray[DAT_GameSynchronyState::instance
                                                                  .currentPlayerSlotID]
                                                          .currentPopulation;
-                                            bVar24 = (iVar18 < iVar22);
-                                            bVar23 = iVar18 - iVar22 < 0;
-                                            goto LAB_004c3fc7;
+                                            if (iVar18 >= iVar22) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            } else {
+                                                *_pConditionIsMet = 0;
+                                            }
+                                            break;
                                         case 2:
                                             iVar18 = DAT_GameState::instance
                                                          .playerDataArray[DAT_GameSynchronyState::instance
@@ -446,9 +449,13 @@ namespace Map {
                                                          .playerDataArray[DAT_GameSynchronyState::instance
                                                                  .currentPlayerSlotID]
                                                          .currentResources[0xf];
-                                            bVar24 = (iVar18 < iVar22);
-                                            bVar23 = iVar18 - iVar22 < 0;
-                                            goto LAB_004c3fc7;
+                                            if (iVar18 >= iVar22) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            } else {
+                                                *_pConditionIsMet = 0;
+                                            }
+                                            break;
                                         case 5:
                                             iVar18 = MACRO_CALL_MEMBER(
                                                 Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
@@ -473,8 +480,13 @@ namespace Map {
                                                           .playerDataArray[DAT_GameSynchronyState::instance
                                                                   .currentPlayerSlotID]
                                                           .currentResources[0xd];
-                                                bVar24 = (iVar22 < iVar18);
-                                                bVar23 = iVar22 - iVar18 < 0;
+                                                if (iVar22 >= iVar18) {
+                                                    *_pConditionIsMet = 1;
+                                                    local_a0 = local_a0 + 1;
+                                                } else {
+                                                    *_pConditionIsMet = 0;
+                                                }
+                                                break;
                                             } else {
                                             LAB_004c38d2:
                                                 iVar22 = (int)cVar17;
@@ -485,10 +497,14 @@ namespace Map {
                                                              .playerDataArray[DAT_GameSynchronyState::instance
                                                                      .currentPlayerSlotID]
                                                              .currentResources[iVar22];
-                                                bVar24 = (iVar22 < iVar18);
-                                                bVar23 = iVar22 - iVar18 < 0;
+                                                if (iVar22 >= iVar18) {
+                                                    *_pConditionIsMet = 1;
+                                                    local_a0 = local_a0 + 1;
+                                                } else {
+                                                    *_pConditionIsMet = 0;
+                                                }
+                                                break;
                                             }
-                                            goto LAB_004c3fc7;
                                         case 6:
                                         case 0x11:
                                             iVar18 = MACRO_CALL_MEMBER(
@@ -529,9 +545,13 @@ namespace Map {
                                                       .playerDataArray[DAT_GameSynchronyState::instance
                                                               .currentPlayerSlotID]
                                                       .currentResources[0x18];
-                                            bVar24 = (iVar22 < iVar18);
-                                            bVar23 = iVar22 - iVar18 < 0;
-                                            goto LAB_004c3fc7;
+                                            if (iVar22 >= iVar18) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            } else {
+                                                *_pConditionIsMet = 0;
+                                            }
+                                            break;
                                         case 7:
                                             iVar18 = MACRO_CALL_MEMBER(
                                                 Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
@@ -569,11 +589,13 @@ namespace Map {
                                                       .playerDataArray[DAT_GameSynchronyState::instance
                                                               .currentPlayerSlotID]
                                                       .currentResources[9];
-                                            bVar24 = (iVar22 < iVar18);
-                                            bVar23 = iVar22 - iVar18 < 0;
-                                        LAB_004c3fc7:
-                                            if (bVar24 != bVar23)
-                                                goto LAB_004c37cd;
+                                            if (iVar22 >= iVar18) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            } else {
+                                                *_pConditionIsMet = 0;
+                                            }
+                                            break;
                                         LAB_004c3fcd:
                                             *_pConditionIsMet = 1;
                                             local_a0 = local_a0 + 1;
@@ -792,9 +814,11 @@ namespace Map {
                                             sVar8 = this->scenarioEvents[_eventIndex]
                                                         .data.scenario.conditions[0x14]
                                                         .value;
-                                            bVar24 = (sVar7 < sVar8);
-                                            bVar23 = (short)(sVar7 - sVar8) < 0;
-                                            goto LAB_004c3deb;
+                                            if (sVar7 >= sVar8) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            }
+                                            break;
                                         case 0x16:
                                             if (DAT_GameState::instance
                                                     .playerDataArray[DAT_GameSynchronyState::instance
@@ -815,10 +839,7 @@ namespace Map {
                                                          .playerDataArray[DAT_GameSynchronyState::instance
                                                                  .currentPlayerSlotID]
                                                          .fearFactorLevel;
-                                            bVar24 = (iVar18 < iVar22);
-                                            bVar23 = iVar18 - iVar22 < 0;
-                                        LAB_004c3deb:
-                                            if (bVar24 == bVar23) {
+                                            if (iVar18 >= iVar22) {
                                                 *_pConditionIsMet = 1;
                                                 local_a0 = local_a0 + 1;
                                             }
@@ -830,9 +851,11 @@ namespace Map {
                                             iVar22 = (int)this->scenarioEvents[_eventIndex]
                                                          .data.scenario.conditions[0x15]
                                                          .value;
-                                            bVar24 = (iVar18 < iVar22);
-                                            bVar23 = iVar18 - iVar22 < 0;
-                                            goto LAB_004c3deb;
+                                            if (iVar18 >= iVar22) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            }
+                                            break;
                                         case 0x27:
                                             if (local_a0 == _spawnUnitCount) {
                                                 MACRO_CALL(UI::DisplayElements_Func::
@@ -880,9 +903,13 @@ namespace Map {
                                                     pBVar13 = pBVar13 + 0x196;
                                                     iVar22 = iVar22 + -1;
                                                 } while (iVar22);
-                                                bVar24 = (iVar18 < 4);
-                                                bVar23 = iVar18 + -4 < 0;
-                                                goto LAB_004c3fc7;
+                                                if (iVar18 >= 4) {
+                                                    *_pConditionIsMet = 1;
+                                                    local_a0 = local_a0 + 1;
+                                                } else {
+                                                    *_pConditionIsMet = 0;
+                                                }
+                                                break;
                                             }
                                             break;
                                         case 0x13:
@@ -902,9 +929,13 @@ namespace Map {
                                                     pBVar13 = pBVar13 + 0x196;
                                                     iVar22 = iVar22 + -1;
                                                 } while (iVar22);
-                                                bVar24 = (iVar18 < 2);
-                                                bVar23 = iVar18 + -2 < 0;
-                                                goto LAB_004c3fc7;
+                                                if (iVar18 >= 2) {
+                                                    *_pConditionIsMet = 1;
+                                                    local_a0 = local_a0 + 1;
+                                                } else {
+                                                    *_pConditionIsMet = 0;
+                                                }
+                                                break;
                                             }
                                             break;
                                         }
