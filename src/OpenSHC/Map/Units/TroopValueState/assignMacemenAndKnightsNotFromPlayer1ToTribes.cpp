@@ -77,7 +77,8 @@ namespace Map {
                 }
             }
             int macemenUnitID = 0;
-            for (int tribeIndex = 0; tribeIndex < DAT_TroopValueState::instance.attackInfo.macemenTribeCount;
+            int tribeIndex;
+            for (tribeIndex = 0; tribeIndex < DAT_TroopValueState::instance.attackInfo.macemenTribeCount;
                 tribeIndex++) {
                 int const tribeID
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(playerID, 0);
@@ -103,8 +104,7 @@ namespace Map {
                 }
             }
             int knightUnitID = 0;
-            for (int tribeIndex = 0; tribeIndex < DAT_TroopValueState::instance.attackInfo.knightTribeCount;
-                tribeIndex++) {
+            for (tribeIndex = 0; tribeIndex < DAT_TroopValueState::instance.attackInfo.knightTribeCount; tribeIndex++) {
                 int const tribeID
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(playerID, 0);
                 DAT_TroopValueState::instance.attackInfo.knightTribeArray[tribeIndex] = tribeID;
