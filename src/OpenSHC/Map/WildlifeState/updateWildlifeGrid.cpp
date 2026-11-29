@@ -76,8 +76,7 @@ namespace Map {
                 areaCounts[k][0] = -1;
                 areaCounts[k][1] = 0;
             }
-            for (int dy = 0; dy < 10; dy++) {
-                uint const tileY = dy + tileY10;
+            for (uint tileY = tileY10; tileY < (uint)tileY10 + 10; tileY++) {
                 for (int dx = 0; dx < 10; dx++) {
                     uint const tileX = dx + x;
                     if (tileX > 399 || tileY > 399
@@ -193,26 +192,26 @@ namespace Map {
                         continue;
                     }
                     this->grid[gridX][_y10].unitCount = this->grid[gridX][_y10].unitCount + 1;
-                    if (DAT_UnitsState::instance.units[unitID].isStalked == 0) {
+                    if (DAT_UnitsState::instance.units[unitID].isStalked != 0) {
+                        this->grid[gridX][_y10].stalkedUnitCount = this->grid[gridX][_y10].stalkedUnitCount + 1;
+                        UnitTypeShort const unitType = DAT_UnitsState::instance.units[unitID].unitType;
+                        if (unitType == Map::Units::UT_ANTELOPESHDEER) {
+                            this->grid[gridX][_y10].deerCount = this->grid[gridX][_y10].deerCount + 1;
+                            if (DAT_TribesState::instance.tribes[DAT_UnitsState::instance.units[unitID].tribeID]
+                                    .predatorNearby
+                                != 0) {
+                                this->grid[gridX][_y10].field_0x48 = this->grid[gridX][_y10].field_0x48 + 1;
+                            }
+                        } else if (unitType == Map::Units::UT_RABBIT) {
+                            this->grid[gridX][_y10].rabbitCount = this->grid[gridX][_y10].rabbitCount + 1;
+                        } else if (unitType == Map::Units::UT_CAMELSHBEAR) {
+                            this->grid[gridX][_y10].camelCount = this->grid[gridX][_y10].camelCount + 1;
+                        } else if (unitType == Map::Units::UT_LIONSHWOLF) {
+                            this->grid[gridX][_y10].lionCount = this->grid[gridX][_y10].lionCount + 1;
+                        }
+                    } else {
                         this->grid[gridX][_y10].unstalkedUnitCount = this->grid[gridX][_y10].unstalkedUnitCount + 1;
                         this->grid[gridX][_y10].field_0x48 = this->grid[gridX][_y10].field_0x48 + 1;
-                        continue;
-                    }
-                    this->grid[gridX][_y10].stalkedUnitCount = this->grid[gridX][_y10].stalkedUnitCount + 1;
-                    UnitTypeShort const unitType = DAT_UnitsState::instance.units[unitID].unitType;
-                    if (unitType == Map::Units::UT_ANTELOPESHDEER) {
-                        this->grid[gridX][_y10].deerCount = this->grid[gridX][_y10].deerCount + 1;
-                        if (DAT_TribesState::instance.tribes[DAT_UnitsState::instance.units[unitID].tribeID]
-                                .predatorNearby
-                            != 0) {
-                            this->grid[gridX][_y10].field_0x48 = this->grid[gridX][_y10].field_0x48 + 1;
-                        }
-                    } else if (unitType == Map::Units::UT_RABBIT) {
-                        this->grid[gridX][_y10].rabbitCount = this->grid[gridX][_y10].rabbitCount + 1;
-                    } else if (unitType == Map::Units::UT_CAMELSHBEAR) {
-                        this->grid[gridX][_y10].camelCount = this->grid[gridX][_y10].camelCount + 1;
-                    } else if (unitType == Map::Units::UT_LIONSHWOLF) {
-                        this->grid[gridX][_y10].lionCount = this->grid[gridX][_y10].lionCount + 1;
                     }
                 }
             }

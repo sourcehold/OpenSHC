@@ -49235,7 +49235,7 @@ SHC_3BB0A8C1_0x0052B9E8 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052B9F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052BA10 | 67.6% | Strength-reduced tileY*400 adds three stack slots
+SHC_3BB0A8C1_0x0052BA10 | 74.2% | Strength-reduced tileY*400 and *12 row offsets the original recomputes per tile
 
 SHC_3BB0A8C1_0x0052BB40 | 0.0% | Pending
 
