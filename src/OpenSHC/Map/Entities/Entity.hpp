@@ -93,21 +93,21 @@ namespace Map {
             short field_0xa8; // 0x000000A8 length: 2
             EntityTypeShort entityType2; // 0x000000AA length: 2
             int rng_1; // 0x000000AC length: 4
-            short unkMinusOne; // 0x000000B0 length: 2
+            short blendStrength; // 0x000000B0 length: 2
             short hasDoneEffectUnk; // 0x000000B2 length: 2
             short someTracker; // 0x000000B4 length: 2
             short fireParameter_0xb6; // 0x000000B6 length: 2
             short field_0xb8; // 0x000000B8 length: 2
             short clearanceStepsRemaining; // 0x000000BA length: 2
             short rng_2; // 0x000000BC length: 2
-            short field_0xbe; // 0x000000BE length: 2
-            short field_0xc0; // 0x000000C0 length: 2
+            short overlayGmID; // 0x000000BE length: 2
+            short overlayGmPictureIndex; // 0x000000C0 length: 2
             byte unused_0xc2[2]; // 0x000000C2 length: 2
             int displayValue; // 0x000000C4 length: 4
-            short field_0xc8; // 0x000000C8 length: 2
-            short field_0xca; // 0x000000CA length: 2
-            short field_0xcc; // 0x000000CC length: 2
-            short field_0xce; // 0x000000CE length: 2
+            short overlayOffsetX; // 0x000000C8 length: 2
+            short overlayOffsetY; // 0x000000CA length: 2
+            short displayValueOffsetX; // 0x000000CC length: 2
+            short displayValueOffsetY; // 0x000000CE length: 2
             short field_0xd0; // 0x000000D0 length: 2
             short unitID_healer; // 0x000000D2 length: 2
             int unitUID; // 0x000000D4 length: 4
