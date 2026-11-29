@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Globals/DAT_00ed3124.hpp"
 #include "OpenSHC/Globals/DAT_MissionDefinedData.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2DataArray.hpp"
+#include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
 #include "OpenSHC/Globals/INT_00eb9b60.hpp"
 #include "OpenSHC/Globals/INT_ARRAY_00eb96d8.hpp"
 #include "OpenSHC/Globals/INT_ARRAY_00ed27f0.hpp"
@@ -39,9 +39,9 @@ namespace Game {
                     int swaps = 0;
                     for (int i = 1; i < (int)INT_00eb9b60::instance; ++i) {
                         OpenSHC::IO::SkMasterDataEntry* const a
-                            = &DAT_SkMasters2DataArray::instance[INT_ARRAY_00eb96d8::instance[i - 1]];
+                            = &DAT_SkMasters2Data::instance.entries[INT_ARRAY_00eb96d8::instance[i - 1]];
                         OpenSHC::IO::SkMasterDataEntry* const b
-                            = &DAT_SkMasters2DataArray::instance[INT_ARRAY_00eb96d8::instance[i]];
+                            = &DAT_SkMasters2Data::instance.entries[INT_ARRAY_00eb96d8::instance[i]];
                         if (_stricmp(a->mapName, b->mapName) > 0) {
                             int const swap = INT_ARRAY_00eb96d8::instance[i];
                             INT_ARRAY_00eb96d8::instance[i] = INT_ARRAY_00eb96d8::instance[i - 1];

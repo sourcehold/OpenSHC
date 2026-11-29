@@ -5,8 +5,7 @@
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_SkMasterDataEntry.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2DataArray.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2Data_Count.hpp"
+#include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
 
 namespace OpenSHC {
 namespace Game {
@@ -19,7 +18,7 @@ namespace Game {
         if (!MACRO_CALL(Game::Skirmish_Func::StoreCurrentGameIntoTemporarySKMasterEntry)(score)) {
             return;
         }
-        int count = DAT_SkMasters2Data_Count::instance;
+        int count = DAT_SkMasters2Data::instance.count;
         int insertIndex = -1;
         if (count <= 0) {
             insertIndex = 0;
@@ -30,7 +29,7 @@ namespace Game {
         if (insertIndex != 0) {
             for (int i = 0; i < count; i++) {
                 if (DAT_SkMasterDataEntry::instance.skMasterScore
-                    > DAT_SkMasters2DataArray::instance[i].skMasterScore) {
+                    > DAT_SkMasters2Data::instance.entries[i].skMasterScore) {
                     insertIndex = i;
                     break;
                 }
@@ -41,12 +40,12 @@ namespace Game {
         }
         for (; count > insertIndex; count--) {
             if (count <= 249) {
-                DAT_SkMasters2DataArray::instance[count] = DAT_SkMasters2DataArray::instance[count - 1];
+                DAT_SkMasters2Data::instance.entries[count] = DAT_SkMasters2Data::instance.entries[count - 1];
             }
         }
-        DAT_SkMasters2DataArray::instance[insertIndex] = DAT_SkMasterDataEntry::instance;
-        if (DAT_SkMasters2Data_Count::instance < 250) {
-            DAT_SkMasters2Data_Count::instance = DAT_SkMasters2Data_Count::instance + 1;
+        DAT_SkMasters2Data::instance.entries[insertIndex] = DAT_SkMasterDataEntry::instance;
+        if (DAT_SkMasters2Data::instance.count < 250) {
+            DAT_SkMasters2Data::instance.count = DAT_SkMasters2Data::instance.count + 1;
         }
         MACRO_CALL(IO_Func::WriteSkMasters2)();
     }

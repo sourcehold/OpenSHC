@@ -3,8 +3,7 @@
 
 #include "OpenSHC/IO.func.hpp"
 
-#include "OpenSHC/Globals/DAT_SkMasters2DataArray.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2Data_Count.hpp"
+#include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
 
 namespace OpenSHC {
 namespace Game {
@@ -18,13 +17,12 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D5370
     void Skirmish::SkirmishLeaderboard_DeleteEntry(int index)
     {
-        if (index >= 0 && index < DAT_SkMasters2Data_Count::instance) {
+        if (index >= 0 && index < DAT_SkMasters2Data::instance.count) {
             // close the gap by moving every later entry up one
-            for (int i = index; i < DAT_SkMasters2Data_Count::instance - 1; i++) {
-                SkMasterDataEntry& entry = DAT_SkMasters2DataArray::instance[i];
-                entry = DAT_SkMasters2DataArray::instance[i + 1];
+            for (int i = index; i < DAT_SkMasters2Data::instance.count - 1; i++) {
+                DAT_SkMasters2Data::instance.entries[i] = DAT_SkMasters2Data::instance.entries[i + 1];
             }
-            DAT_SkMasters2Data_Count::instance = DAT_SkMasters2Data_Count::instance - 1;
+            DAT_SkMasters2Data::instance.count = DAT_SkMasters2Data::instance.count - 1;
             MACRO_CALL(IO_Func::WriteSkMasters2)();
         }
     }
