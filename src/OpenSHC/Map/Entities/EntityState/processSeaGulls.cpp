@@ -187,10 +187,10 @@ namespace Map {
             }
             if (axisCase == 4) {
                 if (this->seagullArray[seagullID].pathError > 0) {
-                    this->seagullArray[seagullID].y
-                        = this->seagullArray[seagullID].y + this->seagullArray[seagullID].pathStepY;
                     this->seagullArray[seagullID].x
                         = this->seagullArray[seagullID].pathStepX + this->seagullArray[seagullID].x;
+                    this->seagullArray[seagullID].y
+                        = this->seagullArray[seagullID].y + this->seagullArray[seagullID].pathStepY;
                     this->seagullArray[seagullID].pathError
                         = this->seagullArray[seagullID].pathErrorStepDiagonal + this->seagullArray[seagullID].pathError;
                     return;
