@@ -892,7 +892,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 break;
             DAT_GameCore::instance.viewportFocusBeforeKeepHotkey
                 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            goto LAB_004b3a17;
+            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
+                (short)_buildingX + 2, (int)((short)_buildingY + 2));
+            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+            break;
         case 'M':
             /*
               M
@@ -931,7 +937,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 break;
             DAT_GameCore::instance.viewportFocusBeforeMarketHotkey
                 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            goto LAB_004b3b12;
+            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
+                (short)_buildingX + 2, (int)((short)_buildingY + 2));
+            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+            break;
         case 'S':
             /*
               S
@@ -1003,7 +1015,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 break;
             DAT_GameCore::instance.viewportFocusBeforeBarracksHotkey
                 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            goto LAB_004b3b12;
+            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
+                (short)_buildingX + 2, (int)((short)_buildingY + 2));
+            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+            break;
         case 'I':
             /*
               I
@@ -1042,7 +1060,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 break;
             DAT_GameCore::instance.viewportFocusBeforeEngineersGuildHotkey
                 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            goto LAB_004b3a17;
+            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
+                (short)_buildingX + 2, (int)((short)_buildingY + 2));
+            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+            break;
         case 'L':
             /*
               L
@@ -1120,10 +1144,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (!_buildingID)
                 break;
             DAT_GameCore::instance.field_0x2364 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-        LAB_004b3a17:
             _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
             _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-            goto LAB_004b3a35;
+            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
+                (short)_buildingX + 2, (int)((short)_buildingY + 2));
+            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+            break;
         case 'N':
             /*
               N
@@ -1162,13 +1189,8 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 break;
             DAT_GameCore::instance.viewportFocusBeforeMercenaryHotkey
                 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-        LAB_004b3b12:
-            /*
-              b press
-             */
             _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
             _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-        LAB_004b3a35:
             MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
                 (short)_buildingX + 2, (int)((short)_buildingY + 2));
             MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
@@ -1212,7 +1234,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 break;
             DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey
                 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            goto LAB_004b3a17;
+            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
+                (short)_buildingX + 2, (int)((short)_buildingY + 2));
+            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+            break;
         case 'A':
             /*
               A
@@ -1253,7 +1281,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 break;
             DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey
                 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
-            goto LAB_004b3b12;
+            _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
+            _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
+            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate, DAT_ViewportRenderState::ptr)(
+                (short)_buildingX + 2, (int)((short)_buildingY + 2));
+            MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                AlphaAndButtonSurfaceObj::ptr)(_buildingID);
+            break;
         case 'X':
             /*
               X
@@ -1540,7 +1574,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (DAT_GameCore::instance.gameSpeedLevel > 90) {
                 DAT_GameCore::instance.gameSpeedLevel = 90;
             }
-        LAB_004b4768:
             MACRO_CALL(UI::DisplayElements_Func::ActivateGameSpeedAndResourceLackDisplayElementUnk)(
                 UI::Enums::DEID_GAME_SPEED_TEXT, 1, 5000);
             break;
@@ -1557,7 +1590,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (DAT_GameCore::instance.gameSpeedLevel < 20) {
                 DAT_GameCore::instance.gameSpeedLevel = 20;
             }
-            goto LAB_004b4768;
+            MACRO_CALL(UI::DisplayElements_Func::ActivateGameSpeedAndResourceLackDisplayElementUnk)(
+                UI::Enums::DEID_GAME_SPEED_TEXT, 1, 5000);
+            break;
         case VK_F3:
         case VK_F4:
         case VK_F5:
