@@ -1483,10 +1483,11 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             break;
                         }
                         if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_ENGINEERSGUILD) {
-                            if (wParam - '1' <= 1) {
+                            uint const engineersPoint = wParam - '1';
+                            if (engineersPoint <= 1) {
                                 MACRO_CALL(
                                     UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)((
-                                    Commands::MappersEnum)(Commands::M_MAPPER_PLACE_ASSEMBLY_POINTE1 + (wParam - '1')));
+                                    Commands::MappersEnum)(Commands::M_MAPPER_PLACE_ASSEMBLY_POINTE1 + engineersPoint));
                             }
                             break;
                         }
@@ -1798,13 +1799,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             /*
               basically we pressed a number on the keypad or above the letters
              */
-            if (!DAT_ModifierKeyState::instance.ctrl) {
-                _tile = DAT_GameState::instance.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6];
-                if (-1 < *(int*)&_tile) {
-                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile, DAT_ViewportRenderState::ptr)(
-                        *(int*)&_tile);
-                }
-            } else {
+            if (DAT_ModifierKeyState::instance.ctrl) {
                 _screenOffset = 8;
                 if (DAT_TileMapState::instance.mapOrientation) {
                     if (DAT_TileMapState::instance.mapOrientation == 6) {
@@ -1822,6 +1817,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                               + DAT_ViewportRenderState::instance.viewportState.mbr_0xb0 / 2)
                             * 401
                         + DAT_ViewportRenderState::instance.viewportState.mbr_0xac + _screenOffset);
+            } else {
+                _tile = DAT_GameState::instance.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6];
+                if (-1 < *(int*)&_tile) {
+                    MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile, DAT_ViewportRenderState::ptr)(
+                        *(int*)&_tile);
+                }
             }
             break;
         case VK_F10:
@@ -1829,7 +1830,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             /*
               F1-F10 without F2
              */
-            DAT_ModifierKeyState::instance.keyDownUnk = 1;
             if ((DAT_GameCore::instance.gameMode_2 == Game::GM_SKIRMISH_AND_MULTIPLAYER)
                 && (_tauntInGameMenuCheck
                     = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)(),
