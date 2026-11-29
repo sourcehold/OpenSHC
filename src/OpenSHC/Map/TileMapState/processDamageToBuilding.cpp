@@ -13,11 +13,14 @@
 #include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -62,7 +65,6 @@ namespace Map {
     {
         int replaced = 0;
         BOOLEnum volatile destroyed = FALSE;
-        // a negative player id is a request to spare that player's own team
         BOOLEnum spareOwnTeam = FALSE;
         if (playerID < 0) {
             playerID = -playerID;
@@ -108,7 +110,6 @@ namespace Map {
                         == OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
                     || DAT_BuildingsState::instance.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_GATEHOUSESMALL)) {
-                // a damaged gatehouse loses its drawbridges straight away
                 int bridge = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findParticularBuilding,
                     DAT_BuildingsState::ptr)(DAT_BuildingsState::instance.buildings[buildingID].owner,
                     DAT_BuildingsState::instance.buildings[buildingID].x,
@@ -182,7 +183,8 @@ namespace Map {
                 int owner = DAT_BuildingsState::instance.buildings[buildingID].owner;
                 int destroyedType = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
                 if (destroyedType != OpenSHC::Map::Buildings::BT_UNKNOWN3
-                    && (destroyedType <= 85 || destroyedType > 89)) {
+                    && (destroyedType <= OpenSHC::Map::Buildings::BT_UNKNOWN4
+                        || destroyedType > OpenSHC::Map::Buildings::BT_UNKNOWN6)) {
                     DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[playerID] += 1;
                     DAT_GameSynchronyState::instance.finalResults.finalBuildingsDestroyedWeighted[playerID]
                         += DAT_BuildingDefinedData::instance.BuildingDestroyedScoreWeight[destroyedType];
@@ -225,12 +227,12 @@ namespace Map {
                         == FALSE) {
                     MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
                     if (DAT_GameCore::instance.genieVoiceActive != FALSE) {
-                        // "Watch it crumble"
                         MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                            "Genie_36.wav");
+                            s_Genie_36_wav_005ab92c);
                     }
                 }
 
+                BOOLEnum destroyNormally = TRUE;
                 switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
                 case OpenSHC::Map::Buildings::BT_TOWER1: {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processDamageToUnitsOnBuilding,
@@ -241,13 +243,13 @@ namespace Map {
                     int towerY = DAT_BuildingsState::instance.buildings[buildingID].y;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
                         DAT_BuildingsState::ptr)(buildingID);
-                    // a destroyed tower leaves its ruin behind
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, this)(
                         towerOwner, towerX, towerY, OpenSHC::Commands::M_MAPPER_TOWER1_DESTROYED, 3, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = 1;
                     destroyed = TRUE;
+                    destroyNormally = FALSE;
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER2: {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processDamageToUnitsOnBuilding,
@@ -258,13 +260,13 @@ namespace Map {
                     int towerY = DAT_BuildingsState::instance.buildings[buildingID].y;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
                         DAT_BuildingsState::ptr)(buildingID);
-                    // a destroyed tower leaves its ruin behind
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, this)(
                         towerOwner, towerX, towerY, OpenSHC::Commands::M_MAPPER_TOWER2_DESTROYED, 4, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = 1;
                     destroyed = TRUE;
+                    destroyNormally = FALSE;
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER3: {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processDamageToUnitsOnBuilding,
@@ -275,13 +277,13 @@ namespace Map {
                     int towerY = DAT_BuildingsState::instance.buildings[buildingID].y;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
                         DAT_BuildingsState::ptr)(buildingID);
-                    // a destroyed tower leaves its ruin behind
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, this)(
                         towerOwner, towerX, towerY, OpenSHC::Commands::M_MAPPER_TOWER3_DESTROYED, 5, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = 1;
                     destroyed = TRUE;
+                    destroyNormally = FALSE;
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER4: {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processDamageToUnitsOnBuilding,
@@ -292,13 +294,13 @@ namespace Map {
                     int towerY = DAT_BuildingsState::instance.buildings[buildingID].y;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
                         DAT_BuildingsState::ptr)(buildingID);
-                    // a destroyed tower leaves its ruin behind
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, this)(
                         towerOwner, towerX, towerY, OpenSHC::Commands::M_MAPPER_TOWER4_DESTROYED, 6, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = 1;
                     destroyed = TRUE;
+                    destroyNormally = FALSE;
                 } break;
                 case OpenSHC::Map::Buildings::BT_TOWER5: {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processDamageToUnitsOnBuilding,
@@ -309,21 +311,20 @@ namespace Map {
                     int towerY = DAT_BuildingsState::instance.buildings[buildingID].y;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
                         DAT_BuildingsState::ptr)(buildingID);
-                    // a destroyed tower leaves its ruin behind
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, this)(
                         towerOwner, towerX, towerY, OpenSHC::Commands::M_MAPPER_TOWER5_DESTROYED, 6, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = 1;
                     destroyed = TRUE;
+                    destroyNormally = FALSE;
                 } break;
                 case OpenSHC::Map::Buildings::BT_OILSMELTER: {
-                    int oilAmount = DAT_BuildingsState::instance.buildings[buildingID].resources[7];
+                    int oilAmount = DAT_BuildingsState::instance.buildings[buildingID]
+                                        .resources[OpenSHC::Game::Resources::RT_PITCH];
                     if (oilAmount == 0) {
-                        // an empty smelter goes like any other building (the original shares that block)
-                        goto destroyNormally;
+                        break;
                     }
-                    // a smelter with oil in it goes up, and a full one throws burning oil about
                     int smelterX = DAT_BuildingsState::instance.buildings[buildingID].x;
                     int smelterOwner = DAT_BuildingsState::instance.buildings[buildingID].owner;
                     uint smelterTile = DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted;
@@ -345,6 +346,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         smelterX, smelterY, OpenSHC::DE::SHCDE::FX_IGNITE_PITCH);
                     destroyed = TRUE;
+                    destroyNormally = FALSE;
                 } break;
                 case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
                 case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL: {
@@ -393,9 +395,9 @@ namespace Map {
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         gateX, gateY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     destroyed = TRUE;
+                    destroyNormally = FALSE;
                 } break;
                 case OpenSHC::Map::Buildings::BT_TUNNEL: {
-                    // the tunneller inside is buried where he stands, then the tunnel goes like any other building
                     int tunneller = DAT_BuildingsState::instance.buildings[buildingID].unitRefID;
                     if (DAT_UnitsState::instance.units[tunneller].state.generic
                         != (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)) {
@@ -407,9 +409,25 @@ namespace Map {
                     DAT_UnitsState::instance.units[tunneller].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
                     DAT_UnitsState::instance.units[tunneller].disappearFadeAlphaCountdown = 32;
                     DAT_UnitsState::instance.units[tunneller].updateTickTracker = 32;
+                } break;
+                case OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED: {
+                    int rider = DAT_BuildingsState::instance.buildings[buildingID].unitRefID;
+                    if (rider != 0
+                        && DAT_BuildingsState::instance.buildings[buildingID].unitRefUID
+                            == DAT_UnitsState::instance.units[rider].uid) {
+                        DAT_UnitsState::instance.units[rider].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
+                        DAT_UnitsState::instance.units[rider].disappearFadeAlphaCountdown = 0;
+                        DAT_UnitsState::instance.units[rider].updateTickTracker = 0;
+                        DAT_UnitsState::instance.units[rider].workplaceBuildingID_1 = 0;
+                    }
+                    DAT_BuildingsState::instance.buildings[buildingID].noRubble = 0;
+                    MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
+                        DAT_BuildingsState::ptr)(buildingID);
+                    destroyed = TRUE;
+                    destroyNormally = FALSE;
+                } break;
                 }
-                default:
-                destroyNormally: {
+                if (destroyNormally != FALSE) {
                     int rubbleType = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
                     int rubbleOwner = DAT_BuildingsState::instance.buildings[buildingID].owner;
                     this->showNoRubbleWhenDestroyingBuilding
@@ -427,38 +445,19 @@ namespace Map {
                         && DAT_GameCore::instance.genieVoiceActive != FALSE) {
                         if (rubbleType == OpenSHC::Map::Buildings::BT_GRANARY
                             || rubbleType == OpenSHC::Map::Buildings::BT_ARMORY) {
-                            // "Excellent"
                             MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                "Genie_23.wav");
+                                s_Genie_23_wav_005ab91c);
                         }
                         if (rubbleType == OpenSHC::Map::Buildings::BT_MERCENARYPOST
                             || rubbleType == OpenSHC::Map::Buildings::BT_BARRACKS) {
-                            // "Bravo"
                             MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                "Genie_24.wav");
+                                s_Genie_24_wav_005ab90c);
                         }
                     }
                     destroyed = TRUE;
-                } break;
-                case OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED: {
-                    int rider = DAT_BuildingsState::instance.buildings[buildingID].unitRefID;
-                    if (rider != 0
-                        && DAT_BuildingsState::instance.buildings[buildingID].unitRefUID
-                            == DAT_UnitsState::instance.units[rider].uid) {
-                        DAT_UnitsState::instance.units[rider].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
-                        DAT_UnitsState::instance.units[rider].disappearFadeAlphaCountdown = 0;
-                        DAT_UnitsState::instance.units[rider].updateTickTracker = 0;
-                        DAT_UnitsState::instance.units[rider].workplaceBuildingID_1 = 0;
-                    }
-                    DAT_BuildingsState::instance.buildings[buildingID].noRubble = 0;
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
-                        DAT_BuildingsState::ptr)(buildingID);
-                    destroyed = TRUE;
-                } break;
                 }
             } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
                 == OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED) {
-                // a siege tower's rider takes the damage with it
                 int rider = DAT_BuildingsState::instance.buildings[buildingID].unitRefID;
                 if (rider != 0
                     && DAT_BuildingsState::instance.buildings[buildingID].unitRefUID
@@ -476,7 +475,7 @@ namespace Map {
                 if ((logic & L_STOCKPILEUnk) != 0) {
                     return FALSE;
                 }
-                int wallOwner = (this->WallOwnerLayer[tile] & 7) + 1;
+                int wallOwner = (this->WallOwnerLayer[tile] & OpenSHC::Map::LogicHelpers::WO_OWNER_MASK) + 1;
                 if (spareOwnTeam != FALSE
                     && DAT_GameState::instance.mapAndTime.playerTeams[playerID]
                         == DAT_GameState::instance.mapAndTime.playerTeams[wallOwner]) {
@@ -491,12 +490,11 @@ namespace Map {
                         DAT_UnitsState::instance.units[unitID].friendlyFireCounterUnk = 0;
                     }
                 }
-                // a wall standing alone takes half again the damage, a well connected one half
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::countLogicPropertyInSurroundingTiles, this)(
                     tile, yPosition, L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE);
-                if ((int)this->DAT_CardinalTilesAroundTile <= 1) {
+                if (this->DAT_CardinalTilesAroundTile <= 1) {
                     damageUnk += damageUnk / 2;
-                } else if ((int)this->DAT_CardinalTilesAroundTile > 2) {
+                } else if (this->DAT_CardinalTilesAroundTile > 2) {
                     damageUnk /= 2;
                 }
                 if (suppressDamage != 0) {
@@ -534,7 +532,10 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
             DAT_PathFindingState::ptr)(7, xPosition, yPosition);
         BOOLEnum const result = destroyed;
-        return replaced != 0 ? FALSE : result;
+        if (replaced != 0) {
+            return FALSE;
+        }
+        return result;
     }
 
 }

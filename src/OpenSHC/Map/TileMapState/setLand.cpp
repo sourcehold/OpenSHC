@@ -36,14 +36,14 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::MD_SEA_EDGES;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00502390
-    void TileMapState::setLand(int tile, uint y, uint brushType)
+    void TileMapState::setLand(int tile, int y, uint brushType)
     {
         int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brushType];
         int const baseTile = tile;
-        uint const baseY = y;
+        int const baseY = y;
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, baseY);
+                TRUE, index, &tile, &y, baseTile, baseY);
             int const brushTile = *(int volatile*)&tile;
             if ((this->LogicLayer[brushTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;

@@ -4,6 +4,7 @@
 #include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -22,10 +23,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00508A00
     void TileMapState::renderPreviewMapperWithBrush(uint x, uint y, MappersEnum mapper)
     {
-        if (x > 399 || y > 399) {
+        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
 
@@ -42,7 +43,6 @@ namespace Map {
             return;
         }
 
-        // every mapper draws its own preview colour
         ushort gfx;
         switch (mapper) {
         case OpenSHC::Commands::M_MAPPER_SEA:
@@ -92,7 +92,6 @@ namespace Map {
         case OpenSHC::Commands::M_MAPPER_CAMEL:
         case OpenSHC::Commands::M_MAPPER_CROW_SEAGULL:
         case OpenSHC::Commands::M_MAPPER_SEAGULL:
-            // a single organism is placed on one tile, whatever the brush size
             brushSize = 1;
         case OpenSHC::Commands::M_MAPPER_RAISE:
         case OpenSHC::Commands::M_MAPPER_LOWER:
@@ -116,7 +115,6 @@ namespace Map {
         case OpenSHC::Commands::M_MAPPER_DUGMOAT:
         case OpenSHC::Commands::M_MAPPER_MOAT:
         case OpenSHC::Commands::M_MAPPER_ANTIMOAT:
-            // a moat may not be dug too near an enemy, a signpost, or an opponent's buildings
             if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
                 && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT) {
                 int enemyRange;
@@ -152,25 +150,23 @@ namespace Map {
             }
         }
 
-        // the brush walk reuses x as the tile it writes back
         *(int volatile*)&x = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
         {
-            uint brushY;
+            int brushY;
             if (mapper != OpenSHC::Commands::M_MAPPER_DUGMOAT && mapper != OpenSHC::Commands::M_MAPPER_UNDUGMOAT
                 && mapper != OpenSHC::Commands::M_MAPPER_MOAT && mapper != OpenSHC::Commands::M_MAPPER_ANTIMOAT) {
                 brushY = y;
                 for (int index = 0; index < brushSize; index++) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                        1, index, (int*)&x, (int*)&brushY, baseTile, y);
+                        TRUE, index, (int*)&x, &brushY, baseTile, y);
                     this->ConstructionGFXLayer[x] = gfx;
                 }
             } else {
-                // a moat preview always covers the nine tiles around the cursor
                 int index = 0;
                 brushY = y;
                 for (; index < 9; index++) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                        0, index, (int*)&x, (int*)&brushY, baseTile, y);
+                        FALSE, index, (int*)&x, &brushY, baseTile, y);
                     this->ConstructionGFXLayer[x] = gfx;
                 }
             }

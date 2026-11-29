@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/LandscapeState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -27,17 +28,16 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_UNNAMED_0x40;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB4D0
-    void TileMapState::placeRock(uint x, uint y, uint kind)
+    void TileMapState::placeRock(uint x, uint y, int kind)
     {
         int size = 1;
         int rockType = 0;
-        if (x > 399 || y > 399) {
+        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
-        // every rock kind has its own footprint size and rock type
         short const rockKind = *(short volatile*)&kind;
         if (rockKind == 0) {
             rockType = 1;
@@ -85,7 +85,6 @@ namespace Map {
             size = 4;
         }
 
-        // the original reuses the kind parameter to hold the lowest height under the footprint
         kind = 1000;
         int highest = 0;
         int index = 0;
@@ -105,16 +104,15 @@ namespace Map {
             if (this->HeightLayer[tile] > highest) {
                 highest = this->HeightLayer[tile];
             }
-            if (this->HeightLayer[tile] < (int)kind) {
+            if (this->HeightLayer[tile] < kind) {
                 kind = this->HeightLayer[tile];
             }
             index++;
         } while (index < this->constructionTileCount);
 
-        int const height = (int)(highest - *(uint volatile*)&kind) / 2 + kind;
+        int const height = (highest - *(int volatile*)&kind) / 2 + kind;
         int const rockID = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::createRock, DAT_LandscapeState::ptr)(
             x, y, rockType, size, this->rockOrientation);
-        // ... and again for the organism id the rock is stamped with
         kind = rockID + 2000;
         index = 0;
         do {

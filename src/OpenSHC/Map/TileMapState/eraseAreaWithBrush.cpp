@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -24,32 +25,31 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00508EC0
-    void TileMapState::eraseAreaWithBrush(uint x, uint y, uint brush)
+    void TileMapState::eraseAreaWithBrush(uint x, int y, uint brush)
     {
-        if (x > 399 || y > 399) {
+        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y < 0 || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
 
         int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
         int const baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-        uint const savedY = y;
+        int const savedY = y;
         int tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
 
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, savedY);
+                TRUE, index, &tile, &y, baseTile, savedY);
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 break;
             }
             int const organism = this->OrganismLayer[tile];
             if (organism != 0) {
-                // tree ids come first, rock ids are biased by 2000
-                if (organism >= 2000) {
+                if (organism >= countof(DAT_LandscapeState::instance.trees)) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeRock, DAT_LandscapeState::ptr)(
-                        organism - 2000);
+                        organism - countof(DAT_LandscapeState::instance.trees));
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
                         DAT_PathFindingState::ptr)(8, x, y);
                 } else {
@@ -65,7 +65,7 @@ namespace Map {
         y = savedY;
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, savedY);
+                TRUE, index, &tile, &y, baseTile, savedY);
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 break;
             }
@@ -80,7 +80,6 @@ namespace Map {
                 if (targetID == -1) {
                     continue;
                 }
-                // razing a keep takes the stockpile with it, and the other way round
                 int const owner = DAT_BuildingsState::instance.buildings[targetID].owner;
                 if (targetID
                         == DAT_GameState::instance.playerDataArray[owner]
@@ -120,7 +119,7 @@ namespace Map {
         y = savedY;
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, (int*)&y, baseTile, savedY);
+                TRUE, index, &tile, &y, baseTile, savedY);
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 return;
             }
