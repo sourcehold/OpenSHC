@@ -757,7 +757,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                                 == UI::Enums::MVT_UNUSED_CHOOSE_AVAILABLE_KEEPS) {
                                 MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
                                     DAT_MenuModalComposition1::ptr)(UI::Enums::MMT_NONE, FALSE);
-                            LAB_004b3756:
                                 MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
                                     UI::Enums::MVT_NEW_MAP_MAPSIZE, 0);
                                 LVar1 = 0;
@@ -799,8 +798,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                                     return LVar1;
                                 }
                                 if (DAT_GameCore::instance.currentMenuViewType
-                                    == UI::Enums::MVT_UNUSED_CHOOSE_GAME_TYPE)
-                                    goto LAB_004b3756;
+                                    == UI::Enums::MVT_UNUSED_CHOOSE_GAME_TYPE) {
+                                    MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                                        UI::Enums::MVT_NEW_MAP_MAPSIZE, 0);
+                                    LVar1 = 0;
+                                    return LVar1;
+                                }
                                 if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_MAIN_MENU) {
                                     MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText,
                                         DAT_MenuTextInputState::ptr)(UI::Enums::MMT_MAIN_MENU_OPTIONS);
@@ -1928,7 +1931,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         break;
     case WM_RBUTTONUP:
         _clickType = Input::Mouse::MCI_RIGHTUP;
-    LAB_004b4d15:
         MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
             (short)lParam, (short)((uint)lParam >> 0x10), _clickType);
         break;
@@ -1938,14 +1940,18 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         break;
     case WM_LBUTTONUP:
         _clickType = Input::Mouse::MCI_LEFTUP;
-        goto LAB_004b4d15;
+        MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
+            (short)lParam, (short)((uint)lParam >> 0x10), _clickType);
+        break;
     case WM_LBUTTONDOWN:
         MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
             (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_LEFTDOWN);
         break;
     case WM_MBUTTONUP:
         _clickType = Input::Mouse::MCI_MIDUP;
-        goto LAB_004b4d15;
+        MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
+            (short)lParam, (short)((uint)lParam >> 0x10), _clickType);
+        break;
     case WM_MBUTTONDOWN:
         MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
             (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_MIDDOWN);
