@@ -19,7 +19,7 @@ namespace Map {
             int minDistance = 100000;
             int bestIndex = -1;
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].moat2; ++i) {
-                if (DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].moatValuesArray[i].buildingID >= 5999
+                if (DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].moatValuesArray[i].score >= 5999
                     || DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].moatValuesArray[i].unitID != 0) {
                     continue;
                 }
@@ -33,7 +33,7 @@ namespace Map {
                     DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[unitID].x,
                     DAT_UnitsState::instance.units[unitID].y, fromXPosition, fromYPosition);
                 int const distance = DAT_DirectionAlgorithmState::instance.distanceHigh
-                    + DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].moatValuesArray[i].buildingID * 8;
+                    + DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].moatValuesArray[i].score * 8;
                 DAT_DirectionAlgorithmState::instance.distanceHigh = distance;
                 if (distance < minDistance) {
                     minDistance = distance;

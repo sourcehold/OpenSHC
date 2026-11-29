@@ -12,7 +12,7 @@ namespace Map {
         {
             for (int i = 1; i < 9; i++) {
                 if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] == -1) {
-                    DAT_GameState::instance.playerDataArray[i].aiControlStatusRelated = 100000;
+                    DAT_GameState::instance.playerDataArray[i].aiHoldBackTicks = 100000;
                 }
             }
         }
