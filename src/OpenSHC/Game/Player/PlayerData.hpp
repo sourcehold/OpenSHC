@@ -14,6 +14,7 @@
 #include "OpenSHC/AI/AITypeInt.hpp"
 #include "OpenSHC/Coordinates/XYPairShort.hpp"
 #include "OpenSHC/Game/Player/BuildingEntryInfo.hpp"
+#include "OpenSHC/Game/Player/Enums/StorageMarketFailStateEnumInt.hpp"
 #include "OpenSHC/Game/Player/UnknownPlayerDataStructure.hpp"
 #include "OpenSHC/Game/Resources/ResourceTypeInt.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -28,6 +29,7 @@ namespace Game {
         using OpenSHC::AI::AITypeInt;
         using OpenSHC::Coordinates::XYPairShort;
         using OpenSHC::Game::Player::BuildingEntryInfo;
+        using OpenSHC::Game::Player::Enums::StorageMarketFailStateEnumInt;
         using OpenSHC::Game::Player::UnknownPlayerDataStructure;
         using OpenSHC::Game::Resources::ResourceTypeInt;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
@@ -46,7 +48,7 @@ namespace Game {
             int taxesSetting2; // 0x00000020 length: 4
             int rationsSetting2; // 0x00000024 length: 4
             ResourceTypeInt marketSelectedResourceType; // 0x00000028 length: 4
-            int storageMarketFailState; // 0x0000002C length: 4
+            StorageMarketFailStateEnumInt storageMarketFailState; // 0x0000002C length: 4
             int timeStorageMarketFailState; // 0x00000030 length: 4
             int someCount47; // 0x00000034 length: 4
             int someCount45; // 0x00000038 length: 4
