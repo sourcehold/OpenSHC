@@ -340,17 +340,16 @@ namespace Map {
                                         pBVar13 = pBVar13 + 0x196;
                                     } while (iVar18 < DAT_BuildingsState::instance.maxBuildingsCount);
                                 }
-                                pcVar27 = "general_message3.wav";
-                                pcVar25 = "ap_civil12.bik";
                                 /*
                                   "there are no wells in the castle my liege. should a fire break out, we are   int
                                   great danger."   added by script: "There are no wells in the castle my Liege.
                                   Should a fire   break out we would be in great danger."
                                  */
-                                pcVar10 = MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0x12);
-                                MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                    DAT_VideoBikQueue::ptr)(pcVar10, pcVar25, pcVar27);
+                                MACRO_CALL_MEMBER(
+                                    Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
+                                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                        DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0x12),
+                                    "ap_civil12.bik", "general_message3.wav");
                             }
                         }
                     LAB_004c3637:
@@ -1190,17 +1189,16 @@ namespace Map {
                                                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                                                     .tileEntry])),
                                             Map::Units::UT_FIREEATER);
-                                        pcVar25 = "Random_Events1.wav";
-                                        pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent1VideoName;
                                         /*
                                           "a travelling fair has come to town my lord"   added by script: "A
                                           ‘Travelling Fair’ has come to town, my Lord."
                                          */
-                                        pcVar10
-                                            = MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 1);
                                         MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                            DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                            DAT_VideoBikQueue::ptr)(
+                                            MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 1),
+                                            DAT_MissionAestheticsDefinedData::instance.RandomEvent1VideoName,
+                                            "Random_Events1.wav");
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
                                             || (bVar5 = this->scenarioEvents[_eventIndex].data.scenario.repeatMonths,
@@ -1308,16 +1306,15 @@ namespace Map {
                                                               spawnPoisonCloudsAtRandomStorageOrArmyBuilding,
                                             DAT_GameState::ptr)(
                                             iVar18, this->scenarioEvents[_eventIndex].data.scenario.actionData);
-                                        pcVar25 = "Random_Events2.wav";
-                                        pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent2VideoName;
                                         /*
                                           added by script: "Plague has descended on our castle your lordship."
                                          */
-                                        pcVar10
-                                            = MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 2);
                                         MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                            DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                            DAT_VideoBikQueue::ptr)(
+                                            MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 2),
+                                            DAT_MissionAestheticsDefinedData::instance.RandomEvent2VideoName,
+                                            "Random_Events2.wav");
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
                                             || (bVar5 = this->scenarioEvents[_eventIndex].data.scenario.repeatMonths,
@@ -1355,16 +1352,15 @@ namespace Map {
                                                 Map::Buildings::BuildingsState_Func::harmWheatFarmsOfPlayer,
                                                 DAT_BuildingsState::ptr)(
                                                 DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                                            pcVar25 = "Random_Events3.wav";
-                                            pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent3VideoName;
                                             /*
                                               added by script: "A pestilence is devastating our wheat crops, Sire."
                                              */
-                                            pcVar10 = MACRO_CALL_MEMBER(
-                                                Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 3);
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                                DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 3),
+                                                DAT_MissionAestheticsDefinedData::instance.RandomEvent3VideoName,
+                                                "Random_Events3.wav");
                                         }
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
@@ -1402,17 +1398,16 @@ namespace Map {
                                             MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::harmHopFarmsOfPlayer,
                                                 DAT_BuildingsState::ptr)(
                                                 DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                                            pcVar25 = "Random_Events4.wav";
-                                            pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent4VideoName;
                                             /*
                                               added by script: "Our hops plants are overrun with hop weevil, the
                                               crop is ruined, My Liege."
                                              */
-                                            pcVar10 = MACRO_CALL_MEMBER(
-                                                Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 4);
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                                DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 4),
+                                                DAT_MissionAestheticsDefinedData::instance.RandomEvent4VideoName,
+                                                "Random_Events4.wav");
                                         }
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
@@ -1451,17 +1446,15 @@ namespace Map {
                                                 Map::Buildings::BuildingsState_Func::harmAppleFarmTreesOfPlayer,
                                                 DAT_BuildingsState::ptr)(
                                                 DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                                            pcVar27 = "Random_Events5.wav";
-                                            pcVar25 = "";
                                             /*
                                               added by script: "Our apple orchards are barren, my lord.  The people
                                               suspect   witchcraft."
                                              */
-                                            pcVar10 = MACRO_CALL_MEMBER(
-                                                Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 5);
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                                DAT_VideoBikQueue::ptr)(pcVar10, pcVar25, pcVar27);
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 5),
+                                                "", "Random_Events5.wav");
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
                                                 DAT_VideoBikQueue::ptr)("",
                                                 (char*)((int)(DAT_MissionAestheticsDefinedData::instance
@@ -1497,17 +1490,16 @@ namespace Map {
                                     case 0xf:
                                         MACRO_CALL_MEMBER(Map::LandscapeState_Func::ageFourFifthsOfGrowingTrees,
                                             DAT_LandscapeState::ptr)();
-                                        pcVar25 = "Random_Events6.wav";
-                                        pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent6VideoName;
                                         /*
                                           added by script: "Sire, woodcutters report that the recent drought has
                                           killed off many trees."
                                          */
-                                        pcVar10
-                                            = MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 6);
                                         MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                            DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                            DAT_VideoBikQueue::ptr)(
+                                            MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 6),
+                                            DAT_MissionAestheticsDefinedData::instance.RandomEvent6VideoName,
+                                            "Random_Events6.wav");
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
                                             || (bVar5 = this->scenarioEvents[_eventIndex].data.scenario.repeatMonths,
@@ -1558,17 +1550,16 @@ namespace Map {
                                             MACRO_CALL_MEMBER(UI::MinimapViewState_Func::setSpawnMoment,
                                                 DAT_MinimapViewState::ptr)(DAT_TribesState::instance.unknownX_01,
                                                 DAT_TribesState::instance.unknownY_01);
-                                            pcVar25 = "Random_Events7.wav";
-                                            pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent7VideoName;
                                             /*
                                               added by script: "Rabbits are breeding at an alarming rate Liege.  Our
                                               crops   are threatened."
                                              */
-                                            pcVar10 = MACRO_CALL_MEMBER(
-                                                Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 7);
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                                DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 7),
+                                                DAT_MissionAestheticsDefinedData::instance.RandomEvent7VideoName,
+                                                "Random_Events7.wav");
                                         }
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
@@ -1639,17 +1630,15 @@ namespace Map {
                                                 } while (iVar18
                                                     < this->scenarioEvents[_eventIndex].data.scenario.actionData);
                                             }
-                                            pcVar27 = "";
-                                            pcVar25 = "";
                                             /*
                                               added by script: "I have alarming reports that lions are abroad in the
                                               land.   People are scared my Lord."
                                              */
-                                            pcVar10 = MACRO_CALL_MEMBER(
-                                                Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 8);
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                                DAT_VideoBikQueue::ptr)(pcVar10, pcVar25, pcVar27);
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 8),
+                                                "", "");
                                         }
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
@@ -1724,16 +1713,15 @@ namespace Map {
                                                         = Map::Units::ULS_NORMAL;
                                                 } while (iVar18 < sVar7);
                                             }
-                                            pcVar25 = "Random_Events9.wav";
-                                            pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent9VideoName;
                                             /*
                                               added by script: "Bandits are operating near the castle Lordship."
                                              */
-                                            pcVar10 = MACRO_CALL_MEMBER(
-                                                Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 9);
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                                DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 9),
+                                                DAT_MissionAestheticsDefinedData::instance.RandomEvent9VideoName,
+                                                "Random_Events9.wav");
                                         }
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
@@ -1775,17 +1763,15 @@ namespace Map {
                                                 Map::Buildings::BuildingsState_Func::setDairyFarmCheeseCounter,
                                                 DAT_BuildingsState::ptr)(
                                                 DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                                            pcVar27 = "Random_Events10.wav";
-                                            pcVar25 = "";
                                             /*
                                               added by script: "Our cows have been struck down by a strange malady,
                                               my lord."
                                              */
-                                            pcVar10 = MACRO_CALL_MEMBER(
-                                                Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 10);
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                                DAT_VideoBikQueue::ptr)(pcVar10, pcVar25, pcVar27);
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 10),
+                                                "", "Random_Events10.wav");
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
                                                 DAT_VideoBikQueue::ptr)("",
                                                 (char*)((int)(DAT_MissionAestheticsDefinedData::instance
@@ -1922,17 +1908,16 @@ namespace Map {
                                                     DAT_TribesState::ptr)(
                                                     tribeID, uVar19, y1, 0, 0, Map::Units::Instructions::UMSE_0);
                                             }
-                                            pcVar25 = "Random_Events11.wav";
-                                            pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent11VideoName;
                                             /*
                                               added by script: "Some outlaws from the woods have returned to our
                                               cause, my   lord."
                                              */
-                                            pcVar10 = MACRO_CALL_MEMBER(
-                                                Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0xb);
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                                DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0xb),
+                                                DAT_MissionAestheticsDefinedData::instance.RandomEvent11VideoName,
+                                                "Random_Events11.wav");
                                         }
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
@@ -1968,16 +1953,15 @@ namespace Map {
                                         if (10000 < DAT_GameState::instance.playerDataArray[iVar18].popularity) {
                                             DAT_GameState::instance.playerDataArray[iVar18].popularity = 10000;
                                         }
-                                        pcVar25 = "Random_Events12.wav";
-                                        pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent12VideoName;
                                         /*
                                           added by script: "The people rejoice at your forthcoming marriage, Sire."
                                          */
-                                        pcVar10
-                                            = MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0xc);
                                         MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                            DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                            DAT_VideoBikQueue::ptr)(
+                                            MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0xc),
+                                            DAT_MissionAestheticsDefinedData::instance.RandomEvent12VideoName,
+                                            "Random_Events12.wav");
                                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk,
                                             DAT_SFXState::ptr)(Audio::SFX::SEID_CHAPEL_BELL);
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -1990,17 +1974,16 @@ namespace Map {
                                         if (10000 < DAT_GameState::instance.playerDataArray[iVar18].popularity) {
                                             DAT_GameState::instance.playerDataArray[iVar18].popularity = 10000;
                                         }
-                                        pcVar25 = "Random_Events13.wav";
-                                        pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent13VideoName;
                                         /*
                                           added by script: "A Jester has arrived at the castle Liege.  I have taken
                                           the liberty of offering him employment."
                                          */
-                                        pcVar10
-                                            = MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0xd);
                                         MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                            DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                            DAT_VideoBikQueue::ptr)(
+                                            MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0xd),
+                                            DAT_MissionAestheticsDefinedData::instance.RandomEvent13VideoName,
+                                            "Random_Events13.wav");
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0x17:
@@ -2180,31 +2163,27 @@ namespace Map {
                                             DAT_BuildingsState::ptr)(
                                             DAT_GameSynchronyState::instance.currentPlayerSlotID,
                                             Map::Buildings::BT_WELL);
-                                        if (!iVar18) {
-                                            iVar18 = MACRO_CALL_MEMBER(
-                                                Map::Buildings::BuildingsState_Func::findFirstBuildingOfType,
-                                                DAT_BuildingsState::ptr)(
-                                                DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                                                Map::Buildings::BT_WATERPOT);
-                                            if (!iVar18) {
-                                                iVar18 = 0x11;
-                                            } else {
-                                                iVar18 = 0xf;
-                                            }
-                                        } else {
+                                        if (iVar18) {
                                             iVar18 = 0xf;
+                                        } else if (MACRO_CALL_MEMBER(
+                                                       Map::Buildings::BuildingsState_Func::findFirstBuildingOfType,
+                                                       DAT_BuildingsState::ptr)(
+                                                       DAT_GameSynchronyState::instance.currentPlayerSlotID,
+                                                       Map::Buildings::BT_WATERPOT)) {
+                                            iVar18 = 0xf;
+                                        } else {
+                                            iVar18 = 0x11;
                                         }
-                                        pcVar25 = "general_warning16.wav";
-                                        pcVar26 = DAT_MissionAestheticsDefinedData::instance.RandomEvent15VideoName;
                                         /*
                                           added by script: "There is fire in the castle and we have not built any
                                           wells my Liege!"
                                          */
-                                        pcVar10
-                                            = MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, iVar18);
                                         MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                            DAT_VideoBikQueue::ptr)(pcVar10, pcVar26, pcVar25);
+                                            DAT_VideoBikQueue::ptr)(
+                                            MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, iVar18),
+                                            DAT_MissionAestheticsDefinedData::instance.RandomEvent15VideoName,
+                                            "general_warning16.wav");
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
                                             || (bVar5 = this->scenarioEvents[_eventIndex].data.scenario.repeatMonths,
