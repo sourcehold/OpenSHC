@@ -27,16 +27,17 @@ namespace Map {
         this->missionScore = 0xffffffff;
         this->objectiveGoodsCount = 0;
         for (int i = 0; i < this->eventsCount; i++) {
-            InGameEventUnionVersion const& event = this->scenarioEvents[i];
             // a goal with a time limit sets the deadline
-            if (event.header.tl_type == 3
-                && (event.data.scenario.ScenarioEventType == 1 || event.data.scenario.ScenarioEventType == 0x1b)
-                && event.data.scenario.conditions[0].enabled) {
-                deadlineMonth = event.header.month;
-                deadlineYear = event.header.year;
+            if (this->scenarioEvents[i].header.tl_type == 3
+                && (this->scenarioEvents[i].data.scenario.ScenarioEventType == 1
+                    || this->scenarioEvents[i].data.scenario.ScenarioEventType == 0x1b)
+                && this->scenarioEvents[i].data.scenario.conditions[0].enabled) {
+                deadlineMonth = this->scenarioEvents[i].header.month;
+                deadlineYear = this->scenarioEvents[i].header.year;
             }
-            if (event.header.tl_type != 3
-                || (event.data.scenario.ScenarioEventType != 0 && event.data.scenario.ScenarioEventType != 0x1a)) {
+            if (this->scenarioEvents[i].header.tl_type != 3
+                || (this->scenarioEvents[i].data.scenario.ScenarioEventType != 0
+                    && this->scenarioEvents[i].data.scenario.ScenarioEventType != 0x1a)) {
                 continue;
             }
             // only the last win condition counts
@@ -52,14 +53,15 @@ namespace Map {
             if (superseded) {
                 continue;
             }
-            if (event.data.scenario.conditions[6].enabled) {
-                this->objectiveGoodsType[this->objectiveGoodsCount] = event.data.scenario.conditions[6].subType;
+            if (this->scenarioEvents[i].data.scenario.conditions[6].enabled) {
+                this->objectiveGoodsType[this->objectiveGoodsCount]
+                    = this->scenarioEvents[i].data.scenario.conditions[6].subType;
                 int const index = this->objectiveGoodsCount;
                 this->objectiveGoodsSurplus[index]
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                           .currentResources[this->objectiveGoodsType[index]]
                     - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        event.data.scenario.conditions[6].value);
+                        this->scenarioEvents[i].data.scenario.conditions[6].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
                 case 2:
                 case 10:
@@ -93,14 +95,15 @@ namespace Map {
                     this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
                 }
             }
-            if (event.data.scenario.conditions[17].enabled) {
-                this->objectiveGoodsType[this->objectiveGoodsCount] = event.data.scenario.conditions[17].subType;
+            if (this->scenarioEvents[i].data.scenario.conditions[17].enabled) {
+                this->objectiveGoodsType[this->objectiveGoodsCount]
+                    = this->scenarioEvents[i].data.scenario.conditions[17].subType;
                 int const index = this->objectiveGoodsCount;
                 this->objectiveGoodsSurplus[index]
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                           .currentResources[this->objectiveGoodsType[index]]
                     - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        event.data.scenario.conditions[17].value);
+                        this->scenarioEvents[i].data.scenario.conditions[17].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
                 case 2:
                 case 10:
@@ -134,14 +137,15 @@ namespace Map {
                     this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
                 }
             }
-            if (event.data.scenario.conditions[5].enabled) {
-                this->objectiveGoodsType[this->objectiveGoodsCount] = event.data.scenario.conditions[5].subType;
+            if (this->scenarioEvents[i].data.scenario.conditions[5].enabled) {
+                this->objectiveGoodsType[this->objectiveGoodsCount]
+                    = this->scenarioEvents[i].data.scenario.conditions[5].subType;
                 int const index = this->objectiveGoodsCount;
                 this->objectiveGoodsSurplus[index]
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                           .currentResources[this->objectiveGoodsType[index]]
                     - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        event.data.scenario.conditions[5].value);
+                        this->scenarioEvents[i].data.scenario.conditions[5].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
                 case 2:
                 case 10:
@@ -175,14 +179,15 @@ namespace Map {
                     this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
                 }
             }
-            if (event.data.scenario.conditions[7].enabled) {
-                this->objectiveGoodsType[this->objectiveGoodsCount] = event.data.scenario.conditions[7].subType;
+            if (this->scenarioEvents[i].data.scenario.conditions[7].enabled) {
+                this->objectiveGoodsType[this->objectiveGoodsCount]
+                    = this->scenarioEvents[i].data.scenario.conditions[7].subType;
                 int const index = this->objectiveGoodsCount;
                 this->objectiveGoodsSurplus[index]
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                           .currentResources[this->objectiveGoodsType[index]]
                     - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        event.data.scenario.conditions[7].value);
+                        this->scenarioEvents[i].data.scenario.conditions[7].value);
                 switch (this->objectiveGoodsType[this->objectiveGoodsCount]) {
                 case 2:
                 case 10:
@@ -216,26 +221,26 @@ namespace Map {
                     this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
                 }
             }
-            if (event.data.scenario.conditions[4].enabled) {
+            if (this->scenarioEvents[i].data.scenario.conditions[4].enabled) {
                 this->objectiveGoodsType[this->objectiveGoodsCount] = 0xf;
                 this->objectiveGoodsSurplus[this->objectiveGoodsCount]
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                           .currentResources[0xf]
                     - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        event.data.scenario.conditions[4].value);
+                        this->scenarioEvents[i].data.scenario.conditions[4].value);
                 this->objectiveGoodsScore[this->objectiveGoodsCount]
                     = this->objectiveGoodsSurplus[this->objectiveGoodsCount];
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
                     this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
                 }
             }
-            if (event.data.scenario.conditions[1].enabled) {
+            if (this->scenarioEvents[i].data.scenario.conditions[1].enabled) {
                 this->objectiveGoodsType[this->objectiveGoodsCount] = -1;
                 this->objectiveGoodsSurplus[this->objectiveGoodsCount]
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                           .currentPopulation
                     - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
-                        event.data.scenario.conditions[1].value);
+                        this->scenarioEvents[i].data.scenario.conditions[1].value);
                 this->objectiveGoodsScore[this->objectiveGoodsCount]
                     = this->objectiveGoodsSurplus[this->objectiveGoodsCount];
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
