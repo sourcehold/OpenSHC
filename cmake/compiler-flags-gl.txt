@@ -441,3 +441,5 @@ src/OpenSHC/Map/Units/UpdateCrossbowman.cpp
 src/OpenSHC/Map/Units/UpdateLadderman.cpp
 src/OpenSHC/Map/Units/UpdateTunneler.cpp
 src/OpenSHC/Map/Units/UpdateFireThrower.cpp
+src/OpenSHC/Map/Units/UpdateArabianArcher.cpp
+src/OpenSHC/Map/Units/UpdateCrusaderArcher.cpp
