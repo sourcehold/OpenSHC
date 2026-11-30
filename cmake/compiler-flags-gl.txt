@@ -444,3 +444,4 @@ src/OpenSHC/Map/Units/UpdateFireThrower.cpp
 src/OpenSHC/Map/Units/UpdateArabianArcher.cpp
 src/OpenSHC/Map/Units/UpdateCrusaderArcher.cpp
 src/OpenSHC/Map/Units/UpdatePeasant.cpp
+src/OpenSHC/Map/Units/UpdateMiller.cpp
