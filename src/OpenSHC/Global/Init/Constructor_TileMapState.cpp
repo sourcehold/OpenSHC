@@ -1,4 +1,3 @@
-#include "../../Global.func.hpp"
 #include "../Init.func.hpp"
 
 #include "OpenSHC/Map/TileMapState.func.hpp"

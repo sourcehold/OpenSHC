@@ -1,4 +1,4 @@
-#include "OpenSHC/Global/Init.func.hpp"
+#include "../Init.func.hpp"
 #include "OpenSHC/UI/DisplayElement.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/DE/SHCDE/eOnScreenText.hpp"
