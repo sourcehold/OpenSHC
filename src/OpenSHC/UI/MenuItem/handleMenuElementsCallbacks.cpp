@@ -98,9 +98,21 @@ namespace UI {
                 }
             }
             this->hovering = 1;
-            if (type == OpenSHC::UI::Enums::MIT_TEXT_OR_STATE_OR_PLAYER_DEPENDENTUnk
-                    ? DAT_MouseState::instance.rightClickStart
-                    : DAT_MouseState::instance.leftClickStart) {
+            if (type == OpenSHC::UI::Enums::MIT_TEXT_OR_STATE_OR_PLAYER_DEPENDENTUnk) {
+                if (DAT_MouseState::instance.rightClickStart) {
+                    DWORD const now = timeGetTime();
+                    this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
+                    this->secondItemTypeData.buttonState.someTimestamp_1_0x0 = now;
+                    this->clicked = 1;
+                    BOOL_CurrentMenuClickState::instance = TRUE;
+                    (*this->menuItemActionHandler.simple)(this->callbackParameter.parameter);
+                    this->secondItemTypeData.buttonState.countTo100 = 0;
+                    this->clicked = (short)BOOL_CurrentMenuClickState::instance;
+                    return DAT_StopHandlingMenuItems::instance;
+                }
+                return 0;
+            }
+            if (DAT_MouseState::instance.leftClickStart) {
                 DWORD const now = timeGetTime();
                 this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
                 this->secondItemTypeData.buttonState.someTimestamp_1_0x0 = now;
@@ -110,9 +122,6 @@ namespace UI {
                 this->secondItemTypeData.buttonState.countTo100 = 0;
                 this->clicked = (short)BOOL_CurrentMenuClickState::instance;
                 return DAT_StopHandlingMenuItems::instance;
-            }
-            if (type == OpenSHC::UI::Enums::MIT_TEXT_OR_STATE_OR_PLAYER_DEPENDENTUnk) {
-                return 0;
             }
             if (DAT_MouseState::instance.leftClickState && type == ((MenuItemType)2)) {
                 DWORD const now = timeGetTime();
