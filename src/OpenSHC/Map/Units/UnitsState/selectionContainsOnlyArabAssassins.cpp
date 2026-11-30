@@ -14,7 +14,7 @@ namespace Map {
         {
             BOOLEnum result = FALSE;
             if (this->selectionUnitType[Selection::USE_A_ASSASSINS] != 0) {
-                for (int index = 0; index <= 26; index++) {
+                for (int index = 0; index <= countof(this->selectionUnitType) - 1; ++index) {
                     if ((index != Selection::USE_A_ASSASSINS) && (this->selectionUnitType[index] != 0)) {
                         return FALSE;
                     }
