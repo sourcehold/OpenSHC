@@ -1,5 +1,6 @@
-#include "OpenSHC/AI/AIVState.func.hpp"
 #include "../Init.func.hpp"
+
+#include "OpenSHC/AI/AIVState.func.hpp"
 #include "OpenSHC/Meta.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 

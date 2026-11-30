@@ -1,5 +1,6 @@
-#include "OpenSHC/Global.func.hpp"
 #include "../Init.func.hpp"
+
+#include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/UI/DisplayElement.func.hpp"
 #include "OpenSHC/DE/SHCDE/eOnScreenText.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementPositionModifier.hpp"

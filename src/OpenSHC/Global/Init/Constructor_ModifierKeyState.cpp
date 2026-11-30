@@ -1,4 +1,5 @@
 #include "../Init.func.hpp"
+
 #include "OpenSHC/Input/ModifierKeyState.func.hpp"
 #include "OpenSHC/Meta.func.hpp"
 #include "OpenSHC/OS.func.hpp"

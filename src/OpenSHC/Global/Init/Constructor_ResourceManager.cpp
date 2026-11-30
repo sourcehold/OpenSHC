@@ -1,4 +1,5 @@
 #include "../Init.func.hpp"
+
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Meta.func.hpp"
 #include "OpenSHC/OS.func.hpp"

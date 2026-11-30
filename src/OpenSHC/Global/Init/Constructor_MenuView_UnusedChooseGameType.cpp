@@ -1,5 +1,6 @@
-#include "OpenSHC/Global.func.hpp"
 #include "../Init.func.hpp"
+
+#include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/Meta.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/UI/MenuView.func.hpp"
