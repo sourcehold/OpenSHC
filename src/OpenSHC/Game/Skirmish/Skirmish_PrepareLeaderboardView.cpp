@@ -92,18 +92,18 @@ namespace Game {
                 }
             } else {
                 for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
+                    OpenSHC::IO::SkMasterDataEntry& entry = DAT_SkMasters2Data::instance.entries[i];
                     if (INT_ARRAY_00eb0e48::instance[i] != 0) {
-                        if (DAT_SkMasters2Data::instance.entries[i].score) {
-                            strcpy(DAT_SkMasters2Data::instance.entries[i].mapName,
-                                MACRO_CALL_MEMBER(
-                                    Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                                    DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_SkMasters2Data::instance.entries[i].score));
+                        if (entry.score) {
+                            strcpy(entry.mapName,
+                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_TRAIL_NAMES_CRU, entry.score));
                         }
-                        byte first = DAT_SkMasters2Data::instance.entries[i].mapName[0];
+                        byte first = entry.mapName[0];
                         if (first >= 'A' && first <= 'Z') {
                             first = first + 0x20;
                         }
-                        byte second = DAT_SkMasters2Data::instance.entries[i].mapName[1];
+                        byte second = entry.mapName[1];
                         if (second >= 'A' && second <= 'Z') {
                             second = second + 0x20;
                         }
