@@ -9,12 +9,13 @@
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
-#include "OpenSHC/Globals/DAT_AttackInfoDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_ARRAY_00b4c7cc.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
+#include "OpenSHC/Globals/INT_ARRAY_00b4d0f0.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -41,8 +42,8 @@ namespace Map {
             int engineerTotal = 0;
             DAT_TroopValueState::instance.attackInfo.createTribeAmount = 0;
             for (int k = 0; k <= 4; k++) {
-                Commands::MappersEnum const buildingType = DAT_AttackInfoDefinedData::instance.field_0xc8[k];
-                int const engineers = DAT_AttackInfoDefinedData::instance.field_0x9ec[k];
+                Commands::MappersEnum const buildingType = DAT_ARRAY_00b4c7cc::instance[k];
+                int const engineers = INT_ARRAY_00b4d0f0::instance[k];
                 int const count = (char)DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[param_1][k];
                 for (int n = 0; n < count; n++) {
                     DAT_TroopValueState::instance.attackInfo
@@ -60,9 +61,8 @@ namespace Map {
                 }
             }
             int const count = (char)DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[param_1][8];
-            Commands::MappersEnum const buildingType
-                = (Commands::MappersEnum)DAT_AttackInfoDefinedData::instance.field_0xe8;
-            int const engineers = DAT_AttackInfoDefinedData::instance.field_0xa0c;
+            Commands::MappersEnum const buildingType = DAT_ARRAY_00b4c7cc::instance[8];
+            int const engineers = INT_ARRAY_00b4d0f0::instance[8];
             for (int n = 0; n < count; n++) {
                 if (DAT_TroopValueState::instance.attackInfo.createTribeAmount >= 250) {
                     break;
