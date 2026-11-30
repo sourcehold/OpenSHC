@@ -1,6 +1,5 @@
 #include "../PencilRenderCore.func.hpp"
 
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -18,11 +17,12 @@ namespace UI {
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::setupPencilSurface, this)();
             BOOLEnum const _drawReady = MACRO_CALL_MEMBER(
                 OpenSHC::UI::Rendering::PencilRenderCore_Func::setupPencil, this)(left, top, right, bottom, 0);
-            if (_drawReady) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderBlendedBlackBox,
-                    DAT_TextureRenderCoreObject::ptr)(
-                    this->drawStartX, this->drawStartY, this->drawEndX, this->drawEndY, blendStrengh);
+            if (!_drawReady) {
+                return;
             }
+            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderBlendedBlackBox,
+                DAT_TextureRenderCoreObject::ptr)(
+                this->drawStartX, this->drawStartY, this->drawEndX, this->drawEndY, blendStrengh);
         }
 
     }

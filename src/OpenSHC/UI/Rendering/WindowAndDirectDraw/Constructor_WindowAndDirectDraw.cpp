@@ -20,7 +20,7 @@ namespace UI {
             this->mbr_0xcc = 0;
             this->not_DDCAPS2_CANBOBHARDWARE_0xe0 = FALSE;
             this->screenWidthOnInit_0x10 = GetSystemMetrics(SM_CXSCREEN);
-            int const _screenHeight = GetSystemMetrics(SM_CYSCREEN);
+            this->screenHeightOnInit_0x14 = GetSystemMetrics(SM_CYSCREEN);
             this->postWindowCloseMessage = 0;
             this->pointerToIDirectDrawInterface = NULL;
             this->directDrawBackbufferSurfacePointer = NULL;
@@ -29,8 +29,7 @@ namespace UI {
             this->directDrawOffscreenSurfacePointer_mapGame = NULL;
             this->surfacePointer_screenMenu = NULL;
             this->surfacePointer_mapGame = NULL;
-            this->pendingMenuRedraw = 0;
-            this->screenHeightOnInit_0x14 = _screenHeight;
+            this->pendingMenuRedraw = FALSE;
             this->NOTSelfBufferOrWindowMode_0xf8 = TRUE;
             return this;
         }

@@ -15,7 +15,6 @@ namespace OpenSHC {
 namespace UI {
 
     using OpenSHC::Text::TextAlignment;
-    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4070
     void Rendering::RenderNoViewsFoundWarning()

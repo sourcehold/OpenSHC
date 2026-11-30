@@ -1,7 +1,5 @@
 #include "../WindowAndDirectDraw.func.hpp"
 
-#include "OpenSHC/UI/Rendering/WindowAndDirectDraw.func.hpp"
-
 namespace OpenSHC {
 namespace UI {
     namespace Rendering {

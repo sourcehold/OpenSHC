@@ -12,10 +12,8 @@ namespace UI {
         BOOLEnum WindowAndDirectDraw::restoreDXSurfaces()
         {
             if (this->NOTSelfBufferOrWindowMode_0xf8 == TRUE) {
-                if (this->directDrawPrimarySurfacePointer == NULL) {
-                    return FALSE;
-                }
-                if (this->directDrawPrimarySurfacePointer->Restore() != DD_OK) {
+                if (this->directDrawPrimarySurfacePointer == NULL
+                    || this->directDrawPrimarySurfacePointer->Restore() != DD_OK) {
                     return FALSE;
                 }
             }
