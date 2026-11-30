@@ -1315,7 +1315,7 @@ namespace Map {
                                     this->MiscDisplayLayer[this->DAT_SomeTile]
                                         = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_RUBBLE_EDGEUnk;
                                     if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_UNNAMED_0x80) != 0) {
-                                        __asm jmp wallAlpha __asm jmp wallAlpha
+                                        goto wallAlpha;
                                     }
                                     continue;
                                 }

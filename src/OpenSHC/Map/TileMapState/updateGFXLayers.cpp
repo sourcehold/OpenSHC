@@ -16,8 +16,6 @@
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 #include "OpenSHC/Globals/GMFirstPictureIndex.hpp"
 
-#pragma optimize("", off)
-
 namespace OpenSHC {
 namespace Map {
 
@@ -321,5 +319,3 @@ namespace Map {
     }
 }
 }
-
-#pragma optimize("", on)

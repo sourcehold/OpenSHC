@@ -5,8 +5,6 @@
 
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
-#pragma optimize("", off)
-
 namespace OpenSHC {
 namespace Map {
 
@@ -27,5 +25,3 @@ namespace Map {
 
 }
 }
-
-#pragma optimize("", on)
