@@ -443,5 +443,7 @@ src/OpenSHC/Map/Units/UpdateTunneler.cpp
 src/OpenSHC/Map/Units/UpdateFireThrower.cpp
 src/OpenSHC/Map/Units/UpdateArabianArcher.cpp
 src/OpenSHC/Map/Units/UpdateCrusaderArcher.cpp
+src/OpenSHC/Map/Units/UpdatePeasant.cpp
+src/OpenSHC/Map/Units/UpdateMiller.cpp
 src/OpenSHC/UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_TextInputRelatedUnk.cpp
 src/OpenSHC/Text/TextEditorState/helpToken.cpp
