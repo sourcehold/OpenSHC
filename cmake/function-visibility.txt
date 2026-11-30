@@ -158,6 +158,15 @@ OpenSHC::Map::Units::UpdateLady
 OpenSHC::Map::Units::UpdateBatteringRam
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
     OpenSHC::Map::Units::UnitsState::deselectUnit
+OpenSHC::Map::Units::UpdateMother
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+OpenSHC::Map::Units::UpdateChild
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
+    OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
 OpenSHC::Map::Units::UpdateJuggler
     OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
@@ -167,6 +176,9 @@ OpenSHC::Map::Units::UpdateFireEater
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
     OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
     OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+OpenSHC::Map::Units::UpdateTunneler
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateQuarryMason
     OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
 OpenSHC::Map::Units::UpdatePitchman
@@ -180,6 +192,15 @@ OpenSHC::Map::Units::UpdatePitchman
     OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
     OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
     OpenSHC::Map::Units::UnitsState::commitUnitLocation
+OpenSHC::Map::Units::UpdateWheatFarmer
+    OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
+    OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+    OpenSHC::Map::Units::SetStateToFreetimeWalking
+    OpenSHC::Map::Units::ComputeGoodsProduced
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+    OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
 OpenSHC::Map::Units::UpdateHopsFarmer
     OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
     OpenSHC::Map::Units::SetStateToFreetimeWalking
@@ -199,6 +220,12 @@ OpenSHC::Map::Units::UpdateDairyFarmer
     OpenSHC::Map::Units::ComputeGoodsProduced
     OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::UpdateCrusaderArcher
+    OpenSHC::Rendering::ViewportRenderState::xyAreValid
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+OpenSHC::Map::Units::UpdateCrossbowman
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdatePikeman
     OpenSHC::Rendering::ViewportRenderState::xyAreValid
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
@@ -210,6 +237,8 @@ OpenSHC::Map::Units::UpdateMaceman
 OpenSHC::Map::Units::UpdateSwordsman
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateKnight
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::UpdateLadderman
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateEngineer
     OpenSHC::Rendering::ViewportRenderState::xyAreValid
@@ -255,11 +284,15 @@ OpenSHC::Map::Units::UpdateCageDog
     OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
     OpenSHC::Map::Units::UnitsState::tryAttackUnitID
+OpenSHC::Map::Units::UpdateArabianArcher
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateSlave
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateAssassin
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateArabianSwordsman
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::UpdateFireThrower
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateFireBallista
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
