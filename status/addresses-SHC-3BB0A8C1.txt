@@ -45893,7 +45893,7 @@ SHC_3BB0A8C1_0x0051B708 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051B70C | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0051B710 | 91.0% | table loop anchored on a pointer, both arrays share one resolver struct
+SHC_3BB0A8C1_0x0051B710 | 97.4% | prologue register order; constant 1 built with lea
 
 SHC_3BB0A8C1_0x0051B770 | 0.0% | Pending
 
