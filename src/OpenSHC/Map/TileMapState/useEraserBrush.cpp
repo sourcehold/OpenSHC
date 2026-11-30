@@ -54,7 +54,7 @@ namespace Map {
         for (int index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
                 TRUE, index, &tile, &y, baseTile, baseY);
-            int const brushY = *(int volatile*)&y;
+            int const brushY = y;
             this->placementOnWall = 0;
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::validateBuildingPlacementAtTile, this)(0, x, brushY);
             if (this->buildingPlacementFail != FALSE) {

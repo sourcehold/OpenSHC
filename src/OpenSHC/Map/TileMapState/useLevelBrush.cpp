@@ -54,7 +54,7 @@ namespace Map {
         for (index = 0; index < brushSize; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
                 1, index, &tile, &y, baseTile, baseY);
-            int const brushTile = *(int volatile*)&tile;
+            int const brushTile = tile;
             uint const logic = this->LogicLayer[brushTile];
             if ((logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;
@@ -95,7 +95,7 @@ namespace Map {
             if ((this->LogicLayer[brushTile] & L_RIVER) != 0) {
                 height -= 8;
             }
-            int const brushY = *(int volatile*)&y;
+            int const brushY = y;
             this->DAT_SomeTile = brushTile;
             this->DAT_SomeY = brushY;
 

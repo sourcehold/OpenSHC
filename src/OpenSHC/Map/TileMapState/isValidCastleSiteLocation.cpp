@@ -49,7 +49,7 @@ namespace Map {
         for (int index = 0; index < 9; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
                 0, index, &tile, &y, baseTile, baseY);
-            int const brushTile = *(int volatile*)&tile;
+            int const brushTile = tile;
             if (this->OrganismLayer[brushTile] != 0) {
                 continue;
             }
@@ -67,7 +67,7 @@ namespace Map {
                 continue;
             }
 
-            int const brushY = *(int volatile*)&y;
+            int const brushY = y;
             int const tileX = brushTile - DAT_ViewportRenderState::instance.translationMatrix[brushY].addXgetTile;
             if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
                 && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
