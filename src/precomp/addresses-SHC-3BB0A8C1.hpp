@@ -26964,7 +26964,7 @@ enum {
     // location: OpenSHC/UI/MenuTextInputState
     // type: function
     SHC_3BB0A8C1_0x00491750 = 0x00491750,
-    // label: meth_0x4917c0
+    // label: closeAllModalDialogs
     // location: OpenSHC/UI/MenuTextInputState
     // type: function
     SHC_3BB0A8C1_0x004917C0 = 0x004917C0,

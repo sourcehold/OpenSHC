@@ -9,16 +9,19 @@
 #pragma once
 
 #include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Commands/MappersEnumShort.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnumInt.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Enums/HitSoundMaterialInt.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransition.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransitionInt.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/Enums/MapOrientationInt.hpp"
+#include "OpenSHC/Map/Enums/TerrainHeightBrushModeShort.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
 #include "OpenSHC/Map/Moat.hpp"
@@ -30,18 +33,21 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Commands::MappersEnum;
+    using OpenSHC::Commands::MappersEnumShort;
     using OpenSHC::IO::PackagedFileMagicNum;
     using OpenSHC::Map::Moat;
     using OpenSHC::Map::PitchDitch;
     using OpenSHC::Map::Buildings::BuildingFailReasonEnumInt;
     using OpenSHC::Map::Buildings::BuildingType;
     using OpenSHC::Map::Buildings::BuildingTypeShort;
+    using OpenSHC::Map::Buildings::Enums::BuildingTilePlacementResult;
     using OpenSHC::Map::Enums::CardinalDirection;
     using OpenSHC::Map::Enums::HitSoundMaterialInt;
     using OpenSHC::Map::Enums::LoweredViewTransition;
     using OpenSHC::Map::Enums::LoweredViewTransitionInt;
     using OpenSHC::Map::Enums::MapOrientation;
     using OpenSHC::Map::Enums::MapOrientationInt;
+    using OpenSHC::Map::Enums::TerrainHeightBrushModeShort;
     using OpenSHC::Map::LogicHelpers::Logic1;
     using OpenSHC::Map::LogicHelpers::Logic2;
     using OpenSHC::Map::Rocks::Enums::EditorRockType;
@@ -338,13 +344,14 @@ namespace Map {
 
         void storeMinAndMaxHeightOfArea(uint x, uint y, int buildingWidthAndHeight);
 
-        int isBuildingPlacementAllowedAtTile(int tile, int playerID, MappersEnum commandBuildingType, int param_4);
+        BuildingTilePlacementResult isBuildingPlacementAllowedAtTile(
+            int tile, int playerID, MappersEnum commandBuildingType, BOOLEnum ignoreFarmland);
 
         void validateBuildingPlacementAtTile(int param_1, int param_2, int param_3);
 
         void spawnEraserTileEffect(undefined4 param_1, int param_2);
 
-        void determineBuildingPlacementRotation(int param_1, int param_2);
+        void determineBuildingPlacementRotation(int x, int y);
 
         void checkDrawbridgePlacement(int x, int y);
 
@@ -353,7 +360,7 @@ namespace Map {
         int getBuildingSizeForCommandBuildingType(MappersEnum commandBuildingType);
 
         void demolishBuildingsInKeepsConstructionFootprint(
-            undefined4 param_1, int param_2, int param_3, undefined4 param_4, int param_5, int param_6, int param_7);
+            int playerID, int x, int y, BuildingType buildingType, int size, int orientation, int height);
 
         void markBuildingFootprintFlag(int param_1, int param_2, int param_3);
 
@@ -381,7 +388,7 @@ namespace Map {
 
         void spawnFloatingNumberAroundTile(int x, int y, int type);
 
-        void placeRock(uint x, uint y, uint param_3);
+        void placeRock(uint x, uint y, int kind);
 
         void applyRockGraphicsToFootprint(int rockID);
 
@@ -389,7 +396,7 @@ namespace Map {
 
         void clearRockFootprintFlags(int rockID);
 
-        void renderWallPlacementPreview(uint x, uint y, short param_3);
+        void renderWallPlacementPreview(uint x, uint y, short rockKind);
 
         int getCastleBuildRangeForMapSize();
 
@@ -485,7 +492,7 @@ namespace Map {
 
         void forceFullTileMapRedraw();
 
-        void useEraserBrush(uint param_1, uint param_2, int param_3);
+        void useEraserBrush(uint x, int y, int brush);
 
         void updateShowHiLayerOrResetChangedLayer();
 
@@ -493,36 +500,36 @@ namespace Map {
 
         void increaseHeightForTunnelWithBrush(int tile, int x, int y, int increment);
 
-        void raiseLand(int tile, uint y, uint brush, int change);
+        void raiseLand(int tile, int y, uint brush, int change);
 
-        void createPlateau(int tile, uint the_y, int param_3, int plateauHeightSetting);
+        void createPlateau(int tile, int y, int brush, Logic2 plateauType);
 
-        void useLevelBrush(int param_1, uint param_2, uint param_3, int param_4);
+        void useLevelBrush(int tile, int y, uint brush, int unused);
 
-        void setLand(int tile, uint y, uint brushType_y);
+        void setLand(int tile, int y, uint brushType);
 
-        BOOLEnum isValidCastleSiteLocation(int x, uint y, int cbt);
+        BOOLEnum isValidCastleSiteLocation(int x, int y, MappersEnum commandBuildingType);
 
-        void useTerrainHeightBrush(int param_1, uint param_2, uint param_3, short param_4);
+        void useTerrainHeightBrush(int tile, int y, uint brush, TerrainHeightBrushModeShort mode);
 
         int getMaxWallHeightInBrushArea(int param_1, int param_2);
 
-        void validateWallBuildPath(int playerID, uint x1, uint y1, uint x2, uint y2, short command);
+        void validateWallBuildPath(int playerID, int x1, int y1, int x2, int y2, MappersEnumShort command);
 
-        void placeWalls(int playerID, uint x1, uint y1, uint x2, uint y2, MappersEnum wallType, int tileCountUnk);
+        void placeWalls(int playerID, int x1, int y1, int x2, int y2, MappersEnumShort wallType, int tileCountUnk);
 
-        void placeDefensiveStructureTile(int playerID, int x, int y, MappersEnum param_4);
+        void placeDefensiveStructureTile(int playerID, int x, int y, MappersEnum mapper);
 
         void setupBuildingSizeIndexMapping();
 
         void checkBuildingCanBePlacedHere(
-            int playerID, uint x, uint y, MappersEnum commandBuildingType, int buildingSize);
+            int playerID, uint x, uint y, MappersEnumShort commandBuildingType, int buildingSize);
 
         void evaluateBuildingPlacementAtCursor(int playerID, uint x, uint y);
 
         void updateBuildingPlacementRotationPreview(int param_1, int param_2);
 
-        void setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, short type, int size);
+        void setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, MappersEnumShort command, int size);
 
         void updateBuildingGraphicsLayer(int buildingID);
 

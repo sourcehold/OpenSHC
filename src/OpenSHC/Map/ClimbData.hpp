@@ -25,7 +25,7 @@ namespace Map {
         int buildingID; // 0x0000000C length: 4
         int unitID; // 0x00000010 length: 4
         int sourceUID; // 0x00000014 length: 4
-        int isRecognizedByPathfinding; // 0x00000018 length: 4
+        BOOLEnum isRecognizedByPathfinding; // 0x00000018 length: 4
         int bottomXPosition; // 0x0000001C length: 4
         int bottomYPosition; // 0x00000020 length: 4
         int bottomTilePosition; // 0x00000024 length: 4
