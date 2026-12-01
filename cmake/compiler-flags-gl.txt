@@ -448,3 +448,4 @@ src/OpenSHC/Map/Units/UpdateMiller.cpp
 src/OpenSHC/Map/Units/UpdateShield.cpp
 src/OpenSHC/Map/Units/UpdateHunter.cpp
 src/OpenSHC/Map/Units/UpdateAppleFarmer.cpp
+src/OpenSHC/Map/Units/UpdateJester.cpp
