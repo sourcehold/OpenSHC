@@ -89,7 +89,7 @@ namespace Text {
             &UserTextHandler::copyIntoTextArray)
         copyIntoTextArray;
 
-        MACRO_FUNCTION_RESOLVER(int (UserTextHandler::*)(), false, Address::SHC_3BB0A8C1_0x00472CB0,
+        MACRO_FUNCTION_RESOLVER(TextInputCapacity (UserTextHandler::*)(), false, Address::SHC_3BB0A8C1_0x00472CB0,
             &UserTextHandler::isTextInputAtCapacity)
         isTextInputAtCapacity;
 

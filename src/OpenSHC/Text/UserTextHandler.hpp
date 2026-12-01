@@ -9,11 +9,13 @@
 #pragma once
 
 #include "OpenSHC/Text/TextArrayIndexTypeInt.hpp"
+#include "OpenSHC/Text/TextInputCapacity.hpp"
 
 namespace OpenSHC {
 namespace Text {
 
     using OpenSHC::Text::TextArrayIndexTypeInt;
+    using OpenSHC::Text::TextInputCapacity;
 
 #pragma pack(push, 1)
 
@@ -83,7 +85,7 @@ namespace Text {
 
         void copyIntoTextArray(char const* param_1);
 
-        int isTextInputAtCapacity();
+        TextInputCapacity isTextInputAtCapacity();
 
         void handleDeleteKey();
 
