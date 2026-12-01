@@ -30,7 +30,6 @@ namespace Text {
         if (numberOfDigits == 0) {
             numberOfDigits = 9;
         }
-        // the digit count itself is counted down: a separate loop index does not match
         for (--numberOfDigits; numberOfDigits >= 0; --numberOfDigits) {
             this->integerTextBuffer[numberOfDigits + signLength] = numberInt % 10 + '0';
             numberInt /= 10;

@@ -59,7 +59,6 @@ namespace Text {
                 break;
             }
             break;
-        // the single-case switches below do not match when written as an if
         case DE::SHCDE::TEXT_XPLAY_WAITING_ROOM:
             switch (numInGroup) {
             case 413:
@@ -78,7 +77,6 @@ namespace Text {
             break;
         }
         char* text = this->textStart + this->textOffsets[offsetIndex];
-        // the decrement has to come first in the body: in the for header this does not match
         for (; numInGroup > 0;) {
             --numInGroup;
             for (; *text != '\0'; ++text) {}

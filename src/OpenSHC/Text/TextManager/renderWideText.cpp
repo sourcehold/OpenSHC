@@ -17,7 +17,6 @@ namespace Text {
         }
         int const textWidth = MACRO_CALL_MEMBER(
             FontSizeClass_Func::getWidthOfWideText, &this->fontSizeClassArray[fontSize])(wideText, wcslen(wideText));
-        // xPos is adjusted in place: computing the position into a separate local does not match
         if (alignment > 0) {
             xPos += (alignment - textWidth) / 2;
         } else if (alignment < 0) {

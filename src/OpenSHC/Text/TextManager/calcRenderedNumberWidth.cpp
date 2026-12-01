@@ -9,16 +9,16 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A4D0
-    int TextManager::calcRenderedNumberWidth(int number, int fontSet)
+    int TextManager::calcRenderedNumberWidth(int number, SlantedFontSetInt fontSet)
     {
         int fullWidth = 0;
         if (number == -1) {
             int pictureOffset;
-            if (fontSet == 0) {
+            if (fontSet == SFS_LARGE) {
                 pictureOffset = 10;
-            } else if (fontSet == 1) {
+            } else if (fontSet == SFS_SMALL) {
                 pictureOffset = 21;
-            } else if (fontSet == 2) {
+            } else if (fontSet == SFS_LARGE_ALT_UNK) {
                 pictureOffset = 32;
             } else {
                 pictureOffset = 43;
@@ -35,11 +35,11 @@ namespace Text {
                 continue;
             }
             numberPicOffset %= 10;
-            if (fontSet == 1) {
+            if (fontSet == SFS_SMALL) {
                 numberPicOffset += 11;
-            } else if (fontSet == 2) {
+            } else if (fontSet == SFS_LARGE_ALT_UNK) {
                 numberPicOffset += 22;
-            } else if (fontSet == 3) {
+            } else if (fontSet == SFS_SMALL_ALT) {
                 numberPicOffset += 33;
             }
             fullWidth += DAT_GMImageHeaders::instance
@@ -48,11 +48,11 @@ namespace Text {
                 - 2;
         }
         int numberPicOffset = number % 10;
-        if (fontSet == 1) {
+        if (fontSet == SFS_SMALL) {
             numberPicOffset += 11;
-        } else if (fontSet == 2) {
+        } else if (fontSet == SFS_LARGE_ALT_UNK) {
             numberPicOffset += 22;
-        } else if (fontSet == 3) {
+        } else if (fontSet == SFS_SMALL_ALT) {
             numberPicOffset += 33;
         }
         return fullWidth

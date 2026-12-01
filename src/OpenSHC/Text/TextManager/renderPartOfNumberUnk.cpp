@@ -13,7 +13,7 @@ namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A2C0
     void TextManager::renderPartOfNumberUnk(int numberToRenderUnk, int xPosUnk, int yPosUnk, int integerPartToRenderUnk,
-        int bgr24, int digitSet, BOOL useCurrentXOffsetUnk)
+        int bgr24, SlantedFontSetInt digitSet, BOOL useCurrentXOffsetUnk)
     {
         int imageOffset = 0;
         Rendering::Colors::RGB15 const fillColor
@@ -67,17 +67,16 @@ namespace Text {
             imageOffset = 10;
         }
         int glyphHeight = 17;
-        if (digitSet == 1) {
+        if (digitSet == SFS_SMALL) {
             imageOffset += 11;
             glyphHeight = 12;
-        } else if (digitSet == 2) {
+        } else if (digitSet == SFS_LARGE_ALT_UNK) {
             imageOffset += 22;
-        } else if (digitSet == 3) {
+        } else if (digitSet == SFS_SMALL_ALT) {
             imageOffset += 33;
             glyphHeight = 12;
         }
         RenderTargetInt const previousDrawBuffer = DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue;
-        // the original reads the text surface through the global instance, not through this
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = DAT_TextManagerObject::instance.textSurfaceTarget;
         int const imageID = imageOffset + GMFirstPictureIndex::instance[IO::Graphics::GID_FONT_SLANTED];
         MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderTextChar, DAT_TextureRenderCoreObject::ptr)(

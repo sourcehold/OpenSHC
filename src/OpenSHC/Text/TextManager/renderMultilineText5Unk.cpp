@@ -13,7 +13,7 @@ namespace Text {
             MACRO_CALL_MEMBER(FontSizeClass_Func::renderMultilineTextUnk, &this->fontSizeClassArray[fontSize])(
                 text, xPos, yPos, maxWidth, color, blendStrength, 0);
         }
-        this->field_0x30 = 0;
+        this->field_0x30 = FALSE;
     }
 
 }

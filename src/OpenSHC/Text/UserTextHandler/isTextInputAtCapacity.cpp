@@ -8,17 +8,17 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00472CB0
-    int UserTextHandler::isTextInputAtCapacity()
+    TextInputCapacity UserTextHandler::isTextInputAtCapacity()
     {
         int const textWidth = MACRO_CALL_MEMBER(TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
             this->textArray[this->textArrayIndex], this->textArrayFontSizes[this->textArrayIndex]);
         if (textWidth >= this->textBoxMaxTextWidthDimensionArray[this->textArrayIndex]) {
-            return 2;
+            return TIC_FULL;
         }
         if (this->textCursorIndexArray[this->textArrayIndex] >= this->textBoxMaxCharactersArray[this->textArrayIndex]) {
-            return 2;
+            return TIC_FULL;
         }
-        return 0;
+        return TIC_AVAILABLE;
     }
 
 }

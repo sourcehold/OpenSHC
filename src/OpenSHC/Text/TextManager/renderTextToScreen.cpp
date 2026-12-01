@@ -15,9 +15,8 @@ namespace Text {
         if (text == NULL) {
             return;
         }
-        int const textWidth = MACRO_CALL_MEMBER(FontSizeClass_Func::getWidthOfText,
-            &this->fontSizeClassArray[fontSize])(const_cast<char*>(text), strlen(text));
-        // xPos is adjusted in place: computing the position into a separate local does not match
+        int const textWidth = MACRO_CALL_MEMBER(
+            FontSizeClass_Func::getWidthOfText, &this->fontSizeClassArray[fontSize])(text, strlen(text));
         if (alignment > 0) {
             xPos += (alignment - textWidth) / 2;
         } else if (alignment < 0) {
@@ -27,7 +26,7 @@ namespace Text {
         }
         this->currentXOffset_0x0 += textWidth;
         MACRO_CALL_MEMBER(FontSizeClass_Func::renderText, &this->fontSizeClassArray[fontSize])(
-            const_cast<char*>(text), strlen(text), xPos, yPos, color, blendStrength);
+            text, strlen(text), xPos, yPos, color, blendStrength);
     }
 
 }

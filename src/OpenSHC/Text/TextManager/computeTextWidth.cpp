@@ -6,7 +6,7 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00471690
-    int TextManager::computeTextWidth(char* text, int fontSize)
+    int TextManager::computeTextWidth(char const* text, int fontSize)
     {
         if (text == NULL) {
             return 0;

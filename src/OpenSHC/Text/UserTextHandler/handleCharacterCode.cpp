@@ -13,7 +13,6 @@ namespace Text {
             return;
         }
 
-        // masked in place: masking into a separate local does not match
         characterCode &= 0xff;
         if (this->textArrayIndex == TAIT_TWO__FILTER_A || this->textArrayIndex == TAIT_THREE__FILTER_A) {
             if (DAT_TextInputDefinedData::instance.UserTextHandler_CharacterFilter_A_2_3[characterCode] == 0) {
@@ -33,7 +32,7 @@ namespace Text {
             return;
         }
 
-        if (MACRO_CALL_MEMBER(UserTextHandler_Func::isTextInputAtCapacity, this)() == 2) {
+        if (MACRO_CALL_MEMBER(UserTextHandler_Func::isTextInputAtCapacity, this)() == TIC_FULL) {
             return;
         }
 
