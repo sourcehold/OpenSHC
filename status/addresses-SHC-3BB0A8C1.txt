@@ -62531,7 +62531,7 @@ SHC_3BB0A8C1_0x005521D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00552F80 | 99.7% | Reimplemented, register choice only: the owner pushed for getBuildingThatCanStoreThisResource is loaded into eax, ecx in the original (#414)
 
-SHC_3BB0A8C1_0x00553AE0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00553AE0 | 94.6% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
 SHC_3BB0A8C1_0x00554500 | 93.9% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
