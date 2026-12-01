@@ -447,3 +447,4 @@ src/OpenSHC/Map/Units/UpdatePeasant.cpp
 src/OpenSHC/Map/Units/UpdateMiller.cpp
 src/OpenSHC/Map/Units/UpdateWoodcutter.cpp
 src/OpenSHC/Map/Units/UpdateFletcher.cpp
+src/OpenSHC/Map/Units/UpdatePoleTurner.cpp
