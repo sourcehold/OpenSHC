@@ -2225,7 +2225,7 @@ namespace Map {
                                     DAT_GameState::instance.mapAndTime.field3171_0x27a8 = 0;
                                     DAT_GameState::instance
                                         .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                        .aiControlStatusRelated = -200;
+                                        .aiHoldBackTicks = -200;
                                     /*
                                       invasion. ?
                                      */
