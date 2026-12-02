@@ -1,6 +1,7 @@
 #include "../MapPropertiesState.func.hpp"
 
 #include "OpenSHC/Game/ScenarioEvents/InGameEventUnionVersion.func.hpp"
+#include "OpenSHC/Game/ScenarioEvents/Enums/IngameEventType.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventConditionIndex.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
 
@@ -9,6 +10,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Game::ScenarioEvents::Enums::IET_SCENARIO_EVENT;
     using OpenSHC::Game::ScenarioEvents::Enums::SECI_ENEMY_LORD_KILLED;
     using OpenSHC::Game::ScenarioEvents::Enums::SECI_LORD_KILLED;
     using OpenSHC::Game::ScenarioEvents::Enums::SECI_NO_ENEMY_ON_MAP;
@@ -22,7 +24,7 @@ namespace Map {
         if (playerSlotID == 2) {
             this->currentEventID = this->eventsCount;
             ++this->eventsCount;
-            this->editedEventType = 3;
+            this->editedEventType = IET_SCENARIO_EVENT;
             MACRO_CALL_MEMBER(OpenSHC::Game::ScenarioEvents::InGameEventUnionVersion_Func::initializeScenarioEvent,
                 &this->scenarioEvents[this->currentEventID])();
             this->scenarioEvents[this->currentEventID].header.month = DAT_GameState::instance.mapAndTime.month + 1;
@@ -36,7 +38,7 @@ namespace Map {
 
             this->currentEventID = this->eventsCount;
             ++this->eventsCount;
-            this->editedEventType = 3;
+            this->editedEventType = IET_SCENARIO_EVENT;
             MACRO_CALL_MEMBER(OpenSHC::Game::ScenarioEvents::InGameEventUnionVersion_Func::initializeScenarioEvent,
                 &this->scenarioEvents[this->currentEventID])();
             this->scenarioEvents[this->currentEventID].header.month = DAT_GameState::instance.mapAndTime.month + 1;
@@ -52,7 +54,7 @@ namespace Map {
         } else if (playerSlotID == 1) {
             this->currentEventID = this->eventsCount;
             ++this->eventsCount;
-            this->editedEventType = 3;
+            this->editedEventType = IET_SCENARIO_EVENT;
             MACRO_CALL_MEMBER(OpenSHC::Game::ScenarioEvents::InGameEventUnionVersion_Func::initializeScenarioEvent,
                 &this->scenarioEvents[this->currentEventID])();
             this->scenarioEvents[this->currentEventID].header.month = DAT_GameState::instance.mapAndTime.month + 1;
@@ -68,7 +70,7 @@ namespace Map {
 
             this->currentEventID = this->eventsCount;
             ++this->eventsCount;
-            this->editedEventType = 3;
+            this->editedEventType = IET_SCENARIO_EVENT;
             MACRO_CALL_MEMBER(OpenSHC::Game::ScenarioEvents::InGameEventUnionVersion_Func::initializeScenarioEvent,
                 &this->scenarioEvents[this->currentEventID])();
             this->scenarioEvents[this->currentEventID].header.month = DAT_GameState::instance.mapAndTime.month + 1;
