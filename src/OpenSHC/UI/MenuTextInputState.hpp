@@ -90,7 +90,7 @@ namespace UI {
 
         void clearAnyOtherModalDialogs();
 
-        void meth_0x4917c0();
+        void closeAllModalDialogs();
 
         void popModalDialog();
 

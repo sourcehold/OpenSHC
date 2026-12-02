@@ -75,9 +75,7 @@ namespace Map {
             BuildingFlagSlot flagSlot; // 0x00000080 length: 4
             int overlayImageID; // 0x00000084 length: 4
             int extraOverlayImage10; // 0x00000088 length: 4
-            byte xPosition; // 0x0000008C length: 1
-            byte yPosition; // 0x0000008D length: 1
-            undefined1 padding_0x8e[2]; // 0x0000008E length: 2
+            int secondTileUnk; // 0x0000008C length: 4
             short surfaceAreaUnk; // 0x00000090 length: 2
             short orientation; // 0x00000092 length: 2
             undefined1 padding_0x94[6]; // 0x00000094 length: 6
@@ -182,7 +180,7 @@ namespace Map {
             DefensiveTowerEngineTypeByte defensiveTowerEngineType; // 0x00000295 length: 1
             bool sleeping; // 0x00000296 length: 1
             char numberOfAnimals; // 0x00000297 length: 1
-            byte dairyProductionStage; // 0x00000298 length: 1
+            char dairyProductionStage; // 0x00000298 length: 1
             byte workerRotationIndex; // 0x00000299 length: 1
             short outpostRelatedUnk4; // 0x0000029A length: 2
             int ffBuildingVariation; // 0x0000029C length: 4

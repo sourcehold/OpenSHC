@@ -29,13 +29,13 @@ namespace Map {
                 }
                 if (this->units[unitID].ifSelectedThenPlayerID != 0) {
                     this->units[unitID].ifSelectedThenPlayerID = 0;
-                    this->unitCountOfSelection[playerID] = this->unitCountOfSelection[playerID] - 1;
+                    --this->unitCountOfSelection[playerID];
                 }
                 return;
             }
             this->unitCountOfSelection[playerID] = 0;
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 if (this->units[DAT_CurrentUnitSlotID::instance].owner == playerID) {
                     this->units[DAT_CurrentUnitSlotID::instance].ifSelectedThenPlayerID = 0;
                 }

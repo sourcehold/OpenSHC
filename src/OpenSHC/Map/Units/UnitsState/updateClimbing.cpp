@@ -52,7 +52,7 @@ namespace Map {
                     this->units[unitID].climbingDirection = 1;
                 }
                 if (this->units[unitID].climbingDirection == 1) {
-                    this->units[unitID].terrainOrClimbHeight = this->units[unitID].terrainOrClimbHeight - 40;
+                    this->units[unitID].terrainOrClimbHeight -= 40;
                 }
                 this->units[unitID].unknownStateCopyClimbRelated = this->units[unitID].state.generic;
                 this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_CLIMBING_LADDER;

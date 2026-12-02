@@ -109,7 +109,7 @@ namespace Map {
                 &EntityState::updateEntityMicroMovement)
             updateEntityMicroMovement;
 
-            MACRO_FUNCTION_RESOLVER(undefined4 (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x00402BD0,
+            MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x00402BD0,
                 &EntityState::angleToRotationFrameIndex)
             angleToRotationFrameIndex;
 
@@ -186,11 +186,11 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x004081E0, &EntityState::updateProjectileHeightAndCollision)
             updateProjectileHeightAndCollision;
 
-            MACRO_FUNCTION_RESOLVER(uint (EntityState::*)(undefined4, undefined4, undefined4, undefined4, int), false,
+            MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int, int, int, EntityType, int), false,
                 Address::SHC_3BB0A8C1_0x004082A0, &EntityState::spawnEntityEffect2)
             spawnEntityEffect2;
 
-            MACRO_FUNCTION_RESOLVER(uint (EntityState::*)(int, int, undefined4, undefined4, int, int), false,
+            MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int, int, int, EntityType, int, int), false,
                 Address::SHC_3BB0A8C1_0x004083A0, &EntityState::spawnEntityEffect1)
             spawnEntityEffect1;
 
