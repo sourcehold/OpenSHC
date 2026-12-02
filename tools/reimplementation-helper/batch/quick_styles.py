@@ -9,7 +9,8 @@ Put each complete .cpp in
     build-RelWithDebInfo/batch/variants/<function>/<style>.cpp
 (`make_variants.py` writes them from a list of text replacements), then run this. The original
 file is saved as _original.cpp.bak in that directory before the first run, so a bad set of
-variants cannot lose it. The winner is left in the source tree.
+variants cannot lose it. The source as it stands is scored as `(current)` alongside the variants.
+The winner is left in the source tree; on a tie with `(current)`, the source stays as it was.
 
 usage:
   quick_styles.py FunctionName [-s] [--rank exact|reg|fine] [style ...]
@@ -117,7 +118,12 @@ def main():
 
     current = common.read_text(target)
     try:
-        report("(current)", *measure(target, keep_slots))
+        # the source as it stands is a candidate too: a variant that merely ties it must not
+        # replace it (that happened: an identical-scoring variant was left in the tree)
+        sc, stream = measure(target, keep_slots)
+        report("(current)", sc, stream)
+        if sc is not None:
+            results.append((sc[rank], "(current)"))
         for style in styles:
             shutil.copy(vdir / (style + ".cpp"), target)
             common.format_file(target)
@@ -136,12 +142,16 @@ def main():
     best = ranked[0][0]
     tied = [s for r, s in ranked if abs(r - best) < 1e-9]
     print("\nbest %s %.4f%% achieved by: %s" % (RANKS[rank], best, ", ".join(tied)))
+    keep = "(current)" if "(current)" in tied else tied[0]
     if len(tied) > 1:
-        print("(tied -- keeping %s; pick whichever reads best)" % tied[0])
+        print("(tied -- keeping %s; pick whichever reads best)" % keep)
     print("quick_diff scores, not the reccmp percentage: confirm with reccmp_report.py --run")
 
-    shutil.copy(vdir / (tied[0] + ".cpp"), target)
-    common.format_file(target)
+    if keep == "(current)":
+        common.write_text(target, current)
+    else:
+        shutil.copy(vdir / (keep + ".cpp"), target)
+        common.format_file(target)
     (vdir / "quick_results.json").write_text(
         json.dumps({s: r for r, s in results if r is not None}, indent=1), encoding="utf-8")
 

@@ -10,12 +10,12 @@ namespace Map {
         void UnitsState::adjustUnitMapOrientationRelatedPositionBasedOnMapOrientationCorrectedFacingDirection(
             int unitID)
         {
-            this->units[unitID].orientationRelatedPositionX = this->units[unitID].orientationRelatedPositionX
-                + (short)DAT_UnitPropertiesDefinedData::instance
-                      .UnitOrientationRelatedOffset[this->units[unitID].facingDirectionMapOrientationCorrected][0];
-            this->units[unitID].orientationRelatedPositionY = this->units[unitID].orientationRelatedPositionY
-                + (short)DAT_UnitPropertiesDefinedData::instance
-                      .UnitOrientationRelatedOffset[this->units[unitID].facingDirectionMapOrientationCorrected][1];
+            this->units[unitID].orientationRelatedPositionX
+                += DAT_UnitPropertiesDefinedData::instance
+                       .UnitOrientationRelatedOffset[this->units[unitID].facingDirectionMapOrientationCorrected][0];
+            this->units[unitID].orientationRelatedPositionY
+                += DAT_UnitPropertiesDefinedData::instance
+                       .UnitOrientationRelatedOffset[this->units[unitID].facingDirectionMapOrientationCorrected][1];
         }
 
     }

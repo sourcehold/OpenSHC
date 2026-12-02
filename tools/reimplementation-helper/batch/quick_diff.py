@@ -1,12 +1,14 @@
 """Compile ONE source file and diff its code against the original function, in seconds.
 
-usage: quick_diff.py FILE.cpp... [-q] [-s] [-r] [-l] [--runs N | --sbs [A-B]]
+usage: quick_diff.py FILE.cpp... [-q] [-s] [-d] [-r] [-l] [--name FUNCTION] [--runs N | --sbs [A-B]]
 
 Compiles each file with a DLL compile command plus /FA (no link, no reccmp), disassembles the original function
 at the file's `// FUNCTION:` address straight from `_original/` with capstone, normalizes both streams (globals,
 call/jump targets and esp slots become tokens) and prints a difflib ratio and a unified diff (- original, + ours).
 `-q` prints the ratio only; `-s` keeps `[esp + N]` offsets instead of collapsing them to one token, for chasing
-stack-slot assignment (declaration order) once everything else matches.
+stack-slot assignment (declaration order) once everything else matches. `-d` writes a branch target as `Lf` or `Lb`
+(forward/backward) instead of `L`: a layout where the same block copy exists on both sides but the jumps reach a
+different one scores 1.0000 without it and ~97% in reccmp.
 
 For a large function whose gap is still structural, register names are noise that hides where the blocks
 disagree. `-r` replaces every register with `R` before diffing (and prints that ratio as `reg`), `-l` tags each
@@ -32,21 +34,30 @@ import capstone
 
 import common
 
-# set by main(); a module importing this one gets the defaults
-keep_slots = False
+# set by main() (or, for -s / -d / --name, by the command line of a script importing this one, as
+# quick_gl.py does); a module importing this one otherwise gets the defaults
+keep_slots = '-s' in sys.argv
+keep_direction = '-d' in sys.argv
+# --name NAME: diff that function of a file holding several `// FUNCTION:` markers (default: the first)
+want = sys.argv[sys.argv.index('--name') + 1] if '--name' in sys.argv[:-1] else None
 ROOT = str(common.ROOT).replace(chr(92), '/')
 os.chdir(ROOT)
 ENV = common.build_env()
 ENV['PATH'] = os.path.join(ROOT, 'MSVC1400-SP1', 'Common7', 'IDE') + os.pathsep + ENV['PATH']
 cc = json.load(open('build-RelWithDebInfo/compile_commands.json'))
-base = [e for e in cc if 'OpenSHC.dll.dir' in e['command'] and '/src/OpenSHC/' in e['file'].replace(chr(92), '/')][0]
+cands = [e for e in cc if 'OpenSHC.dll.dir' in e['command'] and '/src/OpenSHC/' in e['file'].replace(chr(92), '/')]
+# a /GL object writes no /FA listing, so take the command of a file outside cmake/compiler-flags-gl.txt
+base = ([e for e in cands if ' /GL' not in e['command']] or cands)[0]
+base = dict(base, command=base['command'].replace(' /GL', ''))
 # QD_OUT picks the output folder, so concurrent runs (quick_reorder.py) do not share x.asm
 out = ROOT + '/build-RelWithDebInfo/batch/' + os.environ.get('QD_OUT', 'quick')
 os.makedirs(out, exist_ok=True)
 
 image = common.original_image()
 d = image.data
-off = image.off
+# module-level so quick_gl.py can point the disassembler at its own DLL by replacing d, ibase and secs
+ibase = image.image_base
+secs = image.sections
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 REGISTER_RE = re.compile(r'\b(e?[abcd]x|[abcd][lh]|e?[sd]i|e?bp)\b')
 # control flow of the last `orig()` / `ours()` result, one entry per instruction and parallel to it:
@@ -55,6 +66,13 @@ REGISTER_RE = re.compile(r'\b(e?[abcd]x|[abcd][lh]|e?[sd]i|e?bp)\b')
 orig_flow = []
 our_flow = []
 our_lines = []
+
+
+def off(va):
+    r = va - ibase
+    for vs, vaddr, rs, rp in secs:
+        if vaddr <= r < vaddr + max(vs, rs):
+            return r - vaddr + rp
 
 
 def num(m):
@@ -85,11 +103,14 @@ def orig(va):
                 if i.mnemonic != 'call' and va <= t < va + 20000:
                     maxtarget = max(maxtarget, t)
                     target = t
-                    s = i.mnemonic + ' L'
+                    s = i.mnemonic + (' L' if not keep_direction else ' Lf' if t > i.address else ' Lb')
                 else:
                     s = i.mnemonic + ' F'
             except ValueError:
-                pass
+                # an indirect jump through a table: `jmp dword ptr [ecx*4 + 0x41c9d0]` - the table
+                # address is a global like any other
+                s = re.sub(r'0x[0-9a-f]+|\b\d+\b', num, s)
+                s = re.sub(r'(\w+) [+] G\b', r'\1 + G', s)
         else:
             s = re.sub(r'0x[0-9a-f]+|\b\d+\b', num, s)
             s = re.sub(r'(\w+) [+] G\b', r'\1 + G', s)
@@ -122,12 +143,13 @@ def ours(f, cls, name):
 
     def slot(mm):
         base = slots.get(mm.group(1))
-        off = (int(mm.group(2)[:-1], 16) if mm.group(2).endswith('H') else int(mm.group(2))) if mm.group(2) else 0
+        index = mm.group(2)      # `edi*8` in `_arr$[esp+edi*8+112]`, the indexed form of a local array
+        off = (int(mm.group(3)[:-1], 16) if mm.group(3).endswith('H') else int(mm.group(3))) if mm.group(3) else 0
         # a hex offset keeps its sign in the first character: int('+1cH'[:-1], 16) handles it
-        if base is None:
-            return '[esp + ' + hex(off) + ']'
-        v = base + off
-        return '[esp + ' + hex(v) + ']' if v >= 0 else '[esp - ' + hex(-v) + ']'
+        v = off if base is None else base + off
+        idx = ' + ' + index.replace('*', '*0x') + '' if index else ''
+        idx = re.sub(r'\*0x(\d+)', lambda m: '*' + hex(int(m.group(1))), idx)
+        return '[esp' + idx + (' + ' + hex(v) if v >= 0 else ' - ' + hex(-v)) + ']'
     del our_lines[:]
     del our_flow[:]
     line = 0
@@ -145,7 +167,7 @@ def ours(f, cls, name):
         if not l or l.endswith(':') or re.match(r'^\w+\$\w* = ', l) or l.startswith('npad') or l.startswith('$') or l.startswith('DD') or l.startswith('DB') or l.startswith('_'):
             continue
         l = l.replace('\t', ' ')
-        l = re.sub(r'(\w+\$\w*|tv\d+)\[esp(?:([+-][0-9a-fA-F]+H|[+-]\d+))?\]', slot, l)
+        l = re.sub(r'(\w+\$\w*|tv\d+)\[esp(?:\+(\w+\*\d+))?(?:([+-][0-9a-fA-F]+H|[+-]\d+))?\]', slot, l)
         op = l.split(' ')[0]
         target = None
         if op.startswith('j') and 'DWORD PTR' not in l:
@@ -156,11 +178,22 @@ def ours(f, cls, name):
             l = 'call F'
         else:
             l = re.sub(r'OFFSET ', '', l)
+            # a switch's byte and jump tables: `$LN38@f[edi]` and `$LN45@f[ecx*4]` are `[edi + G]`, `[ecx*4 + G]`
+            l = re.sub(r'\$LN\d+@\w+\[([^\]]+)\]', r'[\1 + G]', l)
             l = re.sub(r'\?[\w?$@]+', 'G', l)
             l = re.sub(r'_\w+\$\[', '[', l)
             l = re.sub(r'\b([0-9a-f]+)H\b', lambda m: hex(int(m.group(1), 16)), l)
             l = re.sub(r'(?<![\w])\d+\b', lambda m: hex(int(m.group(0))), l)
+            # the original side turns any number >= 0x400000 into G (it lies inside the image), so a
+            # struct offset that large (`[ecx + 0x53f070]`, TileMapState::moats) must become G here too
+            l = re.sub(r'\b0x([0-9a-f]{6,})\b', lambda m: 'G' if int(m.group(1), 16) >= 0x400000 else m.group(0), l)
+            # x87: MASM writes `fmulp ST(2), ST(0)` and `fmul QWORD PTR __real@3ff0...`; capstone
+            # (the original side) writes `fmulp st(2)` and `fmul qword ptr [0x5b1234]` -> `[G]`.
+            # QWORD before WORD, or the latter leaves `Qword ptr` behind.
+            l = l.replace('QWORD PTR', 'qword ptr').replace('TBYTE PTR', 'tbyte ptr').replace('ST(', 'st(')
             l = l.replace('DWORD PTR', 'dword ptr').replace('WORD PTR', 'word ptr').replace('BYTE PTR', 'byte ptr')
+            l = re.sub(r'(qword|dword|tbyte) ptr __real@[0-9a-fA-Fx]+', lambda m: m.group(1) + ' ptr [G]', l)
+            l = re.sub(r'^(f\w+) (st\((?:0x)?\d+\)), st\((?:0x)?0\)$', lambda m: m.group(1) + ' ' + m.group(2), l)
             l = re.sub(r'G\[(.*?)\]', r'[\1+G]', l)
             l = re.sub(r'G\+0x[0-9a-f]+', 'G', l)
             l = re.sub(r'\[(.*?)\+G\+0x[0-9a-f]+\]', r'[\1+G]', l)
@@ -180,10 +213,16 @@ def ours(f, cls, name):
 
 def canon(s):
     # esp-relative slots and globals compare loosely
+    # x87 two-operand forms: capstone writes `fadd st(0), st(0)` / MASM `fadd ST(0)`, and MASM
+    # `fsubr ST(0), ST(1)` / capstone `fsubr st(1)` - fold both to the one-operand spelling
+    s = re.sub(r'^(f\w+) st\((?:0x)?0\), (st\(\w+\))$', lambda m: m.group(1) + ' ' + m.group(2), s)
+    s = re.sub(r'^(f\w+) (st\(\w+\)), st\((?:0x)?0\)$', lambda m: m.group(1) + ' ' + m.group(2), s)
     if not keep_slots:
         s = re.sub(r'\[esp( [+-] 0x[0-9a-f]+)?\]', '[esp+N]', s)
     s = re.sub(r'tv\d+\[', '[', s)
     s = re.sub(r'_\w+\$\w*\[', '[', s)
+    s = 'ret' if s == 'ret 0x0' else s      # MASM writes `ret 0` for a plain `ret`
+    s = re.sub(r'\*0x([0-9a-f]+)\b', lambda m: '*%d' % int(m.group(1), 16), s)   # `[ecx*0x4 + G]` -> `[ecx*4 + G]`
     s = s.replace('mov eax, G', 'mov eax, 0x51eb851f') if s == 'mov eax, G' else s
     s = re.sub(r'\[(\w+)\*(\d) [+] G\]', r'[\1*\2 + G]', s)
     return s
@@ -192,8 +231,19 @@ def canon(s):
 def streams(f):
     """(original, ours) normalized instruction lists for one source file."""
     src = open(f, encoding='utf-8').read()
-    va = int(re.search(r'FUNCTION: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)', src).group(1), 16)
-    cls, name = re.search(r'FUNCTION: STRONGHOLDCRUSADER[^\n]*\n[^\n(]*?(\w+)::(\w+)\(', src).groups()
+    # the definition follows the marker: `Type Class::name(` for a method, `Type name(` for a
+    # free function, in which case the mangled scope is the innermost enclosing namespace.
+    # With --name, the marker of that function is used instead of the first one in the file.
+    marker = r'FUNCTION: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)[^\n]*\n[^\n(]*?(?:(\w+)::)?(\w+)\('
+    found = [m for m in re.finditer(marker, src) if want is None or m.group(3) == want]
+    if not found:
+        sys.exit('%s: no `// FUNCTION:` marker%s' % (f, '' if want is None else ' for ' + want))
+    m = found[0]
+    va = int(m.group(1), 16)
+    cls, name = m.group(2), m.group(3)
+    if cls is None:
+        scopes = re.findall(r'^\s*namespace\s+(\w+)\s*\{', src[:m.start()], re.M)
+        cls = scopes[-1] if scopes else r'\w+'
     b = ours(f, cls, name)
     return [canon(x) for x in orig(va)], (None if b is None else [canon(x) for x in b])
 
@@ -230,9 +280,14 @@ def side_by_side(a_raw, b_raw, a, b, lines, first, last):
 
 
 def main():
-    global keep_slots
+    global keep_slots, keep_direction, want
     argv = sys.argv[1:]
     runs = sbs = None
+    want = None
+    if '--name' in argv:
+        k = argv.index('--name')
+        want = argv[k + 1]
+        del argv[k:k + 2]
     if '--runs' in argv:
         k = argv.index('--runs')
         runs = int(argv[k + 1])
@@ -247,6 +302,7 @@ def main():
     flags = set(x for x in argv if x.startswith('-'))
     quiet = '-q' in flags
     keep_slots = '-s' in flags
+    keep_direction = '-d' in flags
     tag_lines = '-l' in flags
     reg = '-r' in flags or tag_lines or runs is not None or sbs is not None
     files = [os.path.abspath(f) for f in argv if not f.startswith('-')]

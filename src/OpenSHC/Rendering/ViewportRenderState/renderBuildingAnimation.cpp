@@ -1,6 +1,7 @@
 #include "../ViewportRenderState.func.hpp"
 
 #include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/Rendering/Enums/ViewportConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentlyRenderedSpriteID.hpp"
@@ -13,7 +14,7 @@ namespace Rendering {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004E3870
     void ViewportRenderState::renderBuildingAnimation(
-        int buildingID, int screenX, int screenY, undefined4 param_4, int clipToBuilding)
+        int buildingID, int screenX, int screenY, int tile, BOOLEnum clipToBuilding)
     {
         if (DAT_BuildingsState::instance.buildings[buildingID].renderAnimation == 0) {
             return;
@@ -21,20 +22,20 @@ namespace Rendering {
         if (DAT_BuildingsState::instance.buildings[buildingID].animationFrame == 0) {
             return;
         }
-        if (DAT_TileMapState::instance.disableElevationRendering != 0) {
+        if (DAT_TileMapState::instance.disableElevationRendering) {
             return;
         }
         if (DAT_BuildingsState::instance.buildings[buildingID].drawBridgeState1 != 0) {
             return;
         }
 
-        if (clipToBuilding != 0) {
+        if (clipToBuilding) {
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::temporarySaveMapSurfaceHeightRangeUnk,
                 DAT_TextureRenderCoreObject::ptr)
             ();
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setMapSurfaceHeightRange,
                 DAT_TextureRenderCoreObject::ptr)
-            ((screenY - 39 < 0) ? 0 : screenY - 39, 2076);
+            (screenY - 39 < 0 ? 0 : screenY - 39, Enums::VC_MAP_SURFACE_HEIGHT);
         }
 
         DAT_RenderedUnitOwner::instance = DAT_BuildingsState::instance.buildings[buildingID].playerColorUnk;
@@ -55,7 +56,7 @@ namespace Rendering {
                 DAT_BuildingsState::instance.buildings[buildingID].spriteOffetX + screenX,
                 DAT_BuildingsState::instance.buildings[buildingID].spriteOffetY + screenY);
         }
-        if (clipToBuilding != 0) {
+        if (clipToBuilding) {
             MACRO_CALL_MEMBER(
                 OpenSHC::UI::Rendering::TextureRenderCore_Func::restoreMapSurfaceHeightRangeFromTemporaryUnk,
                 DAT_TextureRenderCoreObject::ptr)

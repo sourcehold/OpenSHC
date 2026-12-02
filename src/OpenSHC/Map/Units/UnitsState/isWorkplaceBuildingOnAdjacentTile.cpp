@@ -18,7 +18,7 @@ namespace Map {
                 return FALSE;
             }
             for (int direction = 0; direction < 8; ++direction) {
-                if ((short)DAT_TileMapState::instance.BuildingLayer
+                if (DAT_TileMapState::instance.BuildingLayer
                         [DAT_TileMapState::instance.directionTranslationMatrix[this->units[unitID].y][direction]
                             + this->units[unitID].tile]
                     == _workplaceBuildingID) {

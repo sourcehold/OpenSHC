@@ -1,5 +1,7 @@
 #include "../ViewportRenderState.func.hpp"
 
+#include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/Enums/ViewportConstants.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -14,18 +16,20 @@ namespace Rendering {
     // FUNCTION: STRONGHOLDCRUSADER 0x004E5C00
     void ViewportRenderState::setViewportBasedOnMapSize()
     {
-        int mapBorder = 400 - DAT_TileMapState::instance.mapSize;
-        if (mapBorder == 400) {
+        int mapBorder = Map::MC_MAP_SIZE_400 - DAT_TileMapState::instance.mapSize;
+        if (mapBorder == Map::MC_MAP_SIZE_400) {
             mapBorder = 0;
         }
-        mapBorder = mapBorder / 2;
+        mapBorder /= 2;
 
-        int maxViewportX = (((400 - mapBorder) / 2 - this->viewportState.viewportHeight) + 4) * 32;
-        int maxViewportY = ((401 - this->viewportState.viewportWidth) - mapBorder) * 8;
-        int minViewportX = (mapBorder / 2 + 1) * 32;
-        int minViewportY = mapBorder * 8 + 16;
-        if (this->viewportState.isZoomedOutUnk != 0) {
-            minViewportX = (mapBorder / 2 - 4) * 32;
+        int maxViewportX = (((Map::MC_MAP_SIZE_400 - mapBorder) / 2 - this->viewportState.viewportHeight) + 4)
+            * Enums::VC_TILE_PIXEL_WIDTH;
+        int maxViewportY = ((Map::MC_MAP_SIZE_400 + 1 - this->viewportState.viewportWidth) - mapBorder)
+            * Enums::VC_TILE_ROW_PIXEL_HEIGHT;
+        int minViewportX = (mapBorder / 2 + 1) * Enums::VC_TILE_PIXEL_WIDTH;
+        int minViewportY = mapBorder * Enums::VC_TILE_ROW_PIXEL_HEIGHT + Enums::VC_TILE_PIXEL_HEIGHT;
+        if (this->viewportState.isZoomedOutUnk) {
+            minViewportX = (mapBorder / 2 - 4) * Enums::VC_TILE_PIXEL_WIDTH;
         }
 
         if (this->viewportState.viewportX < minViewportX) {
@@ -41,33 +45,33 @@ namespace Rendering {
             this->viewportState.viewportY = maxViewportY;
         }
 
-        if (DAT_TileMapState::instance.mapOrientation != 0) {
-            if (DAT_TileMapState::instance.mapOrientation == 6) {
-                if (this->viewportState.viewportX > maxViewportX - 32) {
-                    this->viewportState.viewportX = maxViewportX - 32;
+        if (DAT_TileMapState::instance.mapOrientation != Map::MC_MAP_NORTH) {
+            if (DAT_TileMapState::instance.mapOrientation == Map::MC_MAP_WEST) {
+                if (this->viewportState.viewportX > maxViewportX - Enums::VC_TILE_PIXEL_WIDTH) {
+                    this->viewportState.viewportX = maxViewportX - Enums::VC_TILE_PIXEL_WIDTH;
                 }
-            } else if (DAT_TileMapState::instance.mapOrientation == 4) {
-                if (this->viewportState.viewportY < minViewportY + 8) {
-                    this->viewportState.viewportY = minViewportY + 8;
+            } else if (DAT_TileMapState::instance.mapOrientation == Map::MC_MAP_SOUTH) {
+                if (this->viewportState.viewportY < minViewportY + Enums::VC_TILE_ROW_PIXEL_HEIGHT) {
+                    this->viewportState.viewportY = minViewportY + Enums::VC_TILE_ROW_PIXEL_HEIGHT;
                 }
-                if (this->viewportState.viewportY > maxViewportY - 8) {
-                    this->viewportState.viewportY = maxViewportY - 8;
+                if (this->viewportState.viewportY > maxViewportY - Enums::VC_TILE_ROW_PIXEL_HEIGHT) {
+                    this->viewportState.viewportY = maxViewportY - Enums::VC_TILE_ROW_PIXEL_HEIGHT;
                 }
-            } else if (DAT_TileMapState::instance.mapOrientation == 2) {
-                if (this->viewportState.viewportX < minViewportX + 16) {
-                    this->viewportState.viewportX = minViewportX + 16;
+            } else if (DAT_TileMapState::instance.mapOrientation == Map::MC_MAP_EAST) {
+                if (this->viewportState.viewportX < minViewportX + Enums::VC_TILE_PIXEL_WIDTH / 2) {
+                    this->viewportState.viewportX = minViewportX + Enums::VC_TILE_PIXEL_WIDTH / 2;
                 }
-                if (this->viewportState.viewportY > maxViewportY - 8) {
-                    this->viewportState.viewportY = maxViewportY - 8;
+                if (this->viewportState.viewportY > maxViewportY - Enums::VC_TILE_ROW_PIXEL_HEIGHT) {
+                    this->viewportState.viewportY = maxViewportY - Enums::VC_TILE_ROW_PIXEL_HEIGHT;
                 }
             }
         }
 
-        if (DAT_TileMapState::instance.mapSize == 160
+        if (DAT_TileMapState::instance.mapSize == Map::MC_MAP_SIZE_160
             && DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_1024x768
-            && this->viewportState.isZoomedOutUnk != 0) {
-            minViewportY = minViewportY - 10;
-            maxViewportY = maxViewportY - 10;
+            && this->viewportState.isZoomedOutUnk) {
+            minViewportY -= 10;
+            maxViewportY -= 10;
         }
 
         if (minViewportX > maxViewportX) {
@@ -77,18 +81,22 @@ namespace Rendering {
             this->viewportState.viewportY = (minViewportY - maxViewportY) / 2 + maxViewportY;
         }
 
-        if (this->viewportState.isZoomedOutUnk == 0) {
+        if (!this->viewportState.isZoomedOutUnk) {
             this->viewportState.currentCameraOffsetX
-                = (DAT_ViewportRenderState::instance.viewportState.viewportX & 0x1f) + 150;
+                = (DAT_ViewportRenderState::instance.viewportState.viewportX & (Enums::VC_TILE_PIXEL_WIDTH - 1))
+                + Enums::VC_MAP_SURFACE_MARGIN_X;
             this->viewportState.currentCameraOffsetY
-                = (DAT_ViewportRenderState::instance.viewportState.viewportY & 0xf) + 8;
+                = (DAT_ViewportRenderState::instance.viewportState.viewportY & (Enums::VC_TILE_PIXEL_HEIGHT - 1))
+                + Enums::VC_TILE_ROW_PIXEL_HEIGHT;
         } else {
-            this->viewportState.currentCameraOffsetX
-                = (DAT_ViewportRenderState::instance.viewportState.viewportX >> 1 & 0xf) + 150;
-            this->viewportState.currentCameraOffsetY
-                = (DAT_ViewportRenderState::instance.viewportState.viewportY >> 1 & 7) + 8;
+            this->viewportState.currentCameraOffsetX = (DAT_ViewportRenderState::instance.viewportState.viewportX >> 1
+                                                           & (Enums::VC_TILE_PIXEL_WIDTH / 2 - 1))
+                + Enums::VC_MAP_SURFACE_MARGIN_X;
+            this->viewportState.currentCameraOffsetY = (DAT_ViewportRenderState::instance.viewportState.viewportY >> 1
+                                                           & (Enums::VC_TILE_PIXEL_HEIGHT / 2 - 1))
+                + Enums::VC_TILE_ROW_PIXEL_HEIGHT;
         }
-        this->viewportState.currentCameraOffsetY = this->viewportState.currentCameraOffsetY + 8;
+        this->viewportState.currentCameraOffsetY += Enums::VC_TILE_ROW_PIXEL_HEIGHT;
     }
 
 }

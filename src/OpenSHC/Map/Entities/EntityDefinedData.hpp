@@ -9,6 +9,7 @@
 #pragma once
 
 #include "OpenSHC/IO/Graphics/GmIDInt.hpp"
+#include "OpenSHC/Map/Entities/EntityUpdateCallback.hpp"
 #include "OpenSHC/Map/Location/Point4ShortXY.hpp"
 #include "OpenSHC/Map/Location/Point8IntXY.hpp"
 
@@ -17,6 +18,7 @@ namespace Map {
     namespace Entities {
 
         using OpenSHC::IO::Graphics::GmIDInt;
+        using OpenSHC::Map::Entities::EntityUpdateCallback;
         using OpenSHC::Map::Location::Point4ShortXY;
         using OpenSHC::Map::Location::Point8IntXY;
 
@@ -25,7 +27,7 @@ namespace Map {
         typedef struct EntityDefinedData {
 
             int field_0x0[9]; // 0x00000000 length: 36
-            pointer EntityCallbacks[44]; // 0x00000024 length: 176
+            EntityUpdateCallback* EntityCallbacks[44]; // 0x00000024 length: 176
             GmIDInt EntityPropertyArray_1[45]; // 0x000000D4 length: 180
             char FireAnimationFrames1[36]; // 0x00000188 length: 36
             int EntityPropertyArray_2[45]; // 0x000001AC length: 180

@@ -50,7 +50,8 @@ namespace Map {
             short orientationRelatedPositionX; // 0x00000026 length: 2
             short orientationRelatedPositionY; // 0x00000028 length: 2
             short field_0x2a; // 0x0000002A length: 2
-            int unknownV; // 0x0000002C length: 4
+            short unknownV; // 0x0000002C length: 2
+            short field_0x2e; // 0x0000002E length: 2
             int field_0x30_animRelated; // 0x00000030 length: 4
             short isSelected; // 0x00000034 length: 2
             undefined1 padding_0x36[2]; // 0x00000036 length: 2
@@ -175,10 +176,7 @@ namespace Map {
             short topSpeedDelayIndex; // 0x000002E0 length: 2
             short movementDistance; // 0x000002E2 length: 2
             int tribeUID; // 0x000002E4 length: 4
-            int workTimer; // 0x000002E8 length: 4
-            int workRelatedA; // 0x000002EC length: 4
-            int workRelatedB; // 0x000002F0 length: 4
-            int workRelatedC; // 0x000002F4 length: 4
+            int workTimers[4]; // 0x000002E8 length: 16
             int av; // 0x000002F8 length: 4
             short working; // 0x000002FC length: 2
             short field_0x2fe; // 0x000002FE length: 2
@@ -196,7 +194,7 @@ namespace Map {
             int manningEngineerUIDRef[4]; // 0x0000031C length: 16
             byte isStalked; // 0x0000032C length: 1
             char field_0x32d; // 0x0000032D length: 1
-            byte disappearFadeAlphaCountdown; // 0x0000032E length: 1
+            char disappearFadeAlphaCountdown; // 0x0000032E length: 1
             byte engineerManningSiegeStateRef_checkType; // 0x0000032F length: 1
             int someMatchTimeVariable; // 0x00000330 length: 4
             undefined1 padding_0x334[2]; // 0x00000334 length: 2
@@ -220,7 +218,8 @@ namespace Map {
             short climbingDirection; // 0x0000035E length: 2
             short unitCanClimb; // 0x00000360 length: 2
             short stoneAmmunition; // 0x00000362 length: 2
-            int climbingState; // 0x00000364 length: 4
+            short climbingState; // 0x00000364 length: 2
+            short field_0x366; // 0x00000366 length: 2
             int workplaceBuildingUID; // 0x00000368 length: 4
             short traderHorsesTrader; // 0x0000036C length: 2
             short someUnitStat4; // 0x0000036E length: 2
@@ -284,7 +283,7 @@ namespace Map {
             char firstNameIndex; // 0x000003EC length: 1
             char rng1_to_70; // 0x000003ED length: 1
             char nextAttackHurtsWall; // 0x000003EE length: 1
-            undefined1 poleturner_spearOrPike; // 0x000003EF length: 1
+            char poleturner_spearOrPike; // 0x000003EF length: 1
             short killedFlagUnk; // 0x000003F0 length: 2
             short field_0x3f2; // 0x000003F2 length: 2
             short field_0x3f4; // 0x000003F4 length: 2
@@ -298,7 +297,7 @@ namespace Map {
             byte field_0x3ff; // 0x000003FF length: 1
             short lastEncounteredEnemyPlayerID; // 0x00000400 length: 2
             byte unknownCountdown_0x402; // 0x00000402 length: 1
-            byte wasOnStoneGate; // 0x00000403 length: 1
+            char wasOnStoneGate; // 0x00000403 length: 1
             int currentTilePosition_2Unk; // 0x00000404 length: 4
             short counter; // 0x00000408 length: 2
             short field_0x40a; // 0x0000040A length: 2

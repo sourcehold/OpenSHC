@@ -7,7 +7,9 @@
 #include "OpenSHC/Map/Buildings/Building.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingTargetMarker.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Rendering/Enums/ViewportConstants.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -35,8 +37,6 @@ namespace Rendering {
     // FUNCTION: STRONGHOLDCRUSADER 0x004E2AD0
     void ViewportRenderState::renderGmOverlayBuilding2(int buildingID, int screenX, int screenY, int tile)
     {
-        BuildingTypeShort buildingType;
-
         int heightOffset = 0;
         if (DAT_BuildingDefinedData::instance
                 .BuildingHeights[DAT_BuildingsState::instance.buildings[buildingID].buildingType]
@@ -103,8 +103,8 @@ namespace Rendering {
                         DAT_TileMapState::instance.cursorOverlayAnimationFrame + 296, 0);
                 }
             }
-            short const bannerState = DAT_BuildingsState::instance.buildings[buildingID].field_0xc2;
-            if (bannerState == 1) {
+            short const targetMarker = DAT_BuildingsState::instance.buildings[buildingID].targetMarker;
+            if (targetMarker == OpenSHC::Map::Buildings::Enums::BTM_UNIT_TARGET) {
                 int const maskImage = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 16;
                 int const overlayImage = DAT_TileMapState::instance.cursorOverlayAnimationFrame;
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
@@ -114,8 +114,9 @@ namespace Rendering {
                             .BuildingHeights[DAT_BuildingsState::instance.buildings[buildingID].buildingType]
                         - heightOffset - 42,
                     OpenSHC::IO::Graphics::GID_FLOATS_NEW, maskImage, 0);
-                DAT_BuildingsState::instance.buildings[buildingID].field_0xc2 = 0;
-            } else if (bannerState == 2) {
+                DAT_BuildingsState::instance.buildings[buildingID].targetMarker
+                    = OpenSHC::Map::Buildings::Enums::BTM_NONE;
+            } else if (targetMarker == OpenSHC::Map::Buildings::Enums::BTM_ENGINEER_TARGET) {
                 int const maskImage = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 132;
                 int const overlayImage = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 116;
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
@@ -125,11 +126,12 @@ namespace Rendering {
                             .BuildingHeights[DAT_BuildingsState::instance.buildings[buildingID].buildingType]
                         - heightOffset - 42,
                     OpenSHC::IO::Graphics::GID_FLOATS_NEW, maskImage, 0);
-                DAT_BuildingsState::instance.buildings[buildingID].field_0xc2 = 0;
+                DAT_BuildingsState::instance.buildings[buildingID].targetMarker
+                    = OpenSHC::Map::Buildings::Enums::BTM_NONE;
             }
         }
         int frame;
-        if (DAT_BuildingsState::instance.buildings[buildingID].useOffsetGraphics == 0) {
+        if (!DAT_BuildingsState::instance.buildings[buildingID].useOffsetGraphics) {
             switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
             case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
                 if (5
@@ -517,12 +519,12 @@ namespace Rendering {
                 }
             }
         }
-        if ((DAT_BuildingsState::instance.buildings[buildingID].displayOwnerFlag != 0)
-            && (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                == OpenSHC::Map::Buildings::BT_OXTETHER)) {
+        if (DAT_BuildingsState::instance.buildings[buildingID].displayOwnerFlag
+            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                == OpenSHC::Map::Buildings::BT_OXTETHER) {
             DAT_RenderedUnitOwner::instance = DAT_BuildingsState::instance.buildings[buildingID].playerColorUnk;
             frame = DAT_BuildingsState::instance.buildings[buildingID].overlayImageID;
-            DAT_CurrentlyRenderedSpriteID::instance = 189;
+            DAT_CurrentlyRenderedSpriteID::instance = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
             if (frame != 0) {
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
@@ -535,11 +537,11 @@ namespace Rendering {
         if (DAT_BuildingsState::instance.buildings[buildingID].animationFrame == 0) {
             return;
         }
-        if (DAT_TileMapState::instance.disableElevationRendering != 0) {
+        if (DAT_TileMapState::instance.disableElevationRendering) {
             return;
         }
         DAT_CurrentlyRenderedSpriteID::instance = (GmID)DAT_BuildingsState::instance.buildings[buildingID].spriteID2;
-        buildingType = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
+        BuildingTypeShort buildingType = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
         DAT_RenderedUnitOwner::instance = 0;
         if (buildingType == OpenSHC::Map::Buildings::BT_KILLINGPIT
             && DAT_BuildingsState::instance.buildings[buildingID].owner
@@ -553,12 +555,13 @@ namespace Rendering {
                 DAT_TextureRenderCoreObject::ptr)();
             if (DAT_BuildingsState::instance.buildings[buildingID].drawBridgeState1 == 0) {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setMapSurfaceHeightRange,
-                    DAT_TextureRenderCoreObject::ptr)(screenY - 23 < 0 ? 0 : screenY - 23, 2076);
+                    DAT_TextureRenderCoreObject::ptr)(
+                    screenY - 23 < 0 ? 0 : screenY - 23, Enums::VC_MAP_SURFACE_HEIGHT);
             }
         }
         buildingType = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
         if (buildingType == OpenSHC::Map::Buildings::BT_TOWER2) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].useOffsetGraphics == 0) {
+            if (!DAT_BuildingsState::instance.buildings[buildingID].useOffsetGraphics) {
                 int frame = DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite2;
                 if (frame != 0) {
                     MACRO_CALL_MEMBER(
@@ -573,7 +576,7 @@ namespace Rendering {
                 }
             }
         } else if (buildingType == OpenSHC::Map::Buildings::BT_TOWER3) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].useOffsetGraphics == 0) {
+            if (!DAT_BuildingsState::instance.buildings[buildingID].useOffsetGraphics) {
                 int frame = DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite2;
                 if (frame != 0) {
                     MACRO_CALL_MEMBER(
@@ -588,7 +591,7 @@ namespace Rendering {
                 }
             }
         } else if (buildingType == OpenSHC::Map::Buildings::BT_TOWER4) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].useOffsetGraphics == 0) {
+            if (!DAT_BuildingsState::instance.buildings[buildingID].useOffsetGraphics) {
                 int frame = DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite2;
                 if (frame != 0) {
                     MACRO_CALL_MEMBER(
@@ -603,7 +606,7 @@ namespace Rendering {
                 }
             }
         } else if (buildingType == OpenSHC::Map::Buildings::BT_TOWER5) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].useOffsetGraphics == 0) {
+            if (!DAT_BuildingsState::instance.buildings[buildingID].useOffsetGraphics) {
                 int frame = DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite2;
                 if (frame != 0) {
                     MACRO_CALL_MEMBER(
