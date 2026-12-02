@@ -199,7 +199,7 @@ namespace Map {
             this->entityArray[entityID].startingHeight_2 = sVar7;
             this->entityArray[entityID].height_2 = sVar7;
             this->entityArray[entityID].startingHeight = sVar7;
-            this->entityArray[entityID].unkMinusOne = 0;
+            this->entityArray[entityID].blendStrength = 0;
             /*
               sets DAT_TempBuildingOrientation
              */

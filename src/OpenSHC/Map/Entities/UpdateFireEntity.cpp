@@ -23,21 +23,21 @@ namespace Map {
         short const fireParameter
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].fireParameter_0xb6;
         if (fireParameter == 5) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 8;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 8;
         } else if (fireParameter == 4) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 9;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 9;
         } else if (fireParameter == 3) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 12;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 12;
         } else if (fireParameter == 2) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 14;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 14;
         } else {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 16;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 16;
         }
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmID = 0x76;
         short const tracker = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker;
         int frame = 0;
         if (tracker < 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkMinusOne = 32;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 32;
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker
                 = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker + 1;
             frame = 1;
