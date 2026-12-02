@@ -142,6 +142,10 @@ OpenSHC::Map::Units::UpdateOx
 OpenSHC::Map::Units::UpdateMiner
     OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::UpdateHealer
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
 OpenSHC::Map::Units::UpdateInnkeeper
     OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
     OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
@@ -329,6 +333,12 @@ OpenSHC::Map::Units::UpdateCrusaderArcher
     OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
 OpenSHC::Map::Units::UpdateCrossbowman
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::UpdateSpearman
+    OpenSHC::Rendering::ViewportRenderState::xyAreValid
+    OpenSHC::Map::Units::UnitsState::returnFalseStub
+    OpenSHC::Map::Units::UnitsState::findAndDestroyAdjacentEnemyLadder
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
 OpenSHC::Map::Units::UpdatePikeman
     OpenSHC::Rendering::ViewportRenderState::xyAreValid
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
