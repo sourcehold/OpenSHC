@@ -12,7 +12,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00530FD0
         BOOLEnum UnitsState::checkIfCitizenUnitIsAliveBasedOnState(int unitID)
         {
-            return 111 <= this->units[unitID].state.generic && this->units[unitID].state.generic <= 116;
+            return this->units[unitID].state.generic >= States::US_DEATH_01
+                && this->units[unitID].state.generic <= States::US_STONE_DEATH_03;
         }
 
     }

@@ -24,14 +24,14 @@ namespace Map {
                 return;
             }
             /* if current tile position is occupied */
-            int _isInserted = 0;
+            BOOLEnum _isInserted = FALSE;
             int _unitIDOfAUnitOnSameTile = DAT_TileMapState::instance.UnitLayer[unitIDCurrentTilePosition];
             int _index;
-            for (_index = 0; _index < 2000; _index++) {
-                if (unitID < _unitIDOfAUnitOnSameTile && _isInserted == 0) {
+            for (_index = 0; _index < 2000; ++_index) {
+                if (unitID < _unitIDOfAUnitOnSameTile && !_isInserted) {
                     _unitIDArray[_index] = unitID;
-                    _index++;
-                    _isInserted = 1;
+                    ++_index;
+                    _isInserted = TRUE;
                 }
                 _unitIDArray[_index] = _unitIDOfAUnitOnSameTile;
                 _unitIDOfAUnitOnSameTile = this->units[_unitIDOfAUnitOnSameTile].nextUnitOnTheSameTile;
@@ -39,10 +39,10 @@ namespace Map {
                     break;
                 }
             }
-            _index++;
-            if (_isInserted == 0) {
+            ++_index;
+            if (!_isInserted) {
                 _unitIDArray[_index] = unitID;
-                _index++;
+                ++_index;
             }
             _unitIDArray[_index] = 0;
             int _previousUnitID = _unitIDArray[0];
@@ -67,7 +67,7 @@ namespace Map {
                     && this->units[_sameTileUnitID].movementSpeed < _lowestMovementSpeed) {
                     _lowestMovementSpeed = this->units[_sameTileUnitID].movementSpeed;
                 }
-                _speedIndex++;
+                ++_speedIndex;
             } while (_speedIndex < 2000);
             int _delayIndex = 0;
             do {
@@ -84,7 +84,7 @@ namespace Map {
                         _lowestMovementSpeed = 0;
                     }
                 }
-                _delayIndex++;
+                ++_delayIndex;
             } while (_delayIndex < 2000);
         }
 

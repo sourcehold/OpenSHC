@@ -9,11 +9,11 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00536DE0
         void UnitsState::clearSelectionCountsAndPlayerIDs()
         {
-            for (int i = 1; i < 9; i++) {
+            for (int i = 1; i < countof(this->unitCountOfSelection); ++i) {
                 this->unitCountOfSelection[i] = 0;
             }
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 this->units[DAT_CurrentUnitSlotID::instance].ifSelectedThenPlayerID = 0;
             }
         }

@@ -14,7 +14,7 @@ namespace Map {
             for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {
                 if (this->units[unitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL && !this->units[unitID].dying
                     && this->units[unitID].unitType == unitType) {
-                    _count = _count + 1;
+                    ++_count;
                 }
             }
             return _count;

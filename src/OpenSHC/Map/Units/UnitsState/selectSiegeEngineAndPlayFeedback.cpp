@@ -26,7 +26,7 @@ namespace Map {
             this->units[unitID].isSelected = 1;
             this->units[unitID].selectionRelatedFlag = 1;
             this->units[unitID].ifSelectedThenPlayerID = playerID;
-            this->unitCountOfSelection[playerID] = this->unitCountOfSelection[playerID] + 1;
+            ++this->unitCountOfSelection[playerID];
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribeAndUpdateTribeMovementSpeed,
                 DAT_TribesState::ptr)(playerID, unitID, tribeID);
             if (DAT_TribesState::instance.tribes[tribeID].owner
