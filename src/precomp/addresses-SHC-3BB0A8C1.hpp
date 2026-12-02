@@ -26964,7 +26964,7 @@ enum {
     // location: OpenSHC/UI/MenuTextInputState
     // type: function
     SHC_3BB0A8C1_0x00491750 = 0x00491750,
-    // label: meth_0x4917c0
+    // label: closeAllModalDialogs
     // location: OpenSHC/UI/MenuTextInputState
     // type: function
     SHC_3BB0A8C1_0x004917C0 = 0x004917C0,
@@ -75632,7 +75632,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00583630 = 0x00583630,
     // label: _memmove
-    // location: HoldStrong_lib
+    // location: OpenSHC/OS
     // type: function
     SHC_3BB0A8C1_0x00583760 = 0x00583760,
     // type: function
@@ -96454,7 +96454,7 @@ enum {
     SHC_3BB0A8C1_0x00DF295C = 0x00DF295C,
     // label: DAT_CounterFoodWarningInterval
     // location:
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00DF2960 = 0x00DF2960,
     // type: /undefined4
     SHC_3BB0A8C1_0x00DF2964 = 0x00DF2964,
@@ -97310,17 +97310,15 @@ enum {
     // label: DAT_Section1125Copy
     // location:
     SHC_3BB0A8C1_0x00DF5AD0 = 0x00DF5AD0,
-    // label: DAT_SkMasters2Data_Version
+    // label: DAT_SkMasters2Data
     // location:
-    // type: /float
+    // type: OpenSHC/IO/SkMasters2Data
     SHC_3BB0A8C1_0x00DF6248 = 0x00DF6248,
     // label: DAT_SkMasters2Data_Count
     // location:
-    // type: /int
     SHC_3BB0A8C1_0x00DF624C = 0x00DF624C,
     // label: DAT_SkMasters2DataArray
     // location:
-    // type: OpenSHC/IO/SkMasterDataEntry[250]
     SHC_3BB0A8C1_0x00DF6250 = 0x00DF6250,
     // label: DAT_SkMasterDataEntries
     // location:
@@ -97561,9 +97559,9 @@ enum {
     SHC_3BB0A8C1_0x00ED3144 = 0x00ED3144,
     // type: /undefined4
     SHC_3BB0A8C1_0x00ED3148 = 0x00ED3148,
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00ED314C = 0x00ED314C,
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00ED3154 = 0x00ED3154,
     // label: DAT_RenderedUnitOwner
     // location:
@@ -97573,15 +97571,15 @@ enum {
     SHC_3BB0A8C1_0x00ED315C = 0x00ED315C,
     // label: DAT_RenderMap_DrawSomeY
     // location:
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00ED3160 = 0x00ED3160,
     // label: DAT_RenderMap_YOffset
     // location:
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00ED3164 = 0x00ED3164,
     // label: DAT_RenderMap_ImageID
     // location:
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00ED3168 = 0x00ED3168,
     // label: DAT_RenderMap_SecondBlitImageIndex
     // location:
@@ -97594,11 +97592,11 @@ enum {
     // label: DAT_GmImageAddressToBeRendered
     // label: DAT_RenderMap_ResImageID
     // location:
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00ED3174 = 0x00ED3174,
     // label: DAT_RenderMap_DrawSomeX
     // location:
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00ED3178 = 0x00ED3178,
     // label: DAT_RenderMap_WhatToDraw
     // location:

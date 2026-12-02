@@ -24,9 +24,8 @@ namespace Map {
                             <= unitHeight + 32
                         && this->units[_otherUnitID].buildingHeight + this->units[_otherUnitID].terrainOrClimbHeight
                             >= unitHeight - 32
-                        && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::shouldUnitsEngageInMelee, this)(
-                               unitID, _otherUnitID)
-                            == FALSE
+                        && !MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::shouldUnitsEngageInMelee, this)(
+                            unitID, _otherUnitID)
                         && (DAT_GameState::instance.mapAndTime.playerTeams[this->units[_otherUnitID].owner]
                                 != DAT_GameState::instance.mapAndTime.playerTeams[_ownerPlayerID]
                             || _ownerPlayerID == 0)) {

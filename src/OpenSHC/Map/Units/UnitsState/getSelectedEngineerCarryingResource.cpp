@@ -16,11 +16,10 @@ namespace Map {
         uint UnitsState::getSelectedEngineerCarryingResource()
         {
             /* Does not dirty EDX. -TheRedDaemon */
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::selectionContainsEngineersOnly, this)()
-                != FALSE) {
+            if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::selectionContainsEngineersOnly, this)()) {
                 int _currentPlayerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                 for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                    DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                    ++DAT_CurrentUnitSlotID::instance) {
                     if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                         continue;
                     }

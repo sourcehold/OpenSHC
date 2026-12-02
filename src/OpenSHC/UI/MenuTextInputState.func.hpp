@@ -28,9 +28,9 @@ namespace UI {
             &MenuTextInputState::clearAnyOtherModalDialogs)
         clearAnyOtherModalDialogs;
 
-        MACRO_FUNCTION_RESOLVER(
-            void (MenuTextInputState::*)(), false, Address::SHC_3BB0A8C1_0x004917C0, &MenuTextInputState::meth_0x4917c0)
-        meth_0x4917c0;
+        MACRO_FUNCTION_RESOLVER(void (MenuTextInputState::*)(), false, Address::SHC_3BB0A8C1_0x004917C0,
+            &MenuTextInputState::closeAllModalDialogs)
+        closeAllModalDialogs;
 
         MACRO_FUNCTION_RESOLVER(void (MenuTextInputState::*)(), false, Address::SHC_3BB0A8C1_0x00493900,
             &MenuTextInputState::popModalDialog)

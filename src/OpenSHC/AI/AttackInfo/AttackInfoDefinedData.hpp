@@ -27,7 +27,11 @@ namespace AI {
             int AttackWaveDurationPerAttacker[10]; // 0x00000050 length: 40
             int AIAttackWaveTargetDelay[10]; // 0x00000078 length: 40
             int AIReservedTroopBudget[10]; // 0x000000A0 length: 40
-            undefined1 padding_0xc8[36]; // 0x000000C8 length: 36
+            MappersEnum field_0xc8[5]; // 0x000000C8 length: 20
+            int field_0xdc; // 0x000000DC length: 4
+            int field_0xe0; // 0x000000E0 length: 4
+            int field_0xe4; // 0x000000E4 length: 4
+            int field_0xe8; // 0x000000E8 length: 4
             short SiegeCrewPositionOffsets[16][2]; // 0x000000EC length: 64
             AITribeTypeInt field_0x12c[20]; // 0x0000012C length: 80
             AITribeTypeInt field_0x17c[20]; // 0x0000017C length: 80
@@ -57,8 +61,7 @@ namespace AI {
             AITribeTypeInt field_0x8fc[20]; // 0x000008FC length: 80
             AITribeTypeInt field_0x94c[20]; // 0x0000094C length: 80
             AITribeTypeInt field_0x99c[20]; // 0x0000099C length: 80
-            undefined1 padding_0x9ec[36]; // 0x000009EC length: 36
-            undefined1 padding_0xa10[36]; // 0x00000A10 length: 36
+            undefined field_0x9ec[72]; // 0x000009EC length: 72
 
         } AttackInfoDefinedData;
 #pragma pack(pop)
