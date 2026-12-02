@@ -72,7 +72,7 @@ namespace Map {
             short pathError; // 0x00000072 length: 2
             short pathAxisCase; // 0x00000074 length: 2
             byte unused_0x76[2]; // 0x00000076 length: 2
-            int speedUnk; // 0x00000078 length: 4
+            float speedUnk; // 0x00000078 length: 4
             float vCos; // 0x0000007C length: 4
             float vSin; // 0x00000080 length: 4
             short travelledDistance; // 0x00000084 length: 2
@@ -85,7 +85,7 @@ namespace Map {
             short velocityUnk; // 0x00000096 length: 2
             float _elapsedTimeOrGravityAccumulator; // 0x00000098 length: 4
             short startingAngle; // 0x0000009C length: 2
-            word graphicRotationUnk; // 0x0000009E length: 2
+            short graphicRotationUnk; // 0x0000009E length: 2
             short unitID; // 0x000000A0 length: 2
             short unitID_OR_seaGullID; // 0x000000A2 length: 2
             undefined1 padding_0xa4[2]; // 0x000000A4 length: 2

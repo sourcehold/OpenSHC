@@ -75632,7 +75632,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00583630 = 0x00583630,
     // label: _memmove
-    // location: HoldStrong_lib
+    // location: OpenSHC/OS
     // type: function
     SHC_3BB0A8C1_0x00583760 = 0x00583760,
     // type: function

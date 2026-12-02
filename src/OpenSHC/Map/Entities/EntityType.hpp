@@ -35,6 +35,7 @@ namespace Map {
             ET_UNKNOWN_30 = 30, // 0x0000001E
             ET_SLINGER = 33, // 0x00000021
             ET_FIRETHROWER = 34, // 0x00000022
+            ET_UNKNOWN_35 = 35, // 0x00000023
             ET_FIRETHROWER_UNTARGETED = 36, // 0x00000024
             ET_FIREBALLISTA = 37, // 0x00000025
             ET_GOLD_POPUP = 40, // 0x00000028
