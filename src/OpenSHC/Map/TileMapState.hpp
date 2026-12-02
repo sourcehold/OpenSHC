@@ -12,11 +12,11 @@
 #include "OpenSHC/Commands/MappersEnumShort.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnumInt.hpp"
-#include "OpenSHC/Map/Buildings/BuildingPlacementFailStateInt.hpp"
-#include "OpenSHC/Map/Buildings/BuildingPlacementWarningInt.hpp"
-#include "OpenSHC/Map/Buildings/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailStateInt.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingPlacementWarningInt.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Enums/EditorAffectTypeInt.hpp"
 #include "OpenSHC/Map/Enums/HitSoundMaterialInt.hpp"
@@ -42,11 +42,11 @@ namespace Map {
     using OpenSHC::Map::Moat;
     using OpenSHC::Map::PitchDitch;
     using OpenSHC::Map::Buildings::BuildingFailReasonEnumInt;
-    using OpenSHC::Map::Buildings::BuildingPlacementFailStateInt;
-    using OpenSHC::Map::Buildings::BuildingPlacementWarningInt;
-    using OpenSHC::Map::Buildings::BuildingTilePlacementResult;
     using OpenSHC::Map::Buildings::BuildingType;
     using OpenSHC::Map::Buildings::BuildingTypeShort;
+    using OpenSHC::Map::Buildings::Enums::BuildingPlacementFailStateInt;
+    using OpenSHC::Map::Buildings::Enums::BuildingPlacementWarningInt;
+    using OpenSHC::Map::Buildings::Enums::BuildingTilePlacementResult;
     using OpenSHC::Map::Enums::CardinalDirection;
     using OpenSHC::Map::Enums::EditorAffectTypeInt;
     using OpenSHC::Map::Enums::HitSoundMaterialInt;

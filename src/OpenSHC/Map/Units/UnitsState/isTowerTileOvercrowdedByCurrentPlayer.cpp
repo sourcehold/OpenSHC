@@ -40,10 +40,10 @@ namespace Map {
                     }
                     int _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
                     int _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
-                    /* The original counts the own units in the parameter's stack slot. */
+                    // the original counts the own units in the parameter's stack slot
                     tile = 0;
                     int _constructionTile = 0;
-                    /* a do-while: the original runs the body once even when there is no construction tile */
+                    // a do-while: the body runs once even without a construction tile (a for loses the match)
                     do {
                         MACRO_CALL_MEMBER(
                             OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, DAT_TileMapState::ptr)(
@@ -68,14 +68,20 @@ namespace Map {
                         }
                         _tileCapacity -= tile;
                         int _selectedUnitCount = 0;
-                        for (int i = 0; i <= countof(this->selectionUnitType) - 1; ++i) {
-                            if (i != Selection::USE_E_KNIGHTS && i != Selection::USE_E_LADDERMEN
-                                && i != Selection::USE_E_BATTERING_RAMS && i != Selection::USE_E_TREBUCHETS
-                                && i != Selection::USE_E_CATAPULTS && i != Selection::USE_E_SIEGETOWERS) {
-                                _selectedUnitCount += this->selectionUnitType[i];
+                        for (int selectionType = 0; selectionType <= countof(this->selectionUnitType) - 1;
+                            ++selectionType) {
+                            if (selectionType != Selection::USE_E_KNIGHTS && selectionType != Selection::USE_E_LADDERMEN
+                                && selectionType != Selection::USE_E_BATTERING_RAMS
+                                && selectionType != Selection::USE_E_TREBUCHETS
+                                && selectionType != Selection::USE_E_CATAPULTS
+                                && selectionType != Selection::USE_E_SIEGETOWERS) {
+                                _selectedUnitCount += this->selectionUnitType[selectionType];
                             }
                         }
-                        return _selectedUnitCount > _tileCapacity * 2;
+                        if (_selectedUnitCount > _tileCapacity * 2) {
+                            return TRUE;
+                        }
+                        return FALSE;
                     }
                 }
             }

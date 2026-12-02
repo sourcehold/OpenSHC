@@ -49,6 +49,7 @@ namespace Map {
                 US_UNKNOWN_120 = 120, // 0x00000078
                 US_UNKNOWN_121 = 121, // 0x00000079
                 US_APPEAR = 122, // 0x0000007A
+                US_UNKNOWN_123 = 123, // 0x0000007B
                 US_DIG_MOAT = 124, // 0x0000007C
                 US_DIG = 125, // 0x0000007D
                 US_ASSASSIN_THROWING_HOOK = 126, // 0x0000007E

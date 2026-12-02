@@ -5,13 +5,14 @@
 #include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Commands/MappersEnumShort.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
-#include "OpenSHC/Map/Buildings/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Enums/HitSoundMaterialInt.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransitionInt.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
+#include "OpenSHC/Map/Enums/MoatStageInt.hpp"
 #include "OpenSHC/Map/Enums/TerrainHeightBrushModeShort.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
@@ -24,13 +25,14 @@ namespace Map {
         using OpenSHC::Commands::MappersEnum;
         using OpenSHC::Commands::MappersEnumShort;
         using OpenSHC::IO::PackagedFileMagicNum;
-        using OpenSHC::Map::Buildings::BuildingTilePlacementResult;
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::Map::Buildings::BuildingTypeShort;
+        using OpenSHC::Map::Buildings::Enums::BuildingTilePlacementResult;
         using OpenSHC::Map::Enums::CardinalDirection;
         using OpenSHC::Map::Enums::HitSoundMaterialInt;
         using OpenSHC::Map::Enums::LoweredViewTransitionInt;
         using OpenSHC::Map::Enums::MapOrientation;
+        using OpenSHC::Map::Enums::MoatStageInt;
         using OpenSHC::Map::Enums::TerrainHeightBrushModeShort;
         using OpenSHC::Map::LogicHelpers::Logic1;
         using OpenSHC::Map::LogicHelpers::Logic2;
