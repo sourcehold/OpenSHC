@@ -19,12 +19,12 @@ namespace Map {
         void UnitsState::updateUnitFadeAndVisibilityNearStructures(int unitID)
         {
             int _fadeType = 0;
+            BOOLEnum _isOnDefensiveStructure = FALSE;
+            int _towerFadeType = 0;
+            int _gateFadeType = 0;
             int _tile = DAT_UnitsState::instance.units[unitID].tile;
             int const buildingID = DAT_TileMapState::instance.BuildingLayer[_tile];
             uint _logicFlags = DAT_TileMapState::instance.LogicLayer[_tile];
-            int _gateFadeType = 0;
-            BOOLEnum _isOnDefensiveStructure = FALSE;
-            int _towerFadeType = 0;
             if (DAT_UnitsState::instance.units[unitID].unknownCountdown_0x402 != 0) {
                 --DAT_UnitsState::instance.units[unitID].unknownCountdown_0x402;
             }
@@ -73,12 +73,12 @@ namespace Map {
                 }
             }
             if (_gateFadeType != 0) {
-                uint const destinationFlags
-                    = DAT_TileMapState::instance
-                          .LogicLayer[DAT_UnitsState::instance.units[unitID].destinationTilePosition];
                 int const destinationBuildingID
                     = DAT_TileMapState::instance
                           .BuildingLayer[DAT_UnitsState::instance.units[unitID].destinationTilePosition];
+                uint const destinationFlags
+                    = DAT_TileMapState::instance
+                          .LogicLayer[DAT_UnitsState::instance.units[unitID].destinationTilePosition];
                 if ((destinationFlags & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0
                     && (destinationFlags & LogicHelpers::L_STOCKPILEUnk) == 0) {
                     DAT_UnitsState::instance.units[unitID].unknownCountdown_0x402 = 0;
@@ -98,18 +98,24 @@ namespace Map {
             } else {
                 DAT_UnitsState::instance.units[unitID].field_0x308 = 0;
             }
-            if (DAT_UnitsState::instance.units[unitID].unknownCountdown_0x402 == 0
-                || (DAT_TileMapState::instance.MiscDisplayLayer[DAT_UnitsState::instance.units[unitID].nextTileUnk]
-                       & LogicHelpers::MD_BATCHED_SPRITES)
-                    != 0) {
+            // 0 is stored in both arms (one arm behind an || loses the match)
+            if (DAT_UnitsState::instance.units[unitID].unknownCountdown_0x402 != 0) {
+                if ((DAT_TileMapState::instance.MiscDisplayLayer[DAT_UnitsState::instance.units[unitID].nextTileUnk]
+                        & LogicHelpers::MD_BATCHED_SPRITES)
+                    == 0) {
+                    if ((DAT_TileMapState::instance
+                                .MiscDisplayLayer[DAT_UnitsState::instance.units[unitID].currentTilePosition_2Unk]
+                            & LogicHelpers::MD_BATCHED_SPRITES)
+                        != 0) {
+                        DAT_UnitsState::instance.units[unitID].vanish = 15;
+                    } else if (DAT_UnitsState::instance.units[unitID].vanish <= 0) {
+                        DAT_UnitsState::instance.units[unitID].vanish = 1;
+                    }
+                } else {
+                    DAT_UnitsState::instance.units[unitID].vanish = 0;
+                }
+            } else {
                 DAT_UnitsState::instance.units[unitID].vanish = 0;
-            } else if ((DAT_TileMapState::instance
-                               .MiscDisplayLayer[DAT_UnitsState::instance.units[unitID].currentTilePosition_2Unk]
-                           & LogicHelpers::MD_BATCHED_SPRITES)
-                != 0) {
-                DAT_UnitsState::instance.units[unitID].vanish = 15;
-            } else if (DAT_UnitsState::instance.units[unitID].vanish <= 0) {
-                DAT_UnitsState::instance.units[unitID].vanish = 1;
             }
             if (_fadeType != 0) {
                 DAT_UnitsState::instance.units[unitID].fadeType = _fadeType;

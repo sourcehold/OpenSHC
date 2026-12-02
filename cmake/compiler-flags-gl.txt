@@ -294,7 +294,6 @@ src/OpenSHC/Map/Units/UnitsState/giveMoveCommand.cpp
 src/OpenSHC/Map/Units/UnitsState/handleUnitMovementWhenTargetingBuildings.cpp
 src/OpenSHC/Map/Units/UnitsState/harassBuildingsWithSiegeAI.cpp
 src/OpenSHC/Map/Units/UnitsState/ifAnyUnitOnSameTileIsLadderInRightDirection.cpp
-src/OpenSHC/Map/Units/UnitsState/isTowerTileOvercrowdedByCurrentPlayer.cpp
 src/OpenSHC/Map/Units/UnitsState/isWorkerAtProductionIdleState.cpp
 src/OpenSHC/Map/Units/UnitsState/prepareProjectileTarget.cpp
 src/OpenSHC/Map/Units/UnitsState/processEntityDamageToUnit.cpp
