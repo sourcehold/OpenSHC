@@ -2,10 +2,13 @@
   path: 'OpenSHC/Text/UserTextHandler.func.hpp'
 */
 
+#include "OpenSHC/Text/Enums/TextInputCapacity.hpp"
 #include "OpenSHC/Text/UserTextHandler.hpp"
 namespace OpenSHC {
 namespace Text {
     namespace UserTextHandler_Func {
+
+        using OpenSHC::Text::Enums::TextInputCapacity;
 
         // Constructor
 

@@ -49,7 +49,7 @@ namespace Map {
                 _boxBottom = DAT_MouseState::instance.selectionBox.bottom;
             }
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL
                     || this->units[DAT_CurrentUnitSlotID::instance].dying
                     || this->units[DAT_CurrentUnitSlotID::instance].isSelectable_OR_matchTime == 0
@@ -83,35 +83,35 @@ namespace Map {
                     == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
                     if (this->units[DAT_CurrentUnitSlotID::instance].unitType == OpenSHC::Map::Units::UT_LORD) {
                         _lordUnitID = DAT_CurrentUnitSlotID::instance;
-                        _otherOwnUnits = _otherOwnUnits + 1;
+                        ++_otherOwnUnits;
                     } else {
-                        _nonLordOwnUnits = _nonLordOwnUnits + 1;
+                        ++_nonLordOwnUnits;
                         if (this->units[DAT_CurrentUnitSlotID::instance].unitType
                             == OpenSHC::Map::Units::UT_S_CATAPULT) {
-                            _catapults = _catapults + 1;
+                            ++_catapults;
                         } else if (this->units[DAT_CurrentUnitSlotID::instance].unitType
                             == OpenSHC::Map::Units::UT_S_TREBUCHET) {
-                            _trebuchets = _trebuchets + 1;
+                            ++_trebuchets;
                         } else if (this->units[DAT_CurrentUnitSlotID::instance].unitType
                             == OpenSHC::Map::Units::UT_S_TOWER) {
-                            _siegeTowers = _siegeTowers + 1;
+                            ++_siegeTowers;
                         } else if (this->units[DAT_CurrentUnitSlotID::instance].unitType
                             == OpenSHC::Map::Units::UT_S_BATTERINGRAM) {
-                            _batteringRams = _batteringRams + 1;
+                            ++_batteringRams;
                         } else if (this->units[DAT_CurrentUnitSlotID::instance].unitType
                             == OpenSHC::Map::Units::UT_S_SHIELD) {
-                            _shields = _shields + 1;
+                            ++_shields;
                         } else if (this->units[DAT_CurrentUnitSlotID::instance].unitType
                             == OpenSHC::Map::Units::UT_S_MANGONEL) {
-                            _mangonels = _mangonels + 1;
+                            ++_mangonels;
                         } else if (this->units[DAT_CurrentUnitSlotID::instance].unitType
                             == OpenSHC::Map::Units::UT_S_BALLISTA) {
-                            _ballistas = _ballistas + 1;
+                            ++_ballistas;
                         } else if (this->units[DAT_CurrentUnitSlotID::instance].unitType
                             == OpenSHC::Map::Units::UT_S_FBALLISTA) {
-                            _fireBallistas = _fireBallistas + 1;
+                            ++_fireBallistas;
                         } else {
-                            _otherOwnUnits = _otherOwnUnits + 1;
+                            ++_otherOwnUnits;
                         }
                     }
                 } else if (this->units[DAT_CurrentUnitSlotID::instance].owner != 0) {
@@ -119,7 +119,7 @@ namespace Map {
                 }
             }
             if (_lordUnitID != 0 && _nonLordOwnUnits != 0) {
-                _otherOwnUnits = _otherOwnUnits - 1;
+                --_otherOwnUnits;
                 _lordUnitID = 0;
             }
             DragBoxSelectionPriority _priority;
@@ -131,7 +131,7 @@ namespace Map {
             }
             this->totalUnitsInSelection = 0;
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 this->units[DAT_CurrentUnitSlotID::instance].isSelected = 0;
                 if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL
                     || this->units[DAT_CurrentUnitSlotID::instance].dying

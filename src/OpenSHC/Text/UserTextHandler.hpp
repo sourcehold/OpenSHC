@@ -8,14 +8,14 @@
 
 #pragma once
 
+#include "OpenSHC/Text/Enums/TextInputCapacity.hpp"
 #include "OpenSHC/Text/TextArrayIndexTypeInt.hpp"
-#include "OpenSHC/Text/TextInputCapacity.hpp"
 
 namespace OpenSHC {
 namespace Text {
 
     using OpenSHC::Text::TextArrayIndexTypeInt;
-    using OpenSHC::Text::TextInputCapacity;
+    using OpenSHC::Text::Enums::TextInputCapacity;
 
 #pragma pack(push, 1)
 

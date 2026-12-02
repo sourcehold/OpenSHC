@@ -25,16 +25,15 @@ namespace Map {
         {
             this->unitCountOfSelection[playerID] = 0;
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 if (this->units[DAT_CurrentUnitSlotID::instance].logicalState == OpenSHC::Map::Units::ULS_NORMAL
                     && !this->units[DAT_CurrentUnitSlotID::instance].dying
                     && this->units[DAT_CurrentUnitSlotID::instance].owner == playerID
                     && MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::unitIsSelectedByPlayer,
-                           DAT_TribesState::ptr)(DAT_CurrentUnitSlotID::instance)
-                        != FALSE) {
+                        DAT_TribesState::ptr)(DAT_CurrentUnitSlotID::instance)) {
                     this->units[DAT_CurrentUnitSlotID::instance].ifSelectedThenPlayerID = playerID;
                     this->units[DAT_CurrentUnitSlotID::instance].selectionRelatedFlag = 1;
-                    this->unitCountOfSelection[playerID] = this->unitCountOfSelection[playerID] + 1;
+                    ++this->unitCountOfSelection[playerID];
                 }
             }
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::snapshotSelectionTribeAndComputeStance,

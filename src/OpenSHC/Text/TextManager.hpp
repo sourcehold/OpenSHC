@@ -11,9 +11,9 @@
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTargetInt.hpp"
+#include "OpenSHC/Text/Enums/SlantedFontSetInt.hpp"
 #include "OpenSHC/Text/FontSizeClass.hpp"
 #include "OpenSHC/Text/GameLanguageInt.hpp"
-#include "OpenSHC/Text/SlantedFontSetInt.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/CodePageInt.hpp"
@@ -28,8 +28,8 @@ namespace Text {
     using OpenSHC::Rendering::Enums::RenderTargetInt;
     using OpenSHC::Text::FontSizeClass;
     using OpenSHC::Text::GameLanguageInt;
-    using OpenSHC::Text::SlantedFontSetInt;
     using OpenSHC::Text::TextAlignment;
+    using OpenSHC::Text::Enums::SlantedFontSetInt;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
     using OpenSHC::WindowsHelper::Enums::CodePageInt;
 

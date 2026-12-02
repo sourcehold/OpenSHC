@@ -4,7 +4,7 @@
 
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
-#include "OpenSHC/Text/SlantedFontSetInt.hpp"
+#include "OpenSHC/Text/Enums/SlantedFontSetInt.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/Text/TextManager.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -16,8 +16,8 @@ namespace Text {
 
         using OpenSHC::DE::SHCDE::eTextSections;
         using OpenSHC::Rendering::Colors::BGR24;
-        using OpenSHC::Text::SlantedFontSetInt;
         using OpenSHC::Text::TextAlignment;
+        using OpenSHC::Text::Enums::SlantedFontSetInt;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         MACRO_FUNCTION_RESOLVER(void (TextManager::*)(char const*, int, int, TextAlignment, uint, uint, int, BOOLEnum),
