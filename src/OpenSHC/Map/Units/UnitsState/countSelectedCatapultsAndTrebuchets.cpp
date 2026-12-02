@@ -25,7 +25,7 @@ namespace Map {
             }
             int _count = 0;
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }
@@ -40,7 +40,7 @@ namespace Map {
                 }
                 if (this->units[DAT_CurrentUnitSlotID::instance].unitType == OpenSHC::Map::Units::UT_S_CATAPULT
                     || this->units[DAT_CurrentUnitSlotID::instance].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET) {
-                    _count = _count + 1;
+                    ++_count;
                     this->unitIDSelectedCatapultOrTrebuchet = DAT_CurrentUnitSlotID::instance;
                 }
             }

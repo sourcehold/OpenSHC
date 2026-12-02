@@ -133,8 +133,7 @@ namespace Rendering {
 
         void renderDebugDataMousePointing(int x, int y, int width, int height);
 
-        void setupViewport(
-            undefined4 windowX, undefined4 windowY, undefined4 screenPixelWidth, undefined4 screenPixelHeight);
+        void setupViewport(int windowX, int windowY, int screenPixelWidth, int screenPixelHeight);
 
         void resetupViewport(int zoomUnk);
 

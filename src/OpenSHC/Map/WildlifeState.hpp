@@ -55,7 +55,7 @@ namespace Map {
 
         BOOLEnum buildRallyPointPathForTribe(int param_1, int param_2);
 
-        undefined4 hasAdjacentCellWithField24Or25(int param_1, int param_2);
+        BOOLEnum hasAdjacentCellWithField24Or25(int cellX, int cellY);
 
         BOOLEnum isAttackStagingCandidateCell(int cellX, int cellY);
 

@@ -19,6 +19,7 @@ namespace Map {
             ET_TREBUCHET = 3, // 0x00000003
             ET_MANGONEL = 4, // 0x00000004
             ET_CROSSBOWARROW = 7, // 0x00000007
+            ET_UNKNOWN_8 = 8, // 0x00000008
             ET_FIRE = 9, // 0x00000009
             ET_FLAG_1 = 10, // 0x0000000A
             ET_FLAG_4 = 11, // 0x0000000B
@@ -34,6 +35,7 @@ namespace Map {
             ET_UNKNOWN_30 = 30, // 0x0000001E
             ET_SLINGER = 33, // 0x00000021
             ET_FIRETHROWER = 34, // 0x00000022
+            ET_UNKNOWN_35 = 35, // 0x00000023
             ET_FIRETHROWER_UNTARGETED = 36, // 0x00000024
             ET_FIREBALLISTA = 37, // 0x00000025
             ET_GOLD_POPUP = 40, // 0x00000028

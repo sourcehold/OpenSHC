@@ -66,8 +66,8 @@ namespace Map {
                 this->units[unitID].wasOnStoneGate = 0;
             }
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x418 != 0) {
-                this->units[unitID].buildingHeight = this->units[unitID].buildingHeight
-                    + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x418;
+                this->units[unitID].buildingHeight
+                    += DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x418;
             }
         }
 

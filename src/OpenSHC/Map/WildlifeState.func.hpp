@@ -44,7 +44,7 @@ namespace Map {
             &WildlifeState::buildRallyPointPathForTribe)
         buildRallyPointPathForTribe;
 
-        MACRO_FUNCTION_RESOLVER(undefined4 (WildlifeState::*)(int, int), false, Address::SHC_3BB0A8C1_0x0052D620,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum (WildlifeState::*)(int, int), false, Address::SHC_3BB0A8C1_0x0052D620,
             &WildlifeState::hasAdjacentCellWithField24Or25)
         hasAdjacentCellWithField24Or25;
 
