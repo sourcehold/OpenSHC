@@ -115,7 +115,7 @@ namespace Rendering {
             this->viewportState.mouseTileX = mouseXScreenSpace;
             this->viewportState.mouseAtomRefFloorTile = minimapTile;
             this->viewportState.cursorTile = minimapTile;
-            this->viewportState.mouseTile = minimapTile;
+            this->viewportState.mouseFlatTile = minimapTile;
             this->viewportState.mouseY = mouseYScreenSpace;
             this->viewportState.mouseTileY = mouseYScreenSpace;
             this->viewportState.field_0x38
@@ -170,11 +170,11 @@ namespace Rendering {
             lookupIndex = lookupIndex + 401;
         }
 
-        this->viewportState.mouseTile = this->screenPointToTileNumber[lookupIndex];
-        this->viewportState.field_0x14 = DAT_TileMapState::instance.EntityLayer[this->viewportState.mouseTile];
-        this->viewportState.field_0x14 = DAT_TileMapState::instance.LogicLayer[this->viewportState.mouseTile];
-        this->viewportState.field_0x18 = DAT_TileMapState::instance.BuildingLayer[this->viewportState.mouseTile];
-        this->viewportState.field_0x20 = DAT_TileMapState::instance.UnitLayer[this->viewportState.mouseTile];
+        this->viewportState.mouseFlatTile = this->screenPointToTileNumber[lookupIndex];
+        this->viewportState.field_0x14 = DAT_TileMapState::instance.EntityLayer[this->viewportState.mouseFlatTile];
+        this->viewportState.field_0x14 = DAT_TileMapState::instance.LogicLayer[this->viewportState.mouseFlatTile];
+        this->viewportState.field_0x18 = DAT_TileMapState::instance.BuildingLayer[this->viewportState.mouseFlatTile];
+        this->viewportState.field_0x20 = DAT_TileMapState::instance.UnitLayer[this->viewportState.mouseFlatTile];
         this->viewportState.field_0x48 = 0;
 
         if (this->viewportState.mouseRayUnitID != 0) {
@@ -203,14 +203,15 @@ namespace Rendering {
         int lastBuildingID = -1;
         int hoveredBuildingID = -1;
         int hoveredGateTile = -1;
-        short hoveredBuildingLayer = DAT_TileMapState::instance.BuildingLayer[this->viewportState.mouseTile];
+        short hoveredBuildingLayer = DAT_TileMapState::instance.BuildingLayer[this->viewportState.mouseFlatTile];
         if (hoveredBuildingLayer <= 0
-            && (DAT_TileMapState::instance.LogicLayer[this->viewportState.mouseTile]
+            && (DAT_TileMapState::instance.LogicLayer[this->viewportState.mouseFlatTile]
                    & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
                 != 0) {
-            hoveredGateTile = this->viewportState.mouseTile;
-        } else if (DAT_TileMapState::instance.BuildingLayer[this->viewportState.mouseTile] <= 0) {
-            this->viewportState.field_0x48 = DAT_TileMapState::instance.BuildingWasLayer[this->viewportState.mouseTile];
+            hoveredGateTile = this->viewportState.mouseFlatTile;
+        } else if (DAT_TileMapState::instance.BuildingLayer[this->viewportState.mouseFlatTile] <= 0) {
+            this->viewportState.field_0x48
+                = DAT_TileMapState::instance.BuildingWasLayer[this->viewportState.mouseFlatTile];
         }
 
         orientationBase = 8;

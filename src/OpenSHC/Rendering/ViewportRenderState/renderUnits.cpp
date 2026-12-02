@@ -134,7 +134,7 @@ namespace Rendering {
                 }
             } else if (_unitID != 0) {
                 ushort savedPixelColor = *this->viewportState.ptrColor;
-                *this->viewportState.ptrColor = COL_MAGENTA::instance.ushortValue;
+                *this->viewportState.ptrColor = (ushort)COL_MAGENTA::instance.shortValue;
                 int _alpha = (int)(char)DAT_UnitsState::instance.units[_unitID].disappearFadeAlphaCountdown;
                 if (DAT_UnitsState::instance.units[_unitID].unitType == OpenSHC::Map::Units::UT_A_ASSASSIN) {
                     if (DAT_GameState::instance.mapAndTime.playerTeams[DAT_UnitsState::instance.units[_unitID].owner]
@@ -174,7 +174,7 @@ namespace Rendering {
                         OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationWithBlendingUnk,
                         DAT_TextureRenderCoreObject::ptr)(
                         _drawX, _drawY, _imageID, _blendStrength, (byte*)_gmID, _alpha);
-                    if (*this->viewportState.ptrColor != COL_MAGENTA::instance.ushortValue) {
+                    if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA::instance.shortValue) {
                         this->viewportState.mouseRayUnitID = _unitID;
                         this->viewportState.mouseRayBuildingID = 0;
                     } else {
@@ -313,7 +313,7 @@ namespace Rendering {
                                 OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1, overlayX, overlayY);
                         }
                     }
-                    if (*this->viewportState.ptrColor != COL_MAGENTA::instance.ushortValue) {
+                    if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA::instance.shortValue) {
                         this->viewportState.mouseRayUnitID = _unitID;
                         this->viewportState.mouseRayBuildingID = 0;
                     } else {

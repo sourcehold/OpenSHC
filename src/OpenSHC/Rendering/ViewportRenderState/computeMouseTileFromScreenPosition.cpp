@@ -175,7 +175,7 @@ namespace Rendering {
         this->viewportState.mouseY = this->tileTranslationMatrix_YComponent[foundTile];
         this->viewportState.mouseX = foundTile - this->translationMatrix[this->viewportState.mouseY].addXgetTile;
         if (DAT_TileMapState::instance.flatViewToggleValue1 != 0) {
-            foundTile = this->viewportState.mouseTile;
+            foundTile = this->viewportState.mouseFlatTile;
         }
         this->viewportState.field_0x38 = DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT;
         this->viewportState.field_0x40

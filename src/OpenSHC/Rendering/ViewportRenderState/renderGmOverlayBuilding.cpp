@@ -1515,8 +1515,8 @@ namespace Rendering {
                     0);
             }
         }
-        short const bannerState = DAT_BuildingsState::instance.buildings[tileIndex].field_0xc2;
-        if (bannerState == 1) {
+        short const bannerState = DAT_BuildingsState::instance.buildings[tileIndex].targetMarker;
+        if (bannerState == OpenSHC::Map::Buildings::Enums::BTM_UNIT_TARGET) {
             int const maskImage = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 16;
             int const overlayImage = DAT_TileMapState::instance.cursorOverlayAnimationFrame;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
@@ -1526,8 +1526,8 @@ namespace Rendering {
                         .BuildingHeights[DAT_BuildingsState::instance.buildings[tileIndex].buildingType]
                     - barXOffset - 42,
                 OpenSHC::IO::Graphics::GID_FLOATS_NEW, maskImage, 0);
-            DAT_BuildingsState::instance.buildings[tileIndex].field_0xc2 = 0;
-        } else if (bannerState == 2) {
+            DAT_BuildingsState::instance.buildings[tileIndex].targetMarker = OpenSHC::Map::Buildings::Enums::BTM_NONE;
+        } else if (bannerState == OpenSHC::Map::Buildings::Enums::BTM_ENGINEER_TARGET) {
             int const maskImage = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 132;
             int const overlayImage = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 116;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
@@ -1537,7 +1537,7 @@ namespace Rendering {
                         .BuildingHeights[DAT_BuildingsState::instance.buildings[tileIndex].buildingType]
                     - barXOffset - 42,
                 OpenSHC::IO::Graphics::GID_FLOATS_NEW, maskImage, 0);
-            DAT_BuildingsState::instance.buildings[tileIndex].field_0xc2 = 0;
+            DAT_BuildingsState::instance.buildings[tileIndex].targetMarker = OpenSHC::Map::Buildings::Enums::BTM_NONE;
         }
     }
 
