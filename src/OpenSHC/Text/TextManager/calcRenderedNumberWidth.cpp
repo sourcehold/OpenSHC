@@ -1,5 +1,7 @@
 #include "../TextManager.func.hpp"
 
+#include "OpenSHC/Text/Enums/SlantedFontSet.hpp"
+
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
@@ -7,6 +9,11 @@
 
 namespace OpenSHC {
 namespace Text {
+
+    using OpenSHC::Text::Enums::SFS_LARGE;
+    using OpenSHC::Text::Enums::SFS_LARGE_ALT_UNK;
+    using OpenSHC::Text::Enums::SFS_SMALL;
+    using OpenSHC::Text::Enums::SFS_SMALL_ALT;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A4D0
     int TextManager::calcRenderedNumberWidth(int number, SlantedFontSetInt fontSet)

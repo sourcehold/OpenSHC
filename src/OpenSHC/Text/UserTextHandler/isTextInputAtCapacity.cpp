@@ -1,11 +1,16 @@
 #include "../UserTextHandler.func.hpp"
 
+#include "OpenSHC/Text/Enums/TextInputCapacity.hpp"
+
 #include "OpenSHC/Text/TextManager.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 
 namespace OpenSHC {
 namespace Text {
+
+    using OpenSHC::Text::Enums::TIC_AVAILABLE;
+    using OpenSHC::Text::Enums::TIC_FULL;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00472CB0
     TextInputCapacity UserTextHandler::isTextInputAtCapacity()

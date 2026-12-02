@@ -1,5 +1,7 @@
 #include "../TextManager.func.hpp"
 
+#include "OpenSHC/Text/Enums/SlantedFontSet.hpp"
+
 #include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 
@@ -10,6 +12,10 @@
 
 namespace OpenSHC {
 namespace Text {
+
+    using OpenSHC::Text::Enums::SFS_LARGE_ALT_UNK;
+    using OpenSHC::Text::Enums::SFS_SMALL;
+    using OpenSHC::Text::Enums::SFS_SMALL_ALT;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A2C0
     void TextManager::renderPartOfNumberUnk(int numberToRenderUnk, int xPosUnk, int yPosUnk, int integerPartToRenderUnk,

@@ -1,10 +1,14 @@
 #include "../UserTextHandler.func.hpp"
 
+#include "OpenSHC/Text/Enums/TextInputCapacity.hpp"
+
 #include "OpenSHC/Globals/DAT_InsertKeyState.hpp"
 #include "OpenSHC/Globals/DAT_TextInputDefinedData.hpp"
 
 namespace OpenSHC {
 namespace Text {
+
+    using OpenSHC::Text::Enums::TIC_FULL;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00474110
     void UserTextHandler::handleCharacterCode(ushort characterCode)
