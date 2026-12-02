@@ -1,5 +1,6 @@
 #include "../Navigation.func.hpp"
 
+#include "OpenSHC/Map/Buildings/Enums/GatePhase.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -13,6 +14,7 @@ namespace Map {
 
     using OpenSHC::Map::Enums::CD_EAST;
     using OpenSHC::Map::Enums::CD_NORTH;
+    using OpenSHC::Map::Buildings::Enums::GP_CLOSED;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004A50E0
     void __cdecl Navigation::UpdateClimbDataState05()
@@ -26,7 +28,7 @@ namespace Map {
         DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].owner
             = DAT_BuildingsState::instance.buildings[buildingID].owner;
         DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].isRecognizedByPathfinding
-            = DAT_BuildingsState::instance.buildings[buildingID].pathLinkageRelated2 != 2;
+            = DAT_BuildingsState::instance.buildings[buildingID].gatePhase != GP_CLOSED;
         if (DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].ladderDirection == CD_EAST) {
             DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].bottomXPosition
                 = DAT_BuildingsState::instance.buildings[buildingID].x + 3;
