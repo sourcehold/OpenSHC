@@ -114,7 +114,7 @@ namespace Game {
                 = (short)this->playerDataArray[playerID].currentResources[Resources::RT_GOLD];
             this->playerDataArray[playerID].lastMonthsGold
                 = (short)this->playerDataArray[playerID].currentResources[Resources::RT_GOLD];
-            this->playerDataArray[playerID].aiControlStatusRelated = -1000;
+            this->playerDataArray[playerID].aiHoldBackTicks = -1000;
             for (int foodType = 0; foodType < countof(this->playerDataArray[playerID].isFoodTypeBanned); ++foodType) {
                 this->playerDataArray[playerID].isFoodTypeBanned[foodType] = 0;
             }
