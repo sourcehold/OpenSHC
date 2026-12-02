@@ -91,7 +91,7 @@ namespace Map {
 
             int nonEuroRecruit(UnitType unitType, int recruitmentBuildingID, int playerID, int param_4);
 
-            int disbandUnit(int unitID);
+            void disbandUnit(int unitID);
 
             void assignNameToUnit(int unitID);
 
@@ -410,7 +410,7 @@ namespace Map {
 
             int getEnemyUnitIDNearby(int unitID, int tileUnk, int unitHeight);
 
-            int prepareProjectileTarget(int shooterID, int targetID, int param_3);
+            void prepareProjectileTarget(int shooterID, int targetID, int leadDistanceUnk);
 
             BOOLEnum harassBuildingsWithSiegeAI(int unitID);
 

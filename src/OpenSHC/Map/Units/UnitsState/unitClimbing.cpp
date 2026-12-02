@@ -26,16 +26,16 @@ namespace Map {
                 && DAT_PathFindingState::instance.climbData[_climbDataID].climbDataRelated
                     == this->units[unitID].climbDataRelated) {
                 if (DAT_PathFindingState::instance.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_LADDER) {
-                    this->units[unitID].field_0x35c = this->units[unitID].field_0x35c + 1;
+                    ++this->units[unitID].field_0x35c;
                     if (this->units[unitID].field_0x35c >= 96) {
                         this->units[unitID].climbingState += 1;
                         this->units[unitID].field_0x35c = 0;
                         if (this->units[unitID].climbingDirection == 1) {
                             /* Climbing up */
-                            this->units[unitID].terrainOrClimbHeight = this->units[unitID].terrainOrClimbHeight - 15;
+                            this->units[unitID].terrainOrClimbHeight -= 15;
                         } else {
                             /* Climbing down */
-                            this->units[unitID].terrainOrClimbHeight = this->units[unitID].terrainOrClimbHeight + 15;
+                            this->units[unitID].terrainOrClimbHeight += 15;
                         }
                         if (this->units[unitID].terrainOrClimbHeight > DAT_TileMapState::instance
                                 .HeightLayer[DAT_ViewportRenderState::instance

@@ -13,6 +13,8 @@
 namespace OpenSHC {
 namespace IO {
 
+    using OpenSHC::IO::SkMasterDataEntry;
+
 #pragma pack(push, 1)
     // SIZE: 0x000BA868
     typedef struct SkMasters2Data {

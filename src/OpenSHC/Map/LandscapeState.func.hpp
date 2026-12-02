@@ -67,7 +67,7 @@ namespace Map {
             &LandscapeState::getRandomRockImageOffset)
         getRandomRockImageOffset;
 
-        MACRO_FUNCTION_RESOLVER(undefined4 (LandscapeState::*)(int), false, Address::SHC_3BB0A8C1_0x004F2C20,
+        MACRO_FUNCTION_RESOLVER(int (LandscapeState::*)(int), false, Address::SHC_3BB0A8C1_0x004F2C20,
             &LandscapeState::getTreeGrowthTargetStage)
         getTreeGrowthTargetStage;
 
