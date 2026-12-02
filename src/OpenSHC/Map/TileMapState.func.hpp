@@ -12,6 +12,7 @@
 #include "OpenSHC/Map/Enums/HitSoundMaterialInt.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransitionInt.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
+#include "OpenSHC/Map/Enums/MoatStageInt.hpp"
 #include "OpenSHC/Map/Enums/TerrainHeightBrushModeShort.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
@@ -31,6 +32,7 @@ namespace Map {
         using OpenSHC::Map::Enums::HitSoundMaterialInt;
         using OpenSHC::Map::Enums::LoweredViewTransitionInt;
         using OpenSHC::Map::Enums::MapOrientation;
+        using OpenSHC::Map::Enums::MoatStageInt;
         using OpenSHC::Map::Enums::TerrainHeightBrushModeShort;
         using OpenSHC::Map::LogicHelpers::Logic1;
         using OpenSHC::Map::LogicHelpers::Logic2;
@@ -574,29 +576,27 @@ namespace Map {
             &TileMapState::updatePathLinkagesForBuilding)
         updatePathLinkagesForBuilding;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingType, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00506BD0, &TileMapState::placeWorkshopOrHovel)
         placeWorkshopOrHovel;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, short, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00506D40, &TileMapState::placeSiegetowerPlaced)
         placeSiegetowerPlaced;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, short, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00506E10, &TileMapState::placeSiegeTent)
         placeSiegeTent;
 
-        MACRO_FUNCTION_RESOLVER(
-            void (TileMapState::*)(int, uint, uint, undefined4, undefined4, uint, undefined4, undefined4), false,
-            Address::SHC_3BB0A8C1_0x00506F40, &TileMapState::placePositiveFearfactor)
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, short, uint, int, int),
+            false, Address::SHC_3BB0A8C1_0x00506F40, &TileMapState::placePositiveFearfactor)
         placePositiveFearfactor;
 
-        MACRO_FUNCTION_RESOLVER(
-            void (TileMapState::*)(int, uint, uint, undefined4, undefined4, uint, undefined4, undefined4), false,
-            Address::SHC_3BB0A8C1_0x00507060, &TileMapState::stampBuildingOntoTileMap)
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, short, uint, int, int),
+            false, Address::SHC_3BB0A8C1_0x00507060, &TileMapState::stampBuildingOntoTileMap)
         stampBuildingOntoTileMap;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00507130, &TileMapState::placeTower)
         placeTower;
 
@@ -608,35 +608,35 @@ namespace Map {
             void (TileMapState::*)(int), false, Address::SHC_3BB0A8C1_0x00507350, &TileMapState::resetTileAndClearMoat)
         resetTileAndClearMoat;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00507420, &TileMapState::placeGatehouseSmall)
         placeGatehouseSmall;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00507560, &TileMapState::placeGatehouseLarge)
         placeGatehouseLarge;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x005076A0, &TileMapState::placeBarracks)
         placeBarracks;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00507BD0, &TileMapState::placeEngineersguild)
         placeEngineersguild;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00507E00, &TileMapState::placeTunnelersguild)
         placeTunnelersguild;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00508030, &TileMapState::placeOilsmelter)
         placeOilsmelter;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, uint, int, uint), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00508250, &TileMapState::placeQuarry)
         placeQuarry;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int, undefined4, undefined4, int, int), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00508540, &TileMapState::placeStockpile)
         placeStockpile;
 
@@ -660,7 +660,7 @@ namespace Map {
             &TileMapState::applyTreeBrushToLogicalLayer)
         applyTreeBrushToLogicalLayer;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, uint, uint), false, Address::SHC_3BB0A8C1_0x00508EC0,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, int, uint), false, Address::SHC_3BB0A8C1_0x00508EC0,
             &TileMapState::eraseAreaWithBrush)
         eraseAreaWithBrush;
 
@@ -676,7 +676,7 @@ namespace Map {
             Address::SHC_3BB0A8C1_0x005110B0, &TileMapState::createMoatData)
         createMoatData;
 
-        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x005111D0,
+        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, int, MoatStageInt), false, Address::SHC_3BB0A8C1_0x005111D0,
             &TileMapState::findNearestFriendlyMoatTileForDigging)
         findNearestFriendlyMoatTileForDigging;
 
@@ -688,7 +688,7 @@ namespace Map {
             void (TileMapState::*)(), false, Address::SHC_3BB0A8C1_0x005114C0, &TileMapState::updatePitchDitches)
         updatePitchDitches;
 
-        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(undefined4, uint, uint), false, Address::SHC_3BB0A8C1_0x005116E0,
+        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, uint, uint), false, Address::SHC_3BB0A8C1_0x005116E0,
             &TileMapState::placePitchDitch)
         placePitchDitch;
 
@@ -736,23 +736,23 @@ namespace Map {
             Address::SHC_3BB0A8C1_0x005146D0, &TileMapState::placeKeep)
         placeKeep;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, uint, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00514DE0, &TileMapState::placeDrawbridge)
         placeDrawbridge;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, undefined4, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00514F30, &TileMapState::placeWheatfarm)
         placeWheatfarm;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, undefined4, int, int), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x005151C0, &TileMapState::placeHopfarm)
         placeHopfarm;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, undefined4, undefined4, int, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x005154D0, &TileMapState::placeDairyfarm)
         placeDairyfarm;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, undefined4, int, int), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, BuildingTypeShort, uint, int, int), false,
             Address::SHC_3BB0A8C1_0x00515740, &TileMapState::placeApplefarm)
         placeApplefarm;
 
@@ -764,11 +764,11 @@ namespace Map {
             &TileMapState::createWaterForDrawBridge)
         createWaterForDrawBridge;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, uint, undefined4), false, Address::SHC_3BB0A8C1_0x00515DA0,
-            &TileMapState::placeTree)
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, uint, MappersEnumShort), false,
+            Address::SHC_3BB0A8C1_0x00515DA0, &TileMapState::placeTree)
         placeTree;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int, uint, uint, MappersEnum, int), false,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int, uint, uint, MappersEnumShort, int), false,
             Address::SHC_3BB0A8C1_0x005160C0, &TileMapState::prepareAreaForBuildingPlacement)
         prepareAreaForBuildingPlacement;
 
@@ -780,7 +780,7 @@ namespace Map {
             Address::SHC_3BB0A8C1_0x00516B80, &TileMapState::processDamageToBuilding)
         processDamageToBuilding;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, uint, int, int, undefined4, int), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, uint, int, int, int, undefined4, int), false,
             Address::SHC_3BB0A8C1_0x00517790, &TileMapState::processEntityDamageToBuildingCollateral)
         processEntityDamageToBuildingCollateral;
 
