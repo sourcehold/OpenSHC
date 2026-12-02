@@ -31,8 +31,7 @@ namespace Map {
             int i = 0;
             if (0 < DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].wide2) {
                 for (; i < DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].wide2; ++i) {
-                    if (DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].wideValuesArray[i].score
-                            >= 5999
+                    if (DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].wideValuesArray[i].score >= 5999
                         || DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].wideValuesArray[i].unitID) {
                         continue;
                     }
