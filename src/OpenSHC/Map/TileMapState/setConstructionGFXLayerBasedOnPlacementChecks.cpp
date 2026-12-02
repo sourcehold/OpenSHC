@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Commands/MappersEnum.hpp"
-#include "OpenSHC/Map/Buildings/BuildingPlacementFailState.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
@@ -20,8 +20,8 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Map::Buildings::BPFS_NONE;
-    using OpenSHC::Map::Buildings::BPFS_OFF_MAP;
+    using OpenSHC::Map::Buildings::Enums::BPFS_NONE;
+    using OpenSHC::Map::Buildings::Enums::BPFS_OFF_MAP;
 
     using OpenSHC::Map::Enums::CD_EAST;
     using OpenSHC::Map::Enums::CD_NORTH;
@@ -404,7 +404,7 @@ namespace Map {
                     this->ConstructionGFXLayer[tile] = GMFirstPictureIndex::instance[52] + j + 1550;
                 } else {
                     int towerRotation
-                        = DAT_TerrainDefinedData::instance.constructionSpriteRotationTable[tower1Rotation][j - 1]
+                        = DAT_TerrainDefinedData::instance.ConstructionSpriteRotationTable[tower1Rotation][j - 1]
                         - this->mapOrientation;
                     if (towerRotation < 0) {
                         towerRotation += MO_UPPER_LIMIT;
@@ -441,7 +441,7 @@ namespace Map {
                     this->ConstructionGFXLayer[tile] = GMFirstPictureIndex::instance[52] + j + 1550;
                 } else {
                     int towerRotation
-                        = DAT_TerrainDefinedData::instance.constructionSpriteRotationTable[tower2Rotation][j - 1]
+                        = DAT_TerrainDefinedData::instance.ConstructionSpriteRotationTable[tower2Rotation][j - 1]
                         - this->mapOrientation;
                     if (towerRotation < 0) {
                         towerRotation += MO_UPPER_LIMIT;

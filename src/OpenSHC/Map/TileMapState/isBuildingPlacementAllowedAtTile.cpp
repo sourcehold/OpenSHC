@@ -3,8 +3,8 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
-#include "OpenSHC/Map/Buildings/BuildingPlacementWarning.hpp"
-#include "OpenSHC/Map/Buildings/BuildingTilePlacementResult.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingPlacementWarning.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -37,13 +37,13 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
     using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
-    using OpenSHC::Map::Buildings::BPW_APPLE_FARM_TOO_HIGH;
-    using OpenSHC::Map::Buildings::BPW_CATTLE_FARM_TOO_HIGH;
-    using OpenSHC::Map::Buildings::BPW_HOPS_FARM_TOO_HIGH;
-    using OpenSHC::Map::Buildings::BPW_WHEAT_FARM_TOO_HIGH;
-    using OpenSHC::Map::Buildings::BTPR_ALLOWED;
-    using OpenSHC::Map::Buildings::BTPR_BLOCKED;
-    using OpenSHC::Map::Buildings::BTPR_OCCUPIED_BY_BUILDING;
+    using OpenSHC::Map::Buildings::Enums::BPW_APPLE_FARM_TOO_HIGH;
+    using OpenSHC::Map::Buildings::Enums::BPW_CATTLE_FARM_TOO_HIGH;
+    using OpenSHC::Map::Buildings::Enums::BPW_HOPS_FARM_TOO_HIGH;
+    using OpenSHC::Map::Buildings::Enums::BPW_WHEAT_FARM_TOO_HIGH;
+    using OpenSHC::Map::Buildings::Enums::BTPR_ALLOWED;
+    using OpenSHC::Map::Buildings::Enums::BTPR_BLOCKED;
+    using OpenSHC::Map::Buildings::Enums::BTPR_OCCUPIED_BY_BUILDING;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F9A60
     BuildingTilePlacementResult TileMapState::isBuildingPlacementAllowedAtTile(

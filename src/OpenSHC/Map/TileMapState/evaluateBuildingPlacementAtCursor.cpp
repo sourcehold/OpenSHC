@@ -4,7 +4,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
-#include "OpenSHC/Map/Buildings/BuildingPlacementFailState.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
@@ -22,8 +22,8 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Map::Buildings::BPFS_BLOCKED;
-    using OpenSHC::Map::Buildings::BPFS_NONE;
+    using OpenSHC::Map::Buildings::Enums::BPFS_BLOCKED;
+    using OpenSHC::Map::Buildings::Enums::BPFS_NONE;
 
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;

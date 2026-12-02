@@ -9,8 +9,8 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
-#include "OpenSHC/Map/Buildings/BuildingPlacementFailState.hpp"
-#include "OpenSHC/Map/Buildings/BuildingPlacementWarning.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailState.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingPlacementWarning.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
@@ -28,10 +28,10 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Map::Buildings::BPFS_BLOCKED;
-    using OpenSHC::Map::Buildings::BPFS_NONE;
-    using OpenSHC::Map::Buildings::BPFS_OFF_MAP;
-    using OpenSHC::Map::Buildings::BPW_NONE;
+    using OpenSHC::Map::Buildings::Enums::BPFS_BLOCKED;
+    using OpenSHC::Map::Buildings::Enums::BPFS_NONE;
+    using OpenSHC::Map::Buildings::Enums::BPFS_OFF_MAP;
+    using OpenSHC::Map::Buildings::Enums::BPW_NONE;
     using OpenSHC::Map::Buildings::BuildingFailReasonEnum;
     using OpenSHC::Map::Enums::CD_UNSPECIFIED;
     using OpenSHC::Map::LogicHelpers::L2_OASIS_GRASS;

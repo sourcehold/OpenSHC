@@ -1,7 +1,7 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
-#include "OpenSHC/Map/Buildings/BuildingPlacementFailState.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -13,8 +13,8 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Map::Buildings::BPFS_BLOCKED;
-    using OpenSHC::Map::Buildings::BPFS_NONE;
+    using OpenSHC::Map::Buildings::Enums::BPFS_BLOCKED;
+    using OpenSHC::Map::Buildings::Enums::BPFS_NONE;
 
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
