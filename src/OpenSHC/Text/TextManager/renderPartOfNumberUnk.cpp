@@ -1,9 +1,8 @@
 #include "../TextManager.func.hpp"
 
-#include "OpenSHC/Text/Enums/SlantedFontSet.hpp"
-
 #include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
+#include "OpenSHC/Text/Enums/SlantedFontSet.hpp"
 
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"

@@ -1,8 +1,7 @@
 #include "../UserTextHandler.func.hpp"
 
-#include "OpenSHC/Text/Enums/TextInputCapacity.hpp"
-
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/Text/Enums/TextInputCapacity.hpp"
 
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 

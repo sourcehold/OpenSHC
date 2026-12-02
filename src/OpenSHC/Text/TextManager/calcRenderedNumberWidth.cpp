@@ -1,8 +1,7 @@
 #include "../TextManager.func.hpp"
 
-#include "OpenSHC/Text/Enums/SlantedFontSet.hpp"
-
 #include "OpenSHC/IO/Graphics/GmID.hpp"
+#include "OpenSHC/Text/Enums/SlantedFontSet.hpp"
 
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
 #include "OpenSHC/Globals/GMFirstPictureIndex.hpp"
