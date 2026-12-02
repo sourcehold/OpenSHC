@@ -16,7 +16,7 @@ namespace Map {
             int _currentPlayer = DAT_GameSynchronyState::instance.currentPlayerSlotID;
             int _maxStoneAmmunition = 0;
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }

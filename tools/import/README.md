@@ -36,3 +36,17 @@ about half a minute) but gives the same header files.
 ```
 
 > When the .sarif file has not changed between calls of this script, use `-ClearCache $false` to speed up the conversion.
+
+## Porting header changes from pull requests into Ghidra
+
+PRs edit the generated headers by hand, and those edits are lost on the next export unless they are made in Ghidra
+too. `github-ghidra-diffs.ps1` lists them per PR (ready PRs first, then drafts), skipping what the working tree
+already has:
+
+```pwsh
+& .\tools\import\github-ghidra-diffs.ps1              # all open PRs into main
+& .\tools\import\github-ghidra-diffs.ps1 -Pr 528      # one PR (add -NoColor when saving to a file)
+```
+
+Make the listed changes in Ghidra, export the headers, re-run the script until the PR shows no todo, then
+`git add src/OpenSHC` and `git commit -m "upstream ghidra changes for pr #528"`.

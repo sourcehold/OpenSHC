@@ -29,31 +29,28 @@ namespace Map {
             int _clockwiseSteps
                 = DAT_DirectionAlgorithmState::instance.orientation - this->units[unitID].facingDirection;
             if (_clockwiseSteps < 0) {
-                _clockwiseSteps = _clockwiseSteps + 8;
+                _clockwiseSteps += 8;
             }
             int _counterClockwiseSteps
                 = this->units[unitID].facingDirection - DAT_DirectionAlgorithmState::instance.orientation;
             if (_counterClockwiseSteps < 0) {
-                _counterClockwiseSteps = _counterClockwiseSteps + 8;
+                _counterClockwiseSteps += 8;
             }
             if (_clockwiseSteps <= _counterClockwiseSteps) {
-                this->units[unitID].facingDirection = this->units[unitID].facingDirection + 1;
+                ++this->units[unitID].facingDirection;
             } else {
-                this->units[unitID].facingDirection = this->units[unitID].facingDirection - 1;
+                --this->units[unitID].facingDirection;
             }
             if (this->units[unitID].facingDirection < 0) {
-                this->units[unitID].facingDirection = this->units[unitID].facingDirection + 8;
+                this->units[unitID].facingDirection += 8;
             }
             if (this->units[unitID].facingDirection >= 8) {
-                this->units[unitID].facingDirection = this->units[unitID].facingDirection - 8;
+                this->units[unitID].facingDirection -= 8;
             }
             this->units[unitID].facingDirectionMapOrientationCorrected = this->units[unitID].facingDirection;
-            this->units[unitID].facingDirectionMapOrientationCorrected
-                = this->units[unitID].facingDirectionMapOrientationCorrected
-                - DAT_TileMapState::instance.mapOrientation;
+            this->units[unitID].facingDirectionMapOrientationCorrected -= DAT_TileMapState::instance.mapOrientation;
             if (this->units[unitID].facingDirectionMapOrientationCorrected < 0) {
-                this->units[unitID].facingDirectionMapOrientationCorrected
-                    = this->units[unitID].facingDirectionMapOrientationCorrected + 8;
+                this->units[unitID].facingDirectionMapOrientationCorrected += 8;
             }
             return _previousFacingDirection != this->units[unitID].facingDirection;
         }

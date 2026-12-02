@@ -199,7 +199,7 @@ namespace Map {
 
             void updateUnitDeathHeatmapIn3SpacesAroundTile(uint x, uint y);
 
-            void recomputeALGPathFindingTileMapUnk(int someMax, uint x, uint y, undefined4 param_4);
+            void recomputeALGPathFindingTileMapUnk(int someMax, uint x, uint y, undefined4 aiInfoFlag);
 
             void updateAIZoneWithFloodFill0x20(int max, uint x, uint y);
 
@@ -216,9 +216,9 @@ namespace Map {
 
             dword pathFindingRelated(int param_1, uint param_2, uint param_3, int param_4);
 
-            dword pathfindingRelated49ff20(uint x, uint y, int playerID, uint distanceUnk, int param_5);
+            int pathfindingRelated49ff20(uint x, uint y, int playerID, uint distanceUnk, int param_5);
 
-            dword findBestAttackTileByPathCost(uint param_1, uint param_2, int param_3, uint param_4);
+            int findBestAttackTileByPathCost(uint param_1, uint param_2, int param_3, uint param_4);
 
             int findNearestEnemyBuildingWithinDistance(int param_1, int param_2, int param_3, int param_4);
 
@@ -256,8 +256,8 @@ namespace Map {
 
             BOOLEnum certainDamageToUnitsUnk(int param_1, int param_2, int param_3, int param_4, undefined4 param_5);
 
-            BOOLEnum pathFindingToAttackCastleIncludingMoat(undefined4 playerID, int wallOwnerPlayerID, uint x, uint y,
-                byte* out_successUnk, int* out_x, int* out_y);
+            bool pathFindingToAttackCastleIncludingMoat(undefined4 playerID, int wallOwnerPlayerID, uint x, uint y,
+                byte* out_reachedWall, int* out_x, int* out_y);
 
             void computeAIZoneLayer(int attackedPlayerID, int canReachKeep, int param_3);
 

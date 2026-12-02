@@ -18,8 +18,8 @@ namespace Text {
             Address::SHC_3BB0A8C1_0x00469A30, &FontSizeClass::setupFontSizeClassObject)
         setupFontSizeClassObject;
 
-        MACRO_FUNCTION_RESOLVER(
-            int (FontSizeClass::*)(char*, int), false, Address::SHC_3BB0A8C1_0x00469A70, &FontSizeClass::getWidthOfText)
+        MACRO_FUNCTION_RESOLVER(int (FontSizeClass::*)(char const*, int), false, Address::SHC_3BB0A8C1_0x00469A70,
+            &FontSizeClass::getWidthOfText)
         getWidthOfText;
 
         MACRO_FUNCTION_RESOLVER(int (FontSizeClass::*)(char*, int, char*, int, int*), false,
@@ -42,7 +42,7 @@ namespace Text {
             dword (FontSizeClass::*)(WCHAR), false, Address::SHC_3BB0A8C1_0x00471670, &FontSizeClass::getWideCharWidth)
         getWideCharWidth;
 
-        MACRO_FUNCTION_RESOLVER(int (FontSizeClass::*)(char*, int, int, int, BGR24, int), false,
+        MACRO_FUNCTION_RESOLVER(int (FontSizeClass::*)(char const*, int, int, int, BGR24, int), false,
             Address::SHC_3BB0A8C1_0x00472D60, &FontSizeClass::renderText)
         renderText;
 
