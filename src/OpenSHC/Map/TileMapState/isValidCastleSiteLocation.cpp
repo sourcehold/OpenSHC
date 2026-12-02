@@ -32,7 +32,7 @@ namespace Map {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005024F0
-    BOOLEnum TileMapState::isValidCastleSiteLocation(int x, uint y, int cbt)
+    BOOLEnum TileMapState::isValidCastleSiteLocation(int x, int y, MappersEnum cbt)
     {
         int baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
         int tile = baseTile;

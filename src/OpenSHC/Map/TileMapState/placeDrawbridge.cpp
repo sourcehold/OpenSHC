@@ -17,7 +17,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00514DE0
     void TileMapState::placeDrawbridge(
-        int playerID, uint x, uint y, undefined4 buildingType, uint total, int orientation, undefined4 averageHeight)
+        int playerID, uint x, uint y, BuildingTypeShort buildingType, uint total, int orientation, int averageHeight)
     {
         int tileIndex = 0;
         int buildingID = MACRO_CALL_MEMBER(

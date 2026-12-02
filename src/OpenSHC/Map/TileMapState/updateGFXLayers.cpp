@@ -249,20 +249,22 @@ namespace Map {
                                 if (drawMode == 1) {
                                     this->GfxLayer[this->DAT_SomeTile] = 0;
                                     for (partIndex = 0; partIndex < 4; partIndex++) {
-                                        if (DAT_TerrainDefinedData::instance.field_0x1d54[partIndex][0]
+                                        if (DAT_TerrainDefinedData::instance.TerrainEdgeGraphicLookup[partIndex].unk1
                                             == this->bitFlag) {
                                             this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[55]
                                                 + edgeBase + ((luminescence - 2) * perLevel - 1)
                                                 + ((short)this->RandomLayer[this->DAT_SomeTile] & 1)
-                                                + DAT_TerrainDefinedData::instance.field_0x1d54[partIndex][1];
+                                                + DAT_TerrainDefinedData::instance.TerrainEdgeGraphicLookup[partIndex]
+                                                      .unk2;
                                         }
                                     }
                                     for (partIndex = 4; partIndex < 8; partIndex++) {
-                                        if (DAT_TerrainDefinedData::instance.field_0x1d54[partIndex][0]
+                                        if (DAT_TerrainDefinedData::instance.TerrainEdgeGraphicLookup[partIndex].unk1
                                             == this->bitFlag) {
                                             this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[55]
                                                 + cornerFrame + ((luminescence - 2) * perLevel - 1)
-                                                + DAT_TerrainDefinedData::instance.field_0x1d54[partIndex][1];
+                                                + DAT_TerrainDefinedData::instance.TerrainEdgeGraphicLookup[partIndex]
+                                                      .unk2;
                                         }
                                     }
                                     if (this->GfxLayer[this->DAT_SomeTile] == 0) {
@@ -314,18 +316,18 @@ namespace Map {
                                         + ((short)this->RandomLayer[this->DAT_SomeTile] & 3) - 1;
                                 }
                             } else if (macroSizeType == 4) {
-                                macroMid
-                                    = DAT_TerrainDefinedData::instance.field_0x1a54[this->mapOrientation / 2][macroMid];
+                                macroMid = DAT_TerrainDefinedData::instance
+                                               .MacroLayerPartFrameOffsets[0][this->mapOrientation / 2][macroMid];
                                 this->GfxLayer[this->DAT_SomeTile]
                                     = GMFirstPictureIndex::instance[55] + macroBase + macroMid + macroTop * 4 - 1;
                             } else if (macroSizeType == 8) {
-                                macroMid
-                                    = DAT_TerrainDefinedData::instance.field_0x1b54[this->mapOrientation / 2][macroMid];
+                                macroMid = DAT_TerrainDefinedData::instance
+                                               .MacroLayerPartFrameOffsets[1][this->mapOrientation / 2][macroMid];
                                 this->GfxLayer[this->DAT_SomeTile]
                                     = GMFirstPictureIndex::instance[55] + macroBase + macroTop * 9 + macroMid + 0xf;
                             } else if (macroSizeType == 0x10) {
-                                macroMid
-                                    = DAT_TerrainDefinedData::instance.field_0x1c54[this->mapOrientation / 2][macroMid];
+                                macroMid = DAT_TerrainDefinedData::instance
+                                               .MacroLayerPartFrameOffsets[2][this->mapOrientation / 2][macroMid];
                                 this->GfxLayer[this->DAT_SomeTile]
                                     = GMFirstPictureIndex::instance[55] + macroBase + macroTop * 16 + macroMid + 0x33;
                             }

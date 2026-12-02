@@ -22,7 +22,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005151C0
     void TileMapState::placeHopfarm(
-        int param_1, uint param_2, uint param_3, undefined4 param_4, undefined4 param_5, int param_6, int param_7)
+        int param_1, uint param_2, uint param_3, BuildingTypeShort param_4, uint param_5, int param_6, int param_7)
     {
         int index = 0;
         int const buildingID = MACRO_CALL_MEMBER(

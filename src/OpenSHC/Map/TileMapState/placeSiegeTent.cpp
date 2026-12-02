@@ -16,7 +16,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00506E10
     void TileMapState::placeSiegeTent(
-        int playerID, uint x, uint y, short buildingType, uint buildingSize, int param_6, undefined4 height)
+        int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize, int param_6, int height)
     {
         int buildingSizeTileIndex = 0;
         int buildingID = MACRO_CALL_MEMBER(

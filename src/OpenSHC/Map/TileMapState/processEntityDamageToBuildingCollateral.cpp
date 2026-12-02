@@ -51,7 +51,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00517790
     void TileMapState::processEntityDamageToBuildingCollateral(
-        int tile, uint x, uint y, int damage, int playerID, undefined4 unused, int unitID)
+        int tile, uint x, int y, int damage, int playerID, undefined4 unused, int unitID)
     {
         int baseTile = tile;
         uint baseY = y;

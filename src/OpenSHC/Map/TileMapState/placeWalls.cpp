@@ -40,7 +40,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00502F30
     void TileMapState::placeWalls(
-        int playerID, uint x1, uint y1, uint x2, uint y2, MappersEnum wallType, int tileCountUnk)
+        int playerID, int x1, int y1, int x2, int y2, MappersEnumShort wallType, int tileCountUnk)
     {
         int budget = 0;
         int wallCount = 0;

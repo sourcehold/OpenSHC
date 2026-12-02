@@ -27,7 +27,7 @@ namespace Map {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005017C0
-    void TileMapState::useEraserBrush(uint x, uint y, int brush)
+    void TileMapState::useEraserBrush(uint x, int y, int brush)
     {
         uint const baseY = y;
         brush = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];

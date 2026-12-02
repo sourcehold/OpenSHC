@@ -12,7 +12,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005116E0
-    int TileMapState::placePitchDitch(undefined4 playerID, uint x, uint y)
+    int TileMapState::placePitchDitch(int playerID, uint x, uint y)
     {
         if (x > 399 || y > 399) {
             return 0;
@@ -40,7 +40,7 @@ namespace Map {
             DAT_GameCore::instance.uniqueGameObjectTracker = DAT_GameCore::instance.uniqueGameObjectTracker + 1;
             this->pitchDitches[pitchDitchID].y = (short)y;
             this->pitchDitches[pitchDitchID].x = (short)x;
-            this->pitchDitches[pitchDitchID].field_0x12 = 0;
+            this->pitchDitches[pitchDitchID].burnTimer = 0;
             this->pitchDitches[pitchDitchID].tile
                 = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
             this->pitchDitches[pitchDitchID].state = 0;

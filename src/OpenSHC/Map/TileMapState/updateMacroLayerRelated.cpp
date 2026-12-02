@@ -163,8 +163,8 @@ namespace Map {
                                 &DAT_ViewportRenderState::instance)(this->DAT_SomeTile, this->DAT_SomeY);
                             randomVal = (short)this->RandomLayer[this->DAT_SomeTile] & 0xf;
                             for (scanIndex = 0; scanIndex < 0x10; scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets[scanIndex].y;
+                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[scanIndex].y;
                                 offsetTile
                                     = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
                                         &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
@@ -176,8 +176,8 @@ namespace Map {
                                 continue;
                             }
                             for (scanIndex = 0; scanIndex < 0x10; scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets[scanIndex].y;
+                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[scanIndex].y;
                                 offsetTile
                                     = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
                                         &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
@@ -216,8 +216,8 @@ namespace Map {
                                 &DAT_ViewportRenderState::instance)(this->DAT_SomeTile, this->DAT_SomeY);
                             randomVal = (short)this->RandomLayer[this->DAT_SomeTile] & 0xf;
                             for (scanIndex = 0; scanIndex < 9; scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.field_0x198c[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.field_0x198c[scanIndex].y;
+                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3[scanIndex].y;
                                 offsetTile
                                     = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
                                         &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
@@ -229,8 +229,8 @@ namespace Map {
                                 continue;
                             }
                             for (scanIndex = 0; scanIndex < 9; scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.field_0x198c[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.field_0x198c[scanIndex].y;
+                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets3x3[scanIndex].y;
                                 offsetTile
                                     = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
                                         &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
@@ -269,8 +269,8 @@ namespace Map {
                                 &DAT_ViewportRenderState::instance)(this->DAT_SomeTile, this->DAT_SomeY);
                             randomVal = (short)this->RandomLayer[this->DAT_SomeTile] & 0xf;
                             for (scanIndex = 0; scanIndex < 4; scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.field_0x196c[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.field_0x196c[scanIndex].y;
+                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2[scanIndex].y;
                                 offsetTile
                                     = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
                                         &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);
@@ -282,8 +282,8 @@ namespace Map {
                                 continue;
                             }
                             for (scanIndex = 0; scanIndex < 4; scanIndex++) {
-                                offsetX = DAT_TerrainDefinedData::instance.field_0x196c[scanIndex].x;
-                                tableY = DAT_TerrainDefinedData::instance.field_0x196c[scanIndex].y;
+                                offsetX = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2[scanIndex].x;
+                                tableY = DAT_TerrainDefinedData::instance.MacroLayerScanOffsets2x2[scanIndex].y;
                                 offsetTile
                                     = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::translateXYToTile,
                                         &DAT_ViewportRenderState::instance)(tileX + offsetX, this->DAT_SomeY + tableY);

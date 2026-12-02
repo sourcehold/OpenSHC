@@ -76,11 +76,11 @@ namespace Map {
                                 for (i = 0; i < 0x10; i++) {
                                     if (this->MacroLayer[DAT_ViewportRenderState::instance
                                                              .translationMatrix[DAT_TerrainDefinedData::instance
-                                                                                    .MacroLayerScanOffsets[i]
+                                                                                    .MacroLayerScanOffsets4x4[i]
                                                                                     .y
                                                                  + this->DAT_SomeY]
                                                              .addXgetTile
-                                            + DAT_TerrainDefinedData::instance.MacroLayerScanOffsets[i].x + corner]
+                                            + DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[i].x + corner]
                                         != 0x800) {
                                         break;
                                     }
@@ -89,11 +89,11 @@ namespace Map {
                                     for (i = 0; i < 0x10; i++) {
                                         this->MacroLayer[DAT_ViewportRenderState::instance
                                                              .translationMatrix[DAT_TerrainDefinedData::instance
-                                                                                    .MacroLayerScanOffsets[i]
+                                                                                    .MacroLayerScanOffsets4x4[i]
                                                                                     .y
                                                                  + this->DAT_SomeY]
                                                              .addXgetTile
-                                            + DAT_TerrainDefinedData::instance.MacroLayerScanOffsets[i].x + corner]
+                                            + DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[i].x + corner]
                                             = random * 0x1000 + i * 0x40 + 0x10;
                                     }
                                 }

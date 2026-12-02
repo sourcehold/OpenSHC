@@ -25,8 +25,8 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_NONE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005154D0
-    void TileMapState::placeDairyfarm(int playerID, uint x, uint y, undefined4 buildingType, undefined4 param_5,
-        int variation, undefined4 averageHeight)
+    void TileMapState::placeDairyfarm(
+        int playerID, uint x, uint y, BuildingTypeShort buildingType, uint param_5, int variation, int averageHeight)
     {
         int index = 0;
         int buildingID = MACRO_CALL_MEMBER(

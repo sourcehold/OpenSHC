@@ -19,7 +19,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00508030
     void TileMapState::placeOilsmelter(
-        int playerID, uint x, uint y, undefined4 height, uint sizeIndex, int buildingTypeLike, undefined4 param_7)
+        int playerID, uint x, uint y, BuildingTypeShort height, uint sizeIndex, int buildingTypeLike, int param_7)
     {
         int uid = DAT_GameCore::instance.uniqueGameObjectTracker;
         int index = 0;

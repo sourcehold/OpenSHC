@@ -27,94 +27,90 @@ namespace Map {
         int walls[4];
         for (int rotation = 0; rotation < 4; rotation++) {
             walls[rotation] = 0;
-            if ((uint)(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 0] + x) <= 399
-                && (uint)(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 1] + y) <= 399
-                && DAT_ViewportRenderState::instance
-                        .DAT_BinaryTileMap400x400[(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 1] + y)
-                                * 400
-                            + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 0] + x]
+            if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].x + x) <= 399
+                && (uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].y + y) <= 399
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400
+                        [(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].y + y) * 400
+                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].x + x]
                     != 0
                 && (this->LogicLayer[DAT_ViewportRenderState::instance
                                          .translationMatrix
-                                             [DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 1] + y]
+                                             [DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].y + y]
                                          .addXgetTile
-                        + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 0] + x]
+                        + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].x + x]
                        & L_WALL_OR_GATEHOUSE)
                     != 0
                 && (this->LogicLayer[DAT_ViewportRenderState::instance
                                          .translationMatrix
-                                             [DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 1] + y]
+                                             [DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].y + y]
                                          .addXgetTile
-                        + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 0] + x]
+                        + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].x + x]
                        & (L_STOCKPILEUnk | L_STAIRS))
                     == 0) {
                 walls[rotation] = 1;
             }
-            if ((uint)(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 2] + x) <= 399
-                && (uint)(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 3] + y) <= 399
-                && DAT_ViewportRenderState::instance
-                        .DAT_BinaryTileMap400x400[(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 3] + y)
-                                * 400
-                            + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 2] + x]
+            if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].x + x) <= 399
+                && (uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].y + y) <= 399
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400
+                        [(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].y + y) * 400
+                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].x + x]
                     != 0
                 && (this->LogicLayer[DAT_ViewportRenderState::instance
                                          .translationMatrix
-                                             [DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 3] + y]
+                                             [DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].y + y]
                                          .addXgetTile
-                        + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 2] + x]
+                        + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].x + x]
                        & L_WALL_OR_GATEHOUSE)
                     != 0
                 && (this->LogicLayer[DAT_ViewportRenderState::instance
                                          .translationMatrix
-                                             [DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 3] + y]
+                                             [DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].y + y]
                                          .addXgetTile
-                        + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 2] + x]
+                        + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].x + x]
                        & (L_STOCKPILEUnk | L_STAIRS))
                     == 0) {
                 walls[rotation] = walls[rotation] + 1;
             }
-            if ((uint)(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 4] + x) <= 399
-                && (uint)(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 5] + y) <= 399
-                && DAT_ViewportRenderState::instance
-                        .DAT_BinaryTileMap400x400[(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 5] + y)
-                                * 400
-                            + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 4] + x]
+            if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].x + x) <= 399
+                && (uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].y + y) <= 399
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400
+                        [(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].y + y) * 400
+                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].x + x]
                     != 0
                 && (this->LogicLayer[DAT_ViewportRenderState::instance
                                          .translationMatrix
-                                             [DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 5] + y]
+                                             [DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].y + y]
                                          .addXgetTile
-                        + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 4] + x]
+                        + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].x + x]
                        & L_WALL_OR_GATEHOUSE)
                     != 0
                 && (this->LogicLayer[DAT_ViewportRenderState::instance
                                          .translationMatrix
-                                             [DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 5] + y]
+                                             [DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].y + y]
                                          .addXgetTile
-                        + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 4] + x]
+                        + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].x + x]
                        & (L_STOCKPILEUnk | L_STAIRS))
                     == 0) {
                 walls[rotation] = walls[rotation] + 1;
             }
-            if ((uint)(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 6] + x) <= 399
-                && (uint)(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 7] + y) <= 399
-                && DAT_ViewportRenderState::instance
-                        .DAT_BinaryTileMap400x400[(DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 7] + y)
-                                * 400
-                            + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 6] + x]
+            if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].x + x) <= 399
+                && (uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].y + y) <= 399
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400
+                        [(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].y + y) * 400
+                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].x + x]
                     != 0
                 && (this->LogicLayer[DAT_ViewportRenderState::instance
                                          .translationMatrix
-                                             [DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 7] + y]
+                                             [DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].y + y]
                                          .addXgetTile
-                        + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 6] + x]
+                        + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].x + x]
                        & L_WALL_OR_GATEHOUSE)
                     != 0
                 && (this->LogicLayer[DAT_ViewportRenderState::instance
                                          .translationMatrix
-                                             [DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 7] + y]
+                                             [DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].y + y]
                                          .addXgetTile
-                        + DAT_TerrainDefinedData::instance.field_0x1e4c[rotation * 8 + 6] + x]
+                        + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].x + x]
                        & (L_STOCKPILEUnk | L_STAIRS))
                     == 0) {
                 walls[rotation] = walls[rotation] + 1;

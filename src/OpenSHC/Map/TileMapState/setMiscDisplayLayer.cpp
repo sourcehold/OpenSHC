@@ -25,9 +25,8 @@ namespace Map {
         OpenSHC::Map::Buildings::BuildingTypeShort type
             = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
         int typeInt = (short)type;
-        int offsetIndex = rotation + size * 4;
-        int displayTile = DAT_TerrainDefinedData::instance.orientationRelativeBuildingTileOffset2[offsetIndex];
-        int workerTile = DAT_TerrainDefinedData::instance.orientationRelativeBuildingTileOffset1[offsetIndex];
+        int displayTile = DAT_TerrainDefinedData::instance.orientationRelativeBuildingTileOffset2[size][rotation];
+        int workerTile = DAT_TerrainDefinedData::instance.orientationRelativeBuildingTileOffset1[size][rotation];
         int extraTile = -1;
         switch (typeInt) {
         case OpenSHC::Map::Buildings::BT_IRONMINE:
@@ -110,8 +109,7 @@ namespace Map {
                 this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 8;
             } else if (index == workerTile) {
                 this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 8;
-                /* fixme: xPosition and the field after it are written as one int */
-                *(int*)&DAT_BuildingsState::instance.buildings[buildingID].xPosition = tile;
+                DAT_BuildingsState::instance.buildings[buildingID].secondTileUnk = tile;
             }
             if (index == displayTile) {
                 this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 4;

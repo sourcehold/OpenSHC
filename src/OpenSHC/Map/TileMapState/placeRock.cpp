@@ -27,7 +27,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_UNNAMED_0x40;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB4D0
-    void TileMapState::placeRock(uint x, uint y, uint kind)
+    void TileMapState::placeRock(uint x, uint y, int kind)
     {
         int rockType = 0;
         int size = 1;

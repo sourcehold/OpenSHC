@@ -22,7 +22,7 @@ namespace Map {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00504F10
-    void TileMapState::setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, MappersEnum type, int size)
+    void TileMapState::setConstructionGFXLayerBasedOnPlacementChecks(int x, int y, MappersEnumShort type, int size)
     {
         short const command = (short)type;
         int const skipPlacementFailChecks = this->skipPlacementFailChecks;
@@ -330,10 +330,10 @@ namespace Map {
             if (this->uiBuildingRotation != 0xf) {
                 this->ConstructionGFXLayer[tile] = (short)(rotation * size * size)
                     + (short)GMFirstPictureIndex::instance[this->buildingSpriteSheetID_1] + (short)sprite
-                    + (short)this->buildingRotationRelatedValue - 1;
+                    + (short)this->buildingOrientedPartIndex - 1;
             } else {
                 this->ConstructionGFXLayer[tile] = (short)GMFirstPictureIndex::instance[this->buildingSpriteSheetID_1]
-                    + (short)sprite + (short)this->buildingRotationRelatedValue - 1;
+                    + (short)sprite + (short)this->buildingOrientedPartIndex - 1;
             }
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
@@ -352,7 +352,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[gate.y1 + y + this->buildingY].addXgetTile
                     + this->buildingX + gate.x1 + x;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[0x34];
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[0x34];
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -386,7 +386,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[gate2.y2 + y + this->buildingY].addXgetTile
                     + this->buildingX + gate2.x2 + x;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[0x34];
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[0x34];
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -492,7 +492,7 @@ namespace Map {
                 int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                     + this->buildingX + rightX;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[6] + 0x48;
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[6] + 0x48;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -506,7 +506,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + lowerY].addXgetTile
                     + this->buildingX + x;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[6] + 0x7a;
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[6] + 0x7a;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -519,7 +519,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + lowerY].addXgetTile
                     + this->buildingX + rightX;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[6] + 0x61;
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[6] + 0x61;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -534,7 +534,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + lowerY].addXgetTile
                     + this->buildingX + x;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[6] + 0x93;
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[6] + 0x93;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -549,7 +549,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + lowerY].addXgetTile
                     + this->buildingX + x;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[6] + 0xac;
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[6] + 0xac;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -564,7 +564,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + lowerY].addXgetTile
                     + this->buildingX + x;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[6] + 0x128;
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[6] + 0x128;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -607,7 +607,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + outbuildingY].addXgetTile
                     + this->buildingX + outbuildingX;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[6] + 0x17;
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[6] + 0x17;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -622,7 +622,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + outbuilding2Y].addXgetTile
                     + this->buildingX + outbuilding2X;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[7] + 0x19;
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[7] + 0x19;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -668,7 +668,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + outbuildingY].addXgetTile
                     + this->buildingX + outbuildingX;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[6] + 0x17;
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[6] + 0x17;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }
@@ -685,7 +685,7 @@ namespace Map {
                     = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + outbuilding2Y].addXgetTile
                     + this->buildingX + outbuilding2X;
                 this->ConstructionGFXLayer[tile]
-                    = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[7] + 0x19;
+                    = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[7] + 0x19;
                 if (skipPlacementFailChecks != 0) {
                     this->MiscDisplayLayer[tile] = this->MiscDisplayLayer[tile] | 0x8000;
                 }

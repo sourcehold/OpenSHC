@@ -114,7 +114,7 @@ namespace Map {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
             this->ConstructionGFXLayer[DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y]
                                            .addXgetTile
-                + this->buildingX + x] = (short)this->buildingRotationRelatedValue
+                + this->buildingX + x] = (short)this->buildingOrientedPartIndex
                 + (short)GMFirstPictureIndex::instance[0x38] + (short)variationStep + (short)base - 1;
             index++;
         } while (index < this->constructionTileCount);

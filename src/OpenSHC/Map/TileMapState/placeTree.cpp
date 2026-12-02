@@ -30,7 +30,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00515DA0
-    void TileMapState::placeTree(uint x, uint y, undefined4 treeType)
+    void TileMapState::placeTree(uint x, uint y, MappersEnumShort treeType)
     {
         if (x > 399 || y > 399) {
             return;
@@ -42,7 +42,7 @@ namespace Map {
         int stage = MACRO_CALL_MEMBER(
             OpenSHC::Map::LandscapeState_Func::getValueFrom0UpTo3ForTreeTypeAndTreeStage, DAT_LandscapeState::ptr)(
             MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::mapUITreeTypeToLogicalTreeType,
-                DAT_LandscapeState::ptr)((short)treeType),
+                DAT_LandscapeState::ptr)((MappersEnum)treeType),
             3);
         uint baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
         int brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[stage];
@@ -80,7 +80,7 @@ namespace Map {
 
         ushort logicalType
             = (ushort)MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::mapUITreeTypeToLogicalTreeType,
-                DAT_LandscapeState::ptr)((short)treeType);
+                DAT_LandscapeState::ptr)((MappersEnum)treeType);
         int treeID = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::createTree, DAT_LandscapeState::ptr)(
             x, y, (TreeType)(short)logicalType, stage, 0, 0, 3);
         this->LogicLayer[DAT_LandscapeState::instance.trees[treeID].tile]

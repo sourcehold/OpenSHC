@@ -33,7 +33,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005037B0
     void TileMapState::checkBuildingCanBePlacedHere(
-        int playerID, uint x, uint y__fertileLandCount, MappersEnum commandBuildingType, int buildingSize)
+        int playerID, uint x, uint y__fertileLandCount, MappersEnumShort commandBuildingType, int buildingSize)
     {
         BuildingType _buildingType;
         MappersEnum _commandBuildingType;

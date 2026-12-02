@@ -38,7 +38,7 @@ namespace Map {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005029D0
-    void TileMapState::validateWallBuildPath(int playerID, uint x1, uint y1, uint x2, uint y2, undefined4 command)
+    void TileMapState::validateWallBuildPath(int playerID, int x1, int y1, int x2, int y2, MappersEnumShort command)
     {
         int budget = 0;
         int overshoot = 2;

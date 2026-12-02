@@ -11,8 +11,8 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00507060
-    void TileMapState::stampBuildingOntoTileMap(int param_1, uint param_2, uint param_3, undefined4 param_4,
-        undefined4 param_5, uint param_6, undefined4 param_7, undefined4 param_8)
+    void TileMapState::stampBuildingOntoTileMap(int param_1, uint param_2, uint param_3, BuildingTypeShort param_4,
+        short param_5, uint param_6, int param_7, int param_8)
     {
         int buildingID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(

@@ -16,7 +16,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00506BD0
     void TileMapState::placeWorkshopOrHovel(
-        int playerID, uint x, uint y, BuildingType type, uint size, int orientation, undefined4 averageHeight)
+        int playerID, uint x, uint y, BuildingTypeShort type, uint size, int orientation, int averageHeight)
     {
         int tileIndex = 0;
         int buildingID = MACRO_CALL_MEMBER(
@@ -53,8 +53,7 @@ namespace Map {
                     <= DAT_GameState::instance.playerDataArray[playerID].currentPopulation
                 || DAT_GameState::instance.playerDataArray[playerID].popularity < 5000)) {
             MACRO_CALL_MEMBER(OpenSHC::UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                DAT_BottomLeftTextDisplayState::ptr)(
-                1, 0x4d, 1, 0, 100, 6000);
+                DAT_BottomLeftTextDisplayState::ptr)(1, 0x4d, 1, 0, 100, 6000);
         }
     }
 

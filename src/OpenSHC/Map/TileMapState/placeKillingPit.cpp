@@ -19,7 +19,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00514520
     void TileMapState::placeKillingPit(
-        int playerID, uint x, uint y, undefined4 buildingType, uint sizeIndex, int buildingState, int height)
+        int playerID, uint x, uint y, BuildingTypeShort buildingType, uint sizeIndex, int buildingState, int height)
     {
         /* the original masks the terrain bits once, before the building is even created */
         int grassOrScrub = this->Logic2Layer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x]

@@ -34,12 +34,15 @@ namespace Map {
 
     using OpenSHC::Commands::MappersEnum;
     using OpenSHC::Game::GameMode;
+    using OpenSHC::Map::Buildings::Enums::BTPR_ALLOWED;
+    using OpenSHC::Map::Buildings::Enums::BTPR_BLOCKED;
+    using OpenSHC::Map::Buildings::Enums::BTPR_OCCUPIED_BY_BUILDING;
     using OpenSHC::Map::Units::UnitType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F9A60
-    int TileMapState::isBuildingPlacementAllowedAtTile(
-        int tile, int playerID, MappersEnum commandBuildingType, int param_4)
+    BuildingTilePlacementResult TileMapState::isBuildingPlacementAllowedAtTile(
+        int tile, int playerID, MappersEnum commandBuildingType, BOOLEnum param_4)
     {
         uint const logic = this->LogicLayer[tile];
         int const building = this->BuildingLayer[tile];
@@ -77,32 +80,32 @@ namespace Map {
             if ((int)height > this->buildingHeightLimit) {
                 if (commandBuildingType == OpenSHC::Commands::M_MAPPER_CATTLEFARM) {
                     this->placementWarning = 1;
-                    return 1;
+                    return BTPR_BLOCKED;
                 }
                 if (commandBuildingType == OpenSHC::Commands::M_MAPPER_APPLEFARM) {
                     this->placementWarning = 2;
-                    return 1;
+                    return BTPR_BLOCKED;
                 }
                 if (commandBuildingType == OpenSHC::Commands::M_MAPPER_HOPSFARM) {
                     this->placementWarning = 3;
-                    return 1;
+                    return BTPR_BLOCKED;
                 }
                 if (commandBuildingType == OpenSHC::Commands::M_MAPPER_WHEATFARM) {
                     this->placementWarning = 4;
                 }
-                return 1;
+                return BTPR_BLOCKED;
             }
         } else if ((int)height < -this->buildingHeightLimit) {
-            return 1;
+            return BTPR_BLOCKED;
         }
         if ((int)height > this->buildingMaxHeightDifference + this->buildingMinHeight) {
-            return 1;
+            return BTPR_BLOCKED;
         }
         if ((logic & L_PLAIN2_AND_PITCH) != 0 && commandBuildingType == OpenSHC::Commands::M_MAPPER_PITCH_DITCH) {
-            return 1;
+            return BTPR_BLOCKED;
         }
         if (building != 0) {
-            return 2;
+            return BTPR_OCCUPIED_BY_BUILDING;
         }
 
         if (this->UnitLayer[tile] != 0) {
@@ -111,29 +114,29 @@ namespace Map {
                     playerID)
                 != FALSE) {
                 if (DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_LORD) {
-                    return 1;
+                    return BTPR_BLOCKED;
                 }
                 if (DAT_UnitsState::instance.units[unitID].isSelectable_OR_matchTime != 0
                     && DAT_UnitsState::instance.units[unitID].owner != playerID) {
-                    return 1;
+                    return BTPR_BLOCKED;
                 }
             } else if (DAT_UnitsState::instance.units[unitID].unitType != OpenSHC::Map::Units::UT_CHICKEN) {
-                return 1;
+                return BTPR_BLOCKED;
             }
         }
 
         if ((logic & L_SEA) != 0) {
-            return 1;
+            return BTPR_BLOCKED;
         }
         if ((logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
-            return 1;
+            return BTPR_BLOCKED;
         }
         if ((logic & L_RIVER) != 0) {
-            return 1;
+            return BTPR_BLOCKED;
         }
         if (wallOrGate != 0) {
             if ((this->WallOwnerLayer[tile] & 7) + 1 != playerID) {
-                return 1;
+                return BTPR_BLOCKED;
             }
             /* only a gate or a tower may be built onto a wall */
             switch (commandBuildingType) {
@@ -157,14 +160,14 @@ namespace Map {
             case OpenSHC::Commands::M_MAPPER_GATE_STONE2B:
                 break;
             default:
-                return 1;
+                return BTPR_BLOCKED;
             }
         }
         if ((logic & L_PLAIN1_AND_FARM) != 0 && param_4 == 0) {
-            return 1;
+            return BTPR_BLOCKED;
         }
         if ((logic & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
-            return 1;
+            return BTPR_BLOCKED;
         }
 
         if ((logic & (L_TREE | L_TREE_VARIATION)) != 0) {
@@ -189,12 +192,12 @@ namespace Map {
                     break;
                 default:
                     if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-                        return 1;
+                        return BTPR_BLOCKED;
                     }
                     if (MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer,
                             DAT_GameSynchronyState::ptr)(playerID)
                         == 0) {
-                        return 1;
+                        return BTPR_BLOCKED;
                     }
                 }
             }
@@ -202,10 +205,10 @@ namespace Map {
 
         if ((logic & (L_FARM_FIELD_WHEAT | L_FARM_FIELD_HOP | L_FARM_FIELD_APPLE | L_FARM_FIELD_DAIRY)) != 0
             && param_4 == 0) {
-            return 1;
+            return BTPR_BLOCKED;
         }
         if ((logic & L_FORD) != 0) {
-            return 1;
+            return BTPR_BLOCKED;
         }
 
         if ((logic & 0x80) != 0 && wallOrGate == 0) {
@@ -218,15 +221,15 @@ namespace Map {
             onMoat = 1;
         }
         if (onRock != 0 && this->buildingPlacementProperty_4 == 0) {
-            return 1;
+            return BTPR_BLOCKED;
         }
         if (onMoat != 0 && this->buildingPlacementProperty_7 == 0) {
-            return 1;
+            return BTPR_BLOCKED;
         }
         if (this->buildingPlacementProperty_6 != 2 && onMarsh != 0 && this->buildingPlacementProperty_6 == 0) {
-            return 1;
+            return BTPR_BLOCKED;
         }
-        return 0;
+        return BTPR_ALLOWED;
     }
 
 }

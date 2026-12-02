@@ -31,7 +31,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00502390
-    void TileMapState::setLand(int tile, uint y, uint brushType)
+    void TileMapState::setLand(int tile, int y, uint brushType)
     {
         int baseTile = tile;
         int brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brushType];

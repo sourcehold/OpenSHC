@@ -26,7 +26,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005160C0
     BOOLEnum TileMapState::prepareAreaForBuildingPlacement(
-        int playerID, uint x, uint y, MappersEnum commandBuildingType, int buildingWidthOrHeight)
+        int playerID, uint x, uint y, MappersEnumShort commandBuildingType, int buildingWidthOrHeight)
     {
         BOOLEnum result = FALSE;
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::storeMinAndMaxHeightOfArea, this)(

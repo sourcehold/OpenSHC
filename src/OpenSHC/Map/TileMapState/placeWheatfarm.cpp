@@ -17,19 +17,19 @@ namespace OpenSHC {
 namespace Map {
 
     using OpenSHC::Map::Buildings::BuildingType;
+    using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_WHEAT;
     using OpenSHC::Map::LogicHelpers::L_NONE;
-    using OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00514F30
-    void TileMapState::placeWheatfarm(int playerID, uint x, uint y, undefined4 buildingType, undefined4 param_5,
-        int variation, undefined4 averageHeight)
+    void TileMapState::placeWheatfarm(
+        int playerID, uint x, uint y, BuildingTypeShort buildingType, uint param_5, int variation, int averageHeight)
     {
         int index = 0;
-        int buildingID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
-            DAT_BuildingsState::ptr)(playerID, x, y, averageHeight, (BuildingType)(short)buildingType, 3, playerID,
-            variation);
+        int buildingID = MACRO_CALL_MEMBER(
+            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+            playerID, x, y, averageHeight, (BuildingType)(short)buildingType, 3, playerID, variation);
         this->placedBuildingID = buildingID;
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::markBuildingFootprintFlag, this)(x, y, 9);
 
@@ -39,7 +39,7 @@ namespace Map {
                 = DAT_ViewportRenderState::instance
                       .translationMatrix[DAT_TerrainDefinedData::instance
                                              .WheatFarmTiles[DAT_GameState::instance.playerDataArray[playerID]
-                                                                 .unkWheatFarmOrientation][i]
+                                                     .unkWheatFarmOrientation][i]
                                              .y
                           + y]
                       .addXgetTile

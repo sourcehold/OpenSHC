@@ -15,7 +15,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00507420
     void TileMapState::placeGatehouseSmall(
-        int param_1, uint param_2, uint param_3, undefined4 param_4, uint param_5, int param_6, undefined4 param_7)
+        int param_1, uint param_2, uint param_3, BuildingTypeShort param_4, uint param_5, int param_6, int param_7)
     {
         int uniqueID = DAT_GameCore::instance.uniqueGameObjectTracker;
         int buildingSizeTileIndex = 0;
@@ -43,11 +43,11 @@ namespace Map {
         } while (buildingSizeTileIndex < this->constructionTileCount);
 
         if (param_6 == 0x50) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::createClimbData, DAT_PathFindingState::ptr)(
-                4, buildingID, 0, 2, 0);
+            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::createClimbData,
+                DAT_PathFindingState::ptr)(4, buildingID, 0, 2, 0);
         } else {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::createClimbData, DAT_PathFindingState::ptr)(
-                4, buildingID, 0, 0, 0);
+            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::createClimbData,
+                DAT_PathFindingState::ptr)(4, buildingID, 0, 0, 0);
         }
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);

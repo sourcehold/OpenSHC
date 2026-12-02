@@ -20,8 +20,8 @@ namespace Map {
     using OpenSHC::Map::Buildings::BuildingType;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005076A0
-    void TileMapState::placeBarracks(int playerID, uint xPosition, uint yPosition, undefined4 buildingType,
-        uint buildingSize, int buildingOrientation, undefined4 param_7)
+    void TileMapState::placeBarracks(int playerID, uint xPosition, uint yPosition, BuildingTypeShort buildingType,
+        uint buildingSize, int buildingOrientation, int param_7)
     {
         int _buildingID;
         int iVar2;

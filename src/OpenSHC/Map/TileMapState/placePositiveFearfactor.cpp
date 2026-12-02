@@ -15,8 +15,8 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00506F40
-    void TileMapState::placePositiveFearfactor(int playerID, uint x, uint y, undefined4 buildingType,
-        undefined4 variation, uint buildingSize, undefined4 param_7, undefined4 high)
+    void TileMapState::placePositiveFearfactor(int playerID, uint x, uint y, BuildingTypeShort buildingType,
+        short variation, uint buildingSize, int param_7, int high)
     {
         int buildingSizeTileIndex = 0;
         int buildingID = MACRO_CALL_MEMBER(
@@ -46,8 +46,7 @@ namespace Map {
                     <= DAT_GameState::instance.playerDataArray[playerID].currentPopulation
                 || DAT_GameState::instance.playerDataArray[playerID].popularity < 5000)) {
             MACRO_CALL_MEMBER(OpenSHC::UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                DAT_BottomLeftTextDisplayState::ptr)(
-                1, 0x4d, 1, 0, 100, 6000);
+                DAT_BottomLeftTextDisplayState::ptr)(1, 0x4d, 1, 0, 100, 6000);
         }
     }
 

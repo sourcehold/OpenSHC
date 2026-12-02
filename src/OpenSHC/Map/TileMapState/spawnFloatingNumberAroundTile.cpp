@@ -21,13 +21,13 @@ namespace Map {
         int index = 0;
         int xBase = x - radius;
         int yBase = y - radius;
-        int xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius * 60].x;
+        int xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][0].x;
         if (xOffset == -1) {
             return;
         }
 
         do {
-            int yOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius * 60 + index].y;
+            int yOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].y;
             int tileUnk
                 = DAT_ViewportRenderState::instance.translationMatrix[yOffset + yBase].addXgetTile + xOffset + xBase;
             if ((this->LogicLayer[tileUnk] & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) == 0
@@ -40,7 +40,7 @@ namespace Map {
                     OpenSHC::IO::Graphics::GID_FLOATS_NEW, frame + 0xe5, 16, 14, tileUnk, 0x100021);
             }
             index++;
-            xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius * 60 + index].x;
+            xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].x;
         } while (xOffset != -1);
     }
 

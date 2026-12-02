@@ -17,7 +17,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00507E00
     void TileMapState::placeTunnelersguild(
-        int param_1, uint param_2, uint param_3, undefined4 param_4, uint param_5, int param_6, undefined4 param_7)
+        int param_1, uint param_2, uint param_3, BuildingTypeShort param_4, uint param_5, int param_6, int param_7)
     {
         int const uniqueID = DAT_GameCore::instance.uniqueGameObjectTracker;
         int index = 0;

@@ -41,7 +41,7 @@ namespace Map {
                 this->GfxLayer[tile]
                     = ((short)DAT_TerrainDefinedData::instance
                               .BrushSizeArray[DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight + 7]
-                          + (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[0x9d])
+                          + (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[0x9d])
                     - 1;
             } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
                     == OpenSHC::Map::Buildings::BT_STOCKPILE
@@ -50,19 +50,19 @@ namespace Map {
                 /* a stockpile's pile grows with what is stored on it */
                 if (stored < 1) {
                     this->GfxLayer[tile]
-                        = (short)this->buildingRotationRelatedValue + (short)GMFirstPictureIndex::instance[0xf] + 4;
+                        = (short)this->buildingOrientedPartIndex + (short)GMFirstPictureIndex::instance[0xf] + 4;
                 } else {
                     short resource = DAT_BuildingsState::instance.buildings[buildingID].currentStoredResourceType;
                     short pile;
                     if (DAT_TerrainDefinedData::instance.field_0x8b4[resource] == 2) {
                         int remaining
                             = DAT_BuildingsState::instance.buildings[buildingID].currentLimitOfResource - stored;
-                        pile = (short)this->buildingRotationRelatedValue
+                        pile = (short)this->buildingOrientedPartIndex
                             + ((short)(remaining / 4) + ((ushort)remaining & 3) * 0xc) * 4;
                     } else if (DAT_TerrainDefinedData::instance.field_0x8b4[resource] == 0) {
-                        pile = (short)this->buildingRotationRelatedValue + -4 + (short)stored * 4;
+                        pile = (short)this->buildingOrientedPartIndex + -4 + (short)stored * 4;
                     } else {
-                        pile = (short)this->buildingRotationRelatedValue
+                        pile = (short)this->buildingOrientedPartIndex
                             + ((short)DAT_BuildingsState::instance.buildings[buildingID].currentLimitOfResource
                                   - (short)stored)
                                 * 4;
@@ -80,7 +80,7 @@ namespace Map {
                     = ((short)GMFirstPictureIndex::instance[(short)DAT_BuildingsState::instance.buildings[buildingID]
                                .spriteSheetID]
                           + (short)DAT_BuildingsState::instance.buildings[buildingID].spriteID
-                          + (short)this->buildingRotationRelatedValue)
+                          + (short)this->buildingOrientedPartIndex)
                     - 1;
             } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
                     == OpenSHC::Map::Buildings::BT_KEEPDOOR_LEFT
@@ -169,14 +169,14 @@ namespace Map {
                             = ((short)GMFirstPictureIndex::instance
                                       [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
                                   + (short)DAT_BuildingsState::instance.buildings[buildingID].spriteID
-                                  + (short)this->buildingRotationRelatedValue)
+                                  + (short)this->buildingOrientedPartIndex)
                             - 1;
                     } else {
                         this->GfxLayer[tile]
                             = (((short)GMFirstPictureIndex::instance
                                        [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
                                    + (short)DAT_BuildingsState::instance.buildings[buildingID].gfxOffset2)
-                                  + (short)this->buildingRotationRelatedValue)
+                                  + (short)this->buildingOrientedPartIndex)
                             - 1;
                     }
                 } else if (variation != 0x50) {
@@ -184,14 +184,14 @@ namespace Map {
                         = ((short)GMFirstPictureIndex::instance
                                   [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
                               + (short)DAT_BuildingsState::instance.buildings[buildingID].gfxOffset3
-                              + (short)this->buildingRotationRelatedValue)
+                              + (short)this->buildingOrientedPartIndex)
                         - 1;
                 } else {
                     this->GfxLayer[tile]
                         = (((short)GMFirstPictureIndex::instance
                                    [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
                                + (short)DAT_BuildingsState::instance.buildings[buildingID].gfxOffset)
-                              + (short)this->buildingRotationRelatedValue)
+                              + (short)this->buildingOrientedPartIndex)
                         - 1;
                 }
             } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
@@ -206,26 +206,26 @@ namespace Map {
                             = (((short)GMFirstPictureIndex::instance
                                        [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
                                    + (short)DAT_BuildingsState::instance.buildings[buildingID].gfxOffset)
-                                  + (short)this->buildingRotationRelatedValue)
+                                  + (short)this->buildingOrientedPartIndex)
                             - 1;
                     } else {
                         this->GfxLayer[tile]
                             = (short)GMFirstPictureIndex::instance
                                   [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
-                            + (short)this->buildingRotationRelatedValue + 0x298;
+                            + (short)this->buildingOrientedPartIndex + 0x298;
                     }
                 } else if (variation == 0x50) {
                     this->GfxLayer[tile]
                         = ((short)GMFirstPictureIndex::instance
                                   [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
                               + (short)DAT_BuildingsState::instance.buildings[buildingID].spriteID
-                              + (short)this->buildingRotationRelatedValue)
+                              + (short)this->buildingOrientedPartIndex)
                         - 1;
                 } else {
                     this->GfxLayer[tile]
                         = (short)GMFirstPictureIndex::instance[(short)DAT_BuildingsState::instance.buildings[buildingID]
                                   .spriteSheetID]
-                        + (short)this->buildingRotationRelatedValue + 0x236;
+                        + (short)this->buildingOrientedPartIndex + 0x236;
                 }
             } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
                 == OpenSHC::Map::Buildings::BT_DRAWBRIDGE) {
@@ -261,7 +261,7 @@ namespace Map {
                             = ((short)GMFirstPictureIndex::instance
                                       [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
                                   + (short)DAT_BuildingsState::instance.buildings[buildingID].gfxOffset
-                                  + (short)this->buildingRotationRelatedValue)
+                                  + (short)this->buildingOrientedPartIndex)
                             - 1;
                     } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingIsVisuallyActive == 0) {
                         this->GfxLayer[tile]
@@ -270,14 +270,14 @@ namespace Map {
                                   + (short)DAT_BuildingsState::instance.buildings[buildingID]
                                       .unknownManorHouseOrStoneKeepRelated
                                   + (short)DAT_BuildingsState::instance.buildings[buildingID].spriteID
-                                  + (short)this->buildingRotationRelatedValue)
+                                  + (short)this->buildingOrientedPartIndex)
                             - 1;
                     } else {
                         this->GfxLayer[tile]
                             = ((short)GMFirstPictureIndex::instance
                                       [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
                                   + (short)DAT_BuildingsState::instance.buildings[buildingID].visuallyActiveSpriteID
-                                  + (short)this->buildingRotationRelatedValue)
+                                  + (short)this->buildingOrientedPartIndex)
                             - 1;
                     }
                     this->AlphaGFXLayer[tile]
@@ -286,7 +286,7 @@ namespace Map {
                               + (short)DAT_BuildingsState::instance.buildings[buildingID]
                                   .unknownManorHouseOrStoneKeepRelated
                               + (short)DAT_BuildingsState::instance.buildings[buildingID].spriteID
-                              + (short)this->buildingRotationRelatedValue)
+                              + (short)this->buildingOrientedPartIndex)
                         - 1;
                 } else {
                     int relative
@@ -312,13 +312,13 @@ namespace Map {
                     this->GfxLayer[tile]
                         = ((short)GMFirstPictureIndex::instance
                                   [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
-                              + sprite + (short)this->buildingRotationRelatedValue + span * rotation)
+                              + sprite + (short)this->buildingOrientedPartIndex + span * rotation)
                         - 1;
                     this->AlphaGFXLayer[tile]
                         = ((short)GMFirstPictureIndex::instance
                                   [(short)DAT_BuildingsState::instance.buildings[buildingID].spriteSheetID]
                               + (short)DAT_BuildingsState::instance.buildings[buildingID].spriteID
-                              + (short)this->buildingRotationRelatedValue + span * rotation)
+                              + (short)this->buildingOrientedPartIndex + span * rotation)
                         - 1;
                 }
             }

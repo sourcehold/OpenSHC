@@ -20,7 +20,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00508540
     void TileMapState::placeStockpile(
-        int playerID, int x, int y, undefined4 buildingType, undefined4 param_5, int variation, int averageHeight)
+        int playerID, uint x, uint y, BuildingTypeShort buildingType, uint param_5, int variation, int averageHeight)
     {
         byte wallOwner = (char)playerID - 1;
         int uid = DAT_GameCore::instance.uniqueGameObjectTracker;

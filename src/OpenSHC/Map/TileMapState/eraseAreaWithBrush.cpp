@@ -28,7 +28,7 @@ namespace Map {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00508EC0
-    void TileMapState::eraseAreaWithBrush(uint x, uint y, uint brush)
+    void TileMapState::eraseAreaWithBrush(uint x, int y, uint brush)
     {
         if (x > 399) {
             return;

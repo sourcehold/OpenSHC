@@ -24,7 +24,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00502680
-    void TileMapState::useTerrainHeightBrush(int tile, uint y, uint brush, short mapper)
+    void TileMapState::useTerrainHeightBrush(int tile, int y, uint brush, TerrainHeightBrushModeShort mapper)
     {
         int baseTile = tile;
         uint baseY = y;
