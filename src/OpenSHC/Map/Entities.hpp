@@ -38,7 +38,7 @@ namespace Map {
 
         void __cdecl UpdateEntity_28();
 
-        uint __cdecl UpdateEntity_29();
+        void __cdecl UpdateEntity_29();
 
         void __cdecl UpdateEntity_30();
 
