@@ -95,7 +95,7 @@ namespace Map {
 
             void updateEntityMicroMovement(int param_1);
 
-            int angleToRotationFrameIndex(int angle);
+            int angleToRotationFrameIndex(int param_1);
 
             int math_atan_1(int entityType, double param_3, int param_4, int heightDifference);
 
