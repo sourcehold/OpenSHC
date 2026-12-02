@@ -51,7 +51,7 @@ namespace Text {
         void setupFontSizeClassObject(GmID fontGmID, int numberOfFontStartInGm, FontRenderType renderType,
             int baselineOffset, int lineHeight, int letterSpacing, int whiteSpaceWidth);
 
-        int getWidthOfText(char* text, int length);
+        int getWidthOfText(char const* text, int length);
 
         int getWordStartingFromPos(
             char* text, int startAndRunIndex, char* wordReceiver, int maxWordBufferSize, int* wordStartIndexOutPtr);
@@ -64,7 +64,7 @@ namespace Text {
 
         dword getWideCharWidth(WCHAR wChar);
 
-        int renderText(char* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength);
+        int renderText(char const* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength);
 
         int renderMultilineTextUnk(
             char* text, int xPos, int yPos, int maxWidth, BGR24 color, int blendStrength, int modeUnk);

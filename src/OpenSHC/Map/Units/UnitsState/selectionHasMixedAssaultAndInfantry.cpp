@@ -17,7 +17,7 @@ namespace Map {
                 || this->selectionUnitType[Selection::USE_A_HORSE_ARCHERS] != 0
                 || this->selectionUnitType[Selection::USE_A_FIRE_BALLISTAS] != 0
                 || this->selectionUnitType[Selection::USE_E_SIEGETOWERS] != 0) {
-                for (int i = 0; i <= 26; ++i) {
+                for (int i = 0; i <= countof(this->selectionUnitType) - 1; ++i) {
                     if (i != Selection::USE_E_KNIGHTS && i != Selection::USE_E_LADDERMEN
                         && i != Selection::USE_E_BATTERING_RAMS && i != Selection::USE_E_TREBUCHETS
                         && i != Selection::USE_E_CATAPULTS && i != Selection::USE_A_HORSE_ARCHERS
