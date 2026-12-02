@@ -283,7 +283,7 @@ namespace Map {
             char firstNameIndex; // 0x000003EC length: 1
             char rng1_to_70; // 0x000003ED length: 1
             char nextAttackHurtsWall; // 0x000003EE length: 1
-            undefined1 poleturner_spearOrPike; // 0x000003EF length: 1
+            char poleturner_spearOrPike; // 0x000003EF length: 1
             short killedFlagUnk; // 0x000003F0 length: 2
             short field_0x3f2; // 0x000003F2 length: 2
             short field_0x3f4; // 0x000003F4 length: 2
