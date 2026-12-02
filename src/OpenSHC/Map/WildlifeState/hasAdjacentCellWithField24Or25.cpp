@@ -8,7 +8,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0052D620
-    undefined4 WildlifeState::hasAdjacentCellWithField24Or25(int param_1, int param_2)
+    BOOLEnum WildlifeState::hasAdjacentCellWithField24Or25(int param_1, int param_2)
     {
         // the four cardinal directions
         for (int direction = 0; direction < 8; direction += 2) {
@@ -18,10 +18,10 @@ namespace Map {
                 = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + param_2;
             if (x <= 39 && y <= 39 && this->grid[x][y].firstMember > 0
                 && (this->grid[x][y].field_0x60 != 0 || this->grid[x][y].field_0x64 != 0)) {
-                return 1;
+                return TRUE;
             }
         }
-        return 0;
+        return FALSE;
     }
 
 }

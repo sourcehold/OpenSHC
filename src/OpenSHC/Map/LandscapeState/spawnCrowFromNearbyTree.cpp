@@ -35,7 +35,7 @@ namespace Map {
             if (treeID == 0 || treeID >= this->maxTreeCount) {
                 continue;
             }
-            if (this->trees[treeID].state != 2 || this->trees[treeID].unknownDistanceRelatedToCrow == 0
+            if (this->trees[treeID].state != 2 || this->trees[treeID].hasCrow == 0
                 || this->trees[treeID].rng200till300 != 0) {
                 continue;
             }
