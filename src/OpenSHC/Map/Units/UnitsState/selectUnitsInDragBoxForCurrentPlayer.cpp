@@ -35,7 +35,7 @@ namespace Map {
             }
             this->totalUnitsInSelection = 0;
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 this->units[DAT_CurrentUnitSlotID::instance].isSelected = 0;
                 if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;

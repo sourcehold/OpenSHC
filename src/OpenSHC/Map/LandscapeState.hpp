@@ -81,11 +81,11 @@ namespace Map {
 
         int getRandomRockImageOffset(int param_1);
 
-        undefined4 getTreeGrowthTargetStage(int param_1);
+        int getTreeGrowthTargetStage(int treeID);
 
         void setTreeSpreadInterval();
 
-        void killEveryFifthTree();
+        void ageFourFifthsOfGrowingTrees();
 
         BOOLEnum setupBabyTreeLocation(uint treeID, int treeType, uint x, uint y);
 

@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include "OpenSHC/Map/Trees/TreeStateShort.hpp"
 #include "OpenSHC/Map/Trees/TreeTypeShort.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -15,6 +16,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Trees {
 
+        using OpenSHC::Map::Trees::TreeStateShort;
         using OpenSHC::Map::Trees::TreeTypeShort;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -36,7 +38,7 @@ namespace Map {
             BOOLEnum flag; // 0x00000038 length: 4
             int animationFrame2Unk; // 0x0000003C length: 4
             undefined1 padding_0x40[4]; // 0x00000040 length: 4
-            short state; // 0x00000044 length: 2
+            TreeStateShort state; // 0x00000044 length: 2
             TreeTypeShort treeType; // 0x00000046 length: 2
             undefined1 padding_0x48[4]; // 0x00000048 length: 4
             int uid; // 0x0000004C length: 4
@@ -51,10 +53,10 @@ namespace Map {
             short size; // 0x0000006C length: 2
             short param_6; // 0x0000006E length: 2
             undefined1 padding_0x70[2]; // 0x00000070 length: 2
-            undefined2 stageRelated1; // 0x00000072 length: 2
+            short stageRelated1; // 0x00000072 length: 2
             undefined2 stageRelated2; // 0x00000074 length: 2
             short zeroUpTo2; // 0x00000076 length: 2
-            undefined2 treeAdultHoodStageRelatedVisual3; // 0x00000078 length: 2
+            short treeAdultHoodStageRelatedVisual3; // 0x00000078 length: 2
             undefined2 stageRelated4; // 0x0000007A length: 2
             short one; // 0x0000007C length: 2
             undefined1 padding_0x7e[2]; // 0x0000007E length: 2
@@ -64,7 +66,7 @@ namespace Map {
             short appleFarmID; // 0x0000008C length: 2
             undefined1 padding_0x8e[2]; // 0x0000008E length: 2
             int appleFarmUID; // 0x00000090 length: 4
-            short unknownDistanceRelatedToCrow; // 0x00000094 length: 2
+            short hasCrow; // 0x00000094 length: 2
             short rng200till300; // 0x00000096 length: 2
             short field_0x98; // 0x00000098 length: 2
             short igniterPlayer; // 0x0000009A length: 2
