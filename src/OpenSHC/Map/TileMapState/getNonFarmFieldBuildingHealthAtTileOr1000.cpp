@@ -13,8 +13,6 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_HOP;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_WHEAT;
 
-    using OpenSHC::Map::Buildings::BuildingLogicalState;
-
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8160
     int TileMapState::getNonFarmFieldBuildingHealthAtTileOr1000(int tile)
     {
@@ -31,9 +29,8 @@ namespace Map {
         if (DAT_BuildingsState::instance.buildings[buildingID].currentHealth == 0) {
             return 1000;
         }
-        if (DAT_BuildingDefinedData::instance
-                .BuildingTypeHasHealth[DAT_BuildingsState::instance.buildings[buildingID].buildingType]
-            == 0) {
+        if (!DAT_BuildingDefinedData::instance
+                .BuildingTypeHasHealth[DAT_BuildingsState::instance.buildings[buildingID].buildingType]) {
             return 1000;
         }
 

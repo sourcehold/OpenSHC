@@ -10,7 +10,7 @@ namespace Map {
         void UnitsState::deselectAllUnitsOneByOne()
         {
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 this->units[DAT_CurrentUnitSlotID::instance].isSelected = 0;
             }
             this->totalUnitsInSelection = 0;

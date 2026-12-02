@@ -20,7 +20,7 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F80E0
-    void TileMapState::increaseHeightForTunnelSingleTile(int tile, uint x, uint y, int increment)
+    void TileMapState::increaseHeightForTunnelSingleTile(int tile, int x, int y, int increment)
     {
         if ((this->LogicLayer[tile]
                 & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_RIVER | L_FORD | L_KEEP_NON_MANOR_HOUSE | L_MARSH | L_MOAT))
@@ -35,8 +35,8 @@ namespace Map {
         }
 
         if ((this->HeightLayer[tile] < 16 || this->DefaultHeightLayer[tile] < 16)
-            && (int)((uint)this->HeightLayer[tile] + increment) >= 0) {
-            this->HeightLayer[tile] = this->HeightLayer[tile] + (char)increment;
+            && this->HeightLayer[tile] + increment >= 0) {
+            this->HeightLayer[tile] += increment;
         }
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
             DAT_PathFindingState::ptr)(4, x, y);

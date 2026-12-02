@@ -8,25 +8,25 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00502950
-    int TileMapState::getMaxWallHeightInBrushArea(int param_1, uint param_2)
+    int TileMapState::getMaxWallHeightInBrushArea(int tile, int y)
     {
-        int baseTile = param_1;
-        uint baseY = param_2;
+        int baseTile = tile;
+        int baseY = y;
         int maxWallHeight = 0;
         for (int index = 1; index < 5; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &param_1, (int*)&param_2, baseTile, baseY);
-            if ((this->LogicLayer[param_1] & L_WALL_OR_GATEHOUSE) == 0) {
+                TRUE, index, &tile, &y, baseTile, baseY);
+            if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
                 continue;
             }
-            if ((this->LogicLayer[param_1] & L_STOCKPILEUnk) != 0) {
+            if ((this->LogicLayer[tile] & L_STOCKPILEUnk) != 0) {
                 continue;
             }
-            if ((this->LogicLayer[param_1] & L_CRENEL) != 0) {
+            if ((this->LogicLayer[tile] & L_CRENEL) != 0) {
                 continue;
             }
-            if (this->HeightLayer[param_1] > maxWallHeight) {
-                maxWallHeight = this->HeightLayer[param_1];
+            if (this->HeightLayer[tile] > maxWallHeight) {
+                maxWallHeight = this->HeightLayer[tile];
             }
         }
         return maxWallHeight;

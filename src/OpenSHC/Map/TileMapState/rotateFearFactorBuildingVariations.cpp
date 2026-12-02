@@ -1,45 +1,47 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/Rocks/Enums/EditorRockType.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Commands::MappersEnum;
-
     // FUNCTION: STRONGHOLDCRUSADER 0x004F8300
     void TileMapState::rotateFearFactorBuildingVariations()
     {
-        /*
-          currentMapperCommand is reached through the global instance's absolute address, and the
-          switch below is the original's byte table at 0x004F847C into the jump table at 0x004F8454,
-          biased by M_MAPPER_GARDEN1. The "- 1 & 6" forms are the original's setcc/dec/and idiom.
-        */
-        DWORD now = timeGetTime();
-        if (this->editorRockType == 5) {
-            if (this->rockOrientation == 0) {
-                this->rockOrientation = 2;
-            } else if (this->rockOrientation == 2) {
-                this->rockOrientation = 4;
+        int now = timeGetTime();
+        if (this->editorRockType == OpenSHC::Map::Rocks::Enums::ERT_BIGROCK5) {
+            if (this->rockOrientation == OpenSHC::Map::Enums::MO_NORTH) {
+                this->rockOrientation = OpenSHC::Map::Enums::MO_EAST;
+            } else if (this->rockOrientation == OpenSHC::Map::Enums::MO_EAST) {
+                this->rockOrientation = OpenSHC::Map::Enums::MO_SOUTH;
+            } else if (this->rockOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
+                this->rockOrientation = OpenSHC::Map::Enums::MO_WEST;
             } else {
-                this->rockOrientation = (this->rockOrientation != 4) - 1 & 6;
+                this->rockOrientation = OpenSHC::Map::Enums::MO_NORTH;
             }
         }
-        if ((int)now < (int)(this->lastTime + 1000)) {
+        if (now < this->lastTime + 1000) {
             return;
         }
 
         this->lastTime = now;
-        this->gateOrientationVariant = (this->gateOrientationVariant == 0x50) + 0x50;
-        if (this->editorRockType == 0) {
-            if (this->rockOrientation == 0) {
-                this->rockOrientation = 2;
-            } else if (this->rockOrientation == 2) {
-                this->rockOrientation = 4;
+        if (this->gateOrientationVariant == 80) {
+            this->gateOrientationVariant = 81;
+        } else {
+            this->gateOrientationVariant = 80;
+        }
+        if (this->editorRockType == OpenSHC::Map::Rocks::Enums::ERT_NONE) {
+            if (this->rockOrientation == OpenSHC::Map::Enums::MO_NORTH) {
+                this->rockOrientation = OpenSHC::Map::Enums::MO_EAST;
+            } else if (this->rockOrientation == OpenSHC::Map::Enums::MO_EAST) {
+                this->rockOrientation = OpenSHC::Map::Enums::MO_SOUTH;
+            } else if (this->rockOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
+                this->rockOrientation = OpenSHC::Map::Enums::MO_WEST;
             } else {
-                this->rockOrientation = (this->rockOrientation != 4) - 1 & 6;
+                this->rockOrientation = OpenSHC::Map::Enums::MO_NORTH;
             }
         }
 
@@ -63,7 +65,8 @@ namespace Map {
         case OpenSHC::Commands::M_MAPPER_SHRINE1:
         case OpenSHC::Commands::M_MAPPER_POND1:
         case OpenSHC::Commands::M_MAPPER_POND3_LARGE1:
-            DAT_TileMapState::instance.currentMapperCommand = (MappersEnum)(DAT_TileMapState::instance.currentMapperCommand + OpenSHC::Commands::M_MAPPER_AREA);
+            DAT_TileMapState::instance.currentMapperCommand
+                = (MappersEnum)(DAT_TileMapState::instance.currentMapperCommand + OpenSHC::Commands::M_MAPPER_AREA);
             return;
         case OpenSHC::Commands::M_MAPPER_GARDEN6:
             DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Commands::M_MAPPER_GARDEN1;

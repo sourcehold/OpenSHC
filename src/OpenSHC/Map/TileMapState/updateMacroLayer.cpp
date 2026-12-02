@@ -5,6 +5,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L2_BEACH;
     using OpenSHC::Map::LogicHelpers::L2_EARTH_AND_STONES;
+    using OpenSHC::Map::LogicHelpers::L2_NONE;
     using OpenSHC::Map::LogicHelpers::L2_OASIS_GRASS;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_HIGH;
     using OpenSHC::Map::LogicHelpers::L2_PLATEAU_MEDIUM;
@@ -20,10 +21,10 @@ namespace Map {
             return;
         }
 
-        this->forceUpdateMacroLayerFlag = 0;
+        this->forceUpdateMacroLayerFlag = FALSE;
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(
             L_DEFAULT_EARTH_OR_TEXTURE, L2_SCRUB, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(L_MARSH, L_NONE, 0);
+        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(L_MARSH, L2_NONE, 0);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(
             L_NONE, L2_EARTH_AND_STONES, 0);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(L_NONE, L2_OASIS_GRASS, 0);
@@ -31,7 +32,7 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(L_NONE, L2_PLATEAU_MEDIUM, 0);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated, this)(L_NONE, L2_PLATEAU_HIGH, 0);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateMacroLayerRelated2, this)();
-        this->forceUpdateTextureTilemap = 1;
+        this->forceUpdateTextureTilemap = TRUE;
     }
 
 }

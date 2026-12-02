@@ -9,26 +9,29 @@ namespace Map {
     void TileMapState::getBuildingSizeIndexMappingData(int buildingSizeTileIndex, int buildingWidthOrHeight)
     {
         this->constructionTileCount = buildingWidthOrHeight * buildingWidthOrHeight;
-        this->buildingX = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex][0];
-        this->buildingY = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex][1];
+        this->buildingX = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex].x;
+        this->buildingY = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex].y;
         switch (this->mapOrientation) {
-        case 0:
-            this->buildingRotationRelatedValue
-                = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex][2];
+        case OpenSHC::Map::Enums::MO_NORTH:
+            this->buildingOrientedPartIndex
+                = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex]
+                      .orientedPartIndex[0];
             return;
-        case 2:
-            this->buildingRotationRelatedValue
-                = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex][3];
+        case OpenSHC::Map::Enums::MO_EAST:
+            this->buildingOrientedPartIndex
+                = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex]
+                      .orientedPartIndex[1];
             return;
-        case 4:
-            this->buildingRotationRelatedValue
-                = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex][4];
+        case OpenSHC::Map::Enums::MO_SOUTH:
+            this->buildingOrientedPartIndex
+                = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex]
+                      .orientedPartIndex[2];
             return;
-        case 6:
-            this->buildingRotationRelatedValue
-                = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex][5];
+        case OpenSHC::Map::Enums::MO_WEST:
+            this->buildingOrientedPartIndex
+                = DAT_BuildingSizeIndexMapping::instance[buildingWidthOrHeight][buildingSizeTileIndex]
+                      .orientedPartIndex[3];
         }
-        return;
     }
 
 }

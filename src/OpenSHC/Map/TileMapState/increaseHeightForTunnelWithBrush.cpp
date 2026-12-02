@@ -20,14 +20,13 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00501CD0
-    void TileMapState::increaseHeightForTunnelWithBrush(int tile, uint x, uint y, int increment)
+    void TileMapState::increaseHeightForTunnelWithBrush(int tile, int x, int y, int increment)
     {
         int baseTile = tile;
-        uint baseY = y;
+        int baseY = y;
         for (int index = 0; index < 9; index++) {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                0, index, &tile, (int*)&y, baseTile, baseY);
-            /* a copy the height store cannot alias: the original pushes it without reloading tile */
+                FALSE, index, &tile, &y, baseTile, baseY);
             int const brushTile = tile;
             if ((this->LogicLayer[tile] & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                 continue;
@@ -42,9 +41,9 @@ namespace Map {
                 continue;
             }
 
-            if ((this->HeightLayer[tile] < 0x10 || this->DefaultHeightLayer[tile] < 0x10)
-                && (int)((uint)this->HeightLayer[tile] + increment) >= 0) {
-                this->HeightLayer[tile] = this->HeightLayer[tile] + (char)increment;
+            if ((this->HeightLayer[tile] < 16 || this->DefaultHeightLayer[tile] < 16)
+                && this->HeightLayer[tile] + increment >= 0) {
+                this->HeightLayer[tile] += increment;
             }
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
                 DAT_PathFindingState::ptr)(y, brushTile);

@@ -8,8 +8,12 @@
 
 #pragma once
 
+#include "OpenSHC/Map/Enums/MoatStageByte.hpp"
+
 namespace OpenSHC {
 namespace Map {
+
+    using OpenSHC::Map::Enums::MoatStageByte;
 
 #pragma pack(push, 1)
     // SIZE: 0x00000010
@@ -22,7 +26,7 @@ namespace Map {
         undefined1 padding_0xa[2]; // 0x0000000A length: 2
         char owner; // 0x0000000C length: 1
         char fillProgress; // 0x0000000D length: 1
-        byte stage; // 0x0000000E length: 1
+        MoatStageByte stage; // 0x0000000E length: 1
         char someCountDown; // 0x0000000F length: 1
 
     } Moat;

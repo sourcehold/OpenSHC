@@ -1,29 +1,36 @@
 #include "../TileMapState.func.hpp"
 
+#include "OpenSHC/Map/Enums/LoweredViewTransition.hpp"
+
 #include "OpenSHC/Globals/DAT_RotateMapOrPullDownTerrain.hpp"
 
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::LVT_LOWER;
+    using OpenSHC::Map::Enums::LVT_NONE;
+    using OpenSHC::Map::Enums::LVT_RAISE;
+    using OpenSHC::Map::Enums::LVT_SET_LOWERED;
+    using OpenSHC::Map::Enums::LVT_SET_NORMAL;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x00501A20
     void TileMapState::updateShowHiLayerOrResetChangedLayer()
     {
-        int importHeight = 0;
+        BOOLEnum importHeight = FALSE;
         this->refreshRelatedTwo = 0;
-        if (this->refreshCertainTileMap == 0) {
+        if (this->refreshCertainTileMap == LVT_NONE) {
             return;
         }
 
-        this->counter1 = this->counter1 + 1;
+        this->counter1 += 1;
         this->refreshCertainTileMap_old = this->refreshCertainTileMap;
         this->refreshRelatedOne = 0;
-        for (int row = 0; row < 256; row++) {
-            int target = ((uint)row >> 2) + 1;
-            /* the pull-down eases towards the target in steps that shrink as it gets closer */
+        for (int row = 0; row < countof(this->heightBasedScreenYOffset); row++) {
+            int const loweredOffset = row / 4 + 1;
             int step;
-            if (this->refreshCertainTileMap == 3) {
-                step = this->heightBasedScreenYOffset[row] - target;
-            } else if (this->refreshCertainTileMap == 4) {
+            if (this->refreshCertainTileMap == LVT_LOWER) {
+                step = this->heightBasedScreenYOffset[row] - loweredOffset;
+            } else if (this->refreshCertainTileMap == LVT_RAISE) {
                 step = row - this->heightBasedScreenYOffset[row];
             } else {
                 step = 0;
@@ -48,34 +55,33 @@ namespace Map {
                 step = 0;
             }
 
-            if (this->refreshCertainTileMap == 1) {
-                this->heightBasedScreenYOffset[row] = target;
-            } else if (this->refreshCertainTileMap == 2) {
+            if (this->refreshCertainTileMap == LVT_SET_LOWERED) {
+                this->heightBasedScreenYOffset[row] = loweredOffset;
+            } else if (this->refreshCertainTileMap == LVT_SET_NORMAL) {
                 this->heightBasedScreenYOffset[row] = row;
-            } else if (this->refreshCertainTileMap == 3) {
-                this->heightBasedScreenYOffset[row] = this->heightBasedScreenYOffset[row] - step;
-                if (this->heightBasedScreenYOffset[row] > target) {
-                    importHeight = 1;
+            } else if (this->refreshCertainTileMap == LVT_LOWER) {
+                this->heightBasedScreenYOffset[row] -= step;
+                if (this->heightBasedScreenYOffset[row] > loweredOffset) {
+                    importHeight = TRUE;
                 }
-            } else if (this->refreshCertainTileMap == 4) {
-                this->heightBasedScreenYOffset[row] = this->heightBasedScreenYOffset[row] + step;
+            } else if (this->refreshCertainTileMap == LVT_RAISE) {
+                this->heightBasedScreenYOffset[row] += step;
                 if (this->heightBasedScreenYOffset[row] != row) {
-                    importHeight = 1;
+                    importHeight = TRUE;
                 }
             }
         }
 
         this->refreshRelatedTwo = 1;
-        // nested form: the original keeps the rebuild tail call as the trailing block
-        if (importHeight == 0) {
-            if (this->refreshCertainTileMap == 4 || this->refreshCertainTileMap == 2) {
+        if (!importHeight) {
+            if (this->refreshCertainTileMap == LVT_RAISE || this->refreshCertainTileMap == LVT_SET_NORMAL) {
                 this->refreshRelatedOne = 1;
             } else {
                 this->refreshRelatedOne = 0;
                 this->refreshRelatedTwo = 2;
             }
-            this->refreshCertainTileMap = 0;
-            this->forceUpdateLogicalAndMiscDisplayLayers = 1;
+            this->refreshCertainTileMap = LVT_NONE;
+            this->forceUpdateLogicalAndMiscDisplayLayers = TRUE;
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setChangedLayerToThreeAndMapping0x40x40, this)();
             this->counter1 = 0;
             DAT_RotateMapOrPullDownTerrain::instance = 1;
