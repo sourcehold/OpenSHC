@@ -323,7 +323,6 @@ src/OpenSHC/Map/Units/UnitsState/applyTunnelDamageAlongPathPlan.cpp
 src/OpenSHC/Map/Units/UnitsState/assignNameToUnit.cpp
 src/OpenSHC/Map/Units/UnitsState/assignPeasantToBuilding.cpp
 src/OpenSHC/Map/Units/UnitsState/changeUnitType.cpp
-src/OpenSHC/Map/Units/UnitsState/clearAllUnits.cpp
 src/OpenSHC/Map/Units/UnitsState/clearSelectionCountsAndPlayerIDs.cpp
 src/OpenSHC/Map/Units/UnitsState/computeDistanceToNearestEnemyForLegacyMissions.cpp
 src/OpenSHC/Map/Units/UnitsState/computeLadderClimbPath.cpp
