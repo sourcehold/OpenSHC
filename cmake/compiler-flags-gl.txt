@@ -325,7 +325,6 @@ src/OpenSHC/Map/Units/UnitsState/assignPeasantToBuilding.cpp
 src/OpenSHC/Map/Units/UnitsState/changeUnitType.cpp
 src/OpenSHC/Map/Units/UnitsState/clearSelectionCountsAndPlayerIDs.cpp
 src/OpenSHC/Map/Units/UnitsState/computeDistanceToNearestEnemyForLegacyMissions.cpp
-src/OpenSHC/Map/Units/UnitsState/computeLadderClimbPath.cpp
 src/OpenSHC/Map/Units/UnitsState/countLivingNondyingUnitsForPlayer.cpp
 src/OpenSHC/Map/Units/UnitsState/countSelectedCatapultsAndTrebuchets.cpp
 src/OpenSHC/Map/Units/UnitsState/createTribeFromSelectedUnits.cpp
