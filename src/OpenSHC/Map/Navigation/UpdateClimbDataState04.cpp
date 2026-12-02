@@ -12,9 +12,9 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Buildings::Enums::GP_CLOSED;
     using OpenSHC::Map::Enums::CD_EAST;
     using OpenSHC::Map::Enums::CD_NORTH;
-    using OpenSHC::Map::Buildings::Enums::GP_CLOSED;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004A4F90
     void __cdecl Navigation::UpdateClimbDataState04()
