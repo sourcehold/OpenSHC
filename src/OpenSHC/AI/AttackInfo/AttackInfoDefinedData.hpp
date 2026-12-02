@@ -61,10 +61,7 @@ namespace AI {
             AITribeTypeInt field_0x8fc[20]; // 0x000008FC length: 80
             AITribeTypeInt field_0x94c[20]; // 0x0000094C length: 80
             AITribeTypeInt field_0x99c[20]; // 0x0000099C length: 80
-            int field_0x9ec[5]; // 0x000009EC length: 20
-            undefined1 padding_0xa00[12]; // 0x00000A00 length: 12
-            int field_0xa0c; // 0x00000A0C length: 4
-            undefined1 padding_0xa10[36]; // 0x00000A10 length: 36
+            undefined field_0x9ec[72]; // 0x000009EC length: 72
 
         } AttackInfoDefinedData;
 #pragma pack(pop)
