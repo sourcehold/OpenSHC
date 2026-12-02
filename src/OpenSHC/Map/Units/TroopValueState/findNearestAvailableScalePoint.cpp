@@ -21,7 +21,7 @@ namespace Map {
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].scale2; ++i) {
                 if (5999 <= DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                             .scaleValuesArray[i]
-                            .buildingID
+                            .score
                     || DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].scaleValuesArray[i].unitID
                         != 0) {
                     continue;

@@ -71,7 +71,7 @@ namespace Map {
                 _pScoreRow = (byte(*)[10])(*_pScoreRow + 1);
                 _index += 4;
             } while (_index <= 16);
-            _subCount = DAT_AttackInfoDefinedData::instance.field_0xa0c;
+            _subCount = *(int*)(DAT_AttackInfoDefinedData::instance.field_0x9ec + 0x20);
             _engineerCount = DAT_AttackInfoDefinedData::instance.field_0xe8;
             int _extraCount = (int)(char)DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[param_1][8];
             _index = 0;

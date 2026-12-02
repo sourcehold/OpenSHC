@@ -13,7 +13,7 @@ namespace Map {
         {
             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moat3 = 0;
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moat2; ++i) {
-                if (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moatValuesArray[i].buildingID
+                if (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moatValuesArray[i].score
                         < 5999
                     && (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moatValuesArray[i].unitID == 0
                         || includeAll)) {

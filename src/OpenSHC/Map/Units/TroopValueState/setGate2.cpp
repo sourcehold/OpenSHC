@@ -14,7 +14,7 @@ namespace Map {
             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].gate2 = 0;
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].some1000ArrayIndex_2;
                 ++i) {
-                if (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].gateValuesArray[i].buildingID
+                if (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].gateValuesArray[i].score
                         < 5999
                     && (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].gateValuesArray[i].unitID == 0
                         || includeAll)) {

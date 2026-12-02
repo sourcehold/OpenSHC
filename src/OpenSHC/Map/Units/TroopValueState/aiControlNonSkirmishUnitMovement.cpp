@@ -38,7 +38,7 @@ namespace Map {
             }
             int const status
                 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .aiControlStatusRelated;
+                      .aiHoldBackTicks;
             if (status != -1000) {
                 if (status == 0) {
                     BOOLEnum waveComplete = TRUE;
@@ -51,18 +51,18 @@ namespace Map {
                     }
                     if (waveComplete) {
                         DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .aiControlStatusRelated = 600;
+                            .aiHoldBackTicks = 600;
                     }
                 } else if (status > 0) {
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .aiControlStatusRelated = status - 1;
+                        .aiHoldBackTicks = status - 1;
                     if (status - 1 == 0) {
                         DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .aiControlStatusRelated = -1000;
+                            .aiHoldBackTicks = -1000;
                     }
                 } else if (status < 0) {
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .aiControlStatusRelated = status + 1;
+                        .aiHoldBackTicks = status + 1;
                 }
             }
             DAT_TroopValueState::instance.attackInfo.value3Array01[0] = Map::Enums::AWS_GATHERING;

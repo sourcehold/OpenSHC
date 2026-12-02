@@ -32,7 +32,7 @@ namespace Map {
                     DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[unitID].x,
                     DAT_UnitsState::instance.units[unitID].y, fromXPosition, fromYPosition);
                 int const distance = DAT_DirectionAlgorithmState::instance.distanceHigh
-                    + (100 - DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].townValuesArray[i].size)
+                    + (100 - DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].townValuesArray[i].score)
                         * 2;
                 DAT_DirectionAlgorithmState::instance.distanceHigh = distance;
                 if (distance < minDistance) {
