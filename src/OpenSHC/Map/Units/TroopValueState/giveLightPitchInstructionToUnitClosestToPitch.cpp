@@ -59,8 +59,8 @@ namespace Map {
                                             .HeightLayer[DAT_TileMapState::instance.pitchDitches[_ditchID].tile])),
                                 0 < _shot)
                             && _distancePyth < _minDistance) {
-                            _minUnitID = _unitID;
                             _minDistance = _distancePyth;
+                            _minUnitID = _unitID;
                         }
                     }
                     _unitID++;
@@ -74,11 +74,10 @@ namespace Map {
                 = DAT_TileMapState::instance.pitchDitches[_ditchID].x * 8 + 4;
             DAT_UnitsState::instance.units[_minUnitID].shootTargetMicroY
                 = DAT_TileMapState::instance.pitchDitches[_ditchID].y * 8 + 4;
-            int _height
+            DAT_UnitsState::instance.units[_minUnitID].shootTargetZ
                 = DAT_TileMapState::instance.HeightLayer[DAT_TileMapState::instance.pitchDitches[_ditchID].tile];
             DAT_UnitsState::instance.units[_minUnitID].targetID_OR_targetBuildingID = (short)_ditchID;
             int _ditchUID = DAT_TileMapState::instance.pitchDitches[_ditchID].uid;
-            DAT_UnitsState::instance.units[_minUnitID].shootTargetZ = (ushort)_height;
             DAT_UnitsState::instance.units[_minUnitID].shootTargetedUnit = -1;
             DAT_UnitsState::instance.units[_minUnitID]
                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID = _ditchUID;
