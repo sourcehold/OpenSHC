@@ -360,3 +360,5 @@ OpenSHC::Map::Units::UpdateFireBallista
     OpenSHC::Map::Units::UnitsState::deselectUnit
 OpenSHC::Map::Units::UpdateHorseArcher
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Entities::IgniteFireAtMiniTile
+    OpenSHC::Map::Entities::EntityState::getFireEntityIDAtTile

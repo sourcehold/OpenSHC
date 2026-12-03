@@ -63,7 +63,7 @@ namespace Map {
             }
             if (buildingID) {
                 MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::lightUpBuilding, DAT_BuildingsState::ptr)(
-                    DAT_TileMapState::instance.BuildingLayer[tile], playerID, fireIntensity);
+                    buildingID, playerID, fireIntensity);
             }
             if (DAT_TileMapState::instance.LogicLayer[tile] & 0x1000U) {
                 MACRO_CALL_MEMBER(Map::LandscapeState_Func::lightUpTree, DAT_LandscapeState::ptr)(tile, playerID);
