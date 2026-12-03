@@ -35,8 +35,6 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C800
         void TroopValueState::commandUnitsToMoveToKeep()
         {
-            UnitTypeShort unitType;
-            BOOLEnum isAIPlayerWithKeep;
             uint y1;
             uint x1;
             int _playerID = DAT_TroopValueState::instance.attackInfo.pitchRelatedPlayerID;
@@ -68,40 +66,41 @@ namespace Map {
                 DAT_TribesState::instance.tribes[_swordsTribe].tribeType = AI::Tribes::AITT_SWORDSMEN;
                 int _archersTribe
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(_playerID, 0);
-                uint _unitID = 1;
                 DAT_TribesState::instance.tribes[_archersTribe].tribeType = AI::Tribes::AITT_ARCHERS;
-                uint _max = DAT_UnitsState::instance.maxUnitCount;
-                if (1 < (int)_max) {
-                    Unit* _pUnit = &DAT_UnitsState::instance.units[1];
-                    do {
-                        if (_pUnit->logicalState != Map::Units::ULS_INVISIBLE
-                            && (isAIPlayerWithKeep
-                                = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
-                                    (int)_pUnit->owner),
-                                isAIPlayerWithKeep)
-                            && ((unitType = _pUnit->unitType,
-                                    unitType == Map::Units::UT_E_MACE
-                                        || ((unitType == Map::Units::UT_E_SWORD
-                                            || (unitType == Map::Units::UT_E_SPEAR))))
-                                || (((unitType == Map::Units::UT_E_ARCHER || (unitType == Map::Units::UT_E_XBOW))
-                                    && (!(DAT_TileMapState::instance.LogicLayer[_pUnit->tile] & 0x10000100U)))))
-                            && (MACRO_CALL_MEMBER(
-                                    Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                                    DAT_DirectionAlgorithmState::ptr)(
-                                    (int)_pUnit->x, (int)(_pUnit->y), (int)(x1), (int)(y1)),
-                                DAT_DirectionAlgorithmState::instance.distanceHigh < 30)) {
-                            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
-                                _unitID, (int)(_pUnit->tribeID));
-                            int _theTribe = _archersTribe;
-                            if (_pUnit->unitType == Map::Units::UT_E_SWORD) {
-                                _theTribe = _swordsTribe;
-                            }
-                            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
-                                _unitID, _theTribe);
+                for (int unitID = 1; unitID < DAT_UnitsState::instance.maxUnitCount; ++unitID) {
+                    if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_INVISIBLE) {
+                        continue;
+                    }
+                    if (!MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
+                            DAT_UnitsState::instance.units[unitID].owner)) {
+                        continue;
+                    }
+                    UnitTypeShort const unitType = DAT_UnitsState::instance.units[unitID].unitType;
+                    if (unitType != Map::Units::UT_E_MACE && unitType != Map::Units::UT_E_SWORD
+                        && unitType != Map::Units::UT_E_SPEAR) {
+                        if (unitType != Map::Units::UT_E_ARCHER && unitType != Map::Units::UT_E_XBOW) {
+                            continue;
                         }
-                        _unitID++;
-                        _pUnit++;
-                    } while ((int)_unitID < DAT_UnitsState::instance.maxUnitCount);
+                        if (DAT_TileMapState::instance.LogicLayer[DAT_UnitsState::instance.units[unitID].tile]
+                            & 0x10000100U) {
+                            continue;
+                        }
+                    }
+                    MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
+                        DAT_DirectionAlgorithmState::ptr)(
+                        DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, x1, y1);
+                    if (DAT_DirectionAlgorithmState::instance.distanceHigh >= 30) {
+                        continue;
+                    }
+                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
+                        unitID, DAT_UnitsState::instance.units[unitID].tribeID);
+                    if (DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_E_SWORD) {
+                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
+                            unitID, _swordsTribe);
+                    } else {
+                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
+                            unitID, _archersTribe);
+                    }
                 }
                 if (DAT_TribesState::instance.tribes[_swordsTribe].size <= 0) {
                     DAT_TribesState::instance.tribes[_swordsTribe].tribeState = 3;
@@ -111,9 +110,10 @@ namespace Map {
                 }
                 if (DAT_TribesState::instance.tribes[_archersTribe].size <= 0) {
                     DAT_TribesState::instance.tribes[_archersTribe].tribeState = 3;
+                } else {
+                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
+                        _archersTribe, x1, y1, 0, 0, Map::Units::Instructions::UMSE_0);
                 }
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
-                    _archersTribe, x1, y1, 0, 0, Map::Units::Instructions::UMSE_0);
             }
         }
 
