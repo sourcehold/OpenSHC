@@ -88,7 +88,7 @@ namespace Game {
             }
             if (receivedMapVersion < 138) {
                 for (int playerID = 1; playerID < 9; ++playerID) {
-                    DAT_GameState::instance.playerDataArray[playerID].aiControlStatusRelated = -1000;
+                    DAT_GameState::instance.playerDataArray[playerID].aiHoldBackTicks = -1000;
                 }
             }
             if (receivedMapVersion < 139) {

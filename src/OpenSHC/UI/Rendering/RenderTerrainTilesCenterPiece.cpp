@@ -1,6 +1,5 @@
 #include "../Rendering.func.hpp"
 
-#include "OpenSHC/Globals/DAT_00ed3154.hpp"
 #include "OpenSHC/Globals/DAT_GMImageOffsets.hpp"
 #include "OpenSHC/Globals/DAT_GmImageAddressToBeRendered.hpp"
 #include "OpenSHC/Globals/DAT_RenderMap_DrawSomeX.hpp"
@@ -8,6 +7,7 @@
 #include "OpenSHC/Globals/DAT_RenderMap_YOffset.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
+#include "OpenSHC/Globals/INT_00ed3154.hpp"
 
 namespace OpenSHC {
 namespace UI {
@@ -26,7 +26,7 @@ namespace UI {
         (void)sizeof(DAT_WindowAndDirectDraw::instance);
         (void)sizeof(DAT_RenderMap_DrawSomeX::instance);
         int const drawY
-            = DAT_RenderMap_DrawSomeY::instance + (DAT_00ed3154::instance - DAT_RenderMap_YOffset::instance);
+            = DAT_RenderMap_DrawSomeY::instance + (INT_00ed3154::instance - DAT_RenderMap_YOffset::instance);
         if (drawY >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end
             || drawY < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start) {
             return;
