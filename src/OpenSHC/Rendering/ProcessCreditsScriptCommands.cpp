@@ -45,7 +45,6 @@ void Rendering::ProcessCreditsScriptCommands()
     }
     while (
         DAT_UnknownBinkIndex::instance >= 0 && DAT_UnknownBinkIndex::instance < (int)DAT_UnknownBinkCount::instance) {
-        bool advance = true;
         switch (DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].commandType) {
         case 1:
             FLOAT_00ec083c::instance = FLOAT_Between1And5::instance + FLOAT_00ec083c::instance;
@@ -80,7 +79,7 @@ void Rendering::ProcessCreditsScriptCommands()
                 }
             }
             if (k != 24) {
-                advance = false;
+                goto noAdvance;
             }
             break;
         }
@@ -97,14 +96,14 @@ void Rendering::ProcessCreditsScriptCommands()
                 }
             }
             if (k != 24) {
-                advance = false;
+                goto noAdvance;
             }
             break;
         }
         case 4:
             if (MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
                     (SHC_SoundStream)DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream)) {
-                advance = false;
+                goto noAdvance;
             }
             break;
         case 5:
@@ -273,22 +272,20 @@ void Rendering::ProcessCreditsScriptCommands()
             if (!DAT_MouseState::instance.draggingStopped) {
                 return;
             }
-            int k;
-            for (k = 0; k != 24; k++) {
-                if (DAT_ARRAY_00ec0348::instance[k].type == 3
-                    && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
-                        >= DAT_ARRAY_00ec0348::instance[k].x
-                    && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
-                        < DAT_ARRAY_00ec0348::instance[k].x + DAT_ARRAY_00ec0348::instance[k].width
-                    && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
-                        >= DAT_ARRAY_00ec0348::instance[k].y
-                    && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
-                        < DAT_ARRAY_00ec0348::instance[k].y + DAT_ARRAY_00ec0348::instance[k].height) {
-                    break;
+            int k = 0;
+            while (!(DAT_ARRAY_00ec0348::instance[k].type == 3
+                && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
+                    >= DAT_ARRAY_00ec0348::instance[k].x
+                && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
+                    < DAT_ARRAY_00ec0348::instance[k].x + DAT_ARRAY_00ec0348::instance[k].width
+                && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
+                    >= DAT_ARRAY_00ec0348::instance[k].y
+                && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
+                    < DAT_ARRAY_00ec0348::instance[k].y + DAT_ARRAY_00ec0348::instance[k].height)) {
+                k++;
+                if (k >= 24) {
+                    return;
                 }
-            }
-            if (k == 24) {
-                return;
             }
             break;
         }
@@ -361,9 +358,8 @@ void Rendering::ProcessCreditsScriptCommands()
             }
             break;
         }
-        if (advance) {
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
-        }
+        DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+    noAdvance:
         if (DAT_UnknownBinkIndex::instance == lastIndex) {
             return;
         }
