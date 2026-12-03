@@ -45751,7 +45751,7 @@ SHC_3BB0A8C1_0x005185C0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00518690 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00518870 | 95.7% | Style pass, asm differs
+SHC_3BB0A8C1_0x00518870 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005188A0 | 0.0% | Pending
 
@@ -45759,13 +45759,13 @@ SHC_3BB0A8C1_0x00518930 | 72.0% | param_3 not enregistered
 
 SHC_3BB0A8C1_0x00518A10 | 74.6% | Style pass, asm differs
 
-SHC_3BB0A8C1_0x00518BB0 | 86.2% | Style pass, asm differs
+SHC_3BB0A8C1_0x00518BB0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00518C50 | 82.0% | Style pass, asm differs
+SHC_3BB0A8C1_0x00518C50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00519310 | 53.4% | Style pass, asm differs
+SHC_3BB0A8C1_0x00519310 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00519690 | 84.0% | Style pass, asm differs
+SHC_3BB0A8C1_0x00519690 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00519790 | 100.0% | Reimplemented
 
@@ -45859,7 +45859,7 @@ SHC_3BB0A8C1_0x0051AF80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051AFF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051B0C0 | 76.6% | Fixed my off-by-one bound
+SHC_3BB0A8C1_0x0051B0C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051B110 | 70.7% | Style pass, asm differs
 
@@ -45867,23 +45867,23 @@ SHC_3BB0A8C1_0x0051B120 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051B190 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051B240 | 76.6% | Fixed my off-by-one bound
+SHC_3BB0A8C1_0x0051B240 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051B290 | 70.7% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x0051B2A0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0051B310 | 97.8% | Style pass, asm differs
+SHC_3BB0A8C1_0x0051B310 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051B420 | 71.6% | Style pass, asm differs
 
-SHC_3BB0A8C1_0x0051B570 | 85.1% | Style pass, asm differs
+SHC_3BB0A8C1_0x0051B570 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051B680 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051B690 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0051B6C0 | 75.0% | Style pass, asm differs
+SHC_3BB0A8C1_0x0051B6C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051B700 | 0.0% | Pending
 
@@ -46145,19 +46145,19 @@ SHC_3BB0A8C1_0x0051CE50 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051CF90 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051D020 | 62.1% | Style pass, asm differs
+SHC_3BB0A8C1_0x0051D020 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051D0D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051D1C0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051D2B0 | 72.8% | Style pass, asm differs
+SHC_3BB0A8C1_0x0051D2B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051D450 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051D510 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051D5D0 | 79.4% | Style pass, asm differs
+SHC_3BB0A8C1_0x0051D5D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051D5E0 | 0.0% | Pending
 
@@ -46165,7 +46165,7 @@ SHC_3BB0A8C1_0x0051D680 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051D690 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051D730 | 74.0% | Style pass, asm differs
+SHC_3BB0A8C1_0x0051D730 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051D7F0 | 74.4% | cmp operand order
 
