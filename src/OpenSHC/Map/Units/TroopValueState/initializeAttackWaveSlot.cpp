@@ -21,7 +21,7 @@ namespace Map {
             DAT_TroopValueState::instance.attackInfo.someIntArray2[param_1 - 1] = 0;
             MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                 sizeof(DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[param_1]), '\0',
-                (void*)((int)(DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore + param_1)));
+                &DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[param_1]);
             DAT_TroopValueState::instance.attackInfo.aiTickPhase = 0;
             DAT_TroopValueState::instance.attackInfo.counter = 0x10;
             DAT_TroopValueState::instance.attackInfo.archerPointCountPrev = 0xffffffff;
@@ -38,11 +38,11 @@ namespace Map {
                 = MACRO_CALL_MEMBER(Game::GameStateStructures_Func::countActiveSignposts, DAT_GameState::ptr)();
             if ((param_2 <= _activeSignposts) && (param_2)) {
                 DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[param_1] = param_2 - 1;
-                DAT_TroopValueState::instance.attackInfo.field_0x469d4 = param_2 - 1;
-                return;
+            } else {
+                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[param_1] = _randomSignpost;
             }
-            DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[param_1] = _randomSignpost;
-            DAT_TroopValueState::instance.attackInfo.field_0x469d4 = _randomSignpost;
+            DAT_TroopValueState::instance.attackInfo.field_0x469d4
+                = DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[param_1];
         }
 
     }
