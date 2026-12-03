@@ -108,8 +108,8 @@ namespace UI {
                 this->fileListSortOrder = this->savedListSortOrder2;
                 if (this->menuLoadGameRelativeSelectionOffset + this->menuLoadGameRelativeSelectionIndex
                     >= this->fileListEntryCount) {
-                    this->menuLoadGameRelativeSelectionIndex = 0;
                     this->menuLoadGameRelativeSelectionOffset = 0;
+                    this->menuLoadGameRelativeSelectionIndex = 0;
                 }
             }
         }
