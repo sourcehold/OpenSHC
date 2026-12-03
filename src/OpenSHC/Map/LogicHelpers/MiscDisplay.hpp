@@ -27,6 +27,7 @@ namespace Map {
             MD_SEA_SHORE_EDGE = 512, // 0x00000200
             MD_SEA_EDGES = 960, // 0x000003C0
             MD_DESTROY_PENDING = 1024, // 0x00000400
+            MD_PILLAR_Y_OFFSETUnk = 2048, // 0x00000800
             MD_DECORATION_ENTITY = 4096, // 0x00001000
             MD_RUBBLE_EDGEUnk = 8192, // 0x00002000
             MD_RUBBLE_INNERUnk = 16384, // 0x00004000

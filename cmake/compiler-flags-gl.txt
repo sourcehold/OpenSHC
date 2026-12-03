@@ -17,6 +17,8 @@ src/OpenSHC/Game/GameStateStructures/getSellResourceAmount.cpp
 src/OpenSHC/Map/TileMapState/determineBuildingPlacementRotation.cpp
 src/OpenSHC/Map/Navigation/DirectionAlgorithmState/getMouseVectorLengthBasedOnDirection.cpp
 src/OpenSHC/Input/MouseState/updateRightDragCameraControl.cpp
+src/OpenSHC/Text/FontSizeClass/setupFontSizeClassObject.cpp
+src/OpenSHC/Text/TextManager/setupFontSizeClassObjects.cpp
 src/OpenSHC/Game/GameStateStructures/updateFoodTypesInStockForAllPlayers.cpp
 src/OpenSHC/Game/GameStateStructures/clearEnemyRelatedStructures.cpp
 src/OpenSHC/Game/GameStateStructures/fillWith0xFF.cpp
@@ -294,7 +296,6 @@ src/OpenSHC/Map/Units/UnitsState/giveMoveCommand.cpp
 src/OpenSHC/Map/Units/UnitsState/handleUnitMovementWhenTargetingBuildings.cpp
 src/OpenSHC/Map/Units/UnitsState/harassBuildingsWithSiegeAI.cpp
 src/OpenSHC/Map/Units/UnitsState/ifAnyUnitOnSameTileIsLadderInRightDirection.cpp
-src/OpenSHC/Map/Units/UnitsState/isTowerTileOvercrowdedByCurrentPlayer.cpp
 src/OpenSHC/Map/Units/UnitsState/isWorkerAtProductionIdleState.cpp
 src/OpenSHC/Map/Units/UnitsState/prepareProjectileTarget.cpp
 src/OpenSHC/Map/Units/UnitsState/processEntityDamageToUnit.cpp
@@ -323,10 +324,8 @@ src/OpenSHC/Map/Units/UnitsState/applyTunnelDamageAlongPathPlan.cpp
 src/OpenSHC/Map/Units/UnitsState/assignNameToUnit.cpp
 src/OpenSHC/Map/Units/UnitsState/assignPeasantToBuilding.cpp
 src/OpenSHC/Map/Units/UnitsState/changeUnitType.cpp
-src/OpenSHC/Map/Units/UnitsState/clearAllUnits.cpp
 src/OpenSHC/Map/Units/UnitsState/clearSelectionCountsAndPlayerIDs.cpp
 src/OpenSHC/Map/Units/UnitsState/computeDistanceToNearestEnemyForLegacyMissions.cpp
-src/OpenSHC/Map/Units/UnitsState/computeLadderClimbPath.cpp
 src/OpenSHC/Map/Units/UnitsState/countLivingNondyingUnitsForPlayer.cpp
 src/OpenSHC/Map/Units/UnitsState/countSelectedCatapultsAndTrebuchets.cpp
 src/OpenSHC/Map/Units/UnitsState/createTribeFromSelectedUnits.cpp
@@ -450,5 +449,7 @@ src/OpenSHC/Map/Units/UpdateHunter.cpp
 src/OpenSHC/Map/Units/UpdateAppleFarmer.cpp
 src/OpenSHC/Map/Units/UpdateJester.cpp
 src/OpenSHC/Map/Units/UpdateSlave.cpp
+src/OpenSHC/Map/Units/UpdateHealer.cpp
+src/OpenSHC/Map/Units/UpdateSpearman.cpp
 src/OpenSHC/UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_TextInputRelatedUnk.cpp
 src/OpenSHC/Text/TextEditorState/helpToken.cpp

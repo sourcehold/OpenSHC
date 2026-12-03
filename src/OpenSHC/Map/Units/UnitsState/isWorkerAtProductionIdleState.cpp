@@ -14,33 +14,24 @@ namespace Map {
         BOOLEnum UnitsState::isWorkerAtProductionIdleState(int unitID)
         {
             int const _state = this->units[unitID].state.generic;
+            // one arm per type (one arm per state loses the match)
             switch (this->units[unitID].unitType) {
             case OpenSHC::Map::Units::UT_WOODCUTTER:
-            case OpenSHC::Map::Units::UT_HOPSFARMER:
-            case OpenSHC::Map::Units::UT_MILLER:
-            case OpenSHC::Map::Units::UT_BREWER:
-            case OpenSHC::Map::Units::UT_POLETURNER:
-            case OpenSHC::Map::Units::UT_SMITH:
-            case OpenSHC::Map::Units::UT_ARMORER:
-            case OpenSHC::Map::Units::UT_TANNER:
                 if (_state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
                     return TRUE;
                 }
                 break;
             case OpenSHC::Map::Units::UT_FLETCHER:
-            case OpenSHC::Map::Units::UT_APPLEFARMER:
                 if (_state == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk) {
                     return TRUE;
                 }
                 break;
             case OpenSHC::Map::Units::UT_HUNTER:
-            case OpenSHC::Map::Units::UT_DAIRYFARMER:
                 if (_state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
                     return TRUE;
                 }
                 break;
             case OpenSHC::Map::Units::UT_QUARRYWORKER:
-            case OpenSHC::Map::Units::UT_PITCHMAN:
                 if (_state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
                     return TRUE;
                 }
@@ -50,8 +41,33 @@ namespace Map {
                     return TRUE;
                 }
                 break;
+            case OpenSHC::Map::Units::UT_PITCHMAN:
+                if (_state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
+                    return TRUE;
+                }
+                break;
             case OpenSHC::Map::Units::UT_WHEATFARMER:
-                if (_state == (UnitState)10) {
+                if (_state == OpenSHC::Map::Units::States::US_UNKNOWN_10) {
+                    return TRUE;
+                }
+                break;
+            case OpenSHC::Map::Units::UT_HOPSFARMER:
+                if (_state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+                    return TRUE;
+                }
+                break;
+            case OpenSHC::Map::Units::UT_APPLEFARMER:
+                if (_state == OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk) {
+                    return TRUE;
+                }
+                break;
+            case OpenSHC::Map::Units::UT_DAIRYFARMER:
+                if (_state == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+                    return TRUE;
+                }
+                break;
+            case OpenSHC::Map::Units::UT_MILLER:
+                if (_state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
                     return TRUE;
                 }
                 break;
@@ -60,10 +76,36 @@ namespace Map {
                     return TRUE;
                 }
                 break;
+            case OpenSHC::Map::Units::UT_BREWER:
+                if (_state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+                    return TRUE;
+                }
+                break;
+            case OpenSHC::Map::Units::UT_POLETURNER:
+                if (_state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+                    return TRUE;
+                }
+                break;
+            case OpenSHC::Map::Units::UT_SMITH:
+                if (_state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+                    return TRUE;
+                }
+                break;
+            case OpenSHC::Map::Units::UT_ARMORER:
+                if (_state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+                    return TRUE;
+                }
+                break;
+            case OpenSHC::Map::Units::UT_TANNER:
+                if (_state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+                    return TRUE;
+                }
+                break;
             case OpenSHC::Map::Units::UT_TRANSPORTMINER:
                 if (_state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
                     return TRUE;
                 }
+                break;
             }
             return FALSE;
         }
