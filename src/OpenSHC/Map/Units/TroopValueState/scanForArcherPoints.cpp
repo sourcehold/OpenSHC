@@ -37,13 +37,10 @@ namespace Map {
                 if (DAT_TileMapState::instance.AIInfoLayer[tile] == '') {
                     uint const y = (uint)DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
                     for (int _direction = 0; _direction < 4; ++_direction) {
-                        if ((DAT_TileMapState::instance.AIInfoLayer
-                                    [DAT_TileMapState::instance.directionTranslationMatrix[y][_direction * 2] + tile]
-                                & 0xf)
-                                == 4
-                            && !(DAT_TileMapState::instance.RandomLayer
-                                     [DAT_TileMapState::instance.directionTranslationMatrix[y][_direction * 2] + tile]
-                                & 3)) {
+                        int const neighbour
+                            = DAT_TileMapState::instance.directionTranslationMatrix[y][_direction * 2] + tile;
+                        if ((DAT_TileMapState::instance.AIInfoLayer[neighbour] & 0xf) == 4
+                            && !(DAT_TileMapState::instance.RandomLayer[neighbour] & 3)) {
                             uint const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
                             BOOLEnum hasArcherZoneFlag
                                 = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findAIZoneWithFlags,
