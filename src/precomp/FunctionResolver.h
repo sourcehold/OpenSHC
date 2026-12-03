@@ -395,7 +395,7 @@ public:
         };                                                                                                             \
                                                                                                                        \
     public:                                                                                                            \
-        __forceinline static FuncPtrType get() { return reinterpret_cast<FuncPtrType>(&CallHelper<Ret>::call); }       \
+        __forceinline static FuncPtrType get() { return reinterpret_cast<FuncPtrType>(&CallHelper<Ret>::call); }              \
     };
         MACRO_INDEX_ITERATE_DEPTH_1(MACRO_NUMBER_OF_FUNCTIONS_TO_GENERATE, MACRO_GAME_THIS_FUNCTION, M_SPACE)
 #undef MACRO_GAME_THIS_FUNCTION
