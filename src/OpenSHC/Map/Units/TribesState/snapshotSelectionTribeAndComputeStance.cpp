@@ -18,11 +18,11 @@ namespace Map {
         void TribesState::snapshotSelectionTribeAndComputeStance(int playerID)
         {
             this->tribeCopiedToSlot0 = 0;
-            BOOL multipleTribes = FALSE;
             int stanceCount[3];
             stanceCount[0] = 0;
             stanceCount[1] = 0;
             stanceCount[2] = 0;
+            BOOL multipleTribes = FALSE;
             int lastTribeID = -1;
             for (int unitID = 1; unitID < (int)DAT_UnitsState::instance.maxUnitCount; ++unitID) {
                 if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
