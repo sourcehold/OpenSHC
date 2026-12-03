@@ -46795,7 +46795,7 @@ SHC_3BB0A8C1_0x00522590 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522630 | 79.5% | Reimplemented, asm differs
 
-SHC_3BB0A8C1_0x00522720 | 62.3% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00522720 | 85.0% | loop zero reg, asm differs
 
 SHC_3BB0A8C1_0x005227E0 | 100.0% | Reimplemented
 
