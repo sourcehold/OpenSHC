@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/Enums/SiegeSpotScore.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
@@ -19,7 +20,8 @@ namespace Map {
             int minDistance = 1000;
             int bestIndex = -1;
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].hack2; ++i) {
-                if (DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].hackValuesArray[i].score >= 9999
+                if (DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].hackValuesArray[i].score
+                        >= Map::Enums::SSS_UNUSABLE
                     || DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].hackValuesArray[i].unitID) {
                     continue;
                 }
