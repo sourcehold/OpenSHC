@@ -1,6 +1,5 @@
-#include "../../../Map.func.hpp"
+#include "../TribesState.func.hpp"
 
-#include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
@@ -14,55 +13,36 @@ namespace Map {
         dword TribesState::spawnUnitsIntoNewTribe(undefined4 counter, int tribeType, int x, int y, int playerID,
             UnitType unitType, UnitType unitType2, int unitType1Count, int unitType2Count)
         {
-            int _unitID;
-            uint _unitID2;
-            if ((x <= 0) && (y <= 0)) {
-                return (dword)(0);
+            if (x <= 0 && y <= 0) {
+                return 0;
             }
-            dword _tribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, this)(playerID, 0);
-            /*
-              An early return: the original's `jg` skips an inline `xor eax, eax` epilogue
-              here rather than jumping over the whole body to a shared one.
-             */
-            if ((int)_tribeID <= 0) {
-                return (dword)(0);
+            int const tribeID = MACRO_CALL_MEMBER(TribesState_Func::createTribe, this)(playerID, 0);
+            if (tribeID <= 0) {
+                return 0;
             }
-            {
-                this->tribes[_tribeID].tribeType = (AITribeTypeShort)tribeType;
-                this->tribes[_tribeID].someIndex = (short)counter;
-                this->tribes[_tribeID].attackWave = (short)DAT_TroopValueState::instance.attackInfo.inv_count;
-                if (0 < unitType1Count) {
-                    tribeType = unitType1Count;
-                    do {
-                        _unitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
-                            playerID, playerID, x * 8, y * 8, 8, unitType);
-                        if (_unitID) {
-                            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, this)(
-                                _unitID, (int)(_tribeID));
-                            DAT_UnitsState::instance.units[_unitID].aiUnitBehaviourType = 0;
-                        }
-                        tribeType = tribeType + -1;
-                    } while (tribeType);
+            this->tribes[tribeID].tribeType = (AITribeTypeShort)tribeType;
+            this->tribes[tribeID].someIndex = (short)counter;
+            this->tribes[tribeID].attackWave = (short)DAT_TroopValueState::instance.attackInfo.inv_count;
+            for (int i = 0; i < unitType1Count; ++i) {
+                int const unitID = MACRO_CALL_MEMBER(UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
+                    playerID, playerID, x * 8, y * 8, 8, unitType);
+                if (unitID != 0) {
+                    MACRO_CALL_MEMBER(TribesState_Func::addUnitToTribe, this)(unitID, tribeID);
+                    DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = 0;
                 }
-                if (0 < unitType2Count) {
-                    int microYPosition = y * 8;
-                    y = unitType2Count;
-                    do {
-                        _unitID2 = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
-                            playerID, playerID, x * 8, microYPosition, 8, unitType2);
-                        if (_unitID2) {
-                            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, this)(
-                                _unitID2, (int)(_tribeID));
-                            DAT_UnitsState::instance.units[_unitID2].aiUnitBehaviourType = 0;
-                        }
-                        y = y + -1;
-                    } while (y);
-                }
-                this->tribes[_tribeID].pendingScatterMove = 1;
-                return (dword)(_tribeID);
             }
+            for (int i = 0; i < unitType2Count; ++i) {
+                int const unitID = MACRO_CALL_MEMBER(UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
+                    playerID, playerID, x * 8, y * 8, 8, unitType2);
+                if (unitID != 0) {
+                    MACRO_CALL_MEMBER(TribesState_Func::addUnitToTribe, this)(unitID, tribeID);
+                    DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = 0;
+                }
+            }
+            this->tribes[tribeID].pendingScatterMove = 1;
+            return tribeID;
         }
 
-    }
-}
-}
+    } // namespace Units
+} // namespace Map
+} // namespace OpenSHC

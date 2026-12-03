@@ -33,24 +33,26 @@ namespace Map {
             this->tribes[tribeID].size2Unk = size;
             if (size > 0) {
                 int const selectionTargetUnitID = this->tribes[tribeID].selectionTargetUnitID;
-                this->tribes[tribeID].facingDirection_1 = DAT_UnitsState::instance.units[selectionTargetUnitID].facingDirection;
-                this->tribes[tribeID].facingDirection_2 = DAT_UnitsState::instance.units[selectionTargetUnitID].facingDirection;
-                this->tribes[tribeID].facingDirection_3 = DAT_UnitsState::instance.units[selectionTargetUnitID].facingDirection;
-                this->tribes[tribeID].movementRunUpTime = DAT_UnitsState::instance.units[selectionTargetUnitID].movementRunUpTime;
+                this->tribes[tribeID].facingDirection_1
+                    = DAT_UnitsState::instance.units[selectionTargetUnitID].facingDirection;
+                this->tribes[tribeID].facingDirection_2
+                    = DAT_UnitsState::instance.units[selectionTargetUnitID].facingDirection;
+                this->tribes[tribeID].facingDirection_3
+                    = DAT_UnitsState::instance.units[selectionTargetUnitID].facingDirection;
+                this->tribes[tribeID].movementRunUpTime
+                    = DAT_UnitsState::instance.units[selectionTargetUnitID].movementRunUpTime;
                 this->tribes[tribeID].maximumMovementSpeed = (short)maxSpeed;
-                int const averageHealth = healthSum / size;
                 this->tribes[tribeID].minimumMovementSpeed = (short)minSpeed;
                 this->tribes[tribeID].movementSpeed = (short)minSpeed;
-                short const zero = 0;
-                this->tribes[tribeID].field61_0x200 = zero;
-                this->tribes[tribeID].field62_0x202 = zero;
-                this->tribes[tribeID].initialMoveOrderGiven = zero;
-                this->tribes[tribeID].field65_0x208 = zero;
-                this->tribes[tribeID].field67_0x20c = zero;
-                this->tribes[tribeID].unitsHealthPercentage = (short)averageHealth;
+                this->tribes[tribeID].field_0x200 = 0;
+                this->tribes[tribeID].field_0x202 = 0;
+                this->tribes[tribeID].initialMoveOrderGiven = 0;
+                this->tribes[tribeID].field_0x208 = 0;
+                this->tribes[tribeID].unitsHealthPercentage = (short)(healthSum / size);
+                this->tribes[tribeID].field_0x20c = 0;
             }
         }
 
-    }
-}
-}
+    } // namespace Units
+} // namespace Map
+} // namespace OpenSHC

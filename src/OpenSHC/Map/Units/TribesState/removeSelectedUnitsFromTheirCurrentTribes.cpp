@@ -1,56 +1,42 @@
-#include "../../../Map.func.hpp"
+#include "../TribesState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
-#include "OpenSHC/Globals/MSVC_SecurityCookie.hpp"
 
 namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using Map::Units::UnitLogicState;
-
         // FUNCTION: STRONGHOLDCRUSADER 0x00525790
         void TribesState::removeSelectedUnitsFromTheirCurrentTribes(int playerID)
         {
-            Unit* _pUnit;
-            int _unitTribeID;
-            uint _unitID;
-            bool _unitRemovedFromTribeByID[1250];
-            uint uVar1 = MSVC_SecurityCookie::instance ^ (uint)_unitRemovedFromTribeByID;
+            char unitRemovedFromTribeByID[1250];
             MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                1250, '\0', (void*)((int)(_unitRemovedFromTribeByID)));
-            _unitID = 1;
-            if (1 < DAT_UnitsState::instance.maxUnitCount) {
-                _pUnit = &DAT_UnitsState::instance.units[1];
-                do {
-                    if (_pUnit->logicalState == Map::Units::ULS_NORMAL && !_pUnit->dying
-                        && _pUnit->ifSelectedThenPlayerID == playerID
-                        && (_unitTribeID = (int)_pUnit->tribeID, 0 < _unitTribeID)) {
-                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromThisTribeIfInTribe, this)(
-                            _unitID, _unitTribeID);
-                        _unitRemovedFromTribeByID[_unitTribeID] = true;
+                sizeof(unitRemovedFromTribeByID), '\0', unitRemovedFromTribeByID);
+            for (int unitID = 1; unitID < (int)DAT_UnitsState::instance.maxUnitCount; ++unitID) {
+                if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
+                    && DAT_UnitsState::instance.units[unitID].dying == 0
+                    && DAT_UnitsState::instance.units[unitID].ifSelectedThenPlayerID == playerID) {
+                    int const tribeID = DAT_UnitsState::instance.units[unitID].tribeID;
+                    if (tribeID > 0) {
+                        MACRO_CALL_MEMBER(TribesState_Func::removeUnitFromThisTribeIfInTribe, this)(unitID, tribeID);
+                        unitRemovedFromTribeByID[tribeID] = 1;
                     }
-                    _unitID = _unitID + 1;
-                    _pUnit = _pUnit + 1;
-                } while ((int)_unitID < DAT_UnitsState::instance.maxUnitCount);
-            }
-            for (int _tribeID = 1; _tribeID < 1250; _tribeID = _tribeID + 1) {
-                Tribe& _tribe = this->tribes[_tribeID];
-                if (_tribe.tribeState == 2) {
-                    if (_tribe.selectionTargetUnitID == -1) {
-                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::setTargetUnitForTribe, this)(_tribeID);
-                    }
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::setWhetherTribeContainsAnyUnits, this)(_tribeID);
                 }
             }
-            ;
+            for (int tribeID = 1; tribeID < (int)sizeof(unitRemovedFromTribeByID); ++tribeID) {
+                if (this->tribes[tribeID].tribeState == 2) {
+                    if (this->tribes[tribeID].selectionTargetUnitID == -1) {
+                        MACRO_CALL_MEMBER(TribesState_Func::setTargetUnitForTribe, this)(tribeID);
+                    }
+                    MACRO_CALL_MEMBER(TribesState_Func::setWhetherTribeContainsAnyUnits, this)(tribeID);
+                }
+            }
         }
 
-    }
-}
-}
+    } // namespace Units
+} // namespace Map
+} // namespace OpenSHC

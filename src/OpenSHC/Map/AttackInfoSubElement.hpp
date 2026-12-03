@@ -38,7 +38,7 @@ namespace Map {
         int scale1; // 0x00003EB0 length: 4
         int scale2; // 0x00003EB4 length: 4
         int scale3; // 0x00003EB8 length: 4
-        AttackInfoSubArrayElement1 scaleValuesArray[1001]; // 0x00003EBC length: 16016
+        AttackInfoSubArrayElement2 scaleValuesArray[1001]; // 0x00003EBC length: 16016
         int town1; // 0x00007D4C length: 4
         int town2; // 0x00007D50 length: 4
         int town3; // 0x00007D54 length: 4
@@ -46,14 +46,14 @@ namespace Map {
         int gate1; // 0x0000BBE8 length: 4
         int some1000ArrayIndex_2; // 0x0000BBEC length: 4
         int gate2; // 0x0000BBF0 length: 4
-        AttackInfoSubArrayElement1 gateValuesArray[1001]; // 0x0000BBF4 length: 16016
+        AttackInfoSubArrayElement2 gateValuesArray[1001]; // 0x0000BBF4 length: 16016
         int moat1; // 0x0000FA84 length: 4
         int moat2; // 0x0000FA88 length: 4
         int moat3; // 0x0000FA8C length: 4
-        AttackInfoSubArrayElement1 moatValuesArray[562]; // 0x0000FA90 length: 8992
+        AttackInfoSubArrayElement2 moatValuesArray[562]; // 0x0000FA90 length: 8992
         int createTribeAmount; // 0x00011DB0 length: 4
         EngineerBuildingAndCountPair engineerBuildingAssignments[250]; // 0x00011DB4 length: 2000
-        int field37_0x12584; // 0x00012584 length: 4
+        int field_0x12584; // 0x00012584 length: 4
         int people1; // 0x00012588 length: 4
         int people2; // 0x0001258C length: 4
         int people3; // 0x00012590 length: 4
@@ -62,19 +62,19 @@ namespace Map {
         int wide1; // 0x00013920 length: 4
         int wide2; // 0x00013924 length: 4
         int wide3; // 0x00013928 length: 4
-        AttackInfoSubArrayElement1 wideValuesArray[687]; // 0x0001392C length: 10992
+        AttackInfoSubArrayElement2 wideValuesArray[687]; // 0x0001392C length: 10992
         undefined1 padding_0x1641c[8]; // 0x0001641C length: 8
         int tribeIDArraySize; // 0x00016424 length: 4
         int unknownTribeCounterRelated; // 0x00016428 length: 4
         int tribeIDArray[50]; // 0x0001642C length: 200
         int unknownIntArray_0x164f4[50]; // 0x000164F4 length: 200
         int tribeRelatedArrayValue0UpTo12[50]; // 0x000165BC length: 200
-        int field71_0x16684[50]; // 0x00016684 length: 200
+        int field_0x16684[50]; // 0x00016684 length: 200
         int unknownSignpostRelatedArray[50]; // 0x0001674C length: 200
-        int field73_0x16814; // 0x00016814 length: 4
+        int field_0x16814; // 0x00016814 length: 4
         int delayedWaveAssignmentCount; // 0x00016818 length: 4
-        int field75_0x1681c; // 0x0001681C length: 4
-        int field76_0x16820; // 0x00016820 length: 4
+        int field_0x1681c; // 0x0001681C length: 4
+        int field_0x16820; // 0x00016820 length: 4
         int knights; // 0x00016824 length: 4
         int ranged; // 0x00016828 length: 4
         undefined1 padding_0x1682c[8]; // 0x0001682C length: 8

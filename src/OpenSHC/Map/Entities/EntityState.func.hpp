@@ -57,7 +57,7 @@ namespace Map {
                 int (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x00401540, &EntityState::getFireEntityIDAtTile)
             getFireEntityIDAtTile;
 
-            MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x00401570,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x00401570,
                 &EntityState::updateAllFireEntitiesAtTile)
             updateAllFireEntitiesAtTile;
 
@@ -74,8 +74,8 @@ namespace Map {
             flagUnitsWithActiveEntity;
 
             MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x004016E0,
-                &EntityState::somethingWithSeparateAreas1)
-            somethingWithSeparateAreas1;
+                &EntityState::findNearestDiseaseCloudForHealer)
+            findNearestDiseaseCloudForHealer;
 
             MACRO_FUNCTION_RESOLVER(void (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x00401880,
                 &EntityState::refreshPoisonCloudNearUnit)
@@ -89,7 +89,7 @@ namespace Map {
                 &EntityState::destroyEntitiesOnTile)
             destroyEntitiesOnTile;
 
-            MACRO_FUNCTION_RESOLVER(undefined4 (EntityState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x00401A50,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (EntityState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x00401A50,
                 &EntityState::isBrazierNearby)
             isBrazierNearby;
 
@@ -109,7 +109,7 @@ namespace Map {
                 &EntityState::updateEntityMicroMovement)
             updateEntityMicroMovement;
 
-            MACRO_FUNCTION_RESOLVER(undefined4 (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x00402BD0,
+            MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x00402BD0,
                 &EntityState::angleToRotationFrameIndex)
             angleToRotationFrameIndex;
 
@@ -137,7 +137,7 @@ namespace Map {
                 &EntityState::removeEntityFromTileLinkedList)
             removeEntityFromTileLinkedList;
 
-            MACRO_FUNCTION_RESOLVER(void (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x004039B0,
+            MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int), false, Address::SHC_3BB0A8C1_0x004039B0,
                 &EntityState::activateProjectileEntity)
             activateProjectileEntity;
 
@@ -186,11 +186,11 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x004081E0, &EntityState::updateProjectileHeightAndCollision)
             updateProjectileHeightAndCollision;
 
-            MACRO_FUNCTION_RESOLVER(uint (EntityState::*)(undefined4, undefined4, undefined4, undefined4, int), false,
+            MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int, int, int, EntityType, int), false,
                 Address::SHC_3BB0A8C1_0x004082A0, &EntityState::spawnEntityEffect2)
             spawnEntityEffect2;
 
-            MACRO_FUNCTION_RESOLVER(uint (EntityState::*)(short, short, undefined4, undefined4, int, int), false,
+            MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int, int, int, EntityType, int, int), false,
                 Address::SHC_3BB0A8C1_0x004083A0, &EntityState::spawnEntityEffect1)
             spawnEntityEffect1;
 

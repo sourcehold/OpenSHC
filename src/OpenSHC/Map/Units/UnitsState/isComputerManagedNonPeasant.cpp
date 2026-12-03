@@ -10,14 +10,13 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00530080
         BOOLEnum UnitsState::isComputerManagedNonPeasant(int unitID)
         {
             // the unit type is loaded zero-extended but used as a signed short afterwards
-            short const unitType = (ushort)this->units[unitID].unitType;
+            short const unitType = this->units[unitID].unitType;
             if (unitType == OpenSHC::Map::Units::UT_PEASANT) {
                 return FALSE;
             }

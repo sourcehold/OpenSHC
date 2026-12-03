@@ -8,13 +8,13 @@
 #include "OpenSHC/Globals/DAT_TextInputDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
-#include "OpenSHC/Globals/GMTotalPicturesProcessed.hpp"
+#include "OpenSHC/Globals/GMFirstPictureIndex.hpp"
 
 namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00472D60
-    int FontSizeClass::renderText(char* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength)
+    int FontSizeClass::renderText(char const* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength)
     {
         int _xPos = xPos;
         int _yPos = yPos;
@@ -29,7 +29,7 @@ namespace Text {
 
         if (this->fontStartImageId_0x8 == -1) {
             this->fontStartImageId_0x8
-                = GMTotalPicturesProcessed::instance[this->fontGmID_0x0] + this->numberOfFontStartInGm_0x4 - 1;
+                = GMFirstPictureIndex::instance[this->fontGmID_0x0] + this->numberOfFontStartInGm_0x4 - 1;
         }
 
         for (int i = 0; i < textLength; ++i) {

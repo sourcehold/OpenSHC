@@ -39,6 +39,6 @@ namespace Map {
             return counts[1] != 0;
         }
 
-    }
-}
-}
+    } // namespace Units
+} // namespace Map
+} // namespace OpenSHC
