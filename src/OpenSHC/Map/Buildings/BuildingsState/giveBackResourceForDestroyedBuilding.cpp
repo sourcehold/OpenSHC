@@ -139,15 +139,17 @@ namespace Map {
                         DAT_GameState::ptr)(playerID);
                 }
             } else {
-                int const buildingType = this->buildings[buildingIDORIfNegResourceType].buildingType;
+                BuildingTypeShort const& buildingTypeField
+                    = this->buildings[buildingIDORIfNegResourceType].buildingType;
+                int const buildingType = buildingTypeField;
                 int const wood
                     = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredWood * percentage / 100;
-                int const stone
-                    = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredStone_0x4 * percentage / 100;
                 int const iron
                     = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredIron_0x8 * percentage / 100;
                 int const pitch
                     = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredPitch_0xc * percentage / 100;
+                int const stone
+                    = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredStone_0x4 * percentage / 100;
                 int const gold
                     = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredGold * percentage / 100;
                 // The siege mode adjusts copies, which the original stores before testing the mode
@@ -156,7 +158,7 @@ namespace Map {
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::resourceGainForKillingPitAndPitchDitch, this)(
-                        (BuildingType)buildingType, &siegeStone, &siegeGold);
+                        (BuildingType)buildingTypeField, &siegeStone, &siegeGold);
                     DAT_GameState::instance.playerDataArray[playerID].startResources[OpenSHC::Game::Resources::RT_STONE]
                         += siegeStone;
                     DAT_GameState::instance.playerDataArray[playerID].startResources[OpenSHC::Game::Resources::RT_GOLD]
