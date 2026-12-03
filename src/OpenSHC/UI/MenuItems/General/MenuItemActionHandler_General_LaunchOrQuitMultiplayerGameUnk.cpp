@@ -178,7 +178,8 @@ namespace UI {
                         MACRO_CALL_MEMBER(
                             UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                     } else {
-                        MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::meth_0x4917c0, DAT_MenuTextInputState::ptr)();
+                        MACRO_CALL_MEMBER(
+                            UI::MenuTextInputState_Func::closeAllModalDialogs, DAT_MenuTextInputState::ptr)();
                     }
                     break;
                 }
