@@ -36,11 +36,11 @@ namespace Map {
             if (DAT_TroopValueState::instance.attackInfo.aiTroops == 0) {
                 DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle = 0;
             }
-            int const status
+            int const holdBackTimer
                 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                       .aiHoldBackTicks;
-            if (status != -1000) {
-                if (status == 0) {
+            if (holdBackTimer != -1000) {
+                if (holdBackTimer == 0) {
                     BOOLEnum waveComplete = TRUE;
                     for (int wave = 0; wave < countof(DAT_TroopValueState::instance.attackInfo.nof_tribes); ++wave) {
                         if (DAT_TroopValueState::instance.attackInfo.nof_tribes[wave] != 0
@@ -53,16 +53,16 @@ namespace Map {
                         DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .aiHoldBackTicks = 600;
                     }
-                } else if (status > 0) {
+                } else if (holdBackTimer > 0) {
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .aiHoldBackTicks = status - 1;
-                    if (status - 1 == 0) {
+                        .aiHoldBackTicks = holdBackTimer - 1;
+                    if (holdBackTimer - 1 == 0) {
                         DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .aiHoldBackTicks = -1000;
                     }
-                } else if (status < 0) {
+                } else if (holdBackTimer < 0) {
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .aiHoldBackTicks = status + 1;
+                        .aiHoldBackTicks = holdBackTimer + 1;
                 }
             }
             DAT_TroopValueState::instance.attackInfo.value3Array01[0] = Map::Enums::AWS_GATHERING;
