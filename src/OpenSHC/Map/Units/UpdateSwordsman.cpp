@@ -76,9 +76,9 @@ namespace Map {
                 DAT_GameState::instance.playerDataArray[owner].rallySearchOffsetsUnk[5]++;
                 return;
             }
-            if (DAT_GameState::instance.playerDataArray[owner].aiControlStatusRelated > 0
+            if (DAT_GameState::instance.playerDataArray[owner].aiHoldBackTicks > 0
                 && (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].closestEnemyMicroDistance > 400
-                    || DAT_GameState::instance.playerDataArray[owner].aiControlStatusRelated == 100000)) {
+                    || DAT_GameState::instance.playerDataArray[owner].aiHoldBackTicks == 100000)) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                     = OpenSHC::Map::Units::States::US_STATE_3Unk;
                 return;
@@ -502,7 +502,7 @@ namespace Map {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame + 321;
             }
-            if (DAT_GameState::instance.playerDataArray[owner].aiControlStatusRelated > 0) {
+            if (DAT_GameState::instance.playerDataArray[owner].aiHoldBackTicks > 0) {
                 DAT_UnitHasBecomeIdle::instance = 1;
             } else if (DAT_UnitHasBecomeIdle::instance == 0) {
                 return;
