@@ -300,8 +300,9 @@ namespace Map {
                 }
             }
             this->enemyTroopValueSurviving = surviving;
-            this->enemyTroopValueLost = DAT_GameState::instance.playerDataArray[2].weightedLosses;
-            this->enemyTroopValueTotal = DAT_GameState::instance.playerDataArray[2].weightedLosses + surviving;
+            int const lost = DAT_GameState::instance.playerDataArray[2].weightedLosses;
+            this->enemyTroopValueLost = lost;
+            this->enemyTroopValueTotal = lost + surviving;
         }
     }
 }
