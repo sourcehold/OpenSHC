@@ -10,7 +10,7 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051A220
-        int TroopValueState::findEnemyLord(int param_1)
+        int TroopValueState::findEnemyLord(int unitID)
         {
             int i = 0;
             if (0 < DAT_TroopValueState::instance.attackInfo.lord3) {
@@ -21,7 +21,7 @@ namespace Map {
                         this->x = DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].tile2
                             - DAT_ViewportRenderState::instance.translationMatrix[this->y].addXgetTile;
                         this->tile = DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].tile;
-                        DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].unitID = param_1;
+                        DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].unitID = unitID;
                         return DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].tile2;
                     }
                     i++;
