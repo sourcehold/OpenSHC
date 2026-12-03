@@ -48877,7 +48877,7 @@ SHC_3BB0A8C1_0x0052A638 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052A640 | 98.4% | Reimplemented, one instruction off: MSVC anchors the strength-reduced loop pointer on XYPair::x where the original anchors on ::y, so the loop sentinel immediate differs
 
-SHC_3BB0A8C1_0x0052A700 | 45.9% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x0052A700 | 98.6% | loop end is a relocation (&field_0xcc4[40].y) where the original has the absolute 0xb4df44
 
 SHC_3BB0A8C1_0x0052A7D0 | 75.1% | Reimplemented, asm differs
 
