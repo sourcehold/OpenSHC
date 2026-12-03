@@ -45857,7 +45857,7 @@ SHC_3BB0A8C1_0x0051AF70 | 80.5% | Known-zero push lost in loop
 
 SHC_3BB0A8C1_0x0051AF80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0051AFF0 | 94.9% | Style pass, asm differs
+SHC_3BB0A8C1_0x0051AFF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051B0C0 | 76.6% | Fixed my off-by-one bound
 
