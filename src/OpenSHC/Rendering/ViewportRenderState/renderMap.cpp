@@ -330,7 +330,7 @@ namespace Rendering {
 
                     DAT_GmImageAddressToBeRendered::instance
                         = (uint)DAT_TileMapState::instance.GfxLayer[layerTileIndex];
-                    if ((iVar31 < 2) || (bVar13 = 1, _vpWidthPlus1 - 2 <= iVar31)) {
+                    if ((iVar31 < 2) || (bVar13 = 1, !(iVar31 < _vpWidthPlus1 - 2))) {
                         bVar13 = 0;
                     }
                     if (this->DAT_MapEditorDisplayLayer != 0) {
@@ -2219,7 +2219,7 @@ namespace Rendering {
                 _yOffset_01 = this->screenPointToTileNumber[iVar31 + iVar2];
                 DAT_00ed3148::instance = DAT_TileMapState::instance.LogicLayer[_yOffset_01];
                 if ((DAT_00ed3148::instance & 0x30) == 0) {
-                    if ((iVar31 < 2) || (bVar13 = 1, layerTileIndex - 2 <= iVar31)) {
+                    if ((iVar31 < 2) || (bVar13 = 1, !(iVar31 < layerTileIndex - 2))) {
                         bVar13 = 0;
                     }
                     uVar32 = (uint)DAT_TileMapState::instance.FloatingLayer[_yOffset_01];
