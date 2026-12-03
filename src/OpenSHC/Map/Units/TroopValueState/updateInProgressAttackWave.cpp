@@ -21,6 +21,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00520450
         void TroopValueState::updateInProgressAttackWave(int attackID)
         {
+            // The original reads the wave's player here, before any of the calls below.
+            int const playerID = (char)DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackID];
             BOOLEnum isAttackMostlyAlive = MACRO_CALL_MEMBER(
                 Map::Units::TroopValueState_Func::isLessThanPercentageOfTribesInAttackDying, this)(attackID, (int)(50));
             if (isAttackMostlyAlive && !DAT_TroopValueState::instance.attackInfo.attackAlarmPlayed) {
@@ -41,8 +43,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::placeSiegeTentsAndAssignEngineers, this)(
                         attackID, FALSE);
                 }
-                int _playerID = (char)DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackID];
-                int tribeSizeSumLimit = DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].town3;
+                int tribeSizeSumLimit = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].town3;
                 if (tribeSizeSumLimit) {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                         attackID, 2, tribeSizeSumLimit, Map::Units::STBT_0x3f5);
@@ -56,13 +57,10 @@ namespace Map {
                         Map::Units::STBT_0x3fb, Map::Units::STBT_1, 5, 0x1e);
                 }
             }
-            // The pointer stays: indexing attackWaveTicker[attackID] directly here took the match from
-            // 84.1% to 61.4%, so the original really held the element's address.
-            int* _pAttackWaveTicker = DAT_TroopValueState::instance.attackInfo.attackWaveTicker + attackID;
-            *_pAttackWaveTicker = *_pAttackWaveTicker + 1;
-            if (DAT_AttackInfoDefinedData::instance
-                    .AttackWaveDurationPerAttacker[DAT_TroopValueState::instance.attackInfo.attacker]
-                <= DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID]) {
+            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID]++;
+            if (DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID]
+                >= DAT_AttackInfoDefinedData::instance
+                    .AttackWaveDurationPerAttacker[DAT_TroopValueState::instance.attackInfo.attacker]) {
                 BOOLEnum isMission39 = DAT_GameCore::instance.missionNumber1to20 == 39;
                 DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID] = 10000;
                 DAT_TroopValueState::instance.attackInfo.value3Array01[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
