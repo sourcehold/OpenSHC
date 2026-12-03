@@ -7,6 +7,7 @@
 #include "OpenSHC/Commands/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Commands/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Commands/GameCommandScheduling.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -72,7 +73,7 @@ namespace Synchrony {
                     + DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2,
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam3);
+                (OpenSHC::Map::LogicHelpers::Logic2)(DAT_GameSynchronyState::instance.DAT_GameCommandParam3));
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
                 DAT_PathFindingState::ptr)(9, DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1);

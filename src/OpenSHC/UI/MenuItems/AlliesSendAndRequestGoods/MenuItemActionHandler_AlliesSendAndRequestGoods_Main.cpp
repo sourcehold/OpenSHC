@@ -132,11 +132,12 @@ namespace UI {
                         if (space == -1) {
                             // no building to put it in: the fail state says which one is missing
                             MACRO_CALL(OpenSHC::UI::Actions_Func::SetStorageMarketFailState)(
-                                3, (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray::instance[0]);
+                                OpenSHC::Game::Player::Enums::SMFS_NO_STORAGE_BUILDING,
+                                (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray::instance[0]);
                             if (DAT_GameState::instance
                                     .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                     .storageMarketFailState
-                                == 6) {
+                                == OpenSHC::Game::Player::Enums::SMFS_NO_STOCKPILE) {
                                 // "No stockpile built"
                                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                     s_space_warning2_wav_005a5950);
@@ -144,7 +145,7 @@ namespace UI {
                             if (DAT_GameState::instance
                                     .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                     .storageMarketFailState
-                                == 5) {
+                                == OpenSHC::Game::Player::Enums::SMFS_NO_GRANARY) {
                                 // "No granary built"
                                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                     s_space_warning1_wav_005a593c);
@@ -152,7 +153,7 @@ namespace UI {
                             if (DAT_GameState::instance
                                     .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                     .storageMarketFailState
-                                == 7) {
+                                == OpenSHC::Game::Player::Enums::SMFS_NO_ARMORY) {
                                 // "No armory built"
                                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                     s_space_warning3_wav_005a5928);
@@ -160,11 +161,12 @@ namespace UI {
                         } else if (space < DAT_SentOrRequestedGoodsAmount::instance) {
                             // not enough room in it
                             MACRO_CALL(OpenSHC::UI::Actions_Func::SetStorageMarketFailState)(
-                                4, (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray::instance[0]);
+                                OpenSHC::Game::Player::Enums::SMFS_NO_STORAGE_SPACE,
+                                (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray::instance[0]);
                             if (DAT_GameState::instance
                                     .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                     .storageMarketFailState
-                                == 9) {
+                                == OpenSHC::Game::Player::Enums::SMFS_NO_SPACE_IN_STOCKPILE) {
                                 // "No space in the stockpile"
                                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                     s_space_warning5_wav_005a50b0);
@@ -172,7 +174,7 @@ namespace UI {
                             if (DAT_GameState::instance
                                     .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                     .storageMarketFailState
-                                == 8) {
+                                == OpenSHC::Game::Player::Enums::SMFS_NO_SPACE_IN_GRANARY) {
                                 // "No space in the granary"
                                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                     s_space_warning4_wav_005a5914);
@@ -180,7 +182,7 @@ namespace UI {
                             if (DAT_GameState::instance
                                     .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                     .storageMarketFailState
-                                == 10) {
+                                == OpenSHC::Game::Player::Enums::SMFS_NO_SPACE_IN_ARMORY) {
                                 // "No space in the armory"
                                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                     s_space_warning6_wav_005a5900);
