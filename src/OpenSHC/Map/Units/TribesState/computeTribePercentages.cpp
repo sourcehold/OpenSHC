@@ -54,9 +54,9 @@ namespace Map {
             this->tribes[tribeID].percentageDyingUnk = 0;
             this->tribes[tribeID].percentageMovingUnk = 0;
             this->tribes[tribeID].percentageAttackingUnk = 0;
-            this->tribes[tribeID].field150_0x29c = 0;
+            this->tribes[tribeID].field_0x29c = 0;
             this->tribes[tribeID].percentageShootingUnk = 0;
-            this->tribes[tribeID].field152_0x2a0 = 0;
+            this->tribes[tribeID].field_0x2a0 = 0;
             this->tribes[tribeID].percentageSomething = 0;
             this->tribes[tribeID].movementSpeed = DAT_UnitsState::instance.units[_targetUnitID].movementSpeed;
             int local_8 = 0;
@@ -105,7 +105,7 @@ namespace Map {
                                         | Map::Units::States::US_RELOAD_WEAPONUnk)) {
                                     local_8 = local_8 + 1;
                                 }
-                                if (DAT_UnitsState::instance.units[_unitID].field316_0x430 != 0
+                                if (DAT_UnitsState::instance.units[_unitID].field_0x430 != 0
                                     && ((UVar2 == Map::Units::States::US_RELOAD_WEAPONUnk
                                             || (UVar2 == Map::Units::States::US_AIM_WEAPONUnk))
                                         || (UVar2 == Map::Units::States::US_FIRE_WEAPONUnk))) {

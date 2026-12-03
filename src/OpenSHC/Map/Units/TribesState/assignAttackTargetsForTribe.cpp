@@ -40,7 +40,7 @@ namespace Map {
           (44.6% -> 44.4%).
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x005244D0
-        undefined4 TribesState::assignAttackTargetsForTribe(int tribeID, SomeTribeBehaviorType targetType)
+        BOOLEnum TribesState::assignAttackTargetsForTribe(int tribeID, SomeTribeBehaviorType targetType)
         {
             short sVar3;
             uint _unitID;
@@ -56,7 +56,7 @@ namespace Map {
             int unitSelectionIndex = 0;
             BOOLEnum BVar4 = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::isTribeAllAssassins, this)(tribeID);
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[this->tribes[tribeID].owner] != -1) {
-                return (undefined4)(0);
+                return FALSE;
             }
             if (0 < this->tribes[tribeID].size) {
                 do {
@@ -66,7 +66,7 @@ namespace Map {
                     if (DAT_UnitsState::instance.units[_unitID].logicalState == Map::Units::ULS_NORMAL
                         && DAT_UnitsState::instance.units[_unitID].dying == 0
                         && DAT_UnitsState::instance.units[_unitID].usingTeleport == 0
-                        && DAT_UnitsState::instance.units[_unitID].field303_0x413 == 0
+                        && DAT_UnitsState::instance.units[_unitID].field_0x413 == 0
                         && DAT_UnitsState::instance.units[_unitID].moveableUnk != 0) {
                         /*
                           fixme: this is some interesting data happening all over the unit code
@@ -222,7 +222,7 @@ namespace Map {
                     }
                 } while (unitSelectionIndex < this->tribes[tribeID].size);
             }
-            return (undefined4)(1);
+            return TRUE;
         }
 
     }

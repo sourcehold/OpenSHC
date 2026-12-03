@@ -20,7 +20,8 @@ namespace Map {
             int const x = DAT_UnitsState::instance.units[selectionTargetUnitID].x;
             if (horseAndRamCount != 0) {
                 MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::calculatePathKeepAndWallsGatesNotAllowed,
-                    DAT_PathFindingState::ptr)(x, DAT_UnitsState::instance.units[selectionTargetUnitID].y, -1, -1, 100000);
+                    DAT_PathFindingState::ptr)(
+                    x, DAT_UnitsState::instance.units[selectionTargetUnitID].y, -1, -1, 100000);
             } else {
                 int const y = DAT_UnitsState::instance.units[selectionTargetUnitID].y;
                 if (allAssassins != FALSE) {
@@ -33,8 +34,7 @@ namespace Map {
             }
             for (int i = 0; DAT_PathFindingState::instance.searchQueue.destinationsArray[i].tile1 != 0; ++i) {
                 int const tileUnk = DAT_PathFindingState::instance.searchQueue.destinationsArray[i].tile1;
-                if (DAT_TileMapState::instance.WalkLayer[tileUnk]
-                    == DAT_PathFindingState::instance.searchGeneration) {
+                if (DAT_TileMapState::instance.WalkLayer[tileUnk] == DAT_PathFindingState::instance.searchGeneration) {
                     DAT_PathFindingState::instance.searchQueue.destinationsArray[i].tile3OrAnotherHelper
                         = DAT_TileMapState::instance.CertainPathLayer[tileUnk];
                 } else {
@@ -65,10 +65,11 @@ namespace Map {
                     if (nextTile2 == 0) {
                         break;
                     }
-                    int const cost
-                        = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx].tile3OrAnotherHelper;
+                    int const cost = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx]
+                                         .tile3OrAnotherHelper;
                     int const nextCost
-                        = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1].tile3OrAnotherHelper;
+                        = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1]
+                              .tile3OrAnotherHelper;
                     if (cost > nextCost) {
                         DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1].tile1
                             = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx].tile1;
@@ -79,10 +80,10 @@ namespace Map {
                             = nextTile2;
                         DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1]
                             .tile2OrAHelper = tile2;
-                        DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx].tile3OrAnotherHelper
-                            = nextCost;
-                        DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1].tile3OrAnotherHelper
-                            = cost;
+                        DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx]
+                            .tile3OrAnotherHelper = nextCost;
+                        DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1]
+                            .tile3OrAnotherHelper = cost;
                     }
                     ++tribeIDThenSortIdx;
                 } while (DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx].tile1 != 0);

@@ -73,9 +73,11 @@ namespace Map {
                 } else {
                     direction &= 0xf;
                 }
-                *unitCurrentX = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset
+                *unitCurrentX
+                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset
                     + *unitCurrentX;
-                *unitCurrentY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset;
+                *unitCurrentY
+                    += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset;
                 distanceX = abs(*unitCurrentX - targetX);
                 distance = abs(*unitCurrentY - targetY);
                 if (distanceX > distance) {

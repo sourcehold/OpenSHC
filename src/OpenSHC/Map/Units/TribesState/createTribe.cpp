@@ -37,8 +37,7 @@ namespace Map {
                       reaching the fields as `[esi + 0x2c]` and so on. A reference folds the
                       0x28 into one lea and shifts every field displacement by it.
                      */
-                    TribesState* const _tb
-                        = (TribesState*)((char*)this + _tribeID * sizeof(Tribe));
+                    TribesState* const _tb = (TribesState*)((char*)this + _tribeID * sizeof(Tribe));
                     MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                         sizeof(Tribe), '\0', &_tb->tribes[0]);
                     /*
@@ -60,10 +59,10 @@ namespace Map {
                         DAT_GameCore::instance.uniqueGameObjectTracker
                             = DAT_GameCore::instance.uniqueGameObjectTracker + 1;
                         _tb->tribes[0].tribeType = ((AITribeType)0);
-                        _tb->tribes[0].field18_0x1c = 0;
-                        _tb->tribes[0].field19_0x1e = 0;
+                        _tb->tribes[0].field_0x1c = 0;
+                        _tb->tribes[0].field_0x1e = 0;
                         _tb->tribes[0].tribeBehaviorType = ((SomeTribeBehaviorType)0);
-                        _tb->tribes[0].field29_0x30 = 0;
+                        _tb->tribes[0].field_0x30 = 0;
                         _tb->tribes[0].selectionTargetUnitID = 0;
                         _tb->tribes[0].size = 0;
                         return _tribeID;

@@ -85,10 +85,10 @@ namespace Map {
                     this->tribes[_selectionID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
                     DAT_GameCore::instance.uniqueGameObjectTracker = DAT_GameCore::instance.uniqueGameObjectTracker + 1;
                     this->tribes[_selectionID].tribeType = ((AITribeType)0);
-                    this->tribes[_selectionID].field18_0x1c = 0;
-                    this->tribes[_selectionID].field19_0x1e = 0;
+                    this->tribes[_selectionID].field_0x1c = 0;
+                    this->tribes[_selectionID].field_0x1e = 0;
                     this->tribes[_selectionID].tribeBehaviorType = ((SomeTribeBehaviorType)0);
-                    this->tribes[_selectionID].field29_0x30 = 0;
+                    this->tribes[_selectionID].field_0x30 = 0;
                     this->tribes[_selectionID].selectionTargetUnitID = 0;
                     this->tribes[_selectionID].size = 0;
                     return _selectionID;

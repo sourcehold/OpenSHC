@@ -154,11 +154,11 @@ namespace Map {
                     _otherX = (int)DAT_UnitsState::instance.units[_otherUnitID].x;
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         _otherX, _otherY, 0xea);
-                /*
-                  `<= 4` and `>= 4` below, which are the `cmp .., 4` the original compares
-                  against with a `jg` and a `jl`; `< 5` and `3 <` give `cmp 5`/`cmp 3` and
-                  the other arm of each pair.
-                 */
+                    /*
+                      `<= 4` and `>= 4` below, which are the `cmp .., 4` the original compares
+                      against with a `jg` and a `jl`; `< 5` and `3 <` give `cmp 5`/`cmp 3` and
+                      the other arm of each pair.
+                     */
                 } else if (_selectedCount <= 4) {
                     _otherY = (int)DAT_UnitsState::instance.units[_otherUnitID].y;
                     _otherX = (int)DAT_UnitsState::instance.units[_otherUnitID].x;

@@ -18,7 +18,7 @@ namespace Map {
         {
             uint _unitID;
             this->clans = 0;
-            this->field2_0x8 = 1;
+            this->field_0x8 = 1;
             /*
               A `for`, not the original's do-while, because the two `continue`s have to run
               the increment: the label they replace sat in front of it. The first test is
@@ -82,7 +82,7 @@ namespace Map {
                                 } while (_tribeUnitIndex < _tribeSize);
                                 if (local_4) {
                                     this->clans = this->clans + 1;
-                                    this->field2_0x8 = DAT_CurrentTribeID::instance;
+                                    this->field_0x8 = DAT_CurrentTribeID::instance;
                                     continue;
                                 }
                             }

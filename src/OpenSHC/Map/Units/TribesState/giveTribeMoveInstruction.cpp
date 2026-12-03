@@ -152,7 +152,7 @@ namespace Map {
             int _tile = DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile + x1;
             int _area = (int)(short)DAT_TileMapState::instance.PathConnectionLayer[_tile];
             if (!(DAT_TileMapState::instance.LogicLayer[_tile] & 0x30)) {
-                DAT_PathFindingState::instance.field50_0x98 = 0;
+                DAT_PathFindingState::instance.field_0x98 = 0;
                 this->fcn_mtribe = this->fcn_mtribe + 1;
                 _firstUnitID = MACRO_CALL_MEMBER(
                     Map::Units::TribesState_Func::getFirstUnitInTribeThatIsOnXTerrain, this)(tribeID);
@@ -245,7 +245,7 @@ namespace Map {
                         this->tribes[tribeID].containsRabbit = 0;
                     }
                     this->ALG_ResultTileIndex = 0;
-                    this->field6_0x18 = 0;
+                    this->field_0x18 = 0;
                     int _isWallGatehouseTower = (DAT_TileMapState::instance.LogicLayer[_tile] & 0x100U) != 0;
                     int bVar5 = 0;
                     int _isKeep = (DAT_TileMapState::instance.LogicLayer[_tile] & 0x10000000U) != 0;
@@ -271,7 +271,7 @@ namespace Map {
                             _searchBudget = _searchBudget + 500;
                             if (0x13a10 <= _searchBudget
                                 || ((_bool1 || (_isDefensiveStructure)) && (8000 <= _searchBudget))) {
-                                if (!DAT_PathFindingState::instance.field50_0x98) {
+                                if (!DAT_PathFindingState::instance.field_0x98) {
                                     if (bVar4) {
                                         BVar8 = MACRO_CALL_MEMBER(
                                             Map::Navigation::PathFindingState_Func::pathFindingWithBuildingsIncluded,
@@ -335,7 +335,7 @@ namespace Map {
                             if (DAT_UnitsState::instance.units[_unitID].logicalState == Map::Units::ULS_NORMAL
                                 && DAT_UnitsState::instance.units[_unitID].dying == 0
                                 && DAT_UnitsState::instance.units[_unitID].usingTeleport == 0
-                                && DAT_UnitsState::instance.units[_unitID].field303_0x413 == 0
+                                && DAT_UnitsState::instance.units[_unitID].field_0x413 == 0
                                 && DAT_UnitsState::instance.units[_unitID].state.generic != (UnitStateShort)0xcf
                                 && DAT_UnitsState::instance.units[_unitID].rallyRelatedFlag == 0
                                 && DAT_UnitsState::instance.units[_unitID].moveRelatedFlag != 1
@@ -364,7 +364,7 @@ namespace Map {
                                             .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                                         == 1))) {
                                 if (_unitType == Map::Units::UT_E_ENGINEER) {
-                                    DAT_UnitsState::instance.units[_unitID].field252_0x3c4 = 0;
+                                    DAT_UnitsState::instance.units[_unitID].field_0x3c4 = 0;
                                 }
                                 if (bVar4) {
                                     if (!_isKeep && !_isWallGatehouseTower) {
@@ -440,7 +440,7 @@ namespace Map {
                             if (DAT_UnitsState::instance.units[_unitID_2].logicalState == Map::Units::ULS_NORMAL
                                 && DAT_UnitsState::instance.units[_unitID_2].dying == 0
                                 && DAT_UnitsState::instance.units[_unitID_2].usingTeleport == 0
-                                && DAT_UnitsState::instance.units[_unitID_2].field303_0x413 == 0
+                                && DAT_UnitsState::instance.units[_unitID_2].field_0x413 == 0
                                 && (UVar1 = DAT_UnitsState::instance.units[_unitID_2].state.generic,
                                     UVar1 != ((UnitStateShort)0xcf))
                                 && DAT_UnitsState::instance.units[_unitID_2].rallyRelatedFlag == 0
@@ -537,10 +537,10 @@ namespace Map {
                                     DAT_UnitsState::instance.units[_unitID_2].unitSpeedMatchingRelatedUnk = 0x10;
                                 }
                                 DAT_PathFindingState::instance.notAllAssassinsUnk = 0;
-                                if (!DAT_PathFindingState::instance.field43_0x7c) {
-                                    this->field6_0x18 = this->field6_0x18 + 1;
+                                if (!DAT_PathFindingState::instance.field_0x7c) {
+                                    this->field_0x18 = this->field_0x18 + 1;
                                 } else {
-                                    this->field6_0x18 = this->field6_0x18 + -1;
+                                    this->field_0x18 = this->field_0x18 + -1;
                                 }
                             }
                         } while (_tribeIndex_2 < this->tribes[tribeID].size);
@@ -561,7 +561,7 @@ namespace Map {
                             if (DAT_UnitsState::instance.units[_targetUnitID].logicalState == Map::Units::ULS_NORMAL
                                 && DAT_UnitsState::instance.units[_targetUnitID].dying == 0
                                 && DAT_UnitsState::instance.units[_targetUnitID].usingTeleport == 0
-                                && DAT_UnitsState::instance.units[_targetUnitID].field303_0x413 == 0
+                                && DAT_UnitsState::instance.units[_targetUnitID].field_0x413 == 0
                                 && DAT_UnitsState::instance.units[_targetUnitID].state.generic != (UnitStateShort)0xcf
                                 && DAT_UnitsState::instance.units[_targetUnitID].rallyRelatedFlag == 0
                                 && DAT_UnitsState::instance.units[_targetUnitID].moveRelatedFlag != 1
@@ -595,14 +595,14 @@ namespace Map {
                                 short sVar10
                                     = (short)DAT_UnitSelectionDefinedData::instance.UnitInstructionMoveDelay[sVar3];
                                 if (this->tribes[tribeID].unkIsAnimalTribe == 0) {
-                                    if (-1 < this->field6_0x18) {
+                                    if (-1 < this->field_0x18) {
                                         sVar10 = sVar10 * 2;
                                     }
                                 } else {
                                     sVar10 = sVar10 * 3;
                                 }
                                 DAT_UnitsState::instance.units[_targetUnitID].moveInstructionSpeedDelayTracker = sVar10;
-                                if (this->field6_0x18 < 0) {
+                                if (this->field_0x18 < 0) {
                                     DAT_UnitsState::instance.units[_targetUnitID].moveDelay = 0;
                                 } else {
                                     DAT_UnitsState::instance.units[_targetUnitID].moveDelay

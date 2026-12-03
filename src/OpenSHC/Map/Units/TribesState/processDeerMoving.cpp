@@ -50,7 +50,7 @@ namespace Map {
             iVar8 = DAT_WildlifeState::instance.grid[_x10][_y10].rockyTiles;
             int _predatorCount = DAT_WildlifeState::instance.grid[_x10][_y10].lionCount;
             int iVar5 = DAT_WildlifeState::instance.grid[_x10][_y10].marshTiles;
-            _predatorCount = _predatorCount + DAT_WildlifeState::instance.grid[_x10][_y10].field18_0x48;
+            _predatorCount = _predatorCount + DAT_WildlifeState::instance.grid[_x10][_y10].field_0x48;
             /*
               A `short`, compared as one: `movzx ecx, word ptr [esi + 0x5c]` then
               `cmp cx, 0x1e`, with the sign extension deferred to the halving.

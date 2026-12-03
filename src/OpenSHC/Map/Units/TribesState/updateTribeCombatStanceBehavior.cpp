@@ -64,9 +64,9 @@ namespace Map {
                                 .translationMatrix[DAT_UnitsState::instance.units[iVar5].destinationY_2Unk]
                                 .addXgetTile
                         == this->tribes[tribeID].someTile2) {
-                        _buildingIndex_2 = this->tribes[tribeID].field166_0x2be;
+                        _buildingIndex_2 = this->tribes[tribeID].field_0x2be;
                         if (_buildingIndex_2) {
-                            this->tribes[tribeID].field166_0x2be = _buildingIndex_2 + -1;
+                            this->tribes[tribeID].field_0x2be = _buildingIndex_2 + -1;
                             goto LAB_0052aa77;
                         }
                         if (DAT_UnitsState::instance.units[iVar5].tile == this->tribes[tribeID].someTile)
@@ -219,8 +219,8 @@ namespace Map {
                             if (0 < _buildingIndex_2) {
                                 iVar5 = 0;
                                 do {
-                                    iVar4 = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
-                                        tribeID, iVar5);
+                                    iVar4 = MACRO_CALL_MEMBER(
+                                        Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, iVar5);
                                     iVar5 = iVar5 + 1;
                                     if (DAT_UnitsState::instance.units[iVar4].logicalState == Map::Units::ULS_NORMAL
                                         && DAT_UnitsState::instance.units[iVar4].dying == 0
@@ -244,7 +244,8 @@ namespace Map {
                                     }
                                 } while (iVar5 < this->tribes[tribeID].size);
                             }
-                            MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::aggressiveStanceTargetBuildingAtRange,
+                            MACRO_CALL_MEMBER(
+                                Map::Navigation::PathFindingState_Func::aggressiveStanceTargetBuildingAtRange,
                                 DAT_PathFindingState::ptr)(_targetUnitID, (int)(15));
                             if (DAT_PathFindingState::instance.ALG_ResultTile) {
                                 _buildingIndex_2 = DAT_TileMapState::instance

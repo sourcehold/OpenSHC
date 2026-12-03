@@ -29,7 +29,7 @@ namespace Map {
           eight arms gives 0.2951 at 149, and this form gives 0.4092 at 147.
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x00521280
-        undefined4 TribesState::moveUnitToBehaviorTarget(int unitID, int param_2)
+        BOOLEnum TribesState::moveUnitToBehaviorTarget(int unitID, int param_2)
         {
             int iVar4;
             int sVar1 = DAT_UnitsState::instance.units[unitID].tribeID;
@@ -38,20 +38,20 @@ namespace Map {
             uint uVar6 = 0;
             uint local_c = 0;
             if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_NORMAL) {
-                return (undefined4)(0);
+                return FALSE;
             }
             if (DAT_UnitsState::instance.units[unitID].dying != 0) {
-                return (undefined4)(0);
+                return FALSE;
             }
             if (DAT_UnitsState::instance.units[unitID].usingTeleport != 0) {
-                return (undefined4)(0);
+                return FALSE;
             }
-            if (DAT_UnitsState::instance.units[unitID].field303_0x413 != 0) {
-                return (undefined4)(0);
+            if (DAT_UnitsState::instance.units[unitID].field_0x413 != 0) {
+                return FALSE;
             }
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[DAT_UnitsState::instance.units[unitID].owner]
                 != -1) {
-                return (undefined4)(0);
+                return FALSE;
             }
             if (param_2 == 0x3f2) {
                 iVar4 = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::findEnemyWalls, DAT_TroopValueState::ptr)(
@@ -129,7 +129,7 @@ namespace Map {
         LAB_0052143b:
             DAT_UnitsState::instance.units[unitID].targetedBuildingTile = 0;
             if (!bVar3) {
-                return (undefined4)(0);
+                return FALSE;
             }
             short sVar5 = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[uVar6];
             short sVar2 = DAT_UnitsState::instance.units[unitID].selectionTargetUnitID;
@@ -152,7 +152,7 @@ namespace Map {
                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
                     unitID, x, local_c, 0);
             }
-            return (undefined4)(1);
+            return TRUE;
         }
 
     }

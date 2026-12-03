@@ -39,11 +39,9 @@ namespace Map {
               fits that description better than this function does and lost forty points, so
               the rule is wrong. Measure each function on its own.
              */
-            TribesState* const _tb
-                = (TribesState*)((char*)this + DAT_CurrentTribeID::instance * sizeof(Tribe));
+            TribesState* const _tb = (TribesState*)((char*)this + DAT_CurrentTribeID::instance * sizeof(Tribe));
             if (this->tribes[DAT_CurrentTribeID::instance].tribeState != 0
-                && (iVar3 = (int)_tb->tribes[0].size, iVar3 >= smallerSize)
-                && 0 < iVar3) {
+                && (iVar3 = (int)_tb->tribes[0].size, iVar3 >= smallerSize) && 0 < iVar3) {
                 do {
                     iVar3 = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                         _currentTribeID, unitSelectionIndex);

@@ -166,7 +166,7 @@ namespace Map {
                                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)
                                             && (DAT_UnitsState::instance.units[sVar1].logicalState
                                                 == Map::Units::ULS_NORMAL)) {
-                                            DAT_UnitsState::instance.units[sVar1].field45_0x6c = 1;
+                                            DAT_UnitsState::instance.units[sVar1].field_0x6c = 1;
                                         }
                                     } else if (UVar2 == Map::Units::UIT_ATTACK_BUILDING) {
                                         sVar1 = DAT_UnitsState::instance.units[_unitID].targetID_OR_targetBuildingID;
@@ -174,7 +174,7 @@ namespace Map {
                                             && (DAT_BuildingsState::instance.buildings[sVar1].uid
                                                 == DAT_UnitsState::instance.units[_unitID]
                                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
-                                            DAT_BuildingsState::instance.buildings[sVar1].field68_0xc2 = 1;
+                                            DAT_BuildingsState::instance.buildings[sVar1].targetMarker = 1;
                                         }
                                     } else if (UVar2 == Map::Units::UIT_LIGHT_PITCH) {
                                         sVar1 = DAT_UnitsState::instance.units[_unitID].targetID_OR_targetBuildingID;
@@ -193,7 +193,7 @@ namespace Map {
                                         if ((uVar3) && (DAT_TileMapState::instance.BuildingLayer[uVar3] != 0)) {
                                             DAT_BuildingsState::instance
                                                 .buildings[DAT_TileMapState::instance.BuildingLayer[uVar3]]
-                                                .field68_0xc2 = 1;
+                                                .targetMarker = 1;
                                         }
                                     }
                                     continue;

@@ -160,8 +160,7 @@ namespace Map {
                       extra loads cost here - unlike updateCamelTribeBehavior, where the
                       same change to a threshold local is worth 3.2.
                      */
-                    if (_tb->tribes[0].wanderIntervalTicks
-                        <= _tb->tribes[0].unknownAttackRelatedUpdateCounter) {
+                    if (_tb->tribes[0].wanderIntervalTicks <= _tb->tribes[0].unknownAttackRelatedUpdateCounter) {
                         _tb->tribes[0].tribeBehaviorType = ((SomeTribeBehaviorType)0);
                         _tb->tribes[0].unknownAttackRelatedUpdateCounter = 0;
                     }

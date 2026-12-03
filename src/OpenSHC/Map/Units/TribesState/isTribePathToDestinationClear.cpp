@@ -17,8 +17,7 @@ namespace Map {
         // re-read every iteration (0x524D80). All failure exits share the return block at 0x524CD7 except the
         // occupied-tileUnk exit (0x524E00).
         // FUNCTION: STRONGHOLDCRUSADER 0x00524CA0
-        undefined4 TribesState::isTribePathToDestinationClear(
-            int tribeID, uint fromX, uint fromY, uint destX, uint destY)
+        BOOLEnum TribesState::isTribePathToDestinationClear(int tribeID, uint fromX, uint fromY, uint destX, uint destY)
         {
             int unitSelectionIndex = 0;
             if (fromX > 399 || fromY > 399

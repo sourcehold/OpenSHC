@@ -49,8 +49,7 @@ namespace Map {
             _targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
             _finalTargetUnitID = (int)_targetUnitID;
             if (unitType == Map::Units::UT_ANTELOPESHDEER) {
-                _finalTargetUnitID
-                    = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getNonDyingUnit, this)(tribeID);
+                _finalTargetUnitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getNonDyingUnit, this)(tribeID);
                 if (!_finalTargetUnitID) {
                     _finalTargetUnitID = (int)_targetUnitID;
                 }
@@ -82,10 +81,10 @@ namespace Map {
               instruction here (quick_diff 0.7295 -> 0.7265), because the field form
               re-evaluates tribes[tribeID] while the pointer freezes the address.
              */
-            psVar1 = &this->tribes[tribeID].field138_0x284;
+            psVar1 = &this->tribes[tribeID].field_0x284;
             *psVar1 = *psVar1 + 1;
-            if ((this->tribes[tribeID].field138_0x284 >= param_2)
-                && (sVar2 = this->tribes[tribeID].herdMaxSize, this->tribes[tribeID].field138_0x284 = 0,
+            if ((this->tribes[tribeID].field_0x284 >= param_2)
+                && (sVar2 = this->tribes[tribeID].herdMaxSize, this->tribes[tribeID].field_0x284 = 0,
                     _tribeSize < sVar2)) {
                 if ((unitType == Map::Units::UT_RABBIT)
                     && (DAT_GameState::instance.mapAndTime.eventCountdownRabbitInfestation)) {

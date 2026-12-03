@@ -20,7 +20,7 @@ namespace Map {
              */
             if (DAT_UnitsState::instance.units[unitID].tribeID != 0
                 || ((int)this->tribes[tribeID].unitSelectionBitMasked[(int)unitID / 16]
-                        & (int)DAT_UnitSelectionDefinedData::instance.BitMaskHelper[(int)unitID % 16])
+                       & (int)DAT_UnitSelectionDefinedData::instance.BitMaskHelper[(int)unitID % 16])
                     != 0) {
                 /*
                   The base is NOT taken once here, although the original does take it

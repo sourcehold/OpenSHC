@@ -46389,7 +46389,7 @@ SHC_3BB0A8C1_0x00521240 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00521280 | 33.3% | Reimplemented, asm differs
 
-SHC_3BB0A8C1_0x00521500 | 40.1% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00521500 | 84.6% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00521690 | 0.0% | Pending
 
@@ -46815,7 +46815,7 @@ SHC_3BB0A8C1_0x00522C20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522C50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522CA0 | 95.8% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00522CA0 | 96.8% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00522DD0 | 100.0% | Reimplemented
 
@@ -46871,7 +46871,7 @@ SHC_3BB0A8C1_0x00523E30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00523EB0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00523EF0 | 62.5% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00523EF0 | 72.5% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00523F70 | 100.0% | Reimplemented
 
@@ -46895,7 +46895,7 @@ SHC_3BB0A8C1_0x005244D0 | 44.6% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00524890 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524930 | 56.2% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00524930 | 58.7% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x005249C0 | 0.0% | Pending
 
@@ -46907,13 +46907,13 @@ SHC_3BB0A8C1_0x00524B30 | 80.7% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00524BF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524CA0 | 18.8% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00524CA0 | 66.1% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00524D80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00524E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524EF0 | 48.7% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00524EF0 | 71.7% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00525060 | 0.0% | Pending
 
@@ -46973,7 +46973,7 @@ SHC_3BB0A8C1_0x005270F0 | 47.2% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00527330 | 75.0% | Reimplemented, asm differs
 
-SHC_3BB0A8C1_0x00527440 | 60.4% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00527440 | 60.5% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x005275A0 | 0.0% | Pending
 
@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 60.6% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00527C80 | 60.8% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 

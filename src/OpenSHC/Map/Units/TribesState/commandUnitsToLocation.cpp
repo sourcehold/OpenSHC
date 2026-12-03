@@ -18,12 +18,12 @@ namespace Map {
 
         using Map::Units::UnitLogicState;
         using Map::Units::UnitType;
-        using WindowsHelper::Enums::BOOLEnum;
         using Map::Units::Instructions::UnitMatchSpeedEnum;
         using Map::Units::States::UnitState;
+        using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00526F00
-        undefined4 TribesState::commandUnitsToLocation(
+        BOOLEnum TribesState::commandUnitsToLocation(
             int tribeID, uint destinationX, uint destinationY, undefined4 matchUnitSpeeds)
         {
             int _unitID;
@@ -74,7 +74,7 @@ namespace Map {
                                             && (_unitType != Map::Units::UT_S_BATTERINGRAM))))))))
                             && (DAT_UnitsState::instance.units[_unitID].engineerRelatedUnk == 0
                                 || ((DAT_UnitsState::instance.units[_unitID].resourceToDeposit != 0
-                                    && (DAT_UnitsState::instance.units[_unitID].field252_0x3c4 == 0))))) {
+                                    && (DAT_UnitsState::instance.units[_unitID].field_0x3c4 == 0))))) {
                             DAT_UnitsState::instance.units[_unitID].rallyRelatedFlag = 0;
                             bVar1 = FALSE;
                         } else {
@@ -86,16 +86,16 @@ namespace Map {
                   An early return, which is where the original puts its own `xor eax, eax`.
                  */
                 if (bVar1) {
-                    return (undefined4)(0);
+                    return FALSE;
                 }
                 if ((char)matchUnitSpeeds != '\0') {
                     this->tribes[tribeID].freeUnitSpeeds = 0;
                 }
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(
                     tribeID, destinationX, destinationY, 0, 0, Map::Units::Instructions::UMSE_0);
-                return (undefined4)(1);
+                return TRUE;
             }
-            return (undefined4)(0);
+            return FALSE;
         }
 
     }

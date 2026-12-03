@@ -48,7 +48,7 @@ namespace Map {
             } else if (39 < iVar5) {
                 return iVar2 / 40;
             }
-            piVar6 = &DAT_UnitSelectionDefinedData::instance.field1608_0xcc4[iVar5].y;
+            piVar6 = &DAT_UnitSelectionDefinedData::instance.field_0xcc4[iVar5].y;
             do {
                 uint const x1 = piVar6[-1] + uVar7;
                 uint const y1 = *piVar6 + uVar4;
