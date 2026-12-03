@@ -19,8 +19,8 @@ namespace Map {
         using WindowsHelper::Enums::BOOLEnum;
 
         /*
-          Its three `short` locals stay narrow: widening all three costs 0.9 points
-          (42.8% -> 41.9%).
+          What is left is register allocation: the original keeps the loop index in ebp
+          and spills `this`, where ours keeps `this` in ebp and spills the index.
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x005270F0
         void TribesState::computeTribePercentages(int tribeID)

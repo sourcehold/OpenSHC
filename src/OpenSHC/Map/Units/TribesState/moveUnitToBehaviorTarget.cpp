@@ -22,11 +22,12 @@ namespace Map {
         using Map::Units::States::UnitState;
 
         /*
-          The gotos stay here, against the style list, because the original really does
-          duplicate these tails and three goto-free shapes all measure worse: merging the
-          two `local_c = y` tails into one `if (iVar4)` block gives quick_diff 0.2730 at 137
-          instructions against the original's 156, duplicating the success tail into all
-          eight arms gives 0.2951 at 149, and this form gives 0.4092 at 147.
+          The one goto is the original's own shared tail: every arm that finds nothing
+          jumps to the `targetedBuildingTile = 0` store that the success path also runs.
+          What is left is register allocation - the original keeps x, tile and the found
+          flag in ebp, edi and ebx and reloads unitID from the stack, where ours keeps
+          unitID in ebx. The declaration order of the locals does not change it (all 24
+          orders measured the same).
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x00521280
         BOOLEnum TribesState::moveUnitToBehaviorTarget(int unitID, int param_2)
