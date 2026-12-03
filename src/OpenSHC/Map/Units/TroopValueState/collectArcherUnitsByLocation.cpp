@@ -3,6 +3,7 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -17,6 +18,8 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        using Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
+        using Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
         using Map::Units::UnitLogicState;
         using Map::Units::UnitType;
         using WindowsHelper::Enums::BOOLEnum;
@@ -45,8 +48,9 @@ namespace Map {
                     && (DAT_UnitsState::instance.units[_unitID].unitType == Map::Units::UT_E_ARCHER
                         || DAT_UnitsState::instance.units[_unitID].unitType == Map::Units::UT_E_XBOW)) {
                     if (DAT_TileMapState::instance.LogicLayer[DAT_UnitsState::instance.units[_unitID].tile]
-                        & 0x10000100U) {
-                        if (DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520 < 200) {
+                        & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) {
+                        if (DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520
+                            < countof(DAT_TroopValueState::instance.attackInfo.tileArray_0x2bd50)) {
                             int const _tribeID = DAT_UnitsState::instance.units[_unitID].tribeID;
                             if (_tribeID == 0 || DAT_TribesState::instance.tribes[_tribeID].isRallyingUnk == 0) {
                                 DAT_TroopValueState::instance.attackInfo
@@ -63,10 +67,8 @@ namespace Map {
                             }
                         }
                     } else {
-                        /*
-                          not on the keep or gatehouse, or towers?
-                         */
-                        if (DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c < 1000) {
+                        if (DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c
+                            < countof(DAT_TroopValueState::instance.attackInfo.unitIDArray_0x2b57c)) {
                             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
                                 _unitID, DAT_UnitsState::instance.units[_unitID].tribeID);
                             DAT_TroopValueState::instance.attackInfo
