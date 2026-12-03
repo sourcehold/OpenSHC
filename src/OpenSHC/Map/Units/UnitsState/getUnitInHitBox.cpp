@@ -38,7 +38,7 @@ namespace Map {
                 _hitboxYEnd = DAT_MouseState::instance.hitboxYEnd;
             }
             for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }

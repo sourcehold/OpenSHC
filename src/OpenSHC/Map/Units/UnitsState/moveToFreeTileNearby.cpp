@@ -23,8 +23,7 @@ namespace Map {
                     & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
                 != 0) {
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findDirectNeighbourWalkableTile,
-                        DAT_PathFindingState::ptr)(this->units[unitID].x, this->units[unitID].y)
-                    != FALSE) {
+                        DAT_PathFindingState::ptr)(this->units[unitID].x, this->units[unitID].y)) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setPositionOfUnit, this)(unitID,
                         DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY,
                         DAT_TileMapState::instance.HeightLayer[DAT_PathFindingState::instance.ALG_ResultTile]);
@@ -47,9 +46,9 @@ namespace Map {
             if (DAT_PathFindingState::instance.ALG_ResultTile == 0) {
                 return FALSE;
             }
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
-                    unitID, DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY, 0)
-                == FALSE) {
+            if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
+                    unitID, DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY,
+                    0)) {
                 return FALSE;
             }
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic

@@ -38,7 +38,7 @@ namespace Map {
         int scale1; // 0x00003EB0 length: 4
         int scale2; // 0x00003EB4 length: 4
         int scale3; // 0x00003EB8 length: 4
-        AttackInfoSubArrayElement1 scaleValuesArray[1001]; // 0x00003EBC length: 16016
+        AttackInfoSubArrayElement2 scaleValuesArray[1001]; // 0x00003EBC length: 16016
         int town1; // 0x00007D4C length: 4
         int town2; // 0x00007D50 length: 4
         int town3; // 0x00007D54 length: 4
@@ -46,11 +46,11 @@ namespace Map {
         int gate1; // 0x0000BBE8 length: 4
         int some1000ArrayIndex_2; // 0x0000BBEC length: 4
         int gate2; // 0x0000BBF0 length: 4
-        AttackInfoSubArrayElement1 gateValuesArray[1001]; // 0x0000BBF4 length: 16016
+        AttackInfoSubArrayElement2 gateValuesArray[1001]; // 0x0000BBF4 length: 16016
         int moat1; // 0x0000FA84 length: 4
         int moat2; // 0x0000FA88 length: 4
         int moat3; // 0x0000FA8C length: 4
-        AttackInfoSubArrayElement1 moatValuesArray[562]; // 0x0000FA90 length: 8992
+        AttackInfoSubArrayElement2 moatValuesArray[562]; // 0x0000FA90 length: 8992
         int createTribeAmount; // 0x00011DB0 length: 4
         EngineerBuildingAndCountPair engineerBuildingAssignments[250]; // 0x00011DB4 length: 2000
         int field_0x12584; // 0x00012584 length: 4
@@ -62,7 +62,7 @@ namespace Map {
         int wide1; // 0x00013920 length: 4
         int wide2; // 0x00013924 length: 4
         int wide3; // 0x00013928 length: 4
-        AttackInfoSubArrayElement1 wideValuesArray[687]; // 0x0001392C length: 10992
+        AttackInfoSubArrayElement2 wideValuesArray[687]; // 0x0001392C length: 10992
         undefined1 padding_0x1641c[8]; // 0x0001641C length: 8
         int tribeIDArraySize; // 0x00016424 length: 4
         int unknownTribeCounterRelated; // 0x00016428 length: 4

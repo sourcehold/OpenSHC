@@ -15,7 +15,7 @@ namespace Map {
             if (this->selectionUnitType[Selection::USE_E_LADDERMEN] == 0) {
                 return FALSE;
             }
-            for (int i = 0; i <= 26; ++i) {
+            for (int i = 0; i <= countof(this->selectionUnitType) - 1; ++i) {
                 if (i != Selection::USE_E_LADDERMEN && this->selectionUnitType[i] != 0) {
                     return FALSE;
                 }
