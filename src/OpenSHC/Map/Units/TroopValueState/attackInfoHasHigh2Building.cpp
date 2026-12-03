@@ -1,5 +1,4 @@
-#include "../TroopValueState.func.hpp"
-
+#include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Map/AttackInfoSubArrayElement1.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
