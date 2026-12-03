@@ -1,4 +1,4 @@
-#include "../TroopValueState.func.hpp"
+#include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 
 namespace OpenSHC {
 namespace Map {
