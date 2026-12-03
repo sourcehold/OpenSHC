@@ -16,17 +16,21 @@ namespace Map {
         /*
           Both searches break out of their loop and test the slot ID again afterwards; the
           original jump-threads that test into each loop's exhausted exit but keeps it on
-          the found path.
+          the found path. The solitary search runs on DAT_CurrentTribeID itself and takes
+          the ID only when it finds a slot, as createTribe does; counting a local down
+          beside the global stores the global from a copy of the register.
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x00522720
         int TribesState::getAvailableTribeID(int playerID)
         {
             int tribeID;
             if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
-                for (tribeID = 1249, DAT_CurrentTribeID::instance = tribeID; tribeID > 0;
-                    tribeID = tribeID - 1, DAT_CurrentTribeID::instance = tribeID) {
+                tribeID = 0;
+                for (DAT_CurrentTribeID::instance = 1249; (int)DAT_CurrentTribeID::instance > 0;
+                    DAT_CurrentTribeID::instance = DAT_CurrentTribeID::instance - 1) {
                     if (this->tribes[DAT_CurrentTribeID::instance].tribeState == 0
                         && this->tribes[DAT_CurrentTribeID::instance].time == 0) {
+                        tribeID = DAT_CurrentTribeID::instance;
                         break;
                     }
                 }
