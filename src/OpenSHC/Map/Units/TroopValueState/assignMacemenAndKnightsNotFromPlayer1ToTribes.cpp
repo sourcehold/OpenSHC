@@ -53,8 +53,10 @@ namespace Map {
             int knightLimit;
             if (knightCount > 18) {
                 knightLimit = 6;
+            } else if (knightCount > 12) {
+                knightLimit = 4;
             } else {
-                knightLimit = (knightCount > 12) * 2 + 2;
+                knightLimit = 2;
             }
             if (macemenCount <= 0) {
                 DAT_TroopValueState::instance.attackInfo.macemenTribeCount = 0;
