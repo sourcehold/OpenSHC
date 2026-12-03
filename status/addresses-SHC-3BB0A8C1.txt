@@ -46783,7 +46783,7 @@ SHC_3BB0A8C1_0x00522360 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522390 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522410 | 55.1% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00522410 | 64.1% | zero register, asm differs
 
 SHC_3BB0A8C1_0x005224E0 | 100.0% | Reimplemented
 
