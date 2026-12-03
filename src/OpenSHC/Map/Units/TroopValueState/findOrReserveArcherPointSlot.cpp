@@ -9,11 +9,11 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051AF20
-        int TroopValueState::findOrReserveArcherPointSlot(int param_1)
+        int TroopValueState::findOrReserveArcherPointSlot(int tile)
         {
             DAT_TroopValueState::instance.attackInfo.archerPointsNext = 0;
-            for (int i = 1; i < 200; ++i) {
-                if (DAT_TroopValueState::instance.attackInfo.archerPointArray[i].tile == param_1) {
+            for (int i = 1; i < countof(DAT_TroopValueState::instance.attackInfo.archerPointArray) - 1; ++i) {
+                if (DAT_TroopValueState::instance.attackInfo.archerPointArray[i].tile == tile) {
                     return i;
                 }
                 if (DAT_TroopValueState::instance.attackInfo.archerPointArray[i].tile == 0
