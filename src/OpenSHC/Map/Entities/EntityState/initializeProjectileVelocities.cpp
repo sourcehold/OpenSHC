@@ -115,13 +115,12 @@ namespace Map {
                 this->entityArray[entityID].startingAngle = (rng & 0xf) + 8;
                 this->entityArray[entityID].velocityUnk = (rng & 7) + 0x15;
             } else if (curveType == 4) {
-                int const rng = this->entityArray[entityID].rng_1;
-                this->entityArray[entityID].startingAngle = (short)(rng % 20 + 16);
-                if (rng & 0x80) {
+                this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 20 + 16);
+                if (this->entityArray[entityID].rng_1 & 0x80) {
                     this->entityArray[entityID].startingAngle = -this->entityArray[entityID].startingAngle;
                 }
-                this->entityArray[entityID].velocityUnk = (short)((rng >> 8) % 20 + 16);
-                if (rng & 0x8000) {
+                this->entityArray[entityID].velocityUnk = (short)((this->entityArray[entityID].rng_1 >> 8) % 20 + 16);
+                if (this->entityArray[entityID].rng_1 & 0x8000) {
                     this->entityArray[entityID].velocityUnk = -this->entityArray[entityID].velocityUnk;
                 }
                 return;
@@ -175,11 +174,10 @@ namespace Map {
             }
             int const angle = this->entityArray[entityID].startingAngle;
             this->entityArray[entityID].speedUnk = 0;
-            int const velocity = this->entityArray[entityID].velocityUnk;
             this->entityArray[entityID].travelledDistance = 0;
             double const radians = (double)angle * 3.1415926535 / 180.0;
-            this->entityArray[entityID].vCos = (float)(cos(radians) * (double)velocity);
-            this->entityArray[entityID].vSin = (float)(sin(radians) * (double)velocity);
+            this->entityArray[entityID].vCos = (float)(cos(radians) * (double)this->entityArray[entityID].velocityUnk);
+            this->entityArray[entityID].vSin = (float)(sin(radians) * (double)this->entityArray[entityID].velocityUnk);
             this->entityArray[entityID].rotationFrameIndex
                 = (short)MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::angleToRotationFrameIndex, this)(angle);
         }
