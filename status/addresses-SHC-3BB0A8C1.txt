@@ -469,7 +469,7 @@ SHC_3BB0A8C1_0x00401EA0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00401FF0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00402180 | 90.5% | Offset load scheduled before the division
+SHC_3BB0A8C1_0x00402180 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00402260 | 0.0% | Pending
 

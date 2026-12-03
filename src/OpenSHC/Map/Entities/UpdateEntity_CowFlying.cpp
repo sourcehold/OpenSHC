@@ -10,7 +10,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00402180
     void Entities::UpdateEntity_CowFlying()
     {
-        uint const entityID = DAT_CurrentEntityID::instance;
+        int const entityID = DAT_CurrentEntityID::instance;
         if (DAT_EntityState::instance.entityArray[entityID].someCounter_OR_hitGround != 0) {
             if (DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated < 100) {
                 DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated = 100;
