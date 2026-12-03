@@ -460,3 +460,6 @@ src/OpenSHC/Map/Units/TroopValueState/assignMacemenAndKnightsNotFromPlayer1ToTri
 src/OpenSHC/Map/Units/TribesState/addUnitToTribe.cpp
 src/OpenSHC/Map/Units/TribesState/setWhetherTribeContainsAnyUnits.cpp
 src/OpenSHC/Map/Units/TroopValueState/placeSiegeTentsAndAssignEngineers.cpp
+src/OpenSHC/Map/Units/TroopValueState/scanForArcherPoints.cpp
+src/OpenSHC/Map/Units/TroopValueState/placeTunnelForEveryTunneler.cpp
+src/OpenSHC/Map/Units/TroopValueState/giveLightPitchInstructionToUnitClosestToPitch.cpp
