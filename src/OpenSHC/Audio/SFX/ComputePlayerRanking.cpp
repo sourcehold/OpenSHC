@@ -49,10 +49,11 @@ namespace Audio {
             if (highestIndex < 0) {
                 return 0;
             }
-            if (playerPoints[highestIndex][0] == playerID) {
+            int const id = playerPoints[highestIndex][0];
+            playerPoints[highestIndex][0] = 0;
+            if (id == playerID) {
                 return rank + 1;
             }
-            playerPoints[highestIndex][0] = 0;
         }
         return 0;
     }
