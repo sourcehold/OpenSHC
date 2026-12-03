@@ -36207,7 +36207,7 @@ SHC_3BB0A8C1_0x004DB600 | 100.0% | Reimplemented (counted: only float constant n
 
 SHC_3BB0A8C1_0x004DB7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DB8B0 | 96.2% | float constants from a global table
+SHC_3BB0A8C1_0x004DB8B0 | 92.5% | float constants; border add operand order follows main's TextManager headers, not this .cpp
 
 SHC_3BB0A8C1_0x004DBAF0 | 100.0% | Reimplemented
 
