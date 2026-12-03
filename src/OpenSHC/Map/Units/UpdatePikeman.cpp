@@ -151,9 +151,9 @@ namespace Map {
                         = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
                 }
             }
-            if (DAT_GameState::instance.playerDataArray[owner].aiControlStatusRelated > 0
+            if (DAT_GameState::instance.playerDataArray[owner].aiHoldBackTicks > 0
                 && (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].closestEnemyMicroDistance > 400
-                    || DAT_GameState::instance.playerDataArray[owner].aiControlStatusRelated == 100000)) {
+                    || DAT_GameState::instance.playerDataArray[owner].aiHoldBackTicks == 100000)) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                     = OpenSHC::Map::Units::States::US_STATE_3Unk;
                 return;
