@@ -59,7 +59,7 @@ namespace Map {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00420D20
-        int BuildingsState::setupBuildingData(int playerID, uint x, uint y, undefined4 averageHeight,
+        int BuildingsState::setupBuildingData(int playerID, uint x, uint y, int averageHeight,
             BuildingType buildingType, uint width, int playerID_dup, int variationIndex)
         {
             // Places a new building of the type at (x, y) and returns its ID, or 0 if it cannot be placed.

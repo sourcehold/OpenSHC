@@ -19,7 +19,7 @@ namespace Map {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0041B2B0
-        undefined4 BuildingsState::determineBuildingEntranceFromCustomArea(
+        BuildingEntranceSearchResult BuildingsState::determineBuildingEntranceFromCustomArea(
             int buildingID, int param_2, int param_3, int x, int y)
         {
             // Finds an entrance tile of the building that can be reached from the tile (x, y).
@@ -91,7 +91,7 @@ namespace Map {
                         = this->DAT_TempXOffset - param_3 + this->buildings[buildingID].x;
                     this->buildings[buildingID].buildingEntryY
                         = this->buildings[buildingID].y - param_3 + this->DAT_TempYOffset;
-                    return 1;
+                    return OpenSHC::Map::Buildings::Enums::BESR_FOUND;
                 }
                 ++index;
                 if (index >= tileCount) {
@@ -129,7 +129,7 @@ namespace Map {
                         = this->DAT_TempXOffset - param_3 + this->buildings[buildingID].x;
                     this->buildings[buildingID].buildingEntryY
                         = this->buildings[buildingID].y - param_3 + this->DAT_TempYOffset;
-                    return 1;
+                    return OpenSHC::Map::Buildings::Enums::BESR_FOUND;
                 }
                 ++index;
                 if (index >= tileCount) {
@@ -164,14 +164,14 @@ namespace Map {
                         = this->DAT_TempXOffset - param_3 + this->buildings[buildingID].x;
                     this->buildings[buildingID].buildingEntryY
                         = this->buildings[buildingID].y - param_3 + this->DAT_TempYOffset;
-                    return 2;
+                    return OpenSHC::Map::Buildings::Enums::BESR_UNREACHABLE;
                 }
                 ++index;
                 if (index >= tileCount) {
                     index = 0;
                 }
             }
-            return 0;
+            return OpenSHC::Map::Buildings::Enums::BESR_NOT_FOUND;
         }
 
     }
