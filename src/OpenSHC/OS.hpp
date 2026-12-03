@@ -81,7 +81,7 @@ namespace OS {
 
     int __cdecl _ucrt_read(int fileDescriptor, void* destination, size_t size);
 
-    int __cdecl _ucrt_open(char* _Filename, int _OpenFlag, int _PMode);
+    int __cdecl _ucrt_open(char const* _Filename, int _OpenFlag, int _PMode);
 
     void __cdecl _srand(ulong param_1);
 
@@ -100,6 +100,8 @@ namespace OS {
     int __cdecl _ucrt_lseek(int fileDescriptor, long lDistanceToMove, DWORD moveMethod);
 
     int __cdecl __strnicmp(char const* _Str1, char const* _Str2, size_t _MaxCount);
+
+    void* __cdecl _memmove(void* _Dst, void* _Src, size_t _Size);
 
     void __cdecl _exit(int _Code);
 

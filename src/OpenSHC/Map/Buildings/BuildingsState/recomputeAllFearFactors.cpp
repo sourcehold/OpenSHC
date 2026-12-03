@@ -19,7 +19,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0040B260
         void BuildingsState::recomputeAllFearFactors()
         {
-            for (int p = 1; p < 9; ++p) {
+            for (int p = 1; p < countof(DAT_GameState::instance.playerDataArray); ++p) {
                 DAT_GameState::instance.playerDataArray[p].badStuffCount = 0;
                 DAT_GameState::instance.playerDataArray[p].goodStuffCount = 0;
                 DAT_GameState::instance.playerDataArray[p].fearFactorLevel = 0;
@@ -31,7 +31,6 @@ namespace Map {
                 if (this->buildings[i].logicalState == 0 || this->buildings[i].logicalState == BLS_REMOVE) {
                     continue;
                 }
-                // Matching note: every bad type has an arm of its own; one || test measured 81%
                 int goodOrBad = 0;
                 if (this->buildings[i].buildingType == BT_GALLOWS) {
                     goodOrBad = -1;
@@ -71,7 +70,7 @@ namespace Map {
             }
 
             // Every 16 peasants need one more good or bad thing for the next fear factor level
-            for (int p = 1; p < 9; ++p) {
+            for (int p = 1; p < countof(DAT_GameState::instance.playerDataArray); ++p) {
                 int const thingsPerLevel = DAT_GameState::instance.playerDataArray[p].currentPopulation / 16 + 1;
                 int balance = DAT_GameState::instance.playerDataArray[p].goodStuffCount
                     - DAT_GameState::instance.playerDataArray[p].badStuffCount;
@@ -97,7 +96,6 @@ namespace Map {
                 }
 
                 // Track the extremes for the final statistics while the lord is alive
-                // Matching note: the level is read from the field, not a local, to keep the loop pointer on it
                 int const lordID = DAT_GameState::instance.playerDataArray[p].lordID;
                 if (lordID != 0
                     && DAT_GameState::instance.playerDataArray[p].lordUID == DAT_UnitsState::instance.units[lordID].uid

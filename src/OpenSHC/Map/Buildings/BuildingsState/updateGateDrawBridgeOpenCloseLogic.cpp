@@ -32,11 +32,6 @@ namespace Map {
         void BuildingsState::updateGateDrawBridgeOpenCloseLogic()
         {
             // Updates the gatehouse DAT_CurrentBuildingID: capturing by enemy troops and opening/closing for its owner.
-            // DAT_CurrentBuildingID is not reloaded after applyGateOrDrawbridgeOpenCloseChange, which needs /GL
-            // (cmake/compiler-flags-gl.txt) together with the callee chain findParticularBuilding and
-            // setupBuildingEntrancesOffset.
-            // Matching note: these stay declared up front; moving the zeroed ones (0.97) or gateMicroX/Y (0.89) to
-            // their first use loses the match, as the original stores them all before the tick test.
             int const gateX = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x;
             int const gateMicroX = gateX * 8;
             int const gateY = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y;
@@ -50,9 +45,8 @@ namespace Map {
             if (DAT_GameState::instance.gameTicksLoadBalancer % 10
                 == (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 + 5) % 10) {
                 // Count the troops of every player on the gatehouse and look for its flag.
-                // The original does not check the tile count before the first iteration.
-                int strength[9];
-                for (int p = 0; p < 9; ++p) {
+                int strength[countof(DAT_GameState::instance.playerDataArray)];
+                for (int p = 0; p < countof(strength); ++p) {
                     strength[p] = 0;
                 }
                 do {
@@ -81,7 +75,6 @@ namespace Map {
                         }
                     }
                     int entityID = DAT_TileMapState::instance.EntityLayer[tile];
-                    // Matching note: written as for (int n = 1; entityID != 0 && n < 10; ++n) this drops to 0.83
                     int n = 0;
                     while (entityID != 0 && ++n < 10) {
                         if (DAT_EntityState::instance.entityArray[entityID].entityType
@@ -135,7 +128,7 @@ namespace Map {
                     }
                     int strongest = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
                     int strongestStrength = 0;
-                    for (int p = 1; p < 9; ++p) {
+                    for (int p = 1; p < countof(strength); ++p) {
                         if (strength[p] > strongestStrength) {
                             strongestStrength = strength[p];
                             strongest = p;
@@ -146,8 +139,7 @@ namespace Map {
                 }
 
                 if (flagColor != 0 && flagEntityID != 0) {
-                    // Color all flags on the gatehouse. The original does not check the tile count before the first
-                    // iteration.
+                    // Color all flags on the gatehouse.
                     int t2 = 0;
                     do {
                         MACRO_CALL_MEMBER(
@@ -188,8 +180,8 @@ namespace Map {
                             SFX_WeLostControlOfAGatehouse);
                     }
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x2c6 = newController;
-                    // gateState 11 requests opening, 10 closing
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateState = 11;
+                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateCommand
+                        = OpenSHC::Map::Buildings::Enums::GC_OPEN;
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::applyGateOrDrawbridgeOpenCloseChange, this)(
                         DAT_CurrentBuildingID::instance, TRUE, FALSE);
@@ -205,10 +197,10 @@ namespace Map {
                 return;
             }
 
-            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateState2 > 0) {
-                --DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateState2;
+            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateKeepClosedTimer > 0) {
+                --DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateKeepClosedTimer;
                 if (DAT_GameState::instance.playerDataArray[gateOwner].enemies == 0) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateState2 = 0;
+                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateKeepClosedTimer = 0;
                 }
             }
             // Gatehouses of players without human or AI control are not operated
@@ -234,8 +226,7 @@ namespace Map {
                 return;
             }
 
-            // Close the gate when enemies come near, open it again when they are gone. pathLinkageRelated2 is 0 for an
-            // open gate and 2 for a closed one.
+            // Close the gate when enemies come near, open it again when they have been gone for a while.
             bool enemyNear = false;
             for (int i = 0; i < DAT_GameState::instance.playerDataArray[gateOwner].enemies; ++i) {
                 int const enemyID = DAT_GameState::instance.playerDataArray[gateOwner].enemyIDArray[i];
@@ -257,33 +248,44 @@ namespace Map {
                 } else {
                     distanceY = DAT_UnitsState::instance.units[enemyID].microYPosition - gateMicroY;
                 }
-                int const distance = distanceX >= distanceY ? distanceX : distanceY;
+                int distance;
+                if (distanceX >= distanceY) {
+                    distance = distanceX;
+                } else {
+                    distance = distanceY;
+                }
                 if (distance < 200) {
                     enemyNear = true;
                     break;
                 }
             }
             if (enemyNear) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateState2 = 1200;
-                if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].pathLinkageRelated2 == 0) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateState = 10;
+                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateKeepClosedTimer = 1200;
+                if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gatePhase
+                    == OpenSHC::Map::Buildings::Enums::GP_OPEN) {
+                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateCommand
+                        = OpenSHC::Map::Buildings::Enums::GC_CLOSE;
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x2b6 = 10;
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::applyGateOrDrawbridgeOpenCloseChange, this)(
                         DAT_CurrentBuildingID::instance, FALSE, FALSE);
                 }
-            } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateState2 == 0
-                && DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].pathLinkageRelated2 == 2) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateState = 11;
+            } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateKeepClosedTimer == 0
+                && DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gatePhase
+                    == OpenSHC::Map::Buildings::Enums::GP_CLOSED) {
+                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gateCommand
+                    = OpenSHC::Map::Buildings::Enums::GC_OPEN;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::applyGateOrDrawbridgeOpenCloseChange,
                     this)(DAT_CurrentBuildingID::instance, TRUE, FALSE);
             }
-            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].pathLinkageRelated2 == 0) {
+            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gatePhase
+                == OpenSHC::Map::Buildings::Enums::GP_OPEN) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::applyGateOrDrawbridgeOpenCloseChange,
                     this)(DAT_CurrentBuildingID::instance, TRUE, FALSE);
                 return;
             }
-            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].pathLinkageRelated2 == 2) {
+            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gatePhase
+                == OpenSHC::Map::Buildings::Enums::GP_CLOSED) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::applyGateOrDrawbridgeOpenCloseChange,
                     this)(DAT_CurrentBuildingID::instance, FALSE, FALSE);
             }
