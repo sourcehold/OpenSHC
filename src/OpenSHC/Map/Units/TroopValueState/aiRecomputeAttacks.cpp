@@ -19,9 +19,9 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x005202B0
-        void TroopValueState::aiRecomputeAttacks(int param_1, int param_2)
+        void TroopValueState::aiRecomputeAttacks(int retryCount, int attackID)
         {
-            int const playerID = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[param_2];
+            int const playerID = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackID];
             MACRO_CALL_MEMBER(Util::Timing::Stopwatch_Func::start, DAT_UnknownStopwatch::ptr)();
             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one
                 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
@@ -34,10 +34,10 @@ namespace Map {
             int const defaultSignpostTile = DAT_GameState::instance.mapAndTime.signpostEntryData[0].tile;
             int signpostTile
                 = DAT_GameState::instance.mapAndTime
-                      .signpostEntryData[DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[param_2]]
+                      .signpostEntryData[DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[attackID]]
                       .tile;
             if (signpostTile <= 0) {
-                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[param_2] = 0;
+                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[attackID] = 0;
                 signpostTile = defaultSignpostTile;
             }
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::computeAIZoneLayer, DAT_PathFindingState::ptr)(
@@ -45,7 +45,7 @@ namespace Map {
                 DAT_TileMapState::instance.PathConnectionLayer[signpostTile]);
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updateWalkLayerAndAIPathCostLayer,
                 DAT_PathFindingState::ptr)(60, 0, 0, playerID);
-            MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::initializeAttackZoneSearch, this)(param_2);
+            MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::initializeAttackZoneSearch, this)(attackID);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recomputeTargetedBuildingTilesArray, this)(
                 DAT_TroopValueState::instance.attackInfo.attacker);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recomputeAttackInfo, this)(
