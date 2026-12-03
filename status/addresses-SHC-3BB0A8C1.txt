@@ -46871,7 +46871,7 @@ SHC_3BB0A8C1_0x00523E30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00523EB0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00523EF0 | 72.5% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00523EF0 | 77.5% | register assignment of src/dst swapped (ebx/esi); rep stosd placement
 
 SHC_3BB0A8C1_0x00523F70 | 100.0% | Reimplemented
 

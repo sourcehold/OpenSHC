@@ -16,22 +16,17 @@ namespace Map {
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
             if (receivedMapVersion != packagerMapVersion && (int)receivedMapVersion < 0xa9) {
-                int tribeIndex = 1249;
-                char* src = (char*)this->tribes + 1249 * 0x26c;
-                Tribe* dst = &this->tribes[1249];
-                do {
-                    if ((void*)dst != (void*)src) {
-                        MACRO_CALL(OpenSHC::OS_Func::_memmove)(dst, src, 0x26c);
+                for (int tribeIndex = 1249; tribeIndex >= 0; --tribeIndex) {
+                    char* const oldRecord = (char*)this->tribes + tribeIndex * 0x26c;
+                    if ((void*)&this->tribes[tribeIndex] != (void*)oldRecord) {
+                        MACRO_CALL(OpenSHC::OS_Func::_memmove)(&this->tribes[tribeIndex], oldRecord, 0x26c);
                     }
-                    short* maskTail = &dst->unitSelectionBitMasked[100];
-                    MACRO_CALL(OpenSHC::OS_Func::_memmove)(&dst->field_0x1c8, src + 0x100, 0x16c);
-                    --tribeIndex;
-                    src -= 0x26c;
-                    --dst;
-                    for (int k = 0; k < 100; ++k) {
-                        maskTail[k] = 0;
+                    MACRO_CALL(OpenSHC::OS_Func::_memmove)(
+                        &this->tribes[tribeIndex].field_0x1c8, oldRecord + 0x100, 0x16c);
+                    for (int k = 100; k < 200; ++k) {
+                        this->tribes[tribeIndex].unitSelectionBitMasked[k] = 0;
                     }
-                } while (tribeIndex >= 0);
+                }
             }
         }
 
