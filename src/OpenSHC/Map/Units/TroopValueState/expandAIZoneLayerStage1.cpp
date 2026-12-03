@@ -21,9 +21,8 @@ namespace Map {
                     continue;
                 }
                 int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                int direction = 0;
                 int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-                for (; direction < 4; ++direction) {
+                for (int direction = 0; direction < 4; ++direction) {
                     if (!(DAT_TileMapState::instance.AIInfoLayer[tile
                               + DAT_TileMapState::instance.directionTranslationMatrix[y][direction * 2]]
                             & Map::Enums::AIF_ANY_RING)) {
@@ -49,10 +48,9 @@ namespace Map {
                 if (DAT_TileMapState::instance.AIInfoLayer[tile] != Map::Enums::AIF_RING_1) {
                     continue;
                 }
-                int direction = 0;
                 int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
                 int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-                for (; direction < 4; ++direction) {
+                for (int direction = 0; direction < 4; ++direction) {
                     if (!(DAT_TileMapState::instance.AIInfoLayer[tile
                               + DAT_TileMapState::instance.directionTranslationMatrix[y][direction * 2]]
                             & Map::Enums::AIF_ANY_RING)) {
