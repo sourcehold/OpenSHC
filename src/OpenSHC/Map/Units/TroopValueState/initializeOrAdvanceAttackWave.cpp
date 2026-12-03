@@ -53,9 +53,10 @@ namespace Map {
                         DAT_TroopValueState::instance.attackInfo.value3Array01[param_1]
                             = Map::Enums::AWS_ASSIGNING_TARGETS;
                         DAT_TroopValueState::instance.attackInfo.value10 = 0;
+                    } else {
+                        DAT_TroopValueState::instance.attackInfo.value3Array01[param_1] = Map::Enums::AWS_ADVANCING;
+                        DAT_TroopValueState::instance.attackInfo.attackWaveTicker[param_1] = 0;
                     }
-                    DAT_TroopValueState::instance.attackInfo.value3Array01[param_1] = Map::Enums::AWS_ADVANCING;
-                    DAT_TroopValueState::instance.attackInfo.attackWaveTicker[param_1] = 0;
                 }
             }
         }
