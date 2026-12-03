@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/Enums/AIInfoFlag.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -20,7 +21,7 @@ namespace Map {
         {
             DAT_TroopValueState::instance.attackInfo.supportPoints = 0;
             for (int tile = 0; tile < countof(DAT_TileMapState::instance.AIInfoLayer); ++tile) {
-                if (DAT_TileMapState::instance.AIInfoLayer[tile] != 1) {
+                if (DAT_TileMapState::instance.AIInfoLayer[tile] != Map::Enums::AIF_RING_1) {
                     continue;
                 }
                 int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
@@ -28,8 +29,8 @@ namespace Map {
                     if ((DAT_TileMapState::instance
                                 .AIInfoLayer[DAT_TileMapState::instance.directionTranslationMatrix[y][direction * 2]
                                     + tile]
-                            & 0xf)
-                            != 2
+                            & Map::Enums::AIF_ANY_RING)
+                            != Map::Enums::AIF_RING_2
                         || (DAT_TileMapState::instance
                                 .RandomLayer[DAT_TileMapState::instance.directionTranslationMatrix[y][direction * 2]
                                     + tile]
@@ -39,11 +40,11 @@ namespace Map {
                     int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
                     BOOLEnum const hasSupportZoneFlag
                         = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findAIZoneWithFlags,
-                            DAT_PathFindingState::ptr)(8, x, y, 0x40);
+                            DAT_PathFindingState::ptr)(8, x, y, Map::Enums::AIF_SUPPORT_POINT);
                     if (hasSupportZoneFlag) {
                         continue;
                     }
-                    DAT_TileMapState::instance.AIInfoLayer[tile] |= 0x40;
+                    DAT_TileMapState::instance.AIInfoLayer[tile] |= Map::Enums::AIF_SUPPORT_POINT;
                     int const existingPointIndex
                         = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getSupportPointIndex, this)(tile);
                     int const nextPointIndex = DAT_TroopValueState::instance.attackInfo.supportPointsNext;
