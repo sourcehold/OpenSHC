@@ -545,7 +545,7 @@ SHC_3BB0A8C1_0x004039F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00403A20 | 92.9% | case 4 divides by a magic multiply, case 1 call tail-merged into case 2
 
-SHC_3BB0A8C1_0x00403FF0 | 88.2% | Axis chain keeps deltaX/deltaY in registers the original re-tests and reloads
+SHC_3BB0A8C1_0x00403FF0 | 100.0% | Reimplemented (counted: only float constant names and the CRT math helpers (_CIcos, _CIsin) differ)
 
 SHC_3BB0A8C1_0x004044E4 | 0.0% | Pending
 
