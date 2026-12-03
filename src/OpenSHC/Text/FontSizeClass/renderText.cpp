@@ -14,7 +14,7 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00472D60
-    int FontSizeClass::renderText(char* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength)
+    int FontSizeClass::renderText(char const* text, int textLength, int xPos, int yPos, BGR24 color, int blendStrength)
     {
         int _xPos = xPos;
         int _yPos = yPos;
