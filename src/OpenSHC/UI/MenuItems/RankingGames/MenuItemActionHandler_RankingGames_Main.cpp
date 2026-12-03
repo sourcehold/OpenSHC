@@ -20,7 +20,7 @@
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MenuModalComposition1.hpp"
 #include "OpenSHC/Globals/DAT_MissionDefinedData.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2DataArray.hpp"
+#include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
 #include "OpenSHC/Globals/DAT_StoredGameMode.hpp"
 #include "OpenSHC/Globals/INT_00eb9b60.hpp"
 #include "OpenSHC/Globals/INT_00ed3120.hpp"
@@ -49,20 +49,20 @@ namespace UI {
             // buttons 0 to 7 are the rows: a row shows that game's end screen
             if (button < 8 && INT_00ed3120::instance + button < INT_00eb9b60::instance) {
                 int const game = INT_ARRAY_00eb96d8::instance[INT_00ed3120::instance + button];
-                DAT_GameSynchronyState::instance.finalResults = DAT_SkMasters2DataArray::instance[game].results;
+                DAT_GameSynchronyState::instance.finalResults = DAT_SkMasters2Data::instance.entries[game].results;
                 DAT_GameCore::instance.gameMode_2 = OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER;
                 DAT_GameSynchronyState::instance.currentGameMode = OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER;
-                if (DAT_SkMasters2DataArray::instance[game].aliveArray[1] != 0) {
+                if (DAT_SkMasters2Data::instance.entries[game].aliveArray[1] != 0) {
                     // "win_screen_crusader.tgx"
                     strcpy(CHAR_ARRAY_00eb9ac8::instance, S_WIN_SCREEN_CRUSADER_TGX_005AB024);
-                    if (DAT_SkMasters2DataArray::instance[game].lordType != 0) {
+                    if (DAT_SkMasters2Data::instance.entries[game].lordType != 0) {
                         // "win_screen_arab.tgx"
                         strcpy(CHAR_ARRAY_00eb9ac8::instance, S_WIN_SCREEN_ARAB_TGX_005AB010);
                     }
                 } else {
                     // "lose_screen_crusader.tgx"
                     strcpy(CHAR_ARRAY_00eb9ac8::instance, S_LOSE_SCREEN_CRUSADER_TGX_005AAFF4);
-                    if (DAT_SkMasters2DataArray::instance[game].lordType != 0) {
+                    if (DAT_SkMasters2Data::instance.entries[game].lordType != 0) {
                         // "lose_screen_arab.tgx"
                         strcpy(CHAR_ARRAY_00eb9ac8::instance, S_LOSE_SCREEN_ARAB_TGX_005AAFDC);
                     }
