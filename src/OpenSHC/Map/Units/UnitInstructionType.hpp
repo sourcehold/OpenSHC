@@ -28,6 +28,7 @@ namespace Map {
             UIT_THROW_COW = 22, // 0x00000016
             UIT_ATTACK_WALL = 23, // 0x00000017
             UIT_SET_LADDER = 24, // 0x00000018
+            UIT_UNKNOWN_25 = 25, // 0x00000019
             UIT_DISBAND = 30, // 0x0000001E
             UIT_STOP = 31, // 0x0000001F
             UIT_SHOOT_TARGETUnk = 33, // 0x00000021

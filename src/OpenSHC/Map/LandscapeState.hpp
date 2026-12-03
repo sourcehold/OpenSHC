@@ -81,7 +81,7 @@ namespace Map {
 
         int getRandomRockImageOffset(int param_1);
 
-        undefined4 getTreeGrowthTargetStage(int param_1);
+        int getTreeGrowthTargetStage(int treeID);
 
         void setTreeSpreadInterval();
 

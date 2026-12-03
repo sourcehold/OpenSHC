@@ -11,7 +11,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00530400
         void UnitsState::transferNonCourtUnitsToPlayer(int fromPlayer, int toPlayer)
         {
-            for (int unitID = 1; unitID < 2500; ++unitID) {
+            for (int unitID = 1; unitID < countof(this->units); ++unitID) {
                 if (this->units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }

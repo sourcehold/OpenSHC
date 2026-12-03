@@ -65,7 +65,7 @@ namespace Map {
                 && this->units[unitID].targetingType != OpenSHC::Map::Units::UIT_ATTACK_LAND) {
                 _spreadAlong = 0;
                 _spreadAcross = 0;
-                z = z + (_rng / 128) % 30;
+                z += (_rng / 128) % 30;
             } else {
                 _spreadAlong = _rng % 96 - 48;
                 _spreadAcross = (_rng / 256) % 80 - 40;
@@ -77,44 +77,44 @@ namespace Map {
                 z = 250;
             }
             if (_spreadAlong > _distance / 2) {
-                _spreadAlong = _spreadAlong / 2;
-                _spreadAcross = _spreadAcross / 2;
+                _spreadAlong /= 2;
+                _spreadAcross /= 2;
             }
             if (_spreadAlong > _distance) {
                 _spreadAlong = -_spreadAlong;
             }
             switch (this->units[unitID].facingDirection) {
             case OpenSHC::Map::Enums::CD_NORTH:
-                microY = microY + _spreadAlong;
-                microX = microX + _spreadAcross;
+                microY += _spreadAlong;
+                microX += _spreadAcross;
                 break;
             case OpenSHC::Map::Enums::CD_SOUTH:
-                microY = microY - _spreadAlong;
-                microX = microX + _spreadAcross;
+                microY -= _spreadAlong;
+                microX += _spreadAcross;
                 break;
             case OpenSHC::Map::Enums::CD_EAST:
-                microX = microX - _spreadAlong;
-                microY = microY + _spreadAcross;
+                microX -= _spreadAlong;
+                microY += _spreadAcross;
                 break;
             case OpenSHC::Map::Enums::CD_WEST:
-                microX = microX + _spreadAlong;
-                microY = microY + _spreadAcross;
+                microX += _spreadAlong;
+                microY += _spreadAcross;
                 break;
             case OpenSHC::Map::Enums::CD_NORTHEAST:
-                microX = microX + ((_spreadAcross * 3) / 4 - (_spreadAlong * 3) / 4);
+                microX += ((_spreadAcross * 3) / 4 - (_spreadAlong * 3) / 4);
                 microY = microY + (_spreadAlong * 3) / 4 + (_spreadAcross * 3) / 4;
                 break;
             case OpenSHC::Map::Enums::CD_NORTHWEST:
                 microX = microX + (_spreadAlong * 3) / 4 + (_spreadAcross * 3) / 4;
-                microY = microY + ((_spreadAlong * 3) / 4 - (_spreadAcross * 3) / 4);
+                microY += ((_spreadAlong * 3) / 4 - (_spreadAcross * 3) / 4);
                 break;
             case OpenSHC::Map::Enums::CD_SOUTHEAST:
-                microX = microX + (-((_spreadAlong * 3) / 4) - (_spreadAcross * 3) / 4);
-                microY = microY + ((_spreadAcross * 3) / 4 - (_spreadAlong * 3) / 4);
+                microX += (-((_spreadAlong * 3) / 4) - (_spreadAcross * 3) / 4);
+                microY += ((_spreadAcross * 3) / 4 - (_spreadAlong * 3) / 4);
                 break;
             case OpenSHC::Map::Enums::CD_SOUTHWEST:
-                microX = microX + ((_spreadAlong * 3) / 4 - (_spreadAcross * 3) / 4);
-                microY = microY + (-((_spreadAcross * 3) / 4) - (_spreadAlong * 3) / 4);
+                microX += ((_spreadAlong * 3) / 4 - (_spreadAcross * 3) / 4);
+                microY += (-((_spreadAcross * 3) / 4) - (_spreadAlong * 3) / 4);
                 break;
             }
             this->units[unitID].shootTargetZ = z;
