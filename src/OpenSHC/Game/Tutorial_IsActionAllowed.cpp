@@ -76,7 +76,7 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
             && actionParam != 4) {
             return FALSE;
         }
-        return TRUE;
+        break;
     case 4:
         if (DAT_TutorialCurrentStep::instance != 10) {
             return FALSE;
@@ -86,7 +86,7 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
             && actionParam != 7) {
             return FALSE;
         }
-        return TRUE;
+        break;
     }
     return TRUE;
 }
