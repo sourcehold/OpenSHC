@@ -17,7 +17,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051F9C0
         void TroopValueState::recountTotalTroopValue()
         {
-            for (int _player = 0; _player < 10; ++_player) {
+            for (int _player = 0;
+                _player < countof(DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray); ++_player) {
                 DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[_player] = 0;
             }
             for (int _unitID = 1; _unitID < DAT_UnitsState::instance.maxUnitCount; ++_unitID) {
