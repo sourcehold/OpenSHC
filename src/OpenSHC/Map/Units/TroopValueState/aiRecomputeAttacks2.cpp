@@ -22,11 +22,11 @@ namespace Map {
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x005200A0
-        void TroopValueState::aiRecomputeAttacks2(BOOLEnum param_1, int param_2)
+        void TroopValueState::aiRecomputeAttacks2(BOOLEnum scanTentPoints, int attackID)
         {
-            int const playerID = (int)(char)DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[param_2];
+            int const playerID = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackID];
             BOOLEnum canKeepReachSignpost = MACRO_CALL_MEMBER(Game::GameStateStructures_Func::canKeepReachSignpostZone,
-                DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID, playerID, param_2);
+                DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID, playerID, attackID);
             MACRO_CALL_MEMBER(Util::Timing::Stopwatch_Func::start, DAT_UnknownStopwatch::ptr)();
             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].currentPlayerID_OR_attackedPlayerID_OR_one
                 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
@@ -40,13 +40,13 @@ namespace Map {
             DAT_TroopValueState::instance.attackInfo.field127625_0x42744 = 0;
             int _signpostTile
                 = DAT_GameState::instance.mapAndTime
-                      .signpostEntryData[DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[param_2]]
+                      .signpostEntryData[DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[attackID]]
                       .tile;
             if (_signpostTile <= 0) {
-                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[param_2] = 0;
+                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[attackID] = 0;
                 _signpostTile = _defaultSignpostTile;
             }
-            int const zone = (short)DAT_TileMapState::instance.PathConnectionLayer[_signpostTile];
+            int const zone = DAT_TileMapState::instance.PathConnectionLayer[_signpostTile];
             if (canKeepReachSignpost) {
                 MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::computeAIZoneLayer,
                     DAT_PathFindingState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID, 1, zone);
@@ -56,13 +56,13 @@ namespace Map {
             }
             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updateWalkLayerAndAIPathCostLayer,
                 DAT_PathFindingState::ptr)(90, 0, 0, playerID);
-            MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::initializeAttackZoneSearch, this)(param_2);
+            MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::initializeAttackZoneSearch, this)(attackID);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recomputeTargetedBuildingTilesArray, this)(
                 DAT_TroopValueState::instance.attackInfo.attacker);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recomputeAttackInfo, this)(
                 DAT_TroopValueState::instance.attackInfo.attacker,
-                (int)(DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
-                        .currentPlayerID_OR_attackedPlayerID_OR_one));
+                DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
+                    .currentPlayerID_OR_attackedPlayerID_OR_one);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::computeSiegeSpotScores, this)(
                 DAT_GameSynchronyState::instance.currentPlayerSlotID,
                 DAT_TroopValueState::instance.attackInfo.attacker);
@@ -93,7 +93,7 @@ namespace Map {
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::pruneStaleArcherPoints, this)();
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::scanForSupportPoints, this)();
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::pruneStaleSupportPoints, this)();
-            if (param_1) {
+            if (scanTentPoints) {
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::scanForSiegeTentPoints, this)();
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::pruneStaleTentPoints, this)();
             }
