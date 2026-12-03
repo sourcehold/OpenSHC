@@ -77,9 +77,9 @@ namespace Map {
                     = DAT_TroopValueState::instance.attackInfo.createTribeAmount + 1;
                 engineerTotal = engineerTotal + engineers;
             }
+            int tribeID = 1;
             DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = 0;
-            int tribeID;
-            for (tribeID = 1; tribeID < 1250; tribeID++) {
+            for (; tribeID < 1250; tribeID++) {
                 if (DAT_TribesState::instance.tribes[tribeID].tribeState
                     && DAT_TribesState::instance.tribes[tribeID].owner == owner
                     && DAT_TribesState::instance.tribes[tribeID].attackWave == param_1
