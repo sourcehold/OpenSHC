@@ -78,10 +78,8 @@ namespace Game {
             this->playerDataArray[playerID].field_0x42 = 0;
             if (this->mapAndTime.editScenarioExtraOptions != 0) {
                 this->playerDataArray[playerID].taxesSetting = this->mapAndTime.scenarioTaxesSetting;
-                int scenarioRations = this->mapAndTime.scenarioRationsSetting;
-                this->playerDataArray[playerID].rationsSetting2 = scenarioRations;
-                this->playerDataArray[playerID].rationsSetting3 = scenarioRations;
-                this->playerDataArray[playerID].rationsSetting = scenarioRations;
+                this->playerDataArray[playerID].rationsSetting = this->playerDataArray[playerID].rationsSetting3
+                    = this->playerDataArray[playerID].rationsSetting2 = this->mapAndTime.scenarioRationsSetting;
                 this->playerDataArray[playerID].currentResources[Resources::RT_GOLD] = this->mapAndTime.scenarioGold;
             }
             if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY) {
