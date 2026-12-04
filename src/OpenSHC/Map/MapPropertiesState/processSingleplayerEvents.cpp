@@ -2090,13 +2090,9 @@ namespace Map {
                                             do {
                                                 if ((*(int const*)&pSVar15[-0x1e] == 1)
                                                     && (*(int const*)pSVar15 != 0)) {
-                                                    pSVar15->value = 0;
-                                                    pSVar15->subType = 0;
-                                                    pSVar15->enabled = 0;
+                                                    *(int*)pSVar15 = 0;
                                                     pSVar15[-0x1d].value = 1;
-                                                    pSVar15[-0xffffffff0000001f].value = 0x49d;
-                                                    pSVar15[-0xffffffff0000001f].subType = 0;
-                                                    pSVar15[-0xffffffff0000001f].enabled = 0;
+                                                    *(int*)&pSVar15[-0x1f] = 0x49d;
                                                 }
                                                 iVar18 = iVar18 + 1;
                                                 pSVar15 = pSVar15 + 0x39;
