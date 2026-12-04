@@ -86,9 +86,9 @@ namespace Map {
                     break;
                 }
                 if (buildingSize != 0) {
+                    int tileIndex = 0;
                     int const buildingX = DAT_BuildingsState::instance.buildings[buildingID].x;
                     int const buildingY = DAT_BuildingsState::instance.buildings[buildingID].y;
-                    int tileIndex = 0;
                     int friendlyTroopValue = 0;
                     int enemyTroopValue = 0;
                     do {
