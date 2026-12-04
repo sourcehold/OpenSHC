@@ -1,5 +1,7 @@
 #include "../TribesState.func.hpp"
 
+#include "OpenSHC/Map/Units/Enums/TribeState.hpp"
+
 #include "OpenSHC/Globals/DAT_UnitSelectionDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 
@@ -10,12 +12,6 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00522630
         void TribesState::removeUnitFromThisTribeIfInTribe(uint unitID, int tribeID)
         {
-            /*
-              The import had this guard with an empty body; the original returns. Like
-              removeUnitFromTribe, unitID is divided and taken modulo as a signed int, and
-              the selection-bit test is a 32-bit `test` of a movsx'd field against a
-              movzx'd mask.
-             */
             if (DAT_UnitsState::instance.units[unitID].tribeID == 0
                 && ((int)this->tribes[tribeID].unitSelectionBitMasked[(int)unitID / 16]
                        & (int)DAT_UnitSelectionDefinedData::instance.BitMaskHelper[(int)unitID % 16])
@@ -27,13 +23,8 @@ namespace Map {
                 this->tribes[tribeID].size = size - 1;
             }
             if (this->tribes[tribeID].size <= 0) {
-                this->tribes[tribeID].tribeState = 3;
+                this->tribes[tribeID].tribeState = Map::Units::Enums::TS_EMPTY;
             }
-            /*
-              The word index and the bit index get a local each before the compound
-              assignment: the original divides before it multiplies the tribe ID, which
-              frees ebp to keep the tribe's base for the reads after it.
-             */
             int const wordIndex = (int)unitID / 16;
             int const bitIndex = (int)unitID % 16;
             this->tribes[tribeID].unitSelectionBitMasked[wordIndex]

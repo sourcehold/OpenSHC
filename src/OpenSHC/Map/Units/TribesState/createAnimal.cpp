@@ -5,6 +5,8 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -21,60 +23,53 @@ namespace Map {
         using AI::Tribes::AITribeType;
         using Commands::MappersEnum;
 
-        /*
-          The `short` tribe-size local stays narrow: widening it costs 0.4 points.
-
-          The herd tail returns tribeID once, at the end. With a `return tribeID` in
-          each arm, tribeID took ebx and the spawn counter was kept on the stack
-          (quick_diff 0.57). The original keeps the counter in ebx and reloads
-          tribeID from its slot for each return (quick_diff 0.93).
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x00525BA0
         dword TribesState::createAnimal(MappersEnum animalType, uint x, uint y, int tile)
         {
-            UnitType unitType = (UnitType)0;
+            UnitType unitType = Map::Units::UT_NONE;
             int animalCount = 0;
             dword tribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, this)(0, 0);
             if ((int)tribeID <= 0) {
                 return 0;
             }
-            /*
-              Three separate guards: the original gives each of them its own forward jump
-              rather than folding them into one chain.
-             */
-            if (399 < x) {
+            if (x > Map::MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return 0;
             }
-            if (399 < y) {
+            if (y > Map::MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return 0;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * Map::MC_MAP_XY_LIMIT + x] == 0) {
                 return 0;
             }
+            int const blockingTerrain = Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_BORDER
+                | Map::LogicHelpers::L_BORDER_EDGE | Map::LogicHelpers::L_ROCKY | Map::LogicHelpers::L_BUILDING
+                | Map::LogicHelpers::L_TREE | Map::LogicHelpers::L_RIVER | Map::LogicHelpers::L_CRENEL_VARIATIONUnk
+                | Map::LogicHelpers::L_FARM_FIELD_HOP | Map::LogicHelpers::L_FARM_FIELD_DAIRY
+                | Map::LogicHelpers::L_MOAT;
             int const logicTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
             if (animalType == Commands::M_MAPPER_DEER) {
-                if ((DAT_TileMapState::instance.LogicLayer[logicTile] & 0x4a5014b1U)) {
+                if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_SWORDSMEN | AI::Tribes::AITT_SPEARMEN;
                 unitType = Map::Units::UT_ANTELOPESHDEER;
                 animalCount = ((byte)SEC_RNG::instance.currentNumber2 & 3) + 9;
             } else if (animalType == Commands::M_MAPPER_LION) {
-                if ((DAT_TileMapState::instance.LogicLayer[logicTile] & 0x4a5014b1U)) {
+                if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_SWORDSMEN | AI::Tribes::AITT_PIKEMEN;
                 unitType = Map::Units::UT_LIONSHWOLF;
                 animalCount = ((byte)SEC_RNG::instance.currentNumber2 & 1) + 3;
             } else if (animalType == Commands::M_MAPPER_RABBIT) {
-                if ((DAT_TileMapState::instance.LogicLayer[logicTile] & 0x4a5014b1U)) {
+                if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_SWORDSMEN | AI::Tribes::AITT_CROSSBOWMEN;
                 unitType = Map::Units::UT_RABBIT;
                 animalCount = ((byte)SEC_RNG::instance.currentNumber2 & 7) + 14;
             } else if (animalType == Commands::M_MAPPER_CAMEL) {
-                if ((DAT_TileMapState::instance.LogicLayer[logicTile] & 0x4a5014b1U)) {
+                if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = (AITribeType)16;
@@ -87,7 +82,7 @@ namespace Map {
                     return 0;
                 }
                 if (animalType == Commands::M_MAPPER_SEAGULL) {
-                    if (!(DAT_TileMapState::instance.LogicLayer[logicTile] & 1)) {
+                    if (!(DAT_TileMapState::instance.LogicLayer[logicTile] & Map::LogicHelpers::L_SEA)) {
                         return 0;
                     }
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::createSeagull, DAT_EntityState::ptr)(

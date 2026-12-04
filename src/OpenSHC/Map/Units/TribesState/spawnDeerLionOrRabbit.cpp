@@ -14,13 +14,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        /*
-          The tribe is reached through a TribesState pointer shifted by the tribe, as in
-          trimTribeToSize: the original keeps `lea esi, [eax + ecx]` and reads every field
-          at its offset in TribesState. The sizes are compared sixteen bits wide
-          (`cmp cx, di`), so they are shorts. The reads of the spawn position, terrain
-          height, herd sizes and RNG byte are in the order that puts x and y in ebx and ebp.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x00525F20
         BOOLEnum TribesState::spawnDeerLionOrRabbit(int tribeID, int spawnInterval, UnitType unitType)
         {
@@ -80,7 +73,7 @@ namespace Map {
             if (unitType == Map::Units::UT_ANTELOPESHDEER) {
                 DAT_UnitsState::instance.units[spawnedUnitID].antelopeBasedRngValue = 2;
             }
-            DAT_UnitsState::instance.units[spawnedUnitID].disappearFadeAlphaCountdown = 0x20;
+            DAT_UnitsState::instance.units[spawnedUnitID].disappearFadeAlphaCountdown = 32;
             if (unitType == Map::Units::UT_ANTELOPESHDEER) {
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::updateAnimalHerdBehaviorState, this)(tribeID);
             }

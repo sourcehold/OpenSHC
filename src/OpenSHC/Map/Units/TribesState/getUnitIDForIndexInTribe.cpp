@@ -1,19 +1,16 @@
 #include "../TribesState.func.hpp"
 
+#include "OpenSHC/Map/Units/Enums/TribeState.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        /*
-          Two separate early returns: the original pushes ebx/esi/ebp only after the
-          tribe-state test (one `pop edi; ret` for that exit), which a combined
-          `state == 2 && index < size` guard does not give.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x00522390
         int TribesState::getUnitIDForIndexInTribe(int tribeID, int unitSelectionIndex)
         {
             int count = 0;
-            if (this->tribes[tribeID].tribeState != 2) {
+            if (this->tribes[tribeID].tribeState != Map::Units::Enums::TS_ACTIVE) {
                 return 0;
             }
             if (unitSelectionIndex >= this->tribes[tribeID].size) {

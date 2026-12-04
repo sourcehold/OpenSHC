@@ -1,6 +1,7 @@
 #include "../TribesState.func.hpp"
 
 #include "OpenSHC/Map/WildlifeState.func.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -16,22 +17,17 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        /*
-          The same shape as updateCamelTribeBehavior. The grid cell is indexed in full in
-          both reads rather than through named x / 10 and y / 10 locals, which put the
-          tribe ID and `this` in other registers.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x0052B390
         void TribesState::updateRabbitTribeBehavior(int tribeID)
         {
             int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
             int const rockyTiles = DAT_WildlifeState::instance
-                                       .grid[DAT_UnitsState::instance.units[targetUnitID].x / 10]
-                                            [DAT_UnitsState::instance.units[targetUnitID].y / 10]
+                                       .grid[DAT_UnitsState::instance.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
+                                            [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                                        .rockyTiles;
             int const marshTiles = DAT_WildlifeState::instance
-                                       .grid[DAT_UnitsState::instance.units[targetUnitID].x / 10]
-                                            [DAT_UnitsState::instance.units[targetUnitID].y / 10]
+                                       .grid[DAT_UnitsState::instance.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
+                                            [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                                        .marshTiles;
             BOOLEnum const noTunnelers = MACRO_CALL_MEMBER(
                 Map::Units::TribesState_Func::isTribeFreeOfTunnelingUnits, this)(tribeID, this->tribes[tribeID].uid);

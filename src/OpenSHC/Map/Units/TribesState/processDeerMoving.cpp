@@ -3,6 +3,7 @@
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/WildlifeState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -19,32 +20,26 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        /*
-          The same family as updateCamelTribeBehavior and updateRabbitTribeBehavior: the
-          grid cell indexed in full at each read, each branch above the dispatch returning
-          on its own, and the rally-point reads indexed inline rather than through a local.
-          The three grid reads are in the order that gives the original's load order and
-          registers (rocky tiles, lion count, marsh tiles, then the add).
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x0052AD50
         void TribesState::processDeerMoving(int tribeID)
         {
             int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
             int const marshTiles = DAT_WildlifeState::instance
-                                       .grid[DAT_UnitsState::instance.units[targetUnitID].x / 10]
-                                            [DAT_UnitsState::instance.units[targetUnitID].y / 10]
+                                       .grid[DAT_UnitsState::instance.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
+                                            [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                                        .marshTiles;
             int const rockyTiles = DAT_WildlifeState::instance
-                                       .grid[DAT_UnitsState::instance.units[targetUnitID].x / 10]
-                                            [DAT_UnitsState::instance.units[targetUnitID].y / 10]
+                                       .grid[DAT_UnitsState::instance.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
+                                            [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                                        .rockyTiles;
-            int const predatorCount = DAT_WildlifeState::instance
-                                          .grid[DAT_UnitsState::instance.units[targetUnitID].x / 10]
-                                               [DAT_UnitsState::instance.units[targetUnitID].y / 10]
-                                          .field_0x48
+            int const predatorCount
+                = DAT_WildlifeState::instance
+                      .grid[DAT_UnitsState::instance.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
+                           [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
+                      .field_0x48
                 + DAT_WildlifeState::instance
-                      .grid[DAT_UnitsState::instance.units[targetUnitID].x / 10]
-                           [DAT_UnitsState::instance.units[targetUnitID].y / 10]
+                      .grid[DAT_UnitsState::instance.units[targetUnitID].x / Map::MC_MAP_SECTOR_SIZE]
+                           [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                       .lionCount;
             short const size = this->tribes[tribeID].size;
             this->tribes[tribeID].unkIsAnimalTribe = 1;

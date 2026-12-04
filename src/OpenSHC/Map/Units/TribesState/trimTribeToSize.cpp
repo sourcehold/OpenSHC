@@ -1,5 +1,6 @@
 #include "../TribesState.func.hpp"
 
+#include "OpenSHC/Map/Units/Enums/TribeState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentTribeID.hpp"
@@ -12,17 +13,11 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00522EF0
         void TribesState::trimTribeToSize(undefined4 tribeID, int smallerSize)
         {
+            // fixme: the original ignores tribeID and trims the tribe in DAT_CurrentTribeID
             int const currentTribeID = DAT_CurrentTribeID::instance;
             int unitSelectionIndex = 0;
-            /*
-              The tribe is reached through a TribesState pointer shifted by the tribe, not a
-              `Tribe&`: the original takes `lea ebp, [eax + edi]` and reads the size as
-              `[ebp + 0x5c]`, where a reference folds the `tribes` offset into the base
-              (0.93 against 1.0 in quick_diff). The tribe is DAT_CurrentTribeID, read once;
-              the tribeID parameter is unused, as in the original.
-             */
             TribesState* const shifted = (TribesState*)((char*)this + currentTribeID * sizeof(Tribe));
-            if (this->tribes[currentTribeID].tribeState == 0) {
+            if (this->tribes[currentTribeID].tribeState == Map::Units::Enums::TS_FREE) {
                 return;
             }
             int const size = shifted->tribes[0].size;

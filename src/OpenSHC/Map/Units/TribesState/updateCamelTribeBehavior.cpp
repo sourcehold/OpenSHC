@@ -14,12 +14,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        /*
-          Every branch above the behaviour dispatch ends in its own `ret 4` in the
-          original, so each returns here. The move order and the update counter are
-          ushorts compared sixteen bits wide (`cmp ax, dx`); the timeout is an int compared
-          against the counter read as a short (`movsx eax, ax; cmp eax, ecx`).
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x0052B630
         void TribesState::updateCamelTribeBehavior(int tribeID)
         {

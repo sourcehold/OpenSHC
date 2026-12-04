@@ -12,10 +12,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        /*
-          The parameter's home is reused for the selected count that
-          getMajoritySelectedUnitType writes back, as in the original.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x00522090
         void TribesState::playAttackCommandFeedback(int tribeID)
         {

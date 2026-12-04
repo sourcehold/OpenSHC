@@ -12,13 +12,10 @@ namespace Map {
         using OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
         using OpenSHC::Map::Units::Behavior::USE_STAND_GROUND;
 
-        // maxUnitCount (uint) is compared signed (jle at 0x522CCF). The stance counter array is indexed with the
-        // tribe's unitStance without a range check (0x522D15).
         // FUNCTION: STRONGHOLDCRUSADER 0x00522CA0
         void TribesState::snapshotSelectionTribeAndComputeStance(int playerID)
         {
             this->tribeCopiedToSlot0 = 0;
-            // Three stores, not a loop: a countof loop here measured 90.9% normalized.
             int stanceCount[3];
             stanceCount[0] = 0;
             stanceCount[1] = 0;
@@ -27,7 +24,7 @@ namespace Map {
             int lastTribeID = -1;
             for (int unitID = 1; unitID < (int)DAT_UnitsState::instance.maxUnitCount; ++unitID) {
                 if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
-                    && DAT_UnitsState::instance.units[unitID].dying == 0
+                    && !DAT_UnitsState::instance.units[unitID].dying
                     && DAT_UnitsState::instance.units[unitID].ifSelectedThenPlayerID == playerID) {
                     int const tribeID = DAT_UnitsState::instance.units[unitID].tribeID;
                     if (tribeID > 0) {

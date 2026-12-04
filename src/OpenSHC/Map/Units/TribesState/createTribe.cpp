@@ -2,6 +2,7 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
+#include "OpenSHC/Map/Units/Enums/TribeState.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentTribeID.hpp"
@@ -15,18 +16,13 @@ namespace Map {
 
         using AI::Tribes::AITribeType;
 
-        /*
-          The same shape as createTribeForPlayer: the search loop (over the global
-          DAT_CurrentTribeID) clears the free slot itself and breaks out, and the claim is
-          guarded by a second `tribeID <= 0` test that the original keeps after the clear.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x00522890
         int TribesState::createTribe(int playerID, int setAsCurrentTribeID)
         {
             int tribeID = 0;
             for (DAT_CurrentTribeID::instance = 1; DAT_CurrentTribeID::instance < countof(this->tribes);
                 ++DAT_CurrentTribeID::instance) {
-                if (this->tribes[DAT_CurrentTribeID::instance].tribeState == 0) {
+                if (this->tribes[DAT_CurrentTribeID::instance].tribeState == Map::Units::Enums::TS_FREE) {
                     tribeID = DAT_CurrentTribeID::instance;
                     MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                         sizeof(Tribe), 0, &this->tribes[tribeID]);
@@ -40,7 +36,7 @@ namespace Map {
                 this->DAT_CurrentTribeID = tribeID;
             }
             this->tribes[tribeID].owner = playerID;
-            this->tribes[tribeID].tribeState = 2;
+            this->tribes[tribeID].tribeState = Map::Units::Enums::TS_ACTIVE;
             this->tribes[tribeID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
             ++DAT_GameCore::instance.uniqueGameObjectTracker;
             this->tribes[tribeID].tribeType = (AITribeType)0;

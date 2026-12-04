@@ -21,30 +21,17 @@ namespace Map {
             int tribeID, uint destinationX, uint destinationY, undefined4 matchUnitSpeeds)
         {
             int index = 0;
-            /*
-              noneCommanded is set after the size test, and the empty tribe jumps to the
-              shared `return FALSE`. The original keeps 1 in ebx (the flag, the index
-              step, the rally flag and the return value all use it) and spills the tribe
-              offset. With the flag set to TRUE in its declaration, the offset took ebx
-              and every 1 was an immediate (80.2% in quick_diff, 90.3% now). Only
-              register allocation is left: `this` and index swap edi and ebp (reg_scores
-              gives both -61, so the symbol-id tiebreak decides), and the original stores
-              the flag and spills the offset before the size test, ours around it. The
-              empty-tribe exit reads neither.
-             */
             BOOLEnum noneCommanded;
             if (this->tribes[tribeID].size <= 0) {
                 goto noneCommandedExit;
             }
             noneCommanded = TRUE;
-            // A do-while, not a for loop: `for (; index < size;)` reads the size with a separate
-            // movzx and test where the original compares the field in memory (84.0% normalized).
             do {
                 int const unitID
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
                 ++index;
                 if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_NORMAL
-                    || DAT_UnitsState::instance.units[unitID].dying != 0) {
+                    || DAT_UnitsState::instance.units[unitID].dying) {
                     continue;
                 }
                 short const goToRallyPoint = DAT_UnitsState::instance.units[unitID].goToRallyPoint;

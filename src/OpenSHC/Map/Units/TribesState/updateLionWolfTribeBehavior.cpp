@@ -15,11 +15,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        /*
-          The same shape as updateCamelTribeBehavior: every branch above the behaviour
-          dispatch ends in its own `ret 4` in the original, and the countdown, move order
-          and update counter are ushorts compared sixteen bits wide.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x0052B110
         void TribesState::updateLionWolfTribeBehavior(int tribeID)
         {

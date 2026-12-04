@@ -1,6 +1,7 @@
 #include "../TribesState.func.hpp"
 
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/Units/Enums/TribeState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentTribeID.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -10,13 +11,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        /*
-          Both searches break out of their loop and test the slot ID again afterwards; the
-          original jump-threads that test into each loop's exhausted exit but keeps it on
-          the found path. The solitary search runs on DAT_CurrentTribeID itself and takes
-          the ID only when it finds a slot, as createTribe does; counting a local down
-          beside the global stores the global from a copy of the register.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x00522720
         int TribesState::getAvailableTribeID(int playerID)
         {
@@ -25,7 +19,7 @@ namespace Map {
                 tribeID = 0;
                 for (DAT_CurrentTribeID::instance = countof(this->tribes) - 1; DAT_CurrentTribeID::instance > 0;
                     --DAT_CurrentTribeID::instance) {
-                    if (this->tribes[DAT_CurrentTribeID::instance].tribeState == 0
+                    if (this->tribes[DAT_CurrentTribeID::instance].tribeState == Map::Units::Enums::TS_FREE
                         && this->tribes[DAT_CurrentTribeID::instance].time == 0) {
                         tribeID = DAT_CurrentTribeID::instance;
                         break;
@@ -39,7 +33,7 @@ namespace Map {
             }
             for (tribeID = countof(this->tribes) - playerID, DAT_CurrentTribeID::instance = tribeID; tribeID > 0;
                 tribeID -= 8, DAT_CurrentTribeID::instance = tribeID) {
-                if (this->tribes[DAT_CurrentTribeID::instance].tribeState == 0
+                if (this->tribes[DAT_CurrentTribeID::instance].tribeState == Map::Units::Enums::TS_FREE
                     && this->tribes[DAT_CurrentTribeID::instance].time == 0) {
                     break;
                 }
@@ -47,11 +41,6 @@ namespace Map {
             if (tribeID <= 0) {
                 return 0;
             }
-            /*
-              The 400 is added to the full tick count and only then truncated
-              (`mov edx, [..]`, `add edx, 0x190`, `mov word ptr [..], dx`), not to a value
-              already cut down to a short.
-             */
             this->tribes[tribeID].time = (short)(DAT_GameCore::instance.mapTimeInTicks + 400);
             return tribeID;
         }

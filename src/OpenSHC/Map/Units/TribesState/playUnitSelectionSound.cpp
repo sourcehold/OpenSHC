@@ -12,26 +12,12 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        /*
-          Arms from the byte table at 0x521a60 (indexed by unitType - 0x1b) and the jump
-          table at 0x521a48: swordsman 0x521819, knight 0x5218aa, engineer 0x521a11,
-          catapult / tower / battering ram 0x521983, horse archer 0x521915, and every other
-          type the bare return at 0x521876. The import had the knight's arm on the ladderman,
-          the knight sharing the swordsman's arm, the miner on the engineer's arm and the
-          mangonel in place of the catapult.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x005217E0
         void TribesState::playUnitSelectionSound(int tribeID)
         {
             int const unitID
                 = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
             {
-                /*
-                  The selected count is address-taken, and MSVC does not tail-call while an
-                  address-taken local is in scope. The siege and engineer arms end in tail
-                  calls in the original, so they sit past the end of this block and the
-                  switch reaches them through a goto.
-                 */
                 int selectedCount;
                 switch (MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getMajoritySelectedUnitType, this)(
                     tribeID, &selectedCount)) {

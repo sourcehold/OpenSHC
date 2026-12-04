@@ -2,6 +2,7 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
+#include "OpenSHC/Map/Units/Enums/TribeState.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -13,18 +14,12 @@ namespace Map {
 
         using AI::Tribes::AITribeType;
 
-        /*
-          The search loop does the clear itself and breaks out, and the claim is guarded by
-          a second `tribeID <= 0` test after it: the original jump-threads that test into
-          the loop's exhausted exit (its own `return 0`) and into the entry test, but keeps
-          it after the clear, where the loop variable has gone through the call.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x005227E0
         int TribesState::createTribeForPlayer(int playerID)
         {
             int tribeID;
             for (tribeID = countof(this->tribes) - playerID; tribeID > 0; tribeID -= 8) {
-                if (this->tribes[tribeID].tribeState == 0) {
+                if (this->tribes[tribeID].tribeState == Map::Units::Enums::TS_FREE) {
                     MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                         sizeof(Tribe), 0, &this->tribes[tribeID]);
                     break;
@@ -34,7 +29,7 @@ namespace Map {
                 return 0;
             }
             this->tribes[tribeID].owner = playerID;
-            this->tribes[tribeID].tribeState = 2;
+            this->tribes[tribeID].tribeState = Map::Units::Enums::TS_ACTIVE;
             this->tribes[tribeID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
             ++DAT_GameCore::instance.uniqueGameObjectTracker;
             this->tribes[tribeID].tribeType = (AITribeType)0;
