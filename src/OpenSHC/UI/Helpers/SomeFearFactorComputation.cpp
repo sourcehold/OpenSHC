@@ -36,5 +36,5 @@ namespace UI {
         return 17;
     }
 
-}
-}
+} // namespace UI
+} // namespace OpenSHC
