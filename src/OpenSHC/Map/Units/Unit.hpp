@@ -305,7 +305,7 @@ namespace Map {
             bool field_0x40d; // 0x0000040D length: 1
             bool field_0x40e; // 0x0000040E length: 1
             char attackFacingDirection; // 0x0000040F length: 1
-            byte field_0x410; // 0x00000410 length: 1
+            char field_0x410; // 0x00000410 length: 1
             byte lordDeathProcessedStatus; // 0x00000411 length: 1
             byte ownerOfAssassinScaledObject; // 0x00000412 length: 1
             byte field_0x413; // 0x00000413 length: 1
