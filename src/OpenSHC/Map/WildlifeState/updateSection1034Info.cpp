@@ -16,7 +16,9 @@ namespace Map {
         if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
             return;
         }
-        for (int pass = 0; pass < 20; pass++) {
+        // the volatile read keeps the pass counter counting up in its stack slot; a plain `pass++` lets MSVC
+        // reverse the unused counter into a count-down loop, which the original does not do
+        for (int pass = 0; pass < 20; pass = *(int volatile*)&pass + 1) {
             for (int y = 0; y < 40; y++) {
                 for (int x = 0; x < 40; x++) {
                     this->grid[x][y].unknownNonZero01 = 0;
