@@ -46,8 +46,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[originBuildingID].someY
                     = DAT_BuildingsState::instance.buildings[originBuildingID].y - 1;
             }
-            DAT_BuildingsState::instance.buildings[originBuildingID].tunnelerCounter
-                = DAT_BuildingsState::instance.buildings[originBuildingID].tunnelerCounter + 1;
+            ++DAT_BuildingsState::instance.buildings[originBuildingID].tunnelerCounter;
             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::algTunnelerFindTarget,
                 DAT_PathFindingState::ptr)(DAT_BuildingsState::instance.buildings[originBuildingID].owner, targetPlayer,
                 _distance, DAT_BuildingsState::instance.buildings[originBuildingID].someX,

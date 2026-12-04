@@ -24,7 +24,7 @@ namespace Map {
             BOOLEnum hasMatch = FALSE;
             int const currentPlayerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
             for (DAT_CurrentUnitSlotID::instance = unitID; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                DAT_CurrentUnitSlotID::instance = DAT_CurrentUnitSlotID::instance + 1) {
+                ++DAT_CurrentUnitSlotID::instance) {
                 if (this->units[DAT_CurrentUnitSlotID::instance].logicalState == ULS_NORMAL
                     && !this->units[DAT_CurrentUnitSlotID::instance].dying
                     && this->units[DAT_CurrentUnitSlotID::instance].owner == currentPlayerSlotID

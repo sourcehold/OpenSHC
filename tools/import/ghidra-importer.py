@@ -189,6 +189,8 @@ def is_symbol_addr_in_useful_range(addr, include_code = True):
     return True
   if addr >= 0x005a6f00 and addr < 0x005b6004:
     return False
+  if addr == 0x00B941C0:
+    return True # +Infinity double
   if addr >= 0x00b93208 and addr < 0x00b94220:
     return False
   if addr >= 0x00b94228 and addr < 0x00b95780:

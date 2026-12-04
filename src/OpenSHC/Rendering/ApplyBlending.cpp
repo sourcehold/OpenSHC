@@ -3,7 +3,6 @@
 #include "OpenSHC/UI/Rendering.func.hpp"
 #include "OpenSHC/Rendering/ColorMode.hpp"
 
-#include "OpenSHC/Globals/DAT_00ed3154.hpp"
 #include "OpenSHC/Globals/DAT_BlendFilterArrays.hpp"
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GMImageOffsets.hpp"
@@ -13,6 +12,7 @@
 #include "OpenSHC/Globals/DAT_RenderMap_YOffset.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
+#include "OpenSHC/Globals/INT_00ed3154.hpp"
 
 namespace OpenSHC {
 
@@ -39,7 +39,7 @@ void Rendering::ApplyBlending(int blendLevel)
     if (!DAT_TextureRenderCoreObject::instance.isZoom2) {
         offsets = DAT_BlendingDefinedData::instance.field_0x27fc;
         int const drawY
-            = DAT_RenderMap_DrawSomeY::instance + (DAT_00ed3154::instance - DAT_RenderMap_YOffset::instance);
+            = DAT_RenderMap_DrawSomeY::instance + (INT_00ed3154::instance - DAT_RenderMap_YOffset::instance);
         if (drawY < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start
             || drawY >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end) {
             return;
@@ -195,7 +195,7 @@ void Rendering::ApplyBlending(int blendLevel)
 
     offsets = DAT_BlendingDefinedData::instance.field_0x2dfc;
     int* evenRowOffsets = DAT_BlendingDefinedData::instance.field_0x2bfc;
-    int const drawY = DAT_RenderMap_DrawSomeY::instance + (DAT_00ed3154::instance - DAT_RenderMap_YOffset::instance);
+    int const drawY = DAT_RenderMap_DrawSomeY::instance + (INT_00ed3154::instance - DAT_RenderMap_YOffset::instance);
     if (drawY < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start
         || drawY >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end) {
         return;

@@ -52,7 +52,7 @@ namespace Map {
                         OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
                         DAT_DirectionAlgorithmState::ptr)(
                         unitXPosition, unitYPosition, this->units[_candidateUnitID].x, this->units[_candidateUnitID].y);
-                    _score = _score - (_distance / 4);
+                    _score -= (_distance / 4);
                 }
                 if (_score > _bestScore) {
                     _bestScore = _score;
