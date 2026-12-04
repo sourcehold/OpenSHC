@@ -17,25 +17,19 @@ namespace Map {
             if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_SOUTH) {
                 x = 7 - x;
                 y = 7 - y;
-            } else {
-                if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_EAST) {
-                    x = 7 - x;
-                    goto rotate;
-                }
-                if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_WEST) {
-                    y = 7 - y;
-                    goto rotate;
-                }
-                if (DAT_TileMapState::instance.mapOrientation != Map::Enums::MO_NORTH) {
-                rotate:
-                    x <<= 4;
-                    y *= 2;
-                    goto lookup;
-                }
+            } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_EAST) {
+                x = 7 - x;
+            } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_WEST) {
+                y = 7 - y;
             }
-            x <<= 1;
-            y <<= 4;
-        lookup:
+            if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_SOUTH
+                || DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_NORTH) {
+                x <<= 1;
+                y <<= 4;
+            } else {
+                x <<= 4;
+                y *= 2;
+            }
             this->entityArray[entityID].x1 = DAT_EntityDefinedData::instance.EntitySubTileDrawOffsets[y + x].x;
             this->entityArray[entityID].y1 = DAT_EntityDefinedData::instance.EntitySubTileDrawOffsets[y + x + 1].x;
         }
