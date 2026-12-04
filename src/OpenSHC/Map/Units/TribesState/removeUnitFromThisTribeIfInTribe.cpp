@@ -1,0 +1,44 @@
+#include "../TribesState.func.hpp"
+
+#include "OpenSHC/Map/Enums/TribeState.hpp"
+
+#include "OpenSHC/Globals/DAT_UnitSelectionDefinedData.hpp"
+#include "OpenSHC/Globals/DAT_UnitsState.hpp"
+
+namespace OpenSHC {
+namespace Map {
+    namespace Units {
+
+        // FUNCTION: STRONGHOLDCRUSADER 0x00522630
+        void TribesState::removeUnitFromThisTribeIfInTribe(uint unitID, int tribeID)
+        {
+            if (DAT_UnitsState::instance.units[unitID].tribeID == 0
+                && (this->tribes[tribeID].unitSelectionBitMasked[(int)unitID / 16]
+                       & DAT_UnitSelectionDefinedData::instance.BitMaskHelper[(int)unitID % 16])
+                    == 0) {
+                return;
+            }
+            short const size = this->tribes[tribeID].size;
+            if (size > 0) {
+                this->tribes[tribeID].size = size - 1;
+            }
+            if (this->tribes[tribeID].size <= 0) {
+                this->tribes[tribeID].tribeState = Map::Enums::TS_DISBANDED;
+            }
+            int const wordIndex = (int)unitID / 16;
+            int const bitIndex = (int)unitID % 16;
+            this->tribes[tribeID].unitSelectionBitMasked[wordIndex]
+                &= DAT_UnitSelectionDefinedData::instance.BitMaskHelper2[bitIndex];
+            if (DAT_UnitsState::instance.units[unitID].tribeID == tribeID) {
+                DAT_UnitsState::instance.units[unitID].selectionTargetUnitID = 0;
+                DAT_UnitsState::instance.units[unitID].tribeID = 0;
+                DAT_UnitsState::instance.units[unitID].idInTribe = 0;
+            }
+            if (this->tribes[tribeID].selectionTargetUnitID == unitID) {
+                this->tribes[tribeID].selectionTargetUnitID = -1;
+            }
+        }
+
+    }
+}
+}

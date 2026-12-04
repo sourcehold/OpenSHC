@@ -46387,7 +46387,7 @@ SHC_3BB0A8C1_0x00521210 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00521240 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00521280 | 0.0% | Pending
+SHC_3BB0A8C1_0x00521280 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00521500 | 0.0% | Pending
 
@@ -46395,7 +46395,7 @@ SHC_3BB0A8C1_0x00521690 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00521720 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005217E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005217E0 | 92.4% | Register allocation differs
 
 SHC_3BB0A8C1_0x00521A48 | 0.0% | Pending
 
@@ -46505,7 +46505,7 @@ SHC_3BB0A8C1_0x00521A8E | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00521A8F | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00521A90 | 0.0% | Pending
+SHC_3BB0A8C1_0x00521A90 | 94.4% | Register allocation differs
 
 SHC_3BB0A8C1_0x00521E50 | 0.0% | Pending
 
@@ -46635,7 +46635,7 @@ SHC_3BB0A8C1_0x00521EA6 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00521EB0 | 82.4% | pop esi scheduling
 
-SHC_3BB0A8C1_0x00521EF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00521EF0 | 100.0% | Reimplemented (counted: only the playSpeechSFX tail-jump target differs; it goes through main's trampoline)
 
 SHC_3BB0A8C1_0x00522030 | 0.0% | Pending
 
@@ -46763,7 +46763,7 @@ SHC_3BB0A8C1_0x00522082 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00522083 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00522090 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522090 | 98.0% | Register allocation differs
 
 SHC_3BB0A8C1_0x00522110 | 100.0% | Reimplemented
 
@@ -46781,7 +46781,7 @@ SHC_3BB0A8C1_0x005222B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00522360 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522390 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522390 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522410 | 0.0% | Pending
 
@@ -46791,15 +46791,15 @@ SHC_3BB0A8C1_0x00522520 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522550 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522590 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522590 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522630 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522630 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522720 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522720 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005227E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005227E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522890 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522890 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522950 | 100.0% | Reimplemented
 
@@ -46815,11 +46815,11 @@ SHC_3BB0A8C1_0x00522C20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522C50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522CA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522DD0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522EF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522EF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522F70 | 100.0% | Reimplemented
 
@@ -46871,7 +46871,7 @@ SHC_3BB0A8C1_0x00523E30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00523EB0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00523EF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00523EF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00523F70 | 100.0% | Reimplemented
 
@@ -46945,13 +46945,13 @@ SHC_3BB0A8C1_0x00525870 | 97.1% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00525970 | 97.1% | Reimplemented, asm differs
 
-SHC_3BB0A8C1_0x00525A70 | 0.0% | Pending
+SHC_3BB0A8C1_0x00525A70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00525B70 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00525BA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00525BA0 | 96.5% | Register allocation differs
 
-SHC_3BB0A8C1_0x00525F20 | 0.0% | Pending
+SHC_3BB0A8C1_0x00525F20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005260B0 | 100.0% | Reimplemented
 
@@ -46967,7 +46967,7 @@ SHC_3BB0A8C1_0x005266F0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00526D50 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00526F00 | 0.0% | Pending
+SHC_3BB0A8C1_0x00526F00 | 90.3% | Register allocation differs
 
 SHC_3BB0A8C1_0x005270F0 | 0.0% | Pending
 
@@ -48877,7 +48877,7 @@ SHC_3BB0A8C1_0x0052A638 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052A640 | 98.4% | Reimplemented, one instruction off: MSVC anchors the strength-reduced loop pointer on XYPair::x where the original anchors on ::y, so the loop sentinel immediate differs
 
-SHC_3BB0A8C1_0x0052A700 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052A700 | 100.0% | Reimplemented (counted: only the loop-end symbol differs)
 
 SHC_3BB0A8C1_0x0052A7D0 | 0.0% | Pending
 
@@ -49141,13 +49141,13 @@ SHC_3BB0A8C1_0x0052AD41 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052AD42 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052AD50 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052AD50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052B110 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052B110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052B390 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052B390 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052B630 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052B630 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052B860 | 0.0% | Pending
 
