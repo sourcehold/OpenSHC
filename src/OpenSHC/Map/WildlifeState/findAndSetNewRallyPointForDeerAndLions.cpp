@@ -19,6 +19,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052CAB0
     void WildlifeState::findAndSetNewRallyPointForDeerAndLions(int tribeID, int always2or3or5, int always0or1)
     {
+        // one pair of cell coordinates serves both the flood fill and the walk, as in the original: its stack
+        // slots are shared that way
+        int cellY;
+        int cellX;
         int x = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID].x / 10;
         int y = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID].y / 10;
         this->casDisRelated = always2or3or5;
@@ -35,9 +39,9 @@ namespace Map {
         int const areaID = this->grid[x][y].separateAreaID;
         this->grid[x][y].casDisRelated2 = always2or3or5;
         while (this->candidateIndex != this->candidateIndex2) {
-            int const candidateX = this->DAT_X10_Array_Section1034[this->candidateIndex];
-            int const candidateY = this->DAT_Y10_Array_Section1034[this->candidateIndex];
-            this->casDisRelated = this->grid[candidateX][candidateY].casDisRelated2;
+            cellX = this->DAT_X10_Array_Section1034[this->candidateIndex];
+            cellY = this->DAT_Y10_Array_Section1034[this->candidateIndex];
+            this->casDisRelated = this->grid[cellX][cellY].casDisRelated2;
             if (this->casDisRelated <= 1) {
                 break;
             }
@@ -45,10 +49,10 @@ namespace Map {
             for (int direction = 0; direction < 8; direction++) {
                 uint const neighbourX
                     = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset
-                    + candidateX;
+                    + cellX;
                 uint const neighbourY
                     = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset
-                    + candidateY;
+                    + cellY;
                 if (neighbourX > 39 || neighbourY > 39 || this->grid[neighbourX][neighbourY].firstMember <= 0
                     || areaID != this->grid[neighbourX][neighbourY].separateAreaID) {
                     continue;
@@ -90,14 +94,14 @@ namespace Map {
                 this->candidateIndex = 0;
             }
         }
-        int walkY = y;
-        int walkX = x;
-        int threshold = always2or3or5;
+        cellY = y;
+        cellX = x;
         uint const rng = (byte)SEC_RNG::instance.currentNumber2;
+        int threshold = always2or3or5;
         DAT_TribesState::instance.tribes[tribeID].currentRallyPointIndex = 0;
         DAT_TribesState::instance.tribes[tribeID].rallyPointCount = 0;
-        this->grid[walkX][walkY].field_0x3c = 1;
-        this->grid[walkX][walkY].casDisRelated2 = 0;
+        this->grid[cellX][cellY].field_0x3c = 1;
+        this->grid[cellX][cellY].casDisRelated2 = 0;
         while (true) {
             int bestDirection = -1;
             for (int k = 0; k < 8; k++) {
@@ -107,10 +111,10 @@ namespace Map {
                 }
                 uint const neighbourX
                     = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset
-                    + walkX;
+                    + cellX;
                 uint const neighbourY
                     = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset
-                    + walkY;
+                    + cellY;
                 if (neighbourX <= 39 && neighbourY <= 39 && this->grid[neighbourX][neighbourY].firstMember > 0
                     && this->grid[neighbourX][neighbourY].casDisRelated2 != 0
                     && this->grid[neighbourX][neighbourY].casDisRelated2 < threshold) {
@@ -123,13 +127,13 @@ namespace Map {
             if (bestDirection <= -1) {
                 return;
             }
-            walkX = walkX
+            cellX = cellX
                 + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
-            walkY = walkY
+            cellY = cellY
                 + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
-            this->grid[walkX][walkY].field_0x3c = 1;
-            uint const tileX = walkX * 10 + 5;
-            uint const tileY = walkY * 10 + 5;
+            this->grid[cellX][cellY].field_0x3c = 1;
+            uint const tileX = cellX * 10 + 5;
+            uint const tileY = cellY * 10 + 5;
             if (tileX <= 399 && tileY <= 399
                 && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * 400 + tileX] != '\0') {
                 MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::pathFindingDeerAndLionsUnk,
