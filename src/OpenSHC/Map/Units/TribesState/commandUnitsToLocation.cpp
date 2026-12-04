@@ -21,11 +21,11 @@ namespace Map {
             int tribeID, uint destinationX, uint destinationY, undefined4 matchUnitSpeeds)
         {
             int index = 0;
-            do {
-                if (this->tribes[tribeID].size <= 0) {
-                    break;
-                }
-                BOOLEnum noneCommanded = TRUE;
+            BOOLEnum noneCommanded;
+            if (this->tribes[tribeID].size <= 0) {
+                noneCommanded = TRUE;
+            } else {
+                noneCommanded = TRUE;
                 do {
                     int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                         tribeID, index);
@@ -86,17 +86,16 @@ namespace Map {
                     DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 0;
                     noneCommanded = FALSE;
                 } while (index < this->tribes[tribeID].size);
-                if (noneCommanded) {
-                    break;
-                }
-                if ((char)matchUnitSpeeds != 0) {
-                    DAT_TribesState::instance.tribes[tribeID].freeUnitSpeeds = 0;
-                }
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(
-                    tribeID, destinationX, destinationY, 0, 0, Map::Units::Instructions::UMSE_0);
-                return TRUE;
-            } while (0);
-            return FALSE;
+            }
+            if (noneCommanded) {
+                return FALSE;
+            }
+            if ((char)matchUnitSpeeds != 0) {
+                DAT_TribesState::instance.tribes[tribeID].freeUnitSpeeds = 0;
+            }
+            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(
+                tribeID, destinationX, destinationY, 0, 0, Map::Units::Instructions::UMSE_0);
+            return TRUE;
         }
 
     }
