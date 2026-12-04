@@ -61,8 +61,11 @@ namespace Map {
                             || DAT_TileMapState::instance.UnitLayer[_inner] != 0
                             || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
                                 != DAT_TroopValueState::instance.attackInfo.startCon
-                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)
-                            || (_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
+                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)) {
+                            _flatTileCount += 1;
+                            break;
+                        }
+                        if ((_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
                             _flatTileCount += 1;
                             break;
                         }
@@ -73,8 +76,11 @@ namespace Map {
                             || DAT_TileMapState::instance.UnitLayer[_inner] != 0
                             || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
                                 != DAT_TroopValueState::instance.attackInfo.startCon
-                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)
-                            || (_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
+                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)) {
+                            _flatTileCount += 2;
+                            break;
+                        }
+                        if ((_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
                             _flatTileCount += 2;
                             break;
                         }
@@ -85,8 +91,11 @@ namespace Map {
                             || DAT_TileMapState::instance.UnitLayer[_inner] != 0
                             || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
                                 != DAT_TroopValueState::instance.attackInfo.startCon
-                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)
-                            || (_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
+                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)) {
+                            _flatTileCount += 3;
+                            break;
+                        }
+                        if ((_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
                             _flatTileCount += 3;
                             break;
                         }
