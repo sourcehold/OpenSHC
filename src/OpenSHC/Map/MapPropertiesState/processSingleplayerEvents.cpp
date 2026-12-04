@@ -124,7 +124,7 @@ namespace Map {
         int iVar22;
         uint y1;
         UnitTypeInt _unitType;
-        bool bVar23;
+        int bVar23;
         char* pcVar25;
         int local_a0;
         int _eventIndex;
@@ -298,13 +298,12 @@ namespace Map {
                         if ((((DAT_GameState::instance.mapAndTime.month == this->SEC_StartingMonth)
                                  && (DAT_GameState::instance.mapAndTime.year == this->SEC_StartingYear + 1))
                                 && (DAT_GameState::instance.gameTicksLoadBalancer == 1))
-                            && ((
-                                !DAT_GameState::instance.mapAndTime.week && (bVar23 = false, 0 < this->eventsCount)))) {
+                            && ((!DAT_GameState::instance.mapAndTime.week && (bVar23 = 0, 0 < this->eventsCount)))) {
                             _pConditionIsMet = &this->scenarioEvents[0].data.scenario.ScenarioEventType;
                             iVar18 = this->eventsCount;
                             do {
                                 if ((_pConditionIsMet[-3] == 3) && (*_pConditionIsMet == 0x1e)) {
-                                    bVar23 = true;
+                                    bVar23 = 1;
                                 }
                                 _pConditionIsMet = _pConditionIsMet + 0x39;
                                 iVar18 = iVar18 + -1;
