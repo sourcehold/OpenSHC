@@ -142,9 +142,9 @@ namespace Map {
             {
                 int unit = DAT_TileMapState::instance.UnitLayer[tile];
                 if (entityType != Map::Entities::ET_ARROW_AND_DEFAULT || this->entityArray[entityID].rng_2 != 2) {
-                    if (entityType == Map::Entities::ET_COW_POISON_CLOUD || entityType == Map::Entities::ET_TREBUCHET
-                        || entityType == Map::Entities::ET_CATAPULT || entityType == Map::Entities::ET_MANGONEL
-                        || this->entityArray[entityID].velocityUnk > 80) {
+                    if (this->entityArray[entityID].entityType == Map::Entities::ET_COW_POISON_CLOUD
+                        || entityType == Map::Entities::ET_TREBUCHET || entityType == Map::Entities::ET_CATAPULT
+                        || entityType == Map::Entities::ET_MANGONEL || this->entityArray[entityID].velocityUnk > 80) {
                         for (; unit != 0; unit = DAT_UnitsState::instance.units[unit].nextUnitOnTheSameTile) {
                             if (this->entityArray[entityID].logicalState == 2
                                 && MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::processEntityDamageToUnit,
