@@ -24,8 +24,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052CFE0
     BOOLEnum WildlifeState::buildRallyPointPathForTribe(int param_1, int param_2)
     {
-        int y = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[param_1].selectionTargetUnitID].y / 10;
         int x = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[param_1].selectionTargetUnitID].x / 10;
+        int y = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[param_1].selectionTargetUnitID].y / 10;
         this->casDisRelated = param_2;
         this->candidateIndex = 0;
         this->candidateIndex2 = 1;
@@ -70,11 +70,13 @@ namespace Map {
                 this->candidateIndex = 0;
             }
         }
+        int walkY = y;
+        int walkX = x;
         uint const rng = (byte)SEC_RNG::instance.currentNumber2;
         DAT_TribesState::instance.tribes[param_1].currentRallyPointIndex = 0;
         DAT_TribesState::instance.tribes[param_1].rallyPointCount = 0;
-        this->grid[x][y].field_0x3c = 1;
-        this->grid[x][y].casDisRelated2 = 0;
+        this->grid[walkX][walkY].field_0x3c = 1;
+        this->grid[walkX][walkY].casDisRelated2 = 0;
         while (true) {
             int bestDirection = -1;
             for (int k = 0; k < 8; k++) {
@@ -83,9 +85,11 @@ namespace Map {
                     direction = direction - 8;
                 }
                 uint const neighbourX
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
+                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset
+                    + walkX;
                 uint const neighbourY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
+                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset
+                    + walkY;
                 if (neighbourX <= 39 && neighbourY <= 39 && this->grid[neighbourX][neighbourY].firstMember > 0
                     && this->grid[neighbourX][neighbourY].casDisRelated2 != 0
                     && this->grid[neighbourX][neighbourY].casDisRelated2 > param_2) {
@@ -98,17 +102,21 @@ namespace Map {
             if (bestDirection <= -1) {
                 return TRUE;
             }
-            x = x + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
-            y = y + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
-            this->grid[x][y].field_0x3c = 1;
-            uint const tileX = x * 10 + 5;
-            uint const tileY = y * 10 + 5;
+            walkX = walkX
+                + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
+            walkY = walkY
+                + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
+            this->grid[walkX][walkY].field_0x3c = 1;
+            uint const tileY = walkY * 10 + 5;
+            uint const tileX = walkX * 10 + 5;
             if (tileX <= 399 && tileY <= 399
                 && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * 400 + tileX] != '\0') {
                 DAT_TribesState::instance.tribes[param_1]
-                    .rallyPointArray[DAT_TribesState::instance.tribes[param_1].rallyPointCount][0] = (short)x * 10 + 5;
+                    .rallyPointArray[DAT_TribesState::instance.tribes[param_1].rallyPointCount][0]
+                    = (short)walkX * 10 + 5;
                 DAT_TribesState::instance.tribes[param_1]
-                    .rallyPointArray[DAT_TribesState::instance.tribes[param_1].rallyPointCount][1] = (short)y * 10 + 5;
+                    .rallyPointArray[DAT_TribesState::instance.tribes[param_1].rallyPointCount][1]
+                    = (short)walkY * 10 + 5;
                 DAT_TribesState::instance.tribes[param_1].rallyPointCount
                     = DAT_TribesState::instance.tribes[param_1].rallyPointCount + 1;
             }
