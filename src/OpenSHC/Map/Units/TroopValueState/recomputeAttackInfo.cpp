@@ -168,17 +168,17 @@ namespace Map {
                               path cost is zero
                              */
                             if (DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]
-                                == '\0') {
+                                <= 0) {
                                 continue;
                             }
                             if ((short)DAT_TileMapState::instance.PathConnectionLayer[_tile] == _startCon
                                 && DAT_UnitsState::instance.units[(short)_unitID].isStalked == 0
                                 && DAT_UnitsState::instance.units[(short)_unitID].isSelectable_OR_matchTime != 0) {
+                                DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                 DAT_TileMapState::instance.DAT_SomeY
                                     = (int)DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
                                 DAT_TroopValueState::instance.attackInfo.people1
                                     = DAT_TroopValueState::instance.attackInfo.people1 + 1;
-                                DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                 MACRO_ASM_FILL_CARDINAL_PATH_CONNECTIONS();
                                 _directionStep = 0;
                                 do {
@@ -255,16 +255,16 @@ namespace Map {
                         || (DAT_BuildingsState::instance.buildings[(short)_buildingID].owner != attackedPlayerID)) {
                         if (!(_logic & 0x300) || (_logic & 2)) {
                             if ((_logic & 0x40000000)
-                                && DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]
-                                    != '\0') {
+                                && 0 < DAT_TileMapState::instance
+                                        .SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]) {
                                 _tileDefaultHeight = DAT_TileMapState::instance.DefaultHeightLayer[_tile];
                                 _pValueCount = &DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moat1;
                                 *_pValueCount = (int)((undefined*)(*_pValueCount + 1));
                                 _pPathConnectionBase = (undefined*)(DAT_TileMapState::instance.ptr_SpecialAreasArray);
                                 _pSpecialAreasBase = (undefined*)(DAT_TileMapState::instance.ptr_PathConnectionLayer);
+                                DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                 DAT_TileMapState::instance.DAT_SomeY
                                     = (int)DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
-                                DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                 MACRO_ASM_FILL_CARDINAL_PATH_CONNECTIONS();
                                 _directionStep = 0;
                                 do {
@@ -331,15 +331,15 @@ namespace Map {
                                     _directionStep += 2;
                                 } while (_directionStep < 8);
                             }
-                        } else if (DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]
-                                != '\0'
+                        } else if (0
+                                < DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]
                             && (DAT_TileMapState::instance.WallOwnerLayer[_tile] & 7) + 1 == attackedPlayerID
                             && (_totalHeight = (uint)DAT_TileMapState::instance.DefaultHeightLayer[_tile],
                                 0x14 < (int)(DAT_TileMapState::instance.HeightLayer[_tile] - _totalHeight))
                             && !_buildingID) {
+                            DAT_TileMapState::instance.DAT_SomeTile = _tile;
                             DAT_TileMapState::instance.DAT_SomeY
                                 = (int)DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
-                            DAT_TileMapState::instance.DAT_SomeTile = _tile;
                             MACRO_ASM_FILL_CARDINAL_PATH_CONNECTIONS();
                             MACRO_ASM_FILL_DIAGONAL_PATH_CONNECTIONS();
                             for (_direction = 0; _direction < 8; _direction += 2) {
@@ -576,19 +576,19 @@ namespace Map {
                             = (int)(short)DAT_BuildingsState::instance.buildings[(short)_buildingID].buildingType;
                         _totalHeight = (uint)DAT_TileMapState::instance.DefaultHeightLayer[_tile];
                         if (DAT_BuildingDefinedData::instance.IsGateOrTowerArray[_buildingTypeInt]) {
-                            if (DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]
-                                != '\0') {
+                            if (0
+                                < DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]) {
                                 _pValueCount = &DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].gate1;
                                 *_pValueCount = (int)((undefined*)(*_pValueCount + 1));
                                 _pPathConnectionBase = (undefined*)(DAT_TileMapState::instance.ptr_SpecialAreasArray);
                                 _pSpecialAreasBase = (undefined*)(DAT_TileMapState::instance.ptr_PathConnectionLayer);
                                 DAT_TileMapState::instance.DAT_SomeY
                                     = (int)DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
+                                DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                 DAT_TileMapState::instance.DAT_SomeX = _tile
                                     - DAT_ViewportRenderState::instance
                                           .translationMatrix[DAT_TileMapState::instance.DAT_SomeY]
                                           .addXgetTile;
-                                DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                 MACRO_ASM_FILL_CARDINAL_PATH_CONNECTIONS();
                                 _directionStep = 0;
                                 // The decompiler encoded this scan as a label plus a fragment after the tile
@@ -655,6 +655,7 @@ namespace Map {
                         } else {
                             if (DAT_BuildingDefinedData::instance.BuildingTypeHasHealth[_buildingTypeInt] != 0) {
                                 if (!(DAT_TileMapState::instance.LogicLayer[_tile] & 0xf000000U)) {
+                                    DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                     DAT_TileMapState::instance.DAT_SomeY
                                         = (int)
                                               DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
@@ -665,7 +666,6 @@ namespace Map {
                                         = (undefined*)(DAT_TileMapState::instance.ptr_SpecialAreasArray);
                                     _pSpecialAreasBase
                                         = (undefined*)(DAT_TileMapState::instance.ptr_PathConnectionLayer);
-                                    DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                     MACRO_ASM_FILL_CARDINAL_PATH_CONNECTIONS();
                                     _directionStep = 0;
                                     do {
@@ -715,9 +715,8 @@ namespace Map {
                             } else {
                                 if ((_logic & 0x10000000)) {
                                     _area = DAT_TileMapState::instance.PathConnectionLayer[_tile];
-                                    if (DAT_TileMapState::instance
-                                            .SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]
-                                        != '\0') {
+                                    if (0 < DAT_TileMapState::instance
+                                            .SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]) {
                                         int _buildingID_3 = (int)DAT_TileMapState::instance.BuildingLayer[_tile];
                                         _teamsDifferent = MACRO_CALL_MEMBER(
                                             Map::Units::TroopValueState_Func::attackInfoHasHigh2Building, this)(
@@ -731,6 +730,7 @@ namespace Map {
                                                 _pSpecialAreasBase
                                                 = (undefined*)DAT_TileMapState::instance.ptr_AIZoneLayer,
                                                 !_teamsDifferent)) {
+                                            DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                             DAT_TileMapState::instance.DAT_SomeY
                                                 = (int)DAT_ViewportRenderState::instance
                                                       .tileTranslationMatrix_YComponent[_tile];
@@ -740,7 +740,6 @@ namespace Map {
                                             _pathConnectionValue
                                                 = *(undefined2*)(((char*)DAT_TileMapState::instance.ptr_AIZoneLayer)
                                                     + _tile - 1);
-                                            DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                             *(undefined2*)(((char*)DAT_TileMapState::instance.ptr_SpecialAreasArray)
                                                 + 2)
                                                 = *(undefined2*)(((char*)DAT_TileMapState::instance.ptr_AIZoneLayer)
