@@ -24,19 +24,19 @@ namespace UI {
                 x, y, height, thumbYPos, isDragged, thumbHeight, 0);
             int const right = x + 20;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x, y - 1, right - 1, y - 1, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x, y - 1, right - 1, y - 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x, top, right - 1, top, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x, top, right - 1, top, COL_VERY_SOFT_YELLOW::instance.shortValue);
             int bottom = y + height;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x, bottom, right - 1, bottom, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x, bottom, right - 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
             bottom += 21;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x, bottom, right - 1, bottom, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x, bottom, right - 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x - 1, top, x - 1, bottom, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x - 1, top, x - 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                right, top, right, bottom, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                right, top, right, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
         }
 
     } // namespace MenuItems
