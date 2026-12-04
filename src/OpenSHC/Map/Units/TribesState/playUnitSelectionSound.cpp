@@ -17,6 +17,7 @@ namespace Map {
         {
             int const unitID
                 = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
+            bool isSiege;
             {
                 int selectedCount;
                 switch (MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getMajoritySelectedUnitType, this)(
@@ -81,43 +82,44 @@ namespace Map {
                 case Map::Units::UT_S_CATAPULT:
                 case Map::Units::UT_S_TOWER:
                 case Map::Units::UT_S_BATTERINGRAM:
-                    goto siegeEngine;
+                    isSiege = true;
+                    break;
                 case Map::Units::UT_E_ENGINEER:
-                    goto engineer;
+                    isSiege = false;
+                    break;
                 default:
                     return;
                 }
             }
-        siegeEngine: {
-            int const requiredEngineers = MACRO_CALL_MEMBER(
-                Map::Units::UnitsState_Func::getRemainingRequiredEngineers, DAT_UnitsState::ptr)(unitID);
-            if (requiredEngineers > 0) {
-                if (DAT_UnitsState::instance.units[unitID]
-                            .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                        == 0
-                    || requiredEngineers > 3) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(14);
+            if (isSiege) {
+                int const requiredEngineers = MACRO_CALL_MEMBER(
+                    Map::Units::UnitsState_Func::getRemainingRequiredEngineers, DAT_UnitsState::ptr)(unitID);
+                if (requiredEngineers > 0) {
+                    if (DAT_UnitsState::instance.units[unitID]
+                                .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                            == 0
+                        || requiredEngineers > 3) {
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(14);
+                        return;
+                    }
+                    if (requiredEngineers == 1) {
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(11);
+                        return;
+                    }
+                    if (requiredEngineers == 2) {
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(12);
+                        return;
+                    }
+                    if (requiredEngineers == 3) {
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(13);
+                    }
                     return;
                 }
-                if (requiredEngineers == 1) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(11);
-                    return;
-                }
-                if (requiredEngineers == 2) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(12);
-                    return;
-                }
-                if (requiredEngineers == 3) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(13);
-                }
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
+                    DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
+                    DE::SHCDE::FX_SIEGE_ROLL);
                 return;
             }
-            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,
-                DE::SHCDE::FX_SIEGE_ROLL);
-            return;
-        }
-        engineer:
             if (DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_E_ENGINEER) {
                 return;
             }
