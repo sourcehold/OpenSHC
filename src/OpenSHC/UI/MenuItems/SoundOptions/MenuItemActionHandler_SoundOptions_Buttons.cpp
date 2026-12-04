@@ -32,7 +32,7 @@ namespace UI {
                 return;
             case OpenSHC::UI::Enums::SMCT_TOGGLE_GENIE: {
                 OpenSHC::WindowsHelper::Enums::BOOLEnum genieVoiceActive = FALSE;
-                if (DAT_MenuTextInputState::instance.DAT_GenieVoiceActiveMenuVar == 0) {
+                if (!DAT_MenuTextInputState::instance.DAT_GenieVoiceActiveMenuVar) {
                     genieVoiceActive = TRUE;
                 }
                 DAT_MenuTextInputState::instance.DAT_GenieVoiceActiveMenuVar = genieVoiceActive;
@@ -43,28 +43,27 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::popModalDialog, DAT_MenuTextInputState::ptr)();
                 return;
             case OpenSHC::UI::Enums::SMCT_RESET_MUSIC_VOLUME: {
-                // The default volume goes through the parameter's own stack slot, as in the original.
                 int maxValue;
                 int minValue;
-                clickType = (SoundMenuClickType)90;
+                int currentValue = 90;
                 MACRO_CALL(OpenSHC::UI::MenuItems::SoundOptions_Func::MenuItemActionHandler_SoundOptions_VolumeSlider)(
-                    0, 3, &minValue, &maxValue, (int*)&clickType);
+                    0, 3, &minValue, &maxValue, &currentValue);
                 return;
             }
             case OpenSHC::UI::Enums::SMCT_RESET_SFX_VOLUME: {
                 int maxValue;
                 int minValue;
-                clickType = (SoundMenuClickType)80;
+                int currentValue = 80;
                 MACRO_CALL(OpenSHC::UI::MenuItems::SoundOptions_Func::MenuItemActionHandler_SoundOptions_VolumeSlider)(
-                    1, 3, &minValue, &maxValue, (int*)&clickType);
+                    1, 3, &minValue, &maxValue, &currentValue);
                 return;
             }
             case OpenSHC::UI::Enums::SMCT_RESET_SPEECH_VOLUME: {
                 int maxValue;
                 int minValue;
-                clickType = (SoundMenuClickType)85;
+                int currentValue = 85;
                 MACRO_CALL(OpenSHC::UI::MenuItems::SoundOptions_Func::MenuItemActionHandler_SoundOptions_VolumeSlider)(
-                    2, 3, &minValue, &maxValue, (int*)&clickType);
+                    2, 3, &minValue, &maxValue, &currentValue);
                 return;
             }
             }
