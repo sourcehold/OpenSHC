@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
+#include "OpenSHC/Map/Entities/Enums/PathAxisCase.hpp"
 #include "OpenSHC/Map/Enums/NeighbourMask.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -29,7 +30,6 @@ namespace Map {
                 DAT_TileMapState::ptr)(microX / 8, microY / 8);
             // orientation - 60 is one of sixteen directions; 60, 64, 68 and 72 run along an axis and keep
             // their target, the others bounce off the wall side the sub-tile position is closer to.
-            // The diagonal cases jump back to "straight" when both walls are set: the original shares that block.
             switch (this->entityArray[entityID].orientation) {
             case 60:
             case 64:
@@ -42,15 +42,15 @@ namespace Map {
             case 61:
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_WEST | Enums::NM_SOUTH)) {
-                    case Enums::NM_WEST:
+                    switch (wallFlags & (Map::Enums::NM_WEST | Map::Enums::NM_SOUTH)) {
+                    case Map::Enums::NM_WEST:
                         subX = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_SOUTH:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case (Enums::NM_WEST | Enums::NM_SOUTH):
+                    case (Map::Enums::NM_WEST | Map::Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
@@ -65,15 +65,15 @@ namespace Map {
             case 62:
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_WEST | Enums::NM_SOUTH)) {
-                    case Enums::NM_WEST:
+                    switch (wallFlags & (Map::Enums::NM_WEST | Map::Enums::NM_SOUTH)) {
+                    case Map::Enums::NM_WEST:
                         subX = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_SOUTH:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case (Enums::NM_WEST | Enums::NM_SOUTH):
+                    case (Map::Enums::NM_WEST | Map::Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
@@ -88,15 +88,15 @@ namespace Map {
             case 63:
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_WEST | Enums::NM_SOUTH)) {
-                    case Enums::NM_SOUTH:
+                    switch (wallFlags & (Map::Enums::NM_WEST | Map::Enums::NM_SOUTH)) {
+                    case Map::Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_WEST:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_WEST:
                         subX = 100;
                         break;
-                    case (Enums::NM_WEST | Enums::NM_SOUTH):
+                    case (Map::Enums::NM_WEST | Map::Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
@@ -110,15 +110,15 @@ namespace Map {
                 break;
             case 65:
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_WEST)) {
-                    case Enums::NM_NORTH:
+                    switch (wallFlags & (Map::Enums::NM_NORTH | Map::Enums::NM_WEST)) {
+                    case Map::Enums::NM_NORTH:
                         subX = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_WEST:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_WEST:
                         subY = 100;
                         break;
-                    case (Enums::NM_NORTH | Enums::NM_WEST):
+                    case (Map::Enums::NM_NORTH | Map::Enums::NM_WEST):
                         goto straight;
                     }
                 }
@@ -132,15 +132,15 @@ namespace Map {
                 break;
             case 66:
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_WEST)) {
-                    case Enums::NM_NORTH:
+                    switch (wallFlags & (Map::Enums::NM_NORTH | Map::Enums::NM_WEST)) {
+                    case Map::Enums::NM_NORTH:
                         subX = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_WEST:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_WEST:
                         subY = 100;
                         break;
-                    case (Enums::NM_NORTH | Enums::NM_WEST):
+                    case (Map::Enums::NM_NORTH | Map::Enums::NM_WEST):
                         goto straight;
                     }
                 }
@@ -154,15 +154,15 @@ namespace Map {
                 break;
             case 67:
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_WEST)) {
-                    case Enums::NM_WEST:
+                    switch (wallFlags & (Map::Enums::NM_NORTH | Map::Enums::NM_WEST)) {
+                    case Map::Enums::NM_WEST:
                         subY = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_NORTH:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_NORTH:
                         subX = 100;
                         break;
-                    case (Enums::NM_NORTH | Enums::NM_WEST):
+                    case (Map::Enums::NM_NORTH | Map::Enums::NM_WEST):
                         goto straight;
                     }
                 }
@@ -177,15 +177,15 @@ namespace Map {
             case 69:
                 subX = 7 - subX;
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_EAST)) {
-                    case Enums::NM_EAST:
+                    switch (wallFlags & (Map::Enums::NM_NORTH | Map::Enums::NM_EAST)) {
+                    case Map::Enums::NM_EAST:
                         subX = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_NORTH:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_NORTH:
                         subY = 100;
                         break;
-                    case (Enums::NM_NORTH | Enums::NM_EAST):
+                    case (Map::Enums::NM_NORTH | Map::Enums::NM_EAST):
                         goto straight;
                     }
                 }
@@ -200,15 +200,15 @@ namespace Map {
             case 70:
                 subX = 7 - subX;
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_EAST)) {
-                    case Enums::NM_EAST:
+                    switch (wallFlags & (Map::Enums::NM_NORTH | Map::Enums::NM_EAST)) {
+                    case Map::Enums::NM_EAST:
                         subX = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_NORTH:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_NORTH:
                         subY = 100;
                         break;
-                    case (Enums::NM_NORTH | Enums::NM_EAST):
+                    case (Map::Enums::NM_NORTH | Map::Enums::NM_EAST):
                         goto straight;
                     }
                 }
@@ -223,15 +223,15 @@ namespace Map {
             case 71:
                 subX = 7 - subX;
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_EAST)) {
-                    case Enums::NM_NORTH:
+                    switch (wallFlags & (Map::Enums::NM_NORTH | Map::Enums::NM_EAST)) {
+                    case Map::Enums::NM_NORTH:
                         subY = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_EAST:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_EAST:
                         subX = 100;
                         break;
-                    case (Enums::NM_NORTH | Enums::NM_EAST):
+                    case (Map::Enums::NM_NORTH | Map::Enums::NM_EAST):
                         goto straight;
                     }
                 }
@@ -247,15 +247,15 @@ namespace Map {
                 subX = 7 - subX;
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_EAST | Enums::NM_SOUTH)) {
-                    case Enums::NM_SOUTH:
+                    switch (wallFlags & (Map::Enums::NM_EAST | Map::Enums::NM_SOUTH)) {
+                    case Map::Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_EAST:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_EAST:
                         subX = 100;
                         break;
-                    case (Enums::NM_EAST | Enums::NM_SOUTH):
+                    case (Map::Enums::NM_EAST | Map::Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
@@ -271,15 +271,15 @@ namespace Map {
                 subX = 7 - subX;
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_EAST | Enums::NM_SOUTH)) {
-                    case Enums::NM_EAST:
+                    switch (wallFlags & (Map::Enums::NM_EAST | Map::Enums::NM_SOUTH)) {
+                    case Map::Enums::NM_EAST:
                         subX = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_SOUTH:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case (Enums::NM_EAST | Enums::NM_SOUTH):
+                    case (Map::Enums::NM_EAST | Map::Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
@@ -295,15 +295,15 @@ namespace Map {
                 subX = 7 - subX;
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & (Enums::NM_EAST | Enums::NM_SOUTH)) {
-                    case Enums::NM_EAST:
+                    switch (wallFlags & (Map::Enums::NM_EAST | Map::Enums::NM_SOUTH)) {
+                    case Map::Enums::NM_EAST:
                         subX = 100;
                         break;
-                    case Enums::NM_NONE:
-                    case Enums::NM_SOUTH:
+                    case Map::Enums::NM_NONE:
+                    case Map::Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case (Enums::NM_EAST | Enums::NM_SOUTH):
+                    case (Map::Enums::NM_EAST | Map::Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
@@ -320,59 +320,59 @@ namespace Map {
                 DAT_DirectionAlgorithmState::ptr)(microX, microY, targetX, targetY);
             this->entityArray[entityID].orientation = DAT_DirectionAlgorithmState::instance.orientation;
             if (microY > targetY) {
-                this->entityArray[entityID].pathDeltaY = (short)(microY - targetY);
+                this->entityArray[entityID].pathDeltaY = microY - targetY;
             } else {
-                this->entityArray[entityID].pathDeltaY = (short)(targetY - microY);
+                this->entityArray[entityID].pathDeltaY = targetY - microY;
             }
             if (microX > targetX) {
-                this->entityArray[entityID].pathDeltaX = (short)(microX - targetX);
+                this->entityArray[entityID].pathDeltaX = microX - targetX;
             } else {
-                this->entityArray[entityID].pathDeltaX = (short)(targetX - microX);
+                this->entityArray[entityID].pathDeltaX = targetX - microX;
             }
-            this->entityArray[entityID].pathTargetX = (short)targetX;
+            this->entityArray[entityID].pathTargetX = targetX;
             this->entityArray[entityID].someMicroX = microX <= targetX ? 1 : -1;
-            this->entityArray[entityID].pathTargetY = (short)targetY;
+            this->entityArray[entityID].pathTargetY = targetY;
             this->entityArray[entityID].someMicroY = microY <= targetY ? 1 : -1;
             if (this->entityArray[entityID].pathDeltaX == 0 && this->entityArray[entityID].pathDeltaY == 0) {
-                this->entityArray[entityID].pathAxisCase = 0;
+                this->entityArray[entityID].pathAxisCase = Enums::PAC_NONE;
             } else if (this->entityArray[entityID].pathDeltaX == 0) {
-                this->entityArray[entityID].pathAxisCase = 1;
+                this->entityArray[entityID].pathAxisCase = Enums::PAC_VERTICAL;
             } else if (this->entityArray[entityID].pathDeltaY == 0) {
-                this->entityArray[entityID].pathAxisCase = 2;
+                this->entityArray[entityID].pathAxisCase = Enums::PAC_HORIZONTAL;
             } else if (this->entityArray[entityID].pathDeltaY > this->entityArray[entityID].pathDeltaX) {
-                this->entityArray[entityID].pathAxisCase = 3;
+                this->entityArray[entityID].pathAxisCase = Enums::PAC_Y_MAJOR;
             } else {
-                this->entityArray[entityID].pathAxisCase = 4;
+                this->entityArray[entityID].pathAxisCase = Enums::PAC_X_MAJOR;
             }
-            if (this->entityArray[entityID].pathAxisCase == 3) {
+            if (this->entityArray[entityID].pathAxisCase == Enums::PAC_Y_MAJOR) {
                 this->entityArray[entityID].pathErrorStepStraight = this->entityArray[entityID].pathDeltaX * 2;
                 this->entityArray[entityID].pathErrorStepDiagonal
                     = this->entityArray[entityID].pathErrorStepStraight - this->entityArray[entityID].pathDeltaY * 2;
                 this->entityArray[entityID].pathError
                     = this->entityArray[entityID].pathErrorStepStraight - this->entityArray[entityID].pathDeltaY;
-            } else if (this->entityArray[entityID].pathAxisCase == 4) {
+            } else if (this->entityArray[entityID].pathAxisCase == Enums::PAC_X_MAJOR) {
                 this->entityArray[entityID].pathErrorStepStraight = this->entityArray[entityID].pathDeltaY * 2;
                 this->entityArray[entityID].pathErrorStepDiagonal
                     = this->entityArray[entityID].pathErrorStepStraight - this->entityArray[entityID].pathDeltaX * 2;
                 this->entityArray[entityID].pathError
                     = this->entityArray[entityID].pathErrorStepStraight - this->entityArray[entityID].pathDeltaX;
             }
-            word const rotation = this->entityArray[entityID].graphicRotationUnk;
+            short const rotation = this->entityArray[entityID].graphicRotationUnk;
             this->entityArray[entityID].startingAngle = rotation;
-            if ((short)rotation < -80) {
+            if (rotation < -80) {
                 this->entityArray[entityID].startingAngle = -80;
             }
             int const angle = this->entityArray[entityID].startingAngle;
             this->entityArray[entityID].speedUnk = 0;
             double const radians = angle * 3.1415926535 / 180.0;
-            short const velocity = (short)(this->entityArray[entityID].velocityUnk / 8);
+            short const velocity = (this->entityArray[entityID].velocityUnk / 8);
             this->entityArray[entityID].velocityUnk = velocity;
             this->entityArray[entityID].startingHeight = this->entityArray[entityID].height;
             this->entityArray[entityID].travelledDistance = 0;
             this->entityArray[entityID].vCos = (float)(this->entityArray[entityID].velocityUnk * cos(radians));
             this->entityArray[entityID].vSin = (float)(this->entityArray[entityID].velocityUnk * sin(radians));
             this->entityArray[entityID].rotationFrameIndex
-                = (short)MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::angleToRotationFrameIndex, this)(angle);
+                = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::angleToRotationFrameIndex, this)(angle);
             this->entityArray[entityID].gmLookupValue = 0;
             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                 this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,

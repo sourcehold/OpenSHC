@@ -12,30 +12,29 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004036F0
         void EntityState::calculateEntityDrawOffset(int entityID)
         {
-            uint x = (byte)this->entityArray[entityID].microX & 7;
-            uint y = (byte)this->entityArray[entityID].microY & 7;
-            // The gotos keep the original's two shared blocks (rotate, lookup) emitted once.
-            if (DAT_TileMapState::instance.mapOrientation == Enums::MO_SOUTH) {
+            uint x = this->entityArray[entityID].microX & 7;
+            uint y = this->entityArray[entityID].microY & 7;
+            if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_SOUTH) {
                 x = 7 - x;
                 y = 7 - y;
             } else {
-                if (DAT_TileMapState::instance.mapOrientation == Enums::MO_EAST) {
+                if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_EAST) {
                     x = 7 - x;
                     goto rotate;
                 }
-                if (DAT_TileMapState::instance.mapOrientation == Enums::MO_WEST) {
+                if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_WEST) {
                     y = 7 - y;
                     goto rotate;
                 }
-                if (DAT_TileMapState::instance.mapOrientation != Enums::MO_NORTH) {
+                if (DAT_TileMapState::instance.mapOrientation != Map::Enums::MO_NORTH) {
                 rotate:
-                    x = x << 4;
-                    y = y * 2;
+                    x <<= 4;
+                    y *= 2;
                     goto lookup;
                 }
             }
-            x = x << 1;
-            y = y << 4;
+            x <<= 1;
+            y <<= 4;
         lookup:
             this->entityArray[entityID].x1 = DAT_EntityDefinedData::instance.EntitySubTileDrawOffsets[y + x].x;
             this->entityArray[entityID].y1 = DAT_EntityDefinedData::instance.EntitySubTileDrawOffsets[y + x + 1].x;

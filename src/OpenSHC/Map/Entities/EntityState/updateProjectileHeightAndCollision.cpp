@@ -8,7 +8,7 @@ namespace Map {
         void EntityState::updateProjectileHeightAndCollision(
             uint entityID, undefined4 heightOffset, int angle, int skipCollision)
         {
-            this->entityArray[entityID].height = this->entityArray[entityID].startingHeight + (short)heightOffset;
+            this->entityArray[entityID].height = this->entityArray[entityID].startingHeight + heightOffset;
             if (this->entityArray[entityID].height <= 2 && !skipCollision) {
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::doSomethingWithOtherEntitiesOnTile, this)(entityID);
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processEntityHitBuildingOrUnit, this)(entityID);
@@ -19,7 +19,7 @@ namespace Map {
                 return;
             }
             this->entityArray[entityID].rotationFrameIndex
-                = (short)MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::angleToRotationFrameIndex, this)(angle);
+                = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::angleToRotationFrameIndex, this)(angle);
             this->entityArray[entityID].height_2 = currentHeight;
         }
 

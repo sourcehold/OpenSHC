@@ -17,7 +17,6 @@ namespace Map {
             if (DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated >= 120) {
                 DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated = 119;
             }
-            // Decrementing the field directly instead of through this pointer measured 86.4% instead of 100%
             short* const counter = &DAT_EntityState::instance.entityArray[entityID].someCounter_OR_hitGround;
             (*counter)--;
             if (*counter <= 0) {
@@ -35,7 +34,7 @@ namespace Map {
                 = DAT_EntityState::instance.entityArray[entityID].graphicType2RelatedOffset
                 + DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated;
             DAT_EntityState::instance.entityArray[entityID].imageID
-                = (short)(DAT_EntityState::instance.entityArray[entityID].graphicType2 + 17);
+                = (DAT_EntityState::instance.entityArray[entityID].graphicType2 + 17);
         }
         if (DAT_EntityState::instance.entityArray[entityID].orientation == 76) {
             DAT_EntityState::instance.entityArray[entityID].orientation = 60;

@@ -145,12 +145,11 @@ namespace Map {
                                 this)(DAT_CurrentEntityID::instance);
                             if (this->entityArray[DAT_CurrentEntityID::instance].velocityUnk != 1000) {
                                 this->entityArray[DAT_CurrentEntityID::instance].graphicRotationUnk--;
-                                if ((short)this->entityArray[DAT_CurrentEntityID::instance].graphicRotationUnk <= 0) {
-                                    // the original reads the second byte of the random number on its own
+                                if (this->entityArray[DAT_CurrentEntityID::instance].graphicRotationUnk <= 0) {
                                     this->entityArray[DAT_CurrentEntityID::instance].graphicRotationUnk
-                                        = (short)(char)((*((char*)&SEC_RNG::instance.currentNumber2 + 1)) & 0x3f);
+                                        = (SEC_RNG::instance.currentNumber2 >> 8) & 0x3f;
                                     this->entityArray[DAT_CurrentEntityID::instance].startingAngle
-                                        = ((char)SEC_RNG::instance.currentNumber2 >> 4) & 7U;
+                                        = (SEC_RNG::instance.currentNumber2 >> 4) & 7;
                                     MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
                                 }
                             }
@@ -217,7 +216,6 @@ namespace Map {
                         if (this->entityArray[DAT_CurrentEntityID::instance].speedUnk != 0.0
                             && this->entityArray[DAT_CurrentEntityID::instance].gmLookupValue != 0
                             && this->entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround == 0) {
-                            // effect entity types 5 and 6 have no EntityType name yet
                             if (this->entityArray[DAT_CurrentEntityID::instance].gmLookupValue != 3) {
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnEntityEffect2, this)(
                                     this->entityArray[DAT_CurrentEntityID::instance].microX,
@@ -239,8 +237,8 @@ namespace Map {
                         }
                     }
                 }
-                ((void (*)())DAT_EntityDefinedData::instance
-                        .EntityCallbacks[this->entityArray[DAT_CurrentEntityID::instance].entityType])();
+                DAT_EntityDefinedData::instance
+                    .EntityCallbacks[this->entityArray[DAT_CurrentEntityID::instance].entityType]();
                 if (this->entityArray[DAT_CurrentEntityID::instance].entityType == Map::Entities::ET_SEAGULLUnk) {
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processSeaGulls, this)(
                         this->entityArray[DAT_CurrentEntityID::instance].unitID_OR_seaGullID);
