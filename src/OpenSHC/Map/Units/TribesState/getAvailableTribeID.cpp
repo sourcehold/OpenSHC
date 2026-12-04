@@ -41,7 +41,7 @@ namespace Map {
             if (tribeID <= 0) {
                 return 0;
             }
-            this->tribes[tribeID].time = (short)(DAT_GameCore::instance.mapTimeInTicks + 400);
+            this->tribes[tribeID].time = DAT_GameCore::instance.mapTimeInTicks + 400;
             return tribeID;
         }
 

@@ -12,11 +12,11 @@ namespace Map {
         void TribesState::upgradeTribeArrayLayoutForMapVersion(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
-            if (receivedMapVersion != packagerMapVersion && (int)receivedMapVersion < 169) {
+            if (receivedMapVersion != packagerMapVersion && receivedMapVersion < 169) {
                 for (int tribeIndex = countof(this->tribes) - 1; tribeIndex >= 0; --tribeIndex) {
                     char* const oldRecord = (char*)this->tribes + tribeIndex * 620;
                     Tribe* const tribe = &this->tribes[tribeIndex];
-                    if ((void*)tribe != (void*)oldRecord) {
+                    if ((void*)tribe != oldRecord) {
                         MACRO_CALL(OpenSHC::OS_Func::_memmove)(tribe, oldRecord, 620);
                     }
                     MACRO_CALL(OpenSHC::OS_Func::_memmove)(&tribe->field_0x1c8, oldRecord + 256, 364);

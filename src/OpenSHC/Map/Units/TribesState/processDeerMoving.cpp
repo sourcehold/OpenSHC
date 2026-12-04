@@ -111,7 +111,7 @@ namespace Map {
                 }
                 return;
             }
-            if (this->tribes[tribeID].tribeBehaviorType == (SomeTribeBehaviorType)0) {
+            if (this->tribes[tribeID].tribeBehaviorType == 0) {
                 if (marshTiles != 0) {
                     this->tribes[tribeID].wanderIntervalTicks = 200;
                 }
@@ -143,7 +143,7 @@ namespace Map {
                 ++this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
                 if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 800) {
                     this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    this->tribes[tribeID].tribeBehaviorType = (SomeTribeBehaviorType)0;
+                    this->tribes[tribeID].tribeBehaviorType = 0;
                 }
             }
         }

@@ -74,7 +74,7 @@ namespace Map {
                 this->tribes[tribeID].unknownCounter01 = 0;
                 return;
             }
-            if (this->tribes[tribeID].tribeBehaviorType == (SomeTribeBehaviorType)0) {
+            if (this->tribes[tribeID].tribeBehaviorType == 0) {
                 if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter++ == 0) {
                     MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
                         DAT_WildlifeState::ptr)(tribeID, 2, 0);
@@ -100,7 +100,7 @@ namespace Map {
             } else if (this->tribes[tribeID].tribeBehaviorType == Map::Units::STBT_1) {
                 ++this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
                 if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 300) {
-                    this->tribes[tribeID].tribeBehaviorType = (SomeTribeBehaviorType)0;
+                    this->tribes[tribeID].tribeBehaviorType = 0;
                     this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                 }
             }

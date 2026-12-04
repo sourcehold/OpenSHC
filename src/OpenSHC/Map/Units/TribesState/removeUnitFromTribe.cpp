@@ -13,8 +13,8 @@ namespace Map {
         void TribesState::removeUnitFromTribe(uint unitID, int tribeID)
         {
             if (DAT_UnitsState::instance.units[unitID].tribeID != 0
-                || ((int)this->tribes[tribeID].unitSelectionBitMasked[(int)unitID / 16]
-                       & (int)DAT_UnitSelectionDefinedData::instance.BitMaskHelper[(int)unitID % 16])
+                || (this->tribes[tribeID].unitSelectionBitMasked[(int)unitID / 16]
+                       & DAT_UnitSelectionDefinedData::instance.BitMaskHelper[(int)unitID % 16])
                     != 0) {
                 short const size = this->tribes[tribeID].size;
                 if (size > 0) {
@@ -32,7 +32,7 @@ namespace Map {
                     DAT_UnitsState::instance.units[unitID].tribeID = 0;
                     DAT_UnitsState::instance.units[unitID].idInTribe = 0;
                 }
-                if ((int)this->tribes[tribeID].selectionTargetUnitID == unitID) {
+                if (this->tribes[tribeID].selectionTargetUnitID == unitID) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::setTargetUnitForTribe, this)(tribeID);
                 }
             }

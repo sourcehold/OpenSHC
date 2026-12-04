@@ -32,10 +32,10 @@ namespace Map {
             this->tribes[tribeID].tribeState = Map::Enums::TS_ACTIVE;
             this->tribes[tribeID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
             ++DAT_GameCore::instance.uniqueGameObjectTracker;
-            this->tribes[tribeID].tribeType = (AITribeType)0;
+            this->tribes[tribeID].tribeType = 0;
             this->tribes[tribeID].field_0x1c = 0;
             this->tribes[tribeID].field_0x1e = 0;
-            this->tribes[tribeID].tribeBehaviorType = (SomeTribeBehaviorType)0;
+            this->tribes[tribeID].tribeBehaviorType = 0;
             this->tribes[tribeID].field_0x30 = 0;
             this->tribes[tribeID].selectionTargetUnitID = 0;
             this->tribes[tribeID].size = 0;

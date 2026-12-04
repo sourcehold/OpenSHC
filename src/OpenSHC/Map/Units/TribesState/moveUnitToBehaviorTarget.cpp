@@ -117,7 +117,7 @@ namespace Map {
             DAT_UnitsState::instance.units[unitID].targetedBuildingTile = tile;
             DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
             DAT_UnitsState::instance.units[unitID].attackAtTileX
-                = (short)tile - (short)DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
+                = tile - DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
             if (DAT_UnitsState::instance.units[unitID].selectionTargetUnitID == unitID) {
                 this->tribes[tribeID].targetX = DAT_UnitsState::instance.units[unitID].attackAtTileX;
                 this->tribes[tribeID].targetY = DAT_UnitsState::instance.units[unitID].attackAtTileY;

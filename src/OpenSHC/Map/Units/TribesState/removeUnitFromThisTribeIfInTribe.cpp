@@ -13,8 +13,8 @@ namespace Map {
         void TribesState::removeUnitFromThisTribeIfInTribe(uint unitID, int tribeID)
         {
             if (DAT_UnitsState::instance.units[unitID].tribeID == 0
-                && ((int)this->tribes[tribeID].unitSelectionBitMasked[(int)unitID / 16]
-                       & (int)DAT_UnitSelectionDefinedData::instance.BitMaskHelper[(int)unitID % 16])
+                && (this->tribes[tribeID].unitSelectionBitMasked[(int)unitID / 16]
+                       & DAT_UnitSelectionDefinedData::instance.BitMaskHelper[(int)unitID % 16])
                     == 0) {
                 return;
             }
@@ -34,7 +34,7 @@ namespace Map {
                 DAT_UnitsState::instance.units[unitID].tribeID = 0;
                 DAT_UnitsState::instance.units[unitID].idInTribe = 0;
             }
-            if ((int)this->tribes[tribeID].selectionTargetUnitID == unitID) {
+            if (this->tribes[tribeID].selectionTargetUnitID == unitID) {
                 this->tribes[tribeID].selectionTargetUnitID = -1;
             }
         }

@@ -40,7 +40,7 @@ namespace Map {
             int const terrainHeight = DAT_UnitsState::instance.units[unitID].terrainOrClimbHeight;
             short const herdMinSize = shifted->tribes[0].herdMinSize;
             short const size = shifted->tribes[0].size;
-            int const roll = (byte)SEC_RNG::instance.currentNumber2 & 0x7f;
+            int const roll = SEC_RNG::instance.currentNumber2 & 0x7f;
             if (size <= herdMinSize) {
                 spawnInterval /= 4;
             }
@@ -69,7 +69,7 @@ namespace Map {
             }
             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, this)(spawnedUnitID, tribeID);
             DAT_UnitsState::instance.units[spawnedUnitID].substate
-                = (short)(DAT_UnitsState::instance.units[spawnedUnitID].fixedRng & 3);
+                = DAT_UnitsState::instance.units[spawnedUnitID].fixedRng & 3;
             if (unitType == Map::Units::UT_ANTELOPESHDEER) {
                 DAT_UnitsState::instance.units[spawnedUnitID].antelopeBasedRngValue = 2;
             }

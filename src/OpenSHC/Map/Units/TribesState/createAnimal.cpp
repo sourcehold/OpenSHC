@@ -28,8 +28,8 @@ namespace Map {
         {
             UnitType unitType = Map::Units::UT_NONE;
             int animalCount = 0;
-            dword tribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, this)(0, 0);
-            if ((int)tribeID <= 0) {
+            int tribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, this)(0, 0);
+            if (tribeID <= 0) {
                 return 0;
             }
             if (x > Map::MC_MAP_XY_LIMIT_INCLUSIVE) {
@@ -53,28 +53,28 @@ namespace Map {
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_SWORDSMEN | AI::Tribes::AITT_SPEARMEN;
                 unitType = Map::Units::UT_ANTELOPESHDEER;
-                animalCount = ((byte)SEC_RNG::instance.currentNumber2 & 3) + 9;
+                animalCount = (SEC_RNG::instance.currentNumber2 & 3) + 9;
             } else if (animalType == Commands::M_MAPPER_LION) {
                 if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_SWORDSMEN | AI::Tribes::AITT_PIKEMEN;
                 unitType = Map::Units::UT_LIONSHWOLF;
-                animalCount = ((byte)SEC_RNG::instance.currentNumber2 & 1) + 3;
+                animalCount = (SEC_RNG::instance.currentNumber2 & 1) + 3;
             } else if (animalType == Commands::M_MAPPER_RABBIT) {
                 if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
                 this->tribes[tribeID].tribeType = AI::Tribes::AITT_SWORDSMEN | AI::Tribes::AITT_CROSSBOWMEN;
                 unitType = Map::Units::UT_RABBIT;
-                animalCount = ((byte)SEC_RNG::instance.currentNumber2 & 7) + 14;
+                animalCount = (SEC_RNG::instance.currentNumber2 & 7) + 14;
             } else if (animalType == Commands::M_MAPPER_CAMEL) {
                 if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
-                this->tribes[tribeID].tribeType = (AITribeType)16;
+                this->tribes[tribeID].tribeType = 16;
                 unitType = Map::Units::UT_CAMELSHBEAR;
-                animalCount = ((byte)SEC_RNG::instance.currentNumber2 & 3) + 2;
+                animalCount = (SEC_RNG::instance.currentNumber2 & 3) + 2;
             } else {
                 if (animalType == Commands::M_MAPPER_CROW_SEAGULL) {
                     MACRO_CALL_MEMBER(Map::LandscapeState_Func::markNearbyTreesAsCrowTargets, DAT_LandscapeState::ptr)(
@@ -96,9 +96,9 @@ namespace Map {
                 if (unitID != 0) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, this)(unitID, tribeID);
                     DAT_UnitsState::instance.units[unitID].substate
-                        = (short)(DAT_UnitsState::instance.units[unitID].fixedRng & 3);
+                        = DAT_UnitsState::instance.units[unitID].fixedRng & 3;
                     if (unitType == Map::Units::UT_ANTELOPESHDEER) {
-                        byte const rngValue = (byte)DAT_UnitsState::instance.units[unitID].fixedRng & 7;
+                        byte const rngValue = DAT_UnitsState::instance.units[unitID].fixedRng & 7;
                         DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = rngValue;
                         if (rngValue == 3) {
                             DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = 1;
