@@ -1,4 +1,3 @@
-#include "../../Map.func.hpp"
 #include "../Entities.func.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
@@ -18,13 +17,14 @@ namespace Map {
             if (DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated >= 120) {
                 DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated = 119;
             }
+            // Decrementing the field directly instead of through this pointer measured 86.4% instead of 100%
             short* const counter = &DAT_EntityState::instance.entityArray[entityID].someCounter_OR_hitGround;
-            *counter = *counter - 1;
+            (*counter)--;
             if (*counter <= 0) {
                 DAT_EntityState::instance.entityArray[entityID].logicalState = 7;
             }
             DAT_EntityState::instance.entityArray[entityID].graphicType2
-                = (DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated - 100) / 4 + 0xc
+                = (DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated - 100) / 4 + 12
                 + DAT_EntityState::instance.entityArray[entityID].graphicType2RelatedOffset;
             DAT_EntityState::instance.entityArray[entityID].imageID = 0;
         } else {
@@ -35,10 +35,10 @@ namespace Map {
                 = DAT_EntityState::instance.entityArray[entityID].graphicType2RelatedOffset
                 + DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated;
             DAT_EntityState::instance.entityArray[entityID].imageID
-                = (short)(DAT_EntityState::instance.entityArray[entityID].graphicType2 + 0x11);
+                = (short)(DAT_EntityState::instance.entityArray[entityID].graphicType2 + 17);
         }
-        if (DAT_EntityState::instance.entityArray[entityID].orientation == 0x4c) {
-            DAT_EntityState::instance.entityArray[entityID].orientation = 0x3c;
+        if (DAT_EntityState::instance.entityArray[entityID].orientation == 76) {
+            DAT_EntityState::instance.entityArray[entityID].orientation = 60;
             DAT_EntityState::instance.entityArray[entityID].logicalState = 7;
         }
     }
