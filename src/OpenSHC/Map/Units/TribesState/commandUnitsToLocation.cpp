@@ -28,10 +28,20 @@ namespace Map {
             int tribeID, uint destinationX, uint destinationY, undefined4 matchUnitSpeeds)
         {
             int index = 0;
-            BOOLEnum noneCommanded = TRUE;
+            /*
+              noneCommanded is set after the size test, and the empty tribe jumps to the
+              shared `return FALSE`. The original keeps 1 in ebx (the flag, the index
+              step, the rally flag and the return value all use it) and spills the tribe
+              offset. With the flag set to TRUE in its declaration, the offset took ebx
+              and every 1 was an immediate (80.2% in quick_diff, 90.2% now). One
+              difference is left: `this` and index swap edi and ebp. reg_scores gives
+              both the same score (-61), so the symbol-id tiebreak decides.
+             */
+            BOOLEnum noneCommanded;
             if (this->tribes[tribeID].size <= 0) {
-                return FALSE;
+                goto noneCommandedExit;
             }
+            noneCommanded = TRUE;
             do {
                 int const unitID
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
@@ -93,6 +103,7 @@ namespace Map {
                 noneCommanded = FALSE;
             } while (index < this->tribes[tribeID].size);
             if (noneCommanded != FALSE) {
+            noneCommandedExit:
                 return FALSE;
             }
             if ((char)matchUnitSpeeds != '\0') {
