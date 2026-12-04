@@ -98,13 +98,13 @@ namespace Map {
                     }
                 }
                 if (DAT_TribesState::instance.tribes[_swordsTribe].size <= 0) {
-                    DAT_TribesState::instance.tribes[_swordsTribe].tribeState = Map::Enums::TRS_DISBANDED;
+                    DAT_TribesState::instance.tribes[_swordsTribe].tribeState = Map::Enums::TS_DISBANDED;
                 } else {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
                         _swordsTribe, x1, y1 + 1, 0, 0, Map::Units::Instructions::UMSE_0);
                 }
                 if (DAT_TribesState::instance.tribes[_archersTribe].size <= 0) {
-                    DAT_TribesState::instance.tribes[_archersTribe].tribeState = Map::Enums::TRS_DISBANDED;
+                    DAT_TribesState::instance.tribes[_archersTribe].tribeState = Map::Enums::TS_DISBANDED;
                 } else {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
                         _archersTribe, x1, y1, 0, 0, Map::Units::Instructions::UMSE_0);

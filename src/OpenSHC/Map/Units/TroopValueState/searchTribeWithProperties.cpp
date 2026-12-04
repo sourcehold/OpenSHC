@@ -22,7 +22,7 @@ namespace Map {
             }
             int owner = 0;
             for (int tribeID = 1; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
-                if (DAT_TribesState::instance.tribes[tribeID].tribeState == Map::Enums::TRS_ACTIVE
+                if (DAT_TribesState::instance.tribes[tribeID].tribeState == Map::Enums::TS_ACTIVE
                     && DAT_TribesState::instance.tribes[tribeID].owner
                     && DAT_TribesState::instance.tribes[tribeID].owner
                         != DAT_GameSynchronyState::instance.currentPlayerSlotID) {

@@ -17,7 +17,7 @@ namespace Map {
             int living = 0;
             for (int tribeID = 1; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
                 if (!DAT_TribesState::instance.tribes[tribeID].tribeState
-                    || DAT_TribesState::instance.tribes[tribeID].tribeState == Map::Enums::TRS_DISBANDED
+                    || DAT_TribesState::instance.tribes[tribeID].tribeState == Map::Enums::TS_DISBANDED
                     || DAT_GameSynchronyState::instance
                             .currentPlayerFullIDArray[DAT_TribesState::instance.tribes[tribeID].owner]
                         != -1

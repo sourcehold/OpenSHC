@@ -43,8 +43,8 @@ namespace Map {
                 DAT_TribesState::instance.tribes[_tribeID].unknownAttackRelatedUpdateCounter = 0;
                 for (_supportTribeID = 1; _supportTribeID < countof(DAT_TribesState::instance.tribes);
                     ++_supportTribeID) {
-                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TRS_UNUSED
-                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TRS_DISBANDED
+                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_UNUSED
+                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_DISBANDED
                         && DAT_TribesState::instance.tribes[_supportTribeID].owner
                             == DAT_TribesState::instance.tribes[_tribeID].owner
                         && DAT_TribesState::instance.tribes[_supportTribeID].tribeID == 0
@@ -60,8 +60,8 @@ namespace Map {
                         == Map::Enums::AWS_DELAYED_TARGET_ASSIGNMENT) {
                         break;
                     }
-                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TRS_UNUSED
-                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TRS_DISBANDED
+                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_UNUSED
+                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_DISBANDED
                         && DAT_TribesState::instance.tribes[_supportTribeID].owner
                             == DAT_TribesState::instance.tribes[_tribeID].owner
                         && DAT_TribesState::instance.tribes[_supportTribeID].tribeID == 0
