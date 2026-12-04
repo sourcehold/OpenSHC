@@ -716,37 +716,37 @@ namespace Map {
                                             break;
                                         case 0xc:
                                             iVar18 = 0;
-                                            if (DAT_UnitsState::instance.maxUnitCount < 2)
-                                                goto LAB_004c3fcd;
-                                            pUVar12 = &DAT_UnitsState::instance.units[1].unitType;
-                                            iVar22 = DAT_UnitsState::instance.maxUnitCount - 1;
-                                            do {
-                                                if (((((pUVar12[-1] == Map::Units::ULS_NORMAL)
-                                                          && ((short)pUVar12[4]
-                                                              == DAT_GameSynchronyState::instance.currentPlayerSlotID))
-                                                         && (*(byte*)(pUVar12 + 0x14f) == 0))
-                                                        && (((((pUVar12[0x165] == 0
-                                                                   && (UVar6 = *pUVar12,
-                                                                       UVar6 != Map::Units::UT_E_LADDER))
-                                                                  && ((UVar6 != Map::Units::UT_E_ENGINEER
-                                                                      || (pUVar12[0x17d] != 0))))
-                                                                 && ((UVar6 != Map::Units::UT_S_TOWER
-                                                                     && (UVar6 != Map::Units::UT_S_BATTERINGRAM))))
-                                                            && (UVar6 != Map::Units::UT_S_SHIELD))))
-                                                    && ((((UVar6 != Map::Units::UT_S_MANGONEL
-                                                              && (UVar6 != Map::Units::UT_S_BALLISTA))
-                                                             && (UVar6 != Map::Units::UT_S_CATAPULT))
-                                                        && ((UVar6 != Map::Units::UT_S_FBALLISTA
-                                                            && (UVar6 != Map::Units::UT_S_TREBUCHET)))))) {
-                                                    iVar18 = iVar18 + 1;
+                                            for (iVar22 = 1; iVar22 < DAT_UnitsState::instance.maxUnitCount; iVar22++) {
+                                                if (DAT_UnitsState::instance.units[iVar22].logicalState
+                                                        == Map::Units::ULS_NORMAL
+                                                    && DAT_UnitsState::instance.units[iVar22].owner
+                                                        == DAT_GameSynchronyState::instance.currentPlayerSlotID
+                                                    && DAT_UnitsState::instance.units[iVar22].isStalked == 0
+                                                    && DAT_UnitsState::instance.units[iVar22].unknownTestAgainst0_2
+                                                        == 0) {
+                                                    UVar6 = DAT_UnitsState::instance.units[iVar22].unitType;
+                                                    if (UVar6 != Map::Units::UT_E_LADDER
+                                                        && (UVar6 != Map::Units::UT_E_ENGINEER
+                                                            || DAT_UnitsState::instance.units[iVar22].resourceToDeposit
+                                                                != 0)
+                                                        && UVar6 != Map::Units::UT_S_TOWER
+                                                        && UVar6 != Map::Units::UT_S_BATTERINGRAM
+                                                        && UVar6 != Map::Units::UT_S_SHIELD
+                                                        && UVar6 != Map::Units::UT_S_MANGONEL
+                                                        && UVar6 != Map::Units::UT_S_BALLISTA
+                                                        && UVar6 != Map::Units::UT_S_CATAPULT
+                                                        && UVar6 != Map::Units::UT_S_FBALLISTA
+                                                        && UVar6 != Map::Units::UT_S_TREBUCHET) {
+                                                        iVar18 = iVar18 + 1;
+                                                    }
                                                 }
-                                                pUVar12 = pUVar12 + 0x248;
-                                                iVar22 = iVar22 + -1;
-                                            } while (iVar22);
-                                            if (iVar18)
-                                                goto LAB_004c37cd;
-                                            *_pConditionIsMet = 1;
-                                            local_a0 = local_a0 + 1;
+                                            }
+                                            if (iVar18 == 0) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            } else {
+                                                *_pConditionIsMet = 0;
+                                            }
                                             break;
                                         case 0xd:
                                             cVar17 = this->scenarioEvents[_eventIndex]
@@ -896,7 +896,7 @@ namespace Map {
                                                     this->SEC_Section1090 = this->SEC_Section1080;
                                                 }
                                                 this->SEC_Section1081 = 1;
-                                                if (this->SEC_Section1080 < 1) {
+                                                if (this->SEC_Section1080 <= 0) {
                                                     *_pConditionIsMet = 1;
                                                     local_a0 = local_a0 + 1;
                                                 }
@@ -916,54 +916,52 @@ namespace Map {
                                             }
                                             break;
                                         case 0x12:
-                                            if (DAT_GameCore::instance.gameMode_2 != Game::GM_BUILDERUnk) {
-                                                iVar18 = 0;
-                                                if (DAT_BuildingsState::instance.maxBuildingsCount < 2)
-                                                    goto LAB_004c37cd;
-                                                pBVar13 = &DAT_BuildingsState::instance.buildings[1].buildingType;
-                                                iVar22 = DAT_BuildingsState::instance.maxBuildingsCount + -1;
-                                                do {
-                                                    if (((pBVar13[-1] != ((BuildingLogicalState)0))
-                                                            && (*pBVar13 == Map::Buildings::BT_DAIRYFARM))
-                                                        && (pBVar13[0x65] == 0)) {
-                                                        iVar18 = iVar18 + 1;
-                                                    }
-                                                    pBVar13 = pBVar13 + 0x196;
-                                                    iVar22 = iVar22 + -1;
-                                                } while (iVar22);
-                                                if (iVar18 >= 4) {
-                                                    *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
-                                                } else {
-                                                    *_pConditionIsMet = 0;
-                                                }
+                                            if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk) {
                                                 break;
+                                            }
+                                            iVar18 = 0;
+                                            for (iVar22 = 1; iVar22 < DAT_BuildingsState::instance.maxBuildingsCount;
+                                                iVar22++) {
+                                                if (DAT_BuildingsState::instance.buildings[iVar22].logicalState != 0
+                                                    && DAT_BuildingsState::instance.buildings[iVar22].buildingType
+                                                        == Map::Buildings::BT_DAIRYFARM
+                                                    && DAT_BuildingsState::instance.buildings[iVar22]
+                                                            .currentlyNeededEmployeeCount
+                                                        == 0) {
+                                                    iVar18 = iVar18 + 1;
+                                                }
+                                            }
+                                            if (iVar18 >= 4) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            } else {
+                                                *_pConditionIsMet = 0;
                                             }
                                             break;
                                         case 0x13:
-                                            if (DAT_GameCore::instance.gameMode_2 != Game::GM_BUILDERUnk) {
-                                                iVar18 = 0;
-                                                if (DAT_BuildingsState::instance.maxBuildingsCount < 2)
-                                                    goto LAB_004c37cd;
-                                                pBVar13 = &DAT_BuildingsState::instance.buildings[1].buildingType;
-                                                iVar22 = DAT_BuildingsState::instance.maxBuildingsCount + -1;
-                                                do {
-                                                    if ((((pBVar13[-1] != ((BuildingLogicalState)0))
-                                                             && (*pBVar13 == Map::Buildings::BT_INN))
-                                                            && (pBVar13[0x65] == 0))
-                                                        && (0 < (short)pBVar13[0xef])) {
-                                                        iVar18 = iVar18 + 1;
-                                                    }
-                                                    pBVar13 = pBVar13 + 0x196;
-                                                    iVar22 = iVar22 + -1;
-                                                } while (iVar22);
-                                                if (iVar18 >= 2) {
-                                                    *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
-                                                } else {
-                                                    *_pConditionIsMet = 0;
-                                                }
+                                            if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk) {
                                                 break;
+                                            }
+                                            iVar18 = 0;
+                                            for (iVar22 = 1; iVar22 < DAT_BuildingsState::instance.maxBuildingsCount;
+                                                iVar22++) {
+                                                if (DAT_BuildingsState::instance.buildings[iVar22].logicalState != 0
+                                                    && DAT_BuildingsState::instance.buildings[iVar22].buildingType
+                                                        == Map::Buildings::BT_INN
+                                                    && DAT_BuildingsState::instance.buildings[iVar22]
+                                                            .currentlyNeededEmployeeCount
+                                                        == 0
+                                                    && DAT_BuildingsState::instance.buildings[iVar22]
+                                                            .flagonsOfAleOrCheeseOrReleaseDogs
+                                                        > 0) {
+                                                    iVar18 = iVar18 + 1;
+                                                }
+                                            }
+                                            if (iVar18 >= 2) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            } else {
+                                                *_pConditionIsMet = 0;
                                             }
                                             break;
                                         }
@@ -1312,8 +1310,8 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         }
                                     LAB_004c4621:
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 6:
                                         DAT_GameCore::instance.isTimeHalted = TRUE;
@@ -1426,8 +1424,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0xc:
                                         iVar18 = MACRO_CALL_MEMBER(
@@ -1472,8 +1470,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0xd:
                                         iVar18 = MACRO_CALL_MEMBER(
@@ -1518,8 +1516,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0xe:
                                         iVar18 = MACRO_CALL_MEMBER(
@@ -1569,8 +1567,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0xf:
                                         MACRO_CALL_MEMBER(Map::LandscapeState_Func::ageFourFifthsOfGrowingTrees,
@@ -1607,8 +1605,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0x10:
                                         iVar18 = MACRO_CALL_MEMBER(
@@ -1667,8 +1665,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0x11: {
                                         uint uStack_7c;
@@ -1745,8 +1743,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     }
                                     case 0x12:
@@ -1827,8 +1825,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0x13:
                                         iVar18 = MACRO_CALL_MEMBER(
@@ -1881,8 +1879,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0x14:
                                         BVar11 = MACRO_CALL_MEMBER(
@@ -2021,8 +2019,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0x15:
                                         DAT_GameState::instance.mapAndTime.unitLadyRelated = 1;
@@ -2075,20 +2073,26 @@ namespace Map {
                                                 DAT_BuildingsState::ptr)(
                                                 DAT_GameSynchronyState::instance.currentPlayerSlotID,
                                                 this->scenarioEvents[_eventIndex].data.scenario.actionData);
+                                            /* added by script: "Thieves have stolen some food from our granary." */
                                             if (this->scenarioEvents[_eventIndex].data.scenario.actionData == 100) {
-                                                iVar18 = 0x10;
+                                                MACRO_CALL_MEMBER(
+                                                    Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
+                                                    DAT_VideoBikQueue::ptr)(
+                                                    MACRO_CALL_MEMBER(
+                                                        Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                        DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0x10),
+                                                    DAT_MissionAestheticsDefinedData::instance.RandomEvent14VideoName,
+                                                    "general_message3.wav");
                                             } else {
-                                                iVar18 = 0xe;
+                                                MACRO_CALL_MEMBER(
+                                                    Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
+                                                    DAT_VideoBikQueue::ptr)(
+                                                    MACRO_CALL_MEMBER(
+                                                        Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                        DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0xe),
+                                                    DAT_MissionAestheticsDefinedData::instance.RandomEvent14VideoName,
+                                                    "general_message3.wav");
                                             }
-                                            /*
-                                              added by script: "Thieves have stolen some food from our granary."
-                                             */
-                                            MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                                DAT_VideoBikQueue::ptr)(
-                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, iVar18),
-                                                DAT_MissionAestheticsDefinedData::instance.RandomEvent14VideoName,
-                                                "general_message3.wav");
                                         }
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
@@ -2112,8 +2116,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0x1e:
                                         DAT_GameState::instance
@@ -2122,33 +2126,40 @@ namespace Map {
                                         MACRO_CALL_MEMBER(
                                             Map::Buildings::BuildingsState_Func::spreadFireRandomlyToBuildings,
                                             DAT_BuildingsState::ptr)(
-                                            iVar18, this->scenarioEvents[_eventIndex].data.scenario.actionData);
-                                        iVar18 = MACRO_CALL_MEMBER(
-                                            Map::Buildings::BuildingsState_Func::findFirstBuildingOfType,
-                                            DAT_BuildingsState::ptr)(
                                             DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                                            Map::Buildings::BT_WELL);
-                                        if (iVar18) {
-                                            iVar18 = 0xf;
+                                            this->scenarioEvents[_eventIndex].data.scenario.actionData);
+                                        /* added by script: "There is fire in the castle and we have not built any wells
+                                         * my Liege!" */
+                                        if (MACRO_CALL_MEMBER(
+                                                Map::Buildings::BuildingsState_Func::findFirstBuildingOfType,
+                                                DAT_BuildingsState::ptr)(
+                                                DAT_GameSynchronyState::instance.currentPlayerSlotID,
+                                                Map::Buildings::BT_WELL)) {
+                                            MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0xf),
+                                                DAT_MissionAestheticsDefinedData::instance.RandomEvent15VideoName,
+                                                "general_warning16.wav");
                                         } else if (MACRO_CALL_MEMBER(
                                                        Map::Buildings::BuildingsState_Func::findFirstBuildingOfType,
                                                        DAT_BuildingsState::ptr)(
                                                        DAT_GameSynchronyState::instance.currentPlayerSlotID,
                                                        Map::Buildings::BT_WATERPOT)) {
-                                            iVar18 = 0xf;
+                                            MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0xf),
+                                                DAT_MissionAestheticsDefinedData::instance.RandomEvent15VideoName,
+                                                "general_warning16.wav");
                                         } else {
-                                            iVar18 = 0x11;
+                                            MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
+                                                DAT_VideoBikQueue::ptr)(
+                                                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                                    DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, 0x11),
+                                                DAT_MissionAestheticsDefinedData::instance.RandomEvent15VideoName,
+                                                "general_warning16.wav");
                                         }
-                                        /*
-                                          added by script: "There is fire in the castle and we have not built any
-                                          wells my Liege!"
-                                         */
-                                        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
-                                            DAT_VideoBikQueue::ptr)(
-                                            MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                                DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_ACTION, iVar18),
-                                            DAT_MissionAestheticsDefinedData::instance.RandomEvent15VideoName,
-                                            "general_warning16.wav");
                                         bVar4 = this->scenarioEvents[_eventIndex].data.scenario.repeat;
                                         if ((!bVar4)
                                             || (bVar5 = this->scenarioEvents[_eventIndex].data.scenario.repeatMonths,
@@ -2171,8 +2182,8 @@ namespace Map {
                                             goto LAB_004c4621;
                                         this->scenarioEvents[_eventIndex].header.year++;
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case 0x17:
                                         if (((DAT_GameCore::instance.gameMode_2 != Game::GM_CAMPAIGN_MISSION)
