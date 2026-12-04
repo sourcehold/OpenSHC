@@ -50,10 +50,11 @@ namespace Audio {
                 return 0;
             }
             int const id = playerPoints[highestIndex][0];
-            playerPoints[highestIndex][0] = 0;
             if (id == playerID) {
+                playerPoints[highestIndex][0] = 0;
                 return rank + 1;
             }
+            playerPoints[highestIndex][0] = 0;
         }
         return 0;
     }
