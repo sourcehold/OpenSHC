@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Map/Enums/SiegeSpotScore.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -30,7 +31,8 @@ namespace Map {
             int i = 0;
             if (0 < DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].wide2) {
                 for (; i < DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].wide2; ++i) {
-                    if (DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].wideValuesArray[i].score >= 5999
+                    if (DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].wideValuesArray[i].score
+                            >= Map::Enums::SSS_UNUSABLE_THRESHOLD
                         || DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].wideValuesArray[i].unitID) {
                         continue;
                     }

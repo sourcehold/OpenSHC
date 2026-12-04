@@ -1,5 +1,7 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map/Enums/SiegeSpotScore.hpp"
+
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
 
 namespace OpenSHC {
@@ -11,7 +13,8 @@ namespace Map {
         {
             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moat3 = 0;
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moat2; ++i) {
-                if (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moatValuesArray[i].score < 5999
+                if (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moatValuesArray[i].score
+                        < Map::Enums::SSS_UNUSABLE_THRESHOLD
                     && (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moatValuesArray[i].unitID == 0
                         || includeAll)) {
                     ++DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].moat3;

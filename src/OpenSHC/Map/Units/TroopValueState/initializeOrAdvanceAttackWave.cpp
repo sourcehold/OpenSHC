@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/WildlifeState.func.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
+#include "OpenSHC/Map/Enums/TribeState.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 
 #include "OpenSHC/Globals/DAT_AttackInfoDefinedData.hpp"
