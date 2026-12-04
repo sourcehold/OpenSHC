@@ -46393,7 +46393,7 @@ SHC_3BB0A8C1_0x00521500 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00521690 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00521720 | 98.0% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00521720 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005217E0 | 92.4% | Register allocation differs
 
