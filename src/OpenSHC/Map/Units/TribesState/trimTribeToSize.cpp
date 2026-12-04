@@ -17,7 +17,7 @@ namespace Map {
             int const currentTribeID = DAT_CurrentTribeID::instance;
             int unitSelectionIndex = 0;
             TribesState* const shifted = (TribesState*)((char*)this + currentTribeID * sizeof(Tribe));
-            if (this->tribes[currentTribeID].tribeState == Map::Units::Enums::TS_FREE) {
+            if (this->tribes[currentTribeID].tribeState == Map::Units::Enums::TRS_FREE) {
                 return;
             }
             int const size = shifted->tribes[0].size;

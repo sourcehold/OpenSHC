@@ -23,7 +23,7 @@ namespace Map {
                 this->tribes[tribeID].size = size - 1;
             }
             if (this->tribes[tribeID].size <= 0) {
-                this->tribes[tribeID].tribeState = Map::Units::Enums::TS_EMPTY;
+                this->tribes[tribeID].tribeState = Map::Units::Enums::TRS_EMPTY;
             }
             int const wordIndex = (int)unitID / 16;
             int const bitIndex = (int)unitID % 16;
