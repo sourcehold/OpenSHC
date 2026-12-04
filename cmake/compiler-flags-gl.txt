@@ -451,5 +451,11 @@ src/OpenSHC/Map/Units/UpdateSlave.cpp
 src/OpenSHC/Map/Units/UpdateHealer.cpp
 src/OpenSHC/Map/Units/UpdateSpearman.cpp
 src/OpenSHC/Map/Units/UpdateSlinger.cpp
+src/OpenSHC/Map/Units/UpdateWoodcutter.cpp
+src/OpenSHC/Map/Units/UpdateFletcher.cpp
+src/OpenSHC/Map/Units/UpdatePoleTurner.cpp
+src/OpenSHC/Map/Units/UpdateBlacksmith.cpp
+src/OpenSHC/Map/Units/UpdateArmorer.cpp
+src/OpenSHC/Map/Units/UpdateTanner.cpp
 src/OpenSHC/UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_TextInputRelatedUnk.cpp
 src/OpenSHC/Text/TextEditorState/helpToken.cpp

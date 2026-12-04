@@ -189,6 +189,29 @@ OpenSHC::Map::Units::UpdateFireEater
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
     OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
     OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+OpenSHC::Map::Units::UpdateWoodcutter
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingTileIDs
+    OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
+    OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+    OpenSHC::Map::Units::SetStateToFreetimeWalking
+    OpenSHC::Map::Units::ComputeGoodsProduced
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
+    OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
+    OpenSHC::Map::Units::UnitsState::commitUnitLocation
+OpenSHC::Map::Units::UpdateFletcher
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingTileIDs
+    OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
+    OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+    OpenSHC::Map::Units::SetStateToFreetimeWalking
+    OpenSHC::Map::Units::ComputeGoodsProduced
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
+    OpenSHC::Map::Units::UnitsState::commitUnitLocation
 OpenSHC::Map::Units::UpdateTunneler
     OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
@@ -260,6 +283,52 @@ OpenSHC::Map::Units::UpdateMiller
     OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
     OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
     OpenSHC::Map::Units::UnitsState::commitUnitLocation
+OpenSHC::Map::Units::UpdatePoleTurner
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingTileIDs
+    OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
+    OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+    OpenSHC::Map::Units::SetStateToFreetimeWalking
+    OpenSHC::Map::Units::ComputeGoodsProduced
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
+    OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
+    OpenSHC::Map::Units::UnitsState::commitUnitLocation
+OpenSHC::Map::Units::UpdateBlacksmith
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingTileIDs
+    OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
+    OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+    OpenSHC::Map::Units::SetStateToFreetimeWalking
+    OpenSHC::Map::Units::ComputeGoodsProduced
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
+    OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
+    OpenSHC::Map::Units::UnitsState::commitUnitLocation
+OpenSHC::Map::Units::UpdateArmorer
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingTileIDs
+    OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
+    OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+    OpenSHC::Map::Units::SetStateToFreetimeWalking
+    OpenSHC::Map::Units::ComputeGoodsProduced
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
+    OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
+    OpenSHC::Map::Units::UnitsState::commitUnitLocation
+OpenSHC::Map::Units::UpdateTanner
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
+    OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
+    OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+    OpenSHC::Map::Units::SetStateToFreetimeWalking
+    OpenSHC::Map::Units::ComputeGoodsProduced
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+    OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
 OpenSHC::Map::Units::UpdateCrusaderArcher
     OpenSHC::Rendering::ViewportRenderState::xyAreValid
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
