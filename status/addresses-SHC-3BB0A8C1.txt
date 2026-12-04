@@ -39653,7 +39653,7 @@ SHC_3BB0A8C1_0x004F9DF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F9F00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004FA000 | 68.7% | volatile wall/count; slot layout
+SHC_3BB0A8C1_0x004FA000 | 68.7% | Asm differs: register and stack slot assignment; wall and wallTileCount are volatile
 
 SHC_3BB0A8C1_0x004FA2D0 | 100.0% | Reimplemented
 
@@ -40343,7 +40343,7 @@ SHC_3BB0A8C1_0x004FA759 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004FA75A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004FA760 | 98.6% | offset array partition
+SHC_3BB0A8C1_0x004FA760 | 98.6% | Instruction selection differs: playerID - 40 is a lea in the original, a sub in ours
 
 SHC_3BB0A8C1_0x004FA8D0 | 0.0% | Pending
 
@@ -40569,7 +40569,7 @@ SHC_3BB0A8C1_0x004FB360 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FB3F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004FB4D0 | 93.5% | volatile kind reads; asm differs
+SHC_3BB0A8C1_0x004FB4D0 | 93.5% | Asm differs: an extra movzx and one register choice; kind is read through volatile
 
 SHC_3BB0A8C1_0x004FB770 | 100.0% | Reimplemented
 
@@ -41095,15 +41095,15 @@ SHC_3BB0A8C1_0x004FC7C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FC810 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004FC9E0 | 100.0% | Reimplemented; forceinline + volatile
+SHC_3BB0A8C1_0x004FC9E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004FDB00 | 100.0% | Reimplemented; needs forceinline get()
+SHC_3BB0A8C1_0x004FDB00 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FF080 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FF420 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004FF870 | 100.0% | Reimplemented; needs forceinline get()
+SHC_3BB0A8C1_0x004FF870 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FF990 | 100.0% | Reimplemented
 
@@ -41349,7 +41349,7 @@ SHC_3BB0A8C1_0x004FFF01 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004FFF02 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004FFF10 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x004FFF10 | 99.3% | Only the call target differs: getTotalHeightAtTile is called through a local noinline forwarder
 
 SHC_3BB0A8C1_0x00500060 | 0.0% | Pending
 
@@ -41541,7 +41541,7 @@ SHC_3BB0A8C1_0x00501760 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005017A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005017C0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x005017C0 | 95.0% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
 SHC_3BB0A8C1_0x00501A20 | 100.0% | Reimplemented
 
@@ -41563,19 +41563,19 @@ SHC_3BB0A8C1_0x00501CC8 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00501CD0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00501D90 | 100.0% | Reimplemented; volatile tile/LogicLayer
+SHC_3BB0A8C1_0x00501D90 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00501F50 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00501F50 | 83.9% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
 SHC_3BB0A8C1_0x00501FE0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00502110 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00502110 | 53.0% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
-SHC_3BB0A8C1_0x00502390 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00502390 | 29.9% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
-SHC_3BB0A8C1_0x005024F0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x005024F0 | 61.6% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
-SHC_3BB0A8C1_0x00502680 | 76.4% | FgCodeMotion arm placement
+SHC_3BB0A8C1_0x00502680 | 62.7% | 76.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs
 
 SHC_3BB0A8C1_0x00502950 | 100.0% | Reimplemented
 
@@ -41655,7 +41655,7 @@ SHC_3BB0A8C1_0x005034A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00503720 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005037B0 | 97.3% | slot weights; keep/gate slots
+SHC_3BB0A8C1_0x005037B0 | 97.3% | Register allocation differs, two stack slots swapped
 
 SHC_3BB0A8C1_0x005046A0 | 0.0% | Pending
 
@@ -41959,7 +41959,7 @@ SHC_3BB0A8C1_0x00504A26 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00504A27 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00504A30 | 94.2% | register allocation
+SHC_3BB0A8C1_0x00504A30 | 94.2% | Asm differs: ebp is saved at a different point and the bounds checks are scheduled differently
 
 SHC_3BB0A8C1_0x00504E88 | 0.0% | Pending
 
@@ -42069,7 +42069,7 @@ SHC_3BB0A8C1_0x00504ED1 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00504EE0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00504F10 | 78.0% | register allocation
+SHC_3BB0A8C1_0x00504F10 | 78.0% | Asm differs: 0x14-byte stack frame instead of 0x18, stack slots assigned differently
 
 SHC_3BB0A8C1_0x005050F0 | 0.0% | Pending
 
@@ -42151,11 +42151,11 @@ SHC_3BB0A8C1_0x00507E00 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00507F80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00508030 | 98.0% | imul register naming
+SHC_3BB0A8C1_0x00508030 | 98.0% | Register allocation differs
 
 SHC_3BB0A8C1_0x00508250 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00508540 | 99.3% | jl loop end needs unroll
+SHC_3BB0A8C1_0x00508540 | 99.3% | Asm differs: one loop ends on jne instead of jl
 
 SHC_3BB0A8C1_0x00508590 | 0.0% | Pending
 
@@ -42165,7 +42165,7 @@ SHC_3BB0A8C1_0x00508870 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00508910 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00508A00 | 100.0% | Reimplemented; needs volatile x store
+SHC_3BB0A8C1_0x00508A00 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00508C7C | 0.0% | Pending
 
@@ -42767,7 +42767,7 @@ SHC_3BB0A8C1_0x00508DD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00508EC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00509180 | 100.0% | Reimplemented; forceinline + volatile
+SHC_3BB0A8C1_0x00509180 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0050A74E | 0.0% | Pending
 
@@ -44741,7 +44741,7 @@ SHC_3BB0A8C1_0x005127D0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00512920 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00512940 | 100.0% | Reimplemented; needs forceinline get()
+SHC_3BB0A8C1_0x00512940 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00514480 | 100.0% | Reimplemented
 
@@ -44771,7 +44771,7 @@ SHC_3BB0A8C1_0x00515A20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00515C80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00515DA0 | 98.1% | register allocation
+SHC_3BB0A8C1_0x00515DA0 | 98.1% | Instruction scheduling differs: one stack store comes before a test instead of after
 
 SHC_3BB0A8C1_0x00515F40 | 100.0% | Reimplemented
 
@@ -45133,7 +45133,7 @@ SHC_3BB0A8C1_0x00516B73 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00516B74 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00516B80 | 89.5% | volatile destroyed; tail merge differs
+SHC_3BB0A8C1_0x00516B80 | 89.5% | Asm differs: tail merge and stack slots; destroyed is volatile
 
 SHC_3BB0A8C1_0x005176C8 | 0.0% | Pending
 
@@ -45435,7 +45435,7 @@ SHC_3BB0A8C1_0x00517789 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051778A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00517790 | 99.9% | volatile tile/height; one store order
+SHC_3BB0A8C1_0x00517790 | 99.9% | Instruction scheduling differs: one byte store is placed later
 
 SHC_3BB0A8C1_0x00518068 | 0.0% | Pending
 
