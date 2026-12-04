@@ -147,15 +147,12 @@ namespace Map {
             psVar1 = (short*)&this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
             *psVar1 = *psVar1 + 1;
             /*
-              Signed, and sixteen bits wide. The field is a ushort, so testing it directly
-              gives an unsigned `jbe`; the original has `movzx eax, word ptr [esi + 0x56]`,
-              `cmp ax, 0x32` and a signed `jle`. A `short` local reproduces both - the load
-              may zero-extend because nothing above bit 15 is read, and the test stays
-              signed. The field type is left alone: 43 places read it, most outside this
-              namespace.
+              Both counters are tested through the `short*` that incremented them. The
+              original re-reads each field after the add (`movzx eax, word ptr
+              [esi + 0x56]`, `cmp ax, 0x32`, signed `jle`). A fresh read of the ushort
+              field folds into `cmp word ptr [mem]` instead, and the test is unsigned.
              */
-            short const _attackCounter = (short)this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
-            if (0x32 < _attackCounter) {
+            if (0x32 < *psVar1) {
                 /*
                   The rallying arm comes first: `xor ebx, ebx; cmp word ptr [esi + 0x22e],
                   bx; je 0x109` jumps away when the flag is clear, so the tribe-is-rallying
@@ -173,7 +170,7 @@ namespace Map {
                         _buildingIndex_2 = this->tribes[tribeID].rallyPointCount;
                         iVar5 = this->tribes[tribeID].currentRallyPointIndex + 1;
                         this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                        if (_buildingIndex_2 <= iVar5) {
+                        if (iVar5 >= _buildingIndex_2) {
                             if (this->tribes[tribeID].isRallyingUnk == -1) {
                                 this->tribes[tribeID].currentRallyPointIndex = 0;
                                 this->tribes[tribeID].isRallyingUnk = 0;
@@ -213,7 +210,7 @@ namespace Map {
                           reset and the arm entered on every tick. The original's
                           `cmp ax, 0x3c; jl` skips the whole arm.
                          */
-                        if (0x3c <= this->tribes[tribeID].aggressiveStanceCounter) {
+                        if (0x3c <= *psVar1) {
                             _buildingIndex_2 = this->tribes[tribeID].size;
                             this->tribes[tribeID].aggressiveStanceCounter = 0;
                             if (0 < _buildingIndex_2) {
@@ -250,17 +247,15 @@ namespace Map {
                             if (DAT_PathFindingState::instance.ALG_ResultTile) {
                                 _buildingIndex_2 = DAT_TileMapState::instance
                                                        .BuildingLayer[DAT_PathFindingState::instance.ALG_ResultTile];
-                                if (!_buildingIndex_2) {
-                                    _buildingID = 0;
-                                    _unitInstructionType = ((UnitInstructionType)0x25);
-                                    _buildingIndex = DAT_PathFindingState::instance.ALG_ResultTile;
+                                if (_buildingIndex_2) {
+                                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
+                                        tribeID, (UnitInstructionType)0x26, (int)_buildingIndex_2,
+                                        DAT_BuildingsState::instance.buildings[_buildingIndex_2].uid, 0);
                                 } else {
-                                    _buildingID = DAT_BuildingsState::instance.buildings[_buildingIndex_2].uid;
-                                    _unitInstructionType = ((UnitInstructionType)0x26);
-                                    _buildingIndex = (int)_buildingIndex_2;
+                                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
+                                        tribeID, (UnitInstructionType)0x25,
+                                        DAT_PathFindingState::instance.ALG_ResultTile, 0, 0);
                                 }
-                                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(
-                                    tribeID, _unitInstructionType, _buildingIndex, _buildingID, 0);
                             }
                         }
                     }
