@@ -6,40 +6,39 @@ namespace OpenSHC {
 namespace UI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004DAE90
-    void Credits::InsertElementIntoArrayAt_ec0348_2(
-        int param_1, int xSpace, int param_3, int param_4, int x, int y, int param_7, int width, int param_9)
+    void Credits::InsertElementIntoArrayAt_ec0348_2(int elementType, int xSpace, int field20Unk, int field28Unk, int x,
+        int y, int fadeMode, int width, int field24Unk)
     {
-        if (param_1 == 2) {
-            int _index = -1;
-            for (int i = 0; i < 24; i++) {
-                if (DAT_ARRAY_00ec0348::instance[i].type == 0) {
-                    _index = i;
-                    break;
-                }
-            }
-            if (_index != -1) {
-                DAT_ARRAY_00ec0348::instance[_index].xSpace = xSpace;
-                DAT_ARRAY_00ec0348::instance[_index].blendStrength = 0.0f;
-                DAT_ARRAY_00ec0348::instance[_index].field_0x20 = param_3;
-                DAT_ARRAY_00ec0348::instance[_index].x = x;
-                DAT_ARRAY_00ec0348::instance[_index].y = y;
-                DAT_ARRAY_00ec0348::instance[_index].width = width;
-                DAT_ARRAY_00ec0348::instance[_index].field_0x24 = param_9;
-                DAT_ARRAY_00ec0348::instance[_index].type = 2;
-                DAT_ARRAY_00ec0348::instance[_index].fadeMode = param_7;
-                DAT_ARRAY_00ec0348::instance[_index].field_0x28 = param_4;
-                DAT_ARRAY_00ec0348::instance[_index].field_0x1c = 7;
-                if (param_7 == 1) {
-                    DAT_ARRAY_00ec0348::instance[_index].blendStrength = 31.0f;
-                    return;
-                }
-                if (param_7 == 2) {
-                    DAT_ARRAY_00ec0348::instance[_index].blendStrength = 1.0f;
-                }
+        if (elementType != 2) {
+            return;
+        }
+        int freeIndex = -1;
+        for (int i = 0; i < countof(DAT_ARRAY_00ec0348::instance); i++) {
+            if (DAT_ARRAY_00ec0348::instance[i].type == 0) {
+                freeIndex = i;
+                break;
             }
         }
-        return;
+        if (freeIndex == -1) {
+            return;
+        }
+        DAT_ARRAY_00ec0348::instance[freeIndex].xSpace = xSpace;
+        DAT_ARRAY_00ec0348::instance[freeIndex].blendStrength = 0.0f;
+        DAT_ARRAY_00ec0348::instance[freeIndex].field_0x20 = field20Unk;
+        DAT_ARRAY_00ec0348::instance[freeIndex].x = x;
+        DAT_ARRAY_00ec0348::instance[freeIndex].y = y;
+        DAT_ARRAY_00ec0348::instance[freeIndex].width = width;
+        DAT_ARRAY_00ec0348::instance[freeIndex].field_0x24 = field24Unk;
+        DAT_ARRAY_00ec0348::instance[freeIndex].type = elementType;
+        DAT_ARRAY_00ec0348::instance[freeIndex].fadeMode = fadeMode;
+        DAT_ARRAY_00ec0348::instance[freeIndex].field_0x28 = field28Unk;
+        DAT_ARRAY_00ec0348::instance[freeIndex].field_0x1c = 7;
+        if (fadeMode == 1) {
+            DAT_ARRAY_00ec0348::instance[freeIndex].blendStrength = 31.0f;
+        } else if (fadeMode == 2) {
+            DAT_ARRAY_00ec0348::instance[freeIndex].blendStrength = 1.0f;
+        }
     }
 
-}
-}
+} // namespace UI
+} // namespace OpenSHC
