@@ -1,6 +1,6 @@
 #include "../TribesState.func.hpp"
 
-#include "OpenSHC/Map/Units/Enums/TribeState.hpp"
+#include "OpenSHC/Map/Enums/TribeState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentTribeID.hpp"
@@ -17,7 +17,7 @@ namespace Map {
             int const currentTribeID = DAT_CurrentTribeID::instance;
             int unitSelectionIndex = 0;
             TribesState* const shifted = (TribesState*)((char*)this + currentTribeID * sizeof(Tribe));
-            if (this->tribes[currentTribeID].tribeState == Map::Units::Enums::TS_FREE) {
+            if (this->tribes[currentTribeID].tribeState == Map::Enums::TS_UNUSED) {
                 return;
             }
             int const size = shifted->tribes[0].size;

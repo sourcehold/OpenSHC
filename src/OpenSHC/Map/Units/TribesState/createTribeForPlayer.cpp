@@ -2,7 +2,7 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
-#include "OpenSHC/Map/Units/Enums/TribeState.hpp"
+#include "OpenSHC/Map/Enums/TribeState.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -19,7 +19,7 @@ namespace Map {
         {
             int tribeID;
             for (tribeID = countof(this->tribes) - playerID; tribeID > 0; tribeID -= 8) {
-                if (this->tribes[tribeID].tribeState == Map::Units::Enums::TS_FREE) {
+                if (this->tribes[tribeID].tribeState == Map::Enums::TS_UNUSED) {
                     MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                         sizeof(Tribe), 0, &this->tribes[tribeID]);
                     break;
@@ -29,7 +29,7 @@ namespace Map {
                 return 0;
             }
             this->tribes[tribeID].owner = playerID;
-            this->tribes[tribeID].tribeState = Map::Units::Enums::TS_ACTIVE;
+            this->tribes[tribeID].tribeState = Map::Enums::TS_ACTIVE;
             this->tribes[tribeID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
             ++DAT_GameCore::instance.uniqueGameObjectTracker;
             this->tribes[tribeID].tribeType = (AITribeType)0;

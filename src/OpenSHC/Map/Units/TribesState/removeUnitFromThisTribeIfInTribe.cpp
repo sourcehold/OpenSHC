@@ -1,6 +1,6 @@
 #include "../TribesState.func.hpp"
 
-#include "OpenSHC/Map/Units/Enums/TribeState.hpp"
+#include "OpenSHC/Map/Enums/TribeState.hpp"
 
 #include "OpenSHC/Globals/DAT_UnitSelectionDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -23,7 +23,7 @@ namespace Map {
                 this->tribes[tribeID].size = size - 1;
             }
             if (this->tribes[tribeID].size <= 0) {
-                this->tribes[tribeID].tribeState = Map::Units::Enums::TS_EMPTY;
+                this->tribes[tribeID].tribeState = Map::Enums::TS_DISBANDED;
             }
             int const wordIndex = (int)unitID / 16;
             int const bitIndex = (int)unitID % 16;

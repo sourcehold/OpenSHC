@@ -1,6 +1,6 @@
 #include "../TribesState.func.hpp"
 
-#include "OpenSHC/Map/Units/Enums/TribeState.hpp"
+#include "OpenSHC/Map/Enums/TribeState.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -10,7 +10,7 @@ namespace Map {
         int TribesState::getUnitIDForIndexInTribe(int tribeID, int unitSelectionIndex)
         {
             int count = 0;
-            if (this->tribes[tribeID].tribeState != Map::Units::Enums::TS_ACTIVE) {
+            if (this->tribes[tribeID].tribeState != Map::Enums::TS_ACTIVE) {
                 return 0;
             }
             if (unitSelectionIndex >= this->tribes[tribeID].size) {
