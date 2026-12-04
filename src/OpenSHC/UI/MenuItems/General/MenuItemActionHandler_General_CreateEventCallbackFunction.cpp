@@ -319,10 +319,10 @@ namespace UI {
                     iVar8 = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::findRecentOrSignpostSpawnLocation,
                         DAT_TribesState::ptr)(&spawnX, (uint*)&param_1);
                     if (iVar8 == 0
-                        || (BVar4 = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
-                                DAT_ViewportRenderState::ptr)(spawnX, (uint)(param_1)),
-                            iVar8 = DAT_GameSynchronyState::instance.currentPlayerSlotID, BVar4 == FALSE))
+                        || !MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
+                            DAT_ViewportRenderState::ptr)(spawnX, (uint)(param_1)))
                         break;
+                    iVar8 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                         .eventLionsCountdown = 0xc;
                     iVar7 = DAT_GameState::instance.playerDataArray[iVar8].popularity;
@@ -464,8 +464,10 @@ namespace UI {
                         if (BVar2 == OpenSHC::Map::Buildings::BT_MANORHOUSE) {
                             x1 = (int)(short)DAT_BuildingsState::instance.buildings[iVar8].x + 3;
                             y1 = (int)(short)DAT_BuildingsState::instance.buildings[iVar8].y + 8;
-                        } else if ((BVar2 == OpenSHC::Map::Buildings::BT_STONEKEEP)
-                            || (BVar2 == OpenSHC::Map::Buildings::BT_STRONGHOLD)) {
+                        } else if (BVar2 == OpenSHC::Map::Buildings::BT_STONEKEEP) {
+                            x1 = (int)(short)DAT_BuildingsState::instance.buildings[iVar8].x + 3;
+                            y1 = (int)(short)DAT_BuildingsState::instance.buildings[iVar8].y + 3;
+                        } else if (BVar2 == OpenSHC::Map::Buildings::BT_STRONGHOLD) {
                             x1 = (int)(short)DAT_BuildingsState::instance.buildings[iVar8].x + 3;
                             y1 = (int)(short)DAT_BuildingsState::instance.buildings[iVar8].y + 3;
                         } else if (BVar2 == OpenSHC::Map::Buildings::BT_KEEPFOUR) {
