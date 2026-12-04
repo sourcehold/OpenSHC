@@ -56,9 +56,11 @@ namespace Map {
                 } else {
                     range = unitID;
                 }
-                int const dx = DAT_UnitsState::instance.units[otherUnitID].x - DAT_UnitsState::instance.units[unitID].x;
-                int const dy = DAT_UnitsState::instance.units[otherUnitID].y - DAT_UnitsState::instance.units[unitID].y;
-                if (dx * dx + dy * dy > range) {
+                int const otherX = DAT_UnitsState::instance.units[otherUnitID].x;
+                int const otherY = DAT_UnitsState::instance.units[otherUnitID].y;
+                int const unitX = DAT_UnitsState::instance.units[unitID].x;
+                int const unitY = DAT_UnitsState::instance.units[unitID].y;
+                if ((otherX - unitX) * (otherX - unitX) + (otherY - unitY) * (otherY - unitY) > range) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
                         (UnitType)unitType, 0x1e);
                 } else {
