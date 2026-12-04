@@ -16,7 +16,6 @@ namespace AI {
         this->heatMapYArray[0] = gridY;
         this->buildingApproriateGridXPosition = -1;
         this->buildingAppropriateGridYPosition = -1;
-        // compared against the last index: `>= countof(...)` measured 93.8% instead of 99.3%
         if (gridX > countof(this->heatMaps) - 1 || gridY > countof(this->heatMaps[0]) - 1
             || this->heatMaps[gridX][gridY].isNotNearEdgeUnk) {
             return;

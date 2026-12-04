@@ -1,6 +1,7 @@
 #include "../AIVState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 
@@ -11,10 +12,10 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004ED0B0
     void AIVState::rotateAIV(int orientation)
     {
-        if (orientation == 0) {
+        if (orientation == Map::Enums::MO_NORTH) {
             return;
         }
-        if (orientation == 6) {
+        if (orientation == Map::Enums::MO_WEST) {
             for (int y = 0; y < countof(this->steps); ++y) {
                 for (int x = 0; x < countof(this->steps[0]); ++x) {
                     this->rotatedConstructions[x][countof(this->steps) - 1 - y]
@@ -22,7 +23,7 @@ namespace AI {
                     this->rotatedSteps[x][countof(this->steps) - 1 - y] = this->steps[y][x];
                 }
             }
-        } else if (orientation == 4) {
+        } else if (orientation == Map::Enums::MO_SOUTH) {
             for (int y = 0; y < countof(this->steps); ++y) {
                 for (int x = 0; x < countof(this->steps[0]); ++x) {
                     this->rotatedConstructions[countof(this->steps) - 1 - y][countof(this->steps[0]) - 1 - x]
@@ -31,7 +32,7 @@ namespace AI {
                         = this->steps[y][x];
                 }
             }
-        } else if (orientation == 2) {
+        } else if (orientation == Map::Enums::MO_EAST) {
             for (int y = 0; y < countof(this->steps); ++y) {
                 for (int x = 0; x < countof(this->steps[0]); ++x) {
                     this->rotatedConstructions[countof(this->steps[0]) - 1 - x][y]
