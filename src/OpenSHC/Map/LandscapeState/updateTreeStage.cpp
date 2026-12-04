@@ -63,7 +63,7 @@ namespace Map {
         this->trees[treeID].stage++;
         MACRO_CALL_MEMBER(Map::LandscapeState_Func::setTreeStageRelatedValues, this)(treeID, this->trees[treeID].stage);
         if (this->trees[treeID].stage >= 6) {
-            this->trees[treeID].state = Trees::TS_TO_BE_REMOVED;
+            this->trees[treeID].state = Trees::TSE_TO_BE_REMOVED;
             return;
         }
         if (this->trees[treeID].stage < 4) {
