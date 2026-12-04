@@ -101,13 +101,12 @@ namespace UI {
                     MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderForMissionIndex,
                         DAT_MapPropertiesState::ptr)((char*)DAT_GameCore::instance.missionNumber1to20);
                 }
-                // Clears every event's conditions with a pointer walk: memset is called here instead of
-                // inlined to the original's rep stosd, which costs the match.
-                int* condition = DAT_MapPropertiesState::instance.SEC_EventsExtra[0].conditionIsTrue;
-                for (int remaining = sizeof(DAT_MapPropertiesState::instance.SEC_EventsExtra) / sizeof(int);
-                    remaining != 0; remaining--) {
-                    *condition = 0;
-                    condition++;
+                for (int event = 0; event < countof(DAT_MapPropertiesState::instance.SEC_EventsExtra); event++) {
+                    for (int condition = 0;
+                        condition < countof(DAT_MapPropertiesState::instance.SEC_EventsExtra[event].conditionIsTrue);
+                        condition++) {
+                        DAT_MapPropertiesState::instance.SEC_EventsExtra[event].conditionIsTrue[condition] = 0;
+                    }
                 }
                 DAT_GameState::instance.mapAndTime.field43_0xf0 = 0;
                 DAT_GameState::instance.mapAndTime.field44_0xf4 = 0;

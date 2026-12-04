@@ -34,8 +34,7 @@ namespace UI {
             OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0);
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
             name, nameX, nameY, OpenSHC::Text::TTA_CENTER, 0, 19, FALSE, 0);
-        // the description, "and" and the popularity text are centred as one line
-        // the fear factor or gold description of the player
+        // the fear factor or gold description, "and" and the popularity description are centred as one line
         int width = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC,

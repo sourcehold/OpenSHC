@@ -41,9 +41,8 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB8B0
         void HistoricMissionIntro::MenuView_HistoricMissionIntro_DoEveryFrame()
         {
-            BOOLEnum const windPlaying = MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying,
-                DAT_SoundSystemState::ptr)(Audio::MSS::enums::SND_STR_SFX_1Unk);
-            if (!windPlaying) {
+            if (!MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
+                    Audio::MSS::enums::SND_STR_SFX_1Unk)) {
                 MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playAmbientSoundStreamUnk, DAT_SFXState::ptr)(
                     Audio::SFX::ASFXT_WIND_0);
             }
@@ -54,13 +53,11 @@ namespace UI {
                     FLOAT_00ec0834::instance = 0.0f;
                     DAT_00ed2780::instance = 2;
                 } else if (DAT_00ed2780::instance == 1) {
-                    // 31.0 stays a double: the original subtracts in double precision (fsubr qword)
                     FLOAT_00ec0834::instance = 31.0 - FLOAT_00ec0834::instance;
                     DAT_00ed2780::instance = 2;
                 }
             }
-            int const ticks = MACRO_CALL(UI::Helpers_Func::TicksSinceCounterStart)();
-            if (!ticks) {
+            if (!MACRO_CALL(UI::Helpers_Func::TicksSinceCounterStart)()) {
                 return;
             }
             MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(0, 0, 0);
