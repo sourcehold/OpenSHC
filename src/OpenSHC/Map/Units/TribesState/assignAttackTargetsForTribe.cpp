@@ -36,6 +36,10 @@ namespace Map {
           Two differences remain. The merged copy lands after the last arm (0x3f7),
           where the original keeps the one after the 0x3f2 call. x and y have
           swapped registers. No declaration order of x, y and tile changes that.
+          Loading tile, x, y instead fixes the swap (71.3%) but costs normalized
+          match (66.2% -> 63.9%), so the order stays. Putting the shared code
+          inside the 0x3f2 arm, with the other arms jumping to it, still leaves
+          the last copy.
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x005244D0
         BOOLEnum TribesState::assignAttackTargetsForTribe(int tribeID, SomeTribeBehaviorType targetType)
