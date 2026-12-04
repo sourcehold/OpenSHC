@@ -452,3 +452,10 @@ src/OpenSHC/UI/StatusMenus/RenderStatusMenu_Overview.cpp
 src/OpenSHC/UI/Helpers/SomeFearFactorComputation.cpp
 src/OpenSHC/Map/Units/UpdateHealer.cpp
 src/OpenSHC/Map/Units/UpdateSpearman.cpp
+src/OpenSHC/Map/Units/UpdateSlinger.cpp
+src/OpenSHC/Map/Units/UpdateWoodcutter.cpp
+src/OpenSHC/Map/Units/UpdateFletcher.cpp
+src/OpenSHC/Map/Units/UpdatePoleTurner.cpp
+src/OpenSHC/Map/Units/UpdateBlacksmith.cpp
+src/OpenSHC/Map/Units/UpdateArmorer.cpp
+src/OpenSHC/Map/Units/UpdateTanner.cpp
