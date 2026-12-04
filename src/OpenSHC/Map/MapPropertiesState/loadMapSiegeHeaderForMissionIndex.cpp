@@ -14,7 +14,6 @@ namespace Map {
     {
         // fixme: the header declares the mission number as char*, it is an int
         missionNumber--;
-        // the original tests each group of five missions on its own, with the same call in every branch
         if ((int)missionNumber < 5) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
                 (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[(int)missionNumber]);

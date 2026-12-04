@@ -1,3 +1,6 @@
+// disable deprecation warnings for strcpy
+#pragma warning(disable : 4996)
+
 #include "../SkirmishLobbySetupStructure.func.hpp"
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"

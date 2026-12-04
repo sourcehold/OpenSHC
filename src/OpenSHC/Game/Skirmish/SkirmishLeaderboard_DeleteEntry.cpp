@@ -17,7 +17,6 @@ namespace Game {
         if (index < 0 || index >= DAT_SkMasters2Data::instance.count) {
             return;
         }
-        // close the gap by moving every later entry up one
         for (int i = index; i < DAT_SkMasters2Data::instance.count - 1; i++) {
             DAT_SkMasters2Data::instance.entries[i] = DAT_SkMasters2Data::instance.entries[i + 1];
         }

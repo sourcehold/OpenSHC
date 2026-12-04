@@ -1,14 +1,18 @@
+// disable deprecation warnings for strcpy
+#pragma warning(disable : 4996)
+
 #include "../Skirmish.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
+#include "OpenSHC/Game/Skirmish/Enums/LeaderboardFilter.hpp"
+#include "OpenSHC/Game/Skirmish/Enums/LeaderboardSortColumn.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed3124.hpp"
 #include "OpenSHC/Globals/DAT_MissionDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
 #include "OpenSHC/Globals/DAT_TextManagerObject.hpp"
 #include "OpenSHC/Globals/INT_00eb9b60.hpp"
-#include "OpenSHC/Globals/INT_00ed2bdc.hpp"
 #include "OpenSHC/Globals/INT_ARRAY_00eb0e48.hpp"
 #include "OpenSHC/Globals/INT_ARRAY_00eb96d8.hpp"
 #include "OpenSHC/Globals/INT_ARRAY_00ed27f0.hpp"
@@ -23,14 +27,14 @@ namespace Game {
         for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
             INT_ARRAY_00eb0e48::instance[i] = 1;
         }
-        // filter 1 hides the custom maps (no trail mission score), filter 2 the trail missions
-        if (DAT_00ed3124::instance == 1) {
+        // custom games have no trail mission (score 0)
+        if (DAT_00ed3124::instance == Skirmish::Enums::LF_CRUSADER_TRAIL_ONLY) {
             for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                 if (!DAT_SkMasters2Data::instance.entries[i].score) {
                     INT_ARRAY_00eb0e48::instance[i] = 0;
                 }
             }
-        } else if (DAT_00ed3124::instance == 2) {
+        } else if (DAT_00ed3124::instance == Skirmish::Enums::LF_CUSTOM_GAMES_ONLY) {
             for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                 if (DAT_SkMasters2Data::instance.entries[i].score) {
                     INT_ARRAY_00eb0e48::instance[i] = 0;
@@ -38,9 +42,9 @@ namespace Game {
             }
         }
         // columns 0 and 1 keep the stored order, forwards or backwards
-        if (DAT_MissionDefinedData::instance.sortColumn <= 1) {
+        if (DAT_MissionDefinedData::instance.sortColumn <= Skirmish::Enums::LSC_UNKNOWN_1) {
             INT_00eb9b60::instance = 0;
-            if (DAT_MissionDefinedData::instance.descending == 1) {
+            if (DAT_MissionDefinedData::instance.descending == TRUE) {
                 for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                     if (INT_ARRAY_00eb0e48::instance[i] != 0) {
                         INT_ARRAY_00eb96d8::instance[INT_00eb9b60::instance] = i;
@@ -58,8 +62,7 @@ namespace Game {
             }
             return;
         }
-        // date
-        if (DAT_MissionDefinedData::instance.sortColumn == 4) {
+        if (DAT_MissionDefinedData::instance.sortColumn == Skirmish::Enums::LSC_DATE) {
             INT_00eb9b60::instance = 0;
             for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                 if (INT_ARRAY_00eb0e48::instance[i] != 0) {
@@ -76,9 +79,9 @@ namespace Game {
             return;
         }
         // mission: trail missions by score, custom maps by the first two letters of their name
-        if (DAT_MissionDefinedData::instance.sortColumn == 2) {
+        if (DAT_MissionDefinedData::instance.sortColumn == Skirmish::Enums::LSC_MISSION) {
             INT_00eb9b60::instance = 0;
-            if (DAT_00ed3124::instance == 1) {
+            if (DAT_00ed3124::instance == Skirmish::Enums::LF_CRUSADER_TRAIL_ONLY) {
                 for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                     if (INT_ARRAY_00eb0e48::instance[i] != 0) {
                         INT_ARRAY_00ed27f0::instance[INT_00eb9b60::instance] = i;
@@ -113,8 +116,7 @@ namespace Game {
             MACRO_CALL(Game::Skirmish_Func::Skirmish_SortAIOpponentOrder)(DAT_MissionDefinedData::instance.descending);
             return;
         }
-        // duration
-        if (DAT_MissionDefinedData::instance.sortColumn == 3) {
+        if (DAT_MissionDefinedData::instance.sortColumn == Skirmish::Enums::LSC_DURATION) {
             INT_00eb9b60::instance = 0;
             for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                 if (INT_ARRAY_00eb0e48::instance[i] != 0) {

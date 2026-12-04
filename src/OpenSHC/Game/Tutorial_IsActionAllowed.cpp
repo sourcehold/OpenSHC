@@ -1,5 +1,7 @@
 #include "../Game.func.hpp"
 
+#include "OpenSHC/Game/Enums/TutorialActionType.hpp"
+#include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_00df5558.hpp"
@@ -16,8 +18,8 @@ using WindowsHelper::Enums::BOOLEnum;
 
 /*
   Tells whether the tutorial allows an action at its current step. Everything is allowed when the tutorial
-  restrictions are off. Action types 3 and 4 change the rations and the taxes; the tutorial step decides which
-  setting the player has to pick. No enums exist yet for the action types and their parameters.
+  restrictions are off. For the building actions the parameter is a building type, for the rations and taxes actions
+  the new setting.
  */
 // FUNCTION: STRONGHOLDCRUSADER 0x004BD800
 BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
@@ -26,54 +28,54 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
         return TRUE;
     }
     switch (actionType) {
-    case 1:
+    case Enums::TAT_SELECT_BUILDING:
         if (DAT_TutorialCurrentStep::instance == 2) {
-            if (DAT_00df5558::instance < 2 && actionParam == 40) {
+            if (DAT_00df5558::instance < 2 && actionParam == Map::Buildings::BT_MANORHOUSE) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 5) {
-            if (DAT_00df5558::instance == 0 && actionParam == 19) {
+            if (DAT_00df5558::instance == 0 && actionParam == Map::Buildings::BT_GRANARY) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 17) {
-            if (actionParam == 3 && DAT_00df5560::instance == 0) {
+            if (actionParam == Map::Buildings::BT_WOODCUTTERSHUT && DAT_00df5560::instance == 0) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 21) {
-            if (actionParam == 7) {
+            if (actionParam == Map::Buildings::BT_HUNTERSHUT) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 24) {
-            if (actionParam == 1) {
+            if (actionParam == Map::Buildings::BT_HOVEL) {
                 return TRUE;
             }
         }
         return FALSE;
-    case 2:
+    case Enums::TAT_UNKNOWN_2:
         if (DAT_TutorialCurrentStep::instance == 2) {
-            if (DAT_00df5558::instance < 2 && actionParam == 40) {
+            if (DAT_00df5558::instance < 2 && actionParam == Map::Buildings::BT_MANORHOUSE) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 5) {
-            if (DAT_00df5558::instance == 0 && actionParam == 19 && DAT_00df5560::instance == 0) {
+            if (DAT_00df5558::instance == 0 && actionParam == Map::Buildings::BT_GRANARY
+                && DAT_00df5560::instance == 0) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 17) {
-            // the global is unsigned, the original compares it signed
-            if (actionParam == 3 && (int)DAT_00df5590::instance < 4) {
+            if (actionParam == Map::Buildings::BT_WOODCUTTERSHUT && (int)DAT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 21) {
-            if (actionParam == 7 && (int)DAT_00df5590::instance < 4) {
+            if (actionParam == Map::Buildings::BT_HUNTERSHUT && (int)DAT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 24) {
-            if (actionParam == 1 && DAT_00df5560::instance == 0) {
+            if (actionParam == Map::Buildings::BT_HOVEL && DAT_00df5560::instance == 0) {
                 return TRUE;
             }
         }
         return FALSE;
-    case 3:
+    case Enums::TAT_CHANGE_RATIONS:
         if (DAT_TutorialCurrentStep::instance != 8) {
             return FALSE;
         }
@@ -83,7 +85,7 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
             return FALSE;
         }
         break;
-    case 4:
+    case Enums::TAT_CHANGE_TAXES:
         if (DAT_TutorialCurrentStep::instance != 10) {
             return FALSE;
         }

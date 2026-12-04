@@ -37,7 +37,6 @@ namespace Game {
         }
         // shift the later entries down one; the last one falls off a full table
         for (; count > insertIndex; count--) {
-            // `<= countof - 1`, not `< countof`: the original compares against 249
             if (count <= countof(DAT_SkMasters2Data::instance.entries) - 1) {
                 DAT_SkMasters2Data::instance.entries[count] = DAT_SkMasters2Data::instance.entries[count - 1];
             }

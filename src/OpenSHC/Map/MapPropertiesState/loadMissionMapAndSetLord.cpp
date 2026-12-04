@@ -16,7 +16,6 @@ namespace Map {
     void MapPropertiesState::loadMissionMapAndSetLord(int missionNumber)
     {
         missionNumber--;
-        // the original tests each group of five missions on its own, with the same call in every branch
         if (missionNumber < 5) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMap, this)(
                 (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[missionNumber]);

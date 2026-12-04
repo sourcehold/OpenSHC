@@ -1,3 +1,6 @@
+// disable deprecation warnings for strcpy
+#pragma warning(disable : 4996)
+
 #include "../Synchrony.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
@@ -32,7 +35,6 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
     strcpy(CHAR_ARRAY_00eb0ab0::instance, (char*)mission->mapNameAddress);
     MACRO_CALL(OS_Func::_memset)(
         DAT_GameSynchronyState::instance.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState::instance.DAT_PlayerNames));
-    // do-while: a for-loop here compiles to a different loop than the original
     int player = 0;
     do {
         DAT_GameSynchronyState::instance.currentPlayerFullIDArray[player] = -1;
@@ -52,15 +54,13 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
         MACRO_CALL(Synchrony_Func::ResetAiVariationArrayValue)(i + 1);
     }
     MACRO_CALL(Synchrony_Func::SetAIPlayerNickNames)();
-    int const players = mission->numberOfPlayers;
-    for (int i = 0; i < 8; i++) {
-        DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = (char)(&mission->team1)[i];
-        if (i >= players) {
+    for (int i = 0; i < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray) - 1; i++) {
+        DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = (&mission->team1)[i];
+        if (i >= mission->numberOfPlayers) {
             DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = -1;
         }
     }
     // players in a group play as that team; the others each get a team of their own after the highest group
-    // do-while: a for-loop here is unrolled by the compiler, the original is not
     int highestTeam = 0;
     int playerID = 1;
     do {
@@ -73,7 +73,7 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
             }
         }
         playerID++;
-    } while (playerID < 9);
+    } while (playerID < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray));
     playerID = 1;
     do {
         if (DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[playerID] == 0) {
@@ -81,15 +81,15 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
             DAT_GameState::instance.mapAndTime.playerTeams[playerID] = highestTeam;
         }
         playerID++;
-    } while (playerID < 9);
+    } while (playerID < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray));
     DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance = mission->fairness;
     DAT_GameSynchronyState::instance.skirmishGameIntensityType = mission->startLevels;
     memset(DAT_GameSynchronyState::instance.playerPositionsArray, -10,
         sizeof(DAT_GameSynchronyState::instance.playerPositionsArray));
     // position N of the map goes to the player that lists it
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < countof(DAT_GameSynchronyState::instance.playerPositionsArray); i++) {
         if ((&mission->position1)[i] != 0) {
-            DAT_GameSynchronyState::instance.playerPositionsArray[(&mission->position1)[i] - 1] = (char)i;
+            DAT_GameSynchronyState::instance.playerPositionsArray[(&mission->position1)[i] - 1] = i;
         }
     }
 }
