@@ -2,7 +2,6 @@
 
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -24,10 +23,6 @@
 
 namespace OpenSHC {
 namespace Game {
-
-    using Map::MapType2;
-    using Resources::ResourceType;
-    using WindowsHelper::Enums::BOOLEnum;
 
     // The original walks a pointer to foodClockSpeed and reaches every other PlayerData field by its distance from it.
     // Indexing playerDataArray[playerID] instead makes MSVC base the loop on another field, which shifts every
@@ -51,7 +46,8 @@ namespace Game {
         MACRO_CALL_MEMBER(GameStateStructures_Func::updateFoodTypesInStockForAllPlayers, this)();
         int playerID = 1;
         int* foodClockSpeed = &this->playerDataArray[1].foodClockSpeed;
-        for (; playerID < 9; ++playerID, foodClockSpeed += sizeof(PlayerData) / sizeof(int)) {
+        for (; playerID < countof(this->playerDataArray);
+            ++playerID, foodClockSpeed += sizeof(PlayerData) / sizeof(int)) {
             if (PLAYER_FIELD(int, buildingEntryInfos[Player::Enums::BEIE_KEEP].id) <= 0
                 || PLAYER_FIELD(int, buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id) <= 0) {
                 continue;
@@ -65,8 +61,7 @@ namespace Game {
             PLAYER_FIELD(int, foodClockSpeed) = clockSpeed;
             if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY
                 && MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::isAIPlayer, DAT_GameSynchronyState::ptr)(
-                       playerID)
-                    != FALSE) {
+                    playerID)) {
                 PLAYER_FIELD(int, foodClockSpeed) = (clockSpeed * 60) / 100;
             }
             switch (PLAYER_FIELD(int, rationsSetting)) {
@@ -92,12 +87,11 @@ namespace Game {
                 PLAYER_FIELD(short, foodStorageLevelLastLastMonth) = PLAYER_FIELD(short, foodStorageLevelLastMonth);
                 PLAYER_FIELD(short, foodStorageLevelLastMonth) = leftover;
                 if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                    && DAT_GameState::instance.mapAndTime.singlePlayerHasKeepAndGranary != FALSE) {
+                    && DAT_GameState::instance.mapAndTime.singlePlayerHasKeepAndGranary) {
                     if (PLAYER_FIELD(int, totalFood) == 0) {
                         if (DAT_CounterFoodWarningInterval::instance == 0
-                            && MACRO_CALL_MEMBER(
-                                   Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
-                                == FALSE) {
+                            && !MACRO_CALL_MEMBER(
+                                Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()) {
                             // "No food distributed this month"
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                 s_food_warning4_wav_005a509c);
@@ -109,16 +103,14 @@ namespace Game {
                     } else if (leftover < 2 && leftover != PLAYER_FIELD(short, foodStorageLevelLastLastMonth)
                         && PLAYER_FIELD(int, rationsSetting) != 0) {
                         if (leftover == 1) {
-                            if (MACRO_CALL_MEMBER(
-                                    Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
-                                == FALSE) {
+                            if (!MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying,
+                                    DAT_SoundSystemState::ptr)()) {
                                 // "Granary stocks are very low sire"
                                 MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                     s_food_warning2_wav_005a5088);
                             }
-                        } else if (MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying,
-                                       DAT_SoundSystemState::ptr)()
-                            == FALSE) {
+                        } else if (!MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying,
+                                       DAT_SoundSystemState::ptr)()) {
                             // "We are almost out of food sire"
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                 s_food_warning3_wav_005a5074);
@@ -162,5 +154,5 @@ namespace Game {
 
 #undef PLAYER_FIELD
 
-}
-}
+} // namespace Game
+} // namespace OpenSHC

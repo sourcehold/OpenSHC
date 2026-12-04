@@ -1,6 +1,5 @@
 #include "../GameStateStructures.func.hpp"
 
-#include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -14,12 +13,10 @@
 namespace OpenSHC {
 namespace Game {
 
-    using WindowsHelper::Enums::BOOLEnum;
-
     // FUNCTION: STRONGHOLDCRUSADER 0x0045AF30
     void GameStateStructures::computePopulationStatistics()
     {
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(this->playerDataArray); ++playerID) {
             this->playerDataArray[playerID].currentPopulation
                 = ((this->playerDataArray[playerID].countEntities
                        - this->playerDataArray[playerID].nonInteractiveCitizenCountUnk)
@@ -56,31 +53,36 @@ namespace Game {
                 }
                 this->playerDataArray[playerID].blessedPeoplePercentage = blessedPercentage;
             }
-            if (this->mapAndTime.startOfDay != FALSE) {
+            if (this->mapAndTime.startOfDay) {
                 this->playerDataArray[playerID]
                     .populationGrowth[this->playerDataArray[playerID].populationGrowthStatisticCounter]
                     = this->playerDataArray[playerID].availablePeasantsOrHousedPeasants;
                 ++this->playerDataArray[playerID].populationGrowthStatisticCounter;
-                if (this->playerDataArray[playerID].populationGrowthStatisticCounter >= 8) {
+                if (this->playerDataArray[playerID].populationGrowthStatisticCounter
+                    >= countof(this->playerDataArray[playerID].populationGrowth)) {
                     this->playerDataArray[playerID].populationGrowthStatisticCounter = 0;
                 }
                 int growthSum = 0;
-                for (int sample = 0; sample < 8; ++sample) {
+                for (int sample = 0; sample < countof(this->playerDataArray[playerID].populationGrowth); ++sample) {
                     growthSum += this->playerDataArray[playerID].populationGrowth[sample];
                 }
-                this->playerDataArray[playerID].averagePopulationGrowthUnk = growthSum / 8;
+                this->playerDataArray[playerID].averagePopulationGrowthUnk
+                    = growthSum / countof(this->playerDataArray[playerID].populationGrowth);
             }
             if (this->mapAndTime.monthChanged != 0) {
-                if (this->mapAndTime.populationIndex < 300) {
+                if (this->mapAndTime.populationIndex < countof(this->mapAndTime.playerPopulationStatistics[playerID])) {
                     this->mapAndTime.playerPopulationStatistics[playerID][this->mapAndTime.populationIndex]
                         = (short)this->playerDataArray[playerID].currentPopulation;
                 } else {
                     // Running average move values
-                    for (int sample = 0; sample < 299; ++sample) {
+                    for (int sample = 0; sample < countof(this->mapAndTime.playerPopulationStatistics[playerID]) - 1;
+                        ++sample) {
                         this->mapAndTime.playerPopulationStatistics[playerID][sample]
                             = this->mapAndTime.playerPopulationStatistics[playerID][sample + 1];
                     }
-                    this->mapAndTime.playerPopulationStatistics[playerID][299]
+                    this->mapAndTime
+                        .playerPopulationStatistics[playerID]
+                                                   [countof(this->mapAndTime.playerPopulationStatistics[playerID]) - 1]
                         = (short)this->playerDataArray[playerID].currentPopulation;
                 }
             }
@@ -113,5 +115,5 @@ namespace Game {
         MACRO_CALL_MEMBER(GameStateStructures_Func::updateFoodTypesInStockForAllPlayers, this)();
     }
 
-}
-}
+} // namespace Game
+} // namespace OpenSHC

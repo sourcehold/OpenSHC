@@ -17,12 +17,10 @@
 namespace OpenSHC {
 namespace Game {
 
-    using WindowsHelper::Enums::BOOLEnum;
-
     // FUNCTION: STRONGHOLDCRUSADER 0x00455E10
     void GameStateStructures::resetVariousCountsAndStatisticsAndStartGoodsAndResources()
     {
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(this->playerDataArray); ++playerID) {
             this->playerDataArray[playerID].weeksWithoutFood = 0;
             this->playerDataArray[playerID].foodTypesCurrentlyEaten = 0;
             this->playerDataArray[playerID].largestPopularityChangeReason = 0;
@@ -30,13 +28,13 @@ namespace Game {
             this->playerDataArray[playerID].foodStorageLevelLastMonth = 0;
             this->playerDataArray[playerID].vclock = 2000;
             this->playerDataArray[playerID].someCount43 = 0;
-            int startingPopularity = this->mapAndTime.startingPopularity * 10;
+            int const startingPopularity = this->mapAndTime.startingPopularity * 10;
             this->playerDataArray[playerID].popularity = startingPopularity;
             this->playerDataArray[playerID].storedPopularityPercent = startingPopularity;
             this->playerDataArray[playerID].someCount44 = (short)startingPopularity;
             this->playerDataArray[playerID].taxesSetting = 3;
             this->playerDataArray[playerID].rationsSetting = 2;
-            int currentPlayerRations
+            int const currentPlayerRations
                 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                       .rationsSetting;
             this->playerDataArray[playerID].rationsSetting2 = currentPlayerRations;
@@ -124,5 +122,5 @@ namespace Game {
         }
     }
 
-}
-}
+} // namespace Game
+} // namespace OpenSHC

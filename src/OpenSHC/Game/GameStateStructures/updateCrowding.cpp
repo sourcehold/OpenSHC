@@ -12,7 +12,7 @@ namespace Game {
     void GameStateStructures::updateCrowding()
     {
         int* currentPopulation = &this->playerDataArray[1].currentPopulation;
-        for (int playerID = 1; playerID != 9; ++playerID) {
+        for (int playerID = 1; playerID != countof(this->playerDataArray); ++playerID) {
             int populationCap = PLAYER_FIELD(int, populationCap);
             int population = PLAYER_FIELD(int, currentPopulation);
             // The pointer advance is written in both exits: with it in the loop header MSVC swaps two registers.
@@ -34,5 +34,5 @@ namespace Game {
 
 #undef PLAYER_FIELD
 
-}
-}
+} // namespace Game
+} // namespace OpenSHC

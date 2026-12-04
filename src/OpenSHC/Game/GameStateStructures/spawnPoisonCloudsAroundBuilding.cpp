@@ -6,6 +6,7 @@
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -18,8 +19,7 @@
 namespace OpenSHC {
 namespace Game {
 
-    using DE::SHCDE::eSFX;
-    using Map::Entities::EntityType;
+    using namespace Map::LogicHelpers;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00459A20
     void GameStateStructures::spawnPoisonCloudsAroundBuilding(int buildingID)
@@ -38,7 +38,10 @@ namespace Game {
                 continue;
             }
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[yPosition].addXgetTile + xPosition;
-            if ((DAT_TileMapState::instance.LogicLayer[tile] & 0x4a5014b1U) != 0) {
+            if ((DAT_TileMapState::instance.LogicLayer[tile]
+                    & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
+                        | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
+                != 0) {
                 attemptsLeft--;
                 continue;
             }
@@ -55,5 +58,5 @@ namespace Game {
         }
     }
 
-}
-}
+} // namespace Game
+} // namespace OpenSHC
