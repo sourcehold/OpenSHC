@@ -105,7 +105,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
 {
     short _activation;
     uint _cookie;
-    int _xScreenSize;
     BOOLEnum _restore;
     BOOL _paintInGameMenuCheck;
     int _newIndex;
@@ -123,7 +122,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     BOOL _cheatInGameMenuCheck1;
     BOOL _tauntInGameMenuCheck;
     BOOLEnum _fkeyIngameMenuCheck;
-    char* _pCurrentText2;
+    int _textLength;
     int iVar3;
     uint uVar10;
     int _screenOffset;
@@ -137,7 +136,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     uint _buildingID;
     int _barracksCtrl;
     int _currentPlayerSlotID;
-    int _yScreenSize;
     int* _pGold;
     int _lordID;
     int _playerLordUID;
@@ -147,7 +145,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     ushort _buildingY;
     MouseClickInteraction _clickType;
     XYPairShort _tile;
-    char cVar1;
     _currentPlayerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
     _cookie = MSVC_SecurityCookie::instance ^ (uint)&_hwnd;
     _hwnd = windowHandle;
@@ -171,9 +168,8 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         break;
     case WM_SIZE:
         if (DAT_WindowAndDirectDraw::instance.runGameAsExclusiveFullscreen) {
-            _yScreenSize = GetSystemMetrics(SM_CYSCREEN);
-            _xScreenSize = GetSystemMetrics(SM_CXSCREEN);
-            SetRect(&DAT_WindowAndDirectDraw::instance.clientOnScreenCoords, 0, 0, _xScreenSize, _yScreenSize);
+            SetRect(&DAT_WindowAndDirectDraw::instance.clientOnScreenCoords, 0, 0, GetSystemMetrics(SM_CXSCREEN),
+                GetSystemMetrics(SM_CYSCREEN));
             break;
         }
         goto LAB_004b2b45;
@@ -211,9 +207,9 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 1;
         break;
     case WM_DISPLAYCHANGE:
-        DAT_WindowAndDirectDraw::instance.screenHorizontalResolutionInPixels = lParam & 0xffff;
-        DAT_WindowAndDirectDraw::instance.screenVerticalResolutionInPixels = (uint)lParam >> 0x10;
         DAT_WindowAndDirectDraw::instance.depthBitsPerPixel = wParam;
+        DAT_WindowAndDirectDraw::instance.screenHorizontalResolutionInPixels = (ushort)lParam;
+        DAT_WindowAndDirectDraw::instance.screenVerticalResolutionInPixels = (uint)lParam >> 0x10;
         break;
     case WM_SETFOCUS:
         MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::resumeAudioSample, DAT_SoundSystemState::ptr)();
@@ -248,7 +244,10 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             MACRO_CALL_MEMBER(UI::Rendering::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(
                 1);
         }
-        goto LAB_004b2cfd;
+    LAB_004b2cfd:
+        DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
+        DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
+        break;
     case WM_DESTROY:
         DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 3;
         DAT_WindowAndDirectDraw::instance.windowHandle = (HWND__*)0x0;
@@ -383,8 +382,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 /*
                   zoom
                  */
-                MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(
-                    (uint)(!DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk));
+                if (DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk) {
+                    MACRO_CALL_MEMBER(
+                        Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(0);
+                } else {
+                    MACRO_CALL_MEMBER(
+                        Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(1);
+                }
                 DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
                 DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
             }
@@ -445,12 +449,8 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 if (DAT_UserTextHandlerState::instance.textArrayIndex == ((TextArrayIndexType)4)) {
                     _pCurrentText = MACRO_CALL_MEMBER(
                         Text::UserTextHandler_Func::getCurrentText, DAT_UserTextHandlerState::ptr)();
-                    _pCurrentText2 = _pCurrentText;
-                    do {
-                        cVar1 = *_pCurrentText2;
-                        _pCurrentText2 = _pCurrentText2 + 1;
-                    } while (cVar1 != '\0');
-                    for (_textIndex = 0; _textIndex < (int)_pCurrentText2 - (int)(_pCurrentText + 1); _textIndex++) {
+                    _textLength = strlen(_pCurrentText);
+                    for (_textIndex = 0; _textIndex < _textLength; _textIndex++) {
                         if (_pCurrentText[_textIndex] != ' ') {
                             DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 0;
                             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
@@ -829,14 +829,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 && ((DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT
                     && (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_MULTIPLAYER)))) {
                 DAT_GameCore::instance.gamePausedLogical = DAT_GameCore::instance.gamePausedLogical ^ 1;
-                if (!DAT_GameCore::instance.gamePausedLogical) {
-                    if (DAT_GameCore::instance.genieVoiceActive) {
-                        /*
-                          "Game running"
-                         */
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)("game_running.wav");
-                    }
-                } else {
+                if (DAT_GameCore::instance.gamePausedLogical) {
                     MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
                         UI::Enums::DEID_GAME_PAUSED_TEXT, 1);
                     DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
@@ -845,6 +838,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           "Game paused"
                          */
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)("game_paused.wav");
+                    }
+                } else {
+                    if (DAT_GameCore::instance.genieVoiceActive) {
+                        /*
+                          "Game running"
+                         */
+                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)("game_running.wav");
                     }
                 }
             }
@@ -1324,17 +1324,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     || (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_NONE))
                 || (DAT_MouseState::instance.rightClickState))
                 break;
-            if (!DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk) {
-                MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(
-                    1);
-            } else {
+            if (DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk) {
                 MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(
                     0);
+                goto LAB_004b2cfd;
             }
-        LAB_004b2cfd:
-            DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
-            DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
-            break;
+            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(1);
+            goto LAB_004b2cfd;
         case 'Q':
             /*
               Q
