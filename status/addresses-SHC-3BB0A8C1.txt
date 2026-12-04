@@ -46913,7 +46913,7 @@ SHC_3BB0A8C1_0x00524D80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00524E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524EF0 | 71.7% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00524EF0 | 72.6% | Register allocation: the bubble-sort counter takes ebx; the original keeps it in the tribeID parameter slot
 
 SHC_3BB0A8C1_0x00525060 | 0.0% | Pending
 

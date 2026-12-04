@@ -17,11 +17,11 @@ namespace Map {
         void TribesState::applyUnitTopSpeedDelayBasedOnTribeSize(int tribeID, BOOLEnum skipDistanceSort)
         {
             short* const tribeSize = &this->tribes[tribeID].size;
-            int i = 0;
+            int i;
             int j;
             int swapped;
             if (*tribeSize >= 40) {
-                for (; i < *tribeSize; ++i) {
+                for (i = 0; i < *tribeSize; ++i) {
                     int const unitID = MACRO_CALL_MEMBER(
                         OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, i);
                     DAT_UnitsState::instance.units[unitID].topSpeedDelayIndex = (short)(i < 199 ? i : 199);
@@ -31,7 +31,7 @@ namespace Map {
             this->someUnitIDArrayCount = 0;
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                 sizeof(this->someUnitIDMovementDistancePair), 0, this->someUnitIDMovementDistancePair);
-            for (; i < *tribeSize; ++i) {
+            for (i = 0; i < *tribeSize; ++i) {
                 int const unitID = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, i);
                 if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
