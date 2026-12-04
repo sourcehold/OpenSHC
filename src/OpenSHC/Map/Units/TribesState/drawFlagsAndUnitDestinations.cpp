@@ -45,11 +45,11 @@ namespace Map {
               (`test ax, ax`, `jge`, `mov esi, 1`).
              */
             if (_isRallying && DAT_GameSynchronyState::instance.currentPlayerSlotID == this->tribes[tribeID].owner) {
-                uint _rallyIndex = 0;
+                int _rallyIndex = 0;
                 if (_isRallying < 0) {
                     _rallyIndex = 1;
                 }
-                if ((int)_rallyIndex < (int)this->tribes[tribeID].rallyPointCount) {
+                if (_rallyIndex < (int)this->tribes[tribeID].rallyPointCount) {
                     _pRallyPoints = this->tribes[tribeID].rallyPointArray + _rallyIndex;
                     do {
                         /*
@@ -57,8 +57,8 @@ namespace Map {
                          */
                         MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                             DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW,
-                            (int)(((*_pRallyPoints)[0] + DAT_TileMapState::instance.flagAnimationFrame + _rallyIndex
-                                      + (*_pRallyPoints)[1])
+                            (int)(((*_pRallyPoints)[0] + (int)DAT_TileMapState::instance.flagAnimationFrame
+                                      + _rallyIndex + (*_pRallyPoints)[1])
                                     % 10
                                 + 0x61),
                             0x12, -1,
@@ -67,7 +67,7 @@ namespace Map {
                             0xa0022);
                         _rallyIndex = _rallyIndex + 1;
                         _pRallyPoints = _pRallyPoints + 1;
-                    } while ((int)_rallyIndex < (int)this->tribes[tribeID].rallyPointCount);
+                    } while (_rallyIndex < (int)this->tribes[tribeID].rallyPointCount);
                 }
             }
             int iVar5 = 0;
@@ -130,81 +130,80 @@ namespace Map {
                                     UVar2 != Map::Units::UIT_UNIT_ATTACK_UNIT)
                                 && UVar2 != Map::Units::UIT_ATTACK_LAND
                                 && UVar2 != Map::Units::UIT_MAN_SIEGE_EQUIPMENT) {
+                                tile = (int)DAT_UnitsState::instance.units[_unitID].plannedDestinationX
+                                    + DAT_ViewportRenderState::instance
+                                          .translationMatrix[DAT_UnitsState::instance.units[_unitID]
+                                                  .plannedDestinationY]
+                                          .addXgetTile;
                                 iVar4 = DAT_TileMapState::instance.cursorOverlayAnimationFrame + -1;
                                 if (!(iVar4 < 8)) {
                                     iVar4 = 0xf - iVar4;
                                 }
                                 MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                                    DAT_ViewportRenderState::ptr)(IO::Graphics::GID_CURSORS, iVar4 + 0x52, 0xc, 6,
-                                    (int)DAT_UnitsState::instance.units[_unitID].plannedDestinationX
-                                        + DAT_ViewportRenderState::instance
-                                            .translationMatrix[DAT_UnitsState::instance.units[_unitID]
-                                                    .plannedDestinationY]
-                                            .addXgetTile,
-                                    2);
+                                    DAT_ViewportRenderState::ptr)(
+                                    IO::Graphics::GID_CURSORS, iVar4 + 0x52, 0xc, 6, tile, 2);
                             }
                         }
                         UVar2 = DAT_UnitsState::instance.units[_unitID].targetingType;
-                        if ((UVar2 == Map::Units::UIT_ATTACK_LAND) || (UVar2 == Map::Units::UIT_THROW_COW)) {
+                        if (UVar2 == Map::Units::UIT_ATTACK_LAND || UVar2 == Map::Units::UIT_THROW_COW) {
                             MACRO_CALL_MEMBER(Map::TileMapState_Func::spawnFloatingNumberAroundTile,
                                 DAT_TileMapState::ptr)((int)DAT_UnitsState::instance.units[_unitID].attackAtTileX,
                                 (int)(DAT_UnitsState::instance.units[_unitID].attackAtTileY),
                                 (int)(DAT_UnitsState::instance.units[_unitID].unkAttackRelated));
-                        } else {
-                            if (UVar2 == Map::Units::UIT_FILL_MOAT) {
-                                iVar4 = (int)DAT_UnitsState::instance.units[_unitID].targetX
-                                    + DAT_ViewportRenderState::instance
-                                          .translationMatrix[DAT_UnitsState::instance.units[_unitID].targetY]
-                                          .addXgetTile;
-                            } else {
-                                if (UVar2 != Map::Units::UIT_DIG_MOAT) {
-                                    if (UVar2 == Map::Units::UIT_UNIT_ATTACK_UNIT) {
-                                        sVar1 = DAT_UnitsState::instance.units[_unitID]
-                                                    .targetedUnitID__OR__engineerMannedSiegeEngineRef;
-                                        if ((DAT_UnitsState::instance.units[sVar1].uid
-                                                == DAT_UnitsState::instance.units[_unitID]
-                                                    .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)
-                                            && (DAT_UnitsState::instance.units[sVar1].logicalState
-                                                == Map::Units::ULS_NORMAL)) {
-                                            DAT_UnitsState::instance.units[sVar1].field_0x6c = 1;
-                                        }
-                                    } else if (UVar2 == Map::Units::UIT_ATTACK_BUILDING) {
-                                        sVar1 = DAT_UnitsState::instance.units[_unitID].targetID_OR_targetBuildingID;
-                                        if ((sVar1)
-                                            && (DAT_BuildingsState::instance.buildings[sVar1].uid
-                                                == DAT_UnitsState::instance.units[_unitID]
-                                                    .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
-                                            DAT_BuildingsState::instance.buildings[sVar1].targetMarker = 1;
-                                        }
-                                    } else if (UVar2 == Map::Units::UIT_LIGHT_PITCH) {
-                                        sVar1 = DAT_UnitsState::instance.units[_unitID].targetID_OR_targetBuildingID;
-                                        if ((sVar1)
-                                            && (DAT_TileMapState::instance.pitchDitches[sVar1].uid
-                                                == DAT_UnitsState::instance.units[_unitID]
-                                                    .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
-                                            DAT_TileMapState::instance
-                                                .MiscDisplayLayer[DAT_TileMapState::instance.pitchDitches[sVar1].tile]
-                                                = DAT_TileMapState::instance.MiscDisplayLayer
-                                                      [DAT_TileMapState::instance.pitchDitches[sVar1].tile]
-                                                | 0x4000;
-                                        }
-                                    } else {
-                                        uint uVar3 = DAT_UnitsState::instance.units[_unitID].targetedBuildingTile;
-                                        if ((uVar3) && (DAT_TileMapState::instance.BuildingLayer[uVar3] != 0)) {
-                                            DAT_BuildingsState::instance
-                                                .buildings[DAT_TileMapState::instance.BuildingLayer[uVar3]]
-                                                .targetMarker = 1;
-                                        }
-                                    }
-                                    continue;
-                                }
-                                iVar4 = (int)DAT_UnitsState::instance.units[_unitID].targetX
-                                    + DAT_ViewportRenderState::instance
-                                          .translationMatrix[DAT_UnitsState::instance.units[_unitID].targetY]
-                                          .addXgetTile;
-                            }
+                        } else if (UVar2 == Map::Units::UIT_FILL_MOAT) {
                             MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingTextElement,
-                                DAT_ViewportRenderState::ptr)(0x4e, 6, -0x20, iVar4, 2);
+                                DAT_ViewportRenderState::ptr)(0x4e, 6, -0x20,
+                                (int)DAT_UnitsState::instance.units[_unitID].targetX
+                                    + DAT_ViewportRenderState::instance
+                                        .translationMatrix[DAT_UnitsState::instance.units[_unitID].targetY]
+                                        .addXgetTile,
+                                2);
+                        } else if (UVar2 == Map::Units::UIT_DIG_MOAT) {
+                            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingTextElement,
+                                DAT_ViewportRenderState::ptr)(0x4e, 6, -0x20,
+                                (int)DAT_UnitsState::instance.units[_unitID].targetX
+                                    + DAT_ViewportRenderState::instance
+                                        .translationMatrix[DAT_UnitsState::instance.units[_unitID].targetY]
+                                        .addXgetTile,
+                                2);
+                        } else if (UVar2 == Map::Units::UIT_UNIT_ATTACK_UNIT) {
+                            int const targetUnitID = DAT_UnitsState::instance.units[_unitID]
+                                                         .targetedUnitID__OR__engineerMannedSiegeEngineRef;
+                            if ((DAT_UnitsState::instance.units[targetUnitID].uid
+                                    == DAT_UnitsState::instance.units[_unitID]
+                                        .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)
+                                && (DAT_UnitsState::instance.units[targetUnitID].logicalState
+                                    == Map::Units::ULS_NORMAL)) {
+                                DAT_UnitsState::instance.units[targetUnitID].field_0x6c = 1;
+                            }
+                        } else if (UVar2 == Map::Units::UIT_ATTACK_BUILDING) {
+                            short const buildingID
+                                = DAT_UnitsState::instance.units[_unitID].targetID_OR_targetBuildingID;
+                            if ((buildingID)
+                                && (DAT_BuildingsState::instance.buildings[buildingID].uid
+                                    == DAT_UnitsState::instance.units[_unitID]
+                                        .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
+                                DAT_BuildingsState::instance.buildings[buildingID].targetMarker = 1;
+                            }
+                        } else if (UVar2 == Map::Units::UIT_LIGHT_PITCH) {
+                            short const pitchDitchID
+                                = DAT_UnitsState::instance.units[_unitID].targetID_OR_targetBuildingID;
+                            if ((pitchDitchID)
+                                && (DAT_TileMapState::instance.pitchDitches[pitchDitchID].uid
+                                    == DAT_UnitsState::instance.units[_unitID]
+                                        .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
+                                DAT_TileMapState::instance
+                                    .MiscDisplayLayer[DAT_TileMapState::instance.pitchDitches[pitchDitchID].tile]
+                                    = DAT_TileMapState::instance
+                                          .MiscDisplayLayer[DAT_TileMapState::instance.pitchDitches[pitchDitchID].tile]
+                                    | 0x4000;
+                            }
+                        } else {
+                            uint uVar3 = DAT_UnitsState::instance.units[_unitID].targetedBuildingTile;
+                            if ((uVar3) && (DAT_TileMapState::instance.BuildingLayer[uVar3] != 0)) {
+                                DAT_BuildingsState::instance.buildings[DAT_TileMapState::instance.BuildingLayer[uVar3]]
+                                    .targetMarker = 1;
+                            }
                         }
                     }
                 } while (iVar5 < this->tribes[tribeID].size);

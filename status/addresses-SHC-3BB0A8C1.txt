@@ -46861,7 +46861,7 @@ SHC_3BB0A8C1_0x005237F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00523920 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00523A30 | 57.6% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00523A30 | 78.1% | Constant 1 in edi with the unit index on the stack; operand order in the rally-flag sum
 
 SHC_3BB0A8C1_0x00523B00 | 0.0% | Pending
 
