@@ -347,7 +347,6 @@ src/OpenSHC/Map/Units/UnitsState/processUnitMove.cpp
 src/OpenSHC/Map/Units/UnitsState/recomputeTroopValuesForPlayer.cpp
 src/OpenSHC/Map/Units/UnitsState/removeUnitsSameTileLinkageIfNoLongerApplicable.cpp
 src/OpenSHC/Map/Units/UnitsState/selectWorkerSpeechOrMoraleStateID.cpp
-src/OpenSHC/Map/Units/UnitsState/setDestinationForUnit.cpp
 src/OpenSHC/Map/Units/UnitsState/shootProjectile.cpp
 src/OpenSHC/Map/Units/UnitsState/shouldUnitsEngageInMelee.cpp
 src/OpenSHC/Map/Units/UnitsState/spawnUnit.cpp
