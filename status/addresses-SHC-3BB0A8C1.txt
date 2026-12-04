@@ -45875,7 +45875,7 @@ SHC_3BB0A8C1_0x0051B2A0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051B310 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051B420 | 84.2% | early-exit wall, const 1 reg
+SHC_3BB0A8C1_0x0051B420 | 88.4% | early-exit wall, const 1 reg
 
 SHC_3BB0A8C1_0x0051B570 | 100.0% | Reimplemented
 
