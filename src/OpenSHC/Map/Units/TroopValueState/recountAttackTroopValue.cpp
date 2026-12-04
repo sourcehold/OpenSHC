@@ -166,10 +166,10 @@ namespace Map {
                         > DAT_TroopValueState::instance.attackInfo.aiTroops * 3)
                     && (DAT_TroopValueState::instance.attackInfo.aiTroops < _limit)) {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::recountTotalTroopValue, this)();
-                    if (DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[5]
-                            + DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[4]
+                    if (DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[2]
                             + DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[3]
-                            + DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[2]
+                            + DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[4]
+                            + DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[5]
                         < 30) {
                         DAT_TroopValueState::instance.attackInfo.lowTroopValueRelated = TRUE;
                     }
