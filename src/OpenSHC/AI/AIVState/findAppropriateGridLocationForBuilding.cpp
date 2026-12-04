@@ -16,37 +16,40 @@ namespace AI {
         this->heatMapYArray[0] = gridY;
         this->buildingApproriateGridXPosition = -1;
         this->buildingAppropriateGridYPosition = -1;
-        if (gridX > 79 || gridY > 79 || this->heatMaps[gridX][gridY].isNotNearEdgeUnk) {
+        // compared against the last index: `>= countof(...)` measured 93.8% instead of 99.3%
+        if (gridX > countof(this->heatMaps) - 1 || gridY > countof(this->heatMaps[0]) - 1
+            || this->heatMaps[gridX][gridY].isNotNearEdgeUnk) {
             return;
         }
         ++this->mapExtraInfo.algorithmIterationNumber;
         this->heatMaps[gridX][gridY].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
         this->heatMaps[gridX][gridY].algorithmVisitCountUnk = this->visitCount;
 
-        while (this->algAIndex != this->algBIndex) {
+        for (; this->algAIndex != this->algBIndex;) {
             int freeCount = 0;
             int const x = this->heatMapXArray[this->algAIndex];
             int const y = this->heatMapYArray[this->algAIndex];
             if (!this->heatMaps[x][y].tilesNotPartOfLargestAreaCount) {
                 freeCount = 1;
             }
-            this->visitCount = (char)this->heatMaps[x][y].algorithmVisitCountUnk;
-            for (int direction = 0; direction < 8; ++direction) {
+            this->visitCount = this->heatMaps[x][y].algorithmVisitCountUnk;
+            for (int direction = 0;
+                direction < countof(DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix); ++direction) {
                 uint const candidateX
                     = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const candidateY
                     = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
-                if (this->heatMaps[x][y].isNotNearEdgeUnk && (candidateX > 79 || candidateY > 79)) {
+                if (this->heatMaps[x][y].isNotNearEdgeUnk
+                    && (candidateX > countof(this->heatMaps) - 1 || candidateY > countof(this->heatMaps[0]) - 1)) {
                     continue;
                 }
-                int const notInLargestArea
-                    = (char)this->heatMaps[candidateX][candidateY].tilesNotPartOfLargestAreaCount;
+                int const notInLargestArea = this->heatMaps[candidateX][candidateY].tilesNotPartOfLargestAreaCount;
                 if (!this->heatMaps[candidateX][candidateY].terrainDiffHigherThan12
                     && !this->heatMaps[candidateX][candidateY].structureCount
                     && !this->heatMaps[candidateX][candidateY].isNotNearEdgeUnk
                     && !this->heatMaps[candidateX][candidateY].destructionBasedPlacementCooldown
                     && !this->heatMaps[candidateX][candidateY].treeCount
-                    && (char)this->heatMaps[candidateX][candidateY].bouldersCount <= 0 && !notInLargestArea) {
+                    && this->heatMaps[candidateX][candidateY].bouldersCount <= 0 && !notInLargestArea) {
                     ++freeCount;
                 }
                 if (this->heatMaps[candidateX][candidateY].algorithmIterationNumber
@@ -62,7 +65,7 @@ namespace AI {
                 this->heatMapXArray[this->algBIndex] = candidateX;
                 this->heatMapYArray[this->algBIndex] = candidateY;
                 ++this->algBIndex;
-                if ((int)this->algBIndex >= 6400) {
+                if (this->algBIndex >= countof(this->heatMapXArray)) {
                     this->algBIndex = 0;
                 }
             }
@@ -77,11 +80,11 @@ namespace AI {
                 return;
             }
             ++this->algAIndex;
-            if ((int)this->algAIndex >= 6400) {
+            if (this->algAIndex >= countof(this->heatMapXArray)) {
                 this->algAIndex = 0;
             }
         }
     }
 
-}
-}
+} // namespace AI
+} // namespace OpenSHC

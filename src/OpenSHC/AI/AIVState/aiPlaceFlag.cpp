@@ -23,7 +23,8 @@ namespace AI {
         if (DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlotLocationCount[AIVUT_FLAG] <= 0) {
             return;
         }
-        for (int i = 0; i < 10; ++i) {
+        for (int i = 0; i < countof(DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlots[AIVUT_FLAG]);
+            ++i) {
             int const tile = DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlots[AIVUT_FLAG][i];
             if (tile <= 0) {
                 continue;
@@ -50,5 +51,5 @@ namespace AI {
         }
     }
 
-}
-}
+} // namespace AI
+} // namespace OpenSHC
