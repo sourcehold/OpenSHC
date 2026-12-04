@@ -33245,7 +33245,7 @@ SHC_3BB0A8C1_0x004C1760 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1764 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C1770 | 87.0% | zero reg ebp vs ebx
+SHC_3BB0A8C1_0x004C1770 | 90.0% | 0x94 tribe regs, tail layout
 
 SHC_3BB0A8C1_0x004C1A7B | 0.0% | Pending
 

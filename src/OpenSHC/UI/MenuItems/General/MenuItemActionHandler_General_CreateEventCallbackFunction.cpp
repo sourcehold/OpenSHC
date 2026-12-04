@@ -71,7 +71,8 @@ namespace UI {
             int unitSelectionIndex = 0;
             uint y1;
             int iVar8;
-            dword dStack_4;
+            // One stack local, as in the original: the spawn x in case 0x91 and the monk tribe in case 0x94.
+            dword spawnXOrMonkTribe;
             switch (param_1) {
             case 0x17:
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
@@ -315,12 +316,11 @@ namespace UI {
                         OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                     return;
                 case 0x91: {
-                    dword spawnX;
                     iVar8 = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::findRecentOrSignpostSpawnLocation,
-                        DAT_TribesState::ptr)(&spawnX, (uint*)&param_1);
+                        DAT_TribesState::ptr)(&spawnXOrMonkTribe, (uint*)&param_1);
                     if (iVar8 == 0
                         || !MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
-                            DAT_ViewportRenderState::ptr)(spawnX, (uint)(param_1)))
+                            DAT_ViewportRenderState::ptr)(spawnXOrMonkTribe, (uint)(param_1)))
                         break;
                     iVar8 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -333,14 +333,15 @@ namespace UI {
                     if (0 < DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8) {
                         do {
                             MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::findRecentOrSignpostSpawnLocation,
-                                DAT_TribesState::ptr)(&spawnX, (uint*)&param_1);
+                                DAT_TribesState::ptr)(&spawnXOrMonkTribe, (uint*)&param_1);
                             dVar5 = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::createAnimal,
-                                DAT_TribesState::ptr)(OpenSHC::Commands::M_MAPPER_LION, (uint)(spawnX), (uint)(param_1),
+                                DAT_TribesState::ptr)(OpenSHC::Commands::M_MAPPER_LION, (uint)(spawnXOrMonkTribe),
+                                (uint)(param_1),
                                 (int)((uint)
                                     * (byte*)(DAT_ViewportRenderState::instance.translationMatrix[param_1].addXgetTile
-                                        + 0x1d32c38 + spawnX)));
+                                        + 0x1d32c38 + spawnXOrMonkTribe)));
                             MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setSpawnMoment,
-                                DAT_MinimapViewState::ptr)(spawnX, param_1);
+                                DAT_MinimapViewState::ptr)(spawnXOrMonkTribe, param_1);
                             iVar7 = DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8;
                             iVar8 = iVar8 + 1;
                             DAT_TribesState::instance.tribes[dVar5].unknownBool02 = 0;
@@ -425,7 +426,7 @@ namespace UI {
                         DAT_GameState::instance.mapAndTime.signpostEntryData[iVar8].x,
                         DAT_GameState::instance.mapAndTime.signpostEntryData[iVar8].y,
                         (int)(DAT_GameSynchronyState::instance.currentPlayerSlotID), OpenSHC::Map::Units::UT_E_MONK, 1);
-                    dStack_4 = dVar6;
+                    spawnXOrMonkTribe = dVar6;
                     MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setSpawnMoment, DAT_MinimapViewState::ptr)(
                         DAT_GameState::instance.mapAndTime.signpostEntryData[iVar8].x,
                         DAT_GameState::instance.mapAndTime.signpostEntryData[iVar8].y);
@@ -446,7 +447,7 @@ namespace UI {
                     if (0 < DAT_TribesState::instance.tribes[dVar6].size) {
                         do {
                             iVar7 = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe,
-                                DAT_TribesState::ptr)(dStack_4, iVar8);
+                                DAT_TribesState::ptr)(spawnXOrMonkTribe, iVar8);
                             sVar1 = DAT_TribesState::instance.tribes[dVar6].size;
                             iVar8 = iVar8 + 1;
                             DAT_UnitsState::instance.units[iVar7].calculatedOwnerPlayerIndex = 8;
@@ -479,8 +480,9 @@ namespace UI {
                         }
                         MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction,
                             DAT_TribesState::ptr)(param_1, x1, y1, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction,
-                            DAT_TribesState::ptr)(dStack_4, x1, y1, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
+                        MACRO_CALL_MEMBER(
+                            OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
+                            spawnXOrMonkTribe, x1, y1, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0);
                     }
                     MACRO_CALL_MEMBER(
                         OpenSHC::Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
