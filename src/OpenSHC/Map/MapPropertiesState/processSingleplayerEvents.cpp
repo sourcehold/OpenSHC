@@ -958,6 +958,41 @@ namespace Map {
                                     DAT_GameState::instance.mapAndTime.scenarioEventTimers[iVar18] = 1;
                                     iVar18 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                                     switch (this->scenarioEvents[_eventIndex].data.scenario.ScenarioEventType) {
+                                    case 0x1a:
+                                        if (DAT_GameState::instance
+                                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                                .playerDeathRelated
+                                            == 0) {
+                                            for (iVar18 = _eventIndex + 1; iVar18 < this->eventsCount; iVar18++) {
+                                                if (this->scenarioEvents[iVar18].header.tl_type == 3
+                                                    && (this->scenarioEvents[iVar18].data.scenario.ScenarioEventType
+                                                            == 0
+                                                        || this->scenarioEvents[iVar18].data.scenario.ScenarioEventType
+                                                            == 0x1a)
+                                                    && this->scenarioEvents[iVar18].header.year
+                                                        <= DAT_GameState::instance.mapAndTime.year
+                                                    && (DAT_GameState::instance.mapAndTime.year
+                                                            != this->scenarioEvents[iVar18].header.year
+                                                        || DAT_GameState::instance.mapAndTime.month
+                                                            > this->scenarioEvents[iVar18].header.month))
+                                                    goto switchD_004c382e_caseD_2;
+                                            }
+                                            this->scenarioEvents[_eventIndex].header.done = 0;
+                                            this->scenarioEvents[_eventIndex].data.scenario.ScenarioEventType = 0;
+                                            this->scenarioEvents[_eventIndex].header.year
+                                                = DAT_GameState::instance.mapAndTime.year;
+                                        LAB_004c4072:
+                                            iVar22 = DAT_GameState::instance.mapAndTime.month + 1;
+                                            this->scenarioEvents[_eventIndex].header.month = iVar22;
+                                            if (iVar22 >= 12) {
+                                                this->scenarioEvents[_eventIndex].header.year++;
+                                                this->scenarioEvents[_eventIndex].header.month = iVar22 - 12;
+                                                MACRO_CALL_MEMBER(
+                                                    Map::MapPropertiesState_Func::sortEventsByDate, this)();
+                                                break;
+                                            }
+                                        }
+                                        goto switchD_004c382e_caseD_2;
                                     case 0:
                                         if (DAT_GameState::instance
                                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -1040,6 +1075,18 @@ namespace Map {
                                             }
                                         }
                                         goto switchD_004c382e_caseD_2;
+                                    case 0x1b:
+                                        if (DAT_GameState::instance
+                                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                                .playerDeathRelated
+                                            == 0) {
+                                            this->scenarioEvents[_eventIndex].header.done = 0;
+                                            this->scenarioEvents[_eventIndex].data.scenario.ScenarioEventType = 1;
+                                            this->scenarioEvents[_eventIndex].header.year
+                                                = DAT_GameState::instance.mapAndTime.year;
+                                            goto LAB_004c4072;
+                                        }
+                                        goto switchD_004c382e_caseD_2;
                                     case 1:
                                         if ((DAT_GameState::instance
                                                     .playerDataArray[DAT_GameSynchronyState::instance
@@ -1085,8 +1132,6 @@ namespace Map {
                                                 break;
                                             }
                                         }
-                                        goto switchD_004c382e_caseD_2;
-                                    default:
                                         goto switchD_004c382e_caseD_2;
                                     case 3:
                                         MACRO_CALL_MEMBER(
@@ -1999,108 +2044,6 @@ namespace Map {
                                             "Random_Events13.wav");
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
-                                    case 0x17:
-                                        if (((DAT_GameCore::instance.gameMode_2 != Game::GM_CAMPAIGN_MISSION)
-                                                && (this->scenarioEvents[_eventIndex].header.year == 0x43d))
-                                            && (this->scenarioEvents[_eventIndex].header.month == 0xb)) {
-                                            dVar14 = MACRO_CALL_MEMBER(
-                                                Map::Units::TribesState_Func::createTribeWithSpawnedUnit,
-                                                DAT_TribesState::ptr)(0, OpenSHC::AI::Tribes::AITT_ARCHERS, 0x85, 0x116,
-                                                (int)((int)(DAT_GameSynchronyState::instance.currentPlayerSlotID)),
-                                                Map::Units::UT_E_ARCHER, 0x14);
-                                            sVar7 = DAT_TribesState::instance.tribes[dVar14].size;
-                                            DAT_TribesState::instance.tribes[dVar14].pendingScatterMove = 3;
-                                            if (0 < sVar7) {
-                                                iVar18 = 0;
-                                                do {
-                                                    iVar22 = iVar18 + 1;
-                                                    iVar18 = MACRO_CALL_MEMBER(
-                                                        Map::Units::TribesState_Func::getUnitIDForIndexInTribe,
-                                                        DAT_TribesState::ptr)(dVar14, iVar18);
-                                                    sVar7 = DAT_TribesState::instance.tribes[dVar14].size;
-                                                    DAT_UnitsState::instance.units[iVar18].calculatedOwnerPlayerIndex
-                                                        = 6;
-                                                    iVar18 = iVar22;
-                                                } while (iVar22 < sVar7);
-                                                MACRO_CALL_MEMBER(
-                                                    Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                                break;
-                                            }
-                                        }
-                                        goto switchD_004c382e_caseD_2;
-                                    case 0x18:
-                                        DAT_GameCore::instance.section1076 = 0;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                        break;
-                                    case 0x19:
-                                        DAT_GameCore::instance.section1076 = 1;
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                        break;
-                                    case 0x1a:
-                                        if (DAT_GameState::instance
-                                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                                .playerDeathRelated
-                                            == 0) {
-                                            for (iVar18 = _eventIndex + 1; iVar18 < this->eventsCount; iVar18++) {
-                                                if (this->scenarioEvents[iVar18].header.tl_type == 3
-                                                    && (this->scenarioEvents[iVar18].data.scenario.ScenarioEventType
-                                                            == 0
-                                                        || this->scenarioEvents[iVar18].data.scenario.ScenarioEventType
-                                                            == 0x1a)
-                                                    && this->scenarioEvents[iVar18].header.year
-                                                        <= DAT_GameState::instance.mapAndTime.year
-                                                    && (DAT_GameState::instance.mapAndTime.year
-                                                            != this->scenarioEvents[iVar18].header.year
-                                                        || DAT_GameState::instance.mapAndTime.month
-                                                            > this->scenarioEvents[iVar18].header.month))
-                                                    goto switchD_004c382e_caseD_2;
-                                            }
-                                            this->scenarioEvents[_eventIndex].header.done = 0;
-                                            this->scenarioEvents[_eventIndex].data.scenario.ScenarioEventType = 0;
-                                            this->scenarioEvents[_eventIndex].header.year
-                                                = DAT_GameState::instance.mapAndTime.year;
-                                        LAB_004c4072:
-                                            iVar22 = DAT_GameState::instance.mapAndTime.month + 1;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar22;
-                                            if (iVar22 >= 12) {
-                                                this->scenarioEvents[_eventIndex].header.year++;
-                                                this->scenarioEvents[_eventIndex].header.month = iVar22 - 12;
-                                                MACRO_CALL_MEMBER(
-                                                    Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                                break;
-                                            }
-                                        }
-                                        goto switchD_004c382e_caseD_2;
-                                    case 0x1b:
-                                        if (DAT_GameState::instance
-                                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                                .playerDeathRelated
-                                            == 0) {
-                                            this->scenarioEvents[_eventIndex].header.done = 0;
-                                            this->scenarioEvents[_eventIndex].data.scenario.ScenarioEventType = 1;
-                                            this->scenarioEvents[_eventIndex].header.year
-                                                = DAT_GameState::instance.mapAndTime.year;
-                                            goto LAB_004c4072;
-                                        }
-                                        goto switchD_004c382e_caseD_2;
-                                    case 0x1c:
-                                        iVar18 = 0;
-                                        if (0 < this->eventsCount) {
-                                            pSVar15 = this->scenarioEvents[0].data.scenario.conditions + 0x19;
-                                            do {
-                                                if ((*(int const*)&pSVar15[-0x1e] == 1)
-                                                    && (*(int const*)pSVar15 != 0)) {
-                                                    *(int*)pSVar15 = 0;
-                                                    pSVar15[-0x1d].value = 1;
-                                                    *(int*)&pSVar15[-0x1f] = 0x49d;
-                                                }
-                                                iVar18 = iVar18 + 1;
-                                                pSVar15 = pSVar15 + 0x39;
-                                            } while (iVar18 < this->eventsCount);
-                                        }
-                                    switchD_004c382e_caseD_2:
-                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                        break;
                                     case 0x1d:
                                         if (DAT_GameState::instance
                                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -2209,6 +2152,63 @@ namespace Map {
                                         this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         _eventIndex = _eventIndex + -1;
+                                        break;
+                                    case 0x17:
+                                        if (((DAT_GameCore::instance.gameMode_2 != Game::GM_CAMPAIGN_MISSION)
+                                                && (this->scenarioEvents[_eventIndex].header.year == 0x43d))
+                                            && (this->scenarioEvents[_eventIndex].header.month == 0xb)) {
+                                            dVar14 = MACRO_CALL_MEMBER(
+                                                Map::Units::TribesState_Func::createTribeWithSpawnedUnit,
+                                                DAT_TribesState::ptr)(0, OpenSHC::AI::Tribes::AITT_ARCHERS, 0x85, 0x116,
+                                                (int)((int)(DAT_GameSynchronyState::instance.currentPlayerSlotID)),
+                                                Map::Units::UT_E_ARCHER, 0x14);
+                                            sVar7 = DAT_TribesState::instance.tribes[dVar14].size;
+                                            DAT_TribesState::instance.tribes[dVar14].pendingScatterMove = 3;
+                                            if (0 < sVar7) {
+                                                iVar18 = 0;
+                                                do {
+                                                    iVar22 = iVar18 + 1;
+                                                    iVar18 = MACRO_CALL_MEMBER(
+                                                        Map::Units::TribesState_Func::getUnitIDForIndexInTribe,
+                                                        DAT_TribesState::ptr)(dVar14, iVar18);
+                                                    sVar7 = DAT_TribesState::instance.tribes[dVar14].size;
+                                                    DAT_UnitsState::instance.units[iVar18].calculatedOwnerPlayerIndex
+                                                        = 6;
+                                                    iVar18 = iVar22;
+                                                } while (iVar22 < sVar7);
+                                                MACRO_CALL_MEMBER(
+                                                    Map::MapPropertiesState_Func::sortEventsByDate, this)();
+                                                break;
+                                            }
+                                        }
+                                        goto switchD_004c382e_caseD_2;
+                                    case 0x19:
+                                        DAT_GameCore::instance.section1076 = 1;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
+                                        break;
+                                    case 0x18:
+                                        DAT_GameCore::instance.section1076 = 0;
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
+                                        break;
+                                    case 0x1c:
+                                        iVar18 = 0;
+                                        if (0 < this->eventsCount) {
+                                            pSVar15 = this->scenarioEvents[0].data.scenario.conditions + 0x19;
+                                            do {
+                                                if ((*(int const*)&pSVar15[-0x1e] == 1)
+                                                    && (*(int const*)pSVar15 != 0)) {
+                                                    *(int*)pSVar15 = 0;
+                                                    pSVar15[-0x1d].value = 1;
+                                                    *(int*)&pSVar15[-0x1f] = 0x49d;
+                                                }
+                                                iVar18 = iVar18 + 1;
+                                                pSVar15 = pSVar15 + 0x39;
+                                            } while (iVar18 < this->eventsCount);
+                                        }
+                                    default:
+                                    switchD_004c382e_caseD_2:
+                                        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
+                                        break;
                                     }
                                     break;
                                 case 2:
