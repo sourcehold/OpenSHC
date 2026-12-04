@@ -32,11 +32,11 @@ namespace Map {
                             == DAT_TribesState::instance.tribes[laddermenTribeID].someCounter1 + 1) {
                             int const _unitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
                             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::computeNextRallyPointDestination,
-                                DAT_PathFindingState::ptr)(-1, (int)(DAT_UnitsState::instance.units[_unitID].x),
-                                (int)(DAT_UnitsState::instance.units[_unitID].y));
-                            short const _rallyPointY = (short)DAT_PathFindingState::instance.ALG_ResultY;
+                                DAT_PathFindingState::ptr)(-1, DAT_UnitsState::instance.units[_unitID].x,
+                                DAT_UnitsState::instance.units[_unitID].y);
+                            short const _rallyPointY = DAT_PathFindingState::instance.ALG_ResultY;
                             DAT_TribesState::instance.tribes[laddermenTribeID].rallyPointArray[0][0]
-                                = (short)DAT_PathFindingState::instance.ALG_ResultX;
+                                = DAT_PathFindingState::instance.ALG_ResultX;
                             DAT_TribesState::instance.tribes[laddermenTribeID].rallyPointArray[0][1] = _rallyPointY;
                             return;
                         }

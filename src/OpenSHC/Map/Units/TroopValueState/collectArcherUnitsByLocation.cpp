@@ -61,7 +61,7 @@ namespace Map {
                                     = DAT_UnitsState::instance.units[_unitID].uid;
                                 DAT_TroopValueState::instance.attackInfo
                                     .unitIDArray_0x2c070[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520]
-                                    = (short)_unitID;
+                                    = _unitID;
                                 DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520
                                     = DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520 + 1;
                             }
@@ -73,7 +73,7 @@ namespace Map {
                                 _unitID, DAT_UnitsState::instance.units[_unitID].tribeID);
                             DAT_TroopValueState::instance.attackInfo
                                 .unitIDArray_0x2b57c[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c]
-                                = (short)_unitID;
+                                = _unitID;
                             DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c
                                 = DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c + 1;
                         }
