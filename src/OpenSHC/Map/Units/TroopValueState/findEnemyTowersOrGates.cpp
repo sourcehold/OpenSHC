@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/Enums/SiegeSpotScore.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
@@ -20,7 +21,8 @@ namespace Map {
             int bestIndex = -1;
             int i;
             for (i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].some1000ArrayIndex_2; ++i) {
-                if (5999 <= DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].gateValuesArray[i].score
+                if (Map::Enums::SSS_UNUSABLE_THRESHOLD
+                        <= DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].gateValuesArray[i].score
                     || DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].gateValuesArray[i].unitID) {
                     continue;
                 }
@@ -53,7 +55,8 @@ namespace Map {
             }
             minDistance = 1000;
             for (i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].some1000ArrayIndex_2; ++i) {
-                if (5999 <= DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].gateValuesArray[i].score
+                if (Map::Enums::SSS_UNUSABLE_THRESHOLD
+                        <= DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].gateValuesArray[i].score
                     || DAT_TroopValueState::instance.attackInfo.playerInfo[owner - 1].gateValuesArray[i].unitID) {
                     continue;
                 }
