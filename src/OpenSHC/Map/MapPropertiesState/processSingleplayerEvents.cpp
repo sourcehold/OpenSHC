@@ -312,19 +312,15 @@ namespace Map {
                                 /*
                                   if a fire warning event
                                  */
-                                iVar18 = 0;
-                                if (0 < DAT_BuildingsState::instance.maxBuildingsCount) {
-                                    pBVar13 = &DAT_BuildingsState::instance.buildings[0].buildingType;
-                                    do {
-                                        if (((pBVar13[-1] != ((BuildingLogicalState)0))
-                                                && ((short)pBVar13[2]
-                                                    == DAT_GameSynchronyState::instance.currentPlayerSlotID))
-                                            && ((*pBVar13 == Map::Buildings::BT_WELL
-                                                || (*pBVar13 == Map::Buildings::BT_WATERPOT))))
-                                            goto LAB_004c3637;
-                                        iVar18 = iVar18 + 1;
-                                        pBVar13 = pBVar13 + 0x196;
-                                    } while (iVar18 < DAT_BuildingsState::instance.maxBuildingsCount);
+                                for (iVar18 = 0; iVar18 < DAT_BuildingsState::instance.maxBuildingsCount; iVar18++) {
+                                    if (DAT_BuildingsState::instance.buildings[iVar18].logicalState != 0
+                                        && DAT_BuildingsState::instance.buildings[iVar18].owner
+                                            == DAT_GameSynchronyState::instance.currentPlayerSlotID
+                                        && (DAT_BuildingsState::instance.buildings[iVar18].buildingType
+                                                == Map::Buildings::BT_WELL
+                                            || DAT_BuildingsState::instance.buildings[iVar18].buildingType
+                                                == Map::Buildings::BT_WATERPOT))
+                                        goto LAB_004c3637;
                                 }
                                 /*
                                   "there are no wells in the castle my liege. should a fire break out, we are   int
@@ -888,8 +884,9 @@ namespace Map {
                                                         CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
                                                     UI::Enums::DEID_TIME_UNTIL_VICTORY, 1);
                                                 if (!this->SEC_Section1081) {
-                                                    this->SEC_Section1080
-                                                        = *(short*)((int)&this->scenarioEvents[_eventIndex].data + 0xa8)
+                                                    this->SEC_Section1080 = this->scenarioEvents[_eventIndex]
+                                                                                .data.scenario.conditions[0x27]
+                                                                                .value
                                                         * 800;
                                                     this->SEC_Section1090 = this->SEC_Section1080;
                                                 }
@@ -965,14 +962,13 @@ namespace Map {
                                         }
                                     switchD_004c3756_caseD_18:;
                                     }
-                                    if (((*(short*)((int)&this->scenarioEvents[_eventIndex].data + 8) != 0)
+                                    if (((this->scenarioEvents[_eventIndex].data.scenario.allOrAnyCondition != 0)
                                             || (!local_a0))
                                         && (local_a0 < _counter))
                                         goto LAB_004c5f28;
                                     iVar18 = this->scenarioEvents[_eventIndex].data.scenario.ScenarioEventType;
                                     this->scenarioEvents[_eventIndex].header.done = 1;
                                     DAT_GameState::instance.mapAndTime.scenarioEventTimers[iVar18] = 1;
-                                    iVar18 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                                     switch (this->scenarioEvents[_eventIndex].data.scenario.ScenarioEventType) {
                                     case 0x1a:
                                         if (DAT_GameState::instance
@@ -1061,23 +1057,35 @@ namespace Map {
                                                         DAT_MouseState::ptr)();
                                                 }
                                                 this->field133_0x145d8 = 0;
-                                                if (*(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x13)
+                                                if (this->scenarioEvents[_eventIndex]
+                                                        .data.scenario.conditions[1]
+                                                        .enabled
                                                     != 0) {
                                                     this->field133_0x145d8 = 1;
                                                     MACRO_CALL_MEMBER(
                                                         Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                                } else if (*(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x1f)
+                                                } else if (this->scenarioEvents[_eventIndex]
+                                                               .data.scenario.conditions[4]
+                                                               .enabled
                                                     != 0) {
                                                     this->field133_0x145d8 = 2;
                                                     MACRO_CALL_MEMBER(
                                                         Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                                } else if (*(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x23)
+                                                } else if (this->scenarioEvents[_eventIndex]
+                                                               .data.scenario.conditions[5]
+                                                               .enabled
                                                         == 0
-                                                    && *(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x27)
+                                                    && this->scenarioEvents[_eventIndex]
+                                                            .data.scenario.conditions[6]
+                                                            .enabled
                                                         == 0
-                                                    && *(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x2b)
+                                                    && this->scenarioEvents[_eventIndex]
+                                                            .data.scenario.conditions[7]
+                                                            .enabled
                                                         == 0
-                                                    && *(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x53)
+                                                    && this->scenarioEvents[_eventIndex]
+                                                            .data.scenario.conditions[17]
+                                                            .enabled
                                                         == 0) {
                                                     this->field133_0x145d8 = 1;
                                                     MACRO_CALL_MEMBER(
@@ -1382,10 +1390,14 @@ namespace Map {
                                         DAT_GameState::instance
                                             .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                             .eventPlagueCountdown = 0x18;
-                                        iVar22 = DAT_GameState::instance.playerDataArray[iVar18].popularity;
+                                        iVar22
+                                            = DAT_GameState::instance
+                                                  .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                                  .popularity;
                                         if (6000 < iVar22) {
-                                            DAT_GameState::instance.playerDataArray[iVar18].popularity
-                                                = (iVar22 + -6000) / 2 + 6000;
+                                            DAT_GameState::instance
+                                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                                .popularity = (iVar22 + -6000) / 2 + 6000;
                                         }
                                         MACRO_CALL_MEMBER(Game::GameStateStructures_Func::
                                                               spawnPoisonCloudsAtRandomStorageOrArmyBuilding,
@@ -2025,8 +2037,12 @@ namespace Map {
                                         DAT_GameState::instance
                                             .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                             .eventMarriageCountdown = 0xc;
-                                        if (10000 < DAT_GameState::instance.playerDataArray[iVar18].popularity) {
-                                            DAT_GameState::instance.playerDataArray[iVar18].popularity = 10000;
+                                        if (10000 < DAT_GameState::instance
+                                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                                .popularity) {
+                                            DAT_GameState::instance
+                                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                                .popularity = 10000;
                                         }
                                         /*
                                           added by script: "The people rejoice at your forthcoming marriage, Sire."
@@ -2046,8 +2062,12 @@ namespace Map {
                                         DAT_GameState::instance
                                             .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                             .eventJesterCountdown = 0x30;
-                                        if (10000 < DAT_GameState::instance.playerDataArray[iVar18].popularity) {
-                                            DAT_GameState::instance.playerDataArray[iVar18].popularity = 10000;
+                                        if (10000 < DAT_GameState::instance
+                                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                                .popularity) {
+                                            DAT_GameState::instance
+                                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                                .popularity = 10000;
                                         }
                                         /*
                                           added by script: "A Jester has arrived at the castle Liege.  I have taken
@@ -2223,16 +2243,14 @@ namespace Map {
                                     case 0x1c:
                                         iVar18 = 0;
                                         if (0 < this->eventsCount) {
-                                            pSVar15 = this->scenarioEvents[0].data.scenario.conditions + 0x19;
                                             do {
-                                                if ((*(int const*)&pSVar15[-0x1e] == 1)
-                                                    && (*(int const*)pSVar15 != 0)) {
-                                                    *(int*)pSVar15 = 0;
-                                                    pSVar15[-0x1d].value = 1;
-                                                    *(int*)&pSVar15[-0x1f] = 0x49d;
+                                                if (this->scenarioEvents[iVar18].header.tl_type == 1
+                                                    && this->scenarioEvents[iVar18].data.invasion.repeatMonths != 0) {
+                                                    this->scenarioEvents[iVar18].data.invasion.repeatMonths = 0;
+                                                    this->scenarioEvents[iVar18].header.done = 1;
+                                                    this->scenarioEvents[iVar18].header.year = 1181;
                                                 }
                                                 iVar18 = iVar18 + 1;
-                                                pSVar15 = pSVar15 + 0x39;
                                             } while (iVar18 < this->eventsCount);
                                         }
                                     default:
@@ -2275,15 +2293,15 @@ namespace Map {
                                     DAT_TroopValueState::instance.attackInfo.inv_count = iVar18;
                                     DAT_TroopValueState::instance.attackInfo
                                         .attackWavePlayerIDArray[DAT_TroopValueState::instance.attackInfo.inv_count]
-                                        = *(char*)((int)&this->scenarioEvents[_eventIndex].data + 0x74) + 2;
+                                        = (char)this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian + 2;
                                     _subIndex = 0;
                                     do {
                                         /*
                                           if invasion.units[index] == 0 then index += 1 (break when not index <
                                           0x19)
                                          */
-                                        iVar18
-                                            = *(int*)((int)&this->scenarioEvents[_eventIndex].data + _subIndex * 4 + 4);
+                                        iVar18 = this->scenarioEvents[_eventIndex]
+                                                     .data.invasion.unitCountsPerUnitType[_subIndex];
                                         if (!iVar18)
                                             goto LAB_004c5db4;
                                         _unitAIBehaviourTypeUnk = 0;
@@ -2629,20 +2647,15 @@ namespace Map {
                                 iVar22 = iVar22 - 12;
                                 iVar18 = iVar18 + 1;
                             }
-                            iVar21 = 0;
-                            if (0 < this->eventsCount) {
-                                pIVar16 = this->scenarioEvents;
-                                do {
-                                    if (iVar18 == (pIVar16->header).year && iVar22 == (pIVar16->header).month) {
-                                        switch ((pIVar16->header).tl_type) {
-                                        case 1:
-                                            DAT_GameState::instance.mapAndTime.gameEventRelatedCountdown = 40;
-                                            break;
-                                        }
+                            for (iVar21 = 0; iVar21 < this->eventsCount; iVar21++) {
+                                if (iVar18 == this->scenarioEvents[iVar21].header.year
+                                    && iVar22 == this->scenarioEvents[iVar21].header.month) {
+                                    switch (this->scenarioEvents[iVar21].header.tl_type) {
+                                    case 1:
+                                        DAT_GameState::instance.mapAndTime.gameEventRelatedCountdown = 40;
+                                        break;
                                     }
-                                    iVar21 = iVar21 + 1;
-                                    pIVar16 = pIVar16 + 1;
-                                } while (iVar21 < this->eventsCount);
+                                }
                             }
                         }
                     }
