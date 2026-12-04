@@ -1187,6 +1187,8 @@ PUBLIC ?instance@?$Extern@PAX$0LEIPFA@@StructResolver@@2PAXA
 
 PUBLIC ?instance@?$Extern@PAX$0LEMHAA@@StructResolver@@2PAXA
 
+PUBLIC ?instance@?$Extern@$$BY08H$0LENAPA@@StructResolver@@2PAHA
+
 PUBLIC ?instance@?$Extern@PAX$0LENBDI@@StructResolver@@2PAXA
 
 PUBLIC ?instance@?$Extern@PAX$0LENPEA@@StructResolver@@2PAXA
@@ -2875,6 +2877,8 @@ _TEXT SEGMENT
 ?instance@?$Extern@PAX$0LEIPFA@@StructResolver@@2PAXA EQU 00B48F50h
 
 ?instance@?$Extern@PAX$0LEMHAA@@StructResolver@@2PAXA EQU 00B4C700h
+
+?instance@?$Extern@$$BY08H$0LENAPA@@StructResolver@@2PAHA EQU 00B4D0F0h
 
 ?instance@?$Extern@PAX$0LENBDI@@StructResolver@@2PAXA EQU 00B4D138h
 
