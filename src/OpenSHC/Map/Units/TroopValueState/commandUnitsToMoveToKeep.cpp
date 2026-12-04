@@ -75,10 +75,11 @@ namespace Map {
                             DAT_UnitsState::instance.units[unitID].owner)) {
                         continue;
                     }
-                    UnitTypeShort const unitType = DAT_UnitsState::instance.units[unitID].unitType;
-                    if (unitType != Map::Units::UT_E_MACE && unitType != Map::Units::UT_E_SWORD
-                        && unitType != Map::Units::UT_E_SPEAR) {
-                        if (unitType != Map::Units::UT_E_ARCHER && unitType != Map::Units::UT_E_XBOW) {
+                    if (DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_E_MACE
+                        && DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_E_SWORD
+                        && DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_E_SPEAR) {
+                        if (DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_E_ARCHER
+                            && DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_E_XBOW) {
                             continue;
                         }
                         if (DAT_TileMapState::instance.LogicLayer[DAT_UnitsState::instance.units[unitID].tile]
