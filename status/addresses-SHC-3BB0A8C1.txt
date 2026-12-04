@@ -46635,7 +46635,7 @@ SHC_3BB0A8C1_0x00521EA6 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00521EB0 | 82.4% | pop esi scheduling
 
-SHC_3BB0A8C1_0x00521EF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00521EF0 | 100.0% | Reimplemented (counted: only the playSpeechSFX tail-jump target differs; it goes through main's trampoline)
 
 SHC_3BB0A8C1_0x00522030 | 0.0% | Pending
 
