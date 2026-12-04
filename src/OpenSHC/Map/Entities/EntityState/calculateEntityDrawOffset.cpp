@@ -1,5 +1,6 @@
-#include "../../../Map.func.hpp"
 #include "../EntityState.func.hpp"
+
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -13,19 +14,20 @@ namespace Map {
         {
             uint x = (byte)this->entityArray[entityID].microX & 7;
             uint y = (byte)this->entityArray[entityID].microY & 7;
-            if (DAT_TileMapState::instance.mapOrientation == 4) {
+            // The gotos keep the original's two shared blocks (rotate, lookup) emitted once.
+            if (DAT_TileMapState::instance.mapOrientation == Enums::MO_SOUTH) {
                 x = 7 - x;
                 y = 7 - y;
             } else {
-                if (DAT_TileMapState::instance.mapOrientation == 2) {
+                if (DAT_TileMapState::instance.mapOrientation == Enums::MO_EAST) {
                     x = 7 - x;
                     goto rotate;
                 }
-                if (DAT_TileMapState::instance.mapOrientation == 6) {
+                if (DAT_TileMapState::instance.mapOrientation == Enums::MO_WEST) {
                     y = 7 - y;
                     goto rotate;
                 }
-                if (DAT_TileMapState::instance.mapOrientation) {
+                if (DAT_TileMapState::instance.mapOrientation != Enums::MO_NORTH) {
                 rotate:
                     x = x << 4;
                     y = y * 2;
