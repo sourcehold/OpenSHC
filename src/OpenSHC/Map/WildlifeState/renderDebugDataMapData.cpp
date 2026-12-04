@@ -1,10 +1,10 @@
-#include "../../Map.func.hpp"
 #include "../WildlifeState.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/COL_BLUE.hpp"
@@ -23,55 +23,52 @@
 namespace OpenSHC {
 namespace Map {
 
-    using Text::TextAlignment;
-    using WindowsHelper::Enums::BOOLEnum;
-
     // FUNCTION: STRONGHOLDCRUSADER 0x0052BF40
     void WildlifeState::renderDebugDataMapData(int x, int y, int width, int height)
     {
         int const x1 = x + 2;
         if (this->DAT_DebugDataMapDataDisplayType == 0) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Connect ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                s_Connect_005abbcc, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 1) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Chimps  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                s_Chimps_005abbc0, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 2) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Farmland   ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                s_Farmland_005abbb4, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 3) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Humans  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                s_Humans_005abba8, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 4) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Mankind  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                s_Mankind_005abb9c, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 5) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Deer  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                s_Deer_005abb94, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 6) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Route  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                s_Route_005abb8c, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 7) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Panic  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                s_Panic_005abb84, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 8) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Siege  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                s_Siege_005abb7c, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 9) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Slink  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                s_Slink_005abb74, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         }
         // render the squares
-        for (int line = 0; line < 41; line++) {
+        for (int line = 0; line < countof(this->grid) + 1; line++) {
             MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                 x1, y + line * 10, x1 + 400, y + line * 10, COL_WHITE::instance.shortValue);
         }
-        for (int line = 0; line < 41; line++) {
+        for (int line = 0; line < countof(this->grid) + 1; line++) {
             MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                 x1 + line * 10, y, x1 + line * 10, y + 400, COL_WHITE::instance.shortValue);
         }
-        for (int row = 0; row < 40; row++) {
-            for (int column = 0; column < 40; column++) {
+        for (int row = 0; row < countof(this->grid[0]); row++) {
+            for (int column = 0; column < countof(this->grid); column++) {
                 if (this->grid[column][row].firstMember <= 0) {
                     continue;
                 }
@@ -329,5 +326,5 @@ namespace Map {
         }
     }
 
-}
-}
+} // namespace Map
+} // namespace OpenSHC
