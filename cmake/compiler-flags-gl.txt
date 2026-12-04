@@ -463,3 +463,4 @@ src/OpenSHC/Map/Units/TroopValueState/placeSiegeTentsAndAssignEngineers.cpp
 src/OpenSHC/Map/Units/TroopValueState/scanForArcherPoints.cpp
 src/OpenSHC/Map/Units/TroopValueState/placeTunnelForEveryTunneler.cpp
 src/OpenSHC/Map/Units/TroopValueState/giveLightPitchInstructionToUnitClosestToPitch.cpp
+src/OpenSHC/Map/Units/TroopValueState/computeSiegeSpotScores.cpp
