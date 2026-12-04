@@ -162,7 +162,10 @@ namespace UI {
                                 + DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][1] + top);
                     }
                 }
-                if (DAT_GameCore::instance.skirmishTrailProgress == DAT_GameCore::instance.furthestSkirmishTrailMission
+                // Both reads are volatile so that MSVC reloads them here instead of reusing the loop
+                // condition's load of furthestSkirmishTrailMission; the original reloads them too.
+                if (*(int volatile*)&DAT_GameCore::instance.skirmishTrailProgress
+                        == *(int volatile*)&DAT_GameCore::instance.furthestSkirmishTrailMission
                     || DAT_GameCore::instance.skirmishTrailProgress == 0x31) {
                     int* const position
                         = DAT_MissionDefinedData::instance
