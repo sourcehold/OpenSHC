@@ -234,13 +234,13 @@ namespace UI {
         if (*value > highest) {
             *value = highest;
         }
+        int offset = 0;
+        int insideThumb = 0;
         if (!DAT_MouseState::instance.leftClickStart && !DAT_MouseState::instance.leftClickState) {
             this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc = -1000;
             return 0;
         }
         int size = this->itemWidth;
-        int offset = 0;
-        int insideThumb = 0;
         int mouse = DAT_MouseState::instance.screenSpaceX;
         int left = this->menuPointer->xPosition + this->position.position.x;
         int start = left;

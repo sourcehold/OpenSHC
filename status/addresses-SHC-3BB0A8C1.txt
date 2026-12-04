@@ -38629,7 +38629,7 @@ SHC_3BB0A8C1_0x004F4180 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004F4270 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004F4290 | 67.0% | ebx/ebp role swap; thumb spilled in the slider
+SHC_3BB0A8C1_0x004F4290 | 70.7% | slider regs/frame 0x28 vs 0x24
 
 SHC_3BB0A8C1_0x004F49D0 | 100.0% | Reimplemented
 
