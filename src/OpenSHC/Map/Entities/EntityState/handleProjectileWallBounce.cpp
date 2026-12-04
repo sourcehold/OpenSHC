@@ -1,10 +1,10 @@
-#include "../../../Map.func.hpp"
+#include "../EntityState.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
+#include "OpenSHC/Map/Enums/NeighbourMask.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
@@ -16,365 +16,367 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
-        using DE::SHCDE::eSFX;
-
         // FUNCTION: STRONGHOLDCRUSADER 0x00403FF0
-        void EntityState::handleProjectileWallBounce(int param_1)
+        void EntityState::handleProjectileWallBounce(int entityID)
         {
-            int const microY = this->entityArray[param_1].microY;
-            int const microX = this->entityArray[param_1].microX;
+            int const microY = this->entityArray[entityID].microY;
+            int const microX = this->entityArray[entityID].microX;
             int subX = microX & 7;
             int targetX = 0;
             int targetY = 0;
             int subY = microY & 7;
             uint const wallFlags = MACRO_CALL_MEMBER(Map::TileMapState_Func::setBitFlagBasedOnWallTowerGatehouseOrKeep,
                 DAT_TileMapState::ptr)(microX / 8, microY / 8);
-            switch (this->entityArray[param_1].orientation) {
-            case 0x3c:
-            case 0x40:
-            case 0x44:
-            case 0x48:
+            // orientation - 60 is one of sixteen directions; 60, 64, 68 and 72 run along an axis and keep
+            // their target, the others bounce off the wall side the sub-tile position is closer to.
+            // The diagonal cases jump back to "straight" when both walls are set: the original shares that block.
+            switch (this->entityArray[entityID].orientation) {
+            case 60:
+            case 64:
+            case 68:
+            case 72:
             straight:
-                targetX = this->entityArray[param_1].x_2;
-                targetY = this->entityArray[param_1].y_2;
+                targetX = this->entityArray[entityID].x_2;
+                targetY = this->entityArray[entityID].y_2;
                 break;
-            case 0x3d:
+            case 61:
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & 0xa) {
-                    case 2:
+                    switch (wallFlags & (Enums::NM_WEST | Enums::NM_SOUTH)) {
+                    case Enums::NM_WEST:
                         subX = 100;
                         break;
-                    case 0:
-                    case 8:
+                    case Enums::NM_NONE:
+                    case Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case 0xa:
+                    case (Enums::NM_WEST | Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
-            case 0x3e:
+            case 62:
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & 0xa) {
-                    case 2:
+                    switch (wallFlags & (Enums::NM_WEST | Enums::NM_SOUTH)) {
+                    case Enums::NM_WEST:
                         subX = 100;
                         break;
-                    case 0:
-                    case 8:
+                    case Enums::NM_NONE:
+                    case Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case 0xa:
+                    case (Enums::NM_WEST | Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
-            case 0x3f:
+            case 63:
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & 0xa) {
-                    case 8:
+                    switch (wallFlags & (Enums::NM_WEST | Enums::NM_SOUTH)) {
+                    case Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case 0:
-                    case 2:
+                    case Enums::NM_NONE:
+                    case Enums::NM_WEST:
                         subX = 100;
                         break;
-                    case 0xa:
+                    case (Enums::NM_WEST | Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
-            case 0x41:
+            case 65:
                 if (subX == subY) {
-                    switch (wallFlags & 0x82) {
-                    case 0x80:
+                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_WEST)) {
+                    case Enums::NM_NORTH:
                         subX = 100;
                         break;
-                    case 0:
-                    case 2:
+                    case Enums::NM_NONE:
+                    case Enums::NM_WEST:
                         subY = 100;
                         break;
-                    case 0x82:
+                    case (Enums::NM_NORTH | Enums::NM_WEST):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
-            case 0x42:
+            case 66:
                 if (subX == subY) {
-                    switch (wallFlags & 0x82) {
-                    case 0x80:
+                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_WEST)) {
+                    case Enums::NM_NORTH:
                         subX = 100;
                         break;
-                    case 0:
-                    case 2:
+                    case Enums::NM_NONE:
+                    case Enums::NM_WEST:
                         subY = 100;
                         break;
-                    case 0x82:
+                    case (Enums::NM_NORTH | Enums::NM_WEST):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
-            case 0x43:
+            case 67:
                 if (subX == subY) {
-                    switch (wallFlags & 0x82) {
-                    case 2:
+                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_WEST)) {
+                    case Enums::NM_WEST:
                         subY = 100;
                         break;
-                    case 0:
-                    case 0x80:
+                    case Enums::NM_NONE:
+                    case Enums::NM_NORTH:
                         subX = 100;
                         break;
-                    case 0x82:
+                    case (Enums::NM_NORTH | Enums::NM_WEST):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
-            case 0x45:
+            case 69:
                 subX = 7 - subX;
                 if (subX == subY) {
-                    switch (wallFlags & 0xa0) {
-                    case 0x20:
+                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_EAST)) {
+                    case Enums::NM_EAST:
                         subX = 100;
                         break;
-                    case 0:
-                    case 0x80:
+                    case Enums::NM_NONE:
+                    case Enums::NM_NORTH:
                         subY = 100;
                         break;
-                    case 0xa0:
+                    case (Enums::NM_NORTH | Enums::NM_EAST):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
-            case 0x46:
+            case 70:
                 subX = 7 - subX;
                 if (subX == subY) {
-                    switch (wallFlags & 0xa0) {
-                    case 0x20:
+                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_EAST)) {
+                    case Enums::NM_EAST:
                         subX = 100;
                         break;
-                    case 0:
-                    case 0x80:
+                    case Enums::NM_NONE:
+                    case Enums::NM_NORTH:
                         subY = 100;
                         break;
-                    case 0xa0:
+                    case (Enums::NM_NORTH | Enums::NM_EAST):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
-            case 0x47:
+            case 71:
                 subX = 7 - subX;
                 if (subX == subY) {
-                    switch (wallFlags & 0xa0) {
-                    case 0x80:
+                    switch (wallFlags & (Enums::NM_NORTH | Enums::NM_EAST)) {
+                    case Enums::NM_NORTH:
                         subY = 100;
                         break;
-                    case 0:
-                    case 0x20:
+                    case Enums::NM_NONE:
+                    case Enums::NM_EAST:
                         subX = 100;
                         break;
-                    case 0xa0:
+                    case (Enums::NM_NORTH | Enums::NM_EAST):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
-            case 0x49:
-                subX = 7 - subX;
-                subY = 7 - subY;
-                if (subX == subY) {
-                    switch (wallFlags & 0x28) {
-                    case 8:
-                        subY = 100;
-                        break;
-                    case 0:
-                    case 0x20:
-                        subX = 100;
-                        break;
-                    case 0x28:
-                        goto straight;
-                    }
-                }
-                if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
-                } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
-                }
-                break;
-            case 0x4a:
+            case 73:
                 subX = 7 - subX;
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & 0x28) {
-                    case 0x20:
-                        subX = 100;
-                        break;
-                    case 0:
-                    case 8:
+                    switch (wallFlags & (Enums::NM_EAST | Enums::NM_SOUTH)) {
+                    case Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case 0x28:
+                    case Enums::NM_NONE:
+                    case Enums::NM_EAST:
+                        subX = 100;
+                        break;
+                    case (Enums::NM_EAST | Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
-            case 0x4b:
+            case 74:
                 subX = 7 - subX;
                 subY = 7 - subY;
                 if (subX == subY) {
-                    switch (wallFlags & 0x28) {
-                    case 0x20:
+                    switch (wallFlags & (Enums::NM_EAST | Enums::NM_SOUTH)) {
+                    case Enums::NM_EAST:
                         subX = 100;
                         break;
-                    case 0:
-                    case 8:
+                    case Enums::NM_NONE:
+                    case Enums::NM_SOUTH:
                         subY = 100;
                         break;
-                    case 0x28:
+                    case (Enums::NM_EAST | Enums::NM_SOUTH):
                         goto straight;
                     }
                 }
                 if (subX > subY) {
-                    targetX = this->entityArray[param_1].microX * 2 - this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
                 } else {
-                    targetX = this->entityArray[param_1].x_2;
-                    targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
+                }
+                break;
+            case 75:
+                subX = 7 - subX;
+                subY = 7 - subY;
+                if (subX == subY) {
+                    switch (wallFlags & (Enums::NM_EAST | Enums::NM_SOUTH)) {
+                    case Enums::NM_EAST:
+                        subX = 100;
+                        break;
+                    case Enums::NM_NONE:
+                    case Enums::NM_SOUTH:
+                        subY = 100;
+                        break;
+                    case (Enums::NM_EAST | Enums::NM_SOUTH):
+                        goto straight;
+                    }
+                }
+                if (subX > subY) {
+                    targetX = this->entityArray[entityID].microX * 2 - this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].y_2;
+                } else {
+                    targetX = this->entityArray[entityID].x_2;
+                    targetY = this->entityArray[entityID].microY * 2 - this->entityArray[entityID].y_2;
                 }
                 break;
             }
             MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::somethingWithProjectileDistance,
                 DAT_DirectionAlgorithmState::ptr)(microX, microY, targetX, targetY);
-            this->entityArray[param_1].orientation = DAT_DirectionAlgorithmState::instance.orientation;
+            this->entityArray[entityID].orientation = DAT_DirectionAlgorithmState::instance.orientation;
             if (microY > targetY) {
-                this->entityArray[param_1].pathDeltaY = (short)(microY - targetY);
+                this->entityArray[entityID].pathDeltaY = (short)(microY - targetY);
             } else {
-                this->entityArray[param_1].pathDeltaY = (short)(targetY - microY);
+                this->entityArray[entityID].pathDeltaY = (short)(targetY - microY);
             }
             if (microX > targetX) {
-                this->entityArray[param_1].pathDeltaX = (short)(microX - targetX);
+                this->entityArray[entityID].pathDeltaX = (short)(microX - targetX);
             } else {
-                this->entityArray[param_1].pathDeltaX = (short)(targetX - microX);
+                this->entityArray[entityID].pathDeltaX = (short)(targetX - microX);
             }
-            this->entityArray[param_1].pathTargetX = (short)targetX;
-            this->entityArray[param_1].someMicroX = microX <= targetX ? 1 : -1;
-            this->entityArray[param_1].pathTargetY = (short)targetY;
-            this->entityArray[param_1].someMicroY = microY <= targetY ? 1 : -1;
-            if (this->entityArray[param_1].pathDeltaX == 0 && this->entityArray[param_1].pathDeltaY == 0) {
-                this->entityArray[param_1].pathAxisCase = 0;
-            } else if (this->entityArray[param_1].pathDeltaX == 0) {
-                this->entityArray[param_1].pathAxisCase = 1;
-            } else if (this->entityArray[param_1].pathDeltaY == 0) {
-                this->entityArray[param_1].pathAxisCase = 2;
-            } else if (this->entityArray[param_1].pathDeltaY > this->entityArray[param_1].pathDeltaX) {
-                this->entityArray[param_1].pathAxisCase = 3;
+            this->entityArray[entityID].pathTargetX = (short)targetX;
+            this->entityArray[entityID].someMicroX = microX <= targetX ? 1 : -1;
+            this->entityArray[entityID].pathTargetY = (short)targetY;
+            this->entityArray[entityID].someMicroY = microY <= targetY ? 1 : -1;
+            if (this->entityArray[entityID].pathDeltaX == 0 && this->entityArray[entityID].pathDeltaY == 0) {
+                this->entityArray[entityID].pathAxisCase = 0;
+            } else if (this->entityArray[entityID].pathDeltaX == 0) {
+                this->entityArray[entityID].pathAxisCase = 1;
+            } else if (this->entityArray[entityID].pathDeltaY == 0) {
+                this->entityArray[entityID].pathAxisCase = 2;
+            } else if (this->entityArray[entityID].pathDeltaY > this->entityArray[entityID].pathDeltaX) {
+                this->entityArray[entityID].pathAxisCase = 3;
             } else {
-                this->entityArray[param_1].pathAxisCase = 4;
+                this->entityArray[entityID].pathAxisCase = 4;
             }
-            if (this->entityArray[param_1].pathAxisCase == 3) {
-                this->entityArray[param_1].pathErrorStepStraight = this->entityArray[param_1].pathDeltaX * 2;
-                this->entityArray[param_1].pathErrorStepDiagonal
-                    = this->entityArray[param_1].pathErrorStepStraight - this->entityArray[param_1].pathDeltaY * 2;
-                this->entityArray[param_1].pathError
-                    = this->entityArray[param_1].pathErrorStepStraight - this->entityArray[param_1].pathDeltaY;
-            } else if (this->entityArray[param_1].pathAxisCase == 4) {
-                this->entityArray[param_1].pathErrorStepStraight = this->entityArray[param_1].pathDeltaY * 2;
-                this->entityArray[param_1].pathErrorStepDiagonal
-                    = this->entityArray[param_1].pathErrorStepStraight - this->entityArray[param_1].pathDeltaX * 2;
-                this->entityArray[param_1].pathError
-                    = this->entityArray[param_1].pathErrorStepStraight - this->entityArray[param_1].pathDeltaX;
+            if (this->entityArray[entityID].pathAxisCase == 3) {
+                this->entityArray[entityID].pathErrorStepStraight = this->entityArray[entityID].pathDeltaX * 2;
+                this->entityArray[entityID].pathErrorStepDiagonal
+                    = this->entityArray[entityID].pathErrorStepStraight - this->entityArray[entityID].pathDeltaY * 2;
+                this->entityArray[entityID].pathError
+                    = this->entityArray[entityID].pathErrorStepStraight - this->entityArray[entityID].pathDeltaY;
+            } else if (this->entityArray[entityID].pathAxisCase == 4) {
+                this->entityArray[entityID].pathErrorStepStraight = this->entityArray[entityID].pathDeltaY * 2;
+                this->entityArray[entityID].pathErrorStepDiagonal
+                    = this->entityArray[entityID].pathErrorStepStraight - this->entityArray[entityID].pathDeltaX * 2;
+                this->entityArray[entityID].pathError
+                    = this->entityArray[entityID].pathErrorStepStraight - this->entityArray[entityID].pathDeltaX;
             }
-            word const rotation = this->entityArray[param_1].graphicRotationUnk;
-            this->entityArray[param_1].startingAngle = rotation;
+            word const rotation = this->entityArray[entityID].graphicRotationUnk;
+            this->entityArray[entityID].startingAngle = rotation;
             if ((short)rotation < -80) {
-                this->entityArray[param_1].startingAngle = -80;
+                this->entityArray[entityID].startingAngle = -80;
             }
-            int const angle = this->entityArray[param_1].startingAngle;
-            this->entityArray[param_1].speedUnk = 0;
+            int const angle = this->entityArray[entityID].startingAngle;
+            this->entityArray[entityID].speedUnk = 0;
             double const radians = angle * 3.1415926535 / 180.0;
-            short const velocity = (short)(this->entityArray[param_1].velocityUnk / 8);
-            this->entityArray[param_1].velocityUnk = velocity;
-            this->entityArray[param_1].startingHeight = this->entityArray[param_1].height;
-            this->entityArray[param_1].travelledDistance = 0;
-            this->entityArray[param_1].vCos = (float)(this->entityArray[param_1].velocityUnk * cos(radians));
-            this->entityArray[param_1].vSin = (float)(this->entityArray[param_1].velocityUnk * sin(radians));
-            this->entityArray[param_1].rotationFrameIndex
+            short const velocity = (short)(this->entityArray[entityID].velocityUnk / 8);
+            this->entityArray[entityID].velocityUnk = velocity;
+            this->entityArray[entityID].startingHeight = this->entityArray[entityID].height;
+            this->entityArray[entityID].travelledDistance = 0;
+            this->entityArray[entityID].vCos = (float)(this->entityArray[entityID].velocityUnk * cos(radians));
+            this->entityArray[entityID].vSin = (float)(this->entityArray[entityID].velocityUnk * sin(radians));
+            this->entityArray[entityID].rotationFrameIndex
                 = (short)MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::angleToRotationFrameIndex, this)(angle);
-            this->entityArray[param_1].gmLookupValue = 0;
+            this->entityArray[entityID].gmLookupValue = 0;
             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                this->entityArray[param_1].xPosition, this->entityArray[param_1].yPosition, DE::SHCDE::FX_ARROW_BOUNCE);
+                this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
+                DE::SHCDE::FX_ARROW_BOUNCE);
         }
 
     }
