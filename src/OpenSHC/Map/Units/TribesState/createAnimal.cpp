@@ -24,8 +24,12 @@ namespace Map {
         using Map::Units::UnitType;
 
         /*
-          The `short` tribe-size local stays narrow: widening it costs 0.4 points
-          (46.8% -> 46.4%).
+          The `short` tribe-size local stays narrow: widening it costs 0.4 points.
+
+          The herd tail returns tribeID once, at the end. With a `return tribeID` in
+          each arm, tribeID took ebx and the spawn counter was kept on the stack
+          (quick_diff 0.57). The original keeps the counter in ebx and reloads
+          tribeID from its slot for each return (quick_diff 0.93).
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x00525BA0
         dword TribesState::createAnimal(MappersEnum animalType, uint x, uint y, int tile)
@@ -95,14 +99,14 @@ namespace Map {
                 }
             }
             int iVar3 = 0;
-            if (_rng2) {
+            if (0 < _rng2) {
                 do {
                     unitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
                         0, 0, (int)(x * 8), (int)(y * 8), tile, unitType);
                     if (unitID) {
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, this)(unitID, (int)(tribeID));
                         DAT_UnitsState::instance.units[unitID].substate
-                            = (byte)DAT_UnitsState::instance.units[unitID].fixedRng & 3;
+                            = (short)(DAT_UnitsState::instance.units[unitID].fixedRng & 3);
                         if (unitType == Map::Units::UT_ANTELOPESHDEER) {
                             byte bVar2 = (byte)DAT_UnitsState::instance.units[unitID].fixedRng & 7;
                             DAT_UnitsState::instance.units[unitID].antelopeBasedRngValue = bVar2;
@@ -130,26 +134,19 @@ namespace Map {
             this->tribes[tribeID].herdMinSize = sVar1 / 2;
             if (animalType == Commands::M_MAPPER_LION) {
                 this->tribes[tribeID].herdMaxSize = sVar1;
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::storeLionXAndYInMapInfo, this)(
-                    x, (undefined4)((int)(y)));
-                return (dword)(tribeID);
-            }
-            this->tribes[tribeID].herdMaxSize = sVar1 * 2;
-            if (animalType == Commands::M_MAPPER_DEER) {
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::storeDeerXAndYinMapInfo, this)(
-                    x, (undefined4)((int)(y)));
-                return (dword)(tribeID);
-            }
-            if (animalType == Commands::M_MAPPER_RABBIT) {
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::setRabbitSpawnXY, this)(x, (undefined4)((int)(y)));
-                return (dword)(tribeID);
-            }
-            if (animalType == Commands::M_MAPPER_CAMEL) {
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::setCamelSpawnXY, this)(x, (undefined4)((int)(y)));
+                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::storeLionXAndYInMapInfo, this)(x, y);
+            } else {
+                this->tribes[tribeID].herdMaxSize = sVar1 * 2;
+                if (animalType == Commands::M_MAPPER_DEER) {
+                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::storeDeerXAndYinMapInfo, this)(x, y);
+                } else if (animalType == Commands::M_MAPPER_RABBIT) {
+                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::setRabbitSpawnXY, this)(x, y);
+                } else if (animalType == Commands::M_MAPPER_CAMEL) {
+                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::setCamelSpawnXY, this)(x, y);
+                }
             }
             return (dword)(tribeID);
         }
-
     }
 }
 }
