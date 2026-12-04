@@ -57,12 +57,11 @@ namespace UI {
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 0x28),
                 0x13);
         int const widthPopularity = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomePopularityRelatedComputation)();
-        int const popWidth
-            = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+        width = width + 0xc
+            + MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, widthPopularity),
                 0x13);
-        width = width + 0xc + popWidth;
         int const x = DAT_MenuHandlerState::instance.x - width / 2 + 0x8d;
         if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                 .fearFactorLevel
@@ -82,10 +81,11 @@ namespace UI {
                 x, descY, OpenSHC::Text::TTA_LEFT, 0, 0x13, FALSE, 0);
         }
         // "and"
+        int const andY = DAT_MenuHandlerState::instance.y + 0x242;
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 0x28),
-            x + 6, DAT_MenuHandlerState::instance.y + 0x242, OpenSHC::Text::TTA_LEFT, 0, 0x13, TRUE, 0);
+            x + 6, andY, OpenSHC::Text::TTA_LEFT, 0, 0x13, TRUE, 0);
         int const popY = DAT_MenuHandlerState::instance.y + 0x242;
         int const popularity = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomePopularityRelatedComputation)();
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
