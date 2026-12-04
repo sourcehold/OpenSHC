@@ -19,7 +19,7 @@ namespace AI {
         using OpenSHC::Commands::MappersEnum;
 
 #pragma pack(push, 1)
-        // SIZE: 0x00000A34
+        // SIZE: 0x000009EC
         typedef struct AttackInfoDefinedData {
 
             int AICasDisThreshold[10]; // 0x00000000 length: 40
@@ -27,11 +27,7 @@ namespace AI {
             int AttackWaveDurationPerAttacker[10]; // 0x00000050 length: 40
             int AIAttackWaveTargetDelay[10]; // 0x00000078 length: 40
             int AIReservedTroopBudget[10]; // 0x000000A0 length: 40
-            MappersEnum field_0xc8[5]; // 0x000000C8 length: 20
-            int field_0xdc; // 0x000000DC length: 4
-            int field_0xe0; // 0x000000E0 length: 4
-            int field_0xe4; // 0x000000E4 length: 4
-            int field_0xe8; // 0x000000E8 length: 4
+            MappersEnum field_0xc8[9]; // 0x000000C8 length: 36
             short SiegeCrewPositionOffsets[16][2]; // 0x000000EC length: 64
             AITribeTypeInt field_0x12c[20]; // 0x0000012C length: 80
             AITribeTypeInt field_0x17c[20]; // 0x0000017C length: 80
@@ -61,12 +57,11 @@ namespace AI {
             AITribeTypeInt field_0x8fc[20]; // 0x000008FC length: 80
             AITribeTypeInt field_0x94c[20]; // 0x0000094C length: 80
             AITribeTypeInt field_0x99c[20]; // 0x0000099C length: 80
-            undefined field_0x9ec[72]; // 0x000009EC length: 72
 
         } AttackInfoDefinedData;
 #pragma pack(pop)
 
-        static_assert_cpp98_obj(sizeof(AttackInfoDefinedData) == 2612, AttackInfoDefinedData);
+        static_assert_cpp98_obj(sizeof(AttackInfoDefinedData) == 2540, AttackInfoDefinedData);
     } // namespace AttackInfo
 } // namespace AI
 } // namespace OpenSHC
