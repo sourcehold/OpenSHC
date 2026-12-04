@@ -29,12 +29,14 @@
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 
-// A "jz" over the "or edx, imm" that follows it (SKIP = 3 for an imm8, 6 for an imm32), in the 6-byte near
-// encoding 0F 84 rel32 that the original's assembler produced. MSVC's inline assembler only emits the 2-byte short
-// form for a jump to a nearby label, even when written "jz near ptr label", so the bytes are emitted directly.
+// A "jz" over the "or edx, imm" that follows it (SKIP = 3 for an imm8, 6 for an imm32). The original wrote these
+// jumps relative to the location counter, as a macro used several times in one function cannot repeat a label.
+// MSVC encodes a "$"-relative jump in the 6-byte near form 0F 84 rel32 (a jump to a label is always short) and
+// treats it as control flow leaving the __asm block: warning C4740 (level 4) turns global optimisation off for the
+// whole enclosing function. That is why every function using these macros has an unoptimised frame in the original,
+// and why it needs no "#pragma optimize" here.
 #ifndef MACRO_ASM_JZ_NEAR
-#define MACRO_ASM_JZ_NEAR(SKIP)                                                                                        \
-    __asm _emit 0x0F __asm _emit 0x84 __asm _emit SKIP __asm _emit 0 __asm _emit 0 __asm _emit 0
+#define MACRO_ASM_JZ_NEAR(SKIP) __asm jz $ + (6 + SKIP)
 #endif
 
 // clang-format off

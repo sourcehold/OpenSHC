@@ -351,6 +351,8 @@ OpenSHC::Map::Units::UpdateSlave
     OpenSHC::Rendering::ViewportRenderState::xyAreValid
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
     OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+OpenSHC::Map::Units::UpdateSlinger
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateAssassin
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateArabianSwordsman
