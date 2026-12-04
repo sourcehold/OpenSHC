@@ -32,8 +32,8 @@ namespace Map {
                     goto lookup;
                 }
             }
+            x = x << 1;
             y = y << 4;
-            x = x * 2;
         lookup:
             this->entityArray[entityID].x1 = DAT_EntityDefinedData::instance.EntitySubTileDrawOffsets[y + x].x;
             this->entityArray[entityID].y1 = DAT_EntityDefinedData::instance.EntitySubTileDrawOffsets[y + x + 1].x;
