@@ -28,13 +28,13 @@ namespace Game {
             INT_ARRAY_00eb0e48::instance[i] = 1;
         }
         // custom games have no trail mission (score 0)
-        if (DAT_00ed3124::instance == Skirmish::Enums::LF_CRUSADER_TRAIL_ONLY) {
+        if (DAT_00ed3124::instance == Skirmish::Enums::LBF_CRUSADER_TRAIL_ONLY) {
             for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                 if (!DAT_SkMasters2Data::instance.entries[i].score) {
                     INT_ARRAY_00eb0e48::instance[i] = 0;
                 }
             }
-        } else if (DAT_00ed3124::instance == Skirmish::Enums::LF_CUSTOM_GAMES_ONLY) {
+        } else if (DAT_00ed3124::instance == Skirmish::Enums::LBF_CUSTOM_GAMES_ONLY) {
             for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                 if (DAT_SkMasters2Data::instance.entries[i].score) {
                     INT_ARRAY_00eb0e48::instance[i] = 0;
@@ -81,7 +81,7 @@ namespace Game {
         // mission: trail missions by score, custom maps by the first two letters of their name
         if (DAT_MissionDefinedData::instance.sortColumn == Skirmish::Enums::LSC_MISSION) {
             INT_00eb9b60::instance = 0;
-            if (DAT_00ed3124::instance == Skirmish::Enums::LF_CRUSADER_TRAIL_ONLY) {
+            if (DAT_00ed3124::instance == Skirmish::Enums::LBF_CRUSADER_TRAIL_ONLY) {
                 for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                     if (INT_ARRAY_00eb0e48::instance[i] != 0) {
                         INT_ARRAY_00ed27f0::instance[INT_00eb9b60::instance] = i;
