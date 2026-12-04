@@ -28,6 +28,11 @@ namespace UI {
         if (fearFactor >= 3) {
             return 18;
         }
+        // 0 .. 2. The test is always true here, but it is what keeps MSVC from folding the
+        // 17/18 pair above into a setge (the original loads 18 before the jge).
+        if (fearFactor >= 0) {
+            return 17;
+        }
         return 17;
     }
 
