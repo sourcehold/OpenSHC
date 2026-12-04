@@ -68,6 +68,7 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.createTribeAmount++;
                 engineerTotal += engineers;
             }
+            // tribeID is initialised before the size reset: the original loads 1 with a mov, not as lea from the zero
             int tribeID = 1;
             DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = 0;
             for (; tribeID < countof(DAT_TribesState::instance.tribes); tribeID++) {
