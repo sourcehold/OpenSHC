@@ -67,7 +67,7 @@ namespace Map {
                     this)(x, y, height, targetX, targetY, targetZ, 1);
                 this->entityArray[entityID].field_0x94 = distanceRaw;
                 this->entityArray[entityID].totalFlightDistance = distanceRaw;
-                this->entityArray[entityID].clearanceStepsRemaining = (short)this->lineOfSightClearanceSteps;
+                this->entityArray[entityID].clearanceStepsRemaining = this->lineOfSightClearanceSteps;
                 short const distance = distanceRaw;
                 this->entityArray[entityID].startingAngle = MACRO_CALL_MEMBER(
                     Map::Entities::EntityState_Func::math_atan_1, this)(this->entityArray[entityID].entityType,
@@ -77,7 +77,7 @@ namespace Map {
                     this)(x, y, height, targetX, targetY, targetZ, 1);
                 this->entityArray[entityID].field_0x94 = distanceRaw;
                 this->entityArray[entityID].totalFlightDistance = distanceRaw;
-                this->entityArray[entityID].clearanceStepsRemaining = (short)this->lineOfSightClearanceSteps;
+                this->entityArray[entityID].clearanceStepsRemaining = this->lineOfSightClearanceSteps;
                 short const distance = distanceRaw;
                 this->entityArray[entityID].velocityUnk = MACRO_CALL_MEMBER(
                     Map::Entities::EntityState_Func::computeVelocity, this)(this->entityArray[entityID].entityType,
@@ -87,7 +87,7 @@ namespace Map {
                     this)(x, y, height, targetX, targetY, targetZ, 1);
                 this->entityArray[entityID].field_0x94 = distanceRaw;
                 this->entityArray[entityID].totalFlightDistance = distanceRaw;
-                this->entityArray[entityID].clearanceStepsRemaining = (short)this->lineOfSightClearanceSteps;
+                this->entityArray[entityID].clearanceStepsRemaining = this->lineOfSightClearanceSteps;
                 short const distance = distanceRaw;
                 // from above, aim low first
                 if (this->entityArray[entityID].height > this->entityArray[entityID].targetZ) {
@@ -104,7 +104,7 @@ namespace Map {
                         Map::Entities::EntityState_Func::computeVelocity, this)(type, 15.0, distance, heightDifference);
                 }
             } else if (curveType == 3) {
-                ushort const rng = (ushort)this->entityArray[entityID].rng_1;
+                ushort const rng = this->entityArray[entityID].rng_1;
                 this->entityArray[entityID].startingAngle = (rng & 0xf) + 8;
                 this->entityArray[entityID].velocityUnk = (rng & 7) + 21;
             } else if (curveType == 4) {
@@ -127,7 +127,7 @@ namespace Map {
                     this)(x, y, height, targetX, targetY, targetZ, 1);
                 this->entityArray[entityID].field_0x94 = distanceRaw;
                 this->entityArray[entityID].totalFlightDistance = distanceRaw;
-                this->entityArray[entityID].clearanceStepsRemaining = (short)this->lineOfSightClearanceSteps;
+                this->entityArray[entityID].clearanceStepsRemaining = this->lineOfSightClearanceSteps;
                 short const distance = distanceRaw;
                 if (distance > 150) {
                     this->entityArray[entityID].velocityUnk = 125;
@@ -139,17 +139,17 @@ namespace Map {
                 return;
             } else if (curveType == 8) {
                 if (this->entityArray[entityID].unitID_OR_seaGullID == 0) {
-                    this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 60) + 8;
+                    this->entityArray[entityID].startingAngle = this->entityArray[entityID].rng_1 % 60 + 8;
                     this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 35;
                 } else if (this->entityArray[entityID].unitID_OR_seaGullID == 4) {
-                    this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 30) + 15;
+                    this->entityArray[entityID].startingAngle = this->entityArray[entityID].rng_1 % 30 + 15;
                     this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 15;
                     this->entityArray[entityID]._elapsedTimeOrGravityAccumulator *= 0.75;
                 } else if (this->entityArray[entityID].unitID_OR_seaGullID == 5) {
-                    this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 30) + 45;
+                    this->entityArray[entityID].startingAngle = this->entityArray[entityID].rng_1 % 30 + 45;
                     this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 35;
                 } else {
-                    this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 35) + 20;
+                    this->entityArray[entityID].startingAngle = this->entityArray[entityID].rng_1 % 35 + 20;
                     this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 25;
                     this->entityArray[entityID]._elapsedTimeOrGravityAccumulator *= 0.75;
                 }
@@ -164,7 +164,7 @@ namespace Map {
             int const angle = this->entityArray[entityID].startingAngle;
             this->entityArray[entityID].speedUnk = 0;
             this->entityArray[entityID].travelledDistance = 0;
-            double const radians = (double)angle * 3.1415926535 / 180.0;
+            double const radians = angle * 3.1415926535 / 180.0;
             this->entityArray[entityID].vCos = (float)(cos(radians) * this->entityArray[entityID].velocityUnk);
             this->entityArray[entityID].vSin = (float)(sin(radians) * this->entityArray[entityID].velocityUnk);
             this->entityArray[entityID].rotationFrameIndex

@@ -207,9 +207,9 @@ namespace Map {
                         break;
                     default:
                         this->entityArray[DAT_CurrentEntityID::instance].screenDirection
-                            = (short)this->entityArray[DAT_CurrentEntityID::instance].orientation - 60;
+                            = this->entityArray[DAT_CurrentEntityID::instance].orientation - 60;
                         this->entityArray[DAT_CurrentEntityID::instance].screenDirection
-                            -= (short)DAT_TileMapState::instance.mapOrientation * 2;
+                            -= DAT_TileMapState::instance.mapOrientation * 2;
                         if (this->entityArray[DAT_CurrentEntityID::instance].screenDirection < 0) {
                             this->entityArray[DAT_CurrentEntityID::instance].screenDirection += 16;
                         }
