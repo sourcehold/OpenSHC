@@ -394,7 +394,7 @@ namespace Map {
                                             iVar22 = MACRO_CALL_MEMBER(
                                                 Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
                                                 (int)this->scenarioEvents[_eventIndex]
-                                                    .data.scenario.conditions[1]
+                                                    .data.scenario.conditions[_subIndex]
                                                     .value);
                                             iVar18 = DAT_GameState::instance
                                                          .playerDataArray[DAT_GameSynchronyState::instance
@@ -437,7 +437,7 @@ namespace Map {
                                             iVar22 = MACRO_CALL_MEMBER(
                                                 Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
                                                 (int)this->scenarioEvents[_eventIndex]
-                                                    .data.scenario.conditions[4]
+                                                    .data.scenario.conditions[_subIndex]
                                                     .value);
                                             iVar18 = DAT_GameState::instance
                                                          .playerDataArray[DAT_GameSynchronyState::instance
@@ -454,7 +454,7 @@ namespace Map {
                                             iVar18 = MACRO_CALL_MEMBER(
                                                 Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
                                                 (int)this->scenarioEvents[_eventIndex]
-                                                    .data.scenario.conditions[5]
+                                                    .data.scenario.conditions[_subIndex]
                                                     .value);
                                             cVar17 = this->scenarioEvents[_eventIndex]
                                                          .data.scenario.conditions[_subIndex]
@@ -556,7 +556,7 @@ namespace Map {
                                             iVar18 = MACRO_CALL_MEMBER(
                                                 Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
                                                 (int)this->scenarioEvents[_eventIndex]
-                                                    .data.scenario.conditions[7]
+                                                    .data.scenario.conditions[_subIndex]
                                                     .value);
                                             cVar17 = this->scenarioEvents[_eventIndex]
                                                          .data.scenario.conditions[_subIndex]
@@ -734,7 +734,7 @@ namespace Map {
                                             if (cVar17 != '\0') {
                                                 if (((byte)(cVar17 - 1U) <= 3)
                                                     && ((int)this->scenarioEvents[_eventIndex]
-                                                            .data.scenario.conditions[0xd]
+                                                            .data.scenario.conditions[_subIndex]
                                                             .value
                                                         <= DAT_GameState::instance.mapAndTime
                                                             .hitsDealtToPlayerArray[cVar17 + 1])) {
@@ -745,7 +745,7 @@ namespace Map {
                                                 }
                                             } else {
                                                 if ((int)this->scenarioEvents[_eventIndex]
-                                                        .data.scenario.conditions[0xd]
+                                                        .data.scenario.conditions[_subIndex]
                                                         .value
                                                     <= DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[0]
                                                         + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[1]
@@ -766,7 +766,7 @@ namespace Map {
                                                     DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[6] = 0;
                                                     DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[7] = 0;
                                                     DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[8] = 0;
-                                                    this->SEC_EventsExtra[_eventIndex].conditionIsTrue[13] = 1;
+                                                    this->SEC_EventsExtra[_eventIndex].conditionIsTrue[_subIndex] = 1;
                                                     local_a0 = local_a0 + 1;
                                                 }
                                             }
@@ -778,7 +778,7 @@ namespace Map {
                                             if (cVar17 != '\0') {
                                                 if (((byte)(cVar17 - 1U) <= 3)
                                                     && ((int)this->scenarioEvents[_eventIndex]
-                                                            .data.scenario.conditions[0xe]
+                                                            .data.scenario.conditions[_subIndex]
                                                             .value
                                                         <= DAT_GameState::instance.mapAndTime
                                                             .emenyHitArray[cVar17 + 1])) {
@@ -788,7 +788,7 @@ namespace Map {
                                                 }
                                             } else {
                                                 if ((int)this->scenarioEvents[_eventIndex]
-                                                        .data.scenario.conditions[0xe]
+                                                        .data.scenario.conditions[_subIndex]
                                                         .value
                                                     <= DAT_GameState::instance.mapAndTime.emenyHitArray[0]
                                                         + DAT_GameState::instance.mapAndTime.emenyHitArray[1]
@@ -808,7 +808,7 @@ namespace Map {
                                                     DAT_GameState::instance.mapAndTime.emenyHitArray[6] = 0;
                                                     DAT_GameState::instance.mapAndTime.emenyHitArray[7] = 0;
                                                     DAT_GameState::instance.mapAndTime.emenyHitArray[8] = 0;
-                                                    this->SEC_EventsExtra[_eventIndex].conditionIsTrue[14] = 1;
+                                                    this->SEC_EventsExtra[_eventIndex].conditionIsTrue[_subIndex] = 1;
                                                     local_a0 = local_a0 + 1;
                                                 }
                                             }
@@ -819,7 +819,7 @@ namespace Map {
                                                                 .currentPlayerSlotID]
                                                         .previousBlessedPeoplePercentage;
                                             sVar8 = this->scenarioEvents[_eventIndex]
-                                                        .data.scenario.conditions[0x14]
+                                                        .data.scenario.conditions[_subIndex]
                                                         .value;
                                             if (sVar7 >= sVar8) {
                                                 *_pConditionIsMet = 1;
@@ -832,7 +832,7 @@ namespace Map {
                                                             .currentPlayerSlotID]
                                                     .fearFactorLevel
                                                 <= -(int)this->scenarioEvents[_eventIndex]
-                                                    .data.scenario.conditions[0x16]
+                                                    .data.scenario.conditions[_subIndex]
                                                     .value) {
                                                 *_pConditionIsMet = 1;
                                                 local_a0 = local_a0 + 1;
@@ -840,7 +840,7 @@ namespace Map {
                                             break;
                                         case 0x17:
                                             iVar22 = (int)this->scenarioEvents[_eventIndex]
-                                                         .data.scenario.conditions[0x17]
+                                                         .data.scenario.conditions[_subIndex]
                                                          .value;
                                             iVar18 = DAT_GameState::instance
                                                          .playerDataArray[DAT_GameSynchronyState::instance
@@ -856,7 +856,7 @@ namespace Map {
                                                 Game::GameStateStructures_Func::computeAleCoverage, DAT_GameState::ptr)(
                                                 DAT_GameSynchronyState::instance.currentPlayerSlotID);
                                             iVar22 = (int)this->scenarioEvents[_eventIndex]
-                                                         .data.scenario.conditions[0x15]
+                                                         .data.scenario.conditions[_subIndex]
                                                          .value;
                                             if (iVar18 >= iVar22) {
                                                 *_pConditionIsMet = 1;
