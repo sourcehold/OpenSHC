@@ -128,14 +128,13 @@ namespace Game {
             return;
         }
         if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[entryY * 400 + entryX] != 0) {
+            int const tile = DAT_ViewportRenderState::instance.translationMatrix[entryY].addXgetTile + entryX;
             this->playerDataArray[playerID].buildingEntryInfos[category].id = buildingID;
             this->playerDataArray[playerID].buildingEntryInfos[category].yEntry = entryY;
             this->playerDataArray[playerID].buildingEntryInfos[category].xEntry = entryX;
-            this->playerDataArray[playerID].buildingEntryInfos[category].tileEntry
-                = DAT_ViewportRenderState::instance.translationMatrix[entryY].addXgetTile + entryX;
+            this->playerDataArray[playerID].buildingEntryInfos[category].tileEntry = tile;
             this->playerDataArray[playerID].buildingEntryInfos[category].areaEntry
-                = DAT_TileMapState::instance
-                      .PathConnectionLayer[this->playerDataArray[playerID].buildingEntryInfos[category].tileEntry];
+                = DAT_TileMapState::instance.PathConnectionLayer[tile];
             DAT_TileMapState::instance.showNoRubbleWhenDestroyingBuilding = 0;
         }
     }
