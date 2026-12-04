@@ -36,7 +36,7 @@ namespace Map {
                     return;
                 }
                 DAT_TribesState::instance.tribes[_tribeID].someUpdateUpperLimit
-                    = ((short)i + 1) * (short)updateLimitStep + (short)updateLimitBase;
+                    = (i + 1) * updateLimitStep + updateLimitBase;
                 DAT_TribesState::instance.tribes[_tribeID].tribeBehaviorType = behaviorType;
                 DAT_TribesState::instance.tribes[_tribeID].attackInfo_someCounter1
                     = DAT_TroopValueState::instance.attackInfo.someCounter1;

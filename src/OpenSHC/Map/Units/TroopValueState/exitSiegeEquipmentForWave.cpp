@@ -22,9 +22,9 @@ namespace Map {
                 // 19 to 24 are the siege equipment tribe types; 19 to 21 have no AITribeType name yet.
                 if (DAT_TribesState::instance.tribes[_tribeID].tribeState
                     && DAT_TribesState::instance.tribes[_tribeID].attackWave == wave
-                    && (DAT_TribesState::instance.tribes[_tribeID].tribeType == (AITribeType)19
-                        || DAT_TribesState::instance.tribes[_tribeID].tribeType == (AITribeType)20
-                        || DAT_TribesState::instance.tribes[_tribeID].tribeType == (AITribeType)21
+                    && (DAT_TribesState::instance.tribes[_tribeID].tribeType == 19
+                        || DAT_TribesState::instance.tribes[_tribeID].tribeType == 20
+                        || DAT_TribesState::instance.tribes[_tribeID].tribeType == 21
                         || DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_CATAPULT
                         || DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_TREBUCHET
                         || DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_FIRE_BALLISTA)) {

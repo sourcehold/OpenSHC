@@ -50,8 +50,8 @@ namespace Map {
                                     DAT_EntityState::ptr)(_pUnit->microXPosition, _pUnit->microYPosition,
                                     _pUnit->buildingHeight + 30 + _pUnit->terrainOrClimbHeight, _ditchX * 8 + 4,
                                     _ditchY * 8 + 4,
-                                    (int)(DAT_TileMapState::instance
-                                            .HeightLayer[DAT_TileMapState::instance.pitchDitches[_ditchID].tile])),
+                                    DAT_TileMapState::instance
+                                        .HeightLayer[DAT_TileMapState::instance.pitchDitches[_ditchID].tile]),
                                 0 < _shot)
                             && _distancePyth < _minDistance) {
                             _minDistance = _distancePyth;
