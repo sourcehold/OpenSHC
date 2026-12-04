@@ -59,7 +59,7 @@ namespace Map {
         this->buildingPlacementFail = BPFS_NONE;
         this->illegalBuild = TRUE;
         this->field_0x554920 = 0;
-        if ((uint)x1 > MC_MAP_XY_LIMIT_INCLUSIVE || (uint)y1 > MC_MAP_XY_LIMIT_INCLUSIVE) {
+        if (x1 < 0 || x1 > MC_MAP_XY_LIMIT_INCLUSIVE || y1 < 0 || y1 > MC_MAP_XY_LIMIT_INCLUSIVE) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
@@ -67,7 +67,7 @@ namespace Map {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
         }
-        bool const endOutsideMap = (uint)x2 > MC_MAP_XY_LIMIT_INCLUSIVE || (uint)y2 > MC_MAP_XY_LIMIT_INCLUSIVE;
+        bool const endOutsideMap = x2 < 0 || x2 > MC_MAP_XY_LIMIT_INCLUSIVE || y2 < 0 || y2 > MC_MAP_XY_LIMIT_INCLUSIVE;
         if (endOutsideMap) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;
