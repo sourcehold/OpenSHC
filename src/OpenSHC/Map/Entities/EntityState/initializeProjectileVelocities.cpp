@@ -1,6 +1,5 @@
-#include "../../../Map.func.hpp"
+#include "../EntityState.func.hpp"
 
-#include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
@@ -10,8 +9,6 @@
 namespace OpenSHC {
 namespace Map {
     namespace Entities {
-
-        using Map::Entities::EntityType;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00403A20
         void EntityState::initializeProjectileVelocities(
@@ -113,7 +110,7 @@ namespace Map {
             } else if (curveType == 3) {
                 ushort const rng = (ushort)this->entityArray[entityID].rng_1;
                 this->entityArray[entityID].startingAngle = (rng & 0xf) + 8;
-                this->entityArray[entityID].velocityUnk = (rng & 7) + 0x15;
+                this->entityArray[entityID].velocityUnk = (rng & 7) + 21;
             } else if (curveType == 4) {
                 this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 20 + 16);
                 if (this->entityArray[entityID].rng_1 & 0x80) {
@@ -149,27 +146,25 @@ namespace Map {
             } else if (curveType == 8) {
                 if (this->entityArray[entityID].unitID_OR_seaGullID == 0) {
                     this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 60) + 8;
-                    this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 0x23;
+                    this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 35;
                 } else if (this->entityArray[entityID].unitID_OR_seaGullID == 4) {
                     this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 30) + 15;
                     this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 15;
-                    this->entityArray[entityID]._elapsedTimeOrGravityAccumulator
-                        = this->entityArray[entityID]._elapsedTimeOrGravityAccumulator * 0.75;
+                    this->entityArray[entityID]._elapsedTimeOrGravityAccumulator *= 0.75;
                 } else if (this->entityArray[entityID].unitID_OR_seaGullID == 5) {
                     this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 30) + 45;
-                    this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 0x23;
+                    this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 35;
                 } else {
                     this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 35) + 20;
                     this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 25;
-                    this->entityArray[entityID]._elapsedTimeOrGravityAccumulator
-                        = this->entityArray[entityID]._elapsedTimeOrGravityAccumulator * 0.75;
+                    this->entityArray[entityID]._elapsedTimeOrGravityAccumulator *= 0.75;
                 }
             } else if (curveType == 9) {
                 this->entityArray[entityID].startingAngle = 0;
             }
             if ((this->entityArray[entityID].entityType == Map::Entities::ET_ARROW_AND_DEFAULT
                     || this->entityArray[entityID].entityType == Map::Entities::ET_CROSSBOWARROW)
-                && height + 0x36 < targetZ && this->entityArray[entityID].rng_1 % 10 == 5) {
+                && height + 54 < targetZ && this->entityArray[entityID].rng_1 % 10 == 5) {
                 this->entityArray[entityID].hasDoneEffectUnk = 1;
             }
             int const angle = this->entityArray[entityID].startingAngle;
