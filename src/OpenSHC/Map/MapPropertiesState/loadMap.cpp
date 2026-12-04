@@ -55,15 +55,15 @@ namespace Map {
         // reading the map overwrites these, so they are kept across it
         GameMode2Int const gameMode = DAT_GameCore::instance.gameMode_2;
         int const missionNumber = DAT_GameCore::instance.missionNumber1to20;
-        int const playerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
         int const difficulty = DAT_GameState::instance.mapAndTime.difficulty;
+        int const playerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
         int const xbowProducible = DAT_GameCore::instance.xbowProducible_logic;
         int const swordProducible = DAT_GameCore::instance.swordProducible_logic;
         int const pikeProducible = DAT_GameCore::instance.pikeProducible_logic;
         int const bowProducible = DAT_GameCore::instance.bowProducible_logic;
-        int const jester = DAT_GameState::instance.mapAndTime.unitJesterRelated;
         int const maceProducible = DAT_GameCore::instance.maceProducible_logic;
         int const spearProducible = DAT_GameCore::instance.spearProducible_logic;
+        int const jester = DAT_GameState::instance.mapAndTime.unitJesterRelated;
         int const lady = DAT_GameState::instance.mapAndTime.unitLadyRelated;
         // a byte buffer: the original has a security cookie, and these two sit right under it
         char savedFields[8];
