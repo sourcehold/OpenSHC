@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/Trees/TreeState.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
 #include "OpenSHC/Map/Trees/TreeTypeShort.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
@@ -62,7 +63,7 @@ namespace Map {
         this->trees[treeID].stage++;
         MACRO_CALL_MEMBER(Map::LandscapeState_Func::setTreeStageRelatedValues, this)(treeID, this->trees[treeID].stage);
         if (this->trees[treeID].stage >= 6) {
-            this->trees[treeID].state = 3;
+            this->trees[treeID].state = Trees::TS_TO_BE_REMOVED;
             return;
         }
         if (this->trees[treeID].stage < 4) {

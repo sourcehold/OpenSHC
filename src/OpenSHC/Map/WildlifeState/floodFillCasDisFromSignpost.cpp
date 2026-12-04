@@ -1,5 +1,7 @@
 #include "../WildlifeState.func.hpp"
 
+#include "OpenSHC/Map/MapConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
@@ -13,11 +15,11 @@ namespace Map {
         int const x = DAT_GameState::instance.mapAndTime
                           .signpostEntryData[DAT_TroopValueState::instance.attackInfo.field_0x469d4]
                           .x
-            / 10;
+            / MC_MAP_SECTOR_SIZE;
         int const y = DAT_GameState::instance.mapAndTime
                           .signpostEntryData[DAT_TroopValueState::instance.attackInfo.field_0x469d4]
                           .y
-            / 10;
+            / MC_MAP_SECTOR_SIZE;
         this->casDisRelated = 1;
         this->candidateIndex = 0;
         this->candidateIndex2 = 1;

@@ -11,7 +11,6 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2140
     int LandscapeState::createRock(undefined4 x, undefined4 y, int rockType, undefined4 size, undefined4 orientation)
     {
-        // find a free rock slot
         int rockID;
         for (rockID = 1; rockID < countof(this->rocks); rockID++) {
             if (this->rocks[rockID].one == 0) {
