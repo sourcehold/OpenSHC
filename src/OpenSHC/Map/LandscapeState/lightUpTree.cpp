@@ -53,7 +53,7 @@ namespace Map {
         case OpenSHC::Map::Trees::TT_SHRUB_SUCCULENT:
         case OpenSHC::Map::Trees::TT_SHRUB_CYCAD:
         case OpenSHC::Map::Trees::TT_SHRUB_PRICKLYPEAR:
-            this->trees[treeID].state = OpenSHC::Map::Trees::TS_TO_BE_REMOVED;
+            this->trees[treeID].state = OpenSHC::Map::Trees::TSE_TO_BE_REMOVED;
             return TRUE;
         case OpenSHC::Map::Trees::TT_TREE_APPLE:
             this->trees[treeID].stageTracker = 0;

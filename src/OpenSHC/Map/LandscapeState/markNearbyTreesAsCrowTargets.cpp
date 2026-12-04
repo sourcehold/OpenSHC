@@ -11,7 +11,7 @@ namespace Map {
     void LandscapeState::markNearbyTreesAsCrowTargets(int x, int y)
     {
         for (int treeID = 1; treeID < this->maxTreeCount; treeID++) {
-            if (this->trees[treeID].state != OpenSHC::Map::Trees::TS_ALIVE) {
+            if (this->trees[treeID].state != OpenSHC::Map::Trees::TSE_ALIVE) {
                 continue;
             }
             if (this->trees[treeID].stage >= 4) {
