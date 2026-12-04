@@ -37,8 +37,16 @@ namespace UI {
                 // field_0x28 is the first of one row per mission
                 Game::CampaignInfoStruct1 const* rows
                     = &(&DAT_MissionDefinedData::instance.field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2];
+                // The loop names both rows from the mission index rather than through `rows`, with the
+                // next row as [1] of the current one; that is what makes MSVC give the row pointer esi
+                // and the loop pointer edx as the original does.
                 for (int i = 1; i <= 20; i++) {
-                    if ((&rows[1].sub.field_0x0)[i - 1] != (&rows[0].sub.field_0x0)[i - 1]) {
+                    if ((&(&(&DAT_MissionDefinedData::instance
+                                .field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2])[1]
+                                .sub.field_0x0)[i - 1]
+                        != (&(
+                            &DAT_MissionDefinedData::instance.field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2]
+                                .sub.field_0x0)[i - 1]) {
                         INT_ARRAY_00eb9afc::instance[INT_00ed27b0::instance] = i;
                         INT_00ed27b0::instance = INT_00ed27b0::instance + 1;
                     }
