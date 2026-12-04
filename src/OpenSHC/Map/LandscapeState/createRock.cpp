@@ -22,15 +22,14 @@ namespace Map {
         }
         this->rocks[rockID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
         DAT_GameCore::instance.uniqueGameObjectTracker++;
-        this->rocks[rockID].size = (short)size;
-        this->rocks[rockID].y = (ushort)y;
+        this->rocks[rockID].size = size;
+        this->rocks[rockID].y = y;
         this->rocks[rockID].one = 1;
-        this->rocks[rockID].type = (short)rockType;
-        this->rocks[rockID].x = (ushort)x;
-        this->rocks[rockID].tile
-            = (int)(short)(ushort)x + DAT_ViewportRenderState::instance.translationMatrix[(short)(ushort)y].addXgetTile;
-        this->rocks[rockID].orientation = (short)orientation;
-        this->rocks[rockID].unknownGMID = (short)DAT_OrganismDefinedData::instance.Rock_field0xe[rockType];
+        this->rocks[rockID].type = rockType;
+        this->rocks[rockID].x = x;
+        this->rocks[rockID].tile = (short)x + DAT_ViewportRenderState::instance.translationMatrix[(short)y].addXgetTile;
+        this->rocks[rockID].orientation = orientation;
+        this->rocks[rockID].unknownGMID = DAT_OrganismDefinedData::instance.Rock_field0xe[rockType];
         DAT_CurrentRockID::instance = rockID;
         (*DAT_OrganismDefinedData::instance.RockTypeFunctions[this->rocks[rockID].type])();
         return rockID;

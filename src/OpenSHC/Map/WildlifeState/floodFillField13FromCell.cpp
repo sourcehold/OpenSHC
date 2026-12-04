@@ -10,8 +10,8 @@ namespace Map {
     {
         this->candidateIndex2 = 1;
         this->casDisRelated = 1;
-        this->DAT_X10_Array_Section1034[0] = (short)cellX;
-        this->DAT_Y10_Array_Section1034[0] = (short)cellY;
+        this->DAT_X10_Array_Section1034[0] = cellX;
+        this->DAT_Y10_Array_Section1034[0] = cellY;
         this->candidateIndex = 0;
         this->grid[cellX][cellY].field_0x34 = strength;
         for (; this->candidateIndex != this->candidateIndex2;) {
@@ -36,8 +36,8 @@ namespace Map {
                     continue;
                 }
                 this->grid[neighbourX][neighbourY].field_0x34 = level;
-                this->DAT_X10_Array_Section1034[this->candidateIndex2] = (short)neighbourX;
-                this->DAT_Y10_Array_Section1034[this->candidateIndex2] = (short)neighbourY;
+                this->DAT_X10_Array_Section1034[this->candidateIndex2] = neighbourX;
+                this->DAT_Y10_Array_Section1034[this->candidateIndex2] = neighbourY;
                 this->candidateIndex2++;
                 if (this->candidateIndex2 >= countof(this->DAT_X10_Array_Section1034)) {
                     this->candidateIndex2 = 0;

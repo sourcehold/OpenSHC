@@ -58,8 +58,8 @@ namespace Map {
                 }
                 this->grid[neighbourX][neighbourY].casDisRelated2 = level;
                 this->grid[neighbourX][neighbourY].field_0x74++;
-                this->DAT_X10_Array_Section1034[this->candidateIndex2] = (short)neighbourX;
-                this->DAT_Y10_Array_Section1034[this->candidateIndex2] = (short)neighbourY;
+                this->DAT_X10_Array_Section1034[this->candidateIndex2] = neighbourX;
+                this->DAT_Y10_Array_Section1034[this->candidateIndex2] = neighbourY;
                 this->candidateIndex2++;
                 if (this->candidateIndex2 >= countof(this->DAT_X10_Array_Section1034)) {
                     this->candidateIndex2 = 0;
