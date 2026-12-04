@@ -306,7 +306,6 @@ src/OpenSHC/Map/Units/UnitsState/processUnitMove.cpp
 src/OpenSHC/Map/Units/UnitsState/recomputeTroopValuesForPlayer.cpp
 src/OpenSHC/Map/Units/UnitsState/removeUnitsSameTileLinkageIfNoLongerApplicable.cpp
 src/OpenSHC/Map/Units/UnitsState/selectWorkerSpeechOrMoraleStateID.cpp
-src/OpenSHC/Map/Units/UnitsState/setDestinationForUnit.cpp
 src/OpenSHC/Map/Units/UnitsState/shootProjectile.cpp
 src/OpenSHC/Map/Units/UnitsState/shouldUnitsEngageInMelee.cpp
 src/OpenSHC/Map/Units/UnitsState/spawnUnit.cpp
@@ -464,3 +463,10 @@ src/OpenSHC/Map/Units/TroopValueState/scanForArcherPoints.cpp
 src/OpenSHC/Map/Units/TroopValueState/placeTunnelForEveryTunneler.cpp
 src/OpenSHC/Map/Units/TroopValueState/giveLightPitchInstructionToUnitClosestToPitch.cpp
 src/OpenSHC/Map/Units/TroopValueState/computeSiegeSpotScores.cpp
+src/OpenSHC/Map/Units/UpdateSlinger.cpp
+src/OpenSHC/Map/Units/UpdateWoodcutter.cpp
+src/OpenSHC/Map/Units/UpdateFletcher.cpp
+src/OpenSHC/Map/Units/UpdatePoleTurner.cpp
+src/OpenSHC/Map/Units/UpdateBlacksmith.cpp
+src/OpenSHC/Map/Units/UpdateArmorer.cpp
+src/OpenSHC/Map/Units/UpdateTanner.cpp

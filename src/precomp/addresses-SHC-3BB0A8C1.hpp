@@ -94535,10 +94535,6 @@ enum {
     // label: DAT_AttackWaveDurationPerAttacker
     // location:
     SHC_3BB0A8C1_0x00B4C754 = 0x00B4C754,
-    // label: DAT_ARRAY_00b4c7cc
-    // location:
-    // type: OpenSHC/Commands/MappersEnum[9]
-    SHC_3BB0A8C1_0x00B4C7CC = 0x00B4C7CC,
     // type: /int[9]
     SHC_3BB0A8C1_0x00B4D0F0 = 0x00B4D0F0,
     // type: /pointer
