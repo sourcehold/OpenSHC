@@ -26,11 +26,11 @@ namespace Map {
             if (height > targetHeight + 54) {
                 clearance = 100;
             }
+            int curX = x;
+            int curY = y;
             int const tileX = x / 8;
             int const tileY = y / 8;
             int const startTile = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + tileX;
-            int curX = x;
-            int curY = y;
             if (DAT_TileMapState::instance.LogicLayer[startTile] & 0x10000000) {
                 height = height + 10;
             }
@@ -51,6 +51,11 @@ namespace Map {
             }
             int const stepX = x <= targetX ? 1 : -1;
             int const stepY = y <= targetY ? 1 : -1;
+            int twoD;
+            int error;
+            int diagStep;
+            // Set-up and stepping are two separate dispatches; mode picks the stepping loop.
+            int mode;
             if (dX == 0) {
                 if (dY != 0) {
                     if (clearance >= 28) {
@@ -58,48 +63,15 @@ namespace Map {
                     }
                     this->lineOfSightClearanceSteps = clearance;
                     clearance = clearance / 2;
-                    for (steps = 0; steps < 1000; steps++) {
-                        curY += stepY;
-                        if ((steps & 1) && param_7 == 0) {
-                            int const tile
-                                = DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile + tileX;
-                            if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
-                                clear = FALSE;
-                                this->lineOfSightClearanceSteps = steps;
-                            }
-                            if (clearance == 0) {
-                                if (lastTile != tile) {
-                                    blocked = FALSE;
-                                    uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                                    if ((flags & 0x80) != 0
-                                        || (building != DAT_TileMapState::instance.BuildingLayer[tile]
-                                            && (!clear || !(flags & 0x400200)))) {
-                                        blocked = TRUE;
-                                        lastHeight = MACRO_CALL_MEMBER(
-                                            Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
-                                        if (abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
-                                            return 0;
-                                        }
-                                    }
-                                } else if (blocked
-                                    && abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
-                                    return 0;
-                                }
-                            } else {
-                                clearance--;
-                            }
-                            lastTile = tile;
-                        }
-                        if (x == targetX && curY == targetY) {
-                            break;
-                        }
-                    }
+                    mode = 0;
+                } else {
+                    mode = 4;
                 }
             } else if (dY != 0) {
                 if (dY > dX) {
-                    int const twoDX = dX * 2;
-                    int error = twoDX - dY;
-                    int const diagStep = twoDX - dY * 2;
+                    twoD = dX * 2;
+                    error = twoD - dY;
+                    diagStep = twoD - dY * 2;
                     if (height > targetHeight && clearance != 0) {
                         int n = abs(targetY - y) / 8 - 1;
                         if (n > 4) {
@@ -118,52 +90,11 @@ namespace Map {
                     }
                     this->lineOfSightClearanceSteps = clearance;
                     clearance = clearance / 2;
-                    for (steps = 0; steps < 1000; steps++) {
-                        curY += stepY;
-                        if (error > 0) {
-                            curX += stepX;
-                            error += diagStep;
-                        } else {
-                            error += twoDX;
-                        }
-                        if ((steps & 1) && param_7 == 0) {
-                            int const tile
-                                = curX / 8 + DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile;
-                            if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
-                                clear = FALSE;
-                                this->lineOfSightClearanceSteps = steps;
-                            }
-                            if (clearance == 0) {
-                                if (lastTile != tile) {
-                                    blocked = FALSE;
-                                    uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                                    if ((flags & 0x80) != 0
-                                        || (building != DAT_TileMapState::instance.BuildingLayer[tile]
-                                            && (!clear || !(flags & 0x400200)))) {
-                                        blocked = TRUE;
-                                        lastHeight = MACRO_CALL_MEMBER(
-                                            Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
-                                        if (abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
-                                            return 0;
-                                        }
-                                    }
-                                } else if (blocked
-                                    && abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
-                                    return 0;
-                                }
-                            } else {
-                                clearance--;
-                            }
-                            lastTile = tile;
-                        }
-                        if (curX == targetX && curY == targetY) {
-                            break;
-                        }
-                    }
+                    mode = 1;
                 } else {
-                    int const twoDY = dY * 2;
-                    int const diagStep = twoDY - dX * 2;
-                    int error = twoDY - dX;
+                    twoD = dY * 2;
+                    diagStep = twoD - dX * 2;
+                    error = twoD - dX;
                     if (height > targetHeight && clearance != 0) {
                         int n = abs(targetX - x) / 8 - 1;
                         if (n > 4) {
@@ -181,48 +112,7 @@ namespace Map {
                     }
                     this->lineOfSightClearanceSteps = clearance;
                     clearance = clearance / 2;
-                    for (steps = 0; steps < 1000; steps++) {
-                        curX += stepX;
-                        if (error > 0) {
-                            curY += stepY;
-                            error += diagStep;
-                        } else {
-                            error += twoDY;
-                        }
-                        if ((steps & 1) && param_7 == 0) {
-                            int const tile
-                                = curX / 8 + DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile;
-                            if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
-                                clear = FALSE;
-                                this->lineOfSightClearanceSteps = steps;
-                            }
-                            if (clearance == 0) {
-                                if (lastTile != tile) {
-                                    blocked = FALSE;
-                                    uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                                    if ((flags & 0x80) != 0
-                                        || (building != DAT_TileMapState::instance.BuildingLayer[tile]
-                                            && (!clear || !(flags & 0x400200)))) {
-                                        blocked = TRUE;
-                                        lastHeight = MACRO_CALL_MEMBER(
-                                            Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
-                                        if (abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
-                                            return 0;
-                                        }
-                                    }
-                                } else if (blocked
-                                    && abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
-                                    return 0;
-                                }
-                            } else {
-                                clearance--;
-                            }
-                            lastTile = tile;
-                        }
-                        if (curX == targetX && curY == targetY) {
-                            break;
-                        }
-                    }
+                    mode = 2;
                 }
             } else {
                 if (clearance >= 28) {
@@ -230,6 +120,10 @@ namespace Map {
                 }
                 this->lineOfSightClearanceSteps = clearance;
                 clearance = clearance / 2;
+                mode = 3;
+            }
+
+            if (mode == 3) {
                 for (steps = 0; steps < 1000; steps++) {
                     curX += stepX;
                     if ((steps & 1) && param_7 == 0) {
@@ -239,25 +133,23 @@ namespace Map {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
                         }
-                        if (clearance == 0) {
-                            if (lastTile != tile) {
-                                blocked = FALSE;
-                                uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                                if ((flags & 0x80) != 0
-                                    || (building != DAT_TileMapState::instance.BuildingLayer[tile]
-                                        && (!clear || !(flags & 0x400200)))) {
-                                    blocked = TRUE;
-                                    lastHeight = MACRO_CALL_MEMBER(
-                                        Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
-                                    if (abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
-                                        return 0;
-                                    }
-                                }
-                            } else if (blocked && abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
-                                return 0;
-                            }
-                        } else {
+                        if (clearance != 0) {
                             clearance--;
+                        } else if (lastTile != tile) {
+                            blocked = FALSE;
+                            uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
+                            if ((flags & 0x80) != 0
+                                || (building != DAT_TileMapState::instance.BuildingLayer[tile]
+                                    && (!clear || !(flags & 0x400200)))) {
+                                blocked = TRUE;
+                                lastHeight = MACRO_CALL_MEMBER(
+                                    Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
+                                if (abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
+                                    return 0;
+                                }
+                            }
+                        } else if (blocked && abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
+                            return 0;
                         }
                         lastTile = tile;
                     }
@@ -265,10 +157,124 @@ namespace Map {
                         break;
                     }
                 }
+            } else if (mode == 0) {
+                for (steps = 0; steps < 1000; steps++) {
+                    curY += stepY;
+                    if ((steps & 1) && param_7 == 0) {
+                        int const tile
+                            = DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile + tileX;
+                        if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
+                            clear = FALSE;
+                            this->lineOfSightClearanceSteps = steps;
+                        }
+                        if (clearance != 0) {
+                            clearance--;
+                        } else if (lastTile != tile) {
+                            blocked = FALSE;
+                            uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
+                            if ((flags & 0x80) != 0
+                                || (building != DAT_TileMapState::instance.BuildingLayer[tile]
+                                    && (!clear || !(flags & 0x400200)))) {
+                                blocked = TRUE;
+                                lastHeight = MACRO_CALL_MEMBER(
+                                    Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
+                                if (abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
+                                    return 0;
+                                }
+                            }
+                        } else if (blocked && abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
+                            return 0;
+                        }
+                        lastTile = tile;
+                    }
+                    if (x == targetX && curY == targetY) {
+                        break;
+                    }
+                }
+            } else if (mode == 2) {
+                for (steps = 0; steps < 1000; steps++) {
+                    curX += stepX;
+                    if (error > 0) {
+                        curY += stepY;
+                        error += diagStep;
+                    } else {
+                        error += twoD;
+                    }
+                    if ((steps & 1) && param_7 == 0) {
+                        int const tile
+                            = curX / 8 + DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile;
+                        if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
+                            clear = FALSE;
+                            this->lineOfSightClearanceSteps = steps;
+                        }
+                        if (clearance != 0) {
+                            clearance--;
+                        } else if (lastTile != tile) {
+                            blocked = FALSE;
+                            uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
+                            if ((flags & 0x80) != 0
+                                || (building != DAT_TileMapState::instance.BuildingLayer[tile]
+                                    && (!clear || !(flags & 0x400200)))) {
+                                blocked = TRUE;
+                                lastHeight = MACRO_CALL_MEMBER(
+                                    Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
+                                if (abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
+                                    return 0;
+                                }
+                            }
+                        } else if (blocked && abs(curX - x) * (targetHeight - height) / dX + height < lastHeight) {
+                            return 0;
+                        }
+                        lastTile = tile;
+                    }
+                    if (curX == targetX && curY == targetY) {
+                        break;
+                    }
+                }
+            } else if (mode == 1) {
+                for (steps = 0; steps < 1000; steps++) {
+                    curY += stepY;
+                    if (error > 0) {
+                        curX += stepX;
+                        error += diagStep;
+                    } else {
+                        error += twoD;
+                    }
+                    if ((steps & 1) && param_7 == 0) {
+                        int const tile
+                            = curX / 8 + DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile;
+                        if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
+                            clear = FALSE;
+                            this->lineOfSightClearanceSteps = steps;
+                        }
+                        if (clearance != 0) {
+                            clearance--;
+                        } else if (lastTile != tile) {
+                            blocked = FALSE;
+                            uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
+                            if ((flags & 0x80) != 0
+                                || (building != DAT_TileMapState::instance.BuildingLayer[tile]
+                                    && (!clear || !(flags & 0x400200)))) {
+                                blocked = TRUE;
+                                lastHeight = MACRO_CALL_MEMBER(
+                                    Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
+                                if (abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
+                                    return 0;
+                                }
+                            }
+                        } else if (blocked && abs(curY - y) * (targetHeight - height) / dY + height < lastHeight) {
+                            return 0;
+                        }
+                        lastTile = tile;
+                    }
+                    if (curX == targetX && curY == targetY) {
+                        break;
+                    }
+                }
             }
             return steps;
         }
 
-    }
-}
-}
+    } // namespace Entities
+} // namespace Map
+} // namespace OpenSHC
