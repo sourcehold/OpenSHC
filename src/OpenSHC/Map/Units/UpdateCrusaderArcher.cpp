@@ -186,9 +186,9 @@ namespace Map {
                         OpenSHC::Map::Units::UnitsState_Func::ifOnADefensiveStructureSetDestinationInDirectionOfTarget,
                         DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance);
                 }
-            } else if (DAT_GameState::instance.playerDataArray[owner].aiControlStatusRelated > 0
+            } else if (DAT_GameState::instance.playerDataArray[owner].aiHoldBackTicks > 0
                 && (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].closestEnemyMicroDistance > 400
-                    || DAT_GameState::instance.playerDataArray[owner].aiControlStatusRelated == 100000)) {
+                    || DAT_GameState::instance.playerDataArray[owner].aiHoldBackTicks == 100000)) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                     = OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk;
             } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].closestEnemyMicroDistance
