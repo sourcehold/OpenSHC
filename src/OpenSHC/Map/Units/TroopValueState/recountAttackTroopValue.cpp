@@ -28,9 +28,6 @@ namespace Map {
             DAT_TroopValueState::instance.attackInfo.counter = counter + 1;
             if (16 <= DAT_TroopValueState::instance.attackInfo.counter) {
                 DAT_TroopValueState::instance.attackInfo.counter = 0;
-                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType), '\0',
-                    (void*)((int)(&DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType)));
                 DAT_TroopValueState::instance.attackInfo.lowTroopValueRelated = FALSE;
                 DAT_TroopValueState::instance.attackInfo.size = 0;
                 DAT_TroopValueState::instance.attackInfo.aiTroops = 0;
@@ -43,6 +40,9 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.catapults = 0;
                 DAT_TroopValueState::instance.attackInfo.knights = 0;
                 DAT_TroopValueState::instance.attackInfo.ranged = 0;
+                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                    sizeof(DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType), '\0',
+                    (void*)((int)(&DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType)));
                 for (int _tribeID = 1; _tribeID < 1250; ++_tribeID) {
                     if (DAT_TribesState::instance.tribes[_tribeID].tribeState != 0) {
                         BOOLEnum fullIDIsMinus1
