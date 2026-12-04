@@ -41,14 +41,10 @@ namespace Map {
                     if (selectedCount == 1) {
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                             DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0xad);
-                        return;
-                    }
-                    if (selectedCount == 2) {
+                    } else if (selectedCount == 2) {
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                             DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0xae);
-                        return;
-                    }
-                    if (selectedCount >= 3) {
+                    } else if (selectedCount >= 3) {
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                             DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0xaf);
                     }
@@ -75,20 +71,18 @@ namespace Map {
                     return;
                 }
                 case Map::Units::UT_A_HARCHER: {
-                    short* const unitY = &DAT_UnitsState::instance.units[unitID].y;
-                    short* const unitX = &DAT_UnitsState::instance.units[unitID].x;
                     if (selectedCount == 1) {
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                            *unitX, *unitY, 0xea);
+                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0xea);
                     } else if (selectedCount <= 4) {
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                            *unitX, *unitY, 0xeb);
+                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0xeb);
                     } else {
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                            *unitX, *unitY, 0xec);
+                            DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0xec);
                     }
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
-                        *unitX, *unitY, 0x59);
+                        DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0x59);
                     return;
                 }
                 case Map::Units::UT_S_CATAPULT:
