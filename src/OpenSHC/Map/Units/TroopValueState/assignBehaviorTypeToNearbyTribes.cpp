@@ -28,14 +28,14 @@ namespace Map {
                         Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
                         DAT_PathFindingState::ptr)(DAT_TribesState::instance.tribes[_tribeID].owner, _area,
                         DAT_TroopValueState::instance.attackInfo.someArea, 1)) {
+                    DAT_TribesState::instance.tribes[_tribeID].someUpdateUpperLimit
+                        = ((short)_index + 1) * param_4 + param_3;
                     DAT_TribesState::instance.tribes[_tribeID].attackInfo_someCounter1
                         = (short)DAT_TroopValueState::instance.attackInfo.someCounter1;
                     DAT_TribesState::instance.tribes[_tribeID].someCounter1
                         = (short)DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated;
                     DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated
                         = DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated + 1;
-                    DAT_TribesState::instance.tribes[_tribeID].someUpdateUpperLimit
-                        = ((short)_index + 1) * param_4 + param_3;
                     DAT_TribesState::instance.tribes[_tribeID].tribeBehaviorType = (undefined2)param_1;
                     if (DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated >= 5) {
                         return;
