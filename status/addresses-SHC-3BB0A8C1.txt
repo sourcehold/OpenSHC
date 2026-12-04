@@ -34147,7 +34147,7 @@ SHC_3BB0A8C1_0x004C6820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004C6880 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C68D0 | 51.9% | register choice, -1 not hoisted into ebx
+SHC_3BB0A8C1_0x004C68D0 | 72.5% | mission/one regs swapped, star
 
 SHC_3BB0A8C1_0x004C6B20 | 100.0% | Reimplemented
 
