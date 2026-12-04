@@ -80,10 +80,9 @@ namespace Map {
                 return 0;
             }
 
-            // Find a free building slot (logicalState 0). The bounds stay literal: countof(this->buildings) in the
-            // loop condition changes the allocation in the cesspit case, measured 0.98 -> 0.90
+            // Find a free building slot (logicalState 0)
             int buildingID;
-            for (buildingID = 1; buildingID < 2000; ++buildingID) {
+            for (buildingID = 1; buildingID < countof(this->buildings); ++buildingID) {
                 if (this->buildings[buildingID].logicalState == 0) {
                     break;
                 }
@@ -366,21 +365,21 @@ namespace Map {
                 }
                 break;
             case BT_CESSPIT: {
-                // Flies and a poison cloud in the middle of the cesspit. The position is read from the fields, not
-                // through locals, as in the original
+                // Flies and a poison cloud in the middle of the cesspit. The position is read from the fields; x
+                // through a reference, which keeps its address in a temporary as the original does
                 int const halfSize = (int)width / 2;
+                short const& buildingX = this->buildings[buildingID].x;
                 MACRO_CALL_MEMBER(
                     OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, 0, 0,
-                    (this->buildings[buildingID].x + halfSize) * 8, (this->buildings[buildingID].y + halfSize) * 8,
+                    (buildingX + halfSize) * 8, (this->buildings[buildingID].y + halfSize) * 8,
                     DAT_TileMapState::instance
                         .HeightLayer[DAT_ViewportRenderState::instance
                                          .translationMatrix[this->buildings[buildingID].y + halfSize]
                                          .addXgetTile
-                            + this->buildings[buildingID].x + halfSize],
+                            + buildingX + halfSize],
                     0, 0, 0, OpenSHC::Map::Entities::ET_COW_POISON_CLOUD, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                    this->buildings[buildingID].x + halfSize, this->buildings[buildingID].y + halfSize,
-                    OpenSHC::DE::SHCDE::FX_FLIES);
+                    buildingX + halfSize, this->buildings[buildingID].y + halfSize, OpenSHC::DE::SHCDE::FX_FLIES);
                 break;
             }
             case BT_DOGCAGE:
