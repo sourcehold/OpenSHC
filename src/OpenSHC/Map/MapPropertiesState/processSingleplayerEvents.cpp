@@ -461,11 +461,7 @@ namespace Map {
                                                 iVar22 = DAT_GameState::instance
                                                              .playerDataArray[DAT_GameSynchronyState::instance
                                                                      .currentPlayerSlotID]
-                                                             .currentResources[10]
-                                                    + DAT_GameState::instance
-                                                          .playerDataArray[DAT_GameSynchronyState::instance
-                                                                  .currentPlayerSlotID]
-                                                          .currentResources[0xb]
+                                                             .currentResources[0xd]
                                                     + DAT_GameState::instance
                                                           .playerDataArray[DAT_GameSynchronyState::instance
                                                                   .currentPlayerSlotID]
@@ -473,7 +469,11 @@ namespace Map {
                                                     + DAT_GameState::instance
                                                           .playerDataArray[DAT_GameSynchronyState::instance
                                                                   .currentPlayerSlotID]
-                                                          .currentResources[0xd];
+                                                          .currentResources[0xb]
+                                                    + DAT_GameState::instance
+                                                          .playerDataArray[DAT_GameSynchronyState::instance
+                                                                  .currentPlayerSlotID]
+                                                          .currentResources[10];
                                                 if (iVar22 >= iVar18) {
                                                     *_pConditionIsMet = 1;
                                                     local_a0 = local_a0 + 1;
@@ -511,27 +511,7 @@ namespace Map {
                                                 iVar22 = DAT_GameState::instance
                                                              .playerDataArray[DAT_GameSynchronyState::instance
                                                                      .currentPlayerSlotID]
-                                                             .currentResources[0x11]
-                                                    + DAT_GameState::instance
-                                                          .playerDataArray[DAT_GameSynchronyState::instance
-                                                                  .currentPlayerSlotID]
-                                                          .currentResources[0x12]
-                                                    + DAT_GameState::instance
-                                                          .playerDataArray[DAT_GameSynchronyState::instance
-                                                                  .currentPlayerSlotID]
-                                                          .currentResources[0x13]
-                                                    + DAT_GameState::instance
-                                                          .playerDataArray[DAT_GameSynchronyState::instance
-                                                                  .currentPlayerSlotID]
-                                                          .currentResources[0x14]
-                                                    + DAT_GameState::instance
-                                                          .playerDataArray[DAT_GameSynchronyState::instance
-                                                                  .currentPlayerSlotID]
-                                                          .currentResources[0x15]
-                                                    + DAT_GameState::instance
-                                                          .playerDataArray[DAT_GameSynchronyState::instance
-                                                                  .currentPlayerSlotID]
-                                                          .currentResources[0x16]
+                                                             .currentResources[0x18]
                                                     + DAT_GameState::instance
                                                           .playerDataArray[DAT_GameSynchronyState::instance
                                                                   .currentPlayerSlotID]
@@ -539,7 +519,27 @@ namespace Map {
                                                     + DAT_GameState::instance
                                                           .playerDataArray[DAT_GameSynchronyState::instance
                                                                   .currentPlayerSlotID]
-                                                          .currentResources[0x18];
+                                                          .currentResources[0x16]
+                                                    + DAT_GameState::instance
+                                                          .playerDataArray[DAT_GameSynchronyState::instance
+                                                                  .currentPlayerSlotID]
+                                                          .currentResources[0x15]
+                                                    + DAT_GameState::instance
+                                                          .playerDataArray[DAT_GameSynchronyState::instance
+                                                                  .currentPlayerSlotID]
+                                                          .currentResources[0x14]
+                                                    + DAT_GameState::instance
+                                                          .playerDataArray[DAT_GameSynchronyState::instance
+                                                                  .currentPlayerSlotID]
+                                                          .currentResources[0x13]
+                                                    + DAT_GameState::instance
+                                                          .playerDataArray[DAT_GameSynchronyState::instance
+                                                                  .currentPlayerSlotID]
+                                                          .currentResources[0x12]
+                                                    + DAT_GameState::instance
+                                                          .playerDataArray[DAT_GameSynchronyState::instance
+                                                                  .currentPlayerSlotID]
+                                                          .currentResources[0x11];
                                                 if (iVar22 >= iVar18) {
                                                     *_pConditionIsMet = 1;
                                                     local_a0 = local_a0 + 1;
@@ -576,23 +576,7 @@ namespace Map {
                                                 iVar22 = DAT_GameState::instance
                                                              .playerDataArray[DAT_GameSynchronyState::instance
                                                                      .currentPlayerSlotID]
-                                                             .currentResources[0xe]
-                                                    + DAT_GameState::instance
-                                                          .playerDataArray[DAT_GameSynchronyState::instance
-                                                                  .currentPlayerSlotID]
-                                                          .currentResources[2]
-                                                    + DAT_GameState::instance
-                                                          .playerDataArray[DAT_GameSynchronyState::instance
-                                                                  .currentPlayerSlotID]
-                                                          .currentResources[3]
-                                                    + DAT_GameState::instance
-                                                          .playerDataArray[DAT_GameSynchronyState::instance
-                                                                  .currentPlayerSlotID]
-                                                          .currentResources[4]
-                                                    + DAT_GameState::instance
-                                                          .playerDataArray[DAT_GameSynchronyState::instance
-                                                                  .currentPlayerSlotID]
-                                                          .currentResources[6]
+                                                             .currentResources[9]
                                                     + DAT_GameState::instance
                                                           .playerDataArray[DAT_GameSynchronyState::instance
                                                                   .currentPlayerSlotID]
@@ -600,7 +584,23 @@ namespace Map {
                                                     + DAT_GameState::instance
                                                           .playerDataArray[DAT_GameSynchronyState::instance
                                                                   .currentPlayerSlotID]
-                                                          .currentResources[9];
+                                                          .currentResources[6]
+                                                    + DAT_GameState::instance
+                                                          .playerDataArray[DAT_GameSynchronyState::instance
+                                                                  .currentPlayerSlotID]
+                                                          .currentResources[4]
+                                                    + DAT_GameState::instance
+                                                          .playerDataArray[DAT_GameSynchronyState::instance
+                                                                  .currentPlayerSlotID]
+                                                          .currentResources[3]
+                                                    + DAT_GameState::instance
+                                                          .playerDataArray[DAT_GameSynchronyState::instance
+                                                                  .currentPlayerSlotID]
+                                                          .currentResources[2]
+                                                    + DAT_GameState::instance
+                                                          .playerDataArray[DAT_GameSynchronyState::instance
+                                                                  .currentPlayerSlotID]
+                                                          .currentResources[0xe];
                                                 if (iVar22 >= iVar18) {
                                                     *_pConditionIsMet = 1;
                                                     local_a0 = local_a0 + 1;
@@ -754,30 +754,29 @@ namespace Map {
                                                          .subType;
                                             if (cVar17 != '\0') {
                                                 if (((byte)(cVar17 - 1U) <= 3)
-                                                    && ((int)this->scenarioEvents[_eventIndex]
+                                                    && (DAT_GameState::instance.mapAndTime
+                                                            .hitsDealtToPlayerArray[cVar17 + 1]
+                                                        >= (int)this->scenarioEvents[_eventIndex]
                                                             .data.scenario.conditions[_subIndex]
-                                                            .value
-                                                        <= DAT_GameState::instance.mapAndTime
-                                                            .hitsDealtToPlayerArray[cVar17 + 1])) {
+                                                            .value)) {
                                                     DAT_GameState::instance.mapAndTime
                                                         .hitsDealtToPlayerArray[cVar17 + 1] = 0;
                                                     *_pConditionIsMet = 1;
                                                     local_a0 = local_a0 + 1;
                                                 }
                                             } else {
-                                                if ((int)this->scenarioEvents[_eventIndex]
-                                                        .data.scenario.conditions[_subIndex]
-                                                        .value
-                                                    <= DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[0]
-                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[1]
-                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[2]
-                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[3]
-                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[4]
-                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[5]
-                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[6]
+                                                if (DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[8]
                                                         + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[7]
-                                                        + DAT_GameState::instance.mapAndTime
-                                                            .hitsDealtToPlayerArray[8]) {
+                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[6]
+                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[5]
+                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[4]
+                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[3]
+                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[2]
+                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[1]
+                                                        + DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[0]
+                                                    >= (int)this->scenarioEvents[_eventIndex]
+                                                        .data.scenario.conditions[_subIndex]
+                                                        .value) {
                                                     DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[0] = 0;
                                                     DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[1] = 0;
                                                     DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[2] = 0;
@@ -798,28 +797,27 @@ namespace Map {
                                                          .subType;
                                             if (cVar17 != '\0') {
                                                 if (((byte)(cVar17 - 1U) <= 3)
-                                                    && ((int)this->scenarioEvents[_eventIndex]
+                                                    && (DAT_GameState::instance.mapAndTime.emenyHitArray[cVar17 + 1]
+                                                        >= (int)this->scenarioEvents[_eventIndex]
                                                             .data.scenario.conditions[_subIndex]
-                                                            .value
-                                                        <= DAT_GameState::instance.mapAndTime
-                                                            .emenyHitArray[cVar17 + 1])) {
+                                                            .value)) {
                                                     DAT_GameState::instance.mapAndTime.emenyHitArray[cVar17 + 1] = 0;
                                                     *_pConditionIsMet = 1;
                                                     local_a0 = local_a0 + 1;
                                                 }
                                             } else {
-                                                if ((int)this->scenarioEvents[_eventIndex]
-                                                        .data.scenario.conditions[_subIndex]
-                                                        .value
-                                                    <= DAT_GameState::instance.mapAndTime.emenyHitArray[0]
-                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[1]
-                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[2]
-                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[3]
-                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[4]
-                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[5]
-                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[6]
+                                                if (DAT_GameState::instance.mapAndTime.emenyHitArray[8]
                                                         + DAT_GameState::instance.mapAndTime.emenyHitArray[7]
-                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[8]) {
+                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[6]
+                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[5]
+                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[4]
+                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[3]
+                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[2]
+                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[1]
+                                                        + DAT_GameState::instance.mapAndTime.emenyHitArray[0]
+                                                    >= (int)this->scenarioEvents[_eventIndex]
+                                                        .data.scenario.conditions[_subIndex]
+                                                        .value) {
                                                     DAT_GameState::instance.mapAndTime.emenyHitArray[0] = 0;
                                                     DAT_GameState::instance.mapAndTime.emenyHitArray[1] = 0;
                                                     DAT_GameState::instance.mapAndTime.emenyHitArray[2] = 0;
@@ -2476,7 +2474,7 @@ namespace Map {
                                                 local_88 = local_88 + 1;
                                                 _amplifiedUnitTotalForUnitType
                                                     = _amplifiedUnitTotalForUnitType - _spawnUnitCount;
-                                                if (local_70[9] <= local_88) {
+                                                if (local_88 >= local_70[9]) {
                                                     local_88 = 0;
                                                 }
                                             }
@@ -2576,49 +2574,50 @@ namespace Map {
                                 continue;
                             }
                             this->scenarioEvents[_eventIndex].header.pre_done = 1;
-                            if (this->scenarioEvents[_eventIndex].header.tl_type != 1) {
-                                continue;
-                            }
-                            DAT_GameState::instance.mapAndTime.field3171_0x27a8 = 1;
-                            if (DAT_GameCore::instance.section1076 != 0) {
-                                continue;
-                            }
-                            iVar22 = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
-                            if (local_70[iVar22] != 0) {
-                                continue;
-                            }
-                            iVar20 = 0;
-                            numInGroup = iVar22 * 4 + 1;
-                            for (int k = 0; k < 25; k++) {
-                                iVar20
-                                    = iVar20 + this->scenarioEvents[_eventIndex].data.invasion.unitCountsPerUnitType[k];
-                            }
-                            if (iVar20 >= 25) {
-                                if (iVar20 < 75) {
-                                    numInGroup = numInGroup + 1;
-                                } else if (iVar20 < 150) {
-                                    numInGroup = numInGroup + 2;
-                                } else {
-                                    numInGroup = numInGroup + 3;
-                                }
-                            }
-                            local_70[iVar22] = 1;
-                            switch (iVar22) {
-                            case 0:
-                                MACRO_CALL_MEMBER(
-                                    Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
-                                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                        DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SANDS_OF_TIME, numInGroup),
-                                    "good_arab_nervous.bik",
-                                    (&DAT_MissionAestheticsDefinedData::instance.field_0xec)[numInGroup]);
-                                break;
+                            switch (this->scenarioEvents[_eventIndex].header.tl_type) {
                             case 1:
-                                MACRO_CALL_MEMBER(
-                                    Rendering::Bink::AIMessageQueue_Func::playEventVideoBik, DAT_VideoBikQueue::ptr)(
-                                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                        DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SANDS_OF_TIME, numInGroup),
-                                    "good_soldier_nervous.bik",
-                                    (&DAT_MissionAestheticsDefinedData::instance.field_0xec)[numInGroup]);
+                                DAT_GameState::instance.mapAndTime.field3171_0x27a8 = 1;
+                                if (DAT_GameCore::instance.section1076 != 0) {
+                                    continue;
+                                }
+                                iVar22 = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
+                                if (local_70[iVar22] != 0) {
+                                    continue;
+                                }
+                                iVar20 = 0;
+                                numInGroup = iVar22 * 4 + 1;
+                                for (int k = 0; k < 25; k++) {
+                                    iVar20 = iVar20
+                                        + this->scenarioEvents[_eventIndex].data.invasion.unitCountsPerUnitType[k];
+                                }
+                                if (iVar20 >= 25) {
+                                    if (iVar20 < 75) {
+                                        numInGroup = numInGroup + 1;
+                                    } else if (iVar20 < 150) {
+                                        numInGroup = numInGroup + 2;
+                                    } else {
+                                        numInGroup = numInGroup + 3;
+                                    }
+                                }
+                                local_70[iVar22] = 1;
+                                switch (iVar22) {
+                                case 0:
+                                    MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
+                                        DAT_VideoBikQueue::ptr)(
+                                        MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SANDS_OF_TIME, numInGroup),
+                                        "good_arab_nervous.bik",
+                                        (&DAT_MissionAestheticsDefinedData::instance.field_0xec)[numInGroup]);
+                                    break;
+                                case 1:
+                                    MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
+                                        DAT_VideoBikQueue::ptr)(
+                                        MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SANDS_OF_TIME, numInGroup),
+                                        "good_soldier_nervous.bik",
+                                        (&DAT_MissionAestheticsDefinedData::instance.field_0xec)[numInGroup]);
+                                    break;
+                                }
                                 break;
                             }
                         }
@@ -2634,9 +2633,12 @@ namespace Map {
                             if (0 < this->eventsCount) {
                                 pIVar16 = this->scenarioEvents;
                                 do {
-                                    if (((iVar18 == (pIVar16->header).year) && (iVar22 == (pIVar16->header).month))
-                                        && ((pIVar16->header).tl_type == 1)) {
-                                        DAT_GameState::instance.mapAndTime.gameEventRelatedCountdown = 40;
+                                    if (iVar18 == (pIVar16->header).year && iVar22 == (pIVar16->header).month) {
+                                        switch ((pIVar16->header).tl_type) {
+                                        case 1:
+                                            DAT_GameState::instance.mapAndTime.gameEventRelatedCountdown = 40;
+                                            break;
+                                        }
                                     }
                                     iVar21 = iVar21 + 1;
                                     pIVar16 = pIVar16 + 1;
