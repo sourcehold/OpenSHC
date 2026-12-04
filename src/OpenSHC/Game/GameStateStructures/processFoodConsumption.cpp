@@ -80,7 +80,7 @@ namespace Game {
                     = ((15000 / PLAYER_FIELD(int, foodClockSpeed)) * PLAYER_FIELD(int, totalFood)) / 800;
             }
             if (DAT_GameState::instance.mapAndTime.monthChanged != 0) {
-                short const leftover = (short)PLAYER_FIELD(int, foodStorageLevel);
+                short const leftover = PLAYER_FIELD(int, foodStorageLevel);
                 PLAYER_FIELD(short, foodStorageLevelLastLastMonth) = PLAYER_FIELD(short, foodStorageLevelLastMonth);
                 PLAYER_FIELD(short, foodStorageLevelLastMonth) = leftover;
                 if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
