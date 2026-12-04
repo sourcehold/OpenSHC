@@ -29,7 +29,6 @@ namespace Game {
         using OpenSHC::AI::AITypeInt;
         using OpenSHC::Coordinates::XYPairShort;
         using OpenSHC::Game::Player::BuildingEntryInfo;
-        using OpenSHC::Game::Player::Enums::StorageMarketFailStateEnumInt;
         using OpenSHC::Game::Player::UnknownPlayerDataStructure;
         using OpenSHC::Game::Player::Enums::StorageMarketFailStateEnumInt;
         using OpenSHC::Game::Resources::ResourceTypeInt;
