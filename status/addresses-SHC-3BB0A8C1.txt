@@ -16275,7 +16275,7 @@ SHC_3BB0A8C1_0x004476AC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004476AD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004476B0 | 87.8% | employees and needed swap eax and edx; the needed arms share the x/y loads
+SHC_3BB0A8C1_0x004476B0 | 89.0% | one renderText2 call, orig two
 
 SHC_3BB0A8C1_0x004479F8 | 0.0% | Pending
 

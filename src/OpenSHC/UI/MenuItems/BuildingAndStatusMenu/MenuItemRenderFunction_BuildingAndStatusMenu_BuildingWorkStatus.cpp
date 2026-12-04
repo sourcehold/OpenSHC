@@ -50,13 +50,18 @@ namespace UI {
                 <= 0) {
                 return;
             }
-            BuildingTypeShort const buildingType
-                = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
-                      .buildingType;
-            if (buildingType >= 0x28 && buildingType <= 0x2c) {
+            if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].buildingType
+                    >= 0x28
+                && DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                        .buildingType
+                    <= 0x2c) {
                 return;
             }
-            if (buildingType >= 0x24 && buildingType <= 0x26) {
+            if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].buildingType
+                    >= 0x24
+                && DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                        .buildingType
+                    <= 0x26) {
                 return;
             }
             if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
@@ -75,25 +80,22 @@ namespace UI {
                     DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE);
                 return;
             }
-            short const needed
-                = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
-                      .currentlyNeededEmployeeCount;
+            short needed = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                               .currentlyNeededEmployeeCount;
             if (needed != 0) {
+                int textID;
                 if (employees == 0) {
-                    // "No labour"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 3, DAT_ButtonX::instance + 0x96,
-                        DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE);
+                    textID = 3;
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, needed + 4, DAT_ButtonX::instance + 0x96,
-                        DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE);
+                    textID = needed + 4;
                 }
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
+                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, textID, DAT_ButtonX::instance + 0x96,
+                    DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE);
                 return;
             }
-            int const count = employees;
             int unit;
-            for (int i = 0; i < count; i++) {
+            for (int i = 0; i < employees; i++) {
                 unit = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
                            .workerID[i];
                 if (DAT_UnitsState::instance.units[unit].unitType == OpenSHC::Map::Units::UT_PEASANT) {
@@ -111,7 +113,7 @@ namespace UI {
                     .buildingType) {
             case OpenSHC::Map::Buildings::BT_MILL: {
                 int status = 100;
-                for (int i = 0; i < count; i++) {
+                for (int i = 0; i < employees; i++) {
                     switch (DAT_UnitsState::instance
                             .units[DAT_BuildingsState::instance
                                     .buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
