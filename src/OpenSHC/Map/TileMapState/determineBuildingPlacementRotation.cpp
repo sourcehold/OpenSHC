@@ -42,7 +42,7 @@ namespace Map {
                 int const tileY = DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].y + y;
                 if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].x + x)
                         <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && (uint)tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
+                    && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
                     && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][0].x + x]
                         != 0
@@ -62,7 +62,7 @@ namespace Map {
                 int const tileY = DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].y + y;
                 if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].x + x)
                         <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && (uint)tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
+                    && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
                     && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][1].x + x]
                         != 0
@@ -82,7 +82,7 @@ namespace Map {
                 int const tileY = DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].y + y;
                 if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].x + x)
                         <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && (uint)tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
+                    && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
                     && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][2].x + x]
                         != 0
@@ -102,7 +102,7 @@ namespace Map {
                 int const tileY = DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].y + y;
                 if ((uint)(DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].x + x)
                         <= MC_MAP_XY_LIMIT_INCLUSIVE
-                    && (uint)tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
+                    && tileY >= 0 && tileY <= MC_MAP_XY_LIMIT_INCLUSIVE
                     && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT
                            + DAT_TerrainDefinedData::instance.footprintSideOffsets[rotation][3].x + x]
                         != 0
