@@ -87,8 +87,8 @@ namespace UI {
                 textOffset = 0x28;
             } else {
                 if (!DAT_00ed2798::instance) {
-                    textOffset = MACRO_CALL(UI::Rendering_Func::RenderMissionObjectivesUnk)()
-                        + (-0x1e - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight);
+                    int const objectivesBottom = MACRO_CALL(UI::Rendering_Func::RenderMissionObjectivesUnk)();
+                    textOffset = objectivesBottom - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - 0x1e;
                 }
                 if (DAT_00ed2798::instance == 1) {
                     MACRO_CALL(UI::Rendering_Func::RenderMissionObjectivesUnk)();
