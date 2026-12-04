@@ -19,7 +19,7 @@ namespace Map {
                 tribeID = 0;
                 for (DAT_CurrentTribeID::instance = countof(this->tribes) - 1; DAT_CurrentTribeID::instance > 0;
                     --DAT_CurrentTribeID::instance) {
-                    if (this->tribes[DAT_CurrentTribeID::instance].tribeState == Map::Units::Enums::TRS_FREE
+                    if (this->tribes[DAT_CurrentTribeID::instance].tribeState == Map::Units::Enums::TS_FREE
                         && this->tribes[DAT_CurrentTribeID::instance].time == 0) {
                         tribeID = DAT_CurrentTribeID::instance;
                         break;
@@ -33,7 +33,7 @@ namespace Map {
             }
             for (tribeID = countof(this->tribes) - playerID, DAT_CurrentTribeID::instance = tribeID; tribeID > 0;
                 tribeID -= 8, DAT_CurrentTribeID::instance = tribeID) {
-                if (this->tribes[DAT_CurrentTribeID::instance].tribeState == Map::Units::Enums::TRS_FREE
+                if (this->tribes[DAT_CurrentTribeID::instance].tribeState == Map::Units::Enums::TS_FREE
                     && this->tribes[DAT_CurrentTribeID::instance].time == 0) {
                     break;
                 }

@@ -10,7 +10,7 @@ namespace Map {
         int TribesState::getUnitIDForIndexInTribe(int tribeID, int unitSelectionIndex)
         {
             int count = 0;
-            if (this->tribes[tribeID].tribeState != Map::Units::Enums::TRS_ACTIVE) {
+            if (this->tribes[tribeID].tribeState != Map::Units::Enums::TS_ACTIVE) {
                 return 0;
             }
             if (unitSelectionIndex >= this->tribes[tribeID].size) {

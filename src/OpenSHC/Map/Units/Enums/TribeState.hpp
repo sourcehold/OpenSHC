@@ -14,9 +14,9 @@ namespace Map {
         namespace Enums {
             typedef enum TribeState {
 
-                TRS_FREE = 0, // 0x00000000
-                TRS_ACTIVE = 2, // 0x00000002
-                TRS_EMPTY = 3 // 0x00000003
+                TS_FREE = 0, // 0x00000000
+                TS_ACTIVE = 2, // 0x00000002
+                TS_EMPTY = 3 // 0x00000003
 
             } TribeState;
 
