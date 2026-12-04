@@ -66,13 +66,15 @@ namespace UI {
             int numberY = y + 8;
             int separatorY = y + 0xc;
             int dateY = y + 0x18;
+            int row = 0;
             int nameY = y + 4;
             int iconY = y - 5;
             int boxBottom = y + 0x29;
             int boxTop = y - 6;
-            for (int row = 0; row < 8; row++) {
+            for (; row < 8; row++) {
                 int x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-                if (mouseX < x + 0x18 || mouseX >= x + 0x2f2 || mouseY < boxTop || mouseY >= boxBottom
+                int const left = x + 0x18;
+                if (mouseX < left || mouseX >= left + 0x2da || mouseY < boxTop || mouseY >= boxBottom
                     || INT_00ed3120::instance + row >= INT_00eb9b60::instance) {
                     x = x + 0x28;
                     if (row == (row & 0xfffffffe)) {
@@ -196,8 +198,8 @@ namespace UI {
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x299, x + 0x16, y);
                 }
                 x = x + playerStep;
-                int lordTeam = entry.array1[1];
                 int drawn = 1;
+                int lordTeam = entry.array1[1];
                 if (lordTeam == 0) {
                     lordTeam = -1;
                 }
