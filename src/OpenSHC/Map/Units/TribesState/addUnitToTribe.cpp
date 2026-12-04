@@ -10,7 +10,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00522590
         void TribesState::addUnitToTribe(uint unitID, int tribeID)
         {
-            ++this->tribes[tribeID].size;
+            this->tribes[tribeID].size++;
             int const bitFlagsIndex = (int)unitID / 16;
             int const bitMaskIndex = (int)unitID % 16;
             this->tribes[tribeID].unitSelectionBitMasked[bitFlagsIndex]
