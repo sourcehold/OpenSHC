@@ -450,3 +450,4 @@ src/OpenSHC/Map/Units/UpdateJester.cpp
 src/OpenSHC/Map/Units/UpdateSlave.cpp
 src/OpenSHC/Map/Units/UpdateHealer.cpp
 src/OpenSHC/Map/Units/UpdateSpearman.cpp
+src/OpenSHC/Map/Units/UpdateSlinger.cpp

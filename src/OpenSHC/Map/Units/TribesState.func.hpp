@@ -456,7 +456,7 @@ namespace Map {
                 &TribesState::moveTribeToNearbyClearTile)
             moveTribeToNearbyClearTile;
 
-            MACRO_FUNCTION_RESOLVER(int (TribesState::*)(int), false, Address::SHC_3BB0A8C1_0x0052A700,
+            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int), false, Address::SHC_3BB0A8C1_0x0052A700,
                 &TribesState::moveTribeToIndexedNearbyTile)
             moveTribeToIndexedNearbyTile;
 
