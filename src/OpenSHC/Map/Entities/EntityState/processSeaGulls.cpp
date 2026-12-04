@@ -74,7 +74,7 @@ namespace Map {
                         }
                     }
                 }
-                double const radians = (this->seagullArray[seagullID].angle - 180) * 3.1415926535 / 180.0;
+                double radians = (this->seagullArray[seagullID].angle - 180) * 3.1415926535 / 180.0;
                 this->seagullArray[seagullID].angle
                     = this->seagullArray[seagullID].someAngle * 20 + this->seagullArray[seagullID].angle;
                 if (this->seagullArray[seagullID].angle >= 360) {
@@ -126,7 +126,7 @@ namespace Map {
                 double const radius = this->seagullArray[seagullID].unknownCounter_0x16;
                 int const circleX = (long)(sin(radians) * radius);
                 int const circleY = (long)(cos(radians) * radius);
-                double const radians2 = (this->seagullArray[seagullID].angle_2 - 180) * 3.1415926535 / 180.0;
+                radians = (this->seagullArray[seagullID].angle_2 - 180) * 3.1415926535 / 180.0;
                 this->seagullArray[seagullID].angle_2
                     = this->seagullArray[seagullID].angleStep + this->seagullArray[seagullID].angle_2;
                 if (this->seagullArray[seagullID].angle_2 >= 360) {
@@ -137,9 +137,9 @@ namespace Map {
                 }
                 double const radius2 = this->seagullArray[seagullID].numberBetween60And100;
                 this->seagullArray[seagullID].x_2
-                    = (short)(long)(sin(radians2) * radius2) + this->seagullArray[seagullID].x;
+                    = (short)(long)(sin(radians) * radius2) + this->seagullArray[seagullID].x;
                 this->seagullArray[seagullID].y_2
-                    = (short)(long)(cos(radians2) * radius2) + this->seagullArray[seagullID].y;
+                    = (short)(long)(cos(radians) * radius2) + this->seagullArray[seagullID].y;
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::setProjectileTargetPosition, this)(entityID,
                     this->entityArray[entityID].microX, this->entityArray[entityID].microY,
                     this->entityArray[entityID].height, this->seagullArray[seagullID].x_2 + circleX,
