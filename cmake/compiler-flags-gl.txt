@@ -464,3 +464,9 @@ src/OpenSHC/Map/Units/TroopValueState/placeTunnelForEveryTunneler.cpp
 src/OpenSHC/Map/Units/TroopValueState/giveLightPitchInstructionToUnitClosestToPitch.cpp
 src/OpenSHC/Map/Units/TroopValueState/computeSiegeSpotScores.cpp
 src/OpenSHC/Map/Units/UpdateSlinger.cpp
+src/OpenSHC/Map/Units/UpdateWoodcutter.cpp
+src/OpenSHC/Map/Units/UpdateFletcher.cpp
+src/OpenSHC/Map/Units/UpdatePoleTurner.cpp
+src/OpenSHC/Map/Units/UpdateBlacksmith.cpp
+src/OpenSHC/Map/Units/UpdateArmorer.cpp
+src/OpenSHC/Map/Units/UpdateTanner.cpp
