@@ -42,10 +42,10 @@ namespace Map {
                 int const tile = DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
                                      .hackValuesArray[i]
                                      .tile;
+                int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
                 int const cost = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][tile];
-                if (MACRO_CALL_MEMBER(
-                        Map::Units::UnitsState_Func::ifAnyUnitOnSameTileIsLadderInRightDirection, DAT_UnitsState::ptr)(
-                        tile, DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile])) {
+                if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::ifAnyUnitOnSameTileIsLadderInRightDirection,
+                        DAT_UnitsState::ptr)(tile, y)) {
                     DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
                         = 9999;
                 } else if (cost <= 0) {
