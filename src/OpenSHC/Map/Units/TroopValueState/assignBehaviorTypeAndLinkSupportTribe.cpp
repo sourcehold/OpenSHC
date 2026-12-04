@@ -41,6 +41,7 @@ namespace Map {
                 DAT_TribesState::instance.tribes[_tribeID].attackInfo_someCounter1
                     = DAT_TroopValueState::instance.attackInfo.someCounter1;
                 DAT_TribesState::instance.tribes[_tribeID].unknownAttackRelatedUpdateCounter = 0;
+                bool found = false;
                 for (_supportTribeID = 1; _supportTribeID < countof(DAT_TribesState::instance.tribes);
                     ++_supportTribeID) {
                     if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_UNUSED
@@ -51,31 +52,36 @@ namespace Map {
                         && (DAT_TribesState::instance.tribes[_supportTribeID].tribeType == AI::Tribes::AITT_CATAPULT
                             || (DAT_TribesState::instance.tribes[_supportTribeID].tribeType
                                 == AI::Tribes::AITT_TREBUCHET))) {
-                        goto link;
-                    }
-                }
-                for (_supportTribeID = 1; _supportTribeID < countof(DAT_TribesState::instance.tribes);
-                    ++_supportTribeID) {
-                    if (DAT_TroopValueState::instance.attackInfo.value3Array01[attackWave]
-                        == Map::Enums::AWS_DELAYED_TARGET_ASSIGNMENT) {
+                        found = true;
                         break;
                     }
-                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_UNUSED
-                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_DISBANDED
-                        && DAT_TribesState::instance.tribes[_supportTribeID].owner
-                            == DAT_TribesState::instance.tribes[_tribeID].owner
-                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeID == 0
-                        && (DAT_TribesState::instance.tribes[_supportTribeID].tribeType == AI::Tribes::AITT_ARCHERS
-                            || (DAT_TribesState::instance.tribes[_supportTribeID].tribeType
-                                == AI::Tribes::AITT_CROSSBOWMEN))) {
-                        goto link;
+                }
+                if (!found) {
+                    for (_supportTribeID = 1; _supportTribeID < countof(DAT_TribesState::instance.tribes);
+                        ++_supportTribeID) {
+                        if (DAT_TroopValueState::instance.attackInfo.value3Array01[attackWave]
+                            == Map::Enums::AWS_DELAYED_TARGET_ASSIGNMENT) {
+                            break;
+                        }
+                        if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_UNUSED
+                            && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TS_DISBANDED
+                            && DAT_TribesState::instance.tribes[_supportTribeID].owner
+                                == DAT_TribesState::instance.tribes[_tribeID].owner
+                            && DAT_TribesState::instance.tribes[_supportTribeID].tribeID == 0
+                            && (DAT_TribesState::instance.tribes[_supportTribeID].tribeType == AI::Tribes::AITT_ARCHERS
+                                || (DAT_TribesState::instance.tribes[_supportTribeID].tribeType
+                                    == AI::Tribes::AITT_CROSSBOWMEN))) {
+                            found = true;
+                            break;
+                        }
                     }
                 }
-                continue;
-            link:
-                DAT_TribesState::instance.tribes[_tribeID].supportTribeID = _supportTribeID;
-                DAT_TribesState::instance.tribes[_tribeID].uid2 = DAT_TribesState::instance.tribes[_supportTribeID].uid;
-                DAT_TribesState::instance.tribes[_supportTribeID].tribeID = _tribeID;
+                if (found) {
+                    DAT_TribesState::instance.tribes[_tribeID].supportTribeID = _supportTribeID;
+                    DAT_TribesState::instance.tribes[_tribeID].uid2
+                        = DAT_TribesState::instance.tribes[_supportTribeID].uid;
+                    DAT_TribesState::instance.tribes[_supportTribeID].tribeID = _tribeID;
+                }
             }
         }
 
