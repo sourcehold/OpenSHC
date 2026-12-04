@@ -15,12 +15,9 @@ namespace Map {
         using Audio::SFX::SpeechEffectID;
 
         /*
-          The original tail-calls playSpeechSFX with 0x2e - it writes the argument into the
-          incoming slot, pops and jumps - so one of the two call sites here ends the
-          function. Adding the `return` to the stone-ammunition site costs 6.2 points
-          (82.8% -> 76.6%) and dropping the `param_1 = 0x2e` write with it costs 11.0
-          (82.8% -> 71.8%), so it is the other site, or the block layout costs more than
-          the matched jump is worth. Needs the two sites told apart before trying again.
+          When a catapult or trebuchet has no stone, the original plays only the
+          out-of-ammunition speech and returns: it tail-calls playSpeechSFX and never
+          reaches the unit speech. The import played both.
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x00521EF0
         void TribesState::playUnitMoveSpeech(undefined4 param_1)
@@ -30,10 +27,17 @@ namespace Map {
             _unitID
                 = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
             /*
-              bug: the second argument ("stack") does not want to be renamed, but is   sfxToPlay again.
+              The selected count is written into a block-scoped local that nothing reads
+              afterwards. MSVC packs it into the parameter's home, and because its scope has
+              ended, the two out-of-ammunition plays can be tail calls (`mov [esp + 4], 0x2e;
+              jmp playSpeechSFX`). Passing `&param_1` keeps an address-taken variable alive
+              and blocks the tail call.
              */
-            _unitTypeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getMajoritySelectedUnitType, this)(
-                (param_1), (int*)(&param_1));
+            {
+                int selectedCount;
+                _unitTypeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getMajoritySelectedUnitType, this)(
+                    param_1, &selectedCount);
+            }
             switch (_unitTypeID) {
             case Map::Units::UT_E_ARCHER:
             case Map::Units::UT_E_XBOW:
@@ -54,9 +58,9 @@ namespace Map {
                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     != 0) {
                     if (DAT_UnitsState::instance.units[_unitID].stoneAmmunition < 1) {
-                        param_1 = 0x2e;
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
                             Audio::SFX::SEID_RESOURCE_NEED25);
+                        return;
                     }
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(_unitTypeID, 0x10);
                 }
@@ -69,9 +73,9 @@ namespace Map {
                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     != 0) {
                     if (DAT_UnitsState::instance.units[_unitID].stoneAmmunition < 1) {
-                        param_1 = 0x2e;
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
                             Audio::SFX::SEID_RESOURCE_NEED25);
+                        return;
                     }
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(_unitTypeID, 0x11);
                 }
@@ -86,16 +90,6 @@ namespace Map {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(_unitTypeID, 0xf);
                 }
                 break;
-            case Map::Units::UT_S_BATTERINGRAM:
-                /*
-                  Battering ram
-                 */
-                if (DAT_UnitsState::instance.units[_unitID]
-                        .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                    != 0) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(_unitTypeID, 0x13);
-                }
-                break;
             case Map::Units::UT_S_BALLISTA:
             case Map::Units::UT_S_FBALLISTA:
                 /*
@@ -105,6 +99,16 @@ namespace Map {
                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     != 0) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(_unitTypeID, 0x12);
+                }
+                break;
+            case Map::Units::UT_S_BATTERINGRAM:
+                /*
+                  Battering ram
+                 */
+                if (DAT_UnitsState::instance.units[_unitID]
+                        .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                    != 0) {
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(_unitTypeID, 0x13);
                 }
             }
         }
