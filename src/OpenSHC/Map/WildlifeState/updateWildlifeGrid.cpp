@@ -34,13 +34,14 @@ namespace Map {
     void WildlifeState::updateWildlifeGrid(int _y10)
     {
         int const tileY10 = _y10 * 10;
-        int campgroundAreaIDs[8];
-        for (int k = 0; k < 8; k++) {
-            campgroundAreaIDs[k] = -1;
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[k + 1] != -1) {
-                campgroundAreaIDs[k]
-                    = (short)
-                          DAT_TileMapState::instance.PathConnectionLayer[DAT_GameState::instance.playerDataArray[k + 1]
+        // indexed by player ID, slot 0 unused
+        int campgroundAreaIDs[9];
+        for (int playerID = 1; playerID < 9; playerID++) {
+            campgroundAreaIDs[playerID] = -1;
+            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
+                campgroundAreaIDs[playerID]
+                    = (short)DAT_TileMapState::instance
+                          .PathConnectionLayer[DAT_GameState::instance.playerDataArray[playerID]
                                   .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                                   .tileEntry];
             }
@@ -76,7 +77,10 @@ namespace Map {
                 areaCounts[k][0] = -1;
                 areaCounts[k][1] = 0;
             }
-            for (uint tileY = tileY10; tileY < (uint)tileY10 + 10; tileY++) {
+            for (int dy = 0; dy < 10; dy++) {
+                // the volatile read keeps the row from being strength-reduced across the dy loop, as in the original
+                int const row = *(int volatile*)&dy;
+                uint const tileY = row + tileY10;
                 for (int dx = 0; dx < 10; dx++) {
                     uint const tileX = dx + x;
                     if (tileX > 399 || tileY > 399
@@ -101,8 +105,8 @@ namespace Map {
                         }
                     }
                     if (areaID != 0) {
-                        for (int k = 0; k < 8; k++) {
-                            if (areaID == campgroundAreaIDs[k]) {
+                        for (int playerID = 1; playerID < 9; playerID++) {
+                            if (areaID == campgroundAreaIDs[playerID]) {
                                 this->grid[gridX][_y10].chimps = this->grid[gridX][_y10].chimps + 1;
                             }
                         }
