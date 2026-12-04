@@ -298,7 +298,7 @@ namespace Map {
 
             void moveTribeToNearbyClearTile(int tribeID);
 
-            void moveTribeToIndexedNearbyTile(int param_1);
+            void moveTribeToIndexedNearbyTile(int tribeID);
 
             void updateTribeCombatStanceBehavior(int tribeID);
 
