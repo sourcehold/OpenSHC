@@ -2,7 +2,6 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"

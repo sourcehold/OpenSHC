@@ -1,8 +1,8 @@
 #include "../TroopValueState.func.hpp"
 
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Map/Enums/SiegeSpotScore.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -47,10 +47,10 @@ namespace Map {
                 if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::ifAnyUnitOnSameTileIsLadderInRightDirection,
                         DAT_UnitsState::ptr)(tile, y)) {
                     DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
-                        = 9999;
+                        = Map::Enums::SSS_UNUSABLE;
                 } else if (cost <= 0) {
                     DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].hackValuesArray[i].score
-                        = 9999;
+                        = Map::Enums::SSS_UNUSABLE;
                 } else {
                     int const minimumDistance
                         = DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
@@ -58,11 +58,11 @@ namespace Map {
                     if (minimumDistance >= 50) {
                         DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
                             .hackValuesArray[i]
-                            .score = 9999;
+                            .score = Map::Enums::SSS_UNUSABLE;
                     } else if (cost >= minimumDistance + 15) {
                         DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
                             .hackValuesArray[i]
-                            .score = 9999;
+                            .score = Map::Enums::SSS_UNUSABLE;
                     } else {
                         DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].hack3++;
                         DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
@@ -81,7 +81,7 @@ namespace Map {
                               .scaleValuesArray[i]
                               .tile]
                         > 5
-                    ? 9999
+                    ? Map::Enums::SSS_UNUSABLE
                     : 0;
             }
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].town2; ++i) {
@@ -127,10 +127,10 @@ namespace Map {
                             .tile];
                 if (DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 > 10) {
                     DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score
-                        = cost > 20 ? 9999 : 0;
+                        = cost > 20 ? Map::Enums::SSS_UNUSABLE : 0;
                 } else {
                     DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score
-                        = cost > 10 ? 9999 : 0;
+                        = cost > 10 ? Map::Enums::SSS_UNUSABLE : 0;
                 }
             }
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].wide2; ++i) {
@@ -142,7 +142,7 @@ namespace Map {
                               .wideValuesArray[i]
                               .tile]
                         > 5
-                    ? 9999
+                    ? Map::Enums::SSS_UNUSABLE
                     : 0;
             }
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moat2; ++i) {
@@ -155,7 +155,7 @@ namespace Map {
                             .tile];
                 if (cost <= 0) {
                     DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
-                        = 9999;
+                        = Map::Enums::SSS_UNUSABLE;
                 } else if (cost <= 10) {
                     DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
                         = cost;
@@ -176,7 +176,7 @@ namespace Map {
                         = cost * 6;
                 } else {
                     DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].moatValuesArray[i].score
-                        = 9999;
+                        = Map::Enums::SSS_UNUSABLE;
                 }
             }
         }

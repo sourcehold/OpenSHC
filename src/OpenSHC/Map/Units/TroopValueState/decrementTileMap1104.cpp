@@ -1,6 +1,5 @@
 #include "../TroopValueState.func.hpp"
 
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"

@@ -1,6 +1,5 @@
 #include "../TroopValueState.func.hpp"
 
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Enums/SiegeSpotScore.hpp"
 

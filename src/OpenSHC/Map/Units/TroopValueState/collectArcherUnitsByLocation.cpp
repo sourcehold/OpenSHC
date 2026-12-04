@@ -1,12 +1,10 @@
 #include "../TroopValueState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -58,7 +56,7 @@ namespace Map {
                                     = DAT_UnitsState::instance.units[_unitID].uid;
                                 DAT_TroopValueState::instance.attackInfo
                                     .unitIDArray_0x2c070[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520]
-                                    = (short)_unitID;
+                                    = _unitID;
                                 DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520++;
                             }
                         }
@@ -69,7 +67,7 @@ namespace Map {
                                 _unitID, DAT_UnitsState::instance.units[_unitID].tribeID);
                             DAT_TroopValueState::instance.attackInfo
                                 .unitIDArray_0x2b57c[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c]
-                                = (short)_unitID;
+                                = _unitID;
                             DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c++;
                         }
                     }

@@ -1,9 +1,7 @@
 #include "../TroopValueState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
@@ -23,12 +21,11 @@ namespace Map {
                         sizeof(DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]), 0,
                         &DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]);
                 } else {
-                    if (DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeID != 0
-                        && MACRO_CALL_MEMBER(
-                               Map::Units::TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
-                               DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeID,
-                               DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeUID)
-                            == FALSE) {
+                    if (DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeID
+                        && !MACRO_CALL_MEMBER(
+                            Map::Units::TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
+                            DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeID,
+                            DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeUID)) {
                         MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                             sizeof(DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]), 0,
                             &DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]);

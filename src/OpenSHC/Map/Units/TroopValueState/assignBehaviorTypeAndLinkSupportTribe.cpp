@@ -1,8 +1,8 @@
 #include "../TroopValueState.func.hpp"
 
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
+#include "OpenSHC/Map/Enums/TribeState.hpp"
 
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
@@ -29,23 +29,22 @@ namespace Map {
                 if (11 <= DAT_TroopValueState::instance.attackInfo.tribeRelatedArrayValue0UpTo12[i]) {
                     return;
                 }
-                int _supportTribeID = (int)DAT_TribesState::instance.tribes[_tribeID].supportTribeID;
+                int _supportTribeID = DAT_TribesState::instance.tribes[_tribeID].supportTribeID;
                 if (_supportTribeID
                     && DAT_TribesState::instance.tribes[_tribeID].uid2
                         == DAT_TribesState::instance.tribes[_supportTribeID].uid) {
                     return;
                 }
-                // The original stores the update limit first, and both searches jump straight to the link.
                 DAT_TribesState::instance.tribes[_tribeID].someUpdateUpperLimit
                     = ((short)i + 1) * (short)updateLimitStep + (short)updateLimitBase;
-                DAT_TribesState::instance.tribes[_tribeID].tribeBehaviorType = (undefined2)behaviorType;
+                DAT_TribesState::instance.tribes[_tribeID].tribeBehaviorType = behaviorType;
                 DAT_TribesState::instance.tribes[_tribeID].attackInfo_someCounter1
-                    = (short)DAT_TroopValueState::instance.attackInfo.someCounter1;
+                    = DAT_TroopValueState::instance.attackInfo.someCounter1;
                 DAT_TribesState::instance.tribes[_tribeID].unknownAttackRelatedUpdateCounter = 0;
                 for (_supportTribeID = 1; _supportTribeID < countof(DAT_TribesState::instance.tribes);
                     ++_supportTribeID) {
-                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != 0
-                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != 3
+                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TRS_UNUSED
+                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TRS_DISBANDED
                         && DAT_TribesState::instance.tribes[_supportTribeID].owner
                             == DAT_TribesState::instance.tribes[_tribeID].owner
                         && DAT_TribesState::instance.tribes[_supportTribeID].tribeID == 0
@@ -61,8 +60,8 @@ namespace Map {
                         == Map::Enums::AWS_DELAYED_TARGET_ASSIGNMENT) {
                         break;
                     }
-                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != 0
-                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != 3
+                    if (DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TRS_UNUSED
+                        && DAT_TribesState::instance.tribes[_supportTribeID].tribeState != Map::Enums::TRS_DISBANDED
                         && DAT_TribesState::instance.tribes[_supportTribeID].owner
                             == DAT_TribesState::instance.tribes[_tribeID].owner
                         && DAT_TribesState::instance.tribes[_supportTribeID].tribeID == 0
@@ -74,9 +73,9 @@ namespace Map {
                 }
                 continue;
             link:
-                DAT_TribesState::instance.tribes[_tribeID].supportTribeID = (short)_supportTribeID;
+                DAT_TribesState::instance.tribes[_tribeID].supportTribeID = _supportTribeID;
                 DAT_TribesState::instance.tribes[_tribeID].uid2 = DAT_TribesState::instance.tribes[_supportTribeID].uid;
-                DAT_TribesState::instance.tribes[_supportTribeID].tribeID = (short)_tribeID;
+                DAT_TribesState::instance.tribes[_supportTribeID].tribeID = _tribeID;
             }
         }
 

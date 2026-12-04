@@ -1,6 +1,5 @@
 #include "../TroopValueState.func.hpp"
 
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
@@ -34,7 +33,7 @@ namespace Map {
                             DAT_TribesState::ptr)(_tribeID, _tribeUnitIndex);
                         _tribeUnitIndex++;
                         if (DAT_UnitsState::instance.units[_unitID].logicalState == Map::Units::ULS_NORMAL
-                            && DAT_UnitsState::instance.units[_unitID].dying == 0) {
+                            && !DAT_UnitsState::instance.units[_unitID].dying) {
                             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction,
                                 DAT_TribesState::ptr)(_tribeID, Map::Units::UIT_EXIT_SIEGE_EQUIPMENT, _unitID,
                                 DAT_UnitsState::instance.units[_unitID].uid, 0);

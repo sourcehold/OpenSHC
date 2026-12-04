@@ -1,10 +1,10 @@
 #include "../TroopValueState.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_AttackInfoDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -20,10 +20,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00520450
         void TroopValueState::updateInProgressAttackWave(int attackID)
         {
-            // The original reads the wave's player here, before any of the calls below.
-            int const playerID = (char)DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackID];
-            BOOLEnum isAttackMostlyAlive = MACRO_CALL_MEMBER(
-                Map::Units::TroopValueState_Func::isLessThanPercentageOfTribesInAttackDying, this)(attackID, (int)(50));
+            int const playerID = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackID];
+            BOOLEnum const isAttackMostlyAlive = MACRO_CALL_MEMBER(
+                Map::Units::TroopValueState_Func::isLessThanPercentageOfTribesInAttackDying, this)(attackID, 50);
             if (isAttackMostlyAlive && !DAT_TroopValueState::instance.attackInfo.attackAlarmPlayed) {
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::playAttackAlarmSound, this)();
             }
@@ -41,7 +40,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::placeSiegeTentsAndAssignEngineers, this)(
                         attackID, FALSE);
                 }
-                int tribeSizeSumLimit = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].town3;
+                int const tribeSizeSumLimit = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].town3;
                 if (tribeSizeSumLimit) {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                         attackID, 2, tribeSizeSumLimit, Map::Units::STBT_0x3f5);
@@ -59,15 +58,15 @@ namespace Map {
             if (DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID]
                 >= DAT_AttackInfoDefinedData::instance
                     .AttackWaveDurationPerAttacker[DAT_TroopValueState::instance.attackInfo.attacker]) {
-                BOOLEnum isMission39 = DAT_GameCore::instance.missionNumber1to20 == 39;
+                BOOLEnum const isMission39 = DAT_GameCore::instance.missionNumber1to20 == 39;
                 DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID] = 10000;
                 DAT_TroopValueState::instance.attackInfo.value3Array01[attackID] = Map::Enums::AWS_ASSIGNING_TARGETS;
                 DAT_TroopValueState::instance.attackInfo.value10 = 0;
-                if ((isMission39) && (DAT_TroopValueState::instance.attackInfo.attacker == 4)) {
+                if (isMission39 && DAT_TroopValueState::instance.attackInfo.attacker == 4) {
                     /*
                       "we are the macemen"
                      */
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)("Mace_s4.wav");
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_Mace_s4_wav_005abb68);
                 }
             }
         }

@@ -1,7 +1,7 @@
 #include "../TroopValueState.func.hpp"
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map.func.hpp"
+#include "OpenSHC/Map/Enums/TribeState.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -19,7 +19,7 @@ namespace Map {
         BOOLEnum TroopValueState::findTribeWithMoatAttackBehavior()
         {
             for (int tribeID = 1; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
-                if (DAT_TribesState::instance.tribes[tribeID].tribeState == 0) {
+                if (DAT_TribesState::instance.tribes[tribeID].tribeState == Map::Enums::TRS_UNUSED) {
                     continue;
                 }
                 BOOLEnum const fullIDIsMinus1

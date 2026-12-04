@@ -1,6 +1,5 @@
 #include "../TroopValueState.func.hpp"
 
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -22,7 +21,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BA30
         void TroopValueState::placeTunnelForEveryTunneler(int attackWave)
         {
-            int _playerID = (char)DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackWave];
+            int _playerID = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackWave];
             int _nTunnelers = 0;
             if (!_playerID) {
                 _playerID = 2;

@@ -22,11 +22,10 @@ namespace Map {
                         sizeof(DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot]), 0,
                         &DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot]);
                 } else {
-                    if (DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].tribeID != 0
-                        && MACRO_CALL_MEMBER(TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
-                               DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].tribeID,
-                               DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].tribeUID)
-                            == FALSE) {
+                    if (DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].tribeID
+                        && !MACRO_CALL_MEMBER(TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
+                            DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].tribeID,
+                            DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].tribeUID)) {
                         MACRO_CALL_MEMBER(
                             OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                             sizeof(DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot]), 0,

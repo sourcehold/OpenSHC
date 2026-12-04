@@ -1,6 +1,5 @@
 #include "../TroopValueState.func.hpp"
 
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -47,7 +46,8 @@ namespace Map {
                         .engineerCount = engineers;
                     DAT_TroopValueState::instance.attackInfo.createTribeAmount++;
                     engineerTotal += engineers;
-                    if (DAT_TroopValueState::instance.attackInfo.createTribeAmount >= 250) {
+                    if (DAT_TroopValueState::instance.attackInfo.createTribeAmount
+                        >= countof(DAT_TroopValueState::instance.attackInfo.engineerBuildQueue)) {
                         break;
                     }
                 }
@@ -56,7 +56,8 @@ namespace Map {
             Commands::MappersEnum const buildingType = DAT_ARRAY_00b4c7cc::instance[8];
             int const engineers = INT_ARRAY_00b4d0f0::instance[8];
             for (int n = 0; n < count; n++) {
-                if (DAT_TroopValueState::instance.attackInfo.createTribeAmount >= 250) {
+                if (DAT_TroopValueState::instance.attackInfo.createTribeAmount
+                    >= countof(DAT_TroopValueState::instance.attackInfo.engineerBuildQueue)) {
                     break;
                 }
                 DAT_TroopValueState::instance.attackInfo
@@ -68,7 +69,6 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.createTribeAmount++;
                 engineerTotal += engineers;
             }
-            // tribeID is initialised before the size reset: the original loads 1 with a mov, not as lea from the zero
             int tribeID = 1;
             DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = 0;
             for (; tribeID < countof(DAT_TribesState::instance.tribes); tribeID++) {
@@ -96,7 +96,8 @@ namespace Map {
                 int const newTribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe,
                     DAT_TribesState::ptr)(DAT_TribesState::instance.tribes[tribeID].owner, 0);
                 DAT_TribesState::instance.tribes[newTribeID].tribeType = AI::Tribes::AITT_ENGINEERS;
-                DAT_TribesState::instance.tribes[newTribeID].tribeBehaviorType = 1040;
+                DAT_TribesState::instance.tribes[newTribeID].tribeBehaviorType
+                    = Map::Units::STBT_0x410_SIEGE_EQUIPMENT_CONSTRUCTION;
                 DAT_TribesState::instance.tribes[newTribeID].attackWave
                     = DAT_TribesState::instance.tribes[tribeID].attackWave;
                 DAT_TribesState::instance.tribes[newTribeID].attackInfo_someCounter1

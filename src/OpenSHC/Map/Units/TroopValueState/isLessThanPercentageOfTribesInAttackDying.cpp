@@ -1,7 +1,7 @@
 #include "../TroopValueState.func.hpp"
 
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/Map/Enums/TribeState.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
@@ -17,7 +17,7 @@ namespace Map {
             int living = 0;
             for (int tribeID = 1; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
                 if (!DAT_TribesState::instance.tribes[tribeID].tribeState
-                    || DAT_TribesState::instance.tribes[tribeID].tribeState == 3
+                    || DAT_TribesState::instance.tribes[tribeID].tribeState == Map::Enums::TRS_DISBANDED
                     || DAT_GameSynchronyState::instance
                             .currentPlayerFullIDArray[DAT_TribesState::instance.tribes[tribeID].owner]
                         != -1

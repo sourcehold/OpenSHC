@@ -1,6 +1,5 @@
 #include "../TroopValueState.func.hpp"
 
-#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
@@ -88,8 +87,6 @@ namespace Map {
                     int const buildingY = DAT_BuildingsState::instance.buildings[buildingID].y;
                     int friendlyTroopValue = 0;
                     int enemyTroopValue = 0;
-                    // Stays a do-while: getBuildingSizeIndexMappingData sets constructionTileCount, so the first
-                    // pass runs before the count is known.
                     do {
                         MACRO_CALL_MEMBER(Map::TileMapState_Func::getBuildingSizeIndexMappingData,
                             DAT_TileMapState::ptr)(tileIndex, buildingSize);
