@@ -1187,6 +1187,8 @@ PUBLIC ?instance@?$Extern@PAX$0LEIPFA@@StructResolver@@2PAXA
 
 PUBLIC ?instance@?$Extern@PAX$0LEMHAA@@StructResolver@@2PAXA
 
+PUBLIC ?instance@?$Extern@$$BY08H$0LENAPA@@StructResolver@@2PAHA
+
 PUBLIC ?instance@?$Extern@PAX$0LENBDI@@StructResolver@@2PAXA
 
 PUBLIC ?instance@?$Extern@PAX$0LENPEA@@StructResolver@@2PAXA
@@ -1194,6 +1196,8 @@ PUBLIC ?instance@?$Extern@PAX$0LENPEA@@StructResolver@@2PAXA
 PUBLIC ?instance@?$Extern@PAX$0LENPEI@@StructResolver@@2PAXA
 
 PUBLIC ?instance@?$Extern@PAX$0LGABLI@@StructResolver@@2PAXA
+
+PUBLIC ?instance@?$Extern@N$0LJEBMA@@StructResolver@@2NA
 
 PUBLIC ?instance@?$Extern@H$0LJFJFA@@StructResolver@@2HA
 
@@ -2874,6 +2878,8 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@PAX$0LEMHAA@@StructResolver@@2PAXA EQU 00B4C700h
 
+?instance@?$Extern@$$BY08H$0LENAPA@@StructResolver@@2PAHA EQU 00B4D0F0h
+
 ?instance@?$Extern@PAX$0LENBDI@@StructResolver@@2PAXA EQU 00B4D138h
 
 ?instance@?$Extern@PAX$0LENPEA@@StructResolver@@2PAXA EQU 00B4DF40h
@@ -2881,6 +2887,8 @@ _TEXT SEGMENT
 ?instance@?$Extern@PAX$0LENPEI@@StructResolver@@2PAXA EQU 00B4DF48h
 
 ?instance@?$Extern@PAX$0LGABLI@@StructResolver@@2PAXA EQU 00B601B8h
+
+?instance@?$Extern@N$0LJEBMA@@StructResolver@@2NA EQU 00B941C0h
 
 ?instance@?$Extern@H$0LJFJFA@@StructResolver@@2HA EQU 00B95950h
 
