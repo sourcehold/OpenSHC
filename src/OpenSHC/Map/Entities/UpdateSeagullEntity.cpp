@@ -8,7 +8,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004023F0
-    void Entities::UpdateEntity_29()
+    void Entities::UpdateSeagullEntity()
     {
         if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].targetZ == 0) {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2

@@ -9,7 +9,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00401E20
-    void Entities::UpdateEntity_20_37()
+    void Entities::UpdateBallistaBoltEntity()
     {
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
             = (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].screenDirection + 8) % 16

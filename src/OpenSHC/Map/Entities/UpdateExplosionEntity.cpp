@@ -9,7 +9,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00402260
-    void Entities::UpdateEntity_26()
+    void Entities::UpdateExplosionEntity()
     {
         short const animTick
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;

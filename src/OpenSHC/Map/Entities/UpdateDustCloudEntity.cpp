@@ -9,7 +9,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00401EA0
-    void Entities::UpdateEntity_21()
+    void Entities::UpdateDustCloudEntity()
     {
         if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unitID != 2) {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
