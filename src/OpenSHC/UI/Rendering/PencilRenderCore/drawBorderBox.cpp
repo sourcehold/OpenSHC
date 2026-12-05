@@ -9,7 +9,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004711B0
-        void PencilRenderCore::drawBorderBox(int left, int top, int right, int bottom, ushort color)
+        void PencilRenderCore::drawBorderBox(int left, int top, int right, int bottom, short color)
         {
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::setupPencilSurface, this)();
             BOOLEnum const _drawReady = MACRO_CALL_MEMBER(
