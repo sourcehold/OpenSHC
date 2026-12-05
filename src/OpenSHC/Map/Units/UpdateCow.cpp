@@ -159,7 +159,7 @@ namespace Map {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
         } else if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown = 32;
-            if ((char)DAT_BuildingsState::instance.buildings[building].dairyProductionStage > 2
+            if ((char)DAT_BuildingsState::instance.buildings[building].dairyProductionStage >= 3
                 && (char)DAT_BuildingsState::instance.buildings[building].dairyProductionStage <= 4) {
                 return;
             }
@@ -172,12 +172,17 @@ namespace Map {
         } else if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSheetFrameOffset = 1;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 8;
-            short target = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
-                               .targetedUnitID__OR__engineerMannedSiegeEngineRef;
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
-                    == DAT_UnitsState::instance.units[target].uid
-                && DAT_UnitsState::instance.units[target].dying == 0) {
+                    == DAT_UnitsState::instance
+                        .units[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
+                                .targetedUnitID__OR__engineerMannedSiegeEngineRef]
+                        .uid
+                && DAT_UnitsState::instance
+                        .units[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
+                                .targetedUnitID__OR__engineerMannedSiegeEngineRef]
+                        .dying
+                    == 0) {
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::hasUnitReachedDestination,
                         DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance)
                     != FALSE) {
