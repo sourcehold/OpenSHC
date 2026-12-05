@@ -25299,7 +25299,7 @@ SHC_3BB0A8C1_0x004A6ED0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A7090 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A75B0 | 86.7% | size reused as ring size, slot packing
+SHC_3BB0A8C1_0x004A75B0 | 99.2% | height tolerance store scheduled before ring guard
 
 SHC_3BB0A8C1_0x004A79A0 | 71.7% | start tile kept doubled, loop rotation in passes
 

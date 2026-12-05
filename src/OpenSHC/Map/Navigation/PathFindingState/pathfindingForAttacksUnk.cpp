@@ -49,7 +49,8 @@ namespace Map {
             // first the access tiles right around the building, each with the building tile it faces
             int _count = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[_size];
             int _index = 0;
-            for (int _i = 0; _i < _count; _i++) {
+            int _i;
+            for (_i = 0; _i < _count; _i++) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingEntrancesOffset,
                     DAT_BuildingsState::ptr)(_size, 1, _index, 0);
                 int const _tile = DAT_ViewportRenderState::instance
@@ -106,7 +107,7 @@ namespace Map {
             for (_size++; _size < 14; _size++) {
                 _count = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[_size];
                 int _ringIndex = 0;
-                for (int _j = 0; _j < _count; _j++) {
+                for (_i = 0; _i < _count; _i++) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingEntrancesOffset,
                         DAT_BuildingsState::ptr)(_size, 1, _ringIndex, 0);
                     uint const _y = _buildingY + DAT_BuildingsState::instance.DAT_TempYOffset;
