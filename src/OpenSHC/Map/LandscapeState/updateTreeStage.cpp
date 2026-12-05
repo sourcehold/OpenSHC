@@ -46,7 +46,7 @@ namespace Map {
         if (this->trees[treeID].zeroUpTo2 != 0) {
             return;
         }
-        if (this->trees[treeID].stageRelated1 < (short)this->trees[treeID].stageRelated2) {
+        if (this->trees[treeID].stageRelated1 < this->trees[treeID].stageRelated2) {
             return;
         }
         if (!this->field_0x4) {
