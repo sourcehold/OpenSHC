@@ -46,23 +46,20 @@ namespace Map {
                         % 500
                     == 123) {
                     int const newMicroX = this->entityArray[entityID].someMicroX + this->entityArray[entityID].microX;
-                    short const& microYRef = this->entityArray[entityID].microY;
-                    int const newMicroY = this->entityArray[entityID].someMicroY + microYRef;
-                    int const newY = newMicroY / 8;
-                    int const newX = newMicroX / 8;
+                    int const newMicroY = this->entityArray[entityID].someMicroY + this->entityArray[entityID].microY;
                     if (MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::xyAreValid,
-                            DAT_ViewportRenderState::ptr)(newX, newY)) {
+                            DAT_ViewportRenderState::ptr)(newMicroX / 8, newMicroY / 8)) {
                         int const oldY = this->entityArray[entityID].microY / 8;
                         int const oldX = this->entityArray[entityID].microX / 8;
                         if (MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::xyAreValid,
                                 DAT_ViewportRenderState::ptr)(oldX, oldY)
                             && (DAT_TileMapState::instance
-                                    .LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[newY].addXgetTile
-                                        + newX]
-                                & 1)
-                            && (DAT_TileMapState::instance
                                     .LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[oldY].addXgetTile
                                         + oldX]
+                                & 1)
+                            && (DAT_TileMapState::instance.LogicLayer
+                                    [DAT_ViewportRenderState::instance.translationMatrix[newMicroY / 8].addXgetTile
+                                        + newMicroX / 8]
                                 & 1)) {
                             this->seagullArray[seagullID].someCountDown = 160;
                             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::setProjectileTargetPosition, this)(
