@@ -21,10 +21,10 @@ namespace Map {
             this->climbData[climbDataID].numberOfUnitsUsing = 0;
             if (_canBeUsed != 0) {
                 do {
-                    int* _ptrUnitID = &this->climbData[climbDataID].unitID1 + _counter;
+                    int* _ptrUnitID = &this->climbData[climbDataID].unitIDs[_counter];
                     int _unitID = *_ptrUnitID;
                     if (_unitID != 0) {
-                        int* _ptrUnitUID = &this->climbData[climbDataID].unitUID1 + _counter;
+                        int* _ptrUnitUID = &this->climbData[climbDataID].unitUIDs[_counter];
                         int _unitUID = *_ptrUnitUID;
                         if (DAT_UnitsState::instance.units[_unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                             *_ptrUnitID = 0;

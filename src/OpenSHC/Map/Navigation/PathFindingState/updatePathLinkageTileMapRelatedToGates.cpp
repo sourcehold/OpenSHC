@@ -21,7 +21,7 @@ namespace Map {
             if (DAT_BuildingsState::instance.buildings[buildingID].buildingVariation == 80) {
                 int iVar2 = (int)(short)DAT_BuildingsState::instance.buildings[buildingID].y;
                 iVar4 = iVar2 + _half;
-                _pl2 = DAT_BuildingsState::instance.buildings[buildingID].pathLinkageRelated2;
+                _pl2 = DAT_BuildingsState::instance.buildings[buildingID].oldVisualActiveState;
                 int _blocked = _pl2 == 2;
                 _anotherTile = _widthOrHeight + _middleTileUnk;
                 iVar3 = DAT_ViewportRenderState::instance.translationMatrix[iVar4].addXgetTile + _middleTileUnk - 1;
@@ -61,7 +61,7 @@ namespace Map {
             }
             iVar3 = (int)(short)DAT_BuildingsState::instance.buildings[buildingID].y;
             int _xMiddleUnk = _middleTileUnk + _half;
-            _pl2 = DAT_BuildingsState::instance.buildings[buildingID].pathLinkageRelated2;
+            _pl2 = DAT_BuildingsState::instance.buildings[buildingID].oldVisualActiveState;
             int _rowBelow = _widthOrHeight + iVar3;
             int _blocked = _pl2 == 2;
             int _row = iVar3 - 1;

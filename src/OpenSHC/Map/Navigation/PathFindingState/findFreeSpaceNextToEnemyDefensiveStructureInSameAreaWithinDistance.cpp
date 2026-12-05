@@ -27,11 +27,12 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A7F50
         void PathFindingState::findFreeSpaceNextToEnemyDefensiveStructureInSameAreaWithinDistance(
-            int tile, int maxDestinations, int* area, int playerID, int shortenedDistance, int direction)
+            int tile, int maxDestinations, int area, int playerID, int shortenedDistance, int direction)
         {
             int iVar2;
             int _candidate2;
             int* piVar3;
+            int* _destination;
             XYPair* pXVar4;
             BuildingTypeInt _buildingType;
             int (*paiVar6)[8];
@@ -83,10 +84,10 @@ namespace Map {
                     for (int _direction = 0; _direction < 8; _direction = _direction + 1) {
                         _candidate = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
                         if (DAT_TileMapState::instance.WalkLayer[_candidate] != this->searchGeneration
-                            && (area == (int*)(int)(short)DAT_TileMapState::instance.PathConnectionLayer[_candidate]
+                            && (area == (short)DAT_TileMapState::instance.PathConnectionLayer[_candidate]
                                 || (iVar2 = MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                                   calculateCanPlayerUnitsNavigateToAreaFromArea,
-                                        DAT_PathFindingState::ptr)(playerID, (dword)((int)(area)),
+                                        DAT_PathFindingState::ptr)(playerID, area,
                                         (dword)((int)((
                                             int)(short)DAT_TileMapState::instance.PathConnectionLayer[_candidate])),
                                         0),
@@ -123,7 +124,7 @@ namespace Map {
             }
             this->searchQueue.readIndex = 0;
             if (0 < this->searchQueue.writeIndex) {
-                area = &this->searchQueue.destinationsArray[0].tile2OrAHelper;
+                _destination = &this->searchQueue.destinationsArray[0].tile2OrAHelper;
                 do {
                     _tile2 = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                     if ((DAT_TileMapState::instance.LogicLayer[_tile2] & 0x10000300U) == 0) {
@@ -159,10 +160,10 @@ namespace Map {
                         if (((shortenedDistance != 1)
                                 || ((short)DAT_TileMapState::instance.UnitLayer[_candidate2] == 0))
                             && _candidate2 != 0) {
-                            *area = _candidate2;
-                            area[-1] = _tile2;
+                            *_destination = _candidate2;
+                            _destination[-1] = _tile2;
                             _dIndex = _dIndex + 1;
-                            area = area + 3;
+                            _destination = _destination + 3;
                             if (_dIndex >= maxDestinations) {
                                 return;
                             }

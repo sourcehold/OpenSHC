@@ -34,11 +34,11 @@ namespace Map {
                     DAT_UnitsState::instance.units[param_2].climbDataRelated = 0;
                 }
                 iVar1 = 0;
-                piVar2 = &this->climbData[param_1].unitID1;
+                piVar2 = this->climbData[param_1].unitIDs;
                 do {
                     if (*piVar2 == 0) {
-                        (&this->climbData[param_1].unitID1)[iVar1] = param_2;
-                        (&this->climbData[param_1].unitUID1)[iVar1] = DAT_UnitsState::instance.units[param_2].uid;
+                        this->climbData[param_1].unitIDs[iVar1] = param_2;
+                        this->climbData[param_1].unitUIDs[iVar1] = DAT_UnitsState::instance.units[param_2].uid;
                         return (undefined4)(1);
                     }
                     iVar1 = iVar1 + 1;

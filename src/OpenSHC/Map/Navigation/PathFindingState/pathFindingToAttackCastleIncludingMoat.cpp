@@ -19,7 +19,7 @@ namespace Map {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4140
-        BOOLEnum PathFindingState::pathFindingToAttackCastleIncludingMoat(
+        bool PathFindingState::pathFindingToAttackCastleIncludingMoat(
             undefined4 playerID, int wallOwnerPlayerID, uint x, uint y, byte* out_successUnk, int* out_x, int* out_y)
         {
             this->calculations = this->calculations + 1;
@@ -28,10 +28,10 @@ namespace Map {
             *out_y = 0;
             *out_x = 0;
             if (399 < x || 399 < y) {
-                return FALSE;
+                return false;
             }
             if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == '\0') {
-                return FALSE;
+                return false;
             }
             this->searchGeneration = this->searchGeneration + 1;
             if (32000 < this->searchGeneration) {
@@ -50,7 +50,7 @@ namespace Map {
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int _currentTile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if ((_currentTile < 0) || (0x13a10 <= _currentTile)) {
-                    return FALSE;
+                    return false;
                 }
                 int _currentX = (int)this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int _currentY = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
@@ -60,7 +60,7 @@ namespace Map {
                     *out_successUnk = 1;
                     *out_x = (int)_currentX;
                     *out_y = (int)_currentY;
-                    return TRUE;
+                    return true;
                 }
                 this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[_currentTile];
                 /*
@@ -95,7 +95,7 @@ namespace Map {
                                       .translationMatrix[DAT_ViewportRenderState::instance
                                               .tileTranslationMatrix_YComponent[_nextTile]]
                                       .addXgetTile;
-                            return TRUE;
+                            return true;
                         }
                         continue;
                     }
@@ -119,7 +119,7 @@ namespace Map {
                     this->searchQueue.readIndex = 0;
                 }
             }
-            return FALSE;
+            return false;
         }
 
     }

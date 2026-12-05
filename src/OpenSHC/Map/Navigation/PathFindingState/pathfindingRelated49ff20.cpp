@@ -18,7 +18,7 @@ namespace Map {
         using OpenSHC::Map::Entities::EntityType;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0049FF20
-        dword PathFindingState::pathfindingRelated49ff20(uint x, uint y, int playerID, uint distanceUnk, int param_5)
+        int PathFindingState::pathfindingRelated49ff20(uint x, uint y, int playerID, uint distanceUnk, int param_5)
         {
             int iVar1;
             dword dVar4 = 1000;
@@ -73,9 +73,9 @@ namespace Map {
                         if (((_entity == 0)
                                 || (DAT_EntityState::instance.entityArray[_entity].entityType
                                     != OpenSHC::Map::Entities::ET_FIRE))
-                            && DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[*(
-                                   int*)((int)DAT_TroopValueState::instance.attackInfo.hackValuesArray
-                                   + playerID * 0x177bc + -0x10)][dVar4]
+                            && DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance
+                                       .attackInfo.playerInfo[playerID - 1]
+                                       .currentPlayerID_OR_attackedPlayerID_OR_one][dVar4]
                                 == distanceUnk) {
                             if ((16 < (int)this->searchQueue.currentDistance) && (local_8 != 0)) {
                                 return (dword)(local_8);
