@@ -2,6 +2,9 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -15,97 +18,103 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        using OpenSHC::Map::Entities::EntityType;
+        using OpenSHC::Map::Entities::ET_FIRE;
+        using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+        using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
+        using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0049FF20
         int PathFindingState::pathfindingRelated49ff20(uint x, uint y, int playerID, uint distanceUnk, int param_5)
         {
-            int iVar1;
-            dword dVar4 = 1000;
-            int local_4 = 1000;
-            dword local_8 = 0;
-            if (x > 399 || y > 399) {
-                return (dword)(dVar4);
+            int _bestCost = 1000;
+            int _bestTile = 0;
+            if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
+                return 1000;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == '\0') {
-                return (dword)(dVar4);
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+                return 1000;
             }
-            this->calculations = this->calculations + 1;
-            this->searchGeneration = this->searchGeneration + 1;
-            if (32000 < this->searchGeneration) {
+            this->calculations++;
+            this->searchGeneration++;
+            if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    160800, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
             this->searchQueue.yQueue[0] = (short)y;
             this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
+                = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]] = 1;
-            dVar4 = local_8;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                int iVar3 = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                if (iVar3 < 0) {
-                    return (dword)(local_8);
+                int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if (_tile < 0) {
+                    return _bestTile;
                 }
-                if (0x13a10 <= iVar3) {
-                    return (dword)(local_8);
+                if (_tile >= MC_MAP_TILES_COUNT) {
+                    return _bestTile;
                 }
-                int sVar2 = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[iVar3];
-                if (0x13a10 < (int)this->searchQueue.currentDistance) {
-                    return (dword)(local_8);
+                int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
+                    return _bestTile;
                 }
-                for (int iVar5 = 0; iVar5 < 8; iVar5 = iVar5 + 1) {
-                    if ((DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[iVar5])
-                            != 0
-                        && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x10000100U) == 0
-                        && (dVar4 = DAT_TileMapState::instance.directionTranslationMatrix[sVar2][iVar5] + iVar3,
-                            DAT_TileMapState::instance.WalkLayer[dVar4] != this->searchGeneration)) {
-                        uint uVar6 = (uint)DAT_TileMapState::instance.SEC_TileMap1104[dVar4];
-                        if (param_5 == 0) {
-                            uVar6 = 0;
+                for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
+                    if ((DAT_TileMapState::instance.PathLinkageLayer[_tile]
+                            & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction])
+                        == 0) {
+                        continue;
+                    }
+                    if ((DAT_TileMapState::instance.LogicLayer[_tile] & (L_WALL_OR_GATEHOUSE | L_KEEP_NON_MANOR_HOUSE))
+                        != 0) {
+                        continue;
+                    }
+                    int _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
+                    if (DAT_TileMapState::instance.WalkLayer[_next] == this->searchGeneration) {
+                        continue;
+                    }
+                    uint _penalty = DAT_TileMapState::instance.SEC_TileMap1104[_next];
+                    uint const _distanceUnk
+                        = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance
+                                .attackInfo.playerInfo[playerID - 1]
+                                .currentPlayerID_OR_attackedPlayerID_OR_one][_next];
+                    if (param_5 == 0) {
+                        _penalty = 0;
+                    }
+                    int _entity = DAT_TileMapState::instance.EntityLayer[_next];
+                    if ((_entity == 0 || DAT_EntityState::instance.entityArray[_entity].entityType != ET_FIRE)
+                        && _distanceUnk == distanceUnk) {
+                        if (this->searchQueue.currentDistance > 16 && _bestTile != 0) {
+                            return _bestTile;
                         }
-                        int _entity = DAT_TileMapState::instance.EntityLayer[dVar4];
-                        if (((_entity == 0)
-                                || (DAT_EntityState::instance.entityArray[_entity].entityType
-                                    != OpenSHC::Map::Entities::ET_FIRE))
-                            && DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance
-                                       .attackInfo.playerInfo[playerID - 1]
-                                       .currentPlayerID_OR_attackedPlayerID_OR_one][dVar4]
-                                == distanceUnk) {
-                            if ((16 < (int)this->searchQueue.currentDistance) && (local_8 != 0)) {
-                                return (dword)(local_8);
+                        if (this->searchQueue.currentDistance > 10) {
+                            int const _cost = this->searchQueue.currentDistance + _penalty * 2;
+                            if (_cost < _bestCost) {
+                                _bestCost = _cost;
+                                _bestTile = _next;
                             }
-                            if ((10 < (int)this->searchQueue.currentDistance)
-                                && (iVar1 = this->searchQueue.currentDistance + uVar6 * 2, iVar1 < local_4)) {
-                                local_4 = iVar1;
-                                local_8 = dVar4;
-                            }
-                        }
-                        DAT_TileMapState::instance.CertainPathLayer[dVar4]
-                            = (short)this->searchQueue.currentDistance + 1;
-                        DAT_TileMapState::instance.WalkLayer[dVar4] = (short)this->searchGeneration;
-                        this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[iVar5].short_.yOffset
-                            + sVar2;
-                        this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = dVar4;
-                        this->searchQueue.writeIndex = this->searchQueue.writeIndex + 1;
-                        if (0x13a10 <= (int)this->searchQueue.writeIndex) {
-                            this->searchQueue.writeIndex = 0;
                         }
                     }
+                    DAT_TileMapState::instance.CertainPathLayer[_next] = (short)this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                    this->searchQueue.yQueue[this->searchQueue.writeIndex]
+                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
+                        + _y;
+                    this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
+                    this->searchQueue.writeIndex++;
+                    if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
+                        this->searchQueue.writeIndex = 0;
+                    }
                 }
-                this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                if (0x13a10 <= (int)this->searchQueue.readIndex) {
+                this->searchQueue.readIndex++;
+                if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
                     this->searchQueue.readIndex = 0;
                 }
-                dVar4 = local_8;
             }
-            return (dword)(dVar4);
+            return _bestTile;
         }
 
     }
