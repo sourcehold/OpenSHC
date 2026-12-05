@@ -41,7 +41,7 @@ namespace Map {
                 &PathFindingState::findClosestTileToStartingTile)
             findClosestTileToStartingTile;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x00496F90,
+            MACRO_FUNCTION_RESOLVER(int (PathFindingState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x00496F90,
                 &PathFindingState::findNextTileInExistingSearchThatIsModuloDistanceAway)
             findNextTileInExistingSearchThatIsModuloDistanceAway;
 
