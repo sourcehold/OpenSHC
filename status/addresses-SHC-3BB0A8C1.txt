@@ -36391,7 +36391,7 @@ SHC_3BB0A8C1_0x004E1F50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E1FA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2050 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E2050 | 42.4% | round-3 search (275 permutations, best quick_diff 0.5574): walking pointers and reg alloc; the original spills the destination pointer of the orientation loops and materialises row 400 for the final translationMatrix entry
 
 SHC_3BB0A8C1_0x004E21E0 | 0.0% | Pending
 
@@ -36401,7 +36401,7 @@ SHC_3BB0A8C1_0x004E25A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E2600 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2630 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E2630 | 53.5% | Register allocation differs: the ten compares give facingDirection the top benefit (25 against 6 and 5), so it takes ecx, while the original serves it last (esi); reading it after the imageID check orders the code like the original but scores lower
 
 SHC_3BB0A8C1_0x004E26D0 | 100.0% | Reimplemented
 
@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E3980 | 63.8% | round-3 search (250 permutations, best quick_diff 0.7187): register naming spread over the Ghidra-shaped body, no single structural defect found
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 
@@ -36887,7 +36887,7 @@ SHC_3BB0A8C1_0x004E5DD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E5E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E5ED0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E5ED0 | 86.0% | The original keeps isZoomedOutUnk in ecx across the loop's back edge (read after the call, reused at the loop head), so it does not copy the block after the orientation chain into each arm; a local copy spills instead (round-3 search: 60 permutations, best quick_diff 0.8604)
 
 SHC_3BB0A8C1_0x004E6308 | 0.0% | Pending
 
@@ -36981,13 +36981,13 @@ SHC_3BB0A8C1_0x004E6410 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E64D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E66F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E66F0 | 95.5% | the per-resolution stores are written in the order that lets the late tail merge pair the arms like the original (permutation search, 900 variants, best quick_gl 0.9926); a few arms still pair differently
 
 SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E7800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E7810 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E7810 | 50.8% | round-3 search (224 permutations plus a declaration hill-climb, best quick_diff 0.5884): the original keeps two of the zero-initialised batch locals in ebp/edi and reloads this each iteration; ours holds the constants 0 and 1 in registers
 
 SHC_3BB0A8C1_0x004E78D0 | 0.0% | Pending
 
@@ -37217,7 +37217,7 @@ SHC_3BB0A8C1_0x004E8429 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E842A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004E8430 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E8430 | 78.9% | round-3 search (140 permutations, best quick_diff 0.8107): the original spills windowY/windowX to the stack and keeps mouseY in ebp, and holds a zero in ecx across the minimap branch; register allocation
 
 SHC_3BB0A8C1_0x004E8BFC | 0.0% | Pending
 
@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E8CF0 | 41.5% | structure, frame 0x68 vs 0x64: ours gives the short sVar30 (several Ghidra-merged shorts) a slot of its own; quick_diff takes about two minutes per variant on this body, so the round-3 search stopped after one variant
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 
