@@ -81,7 +81,8 @@ namespace Map {
             if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y1 * 400 + x1] == 0) {
                 return 0;
             }
-            int targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
+            Tribe& tribe = this->tribes[tribeID];
+            int targetUnitID = tribe.selectionTargetUnitID;
             int const targetUnitX = DAT_UnitsState::instance.units[targetUnitID].x;
             int const targetUnitY = DAT_UnitsState::instance.units[targetUnitID].y;
             int targetArea
@@ -99,13 +100,13 @@ namespace Map {
                 == MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getFirstUnitInTribeThatIsOnXTerrain, this)(
                     tribeID)) {
                 targetArea = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::canNavigateFunctionReturnsArea,
-                    DAT_PathFindingState::ptr)(this->tribes[tribeID].owner, area,
-                    DAT_UnitsState::instance.units[targetUnitID].x, DAT_UnitsState::instance.units[targetUnitID].y);
+                    DAT_PathFindingState::ptr)(tribe.owner, area, DAT_UnitsState::instance.units[targetUnitID].x,
+                    DAT_UnitsState::instance.units[targetUnitID].y);
                 if (targetArea == 0) {
                     return MACRO_CALL_MEMBER(Map::Units::TribesState_Func::applyMoveCommandOrRallyCommandToTribe, this)(
                         tribeID, x1, y1, rallyBool, storeAsRallyPoint);
                 }
-                targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
+                targetUnitID = tribe.selectionTargetUnitID;
                 climbing = 1;
             } else if (targetArea == 0) {
                 return MACRO_CALL_MEMBER(Map::Units::TribesState_Func::applyMoveCommandOrRallyCommandToTribe, this)(
@@ -121,7 +122,7 @@ namespace Map {
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::tribeContainsUnitThatCanClimb, this)(tribeID);
                 int const climbArea = MACRO_CALL_MEMBER(
                     Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                    DAT_PathFindingState::ptr)(this->tribes[tribeID].owner, targetArea, area, canClimb);
+                    DAT_PathFindingState::ptr)(tribe.owner, targetArea, area, canClimb);
                 if (climbArea == 0) {
                     if (!MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::someBinaryAlgFunctionPathFinding,
                             DAT_PathFindingState::ptr)(targetUnitID)) {
@@ -140,14 +141,14 @@ namespace Map {
                 }
             }
             if (storeAsRallyPoint) {
-                this->tribes[tribeID].isRallyingUnk = (short)rallyBool;
-                this->tribes[tribeID].rallyPointArray[0][0] = DAT_UnitsState::instance.units[targetUnitID].x;
-                this->tribes[tribeID].rallyPointArray[0][1] = DAT_UnitsState::instance.units[targetUnitID].y;
-                this->tribes[tribeID].rallyPointArray[1][0] = (short)x1;
-                this->tribes[tribeID].rallyPointArray[1][1] = (short)y1;
-                this->tribes[tribeID].currentRallyPointIndex = 1;
-                this->tribes[tribeID].rallyPointCount = 2;
-                this->tribes[tribeID].containsRabbit = 0;
+                tribe.isRallyingUnk = (short)rallyBool;
+                tribe.rallyPointArray[0][0] = DAT_UnitsState::instance.units[targetUnitID].x;
+                tribe.rallyPointArray[0][1] = DAT_UnitsState::instance.units[targetUnitID].y;
+                tribe.rallyPointArray[1][0] = (short)x1;
+                tribe.rallyPointArray[1][1] = (short)y1;
+                tribe.currentRallyPointIndex = 1;
+                tribe.rallyPointCount = 2;
+                tribe.containsRabbit = 0;
             }
             this->ALG_ResultTileIndex = 0;
             this->field_0x18 = 0;
@@ -217,7 +218,7 @@ namespace Map {
             }
             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::applyMovementDistanceToUnitsInTribe, this)(tribeID);
         planDestinations:
-            if (0 < this->tribes[tribeID].size) {
+            if (0 < tribe.size) {
                 do {
                     unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                         tribeID, index);
@@ -297,7 +298,7 @@ namespace Map {
                                     DAT_PathFindingState::ptr)(3, x1, y1);
                                 ++this->ALG_ResultTileIndex;
                             }
-                        } else if (this->tribes[tribeID].unkIsAnimalTribe) {
+                        } else if (tribe.unkIsAnimalTribe) {
                             MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                   findNextTileInExistingSearchThatIsModuloDistanceAway,
                                 DAT_PathFindingState::ptr)(3, x1, y1);
@@ -328,10 +329,10 @@ namespace Map {
                         DAT_UnitsState::instance.units[unitID].plannedDestinationX = (short)this->ALG_ResultX;
                         DAT_UnitsState::instance.units[unitID].plannedDestinationY = (short)this->ALG_ResultY;
                     }
-                } while (index < this->tribes[tribeID].size);
+                } while (index < tribe.size);
             }
             index = 0;
-            if (0 < this->tribes[tribeID].size) {
+            if (0 < tribe.size) {
                 do {
                     unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                         tribeID, index);
@@ -432,13 +433,13 @@ namespace Map {
                             --this->field_0x18;
                         }
                     }
-                } while (index < this->tribes[tribeID].size);
+                } while (index < tribe.size);
             }
             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::applyUnitTopSpeedDelayBasedOnTribeSize, this)(
                 tribeID, FALSE);
             index = 0;
-            this->tribes[tribeID].someUnitID = 0;
-            if (0 < this->tribes[tribeID].size) {
+            tribe.someUnitID = 0;
+            if (0 < tribe.size) {
                 do {
                     unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                         tribeID, index);
@@ -475,7 +476,7 @@ namespace Map {
                                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                                 == 1)) {
                         delayIndex = DAT_UnitsState::instance.units[unitID].topSpeedDelayIndex;
-                        if (this->tribes[tribeID].unkIsAnimalTribe) {
+                        if (tribe.unkIsAnimalTribe) {
                             DAT_UnitsState::instance.units[unitID].moveInstructionSpeedDelayTracker
                                 = (short)DAT_UnitSelectionDefinedData::instance.UnitInstructionMoveDelay[delayIndex]
                                 * 3;
@@ -502,7 +503,7 @@ namespace Map {
                         DAT_UnitsState::instance.units[unitID].targetingType
                             = Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
                     }
-                } while (index < this->tribes[tribeID].size);
+                } while (index < tribe.size);
             }
             return 1;
         }
