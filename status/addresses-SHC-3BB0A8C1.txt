@@ -33245,7 +33245,7 @@ SHC_3BB0A8C1_0x004C1760 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1764 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C1770 | 90.0% | 0x94 tribe regs, tail layout
+SHC_3BB0A8C1_0x004C1770 | 95.9% | jmp displacement to the tail-called clearAnyOtherModalDialogs differs; HeightLayer read is symbolised on our side only; loop-top alignment pad
 
 SHC_3BB0A8C1_0x004C1A7B | 0.0% | Pending
 
