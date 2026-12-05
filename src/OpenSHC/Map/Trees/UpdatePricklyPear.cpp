@@ -7,7 +7,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F29C0
-    void Trees::UpdateTree19()
+    void Trees::UpdatePricklyPear()
     {
         int const treeID = DAT_CurrentTreeID::instance;
         int const frame = (DAT_LandscapeState::instance.trees[treeID].rng1 & 3) + 7;

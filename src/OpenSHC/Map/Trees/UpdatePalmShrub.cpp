@@ -8,7 +8,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2640
-    void Trees::UpdateTree5()
+    void Trees::UpdatePalmShrub()
     {
         if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].flag) {
             if (DAT_OrganismDefinedData::instance

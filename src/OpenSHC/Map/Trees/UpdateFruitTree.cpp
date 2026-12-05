@@ -8,7 +8,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2380
-    void Trees::UpdateTree1()
+    void Trees::UpdateFruitTree()
     {
         if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].zeroUpTo2 != 0) {
             short const frameIndex
