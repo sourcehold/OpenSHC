@@ -448,10 +448,6 @@ src/OpenSHC/Map/Units/UpdateHunter.cpp
 src/OpenSHC/Map/Units/UpdateAppleFarmer.cpp
 src/OpenSHC/Map/Units/UpdateJester.cpp
 src/OpenSHC/Map/Units/UpdateSlave.cpp
-src/OpenSHC/Map/Units/TroopValueState/collectArcherUnitsByLocation.cpp
-src/OpenSHC/Map/Units/TroopValueState/getPlayerNot1AndHasKeep.cpp
-src/OpenSHC/Map/Units/TroopValueState/getValueOfTroopType.cpp
-src/OpenSHC/Map/Units/TroopValueState/recountTotalTroopValue.cpp
 src/OpenSHC/Map/Units/UpdateHealer.cpp
 src/OpenSHC/Map/Units/UpdateSpearman.cpp
 src/OpenSHC/Map/Units/UpdateSlinger.cpp
