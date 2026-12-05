@@ -24353,21 +24353,21 @@ SHC_3BB0A8C1_0x00496EA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496EC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00496F90 | 0.0% | Pending
+SHC_3BB0A8C1_0x00496F90 | 82.5% | index/distance registers swapped in the loop
 
-SHC_3BB0A8C1_0x00497080 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497080 | 93.2% | Register allocation differs
 
-SHC_3BB0A8C1_0x00497180 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497180 | 97.1% | Style pass, asm differs
 
-SHC_3BB0A8C1_0x00497280 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497280 | 69.2% | shared return blocks, esi push placement
 
-SHC_3BB0A8C1_0x004974D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004974D0 | 93.2% | second range check's shared return block is placed at the end instead of inline
 
 SHC_3BB0A8C1_0x00497690 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00497740 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497740 | 96.4% | early-return epilogue placement, one zero store
 
-SHC_3BB0A8C1_0x00497B80 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497B80 | 96.7% | early-return epilogue placement, one zero store
 
 SHC_3BB0A8C1_0x00498020 | 100.0% | Reimplemented
 
@@ -24381,7 +24381,7 @@ SHC_3BB0A8C1_0x00498A40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00498B70 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00498FD0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00498FD0 | 66.7% | plain loops, one distance var
 
 SHC_3BB0A8C1_0x004990F0 | 0.0% | Pending
 
@@ -24389,19 +24389,19 @@ SHC_3BB0A8C1_0x004995E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00499970 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004999C0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004999C0 | 89.8% | zero kept in a register for the flag initialisations, branch sense of the stairs damage check
 
-SHC_3BB0A8C1_0x00499DC0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00499DC0 | 67.1% | Style pass, asm differs
 
-SHC_3BB0A8C1_0x00499FA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00499FA0 | 37.5% | gate phase field fixed; closed flag folded into the branch instead of kept as an int
 
-SHC_3BB0A8C1_0x0049A1C0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049A1C0 | 80.0% | Register allocation differs: the original keeps x in esi and folds row*3 into each branch
 
-SHC_3BB0A8C1_0x0049A2E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049A2E0 | 96.3% | or-assign, store order alloc
 
 SHC_3BB0A8C1_0x0049A370 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0049A5E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049A5E0 | 96.4% | Loop entry jump and two nibble shifts (shl dl vs shl edx) differ
 
 SHC_3BB0A8C1_0x0049A610 | 0.0% | Pending
 
@@ -24413,7 +24413,7 @@ SHC_3BB0A8C1_0x0049AAD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049AC80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049AF50 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049AF50 | 78.3% | plain loop nest, alloc
 
 SHC_3BB0A8C1_0x0049B000 | 0.0% | Pending
 
@@ -24423,7 +24423,7 @@ SHC_3BB0A8C1_0x0049B1D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049B2B0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049B5B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049B5B0 | 89.9% | constant 1 rematerialised at loop head instead of latch
 
 SHC_3BB0A8C1_0x0049B6B0 | 0.0% | Pending
 
@@ -24441,7 +24441,7 @@ SHC_3BB0A8C1_0x0049BCD0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049BD40 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049BE60 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049BE60 | 54.5% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x0049C020 | 100.0% | Reimplemented
 
@@ -24655,13 +24655,13 @@ SHC_3BB0A8C1_0x0049C360 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049C361 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049C370 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049C370 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049C4A0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049C5C0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049C5C0 | 92.2% | Cost row pointer formed with add instead of lea; index operand order and loop-end compare order differ
 
-SHC_3BB0A8C1_0x0049C690 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049C690 | 95.2% | loop alignment jump
 
 SHC_3BB0A8C1_0x0049C730 | 0.0% | Pending
 
@@ -24681,23 +24681,23 @@ SHC_3BB0A8C1_0x0049D0E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049D240 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049D340 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049D340 | 98.8% | loop entry jump layout
 
 SHC_3BB0A8C1_0x0049D470 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049D520 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049D640 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049D640 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0049D880 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049D880 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049D970 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049DB30 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049DB30 | 88.7% | Loop tail: the original jumps back to the head test, ours repeats the test at the bottom (block layout)
 
-SHC_3BB0A8C1_0x0049DDC0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049DDC0 | 67.6% | tile and y register swap in unrolled direction loop
 
-SHC_3BB0A8C1_0x0049E0D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049E0D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049E510 | 100.0% | Reimplemented
 
@@ -24719,13 +24719,13 @@ SHC_3BB0A8C1_0x0049F7D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049F9B0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049FC00 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049FC00 | 98.5% | load scheduling, test operand order
 
 SHC_3BB0A8C1_0x0049FD10 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049FD70 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049FF20 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049FF20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A0050 | 0.0% | Pending
 
@@ -24733,15 +24733,15 @@ SHC_3BB0A8C1_0x004A01D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A0300 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A0460 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A0460 | 74.5% | register allocation in direction loop
 
-SHC_3BB0A8C1_0x004A06B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A06B0 | 65.8% | constant 1 register in direction loop
 
 SHC_3BB0A8C1_0x004A07C0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A08E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A0B20 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A0B20 | 82.4% | seed register choice (param_2 load), currentDistance copy
 
 SHC_3BB0A8C1_0x004A0BD0 | 0.0% | Pending
 
@@ -24877,7 +24877,7 @@ SHC_3BB0A8C1_0x004A0E4B | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A0E50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A1230 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A1230 | 90.1% | loop exit layout, spill of current x/y
 
 SHC_3BB0A8C1_0x004A1568 | 0.0% | Pending
 
@@ -25171,7 +25171,7 @@ SHC_3BB0A8C1_0x004A1C40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A1CC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A1D30 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A1D30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A1E10 | 0.0% | Pending
 
@@ -25185,7 +25185,7 @@ SHC_3BB0A8C1_0x004A2740 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A27D0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A2A90 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A2A90 | 99.5% | entity-loop test scheduling
 
 SHC_3BB0A8C1_0x004A2B70 | 0.0% | Pending
 
@@ -25207,7 +25207,7 @@ SHC_3BB0A8C1_0x004A2F00 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A31D0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A3220 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A3220 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A36B0 | 100.0% | Reimplemented
 
@@ -25215,13 +25215,13 @@ SHC_3BB0A8C1_0x004A37D0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A3860 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A3B20 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A3B20 | 96.1% | direction loop entry alignment jump
 
 SHC_3BB0A8C1_0x004A3E80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A4140 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A4140 | 99.5% | Tower range check emits sub 0x4a where the original has add -0x4a
 
-SHC_3BB0A8C1_0x004A4470 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A4470 | 68.8% | goto removed via full flag
 
 SHC_3BB0A8C1_0x004A4500 | 0.0% | Pending
 
@@ -25229,15 +25229,15 @@ SHC_3BB0A8C1_0x004A4550 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A46C0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A4930 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A4930 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A4B30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A4B80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A4BB0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A4BB0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A4C70 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A4C70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A4D60 | 0.0% | Pending
 
@@ -25251,13 +25251,13 @@ SHC_3BB0A8C1_0x004A5230 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A52D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A5320 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A5320 | 76.9% | asm-first rewrite, return block scheduling
 
 SHC_3BB0A8C1_0x004A5420 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A5770 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A58A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A58A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A5980 | 0.0% | Pending
 
@@ -25271,23 +25271,23 @@ SHC_3BB0A8C1_0x004A5F60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A5F90 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A6010 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A6010 | 83.3% | Range check registers swapped; the arc count reads currentDistance as a signed byte in the original
 
 SHC_3BB0A8C1_0x004A6120 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A6520 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A65E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A65E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A66D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A67D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A67D0 | 73.1% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x004A6940 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A69F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A6AB0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A6AB0 | 69.6% | seed reloads currentDistance, constant registers
 
 SHC_3BB0A8C1_0x004A6BE0 | 0.0% | Pending
 
@@ -25299,11 +25299,11 @@ SHC_3BB0A8C1_0x004A6ED0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A7090 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A75B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A75B0 | 99.2% | height tolerance store scheduled before ring guard
 
-SHC_3BB0A8C1_0x004A79A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A79A0 | 71.7% | start tile kept doubled, loop rotation in passes
 
-SHC_3BB0A8C1_0x004A7F50 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A7F50 | 96.2% | loop alignment jumps, read index register, stack slots of the second pass's target and x
 
 SHC_3BB0A8C1_0x004A80B0 | 0.0% | Pending
 
@@ -25311,15 +25311,15 @@ SHC_3BB0A8C1_0x004A8220 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A8340 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A83B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A83B0 | 95.0% | lea register in the second pass
 
-SHC_3BB0A8C1_0x004A8780 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A8780 | 81.5% | Register allocation differs
 
-SHC_3BB0A8C1_0x004A8860 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A8860 | 61.1% | global-instance call, frame fi
 
 SHC_3BB0A8C1_0x004A8900 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A8AB0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A8AB0 | 90.5% | changed-tile count kept in a register, constant 1 rematerialisation
 
 SHC_3BB0A8C1_0x004A91B0 | 0.0% | Pending
 
@@ -25453,7 +25453,7 @@ SHC_3BB0A8C1_0x004A91F6 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A91F7 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A9200 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A9200 | 99.4% | spill reload order before keep check
 
 SHC_3BB0A8C1_0x004A94E0 | 100.0% | Reimplemented
 
@@ -25465,11 +25465,11 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A97D0 | 47.7% | decl order, alloc
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A9B20 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A9B20 | 95.4% | area register choice
 
 SHC_3BB0A8C1_0x004A9DD0 | 100.0% | Reimplemented
 
