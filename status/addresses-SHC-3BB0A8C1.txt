@@ -16863,7 +16863,7 @@ SHC_3BB0A8C1_0x0044B673 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0044B674 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0044B680 | 0.0% | Pending
+SHC_3BB0A8C1_0x0044B680 | 98.1% | id load folded into cmp
 
 SHC_3BB0A8C1_0x0044B760 | 100.0% | Reimplemented
 
@@ -23369,7 +23369,7 @@ SHC_3BB0A8C1_0x0048FCB0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0048FFD0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00490060 | 0.0% | Pending
+SHC_3BB0A8C1_0x00490060 | 99.3% | Base/index operand order
 
 SHC_3BB0A8C1_0x00490080 | 0.0% | Pending
 
@@ -24233,7 +24233,7 @@ SHC_3BB0A8C1_0x00495A30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496400 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004968A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004968A0 | 93.1% | 0x10 not kept in ebp (alloc)
 
 SHC_3BB0A8C1_0x00496B80 | 100.0% | Reimplemented
 
@@ -29881,7 +29881,7 @@ SHC_3BB0A8C1_0x004BC100 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BC104 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BC110 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BC110 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004BC1C0 | 100.0% | Pending
 
@@ -30243,7 +30243,7 @@ SHC_3BB0A8C1_0x004BD7F0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BD7F4 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BD800 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BD800 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004BD970 | 0.0% | Pending
 
@@ -30257,7 +30257,7 @@ SHC_3BB0A8C1_0x004BD980 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BDA80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BDE40 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BDE40 | 88.7% | goods-score switches: the *5 arm shares the default's store in the original, ours shares the *50 one (temp registers alternate); no case order changes it
 
 SHC_3BB0A8C1_0x004BDE80 | 0.0% | Pending
 
@@ -33195,7 +33195,7 @@ SHC_3BB0A8C1_0x004C1370 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1390 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C13F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C13F0 | 91.0% | siege switch is a jump table, the original compares (if-chain gets jump-threaded)
 
 SHC_3BB0A8C1_0x004C1708 | 0.0% | Pending
 
@@ -33901,7 +33901,7 @@ SHC_3BB0A8C1_0x004C2280 | 100.0% | Reimplemented (counted: only the resetMouseCu
 
 SHC_3BB0A8C1_0x004C3110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C31A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C31A0 | 67.5% | this vs numMet reg alloc: the original keeps this in ebx and zero in edi, ours swaps them; our frame is 0x98 against the original's 0xa0 and the body is 0x91 bytes shorter. The tail call to updateMilitaryCampaignMissionState (jmp 0x004C2280) is already emitted, so the address-taken-locals tail-call fix does not apply
 
 SHC_3BB0A8C1_0x004C35B0 | 0.0% | Pending
 
@@ -34141,15 +34141,15 @@ SHC_3BB0A8C1_0x004C6298 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C62A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C62C0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C62C0 | 79.0% | equal-weight slot tie order
 
-SHC_3BB0A8C1_0x004C6820 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C6820 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C6880 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C6880 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C68D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C68D0 | 83.2% | the original picks the mission in one register per arm (default first); written that way, mission and the constant 1 swap esi/edi; idiv divisor in esi
 
-SHC_3BB0A8C1_0x004C6B20 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C6B20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004C6B90 | 0.0% | Pending
 
@@ -35565,9 +35565,9 @@ SHC_3BB0A8C1_0x004D5010 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D5180 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D52A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004D52A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D5370 | 0.0% | Pending
+SHC_3BB0A8C1_0x004D5370 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D53A0 | 0.0% | Pending
 
@@ -36023,7 +36023,7 @@ SHC_3BB0A8C1_0x004D9270 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D9290 | 100.0% | Reimplemented (counted: only the instance[i - 1] address label differs)
 
-SHC_3BB0A8C1_0x004D9400 | 0.0% | Pending
+SHC_3BB0A8C1_0x004D9400 | 100.0% | Reimplemented (counted: only the labels of two array[-1] addresses differ)
 
 SHC_3BB0A8C1_0x004D9520 | 0.0% | Pending
 
