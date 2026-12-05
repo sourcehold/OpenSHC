@@ -46783,7 +46783,7 @@ SHC_3BB0A8C1_0x00522360 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522390 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522410 | 64.1% | zero register, asm differs
+SHC_3BB0A8C1_0x00522410 | 64.1% | the original keeps zero in ecx and saves only esi/edi; ours keeps zero in edi and needs ebx
 
 SHC_3BB0A8C1_0x005224E0 | 100.0% | Reimplemented
 
@@ -46895,7 +46895,7 @@ SHC_3BB0A8C1_0x005244D0 | 69.0% | Register allocation: x/y swapped; the merged a
 
 SHC_3BB0A8C1_0x00524890 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524930 | 58.7% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00524930 | 58.7% | the original shares the argument pushes of the two non-horse path calls and keeps the sort index in ecx; ours pushes per call
 
 SHC_3BB0A8C1_0x005249C0 | 0.0% | Pending
 
@@ -46907,7 +46907,7 @@ SHC_3BB0A8C1_0x00524B30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524BF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524CA0 | 66.1% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00524CA0 | 66.1% | the original keeps the unit index in a stack slot and tribeID in ebp, and inlines the FALSE epilogue after the first guard
 
 SHC_3BB0A8C1_0x00524D80 | 0.0% | Pending
 
@@ -46973,7 +46973,7 @@ SHC_3BB0A8C1_0x005270F0 | 58.6% | this held in a register where the original spi
 
 SHC_3BB0A8C1_0x00527330 | 75.0% | Reimplemented, asm differs
 
-SHC_3BB0A8C1_0x00527440 | 60.5% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00527440 | 60.5% | the original lays out the game-mode checks after the first call inline; ours moves them and loads the arguments in another order
 
 SHC_3BB0A8C1_0x005275A0 | 0.0% | Pending
 
