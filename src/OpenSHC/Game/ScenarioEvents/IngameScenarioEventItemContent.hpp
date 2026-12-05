@@ -8,6 +8,7 @@
 
 #pragma once
 
+#include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventTypeInt.hpp"
 #include "OpenSHC/Game/ScenarioEvents/ScenarioEventCondition.hpp"
 
 namespace OpenSHC {
@@ -15,13 +16,14 @@ namespace Game {
     namespace ScenarioEvents {
 
         using OpenSHC::Game::ScenarioEvents::ScenarioEventCondition;
+        using OpenSHC::Game::ScenarioEvents::Enums::ScenarioEventTypeInt;
 
 #pragma pack(push, 1)
         // SIZE: 0x000000D4
         typedef struct IngameScenarioEventItemContent {
 
             int actionData; // 0x00000000 length: 4
-            int ScenarioEventType; // 0x00000004 length: 4
+            ScenarioEventTypeInt ScenarioEventType; // 0x00000004 length: 4
             short allOrAnyCondition; // 0x00000008 length: 2
             byte repeat; // 0x0000000A length: 1
             byte repeatMonths; // 0x0000000B length: 1
