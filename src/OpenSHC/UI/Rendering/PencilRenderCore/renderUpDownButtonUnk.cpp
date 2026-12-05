@@ -17,7 +17,7 @@ namespace UI {
         void PencilRenderCore::renderUpDownButtonUnk(int isDownButtonUnk, int blendStrengthUnk)
         {
             int _imageID = 81;
-            if (isDownButtonUnk == 0) {
+            if (!isDownButtonUnk) {
                 _imageID = 85;
             }
             if (DAT_ButtonCurrentlyInteracting::instance) {

@@ -37,7 +37,7 @@ namespace UI {
                 || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                 return FALSE;
             }
-            if (DAT_GameCore::instance.gamePausedLogical != 0) {
+            if (DAT_GameCore::instance.gamePausedLogical) {
                 return FALSE;
             }
             if (DAT_UnitsState::instance.units[unitIndex].unitType == OpenSHC::Map::Units::UT_S_TOWER) {
