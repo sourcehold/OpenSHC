@@ -45,9 +45,10 @@ namespace Map {
                         ^ SEC_RNG::instance.currentNumber2)
                         % 500
                     == 123) {
-                    int const newMicroY = this->entityArray[entityID].someMicroY + this->entityArray[entityID].microY;
-                    int const newY = newMicroY / 8;
                     int const newMicroX = this->entityArray[entityID].someMicroX + this->entityArray[entityID].microX;
+                    short const& microYRef = this->entityArray[entityID].microY;
+                    int const newMicroY = this->entityArray[entityID].someMicroY + microYRef;
+                    int const newY = newMicroY / 8;
                     int const newX = newMicroX / 8;
                     if (MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::xyAreValid,
                             DAT_ViewportRenderState::ptr)(newX, newY)) {
