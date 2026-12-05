@@ -4,6 +4,9 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalStateShort.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -16,7 +19,11 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        using OpenSHC::Map::Buildings::BuildingLogicalState;
+        using OpenSHC::Map::Buildings::BLS_REMOVE;
+        using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+        using OpenSHC::Map::LogicHelpers::L_BORDER;
+        using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
+
         using OpenSHC::Map::Buildings::BuildingLogicalStateShort;
 
         /*
@@ -28,16 +35,12 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A0460
         int PathFindingState::findNearestEnemyBuildingWithinDistance(int param_1, int param_2, int param_3, int param_4)
         {
-            BuildingLogicalStateShort BVar2;
-            int iVar3;
-            int iVar5;
-            int (*paiVar6)[8];
-            this->searchGeneration = this->searchGeneration + 1;
-            this->calculations = this->calculations + 1;
-            if (32000 < this->searchGeneration) {
+            this->searchGeneration++;
+            this->calculations++;
+            if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
             }
             this->searchQueue.yQueue[0] = (short)param_3;
             this->searchQueue.readIndex = 0;
@@ -45,60 +48,61 @@ namespace Map {
             this->searchQueue.currentDistance = 1;
             this->searchQueue.tilesQueue[0]
                 = DAT_ViewportRenderState::instance.translationMatrix[param_3].addXgetTile + param_2;
+            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
+                = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]] = 1;
-            if (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                while ((iVar3 = this->searchQueue.tilesQueue[this->searchQueue.readIndex],
-                    -1 < iVar3 && (iVar3 < 0x13a10))) {
-                    int sVar1 = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
-                    this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[iVar3];
-                    if (0x13a10 < (int)this->searchQueue.currentDistance) {
-                        return 0;
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+                int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if (_tile < 0) {
+                    return 0;
+                }
+                if (_tile >= MC_MAP_TILES_COUNT) {
+                    return 0;
+                }
+                int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
+                    return 0;
+                }
+                if (this->searchQueue.currentDistance > param_4) {
+                    return 0;
+                }
+                for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
+                    int _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
+                    if ((DAT_TileMapState::instance.LogicLayer[_next] & (L_BORDER | L_BORDER_EDGE)) != 0
+                        || DAT_TileMapState::instance.WalkLayer[_next] == this->searchGeneration) {
+                        continue;
                     }
-                    if ((int)this->searchQueue.currentDistance > param_4) {
-                        return 0;
+                    DAT_TileMapState::instance.CertainPathLayer[_next] = (short)this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                    this->searchQueue.yQueue[this->searchQueue.writeIndex]
+                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
+                        + _y;
+                    this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
+                    this->searchQueue.writeIndex++;
+                    if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
+                        this->searchQueue.writeIndex = 0;
                     }
-                    for (int _direction = 0; _direction < 8; _direction = _direction + 1) {
-                        int iVar4 = DAT_TileMapState::instance.directionTranslationMatrix[sVar1][_direction] + iVar3;
-                        if ((DAT_TileMapState::instance.LogicLayer[iVar4] & 0x30) == 0
-                            && DAT_TileMapState::instance.WalkLayer[iVar4] != this->searchGeneration) {
-                            DAT_TileMapState::instance.CertainPathLayer[iVar4]
-                                = (short)this->searchQueue.currentDistance + 1;
-                            DAT_TileMapState::instance.WalkLayer[iVar4] = (short)this->searchGeneration;
-                            this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = iVar4;
-                            this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                                = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                      .short_.yOffset
-                                + sVar1;
-                            this->searchQueue.writeIndex = this->searchQueue.writeIndex + 1;
-                            if (0x13a10 <= (int)this->searchQueue.writeIndex) {
-                                this->searchQueue.writeIndex = 0;
-                            }
-                            iVar4 = (int)DAT_TileMapState::instance.BuildingLayer[iVar4];
-                            if (iVar4 != 0
-                                && DAT_GameState::instance.mapAndTime.playerTeams[param_1]
-                                    != DAT_GameState::instance.mapAndTime
-                                        .playerTeams[DAT_BuildingsState::instance.buildings[iVar4].owner]
-                                && (BVar2 = DAT_BuildingsState::instance.buildings[iVar4].logicalState,
-                                    BVar2 != ((BuildingLogicalState)0))
-                                && BVar2 != OpenSHC::Map::Buildings::BLS_REMOVE
-                                && DAT_BuildingsState::instance.buildings[iVar4].fireDuration == 0
-                                && (iVar5 = MACRO_CALL_MEMBER(
-                                        OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlammabilityFactor,
-                                        DAT_BuildingsState::ptr)(iVar4),
-                                    iVar5 != 0 && (iVar5 != 4))) {
-                                return iVar4;
-                            }
+                    // an enemy building that stands, is not burning and can catch fire
+                    int const _buildingID = DAT_TileMapState::instance.BuildingLayer[_next];
+                    if (_buildingID != 0
+                        && DAT_GameState::instance.mapAndTime.playerTeams[param_1]
+                            != DAT_GameState::instance.mapAndTime
+                                   .playerTeams[DAT_BuildingsState::instance.buildings[_buildingID].owner]
+                        && DAT_BuildingsState::instance.buildings[_buildingID].logicalState != 0
+                        && DAT_BuildingsState::instance.buildings[_buildingID].logicalState != BLS_REMOVE
+                        && DAT_BuildingsState::instance.buildings[_buildingID].fireDuration == 0) {
+                        int const _flammability = MACRO_CALL_MEMBER(
+                            OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlammabilityFactor,
+                            DAT_BuildingsState::ptr)(_buildingID);
+                        if (_flammability != 0 && _flammability != 4) {
+                            return _buildingID;
                         }
                     }
-
-                    this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                    if (0x13a10 <= (int)this->searchQueue.readIndex) {
-                        this->searchQueue.readIndex = 0;
-                    }
-                    if (this->searchQueue.readIndex == this->searchQueue.writeIndex) {
-                        return 0;
-                    }
+                }
+                this->searchQueue.readIndex++;
+                if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
+                    this->searchQueue.readIndex = 0;
                 }
             }
             return 0;
