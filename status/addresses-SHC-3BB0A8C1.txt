@@ -45745,7 +45745,7 @@ SHC_3BB0A8C1_0x005182A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00518350 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00518380 | 85.1% | register allocation and instruction count differ
+SHC_3BB0A8C1_0x00518380 | 93.5% | the original enters the bubble-sort loop through a jump and keeps the sort index in edi
 
 SHC_3BB0A8C1_0x005185C0 | 0.0% | Pending
 
