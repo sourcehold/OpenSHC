@@ -15,7 +15,7 @@ namespace Map {
           decompilerscript: committed: 2025-01-30 21:57:43.216000
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x00496F90
-        void PathFindingState::findNextTileInExistingSearchThatIsModuloDistanceAway(int modulo, int ySpace, int y)
+        int PathFindingState::findNextTileInExistingSearchThatIsModuloDistanceAway(int modulo, int ySpace, int y)
         {
             int result = 0;
             int generation = DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]];
@@ -46,7 +46,7 @@ namespace Map {
                 - DAT_ViewportRenderState::instance.translationMatrix[DAT_TribesState::instance.ALG_ResultY]
                       .addXgetTile;
             DAT_TribesState::instance.ALG_ResultTileIndex = result;
-            return;
+            return tileUnk;
         }
 
     }
