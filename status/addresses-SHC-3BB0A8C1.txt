@@ -519,7 +519,7 @@ SHC_3BB0A8C1_0x00402BCC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00402BD0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402C50 | 66.0% | scaled ints spilled to a temp, not the param slots; CRT and rdata constants unresolved
+SHC_3BB0A8C1_0x00402C50 | 72.6% | the original spills param_4 * 4 and heightDifference / 2 into their own parameter slots (fild/fimul from [ebp+0x14]/[ebp+0x18]), we use a temp; 96.275344, 1.0, 0.4999 and __isnan/__CIatan need float-literals.csv rows (79.2 with them)
 
 SHC_3BB0A8C1_0x00402DA0 | 100.0% | Reimplemented
 
