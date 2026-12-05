@@ -17155,7 +17155,7 @@ SHC_3BB0A8C1_0x00456C50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00456EF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00456FD0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00456FD0 | 84.8% | this/entry ptr ebx-ebp swap
 
 SHC_3BB0A8C1_0x004572A0 | 100.0% | Reimplemented
 
@@ -17685,7 +17685,7 @@ SHC_3BB0A8C1_0x004580C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004580F0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00458280 | 0.0% | Pending
+SHC_3BB0A8C1_0x00458280 | 54.6% | Budget spilled, base in EBX
 
 SHC_3BB0A8C1_0x00458360 | 0.0% | Pending
 
@@ -17733,7 +17733,7 @@ SHC_3BB0A8C1_0x00458A70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458A80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00458AD0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00458AD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458D38 | 0.0% | Pending
 
@@ -17749,7 +17749,7 @@ SHC_3BB0A8C1_0x00458D50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00458E60 | 0.0% | Pending
+SHC_3BB0A8C1_0x00458E60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458EC0 | 100.0% | Reimplemented
 
@@ -18037,7 +18037,7 @@ SHC_3BB0A8C1_0x0045B3E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045B460 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045B4A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0045B4A0 | 85.3% | orig keeps increment in a reg
 
 SHC_3BB0A8C1_0x0045B6B0 | 100.0% | Reimplemented
 

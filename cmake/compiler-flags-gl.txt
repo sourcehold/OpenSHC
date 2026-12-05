@@ -20,6 +20,7 @@ src/OpenSHC/Input/MouseState/updateRightDragCameraControl.cpp
 src/OpenSHC/Text/FontSizeClass/setupFontSizeClassObject.cpp
 src/OpenSHC/Text/TextManager/setupFontSizeClassObjects.cpp
 src/OpenSHC/Game/GameStateStructures/updateFoodTypesInStockForAllPlayers.cpp
+src/OpenSHC/Game/GameStateStructures/processFoodConsumption.cpp
 src/OpenSHC/Game/GameStateStructures/clearEnemyRelatedStructures.cpp
 src/OpenSHC/Game/GameStateStructures/fillWith0xFF.cpp
 src/OpenSHC/Game/GameStateStructures/computeSignPostEntryData.cpp
