@@ -93,10 +93,10 @@ namespace Map {
                                         .PathConnectionLayer[DAT_UnitsState::instance.units[targetUnitID].tile]
                                     == DAT_TileMapState::instance
                                         .PathConnectionLayer[DAT_UnitsState::instance.units[enemyUnitID].tile]) {
-                                index = (int)DAT_UnitsState::instance.units[targetUnitID].microXPosition
-                                    - (int)DAT_UnitsState::instance.units[enemyUnitID].microXPosition;
                                 unitID2 = (int)DAT_UnitsState::instance.units[targetUnitID].microYPosition
                                     - (int)DAT_UnitsState::instance.units[enemyUnitID].microYPosition;
+                                index = (int)DAT_UnitsState::instance.units[targetUnitID].microXPosition
+                                    - (int)DAT_UnitsState::instance.units[enemyUnitID].microXPosition;
                                 if (index * index + unitID2 * unitID2 < 250000) {
                                     if ((this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 0)
                                         && (this->tribes[tribeID].aggressiveStanceCounter == 0x3b)) {
