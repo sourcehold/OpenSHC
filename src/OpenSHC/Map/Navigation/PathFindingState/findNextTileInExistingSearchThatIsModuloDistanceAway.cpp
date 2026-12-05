@@ -15,38 +15,41 @@ namespace Map {
           decompilerscript: committed: 2025-01-30 21:57:43.216000
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x00496F90
-        int PathFindingState::findNextTileInExistingSearchThatIsModuloDistanceAway(int modulo, int ySpace, int y)
+        int PathFindingState::findNextTileInExistingSearchThatIsModuloDistanceAway(int modulo, int x, int y)
         {
-            int result = 0;
-            int generation = DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]];
-            int index = DAT_TribesState::instance.ALG_ResultTileIndex;
-            int* pTile = this->searchQueue.tilesQueue + index;
-            int tileUnk;
+            // continue the search results where the last call stopped, while they belong to the same search;
+            // without a hit the first queued tile is the result
+            int _result = 0;
+            int const _generation = DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]];
+            int _index = DAT_TribesState::instance.ALG_ResultTileIndex;
+            int* _pTile = &this->searchQueue.tilesQueue[_index];
+            int _tile;
             do {
-                tileUnk = *pTile;
-                int distance = DAT_TileMapState::instance.CertainPathLayer[tileUnk];
-                int tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tileUnk];
-                if (distance > 0
-                    && (abs(tileUnk - DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile - ySpace)
-                           + abs(tileY - y))
+                _tile = *_pTile;
+                int const _distance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                int const _tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
+                if (_distance > 0
+                    && (abs(_tile - DAT_ViewportRenderState::instance.translationMatrix[_tileY].addXgetTile - x)
+                           + abs(_tileY - y))
                             % modulo
                         == 0
-                    && distance < 4000) {
-                    result = index;
+                    && _distance < 4000) {
+                    _result = _index;
                     break;
                 }
-                index = index + 1;
-                pTile = pTile + 1;
-                if (index > 4000)
+                _index++;
+                _pTile++;
+                if (_index > 4000) {
                     break;
-            } while (DAT_TileMapState::instance.WalkLayer[tileUnk] == generation);
-            tileUnk = this->searchQueue.tilesQueue[result];
-            DAT_TribesState::instance.ALG_ResultY = (int)this->searchQueue.yQueue[result];
-            DAT_TribesState::instance.ALG_ResultX = tileUnk
+                }
+            } while (DAT_TileMapState::instance.WalkLayer[_tile] == _generation);
+            int const _resultTile = this->searchQueue.tilesQueue[_result];
+            DAT_TribesState::instance.ALG_ResultY = this->searchQueue.yQueue[_result];
+            DAT_TribesState::instance.ALG_ResultX = _resultTile
                 - DAT_ViewportRenderState::instance.translationMatrix[DAT_TribesState::instance.ALG_ResultY]
                       .addXgetTile;
-            DAT_TribesState::instance.ALG_ResultTileIndex = result;
-            return tileUnk;
+            DAT_TribesState::instance.ALG_ResultTileIndex = _result;
+            return _resultTile;
         }
 
     }

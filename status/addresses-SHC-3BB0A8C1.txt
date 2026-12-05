@@ -24353,7 +24353,7 @@ SHC_3BB0A8C1_0x00496EA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496EC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00496F90 | 75.8% | Style pass, asm differs
+SHC_3BB0A8C1_0x00496F90 | 82.5% | index/distance registers swapped in the loop
 
 SHC_3BB0A8C1_0x00497080 | 93.2% | Register allocation differs
 
