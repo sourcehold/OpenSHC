@@ -9,7 +9,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2140
-    int LandscapeState::createRock(undefined4 x, undefined4 y, int rockType, undefined4 size, undefined4 orientation)
+    int LandscapeState::createRock(int x, int y, RockType rockType, int size, int orientation)
     {
         int rockID;
         for (rockID = 1; rockID < countof(this->rocks); rockID++) {
@@ -27,11 +27,12 @@ namespace Map {
         this->rocks[rockID].one = 1;
         this->rocks[rockID].type = rockType;
         this->rocks[rockID].x = x;
-        this->rocks[rockID].tile = (short)x + DAT_ViewportRenderState::instance.translationMatrix[(short)y].addXgetTile;
+        this->rocks[rockID].tile = this->rocks[rockID].x
+            + DAT_ViewportRenderState::instance.translationMatrix[this->rocks[rockID].y].addXgetTile;
         this->rocks[rockID].orientation = orientation;
         this->rocks[rockID].unknownGMID = DAT_OrganismDefinedData::instance.Rock_field0xe[rockType];
         DAT_CurrentRockID::instance = rockID;
-        (*DAT_OrganismDefinedData::instance.RockTypeFunctions[this->rocks[rockID].type])();
+        DAT_OrganismDefinedData::instance.RockTypeFunctions[this->rocks[rockID].type]();
         return rockID;
     }
 

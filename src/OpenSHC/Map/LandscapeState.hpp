@@ -10,6 +10,7 @@
 
 #include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
+#include "OpenSHC/Map/Rocks/Enums/RockType.hpp"
 #include "OpenSHC/Map/Rocks/Rock.hpp"
 #include "OpenSHC/Map/Trees/Tree.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
@@ -24,6 +25,7 @@ namespace Map {
     using OpenSHC::Commands::MappersEnum;
     using OpenSHC::IO::PackagedFileMagicNum;
     using OpenSHC::Map::WindState;
+    using OpenSHC::Map::Rocks::Enums::RockType;
     using OpenSHC::Map::Rocks::Rock;
     using OpenSHC::Map::Trees::Tree;
     using OpenSHC::Map::Trees::TreeType;
@@ -73,7 +75,7 @@ namespace Map {
 
         void setCurrentTimeOnSomeTrees();
 
-        int createRock(undefined4 x, undefined4 y, int rockType, undefined4 size, undefined4 orientation);
+        int createRock(int x, int y, RockType rockType, int size, int orientation);
 
         void removeRock(int rockID);
 
