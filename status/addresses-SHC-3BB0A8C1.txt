@@ -36391,7 +36391,7 @@ SHC_3BB0A8C1_0x004E1F50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E1FA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2050 | 39.3% | Walking pointers, reg alloc
+SHC_3BB0A8C1_0x004E2050 | 42.4% | round-3 search (275 permutations, best quick_diff 0.5574): walking pointers and reg alloc; the original spills the destination pointer of the orientation loops and materialises row 400 for the final translationMatrix entry
 
 SHC_3BB0A8C1_0x004E21E0 | 0.0% | Pending
 

@@ -54,7 +54,7 @@ namespace Rendering {
         // orientation 0
         int startX = 0;
         int startY = 199 * 400;
-        for (int r = 200; r > 0; r--) {
+        for (int r = 200; r >= 1; r--) {
             int x = startX;
             int y = startY;
             for (int n = 200; n > 0; n--) {
@@ -67,8 +67,8 @@ namespace Rendering {
             y = startY;
             for (int n = 200; n >= 0; n--) {
                 this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
-                x++;
                 y -= 400;
+                x++;
             }
             startX++;
         }
@@ -90,8 +90,8 @@ namespace Rendering {
                 y -= 400;
             }
             int const nextStartX = startX + 1;
-            x = nextStartX;
             y = (nextStartX - startX + startY) * 400;
+            x = nextStartX;
             int n = nextStartX - startX + 199;
             do {
                 y -= 400;
@@ -133,8 +133,8 @@ namespace Rendering {
         }
 
         // orientation 2
-        int rowY = 0;
         int startColumn = 200;
+        int rowY = 0;
         do {
             int x = startColumn;
             int y = rowY * 400;
