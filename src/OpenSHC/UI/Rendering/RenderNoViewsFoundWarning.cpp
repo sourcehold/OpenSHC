@@ -2,7 +2,6 @@
 
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -13,8 +12,6 @@
 
 namespace OpenSHC {
 namespace UI {
-
-    using OpenSHC::Text::TextAlignment;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4070
     void Rendering::RenderNoViewsFoundWarning()
@@ -27,7 +24,7 @@ namespace UI {
             left, top, left + 400, top + 40, COL_WHITE::instance.shortValue);
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
             s_No_views_have_been_found__005ab8c8, (DAT_WindowAndDirectDraw::instance.resolutionX - 400) / 2,
-            (DAT_WindowAndDirectDraw::instance.resolutionY - 40) / 2 + 8, (TextAlignment)400, 0, 17, FALSE, 0);
+            (DAT_WindowAndDirectDraw::instance.resolutionY - 40) / 2 + 8, 400, 0, 17, FALSE, 0);
     }
 
 }
