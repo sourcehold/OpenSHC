@@ -1,7 +1,10 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Location/Point8ShortXY.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -11,75 +14,79 @@
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
+        using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
         using OpenSHC::Map::Location::Point8ShortXY;
+        using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
+        using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0049D640
-        BOOLEnum PathFindingState::someBinaryAlgFunctionPathFinding(int param_1)
+        BOOLEnum PathFindingState::someBinaryAlgFunctionPathFinding(int unitID)
         {
-            int (*paiVar7)[8];
-            this->searchGeneration = this->searchGeneration + 1;
-            if (32000 < this->searchGeneration) {
+            this->searchGeneration++;
+            if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            ushort uVar1 = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[param_1].tile];
-            this->searchQueue.yQueue[0] = DAT_UnitsState::instance.units[param_1].y;
-            this->searchQueue.xQueue[0] = DAT_UnitsState::instance.units[param_1].x;
-            int _startTile = DAT_UnitsState::instance.units[param_1].tile;
+            int const _area
+                = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
+            this->searchQueue.yQueue[0] = DAT_UnitsState::instance.units[unitID].y;
+            this->searchQueue.xQueue[0] = DAT_UnitsState::instance.units[unitID].x;
+            int _startTile = DAT_UnitsState::instance.units[unitID].tile;
             this->searchQueue.tilesQueue[0] = _startTile;
             DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                int iVar4 = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                if (iVar4 < 0) {
-                    return (undefined4)(1);
+                int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if (_tile < 0) {
+                    return TRUE;
                 }
-                if (0x13a10 <= iVar4) {
-                    return (undefined4)(1);
+                if (_tile >= MC_MAP_TILES_COUNT) {
+                    return TRUE;
                 }
-                int sVar2 = (int)this->searchQueue.xQueue[this->searchQueue.readIndex];
-                int sVar3 = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[iVar4];
-                if (0x13a10 < (int)this->searchQueue.currentDistance) {
-                    return (undefined4)(1);
+                int _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
+                int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
+                    return TRUE;
                 }
-                for (int _direction = 0; _direction < 8; _direction = _direction + 1) {
-                    int iVar5 = DAT_TileMapState::instance.directionTranslationMatrix[sVar3][_direction] + iVar4;
-                    if ((DAT_TileMapState::instance.WalkLayer[iVar5] != this->searchGeneration)
-                        && (DAT_TileMapState::instance.PathConnectionLayer[iVar5] == uVar1)) {
-                        if ((DAT_TileMapState::instance.LogicLayer[iVar5] & 0x10000100U) == 0
-                            || (DAT_TileMapState::instance.LogicLayer[iVar5] & 0x400000U) != 0) {
-                            return (undefined4)(0);
+                for (int _direction = 0; _direction < CD_UPPER_LIMIT; ++_direction) {
+                    int _nextTile = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
+                    uint const _logic = DAT_TileMapState::instance.LogicLayer[_nextTile];
+                    if (DAT_TileMapState::instance.WalkLayer[_nextTile] != this->searchGeneration
+                        && DAT_TileMapState::instance.PathConnectionLayer[_nextTile] == _area) {
+                        if ((_logic & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE)) == 0
+                            || (_logic & L_CRENEL_VARIATIONUnk) != 0) {
+                            return FALSE;
                         }
-                        DAT_TileMapState::instance.CertainPathLayer[iVar5]
+                        DAT_TileMapState::instance.CertainPathLayer[_nextTile]
                             = (short)this->searchQueue.currentDistance + 1;
-                        DAT_TileMapState::instance.WalkLayer[iVar5] = (short)this->searchGeneration;
+                        DAT_TileMapState::instance.WalkLayer[_nextTile] = (short)this->searchGeneration;
                         this->searchQueue.xQueue[this->searchQueue.writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                   .short_.xOffset
-                            + sVar2;
+                            + _x;
                         this->searchQueue.yQueue[this->searchQueue.writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                   .short_.yOffset
-                            + sVar3;
-                        this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = iVar5;
-                        this->searchQueue.writeIndex = this->searchQueue.writeIndex + 1;
-                        if (0x13a10 <= (int)this->searchQueue.writeIndex) {
+                            + _y;
+                        this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _nextTile;
+                        this->searchQueue.writeIndex++;
+                        if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
                             this->searchQueue.writeIndex = 0;
                         }
                     }
                 }
-
-                this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                if (0x13a10 <= (int)this->searchQueue.readIndex) {
+                this->searchQueue.readIndex++;
+                if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
                     this->searchQueue.readIndex = 0;
                 }
             }
-            return (undefined4)(1);
+            return TRUE;
         }
 
     }
