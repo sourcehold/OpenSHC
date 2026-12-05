@@ -125,10 +125,37 @@ namespace Rendering {
         short sVar24;
         int iVar25;
         int iVar26;
+        int assassinDistance;
+        int imageIndex;
+        int offF;
+        int offG;
+        int flagY;
+        int offH;
+        int offI;
+        int flagYB;
+        int floatY;
+        int floatSprite;
         int iVar27;
         int iVar28;
         uint uVar29;
-        short sVar30;
+        short unitDrawX;
+        short drawYOffsetA;
+        short field86A;
+        short graphicSizeA;
+        short field88A;
+        short drawYOffsetB;
+        short drawYOffsetC;
+        short field86B;
+        short graphicSizeB;
+        short field88B;
+        short drawYOffsetD;
+        short healthRating;
+        short field6e;
+        short field6c;
+        short blendA;
+        short blendB;
+        short overlayPicture;
+        short activeIndicator;
         int iVar31;
         uint uVar32;
         int unitID;
@@ -150,6 +177,23 @@ namespace Rendering {
         int _tile;
         int tileIndex;
         int _yOffset_01;
+        int unitVanish;
+        int unitField64;
+        int imageA;
+        int offA;
+        int offB;
+        int offC;
+        int imageB;
+        int imageC;
+        int flagX;
+        int imageD;
+        int offD;
+        int offE;
+        int imageE;
+        int imageF;
+        int flagXB;
+        int selectX;
+        int floatX;
         int _flatView;
         int _viewportHeight;
         int viewportWidth;
@@ -1001,12 +1045,13 @@ namespace Rendering {
                                         .playerTeams[DAT_UnitsState::instance.units[unitID].owner]
                                     != DAT_GameState::instance.mapAndTime
                                         .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID])) {
-                                iVar26 = DAT_UnitsState::instance.units[unitID].assassinsMicroDistanceToEnemyUnk;
-                                if (iVar26 <= 160
+                                assassinDistance
+                                    = DAT_UnitsState::instance.units[unitID].assassinsMicroDistanceToEnemyUnk;
+                                if (assassinDistance <= 160
                                     || (UVar4 = DAT_UnitsState::instance.units[unitID].state.generic,
                                         UVar4 == OpenSHC::Map::Units::States::US_MELEE_ATTACK
                                             || (UVar4 == OpenSHC::Map::Units::States::US_MELEE_ATTACK_WALL))) {
-                                    if (120 < iVar26
+                                    if (120 < assassinDistance
                                         && (DAT_GameSynchronyState::instance.currentGameMode
                                                 != OpenSHC::Game::GM_SOLITARY
                                             || (DAT_UnitsState::instance.units[unitID].idleCounterUnk < 2401))) {
@@ -1027,7 +1072,7 @@ namespace Rendering {
                                 }
                                 iVar18 = GMFirstPictureIndex::instance[DAT_CurrentlyRenderedSpriteID::instance];
                                 iVar27 = DAT_UnitsState::instance.units[unitID].gfxNumber;
-                                iVar26 = iVar27 - 1 + iVar18;
+                                imageIndex = iVar27 - 1 + iVar18;
                                 iVar25 = DAT_RenderMap_YOffset::instance;
                                 if (DAT_TileMapState::instance.refreshRelatedOne != 0) {
                                     if (_flatView != 0) {
@@ -1039,20 +1084,20 @@ namespace Rendering {
                                             + DAT_UnitsState::instance.units[unitID].terrainOrClimbHeight;
                                     }
                                 }
-                                sVar30 = DAT_UnitsState::instance.units[unitID].orientationRelatedPositionX;
+                                unitDrawX = DAT_UnitsState::instance.units[unitID].orientationRelatedPositionX;
                                 sVar20 = DAT_UnitsState::instance.units[unitID].orientationRelatedPositionY;
                                 DAT_UnitsState::instance.units[unitID].field_0x41c
-                                    = sVar30 - 6 + DAT_RenderMap_DrawSomeX::instance;
-                                sVar30 = ((short)DAT_UnitsState::instance.units[unitID].field_0x5c
-                                             - DAT_UnitsState::instance.units[unitID].field_0x2a)
-                                    + (short)_yOffset_01 + sVar30;
+                                    = unitDrawX - 6 + DAT_RenderMap_DrawSomeX::instance;
+                                unitDrawX = ((short)DAT_UnitsState::instance.units[unitID].field_0x5c
+                                                - DAT_UnitsState::instance.units[unitID].field_0x2a)
+                                    + (short)_yOffset_01 + unitDrawX;
                                 bVar15 = DAT_UnitsState::instance.units[unitID].negativeHeight;
                                 DAT_UnitsState::instance.units[unitID].field_0x420
                                     = (sVar20 - iVar25) - 12 + DAT_RenderMap_DrawSomeY::instance;
                                 sVar24 = (short)DAT_UnitsState::instance.units[unitID].unknownV;
                                 sVar5 = DAT_UnitsState::instance.units[unitID].field_0x84;
                                 sVar6 = DAT_UnitsState::instance.units[unitID].buildingHeight;
-                                DAT_UnitsState::instance.units[unitID].drawX = sVar30;
+                                DAT_UnitsState::instance.units[unitID].drawX = unitDrawX;
                                 sVar20 = (((sVar5 - sVar6) - (short)iVar25) - sVar24)
                                     + (short)DAT_RenderMap_DrawSomeY::instance + (short)(char)bVar15 + sVar20;
                                 sVar5 = DAT_GMImageHeaders::instance.imh[iVar18 + iVar27 - 1].width;
@@ -1063,62 +1108,62 @@ namespace Rendering {
                                 } else {
                                     sVar24 = DAT_GMImageHeaders::instance.imh[iVar18 + iVar27 - 1].height;
                                 }
-                                _yOffset_01 = DAT_UnitsState::instance.units[unitID].vanish;
+                                unitVanish = DAT_UnitsState::instance.units[unitID].vanish;
                                 DAT_UnitsState::instance.units[unitID].drawHeight1 = sVar24;
-                                if (_yOffset_01 != 0) {
-                                    if (_yOffset_01 != 1) {
+                                if (unitVanish != 0) {
+                                    if (unitVanish != 1) {
                                         if (local_2c != 0) {
                                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                   renderUnitAnimationWithBlendingUnk,
-                                                DAT_TextureRenderCoreObject::ptr)(sVar30, sVar20, sVar5,
+                                                DAT_TextureRenderCoreObject::ptr)(unitDrawX, sVar20, sVar5,
                                                 DAT_UnitsState::instance.units[unitID].drawHeight1,
-                                                (byte*)((int)((DAT_GMImageOffsets::instance[iVar26]
+                                                (byte*)((int)((DAT_GMImageOffsets::instance[imageIndex]
                                                     + (int)
                                                         DAT_TextureRenderCoreObject::instance.gmProcessedImageData))),
                                                 local_2c);
                                         } else {
                                             MACRO_CALL_MEMBER(
                                                 OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
-                                                DAT_TextureRenderCoreObject::ptr)(sVar30, sVar20, sVar5,
+                                                DAT_TextureRenderCoreObject::ptr)(unitDrawX, sVar20, sVar5,
                                                 DAT_UnitsState::instance.units[unitID].drawHeight1,
-                                                (byte*)((int)((DAT_GMImageOffsets::instance[iVar26]
+                                                (byte*)((int)((DAT_GMImageOffsets::instance[imageIndex]
                                                     + (int)
                                                         DAT_TextureRenderCoreObject::instance.gmProcessedImageData))));
                                         }
-                                        _yOffset_01 = DAT_UnitsState::instance.units[unitID].vanish;
-                                        if (1 < _yOffset_01) {
-                                            DAT_UnitsState::instance.units[unitID].vanish = _yOffset_01 - 1;
+                                        unitVanish = DAT_UnitsState::instance.units[unitID].vanish;
+                                        if (1 < unitVanish) {
+                                            DAT_UnitsState::instance.units[unitID].vanish = unitVanish - 1;
                                         }
                                     }
                                 } else {
 
-                                    _yOffset_01 = DAT_UnitsState::instance.units[unitID].field_0x64;
-                                    if (_yOffset_01 == 1) {
+                                    unitField64 = DAT_UnitsState::instance.units[unitID].field_0x64;
+                                    if (unitField64 == 1) {
                                         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::
                                                               scheduleUnitForBatchedRendering,
-                                            this)(unitID, (undefined4)(sVar30), (undefined4)(sVar20),
+                                            this)(unitID, (undefined4)(unitDrawX), (undefined4)(sVar20),
                                             (undefined4)(sVar5),
                                             (undefined4)(DAT_UnitsState::instance.units[unitID].drawHeight1),
-                                            (undefined4)((int)(DAT_GMImageOffsets::instance[iVar26]
+                                            (undefined4)((int)(DAT_GMImageOffsets::instance[imageIndex]
                                                 + (int)DAT_TextureRenderCoreObject::instance.gmProcessedImageData)),
                                             1);
-                                    } else if (_yOffset_01 == 2) {
+                                    } else if (unitField64 == 2) {
                                         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::
                                                               scheduleUnitForBatchedRendering,
-                                            this)(unitID, (undefined4)(sVar30), (undefined4)(sVar20),
+                                            this)(unitID, (undefined4)(unitDrawX), (undefined4)(sVar20),
                                             (undefined4)(sVar5),
                                             (undefined4)(DAT_UnitsState::instance.units[unitID].drawHeight1),
-                                            (undefined4)((int)(DAT_GMImageOffsets::instance[iVar26]
+                                            (undefined4)((int)(DAT_GMImageOffsets::instance[imageIndex]
                                                 + (int)DAT_TextureRenderCoreObject::instance.gmProcessedImageData)),
                                             0);
                                     } else if ((DAT_TileMapState::instance.MiscDisplayLayer[layerTileIndex] & 0x10) != 0
                                         && DAT_UnitsState::instance.units[unitID].field_0x64 != -1) {
                                         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::
                                                               scheduleUnitForBatchedRendering,
-                                            this)(unitID, (undefined4)(sVar30), (undefined4)(sVar20),
+                                            this)(unitID, (undefined4)(unitDrawX), (undefined4)(sVar20),
                                             (undefined4)(sVar5),
                                             (undefined4)(DAT_UnitsState::instance.units[unitID].drawHeight1),
-                                            (undefined4)((int)(DAT_GMImageOffsets::instance[iVar26]
+                                            (undefined4)((int)(DAT_GMImageOffsets::instance[imageIndex]
                                                 + (int)DAT_TextureRenderCoreObject::instance.gmProcessedImageData)),
                                             0);
                                     } else if ((DAT_00ed3148::instance & 0x400) != 0) {
@@ -1129,17 +1174,17 @@ namespace Rendering {
                                                 sVar24 != 2 && (sVar24 != 6))) {
                                             MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::
                                                                   scheduleUnitForBatchedRendering,
-                                                this)(unitID, (undefined4)(sVar30), (undefined4)(sVar20),
+                                                this)(unitID, (undefined4)(unitDrawX), (undefined4)(sVar20),
                                                 (undefined4)(sVar5),
                                                 (undefined4)(DAT_UnitsState::instance.units[unitID].drawHeight1),
-                                                (undefined4)((int)(DAT_GMImageOffsets::instance[iVar26]
+                                                (undefined4)((int)(DAT_GMImageOffsets::instance[imageIndex]
                                                     + (int)DAT_TextureRenderCoreObject::instance.gmProcessedImageData)),
                                                 1);
                                         } else {
                                             if ((DAT_UnitsState::instance.units[unitID].unitType
                                                     == OpenSHC::Map::Units::UT_A_ASSASSIN)
-                                                && (_yOffset_01 = DAT_UnitsState::instance.units[unitID].imageID2,
-                                                    _yOffset_01 != 0)) {
+                                                && (imageA = DAT_UnitsState::instance.units[unitID].imageID2,
+                                                    imageA != 0)) {
                                                 sVar24 = DAT_UnitsState::instance.units[unitID].field_0x86;
                                                 if (sVar24 < 0) {
                                                     local_14 = 0;
@@ -1149,21 +1194,20 @@ namespace Rendering {
                                                 iVar27 = (32 - local_2c) / 3;
                                                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                       renderUnitAnimationWithBlendingUnk,
-                                                    DAT_TextureRenderCoreObject::ptr)(sVar30,
+                                                    DAT_TextureRenderCoreObject::ptr)(unitDrawX,
                                                     DAT_UnitsState::instance.units[unitID].field_0x86 + sVar20, sVar5,
                                                     DAT_UnitsState::instance.units[unitID].drawHeight1 - local_14,
-                                                    (byte*)((
-                                                        int)((DAT_GMImageOffsets::instance[_yOffset_01 - 1 + iVar18]
+                                                    (byte*)((int)((DAT_GMImageOffsets::instance[imageA - 1 + iVar18]
                                                         + (int)DAT_TextureRenderCoreObject::instance
                                                             .gmProcessedImageData))),
                                                     (16 - iVar27) * 2);
-                                                sVar30 = DAT_UnitsState::instance.units[unitID].drawYOffset;
-                                                if (sVar30 != 0) {
+                                                drawYOffsetA = DAT_UnitsState::instance.units[unitID].drawYOffset;
+                                                if (drawYOffsetA != 0) {
                                                     sVar20 = DAT_UnitsState::instance.units[unitID].field_0x86;
                                                     if (sVar20 < 0) {
-                                                        _yOffset_01 = 0;
+                                                        offA = 0;
                                                     } else {
-                                                        _yOffset_01 = sVar20;
+                                                        offA = sVar20;
                                                     }
                                                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                           renderUnitAnimationWithBlendingUnk,
@@ -1171,13 +1215,12 @@ namespace Rendering {
                                                         DAT_UnitsState::instance.units[unitID].drawX,
                                                         sVar20 + DAT_UnitsState::instance.units[unitID].drawY,
                                                         DAT_UnitsState::instance.units[unitID].drawWidth,
-                                                        DAT_UnitsState::instance.units[unitID].drawHeight1
-                                                            - _yOffset_01,
+                                                        DAT_UnitsState::instance.units[unitID].drawHeight1 - offA,
                                                         (byte*)((
                                                             int)((DAT_GMImageOffsets::instance
                                                                       [GMFirstPictureIndex::instance
                                                                               [DAT_CurrentlyRenderedSpriteID::instance]
-                                                                          - 1 + sVar30]
+                                                                          - 1 + drawYOffsetA]
                                                             + (int)DAT_TextureRenderCoreObject::instance
                                                                 .gmProcessedImageData))),
                                                         32 - iVar27);
@@ -1185,92 +1228,92 @@ namespace Rendering {
                                             }
                                             uVar9 = *this->viewportState.ptrColor;
                                             *this->viewportState.ptrColor = COL_MAGENTA::instance.shortValue;
-                                            sVar30 = DAT_UnitsState::instance.units[unitID].field_0x86;
+                                            field86A = DAT_UnitsState::instance.units[unitID].field_0x86;
                                             if (local_2c != 0) {
-                                                if (sVar30 < 0) {
-                                                    _yOffset_01 = 0;
+                                                if (field86A < 0) {
+                                                    offB = 0;
                                                 } else {
-                                                    _yOffset_01 = sVar30;
+                                                    offB = field86A;
                                                 }
                                                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                       renderUnitAnimationWithBlendingUnk,
                                                     DAT_TextureRenderCoreObject::ptr)(
                                                     DAT_UnitsState::instance.units[unitID].drawX,
-                                                    sVar30 + DAT_UnitsState::instance.units[unitID].drawY,
+                                                    field86A + DAT_UnitsState::instance.units[unitID].drawY,
                                                     DAT_UnitsState::instance.units[unitID].drawWidth,
-                                                    DAT_UnitsState::instance.units[unitID].drawHeight1 - _yOffset_01,
-                                                    (byte*)((int)((DAT_GMImageOffsets::instance[iVar26]
+                                                    DAT_UnitsState::instance.units[unitID].drawHeight1 - offB,
+                                                    (byte*)((int)((DAT_GMImageOffsets::instance[imageIndex]
                                                         + (int)DAT_TextureRenderCoreObject::instance
                                                             .gmProcessedImageData))),
                                                     local_2c);
                                             } else {
-                                                if (sVar30 < 0) {
-                                                    _yOffset_01 = 0;
+                                                if (field86A < 0) {
+                                                    offC = 0;
                                                 } else {
-                                                    _yOffset_01 = sVar30;
+                                                    offC = field86A;
                                                 }
                                                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                       renderUnitAnimationUnk,
                                                     DAT_TextureRenderCoreObject::ptr)(
                                                     DAT_UnitsState::instance.units[unitID].drawX,
-                                                    sVar30 + DAT_UnitsState::instance.units[unitID].drawY,
+                                                    field86A + DAT_UnitsState::instance.units[unitID].drawY,
                                                     DAT_UnitsState::instance.units[unitID].drawWidth,
-                                                    DAT_UnitsState::instance.units[unitID].drawHeight1 - _yOffset_01,
-                                                    (byte*)((int)((DAT_GMImageOffsets::instance[iVar26]
+                                                    DAT_UnitsState::instance.units[unitID].drawHeight1 - offC,
+                                                    (byte*)((int)((DAT_GMImageOffsets::instance[imageIndex]
                                                         + (int)DAT_TextureRenderCoreObject::instance
                                                             .gmProcessedImageData))));
                                             }
-                                            sVar30 = DAT_UnitsState::instance.units[unitID].graphicSize;
-                                            if (sVar30 != 4 && sVar30 >= 2) {
+                                            graphicSizeA = DAT_UnitsState::instance.units[unitID].graphicSize;
+                                            if (graphicSizeA != 4 && graphicSizeA >= 2) {
                                                 DAT_CurrentlyRenderedSpriteID::instance
                                                     = (GmIDInt)DAT_UnitsState::instance.units[unitID].gmIDUnk;
                                                 DAT_RenderedUnitOwner::instance
                                                     = (uint)DAT_UnitsState::instance.units[unitID].displayColorPlayerID;
-                                                _yOffset_01 = DAT_UnitsState::instance.units[unitID].imageIDUnk;
-                                                if (0 < _yOffset_01) {
-                                                    sVar30 = DAT_UnitsState::instance.units[unitID].field_0x88;
-                                                    if (sVar30 < 0) {
-                                                        iVar26 = 0;
+                                                imageB = DAT_UnitsState::instance.units[unitID].imageIDUnk;
+                                                if (0 < imageB) {
+                                                    field88A = DAT_UnitsState::instance.units[unitID].field_0x88;
+                                                    if (field88A < 0) {
+                                                        offF = 0;
                                                     } else {
-                                                        iVar26 = sVar30;
+                                                        offF = field88A;
                                                     }
                                                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                           renderUnitAnimationUnk,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         DAT_UnitsState::instance.units[unitID].drawX,
-                                                        sVar30 + DAT_UnitsState::instance.units[unitID].drawY,
+                                                        field88A + DAT_UnitsState::instance.units[unitID].drawY,
                                                         DAT_UnitsState::instance.units[unitID].drawWidth,
-                                                        DAT_UnitsState::instance.units[unitID].drawHeight1 - iVar26,
+                                                        DAT_UnitsState::instance.units[unitID].drawHeight1 - offF,
                                                         (byte*)((
                                                             int)((DAT_GMImageOffsets::instance
                                                                       [GMFirstPictureIndex::instance
                                                                               [DAT_CurrentlyRenderedSpriteID::instance]
-                                                                          + _yOffset_01 - 1]
+                                                                          + imageB - 1]
                                                             + (int)DAT_TextureRenderCoreObject::instance
                                                                 .gmProcessedImageData))));
                                                 }
                                             }
                                             if (DAT_UnitsState::instance.units[unitID].graphicSize >= 3) {
-                                                _yOffset_01 = DAT_UnitsState::instance.units[unitID].imageID2;
-                                                if (0 < _yOffset_01) {
-                                                    sVar30 = DAT_UnitsState::instance.units[unitID].drawYOffset;
-                                                    if (sVar30 < 0) {
-                                                        iVar26 = 0;
+                                                imageC = DAT_UnitsState::instance.units[unitID].imageID2;
+                                                if (0 < imageC) {
+                                                    drawYOffsetB = DAT_UnitsState::instance.units[unitID].drawYOffset;
+                                                    if (drawYOffsetB < 0) {
+                                                        offG = 0;
                                                     } else {
-                                                        iVar26 = sVar30;
+                                                        offG = drawYOffsetB;
                                                     }
                                                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                           renderUnitAnimationUnk,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         DAT_UnitsState::instance.units[unitID].drawX,
-                                                        sVar30 + DAT_UnitsState::instance.units[unitID].drawY,
+                                                        drawYOffsetB + DAT_UnitsState::instance.units[unitID].drawY,
                                                         DAT_UnitsState::instance.units[unitID].drawWidth,
-                                                        DAT_UnitsState::instance.units[unitID].drawHeight1 - iVar26,
+                                                        DAT_UnitsState::instance.units[unitID].drawHeight1 - offG,
                                                         (byte*)((
                                                             int)((DAT_GMImageOffsets::instance
                                                                       [GMFirstPictureIndex::instance
                                                                               [DAT_CurrentlyRenderedSpriteID::instance]
-                                                                          + _yOffset_01 - 1]
+                                                                          + imageC - 1]
                                                             + (int)DAT_TextureRenderCoreObject::instance
                                                                 .gmProcessedImageData))));
                                                 }
@@ -1279,74 +1322,74 @@ namespace Rendering {
                                                     UVar7 = DAT_UnitsState::instance.units[unitID].unitType;
                                                     if ((UVar7 == OpenSHC::Map::Units::UT_S_TOWER)
                                                         && (DAT_UnitsState::instance.units[unitID].dying == 0)) {
-                                                        _yOffset_01 = DAT_UnitsState::instance.units[unitID].drawX;
-                                                        iVar26 = DAT_UnitsState::instance.units[unitID].drawY;
+                                                        flagX = DAT_UnitsState::instance.units[unitID].drawX;
+                                                        flagY = DAT_UnitsState::instance.units[unitID].drawY;
                                                         switch (DAT_UnitsState::instance.units[unitID]
                                                                 .facingDirectionMapOrientationCorrected) {
                                                         case 0:
-                                                            _yOffset_01 = _yOffset_01 + 34;
+                                                            flagX = flagX + 34;
                                                             break;
                                                         case 1:
-                                                            _yOffset_01 = _yOffset_01 + 47;
-                                                            iVar26 = iVar26 - 12;
+                                                            flagX = flagX + 47;
+                                                            flagY = flagY - 12;
                                                             break;
                                                         case 2:
-                                                            _yOffset_01 = _yOffset_01 + 75;
-                                                            iVar26 = iVar26 - 19;
+                                                            flagX = flagX + 75;
+                                                            flagY = flagY - 19;
                                                             break;
                                                         case 3:
-                                                            _yOffset_01 = _yOffset_01 + 101;
-                                                            iVar26 = iVar26 - 10;
+                                                            flagX = flagX + 101;
+                                                            flagY = flagY - 10;
                                                             break;
                                                         case 4:
-                                                            _yOffset_01 = _yOffset_01 + 112;
-                                                            iVar26 = iVar26 + 2;
+                                                            flagX = flagX + 112;
+                                                            flagY = flagY + 2;
                                                             break;
                                                         case 5:
-                                                            _yOffset_01 = _yOffset_01 + 100;
-                                                            iVar26 = iVar26 + 20;
+                                                            flagX = flagX + 100;
+                                                            flagY = flagY + 20;
                                                             break;
                                                         case 6:
-                                                            _yOffset_01 = _yOffset_01 + 70;
-                                                            iVar26 = iVar26 + 19;
+                                                            flagX = flagX + 70;
+                                                            flagY = flagY + 19;
                                                             break;
                                                         case 7:
-                                                            _yOffset_01 = _yOffset_01 + 44;
-                                                            iVar26 = iVar26 + 23;
+                                                            flagX = flagX + 44;
+                                                            flagY = flagY + 23;
                                                         }
                                                     } else {
                                                         if ((UVar7 != OpenSHC::Map::Units::UT_S_BATTERINGRAM)
                                                             || (DAT_UnitsState::instance.units[unitID].dying != 0))
                                                             goto LAB_004ea966;
-                                                        _yOffset_01 = DAT_UnitsState::instance.units[unitID].drawX;
-                                                        iVar26 = DAT_UnitsState::instance.units[unitID].drawY;
+                                                        flagX = DAT_UnitsState::instance.units[unitID].drawX;
+                                                        flagY = DAT_UnitsState::instance.units[unitID].drawY;
                                                         switch (DAT_UnitsState::instance.units[unitID]
                                                                 .facingDirectionMapOrientationCorrected) {
                                                         case 0:
                                                         case 1:
-                                                            _yOffset_01 = _yOffset_01 + 44;
-                                                            iVar26 = iVar26 - 20;
+                                                            flagX = flagX + 44;
+                                                            flagY = flagY - 20;
                                                             break;
                                                         case 2:
-                                                            _yOffset_01 = _yOffset_01 + 49;
-                                                            iVar26 = iVar26 - 17;
+                                                            flagX = flagX + 49;
+                                                            flagY = flagY - 17;
                                                             break;
                                                         case 3:
-                                                            _yOffset_01 = _yOffset_01 + 41;
-                                                            iVar26 = iVar26 - 15;
+                                                            flagX = flagX + 41;
+                                                            flagY = flagY - 15;
                                                             break;
                                                         case 4:
-                                                            _yOffset_01 = _yOffset_01 + 34;
-                                                            iVar26 = iVar26 - 17;
+                                                            flagX = flagX + 34;
+                                                            flagY = flagY - 17;
                                                             break;
                                                         case 5:
                                                         case 6:
-                                                            _yOffset_01 = _yOffset_01 + 32;
-                                                            iVar26 = iVar26 - 20;
+                                                            flagX = flagX + 32;
+                                                            flagY = flagY - 20;
                                                             break;
                                                         case 7:
-                                                            _yOffset_01 = _yOffset_01 + 40;
-                                                            iVar26 = iVar26 - 23;
+                                                            flagX = flagX + 40;
+                                                            flagY = flagY - 23;
                                                         }
                                                     }
                                                     DAT_RenderedUnitOwner::instance
@@ -1363,7 +1406,7 @@ namespace Rendering {
                                                         OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, (int)(uVar32 / 2 + 1),
-                                                        _yOffset_01, iVar26);
+                                                        flagX, flagY);
                                                 }
                                             }
                                         LAB_004ea966:
@@ -1377,8 +1420,8 @@ namespace Rendering {
                                     } else {
                                         if ((DAT_UnitsState::instance.units[unitID].unitType
                                                 == OpenSHC::Map::Units::UT_A_ASSASSIN)
-                                            && (_yOffset_01 = DAT_UnitsState::instance.units[unitID].imageID2,
-                                                _yOffset_01 != 0)) {
+                                            && (imageD = DAT_UnitsState::instance.units[unitID].imageID2,
+                                                imageD != 0)) {
                                             sVar24 = DAT_UnitsState::instance.units[unitID].field_0x86;
                                             if (sVar24 < 0) {
                                                 local_c = 0;
@@ -1388,20 +1431,20 @@ namespace Rendering {
                                             iVar27 = (32 - local_2c) / 3;
                                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                   renderUnitAnimationWithBlendingUnk,
-                                                DAT_TextureRenderCoreObject::ptr)(sVar30,
+                                                DAT_TextureRenderCoreObject::ptr)(unitDrawX,
                                                 DAT_UnitsState::instance.units[unitID].field_0x86 + sVar20, sVar5,
                                                 (int)(DAT_UnitsState::instance.units[unitID].drawHeight1 - local_c),
-                                                (byte*)((int)((DAT_GMImageOffsets::instance[_yOffset_01 - 1 + iVar18]
+                                                (byte*)((int)((DAT_GMImageOffsets::instance[imageD - 1 + iVar18]
                                                     + (int)
                                                         DAT_TextureRenderCoreObject::instance.gmProcessedImageData))),
                                                 (16 - iVar27) * 2);
-                                            sVar30 = DAT_UnitsState::instance.units[unitID].drawYOffset;
-                                            if (sVar30 != 0) {
+                                            drawYOffsetC = DAT_UnitsState::instance.units[unitID].drawYOffset;
+                                            if (drawYOffsetC != 0) {
                                                 sVar20 = DAT_UnitsState::instance.units[unitID].field_0x86;
                                                 if (sVar20 < 0) {
-                                                    _yOffset_01 = 0;
+                                                    offD = 0;
                                                 } else {
-                                                    _yOffset_01 = sVar20;
+                                                    offD = sVar20;
                                                 }
                                                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                       renderUnitAnimationWithBlendingUnk,
@@ -1409,11 +1452,11 @@ namespace Rendering {
                                                     DAT_UnitsState::instance.units[unitID].drawX,
                                                     sVar20 + DAT_UnitsState::instance.units[unitID].drawY,
                                                     DAT_UnitsState::instance.units[unitID].drawWidth,
-                                                    DAT_UnitsState::instance.units[unitID].drawHeight1 - _yOffset_01,
+                                                    DAT_UnitsState::instance.units[unitID].drawHeight1 - offD,
                                                     (byte*)((int)((DAT_GMImageOffsets::instance
                                                                        [GMFirstPictureIndex::instance
                                                                                [DAT_CurrentlyRenderedSpriteID::instance]
-                                                                           - 1 + sVar30]
+                                                                           - 1 + drawYOffsetC]
                                                         + (int)DAT_TextureRenderCoreObject::instance
                                                             .gmProcessedImageData))),
                                                     32 - iVar27);
@@ -1430,7 +1473,7 @@ namespace Rendering {
                                                 DAT_UnitsState::instance.units[unitID].drawY,
                                                 DAT_UnitsState::instance.units[unitID].drawWidth,
                                                 DAT_UnitsState::instance.units[unitID].drawHeight1,
-                                                (byte*)((int)((DAT_GMImageOffsets::instance[iVar26]
+                                                (byte*)((int)((DAT_GMImageOffsets::instance[imageIndex]
                                                     + (int)
                                                         DAT_TextureRenderCoreObject::instance.gmProcessedImageData))),
                                                 (int)((char)bVar15));
@@ -1446,73 +1489,73 @@ namespace Rendering {
                                                                       renderAssassinClimbingOverlay,
                                                     this)(unitID);
                                             }
-                                            sVar30 = DAT_UnitsState::instance.units[unitID].field_0x86;
-                                            if (sVar30 < 0) {
-                                                _yOffset_01 = 0;
+                                            field86B = DAT_UnitsState::instance.units[unitID].field_0x86;
+                                            if (field86B < 0) {
+                                                offE = 0;
                                             } else {
-                                                _yOffset_01 = sVar30;
+                                                offE = field86B;
                                             }
                                             MACRO_CALL_MEMBER(
                                                 OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
                                                 DAT_TextureRenderCoreObject::ptr)(
                                                 DAT_UnitsState::instance.units[unitID].drawX,
-                                                sVar30 + DAT_UnitsState::instance.units[unitID].drawY,
+                                                field86B + DAT_UnitsState::instance.units[unitID].drawY,
                                                 DAT_UnitsState::instance.units[unitID].drawWidth,
-                                                DAT_UnitsState::instance.units[unitID].drawHeight1 - _yOffset_01,
-                                                (byte*)((int)((DAT_GMImageOffsets::instance[iVar26]
+                                                DAT_UnitsState::instance.units[unitID].drawHeight1 - offE,
+                                                (byte*)((int)((DAT_GMImageOffsets::instance[imageIndex]
                                                     + (int)
                                                         DAT_TextureRenderCoreObject::instance.gmProcessedImageData))));
-                                            sVar30 = DAT_UnitsState::instance.units[unitID].graphicSize;
-                                            if (sVar30 != 4 && sVar30 >= 2) {
+                                            graphicSizeB = DAT_UnitsState::instance.units[unitID].graphicSize;
+                                            if (graphicSizeB != 4 && graphicSizeB >= 2) {
                                                 DAT_CurrentlyRenderedSpriteID::instance
                                                     = (GmIDInt)DAT_UnitsState::instance.units[unitID].gmIDUnk;
                                                 DAT_RenderedUnitOwner::instance
                                                     = (uint)DAT_UnitsState::instance.units[unitID].displayColorPlayerID;
-                                                _yOffset_01 = DAT_UnitsState::instance.units[unitID].imageIDUnk;
-                                                if (0 < _yOffset_01) {
-                                                    sVar30 = DAT_UnitsState::instance.units[unitID].field_0x88;
-                                                    if (sVar30 < 0) {
-                                                        iVar26 = 0;
+                                                imageE = DAT_UnitsState::instance.units[unitID].imageIDUnk;
+                                                if (0 < imageE) {
+                                                    field88B = DAT_UnitsState::instance.units[unitID].field_0x88;
+                                                    if (field88B < 0) {
+                                                        offH = 0;
                                                     } else {
-                                                        iVar26 = sVar30;
+                                                        offH = field88B;
                                                     }
                                                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                           renderUnitAnimationUnk,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         DAT_UnitsState::instance.units[unitID].drawX,
-                                                        sVar30 + DAT_UnitsState::instance.units[unitID].drawY,
+                                                        field88B + DAT_UnitsState::instance.units[unitID].drawY,
                                                         DAT_UnitsState::instance.units[unitID].drawWidth,
-                                                        DAT_UnitsState::instance.units[unitID].drawHeight1 - iVar26,
+                                                        DAT_UnitsState::instance.units[unitID].drawHeight1 - offH,
                                                         (byte*)((
                                                             int)((DAT_GMImageOffsets::instance
                                                                       [GMFirstPictureIndex::instance
                                                                               [DAT_CurrentlyRenderedSpriteID::instance]
-                                                                          + _yOffset_01 - 1]
+                                                                          + imageE - 1]
                                                             + (int)DAT_TextureRenderCoreObject::instance
                                                                 .gmProcessedImageData))));
                                                 }
                                             }
                                             if (DAT_UnitsState::instance.units[unitID].graphicSize >= 3) {
-                                                _yOffset_01 = DAT_UnitsState::instance.units[unitID].imageID2;
-                                                if (0 < _yOffset_01) {
-                                                    sVar30 = DAT_UnitsState::instance.units[unitID].drawYOffset;
-                                                    if (sVar30 < 0) {
-                                                        iVar26 = 0;
+                                                imageF = DAT_UnitsState::instance.units[unitID].imageID2;
+                                                if (0 < imageF) {
+                                                    drawYOffsetD = DAT_UnitsState::instance.units[unitID].drawYOffset;
+                                                    if (drawYOffsetD < 0) {
+                                                        offI = 0;
                                                     } else {
-                                                        iVar26 = sVar30;
+                                                        offI = drawYOffsetD;
                                                     }
                                                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
                                                                           renderUnitAnimationUnk,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         DAT_UnitsState::instance.units[unitID].drawX,
-                                                        sVar30 + DAT_UnitsState::instance.units[unitID].drawY,
+                                                        drawYOffsetD + DAT_UnitsState::instance.units[unitID].drawY,
                                                         DAT_UnitsState::instance.units[unitID].drawWidth,
-                                                        DAT_UnitsState::instance.units[unitID].drawHeight1 - iVar26,
+                                                        DAT_UnitsState::instance.units[unitID].drawHeight1 - offI,
                                                         (byte*)((
                                                             int)((DAT_GMImageOffsets::instance
                                                                       [GMFirstPictureIndex::instance
                                                                               [DAT_CurrentlyRenderedSpriteID::instance]
-                                                                          + _yOffset_01 - 1]
+                                                                          + imageF - 1]
                                                             + (int)DAT_TextureRenderCoreObject::instance
                                                                 .gmProcessedImageData))));
                                                 }
@@ -1521,74 +1564,74 @@ namespace Rendering {
                                                     UVar7 = DAT_UnitsState::instance.units[unitID].unitType;
                                                     if ((UVar7 == OpenSHC::Map::Units::UT_S_TOWER)
                                                         && (DAT_UnitsState::instance.units[unitID].dying == 0)) {
-                                                        _yOffset_01 = DAT_UnitsState::instance.units[unitID].drawX;
-                                                        iVar26 = DAT_UnitsState::instance.units[unitID].drawY;
+                                                        flagXB = DAT_UnitsState::instance.units[unitID].drawX;
+                                                        flagYB = DAT_UnitsState::instance.units[unitID].drawY;
                                                         switch (DAT_UnitsState::instance.units[unitID]
                                                                 .facingDirectionMapOrientationCorrected) {
                                                         case 0:
-                                                            _yOffset_01 = _yOffset_01 + 34;
+                                                            flagXB = flagXB + 34;
                                                             break;
                                                         case 1:
-                                                            _yOffset_01 = _yOffset_01 + 47;
-                                                            iVar26 = iVar26 - 12;
+                                                            flagXB = flagXB + 47;
+                                                            flagYB = flagYB - 12;
                                                             break;
                                                         case 2:
-                                                            _yOffset_01 = _yOffset_01 + 75;
-                                                            iVar26 = iVar26 - 19;
+                                                            flagXB = flagXB + 75;
+                                                            flagYB = flagYB - 19;
                                                             break;
                                                         case 3:
-                                                            _yOffset_01 = _yOffset_01 + 101;
-                                                            iVar26 = iVar26 - 10;
+                                                            flagXB = flagXB + 101;
+                                                            flagYB = flagYB - 10;
                                                             break;
                                                         case 4:
-                                                            _yOffset_01 = _yOffset_01 + 112;
-                                                            iVar26 = iVar26 + 2;
+                                                            flagXB = flagXB + 112;
+                                                            flagYB = flagYB + 2;
                                                             break;
                                                         case 5:
-                                                            _yOffset_01 = _yOffset_01 + 100;
-                                                            iVar26 = iVar26 + 20;
+                                                            flagXB = flagXB + 100;
+                                                            flagYB = flagYB + 20;
                                                             break;
                                                         case 6:
-                                                            _yOffset_01 = _yOffset_01 + 70;
-                                                            iVar26 = iVar26 + 19;
+                                                            flagXB = flagXB + 70;
+                                                            flagYB = flagYB + 19;
                                                             break;
                                                         case 7:
-                                                            _yOffset_01 = _yOffset_01 + 44;
-                                                            iVar26 = iVar26 + 23;
+                                                            flagXB = flagXB + 44;
+                                                            flagYB = flagYB + 23;
                                                         }
                                                     } else {
                                                         if ((UVar7 != OpenSHC::Map::Units::UT_S_BATTERINGRAM)
                                                             || (DAT_UnitsState::instance.units[unitID].dying != 0))
                                                             goto LAB_004eadfa;
-                                                        _yOffset_01 = DAT_UnitsState::instance.units[unitID].drawX;
-                                                        iVar26 = DAT_UnitsState::instance.units[unitID].drawY;
+                                                        flagXB = DAT_UnitsState::instance.units[unitID].drawX;
+                                                        flagYB = DAT_UnitsState::instance.units[unitID].drawY;
                                                         switch (DAT_UnitsState::instance.units[unitID]
                                                                 .facingDirectionMapOrientationCorrected) {
                                                         case 0:
                                                         case 1:
-                                                            _yOffset_01 = _yOffset_01 + 44;
-                                                            iVar26 = iVar26 - 20;
+                                                            flagXB = flagXB + 44;
+                                                            flagYB = flagYB - 20;
                                                             break;
                                                         case 2:
-                                                            _yOffset_01 = _yOffset_01 + 49;
-                                                            iVar26 = iVar26 - 17;
+                                                            flagXB = flagXB + 49;
+                                                            flagYB = flagYB - 17;
                                                             break;
                                                         case 3:
-                                                            _yOffset_01 = _yOffset_01 + 41;
-                                                            iVar26 = iVar26 - 15;
+                                                            flagXB = flagXB + 41;
+                                                            flagYB = flagYB - 15;
                                                             break;
                                                         case 4:
-                                                            _yOffset_01 = _yOffset_01 + 34;
-                                                            iVar26 = iVar26 - 17;
+                                                            flagXB = flagXB + 34;
+                                                            flagYB = flagYB - 17;
                                                             break;
                                                         case 5:
                                                         case 6:
-                                                            _yOffset_01 = _yOffset_01 + 32;
-                                                            iVar26 = iVar26 - 20;
+                                                            flagXB = flagXB + 32;
+                                                            flagYB = flagYB - 20;
                                                             break;
                                                         case 7:
-                                                            _yOffset_01 = _yOffset_01 + 40;
-                                                            iVar26 = iVar26 - 23;
+                                                            flagXB = flagXB + 40;
+                                                            flagYB = flagYB - 23;
                                                         }
                                                     }
                                                     DAT_RenderedUnitOwner::instance
@@ -1605,7 +1648,7 @@ namespace Rendering {
                                                         OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, (int)(uVar32 / 2 + 1),
-                                                        _yOffset_01, iVar26);
+                                                        flagXB, flagYB);
                                                 }
                                             }
                                         LAB_004eadfa:
@@ -1620,47 +1663,48 @@ namespace Rendering {
                                             && DAT_UnitsState::instance.units[unitID].usingTeleport == 0
                                             && DAT_UnitsState::instance.units[unitID].disappearFadeAlphaCountdown
                                                 == 0) {
-                                            _yOffset_01 = (DAT_UnitsState::instance.units[unitID].drawWidth - 22) / 2;
+                                            selectX = (DAT_UnitsState::instance.units[unitID].drawWidth - 22) / 2;
                                             if (DAT_UnitsState::instance.units[unitID].unitType
                                                 == OpenSHC::Map::Units::UT_LORD) {
-                                                sVar30 = DAT_UnitsState::instance.units[unitID].maxHealthRatingLord;
-                                                if (sVar30 != 0) {
-                                                    iVar26 = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 8
+                                                healthRating
+                                                    = DAT_UnitsState::instance.units[unitID].maxHealthRatingLord;
+                                                if (healthRating != 0) {
+                                                    floatY = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 8
                                                         + DAT_UnitsState::instance.units[unitID].drawY;
-                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + _yOffset_01;
+                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + selectX;
                                                     iVar18 = DAT_UnitsState::instance.units[unitID].healthbar + 228
-                                                        + sVar30 * 11;
+                                                        + healthRating * 11;
                                                 } else {
-                                                    iVar26 = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 6
+                                                    floatY = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 6
                                                         + DAT_UnitsState::instance.units[unitID].drawY;
-                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + _yOffset_01;
+                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + selectX;
                                                     iVar18 = DAT_UnitsState::instance.units[unitID].healthbar + 17;
                                                 }
                                             } else {
-                                                iVar26
+                                                floatY
                                                     = DAT_GameState::instance
                                                           .playerDataArray[DAT_UnitsState::instance.units[unitID].owner]
                                                           .fearFactorLevel;
-                                                if (iVar26 != 0) {
-                                                    if (iVar26 < 1) {
-                                                        iVar18 = iVar26 * -11 + 173;
+                                                if (floatY != 0) {
+                                                    if (floatY < 1) {
+                                                        iVar18 = floatY * -11 + 173;
                                                     } else {
-                                                        iVar18 = iVar26 * 11 + 118;
+                                                        iVar18 = floatY * 11 + 118;
                                                     }
-                                                    iVar26 = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 8
+                                                    floatY = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 8
                                                         + DAT_UnitsState::instance.units[unitID].drawY;
-                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + _yOffset_01;
+                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + selectX;
                                                     iVar18 = DAT_UnitsState::instance.units[unitID].healthbar + iVar18;
                                                 } else {
-                                                    iVar26 = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 6
+                                                    floatY = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 6
                                                         + DAT_UnitsState::instance.units[unitID].drawY;
-                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + _yOffset_01;
+                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + selectX;
                                                     iVar18 = DAT_UnitsState::instance.units[unitID].healthbar + 17;
                                                 }
                                             }
                                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                 DAT_TextureRenderCoreObject::ptr)(
-                                                OpenSHC::DE::SHCDE::GM_FLOATS, iVar18, iVar27, iVar26);
+                                                OpenSHC::DE::SHCDE::GM_FLOATS, iVar18, iVar27, floatY);
                                             if (DAT_UnitsState::instance.units[unitID].unitType
                                                     == OpenSHC::Map::Units::UT_A_ASSASSIN
                                                 && DAT_GameState::instance.mapAndTime
@@ -1679,111 +1723,111 @@ namespace Rendering {
                                                                       renderGMWithBlending,
                                                     DAT_TextureRenderCoreObject::ptr)(
                                                     OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 447,
-                                                    DAT_UnitsState::instance.units[unitID].drawX + 2 + _yOffset_01,
+                                                    DAT_UnitsState::instance.units[unitID].drawX + 2 + selectX,
                                                     DAT_UnitsState::instance.units[unitID].someDrawYOffset - 27
                                                         + DAT_UnitsState::instance.units[unitID].drawY,
                                                     16);
                                             }
                                         }
                                         if ((unitID != 0)
-                                            && (sVar30 = DAT_UnitsState::instance.units[unitID].field_0x6e,
-                                                sVar30 != 0)) {
+                                            && (field6e = DAT_UnitsState::instance.units[unitID].field_0x6e,
+                                                field6e != 0)) {
                                             MACRO_CALL_MEMBER(
                                                 OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                                                sVar30 + 212, DAT_UnitsState::instance.units[unitID].drawX,
+                                                field6e + 212, DAT_UnitsState::instance.units[unitID].drawX,
                                                 DAT_UnitsState::instance.units[unitID].someDrawYOffset - 54
                                                     + DAT_UnitsState::instance.units[unitID].drawY,
-                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW, sVar30 + 220, 0);
+                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW, field6e + 220, 0);
                                             DAT_UnitsState::instance.units[unitID].field_0x6e = 0;
                                         }
-                                        sVar30 = DAT_UnitsState::instance.units[unitID].field_0x6c;
-                                        if (sVar30 == 1) {
-                                            iVar26 = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 48;
+                                        field6c = DAT_UnitsState::instance.units[unitID].field_0x6c;
+                                        if (field6c == 1) {
+                                            floatSprite = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 48;
                                             iVar18 = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 70
                                                 + DAT_UnitsState::instance.units[unitID].drawY;
-                                            _yOffset_01 = DAT_UnitsState::instance.units[unitID].field_0x2a - 53
+                                            floatX = DAT_UnitsState::instance.units[unitID].field_0x2a - 53
                                                 + DAT_UnitsState::instance.units[unitID].drawX;
                                             iVar27 = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 32;
-                                        } else if (sVar30 == 2) {
-                                            _yOffset_01 = 0;
+                                        } else if (field6c == 2) {
+                                            floatX = 0;
                                             iVar18 = 0;
                                             switch (DAT_UnitsState::instance.units[unitID].unitType) {
                                             case OpenSHC::Map::Units::UT_S_CATAPULT:
-                                                _yOffset_01 = 41;
+                                                floatX = 41;
                                                 iVar18 = 58;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_TREBUCHET:
                                             case OpenSHC::Map::Units::UT_S_TOWER:
-                                                _yOffset_01 = 79;
+                                                floatX = 79;
                                                 iVar18 = 56;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
-                                                _yOffset_01 = 36;
+                                                floatX = 36;
                                                 iVar18 = 61;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_SHIELD:
-                                                _yOffset_01 = -3;
+                                                floatX = -3;
                                                 iVar18 = 60;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_MANGONEL:
-                                                _yOffset_01 = 43;
+                                                floatX = 43;
                                                 iVar18 = 35;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_BALLISTA:
                                             case OpenSHC::Map::Units::UT_S_FBALLISTA:
                                                 iVar18 = 36;
-                                                _yOffset_01 = 19;
+                                                floatX = 19;
                                                 break;
                                             }
-                                            iVar26 = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 132;
+                                            floatSprite = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 132;
                                             iVar18 = (DAT_UnitsState::instance.units[unitID].someDrawYOffset - iVar18)
                                                 + DAT_UnitsState::instance.units[unitID].drawY;
-                                            _yOffset_01 = DAT_UnitsState::instance.units[unitID].drawX + _yOffset_01;
+                                            floatX = DAT_UnitsState::instance.units[unitID].drawX + floatX;
                                             iVar27 = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 116;
                                         } else {
-                                            if (sVar30 != 3)
+                                            if (field6c != 3)
                                                 goto LAB_004eb1be;
                                             iVar18 = 0;
-                                            _yOffset_01 = 0;
+                                            floatX = 0;
                                             switch (DAT_UnitsState::instance.units[unitID].unitType) {
                                             case OpenSHC::Map::Units::UT_S_CATAPULT:
-                                                _yOffset_01 = 41;
+                                                floatX = 41;
                                                 iVar18 = 58;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_TREBUCHET:
                                             case OpenSHC::Map::Units::UT_S_TOWER:
-                                                _yOffset_01 = 79;
+                                                floatX = 79;
                                                 iVar18 = 56;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
-                                                _yOffset_01 = 36;
+                                                floatX = 36;
                                                 iVar18 = 61;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_SHIELD:
-                                                _yOffset_01 = -3;
+                                                floatX = -3;
                                                 iVar18 = 60;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_MANGONEL:
-                                                _yOffset_01 = 43;
+                                                floatX = 43;
                                                 iVar18 = 35;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_BALLISTA:
                                             case OpenSHC::Map::Units::UT_S_FBALLISTA:
                                                 iVar18 = 36;
-                                                _yOffset_01 = 19;
+                                                floatX = 19;
                                                 break;
                                             }
-                                            iVar26 = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 164;
+                                            floatSprite = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 164;
                                             iVar18 = (DAT_UnitsState::instance.units[unitID].someDrawYOffset - iVar18)
                                                 + DAT_UnitsState::instance.units[unitID].drawY;
-                                            _yOffset_01 = DAT_UnitsState::instance.units[unitID].drawX + _yOffset_01;
+                                            floatX = DAT_UnitsState::instance.units[unitID].drawX + floatX;
                                             iVar27 = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 148;
                                         }
                                         MACRO_CALL_MEMBER(
                                             OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                                            iVar27, _yOffset_01, iVar18, OpenSHC::IO::Graphics::GID_FLOATS_NEW, iVar26,
+                                            iVar27, floatX, iVar18, OpenSHC::IO::Graphics::GID_FLOATS_NEW, floatSprite,
                                             0);
                                         DAT_UnitsState::instance.units[unitID].field_0x6c = 0;
                                     }
@@ -1922,8 +1966,8 @@ namespace Rendering {
                                         continue;
                                     }
 
-                                    sVar30 = DAT_EntityState::instance.entityArray[entityID].blendStrength;
-                                    if (sVar30 < 0) {
+                                    blendA = DAT_EntityState::instance.entityArray[entityID].blendStrength;
+                                    if (blendA < 0) {
                                         MACRO_CALL_MEMBER(
                                             OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                                             DAT_TextureRenderCoreObject::ptr)(
@@ -1937,11 +1981,11 @@ namespace Rendering {
                                                       - iVar26)
                                                 + DAT_RenderMap_DrawSomeY::instance),
                                             (GmID)(DAT_CurrentlyRenderedSpriteID::instance),
-                                            DAT_EntityState::instance.entityArray[entityID].imageID, -1 - sVar30);
+                                            DAT_EntityState::instance.entityArray[entityID].imageID, -1 - blendA);
                                         _yOffset_01 = DAT_RenderMap_YOffset::instance;
                                     } else {
                                         _yOffset_01 = DAT_EntityState::instance.entityArray[entityID].originY;
-                                        if (sVar30 != 0) {
+                                        if (blendA != 0) {
                                             MACRO_CALL_MEMBER(
                                                 OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                                                 DAT_TextureRenderCoreObject::ptr)(
@@ -1954,7 +1998,7 @@ namespace Rendering {
                                                                  - _yOffset_01)
                                                                 - iVar26)
                                                     + DAT_RenderMap_DrawSomeY::instance)),
-                                                sVar30);
+                                                blendA);
                                             _yOffset_01 = DAT_RenderMap_YOffset::instance;
                                         } else {
                                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
@@ -2000,8 +2044,8 @@ namespace Rendering {
                                 iVar18 = DAT_EntityState::instance.entityArray[entityID].height;
                                 if ((DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex == 0)
                                     || (DAT_TextureRenderCoreObject::instance.isZoom2 == 0)) {
-                                    sVar30 = DAT_EntityState::instance.entityArray[entityID].blendStrength;
-                                    if (sVar30 < 0) {
+                                    blendB = DAT_EntityState::instance.entityArray[entityID].blendStrength;
+                                    if (blendB < 0) {
                                         MACRO_CALL_MEMBER(
                                             OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                                             DAT_TextureRenderCoreObject::ptr)(
@@ -2014,10 +2058,10 @@ namespace Rendering {
                                                       - iVar18)
                                                 + DAT_RenderMap_DrawSomeY::instance),
                                             (GmID)(DAT_CurrentlyRenderedSpriteID::instance),
-                                            DAT_EntityState::instance.entityArray[entityID].imageID, -1 - sVar30);
+                                            DAT_EntityState::instance.entityArray[entityID].imageID, -1 - blendB);
                                     } else {
                                         iVar27 = DAT_EntityState::instance.entityArray[entityID].originY;
-                                        if (sVar30 != 0) {
+                                        if (blendB != 0) {
                                             MACRO_CALL_MEMBER(
                                                 OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                                                 DAT_TextureRenderCoreObject::ptr)(
@@ -2030,7 +2074,7 @@ namespace Rendering {
                                                     int)(((DAT_EntityState::instance.entityArray[entityID].y1 - iVar27)
                                                              - iVar18)
                                                     + DAT_RenderMap_DrawSomeY::instance)),
-                                                sVar30);
+                                                blendB);
                                         } else {
                                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                 DAT_TextureRenderCoreObject::ptr)(
@@ -2045,8 +2089,9 @@ namespace Rendering {
                                                     + DAT_RenderMap_DrawSomeY::instance)));
                                         }
                                     }
-                                    sVar30 = DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex;
-                                    if (sVar30 != 0) {
+                                    overlayPicture
+                                        = DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex;
+                                    if (overlayPicture != 0) {
                                         sVar20 = DAT_EntityState::instance.entityArray[entityID].blendStrength;
                                         EVar3 = DAT_EntityState::instance.entityArray[entityID].entityType;
                                         iVar27 = (DAT_EntityState::instance.entityArray[entityID].x1
@@ -2076,7 +2121,7 @@ namespace Rendering {
                                         MACRO_CALL_MEMBER(
                                             OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                                             DAT_TextureRenderCoreObject::ptr)(
-                                            (GmID)DAT_CurrentlyRenderedSpriteID::instance, sVar30,
+                                            (GmID)DAT_CurrentlyRenderedSpriteID::instance, overlayPicture,
                                             DAT_EntityState::instance.entityArray[entityID].overlayOffsetX + iVar27,
                                             DAT_EntityState::instance.entityArray[entityID].overlayOffsetY + iVar18,
                                             iVar26);
@@ -2522,13 +2567,13 @@ namespace Rendering {
                             psVar17 = &DAT_BuildingsState::instance
                                            .buildings[DAT_TileMapState::instance.BuildingLayer[iVar31]]
                                            .tickRelatedVisuallyActiveIndicator;
-                            sVar30 = *psVar17;
-                            if (0 < sVar30 && sVar30 < 5 && bVar13 != 0) {
+                            activeIndicator = *psVar17;
+                            if (0 < activeIndicator && activeIndicator < 5 && bVar13 != 0) {
                                 DAT_RenderMap_RowsLeft::instance = (uint)DAT_TileMapState::instance.ShowHiLayer[iVar31];
                                 DAT_RenderMap_YOffset::instance
                                     = DAT_TileMapState::instance
                                           .heightBasedScreenYOffset[DAT_TileMapState::instance.HeightLayer[iVar31]];
-                                MACRO_CALL(OpenSHC::Rendering_Func::ApplyBlending)((sVar30 << 5) / 5);
+                                MACRO_CALL(OpenSHC::Rendering_Func::ApplyBlending)((activeIndicator << 5) / 5);
                                 if (DAT_GMImageHeaders::instance.imh[DAT_GmImageAddressToBeRendered::instance].direction
                                     != 0) {
                                     iVar31 = (int)DAT_GMImageHeaders::instance

@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 41.5% | structure, frame 0x68 vs 0x64: ours gives the short sVar30 (several Ghidra-merged shorts) a slot of its own; quick_diff takes about two minutes per variant on this body, so the round-3 search stopped after one variant
+43.6% | frame 0x68 vs 0x64: one local too many remains after splitting the Ghidra-merged locals (sVar30, _yOffset_01, iVar26) per use in the unit-drawing block; the entity block still shares them and the unit block's draw-position code differs in structure
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 
