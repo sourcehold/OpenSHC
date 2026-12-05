@@ -108,14 +108,10 @@ namespace Map {
             }
             BOOLEnum swapped;
             do {
-                int index = 0;
                 swapped = FALSE;
-                if (DAT_TroopValueState::instance.attackInfo.tribeIDArraySize - 1 <= 0) {
-                    break;
-                }
-                do {
-                    int const current = DAT_TroopValueState::instance.attackInfo.tribeIDArray[index];
+                for (int index = 0; index < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize - 1; index++) {
                     int const next = DAT_TroopValueState::instance.attackInfo.tribeIDArray[index + 1];
+                    int const current = DAT_TroopValueState::instance.attackInfo.tribeIDArray[index];
                     int const currentTribeType = DAT_TribesState::instance.tribes[current].tribeType;
                     int const nextTribeType = DAT_TribesState::instance.tribes[next].tribeType;
                     int currentValue;
@@ -183,8 +179,7 @@ namespace Map {
                         DAT_TroopValueState::instance.attackInfo.tribeIDArray[index] = next;
                         DAT_TroopValueState::instance.attackInfo.tribeIDArray[index + 1] = current;
                     }
-                    index++;
-                } while (index < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize - 1);
+                }
             } while (swapped);
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize; i++) {
                 int const tribeType

@@ -45745,7 +45745,7 @@ SHC_3BB0A8C1_0x005182A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00518350 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00518380 | 93.5% | the original enters the bubble-sort loop through a jump and keeps the sort index in edi
+SHC_3BB0A8C1_0x00518380 | 93.8% | round-3 search (168 permutations plus hand forms, best quick_diff 0.9539): the original keeps the sort index in edi and the next tribe ID in ebp (ours swaps the two), enregisters tribeSizeSumLimit, and pads the loop heads with jumps
 
 SHC_3BB0A8C1_0x005185C0 | 0.0% | Pending
 
