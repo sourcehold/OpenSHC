@@ -24,7 +24,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3960
-    void LandscapeState::updateTreeStage(uint treeID, uint rng)
+    void LandscapeState::updateTreeStage(uint treeID, uint stageSlot)
     {
         if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
             if (DAT_GameCore::instance.isTimeHalted) {
@@ -35,7 +35,8 @@ namespace Map {
                 return;
             }
         }
-        if ((this->trees[treeID].rng1 & 0x3fU) != rng) {
+        // updateTrees draws one random slot (0 to 63) every eighth tick; a tree only advances in its own slot
+        if ((this->trees[treeID].rng1 & 0x3fU) != stageSlot) {
             return;
         }
         int const treeType = this->trees[treeID].treeType;
@@ -98,7 +99,7 @@ namespace Map {
         MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
             DAT_PathFindingState::ptr)(this->trees[newTreeID].yPosition, this->trees[newTreeID].tile);
         DAT_GameState::instance.mapAndTime.newOrganisms++;
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
+        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = TRUE;
     }
 
 } // namespace Map

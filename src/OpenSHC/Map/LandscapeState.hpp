@@ -111,7 +111,7 @@ namespace Map {
 
         void updateWind();
 
-        void updateTreeStage(uint treeID, uint rng);
+        void updateTreeStage(uint treeID, uint stageSlot);
 
         int findTree(int playerID, uint unitXPosition, uint unitYPosition);
 
