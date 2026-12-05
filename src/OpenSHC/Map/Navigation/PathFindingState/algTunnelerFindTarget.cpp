@@ -20,6 +20,7 @@ namespace Map {
     namespace Navigation {
 
         using OpenSHC::Map::Buildings::BT_TOWER1;
+        using OpenSHC::Map::Buildings::BT_TOWER3;
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
         using OpenSHC::Map::Location::Point8ShortXY;
         using OpenSHC::Map::LogicHelpers::L_BORDER;
@@ -75,7 +76,8 @@ namespace Map {
                 }
                 int _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                // an enemy wall, tower or gatehouse of the target player (any enemy with targetPlayerID 0)
+                // an enemy wall, tower or gatehouse of the target player (any enemy with
+                // targetPlayerID 0)
                 if ((DAT_TileMapState::instance.LogicLayer[_tile] & L_WALL_OR_GATEHOUSE) != 0
                     && (DAT_TileMapState::instance.LogicLayer[_tile] & L_STOCKPILEUnk) == 0) {
                     uint const _wallOwner = (DAT_TileMapState::instance.WallOwnerLayer[_tile] & WO_OWNER_MASK) + 1;
@@ -89,34 +91,38 @@ namespace Map {
                     }
                 }
                 // or an enemy building
-                int _buildingID = DAT_TileMapState::instance.BuildingLayer[_tile];
-                if (_buildingID != 0
-                    && (targetPlayerID == 0
-                        || targetPlayerID == DAT_BuildingsState::instance.buildings[_buildingID].owner)
-                    && DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-                        != DAT_GameState::instance.mapAndTime
-                            .playerTeams[DAT_BuildingsState::instance.buildings[_buildingID].owner]) {
-                    this->ALG_TargetX = _x;
-                    this->ALG_TargetY = _y;
-                    this->ALG_TargetTile = _tile;
-                    return;
+                short const _buildingTile = DAT_TileMapState::instance.BuildingLayer[_tile];
+                if (_buildingTile != 0) {
+                    int const _buildingID = _buildingTile;
+                    if ((targetPlayerID == 0
+                            || targetPlayerID == DAT_BuildingsState::instance.buildings[_buildingID].owner)
+                        && DAT_GameState::instance.mapAndTime.playerTeams[playerID]
+                            != DAT_GameState::instance.mapAndTime
+                                .playerTeams[DAT_BuildingsState::instance.buildings[_buildingID].owner]) {
+                        this->ALG_TargetX = _x;
+                        this->ALG_TargetY = _y;
+                        this->ALG_TargetTile = _tile;
+                        return;
+                    }
                 }
                 this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
                 if (this->searchQueue.currentDistance > distance) {
                     return;
                 }
-                // tunnel through open ground, empty tiles and towers, but not water, rocks, trees or the moat
+                // tunnel through open ground, empty tiles and towers, but not water, rocks,
+                // trees or the moat
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction += 2) {
                     int _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
+                    int _type;
                     uint const _logic = DAT_TileMapState::instance.LogicLayer[_next];
                     if (DAT_TileMapState::instance.WalkLayer[_next] != this->searchGeneration
                         && (_logic & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY)) == 0
                         && (_logic & (L_TREE | L_RIVER | L_FORD)) == 0
                         && (DAT_TileMapState::instance.BuildingLayer[_next] == 0
-                            || (uint)((short)DAT_BuildingsState::instance
-                                          .buildings[DAT_TileMapState::instance.BuildingLayer[_next]]
-                                          .buildingType
-                                   - BT_TOWER1) <= 2)
+                            || (_type = (short)DAT_BuildingsState::instance
+                                    .buildings[DAT_TileMapState::instance.BuildingLayer[_next]]
+                                    .buildingType,
+                                _type >= BT_TOWER1 && _type <= BT_TOWER3))
                         && (_logic & L_MOAT) == 0) {
                         DAT_TileMapState::instance.CertainPathLayer[_next]
                             = (short)this->searchQueue.currentDistance + 1;
@@ -143,6 +149,6 @@ namespace Map {
             }
         }
 
-    }
-}
-}
+    } // namespace Navigation
+} // namespace Map
+} // namespace OpenSHC
