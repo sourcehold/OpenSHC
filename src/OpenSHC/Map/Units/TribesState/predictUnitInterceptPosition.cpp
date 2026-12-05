@@ -23,18 +23,13 @@ namespace Map {
             if (DAT_UnitsState::instance.units[unitID].tunnelerFinishedDigging != 2) {
                 return;
             }
+            short const unitTribeID = DAT_UnitsState::instance.units[unitID].tribeID;
             short const targetSpeed
                 = this->tribes[DAT_UnitsState::instance.units[targetUnitID].tribeID].minimumMovementSpeed;
-            short const unitSpeed = this->tribes[DAT_UnitsState::instance.units[unitID].tribeID].minimumMovementSpeed;
-            int targetFactor = targetSpeed;
-            if (targetSpeed <= 1) {
-                targetFactor = 1;
-            }
+            int targetFactor = targetSpeed > 1 ? targetSpeed : 1;
             targetFactor *= 4;
-            int unitStep = unitSpeed;
-            if (unitSpeed <= 1) {
-                unitStep = 1;
-            }
+            short const unitSpeed = this->tribes[unitTribeID].minimumMovementSpeed;
+            int unitStep = unitSpeed > 1 ? unitSpeed : 1;
             unitStep *= 4;
             int const targetX = DAT_UnitsState::instance.units[targetUnitID].x;
             int const targetY = DAT_UnitsState::instance.units[targetUnitID].y;
