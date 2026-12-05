@@ -126,13 +126,13 @@ namespace Map {
                     if ((DAT_TileMapState::instance.LogicLayer[_tile2]
                             & (L_WALL_OR_GATEHOUSE | L_CRENEL | L_KEEP_NON_MANOR_HOUSE))
                         == 0) {
+                        int const _wallY = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                        int const _wallX = this->searchQueue.xQueue[this->searchQueue.readIndex];
                         _offset = DAT_ClimbLogicDefinedData::instance.CardinalHorizontalFirstSearchOrder;
                         do {
-                            int _candidate2 = DAT_ViewportRenderState::instance
-                                                  .translationMatrix[_offset->y
-                                                      + (int)this->searchQueue.yQueue[this->searchQueue.readIndex]]
-                                                  .addXgetTile
-                                + _offset->x + (int)this->searchQueue.xQueue[this->searchQueue.readIndex];
+                            int _candidate2
+                                = DAT_ViewportRenderState::instance.translationMatrix[_offset->y + _wallY].addXgetTile
+                                + _offset->x + _wallX;
                             if ((DAT_TileMapState::instance.LogicLayer[_candidate2] & (L_WALL_OR_GATEHOUSE | L_CRENEL))
                                     != 0
                                 && (DAT_TileMapState::instance.LogicLayer[_candidate2] & L_CRENEL_VARIATIONUnk) == 0
@@ -160,29 +160,21 @@ namespace Map {
                     this->searchQueue.readIndex++;
                 } while ((int)this->searchQueue.readIndex < (int)this->searchQueue.writeIndex);
             }
-            this->searchQueue.readIndex = 0;
-            if (0 < (int)this->searchQueue.writeIndex) {
-                _pDestination
-                    = &((PathFindingStatePartB*)(this->climbData + 200))->destinationsArray[_dIndex].tile2OrAHelper;
-                do {
-                    int const _freeTile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                    /*
-                      no wall tower gatehouse crenel nor keep
-                     */
-                    if ((DAT_TileMapState::instance.LogicLayer[_freeTile]
-                            & (L_WALL_OR_GATEHOUSE | L_CRENEL | L_KEEP_NON_MANOR_HOUSE))
-                            == 0
-                        && _freeTile != -1) {
-                        ((PathHelper12*)(_pDestination - 1))->tile1 = _freeTile;
-                        *_pDestination = 0;
-                        _dIndex++;
-                        _pDestination += 3;
-                        if (_dIndex >= maxDestinations) {
-                            return;
-                        }
+            for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;
+                this->searchQueue.readIndex++) {
+                int const _freeTile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                // no wall, tower, gatehouse, crenel or keep, and not taken by a wall pair
+                if ((DAT_TileMapState::instance.LogicLayer[_freeTile]
+                        & (L_WALL_OR_GATEHOUSE | L_CRENEL | L_KEEP_NON_MANOR_HOUSE))
+                        == 0
+                    && _freeTile != -1) {
+                    this->searchQueue.destinationsArray[_dIndex].tile1 = _freeTile;
+                    this->searchQueue.destinationsArray[_dIndex].tile2OrAHelper = 0;
+                    _dIndex++;
+                    if (_dIndex >= maxDestinations) {
+                        return;
                     }
-                    this->searchQueue.readIndex++;
-                } while ((int)this->searchQueue.readIndex < (int)this->searchQueue.writeIndex);
+                }
             }
             this->searchQueue.destinationsArray[_dIndex].tile1 = 0;
             ((PathFindingStatePartB*)(this->climbData + 200))->destinationsArray[_dIndex].tile2OrAHelper = 0;
