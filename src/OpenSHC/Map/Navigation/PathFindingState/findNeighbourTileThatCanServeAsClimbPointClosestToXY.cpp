@@ -2,7 +2,9 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Location/Point8IntXY.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -13,6 +15,8 @@
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
+
+        using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
         using OpenSHC::Map::Location::Point8IntXY;
 
         /*
@@ -25,78 +29,63 @@ namespace Map {
         BOOL PathFindingState::findNeighbourTileThatCanServeAsClimbPointClosestToXY(
             uint ySpace, uint y, uint x2, uint y2)
         {
-            if (399 < ySpace || 399 < y) {
-                return 0;
+            if (ySpace > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
+                return FALSE;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + ySpace] == '\0') {
-                return 0;
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
+                return FALSE;
             }
-            if (399 < x2 || 399 < y2) {
-                return 0;
+            if (x2 > MC_MAP_XY_LIMIT_INCLUSIVE || y2 > MC_MAP_XY_LIMIT_INCLUSIVE) {
+                return FALSE;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * 400 + x2] == '\0') {
-                return 0;
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0) {
+                return FALSE;
             }
+            BOOL _status = FALSE;
+            int _minDistance = 1000;
             int _tile2 = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
             int _area1
-                = (short)DAT_TileMapState::instance
+                = DAT_TileMapState::instance
                       .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace];
-            /*
-              high 2
-             */
             int _height2 = DAT_TileMapState::instance.HeightLayer[_tile2];
-            BOOL _status = 0;
-            int _minDistance = 1000;
             if (DAT_TileMapState::instance.BuildingLayer[_tile2] != 0) {
-                /*
-                  add building high to height2
-                 */
+                // a building on the target tile raises it by the building's height
                 _height2
                     += MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)((int)DAT_TileMapState::instance.BuildingLayer[_tile2]);
+                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_tile2]);
             }
-            for (int _direction = 0; _direction < 8; _direction = _direction + 1) {
-                /*
-                  for each direction relative to tileUnk 2, do
-                 */
+            for (int _direction = 0; _direction < CD_UPPER_LIMIT; ++_direction) {
                 int _candidate2 = DAT_TileMapState::instance.directionTranslationMatrix[y2][_direction] + _tile2;
-                if ((short)DAT_TileMapState::instance.PathConnectionLayer[_candidate2] == _area1
-                    && (short)DAT_TileMapState::instance.UnitLayer[_candidate2] == 0) {
-                    /*
-                      area is same as area1, no units on this tileUnk   compute the total high at this candidate tileUnk
-                     */
+                if (DAT_TileMapState::instance.PathConnectionLayer[_candidate2] == _area1
+                    && DAT_TileMapState::instance.UnitLayer[_candidate2] == 0) {
+                    // a free neighbour in the first tile's area: compare its total height with the target's
                     int _c2Height = DAT_TileMapState::instance.HeightLayer[_candidate2];
                     if (DAT_TileMapState::instance.BuildingLayer[_candidate2] != 0) {
                         _c2Height += MACRO_CALL_MEMBER(
                             OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                            DAT_BuildingsState::ptr)((int)DAT_TileMapState::instance.BuildingLayer[_candidate2]);
+                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_candidate2]);
                     }
                     if (_height2 <= _c2Height + 16 && _height2 >= _c2Height - 16) {
-                        /*
-                          if the high of this candidate tileUnk is within 16 of the tile2 high   then, compute the
-                          distance between ySpace,y and the candidate2 tileUnk
-                         */
+                        // close enough in height to climb: keep the neighbour closest to (ySpace, y)
                         MACRO_CALL_MEMBER(
                             OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                            DAT_DirectionAlgorithmState::ptr)(ySpace, (int)(y),
-                            (int)(DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                      .int_.xOffset
-                                + x2),
-                            (int)(DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                      .int_.yOffset
-                                + y2));
+                            DAT_DirectionAlgorithmState::ptr)(ySpace, y,
+                            DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset
+                                + x2,
+                            DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset
+                                + y2);
                         int _distance = DAT_DirectionAlgorithmState::instance.distanceHigh;
                         if (_distance < _minDistance) {
+                            _minDistance = _distance;
                             this->climbX
                                 = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                       .int_.xOffset
                                 + x2;
-                            _minDistance = _distance;
                             this->climbY
                                 = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                       .int_.yOffset
                                 + y2;
-                            _status = 1;
+                            _status = TRUE;
                         }
                     }
                 }
