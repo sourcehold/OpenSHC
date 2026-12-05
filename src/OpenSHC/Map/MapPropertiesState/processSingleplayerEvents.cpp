@@ -133,8 +133,10 @@ namespace Map {
         int local_88;
         int local_80;
         int _previousScenarioEventIndex;
-        int local_70[10];
-        int local_48[18];
+        int invasionVideoPlayed[9];
+        int signpostCount;
+        int invasionWaveSlot[9];
+        int invasionTribeCount[9];
         int _amplifiedUnitTotalForUnitType;
         int _crusaderOrArabian;
         int _repeatMonths;
@@ -143,7 +145,7 @@ namespace Map {
         int _eventType;
         int* _pConditionIsMet;
         local_88 = 0;
-        local_70[9] = DAT_GameState::instance.mapAndTime.signpostsMapEdgeDataCounter;
+        signpostCount = DAT_GameState::instance.mapAndTime.signpostsMapEdgeDataCounter;
         _previousScenarioEventIndex = -1;
         if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
             if (DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
@@ -267,34 +269,34 @@ namespace Map {
                             }
                             _pConditionIsMet = _pConditionIsMet + 1;
                         } while ((int)_pConditionIsMet < 0x117ee60);
-                        local_48[0] = -1;
-                        local_48[1] = 0xffffffff;
-                        local_48[2] = 0xffffffff;
-                        local_48[3] = 0xffffffff;
-                        local_48[4] = 0xffffffff;
-                        local_48[5] = 0xffffffff;
-                        local_48[6] = 0xffffffff;
-                        local_48[7] = 0xffffffff;
-                        local_48[8] = 0xffffffff;
+                        invasionWaveSlot[0] = -1;
+                        invasionWaveSlot[1] = 0xffffffff;
+                        invasionWaveSlot[2] = 0xffffffff;
+                        invasionWaveSlot[3] = 0xffffffff;
+                        invasionWaveSlot[4] = 0xffffffff;
+                        invasionWaveSlot[5] = 0xffffffff;
+                        invasionWaveSlot[6] = 0xffffffff;
+                        invasionWaveSlot[7] = 0xffffffff;
+                        invasionWaveSlot[8] = 0xffffffff;
                         local_80 = DAT_TroopValueState::instance.attackInfo.inv_count;
-                        local_70[0] = 0;
-                        local_48[9] = 0;
-                        local_70[1] = 0;
-                        local_48[10] = 0;
-                        local_70[2] = 0;
-                        local_48[0xb] = 0;
-                        local_70[3] = 0;
-                        local_48[0xc] = 0;
-                        local_70[4] = 0;
-                        local_48[0xd] = 0;
-                        local_70[5] = 0;
-                        local_48[0xe] = 0;
-                        local_70[6] = 0;
-                        local_48[0xf] = 0;
-                        local_70[7] = 0;
-                        local_48[0x10] = 0;
-                        local_70[8] = 0;
-                        local_48[0x11] = 0;
+                        invasionVideoPlayed[0] = 0;
+                        invasionTribeCount[0] = 0;
+                        invasionVideoPlayed[1] = 0;
+                        invasionTribeCount[1] = 0;
+                        invasionVideoPlayed[2] = 0;
+                        invasionTribeCount[2] = 0;
+                        invasionVideoPlayed[3] = 0;
+                        invasionTribeCount[3] = 0;
+                        invasionVideoPlayed[4] = 0;
+                        invasionTribeCount[4] = 0;
+                        invasionVideoPlayed[5] = 0;
+                        invasionTribeCount[5] = 0;
+                        invasionVideoPlayed[6] = 0;
+                        invasionTribeCount[6] = 0;
+                        invasionVideoPlayed[7] = 0;
+                        invasionTribeCount[7] = 0;
+                        invasionVideoPlayed[8] = 0;
+                        invasionTribeCount[8] = 0;
                         if ((((DAT_GameState::instance.mapAndTime.month == this->SEC_StartingMonth)
                                  && (DAT_GameState::instance.mapAndTime.year == this->SEC_StartingYear + 1))
                                 && (DAT_GameState::instance.gameTicksLoadBalancer == 1))
@@ -2273,8 +2275,10 @@ namespace Map {
                                     /*
                                       invasion. ?
                                      */
-                                    iVar18 = local_48[this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian];
-                                    if (local_48[this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian]
+                                    iVar18 = invasionWaveSlot[this->scenarioEvents[_eventIndex]
+                                            .data.invasion.crusaderArabian];
+                                    if (invasionWaveSlot[this->scenarioEvents[_eventIndex]
+                                                .data.invasion.crusaderArabian]
                                         == -1) {
                                         DAT_TroopValueState::instance.attackInfo.inv_count
                                             = DAT_TroopValueState::instance.attackInfo.inv_count + 1;
@@ -2285,7 +2289,8 @@ namespace Map {
                                             DAT_TroopValueState::ptr)(
                                             DAT_TroopValueState::instance.attackInfo.inv_count,
                                             this->scenarioEvents[_eventIndex].data.invasion.messageMonth);
-                                        local_48[this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian]
+                                        invasionWaveSlot[this->scenarioEvents[_eventIndex]
+                                                .data.invasion.crusaderArabian]
                                             = DAT_TroopValueState::instance.attackInfo.inv_count;
                                         local_80 = DAT_TroopValueState::instance.attackInfo.inv_count;
                                         iVar18 = DAT_TroopValueState::instance.attackInfo.inv_count;
@@ -2474,8 +2479,8 @@ namespace Map {
                                                 }
                                                 iVar18
                                                     = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
-                                                iVar22 = local_48[iVar18 + 9];
-                                                local_48[iVar18 + 9] = iVar22 + 1;
+                                                iVar22 = invasionTribeCount[iVar18];
+                                                invasionTribeCount[iVar18] = iVar22 + 1;
                                                 iVar21 = DAT_TroopValueState::instance.attackInfo
                                                              .unknownSignpostRelatedArray[DAT_TroopValueState::instance
                                                                      .attackInfo.inv_count];
@@ -2492,7 +2497,7 @@ namespace Map {
                                                 local_88 = local_88 + 1;
                                                 _amplifiedUnitTotalForUnitType
                                                     = _amplifiedUnitTotalForUnitType - _spawnUnitCount;
-                                                if (local_88 >= local_70[9]) {
+                                                if (local_88 >= signpostCount) {
                                                     local_88 = 0;
                                                 }
                                             }
@@ -2510,8 +2515,8 @@ namespace Map {
                                     if ((!DAT_GameCore::instance.section1076)
                                         && (_crusaderOrArabian
                                             = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian,
-                                            local_70[_crusaderOrArabian] == 0)) {
-                                        local_70[_crusaderOrArabian] = 1;
+                                            invasionVideoPlayed[_crusaderOrArabian] == 0)) {
+                                        invasionVideoPlayed[_crusaderOrArabian] = 1;
                                         switch (_crusaderOrArabian) {
                                         case 0:
                                             MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
@@ -2576,15 +2581,15 @@ namespace Map {
                             iVar18 = iVar18 - 12;
                             local_88 = local_88 + 1;
                         }
-                        local_70[0] = 0;
-                        local_70[1] = 0;
-                        local_70[2] = 0;
-                        local_70[3] = 0;
-                        local_70[4] = 0;
-                        local_70[5] = 0;
-                        local_70[6] = 0;
-                        local_70[7] = 0;
-                        local_70[8] = 0;
+                        invasionVideoPlayed[0] = 0;
+                        invasionVideoPlayed[1] = 0;
+                        invasionVideoPlayed[2] = 0;
+                        invasionVideoPlayed[3] = 0;
+                        invasionVideoPlayed[4] = 0;
+                        invasionVideoPlayed[5] = 0;
+                        invasionVideoPlayed[6] = 0;
+                        invasionVideoPlayed[7] = 0;
+                        invasionVideoPlayed[8] = 0;
                         for (_eventIndex = 0; _eventIndex < this->eventsCount; _eventIndex++) {
                             if (local_88 != this->scenarioEvents[_eventIndex].header.year
                                 || iVar18 != this->scenarioEvents[_eventIndex].header.month
@@ -2599,7 +2604,7 @@ namespace Map {
                                     continue;
                                 }
                                 iVar22 = this->scenarioEvents[_eventIndex].data.invasion.crusaderArabian;
-                                if (local_70[iVar22] != 0) {
+                                if (invasionVideoPlayed[iVar22] != 0) {
                                     continue;
                                 }
                                 iVar20 = 0;
@@ -2617,7 +2622,7 @@ namespace Map {
                                         numInGroup = numInGroup + 3;
                                     }
                                 }
-                                local_70[iVar22] = 1;
+                                invasionVideoPlayed[iVar22] = 1;
                                 switch (iVar22) {
                                 case 0:
                                     MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playEventVideoBik,
