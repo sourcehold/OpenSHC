@@ -112,7 +112,6 @@ namespace Map {
                     y = DAT_TroopValueState::instance.y;
                     tile = DAT_TroopValueState::instance.tile;
                     DAT_UnitsState::instance.units[unitID].state.generic = (UnitState)0x67;
-                    goto moveToTarget;
                 } else if (targetType == Map::Units::STBT_0x3f3) {
                     if (!MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::findNearestAvailableScalePoint,
                             DAT_TroopValueState::ptr)(unitID)) {
@@ -180,30 +179,33 @@ namespace Map {
                 } else {
                     continue;
                 }
-                DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
-                if (targetType == Map::Units::STBT_0x414) {
-                    uint const freeTile = MACRO_CALL_MEMBER(
-                        Map::Units::UnitsState_Func::findFreeTileNearby, DAT_UnitsState::ptr)(unitID, tile);
-                    if (freeTile == 0) {
+                if (targetType != Map::Units::STBT_0x3f4) {
+                    DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
+                    if (targetType == Map::Units::STBT_0x414) {
+                        uint const freeTile = MACRO_CALL_MEMBER(
+                            Map::Units::UnitsState_Func::findFreeTileNearby, DAT_UnitsState::ptr)(unitID, tile);
+                        if (freeTile == 0) {
+                            continue;
+                        }
+                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
+                            unitID,
+                            freeTile
+                                - DAT_ViewportRenderState::instance
+                                    .translationMatrix[DAT_ViewportRenderState::instance
+                                            .tileTranslationMatrix_YComponent[freeTile]]
+                                    .addXgetTile,
+                            DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[freeTile], 0);
+                        short const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
+                        DAT_UnitsState::instance.units[unitID].attackAtTileY = tileY;
+                        DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID = (short)tile;
+                        DAT_UnitsState::instance.units[unitID].targetingType = Map::Units::UIT_ATTACK_WALL;
+                        DAT_UnitsState::instance.units[unitID].state.generic
+                            = Map::Units::States::US_MOVE_TO_DESTINATION;
+                        DAT_UnitsState::instance.units[unitID].attackAtTileX = (short)tile
+                            - (short)DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
                         continue;
                     }
-                    MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(unitID,
-                        freeTile
-                            - DAT_ViewportRenderState::instance
-                                .translationMatrix[DAT_ViewportRenderState::instance
-                                        .tileTranslationMatrix_YComponent[freeTile]]
-                                .addXgetTile,
-                        DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[freeTile], 0);
-                    short const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                    DAT_UnitsState::instance.units[unitID].attackAtTileY = tileY;
-                    DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID = (short)tile;
-                    DAT_UnitsState::instance.units[unitID].targetingType = Map::Units::UIT_ATTACK_WALL;
-                    DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
-                    DAT_UnitsState::instance.units[unitID].attackAtTileX
-                        = (short)tile - (short)DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
-                    continue;
                 }
-            moveToTarget: {
                 short const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
                 DAT_UnitsState::instance.units[unitID].attackAtTileY = tileY;
                 DAT_UnitsState::instance.units[unitID].targetedBuildingTile = tile;
@@ -224,7 +226,6 @@ namespace Map {
                     this->tribes[tribeID].targetX = (short)x;
                     this->tribes[tribeID].targetY = (short)y;
                 }
-            }
             } while (index < this->tribes[tribeID].size);
             return TRUE;
         }
