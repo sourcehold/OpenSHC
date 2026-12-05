@@ -25,9 +25,9 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00508EC0
-    void TileMapState::eraseAreaWithBrush(uint x, int y, uint brush)
+    void TileMapState::eraseAreaWithBrush(int x, int y, uint brush)
     {
-        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y < 0 || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
+        if (x < 0 || x > MC_MAP_XY_LIMIT_INCLUSIVE || y < 0 || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return;
         }
         if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {

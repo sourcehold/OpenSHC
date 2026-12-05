@@ -23,7 +23,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005017C0
-    void TileMapState::useEraserBrush(uint x, int y, int brush)
+    void TileMapState::useEraserBrush(int x, int y, int brush)
     {
         int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
         int const baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
