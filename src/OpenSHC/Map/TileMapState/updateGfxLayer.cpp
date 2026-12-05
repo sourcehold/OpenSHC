@@ -5,8 +5,10 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/Enums/NeighbourMask.hpp"
+#include "OpenSHC/Map/Enums/WallCornerType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
 #include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
@@ -30,6 +32,22 @@
 
 namespace OpenSHC {
 namespace Map {
+    using OpenSHC::Map::Enums::CD_EAST;
+    using OpenSHC::Map::Enums::CD_NORTH;
+    using OpenSHC::Map::Enums::CD_NORTHEAST;
+    using OpenSHC::Map::Enums::CD_NORTHWEST;
+    using OpenSHC::Map::Enums::CD_SOUTH;
+    using OpenSHC::Map::Enums::CD_SOUTHEAST;
+    using OpenSHC::Map::Enums::CD_SOUTHWEST;
+    using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+    using OpenSHC::Map::Enums::CD_WEST;
+    using OpenSHC::Map::Enums::NM_ALL;
+    using OpenSHC::Map::Enums::WCT_NONE;
+    using OpenSHC::Map::Enums::WCT_NORTHEAST;
+    using OpenSHC::Map::Enums::WCT_NORTHWEST;
+    using OpenSHC::Map::Enums::WCT_SOUTHEAST;
+    using OpenSHC::Map::Enums::WCT_SOUTHWEST;
+    using OpenSHC::Map::LogicHelpers::MD_PILLAR_SIDESUnk;
 
     using OpenSHC::Map::Enums::NM_CARDINALS;
     using OpenSHC::Map::Enums::NM_DIAGONALS;
@@ -464,7 +482,7 @@ namespace Map {
                                                | L_FARM_FIELD_APPLE | L_FARM_FIELD_DAIRY | L_KEEP_NON_MANOR_HOUSE
                                                | L_MARSH | L_OIL))
                                 == 0) {
-                                cornerMain = 0;
+                                cornerMain = WCT_NONE;
                                 this->WallOwnerLayer[this->DAT_SomeTile] &= ~WO_DAMAGED_WALL_GFXUnk;
                                 MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(wall, L_WALL_OR_GATEHOUSE)
                                 wallNeighboursIndex = this->bitFlag;
@@ -474,72 +492,84 @@ namespace Map {
                                     cornerBitsVal = wallNeighboursIndex & NM_CARDINALS;
                                     switch (cornerBitsVal) {
                                     case NM_NORTH | NM_WEST:
-                                        cornerMain = 3;
+                                        cornerMain = WCT_NORTHWEST;
                                         if ((wallNeighboursIndex & (NM_NORTHEAST | NM_SOUTHWEST | NM_NORTHWEST))
                                             == (NM_NORTHEAST | NM_SOUTHWEST | NM_NORTHWEST)) {
-                                            cornerMain = 0;
+                                            cornerMain = WCT_NONE;
                                         }
                                         break;
                                     case NM_SOUTH | NM_WEST:
-                                        cornerMain = 2;
+                                        cornerMain = WCT_SOUTHWEST;
                                         if ((wallNeighboursIndex & (NM_SOUTHEAST | NM_SOUTHWEST | NM_NORTHWEST))
                                             == (NM_SOUTHEAST | NM_SOUTHWEST | NM_NORTHWEST)) {
-                                            cornerMain = 0;
+                                            cornerMain = WCT_NONE;
                                         }
                                         break;
                                     case NM_EAST | NM_SOUTH:
-                                        cornerMain = 1;
+                                        cornerMain = WCT_SOUTHEAST;
                                         if ((wallNeighboursIndex & (NM_NORTHEAST | NM_SOUTHEAST | NM_SOUTHWEST))
                                             == (NM_NORTHEAST | NM_SOUTHEAST | NM_SOUTHWEST)) {
-                                            cornerMain = 0;
+                                            cornerMain = WCT_NONE;
                                         }
                                         break;
                                     case NM_NORTH | NM_EAST:
-                                        cornerMain = 4;
+                                        cornerMain = WCT_NORTHEAST;
                                         if ((wallNeighboursIndex & (NM_NORTHEAST | NM_NORTHWEST))
                                             == (NM_SOUTHEAST | NM_SOUTHWEST | NM_NORTHWEST)) {
-                                            cornerMain = 0;
+                                            cornerMain = WCT_NONE;
                                         }
                                     }
-                                    if (cornerMain != 0) {
+                                    if (cornerMain != WCT_NONE) {
                                         MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(r1, L_STAIRS)
                                         if (this->bitFlag != 0) {
-                                            cornerMain = 0;
+                                            cornerMain = WCT_NONE;
                                         }
                                     }
-                                    if (cornerMain != 0) {
+                                    if (cornerMain != WCT_NONE) {
                                         switch (cornerMain) {
-                                        case 1:
+                                        case WCT_SOUTHEAST:
                                             firstTile3 = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 2];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_EAST];
                                             secondTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 4];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_SOUTH];
                                             diagonalTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 3];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_SOUTHEAST];
                                             break;
-                                        case 2:
+                                        case WCT_SOUTHWEST:
                                             firstTile3 = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 6];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_WEST];
                                             secondTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 4];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_SOUTH];
                                             diagonalTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 5];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_SOUTHWEST];
                                             break;
-                                        case 3:
+                                        case WCT_NORTHWEST:
                                             firstTile3 = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 6];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_WEST];
                                             secondTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 0];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_NORTH];
                                             diagonalTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 7];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_NORTHWEST];
                                             break;
-                                        case 4:
+                                        case WCT_NORTHEAST:
                                             firstTile3 = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 2];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_EAST];
                                             secondTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 0];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_NORTH];
                                             diagonalTileTmp = this->DAT_SomeTile
-                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + 1];
+                                                + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                                    + CD_NORTHEAST];
                                         }
                                         firstHeightVal = this->HeightLayer[firstTile3];
                                         secondHeightHere = this->HeightLayer[secondTileTmp];
@@ -551,7 +581,7 @@ namespace Map {
                                         }
                                         wallHeightIndex = min(min(firstHeightVal, secondHeightHere), diagonalHeightG);
                                         if (this->HeightLayer[this->DAT_SomeTile] >= wallHeightIndex) {
-                                            cornerMain = 0;
+                                            cornerMain = WCT_NONE;
                                         } else {
                                             this->WallGFXLayer[this->DAT_SomeTile] = (byte)wallHeightIndex;
                                             if (DAT_TileMapState::instance.DamageLayer[firstTile3] != 0
@@ -564,25 +594,25 @@ namespace Map {
                                             }
                                         }
                                     }
-                                    if (cornerMain != 0) {
+                                    if (cornerMain != WCT_NONE) {
                                         cornerMain = ((cornerMain + 3) - this->mapOrientation / 2) % 4 + 1;
                                         switch (cornerMain) {
-                                        case 1:
+                                        case WCT_SOUTHEAST:
                                             this->MiscDisplayLayer[this->DAT_SomeTile]
                                                 = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_CLIFF;
                                             this->AlphaGFXLayer[this->DAT_SomeTile] = 47;
                                             break;
-                                        case 2:
+                                        case WCT_SOUTHWEST:
                                             this->MiscDisplayLayer[this->DAT_SomeTile]
                                                 = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_SHORE_EDGE;
                                             this->AlphaGFXLayer[this->DAT_SomeTile] = 46;
                                             break;
-                                        case 3:
+                                        case WCT_NORTHWEST:
                                             this->MiscDisplayLayer[this->DAT_SomeTile]
                                                 = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_UNNAMED_0x80;
                                             this->AlphaGFXLayer[this->DAT_SomeTile] = 49;
                                             break;
-                                        case 4:
+                                        case WCT_NORTHEAST:
                                             this->MiscDisplayLayer[this->DAT_SomeTile]
                                                 = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_SHORE;
                                             this->AlphaGFXLayer[this->DAT_SomeTile] = 48;
@@ -628,9 +658,10 @@ namespace Map {
                             tileXTmp = this->DAT_SomeX;
                             if ((this->LogicLayer[this->DAT_SomeTile] & L_SEA) != 0) {
                                 this->MiscDisplayLayer[this->DAT_SomeTile]
-                                    = this->MiscDisplayLayer[this->DAT_SomeTile] & 0xfffc;
+                                    = this->MiscDisplayLayer[this->DAT_SomeTile] & (ushort)~MD_PILLAR_SIDESUnk;
                                 facingTile = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + this->mapOrientation];
+                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                        + this->mapOrientation];
                                 this->gfxTileHeight = this->HeightLayer[facingTile];
                                 if ((this->LogicLayer[facingTile] & L_SEA) != 0) {
                                     this->gfxTileHeight = 0;
@@ -652,25 +683,27 @@ namespace Map {
                                 }
                                 shallowMaskMain = 0;
                                 this->bitFlag = 0;
-                                for (directionTmp = 0; directionTmp < 8; directionTmp++) {
+                                for (directionTmp = 0; directionTmp < CD_UPPER_LIMIT; directionTmp++) {
                                     neighbourTilePos = this->DAT_SomeTile
-                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + directionTmp];
+                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            + directionTmp];
                                     if (DAT_TileMapState::instance.HeightLayer[neighbourTilePos] < 20) {
                                         if ((this->LogicLayer[neighbourTilePos]
                                                 & (L_SEA | L_BORDER | L_BORDER_EDGE | L_RIVER))
                                             == 0) {
-                                            this->bitFlag |= 0x80 >> directionTmp;
+                                            this->bitFlag |= NM_NORTH >> directionTmp;
                                         }
                                         if ((this->LogicLayer[neighbourTilePos] & (L_SEA | L_RIVER)) == 0
                                             && (this->Logic2Layer[neighbourTilePos] & L2_BEACH) != 0) {
-                                            shallowMaskMain = 0x80 >> directionTmp | shallowMaskMain;
+                                            shallowMaskMain = NM_NORTH >> directionTmp | shallowMaskMain;
                                         }
                                     }
                                 }
                                 if (this->bitFlag != 0) {
                                     this->MiscDisplayLayer[this->DAT_SomeTile]
                                         = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_SHORE;
-                                    this->CertainPathLayer[this->DAT_SomeTile] = this->bitFlag | shallowMaskMain << 8;
+                                    this->CertainPathLayer[this->DAT_SomeTile]
+                                        = this->bitFlag | shallowMaskMain << CD_UPPER_LIMIT;
                                 }
                             } else if ((this->LogicLayer[this->DAT_SomeTile] & L_RIVER) != 0) {
                                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::computeTileCliffEdgeFlags, this)(
@@ -678,11 +711,11 @@ namespace Map {
                             }
                             if ((this->LogicLayer[this->DAT_SomeTile] & L_CRENEL) != 0) {
                                 leftTile8 = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
-                                        + (this->screenSouthEastDirection + 7) % 8];
+                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                        + (this->screenSouthEastDirection + 7) % CD_UPPER_LIMIT];
                                 rightTileCalc = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
-                                        + (this->screenSouthEastDirection + 1) % 8];
+                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                        + (this->screenSouthEastDirection + 1) % CD_UPPER_LIMIT];
                                 if (((this->LogicLayer[leftTile8] | this->LogicLayer[rightTileCalc]) & L_SEA) == 0
                                     && (this->MiscDisplayLayer[leftTile8] & MD_SEA_EDGES) != 0
                                     && (this->MiscDisplayLayer[rightTileCalc] & MD_SEA_EDGES) != 0) {
@@ -695,11 +728,11 @@ namespace Map {
                                     }
                                 }
                                 leftTile8 = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
-                                        + (this->screenSouthEastDirection + 1) % 8];
+                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                        + (this->screenSouthEastDirection + 1) % CD_UPPER_LIMIT];
                                 rightTileCalc = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
-                                        + (this->screenSouthEastDirection + 3) % 8];
+                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                        + (this->screenSouthEastDirection + 3) % CD_UPPER_LIMIT];
                                 if (((this->LogicLayer[leftTile8] | this->LogicLayer[rightTileCalc]) & L_SEA) == 0
                                     && (this->MiscDisplayLayer[leftTile8] & MD_SEA_EDGES) != 0
                                     && (this->MiscDisplayLayer[rightTileCalc] & MD_SEA_EDGES) != 0) {
@@ -712,11 +745,11 @@ namespace Map {
                                         = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_EDGES;
                                 }
                                 leftTile8 = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
-                                        + (this->screenSouthEastDirection + 5) % 8];
+                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                        + (this->screenSouthEastDirection + 5) % CD_UPPER_LIMIT];
                                 rightTileCalc = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
-                                        + (this->screenSouthEastDirection + 7) % 8];
+                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                        + (this->screenSouthEastDirection + 7) % CD_UPPER_LIMIT];
                                 if (((this->LogicLayer[leftTile8] | this->LogicLayer[rightTileCalc]) & L_SEA) == 0
                                     && (this->MiscDisplayLayer[leftTile8] & MD_SEA_EDGES) != 0
                                     && (this->MiscDisplayLayer[rightTileCalc] & MD_SEA_EDGES) != 0) {
@@ -729,11 +762,11 @@ namespace Map {
                                         = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_EDGES;
                                 }
                                 leftTile8 = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
-                                        + (this->screenSouthEastDirection + 3) % 8];
+                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                        + (this->screenSouthEastDirection + 3) % CD_UPPER_LIMIT];
                                 rightTileCalc = this->DAT_SomeTile
-                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
-                                        + (this->screenSouthEastDirection + 5) % 8];
+                                    + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                        + (this->screenSouthEastDirection + 5) % CD_UPPER_LIMIT];
                                 if (((this->LogicLayer[leftTile8] | this->LogicLayer[rightTileCalc]) & L_SEA) == 0
                                     && (this->MiscDisplayLayer[leftTile8] & MD_SEA_EDGES) != 0
                                     && (this->MiscDisplayLayer[rightTileCalc] & MD_SEA_EDGES) != 0) {
@@ -859,82 +892,83 @@ namespace Map {
                                     != 0) {
                                 } else if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_SHORE) != 0) {
                                     pathModulusWork = 2;
-                                    pathLowPos = this->CertainPathLayer[this->DAT_SomeTile] & 0xff;
-                                    pathHighMaskCur = this->CertainPathLayer[this->DAT_SomeTile] >> 8 & 0xff;
+                                    pathLowPos = this->CertainPathLayer[this->DAT_SomeTile] & NM_ALL;
+                                    pathHighMaskCur
+                                        = this->CertainPathLayer[this->DAT_SomeTile] >> CD_UPPER_LIMIT & NM_ALL;
                                     pathSymmetricNow = 0;
                                     if (pathLowPos == pathHighMaskCur) {
                                         pathSymmetricNow = 1;
                                     }
                                     pathLowPos <<= DAT_TileMapState::instance.mapOrientation;
-                                    pathLowPos = pathLowPos & 0xff | pathLowPos >> 8;
+                                    pathLowPos = pathLowPos & NM_ALL | pathLowPos >> CD_UPPER_LIMIT;
                                     switch (pathLowPos) {
-                                    case 0x80:
-                                    case 0x81:
-                                    case 0xc0:
-                                    case 0xc1:
+                                    case NM_NORTH:
+                                    case NM_NORTH | NM_NORTHWEST:
+                                    case NM_NORTH | NM_NORTHEAST:
+                                    case NM_NORTH | NM_NORTHEAST | NM_NORTHWEST:
                                         pathOffsetVal = 0;
                                         pathModulusWork = 4;
                                         break;
-                                    case 0x20:
-                                    case 0x30:
-                                    case 0x60:
-                                    case 0x70:
+                                    case NM_EAST:
+                                    case NM_EAST | NM_SOUTHEAST:
+                                    case NM_NORTHEAST | NM_EAST:
+                                    case NM_NORTHEAST | NM_EAST | NM_SOUTHEAST:
                                         pathOffsetVal = 4;
                                         pathModulusWork = 4;
                                         break;
-                                    case 0x08:
-                                    case 0x0c:
-                                    case 0x18:
-                                    case 0x1c:
+                                    case NM_SOUTH:
+                                    case NM_SOUTH | NM_SOUTHWEST:
+                                    case NM_SOUTHEAST | NM_SOUTH:
+                                    case NM_SOUTHEAST | NM_SOUTH | NM_SOUTHWEST:
                                         pathOffsetVal = 8;
                                         pathModulusWork = 4;
                                         break;
-                                    case 0x02:
-                                    case 0x03:
-                                    case 0x06:
-                                    case 0x07:
+                                    case NM_WEST:
+                                    case NM_WEST | NM_NORTHWEST:
+                                    case NM_SOUTHWEST | NM_WEST:
+                                    case NM_SOUTHWEST | NM_WEST | NM_NORTHWEST:
                                         pathOffsetVal = 12;
                                         pathModulusWork = 4;
                                         break;
-                                    case 0x83:
-                                    case 0x87:
-                                    case 0xc3:
-                                    case 0xc7:
+                                    case NM_NORTH | NM_WEST | NM_NORTHWEST:
+                                    case NM_NORTH | NM_SOUTHWEST | NM_WEST | NM_NORTHWEST:
+                                    case NM_NORTH | NM_NORTHEAST | NM_WEST | NM_NORTHWEST:
+                                    case NM_NORTH | NM_NORTHEAST | NM_SOUTHWEST | NM_WEST | NM_NORTHWEST:
                                         pathOffsetVal = 16;
                                         break;
-                                    case 0xe0:
-                                    case 0xe1:
-                                    case 0xf0:
-                                    case 0xf1:
+                                    case NM_NORTH | NM_NORTHEAST | NM_EAST:
+                                    case NM_NORTH | NM_NORTHEAST | NM_EAST | NM_NORTHWEST:
+                                    case NM_NORTH | NM_NORTHEAST | NM_EAST | NM_SOUTHEAST:
+                                    case NM_NORTH | NM_NORTHEAST | NM_EAST | NM_SOUTHEAST | NM_NORTHWEST:
                                         pathOffsetVal = 18;
                                         break;
-                                    case 0x38:
-                                    case 0x3c:
-                                    case 0x78:
-                                    case 0x7c:
+                                    case NM_EAST | NM_SOUTHEAST | NM_SOUTH:
+                                    case NM_EAST | NM_SOUTHEAST | NM_SOUTH | NM_SOUTHWEST:
+                                    case NM_NORTHEAST | NM_EAST | NM_SOUTHEAST | NM_SOUTH:
+                                    case NM_NORTHEAST | NM_EAST | NM_SOUTHEAST | NM_SOUTH | NM_SOUTHWEST:
                                         pathOffsetVal = 20;
                                         break;
-                                    case 0x0e:
-                                    case 0x0f:
-                                    case 0x1e:
-                                    case 0x1f:
+                                    case NM_SOUTH | NM_SOUTHWEST | NM_WEST:
+                                    case NM_SOUTH | NM_SOUTHWEST | NM_WEST | NM_NORTHWEST:
+                                    case NM_SOUTHEAST | NM_SOUTH | NM_SOUTHWEST | NM_WEST:
+                                    case NM_SOUTHEAST | NM_SOUTH | NM_SOUTHWEST | NM_WEST | NM_NORTHWEST:
                                         pathOffsetVal = 22;
                                         break;
-                                    case 0x10:
+                                    case NM_SOUTHEAST:
                                         pathOffsetVal = 24;
                                         break;
-                                    case 0x04:
+                                    case NM_SOUTHWEST:
                                         pathOffsetVal = 26;
                                         break;
-                                    case 0x01:
+                                    case NM_NORTHWEST:
                                         pathOffsetVal = 28;
                                         break;
-                                    case 0x40:
+                                    case NM_NORTHEAST:
                                         pathOffsetVal = 30;
                                         break;
                                     default:
                                         pathBitsWork = 0;
-                                        for (pathBitValue = 0; pathBitValue < 8; pathBitValue++) {
+                                        for (pathBitValue = 0; pathBitValue < CD_UPPER_LIMIT; pathBitValue++) {
                                             if ((1 << pathBitValue & pathLowPos) != 0) {
                                                 pathBitsWork += 1;
                                             }
@@ -959,75 +993,75 @@ namespace Map {
                                         edgeModulusWork = 2;
                                         edgeMaskD = this->bitFlag;
                                         edgeMaskD <<= DAT_TileMapState::instance.mapOrientation;
-                                        edgeMaskD = edgeMaskD & 0xff | edgeMaskD >> 8;
+                                        edgeMaskD = edgeMaskD & NM_ALL | edgeMaskD >> CD_UPPER_LIMIT;
                                         switch (edgeMaskD) {
-                                        case 0x80:
-                                        case 0x81:
-                                        case 0xc0:
-                                        case 0xc1:
+                                        case NM_NORTH:
+                                        case NM_NORTH | NM_NORTHWEST:
+                                        case NM_NORTH | NM_NORTHEAST:
+                                        case NM_NORTH | NM_NORTHEAST | NM_NORTHWEST:
                                             edgeOffsetId = 0;
                                             edgeModulusWork = 4;
                                             break;
-                                        case 0x20:
-                                        case 0x30:
-                                        case 0x60:
-                                        case 0x70:
+                                        case NM_EAST:
+                                        case NM_EAST | NM_SOUTHEAST:
+                                        case NM_NORTHEAST | NM_EAST:
+                                        case NM_NORTHEAST | NM_EAST | NM_SOUTHEAST:
                                             edgeOffsetId = 4;
                                             edgeModulusWork = 4;
                                             break;
-                                        case 0x08:
-                                        case 0x0c:
-                                        case 0x18:
-                                        case 0x1c:
+                                        case NM_SOUTH:
+                                        case NM_SOUTH | NM_SOUTHWEST:
+                                        case NM_SOUTHEAST | NM_SOUTH:
+                                        case NM_SOUTHEAST | NM_SOUTH | NM_SOUTHWEST:
                                             edgeOffsetId = 8;
                                             edgeModulusWork = 4;
                                             break;
-                                        case 0x02:
-                                        case 0x03:
-                                        case 0x06:
-                                        case 0x07:
+                                        case NM_WEST:
+                                        case NM_WEST | NM_NORTHWEST:
+                                        case NM_SOUTHWEST | NM_WEST:
+                                        case NM_SOUTHWEST | NM_WEST | NM_NORTHWEST:
                                             edgeOffsetId = 12;
                                             edgeModulusWork = 4;
                                             break;
-                                        case 0x83:
-                                        case 0x87:
-                                        case 0xc3:
-                                        case 0xc7:
+                                        case NM_NORTH | NM_WEST | NM_NORTHWEST:
+                                        case NM_NORTH | NM_SOUTHWEST | NM_WEST | NM_NORTHWEST:
+                                        case NM_NORTH | NM_NORTHEAST | NM_WEST | NM_NORTHWEST:
+                                        case NM_NORTH | NM_NORTHEAST | NM_SOUTHWEST | NM_WEST | NM_NORTHWEST:
                                             edgeOffsetId = 16;
                                             break;
-                                        case 0xe0:
-                                        case 0xe1:
-                                        case 0xf0:
-                                        case 0xf1:
+                                        case NM_NORTH | NM_NORTHEAST | NM_EAST:
+                                        case NM_NORTH | NM_NORTHEAST | NM_EAST | NM_NORTHWEST:
+                                        case NM_NORTH | NM_NORTHEAST | NM_EAST | NM_SOUTHEAST:
+                                        case NM_NORTH | NM_NORTHEAST | NM_EAST | NM_SOUTHEAST | NM_NORTHWEST:
                                             edgeOffsetId = 18;
                                             break;
-                                        case 0x38:
-                                        case 0x3c:
-                                        case 0x78:
-                                        case 0x7c:
+                                        case NM_EAST | NM_SOUTHEAST | NM_SOUTH:
+                                        case NM_EAST | NM_SOUTHEAST | NM_SOUTH | NM_SOUTHWEST:
+                                        case NM_NORTHEAST | NM_EAST | NM_SOUTHEAST | NM_SOUTH:
+                                        case NM_NORTHEAST | NM_EAST | NM_SOUTHEAST | NM_SOUTH | NM_SOUTHWEST:
                                             edgeOffsetId = 20;
                                             break;
-                                        case 0x0e:
-                                        case 0x0f:
-                                        case 0x1e:
-                                        case 0x1f:
+                                        case NM_SOUTH | NM_SOUTHWEST | NM_WEST:
+                                        case NM_SOUTH | NM_SOUTHWEST | NM_WEST | NM_NORTHWEST:
+                                        case NM_SOUTHEAST | NM_SOUTH | NM_SOUTHWEST | NM_WEST:
+                                        case NM_SOUTHEAST | NM_SOUTH | NM_SOUTHWEST | NM_WEST | NM_NORTHWEST:
                                             edgeOffsetId = 22;
                                             break;
-                                        case 0x10:
+                                        case NM_SOUTHEAST:
                                             edgeOffsetId = 24;
                                             break;
-                                        case 0x04:
+                                        case NM_SOUTHWEST:
                                             edgeOffsetId = 26;
                                             break;
-                                        case 0x01:
+                                        case NM_NORTHWEST:
                                             edgeOffsetId = 28;
                                             break;
-                                        case 0x40:
+                                        case NM_NORTHEAST:
                                             edgeOffsetId = 30;
                                             break;
                                         default:
                                             edgeBitsValue = 0;
-                                            for (edgeBitId = 0; edgeBitId < 8; edgeBitId++) {
+                                            for (edgeBitId = 0; edgeBitId < CD_UPPER_LIMIT; edgeBitId++) {
                                                 if ((1 << edgeBitId & edgeMaskD) != 0) {
                                                     edgeBitsValue += 1;
                                                 }
@@ -1098,7 +1132,10 @@ namespace Map {
                                     this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[5] + 532
                                         + this->LuminesenceLayer[this->DAT_SomeTile] * 4
                                         + (this->RandomLayer[this->DAT_SomeTile] & 3);
-                                    for (local_14_f = 0; local_14_f < 7; local_14_f++) {
+                                    // the last TerrainFlagGraphicLookup entry is zero padding
+                                    for (local_14_f = 0; local_14_f
+                                        < countof(DAT_TerrainDefinedData::instance.TerrainFlagGraphicLookup) - 1;
+                                        local_14_f++) {
                                         if (DAT_TerrainDefinedData::instance.TerrainFlagGraphicLookup[local_14_f].unk1
                                             == this->bitFlag) {
                                             MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_4(riv4, L_FORD)
@@ -1146,17 +1183,29 @@ namespace Map {
                                     case OpenSHC::Map::Enums::MO_EAST:
                                         this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[5]
                                             + bankBase_
-                                            + (((this->WallGFXLayer[this->DAT_SomeTile] & 0x3e0) >> 5) - 2 & 7) * 8 - 1;
+                                            + (((this->WallGFXLayer[this->DAT_SomeTile] & 0x3e0) >> 5)
+                                                      - OpenSHC::Map::Enums::MO_EAST
+                                                  & CD_UPPER_LIMIT - 1)
+                                                * 8
+                                            - 1;
                                         break;
                                     case OpenSHC::Map::Enums::MO_SOUTH:
                                         this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[5]
                                             + bankBase_
-                                            + (((this->WallGFXLayer[this->DAT_SomeTile] & 0x3e0) >> 5) - 4 & 7) * 8 - 1;
+                                            + (((this->WallGFXLayer[this->DAT_SomeTile] & 0x3e0) >> 5)
+                                                      - OpenSHC::Map::Enums::MO_SOUTH
+                                                  & CD_UPPER_LIMIT - 1)
+                                                * 8
+                                            - 1;
                                         break;
                                     default:
                                         this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[5]
                                             + bankBase_
-                                            + (((this->WallGFXLayer[this->DAT_SomeTile] & 0x3e0) >> 5) - 6 & 7) * 8 - 1;
+                                            + (((this->WallGFXLayer[this->DAT_SomeTile] & 0x3e0) >> 5)
+                                                      - OpenSHC::Map::Enums::MO_WEST
+                                                  & CD_UPPER_LIMIT - 1)
+                                                * 8
+                                            - 1;
                                     }
                                 }
                                 if ((this->Logic2Layer[this->DAT_SomeTile]
@@ -1174,64 +1223,64 @@ namespace Map {
                                     if (this->bitFlag != 0) {
                                         if ((this->bitFlag & NM_NORTH) != 0) {
                                             if ((this->bitFlag & NM_EAST) != 0) {
-                                                bankDirection = 5;
+                                                bankDirection = CD_SOUTHWEST;
                                             } else if ((this->bitFlag & NM_WEST) != 0) {
-                                                bankDirection = 3;
+                                                bankDirection = CD_SOUTHEAST;
                                             } else if ((this->bitFlag & (NM_NORTHEAST | NM_NORTHWEST))
                                                 == (NM_NORTHEAST | NM_NORTHWEST)) {
-                                                bankDirection = 4;
+                                                bankDirection = CD_SOUTH;
                                             } else {
-                                                bankDirection = 4;
+                                                bankDirection = CD_SOUTH;
                                             }
                                         } else if ((this->bitFlag & NM_EAST) != 0) {
                                             if ((this->bitFlag & NM_SOUTH) != 0) {
-                                                bankDirection = 7;
+                                                bankDirection = CD_NORTHWEST;
                                             } else if ((this->bitFlag & NM_NORTH) != 0) {
-                                                bankDirection = 5;
+                                                bankDirection = CD_SOUTHWEST;
                                             } else if ((this->bitFlag & (NM_NORTHEAST | NM_SOUTHEAST))
                                                 == (NM_NORTHEAST | NM_SOUTHEAST)) {
-                                                bankDirection = 6;
+                                                bankDirection = CD_WEST;
                                             } else {
-                                                bankDirection = 6;
+                                                bankDirection = CD_WEST;
                                             }
                                         } else if ((this->bitFlag & NM_SOUTH) != 0) {
                                             if ((this->bitFlag & NM_WEST) != 0) {
-                                                bankDirection = 1;
+                                                bankDirection = CD_NORTHEAST;
                                             } else if ((this->bitFlag & NM_EAST) != 0) {
-                                                bankDirection = 7;
+                                                bankDirection = CD_NORTHWEST;
                                             } else if ((this->bitFlag & (NM_SOUTHEAST | NM_SOUTHWEST))
                                                 == (NM_SOUTHEAST | NM_SOUTHWEST)) {
-                                                bankDirection = 0;
+                                                bankDirection = CD_NORTH;
                                             } else {
-                                                bankDirection = 0;
+                                                bankDirection = CD_NORTH;
                                             }
                                         } else if ((this->bitFlag & NM_WEST) != 0) {
                                             if ((this->bitFlag & NM_NORTH) != 0) {
-                                                bankDirection = 3;
+                                                bankDirection = CD_SOUTHEAST;
                                             } else if ((this->bitFlag & NM_SOUTH) != 0) {
-                                                bankDirection = 1;
+                                                bankDirection = CD_NORTHEAST;
                                             } else if ((this->bitFlag & (NM_SOUTHWEST | NM_NORTHWEST))
                                                 == (NM_SOUTHWEST | NM_NORTHWEST)) {
-                                                bankDirection = 2;
+                                                bankDirection = CD_EAST;
                                             } else {
-                                                bankDirection = 2;
+                                                bankDirection = CD_EAST;
                                             }
                                         } else if (this->bitFlag == NM_NORTHEAST) {
-                                            bankDirection = 5;
+                                            bankDirection = CD_SOUTHWEST;
                                         } else if (this->bitFlag == NM_NORTHWEST) {
-                                            bankDirection = 3;
+                                            bankDirection = CD_SOUTHEAST;
                                         } else if (this->bitFlag == NM_SOUTHWEST) {
-                                            bankDirection = 1;
+                                            bankDirection = CD_NORTHEAST;
                                         } else if (this->bitFlag == NM_SOUTHEAST) {
-                                            bankDirection = 7;
+                                            bankDirection = CD_NORTHWEST;
                                         } else if (this->bitFlag == (NM_NORTHEAST | NM_NORTHWEST)) {
-                                            bankDirection = 4;
+                                            bankDirection = CD_SOUTH;
                                         } else if (this->bitFlag == (NM_NORTHEAST | NM_SOUTHEAST)) {
-                                            bankDirection = 6;
+                                            bankDirection = CD_WEST;
                                         } else if (this->bitFlag == (NM_SOUTHEAST | NM_SOUTHWEST)) {
-                                            bankDirection = 0;
+                                            bankDirection = CD_NORTH;
                                         } else if (this->bitFlag == (NM_SOUTHWEST | NM_NORTHWEST)) {
-                                            bankDirection = 2;
+                                            bankDirection = CD_EAST;
                                         }
                                         if (bankDirection == -1) {
                                             this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[5] + 532
@@ -1240,7 +1289,8 @@ namespace Map {
                                             this->Logic2Layer[this->DAT_SomeTile]
                                                 = this->Logic2Layer[this->DAT_SomeTile] & ~L2_THICK_SCRUB;
                                         } else {
-                                            bankDirection = (bankDirection - this->mapOrientation + 8) % 8;
+                                            bankDirection = (bankDirection - this->mapOrientation + CD_UPPER_LIMIT)
+                                                % CD_UPPER_LIMIT;
                                             this->GfxLayer[this->DAT_SomeTile]
                                                 = GMFirstPictureIndex::instance[5] + bankDirection * 16 + 780;
                                         }
@@ -1248,10 +1298,13 @@ namespace Map {
                                         MACRO_NEIGHBOUR_FLAGS_GLOBAL_LOGIC_8(riv7, L_RIVER)
                                         if (this->bitFlag != 0) {
                                             tileHeightAt = this->HeightLayer[this->DAT_SomeTile];
-                                            for (local_14_f = 0; local_14_f < 8; local_14_f++) {
+                                            for (local_14_f = 0;
+                                                local_14_f < countof(DAT_TerrainDefinedData::instance.field_0x370c);
+                                                local_14_f++) {
                                                 if ((this->bitFlag & 1 << local_14_f) != 0) {
                                                     lowerTileIndex = this->DAT_SomeTile
-                                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
+                                                        + this->directionTranslationMatrix[0][this->DAT_SomeY
+                                                                * CD_UPPER_LIMIT
                                                             + DAT_TerrainDefinedData::instance
                                                                 .field_0x370c[local_14_f]];
                                                     if (this->HeightLayer[lowerTileIndex] <= tileHeightAt) {
@@ -1262,66 +1315,67 @@ namespace Map {
                                             if (this->bitFlag != 0) {
                                                 if ((this->bitFlag & NM_NORTH) != 0) {
                                                     if ((this->bitFlag & NM_EAST) != 0) {
-                                                        bankDirection = 5;
+                                                        bankDirection = CD_SOUTHWEST;
                                                     } else if ((this->bitFlag & NM_WEST) != 0) {
-                                                        bankDirection = 3;
+                                                        bankDirection = CD_SOUTHEAST;
                                                     } else if ((this->bitFlag & (NM_NORTHEAST | NM_NORTHWEST))
                                                         == (NM_NORTHEAST | NM_NORTHWEST)) {
-                                                        bankDirection = 4;
+                                                        bankDirection = CD_SOUTH;
                                                     } else {
-                                                        bankDirection = 4;
+                                                        bankDirection = CD_SOUTH;
                                                     }
                                                 } else if ((this->bitFlag & NM_EAST) != 0) {
                                                     if ((this->bitFlag & NM_SOUTH) != 0) {
-                                                        bankDirection = 7;
+                                                        bankDirection = CD_NORTHWEST;
                                                     } else if ((this->bitFlag & NM_NORTH) != 0) {
-                                                        bankDirection = 5;
+                                                        bankDirection = CD_SOUTHWEST;
                                                     } else if ((this->bitFlag & (NM_NORTHEAST | NM_SOUTHEAST))
                                                         == (NM_NORTHEAST | NM_SOUTHEAST)) {
-                                                        bankDirection = 6;
+                                                        bankDirection = CD_WEST;
                                                     } else {
-                                                        bankDirection = 6;
+                                                        bankDirection = CD_WEST;
                                                     }
                                                 } else if ((this->bitFlag & NM_SOUTH) != 0) {
                                                     if ((this->bitFlag & NM_WEST) != 0) {
-                                                        bankDirection = 1;
+                                                        bankDirection = CD_NORTHEAST;
                                                     } else if ((this->bitFlag & NM_EAST) != 0) {
-                                                        bankDirection = 7;
+                                                        bankDirection = CD_NORTHWEST;
                                                     } else if ((this->bitFlag & (NM_SOUTHEAST | NM_SOUTHWEST))
                                                         == (NM_SOUTHEAST | NM_SOUTHWEST)) {
-                                                        bankDirection = 0;
+                                                        bankDirection = CD_NORTH;
                                                     } else {
-                                                        bankDirection = 0;
+                                                        bankDirection = CD_NORTH;
                                                     }
                                                 } else if ((this->bitFlag & NM_WEST) != 0) {
                                                     if ((this->bitFlag & NM_NORTH) != 0) {
-                                                        bankDirection = 3;
+                                                        bankDirection = CD_SOUTHEAST;
                                                     } else if ((this->bitFlag & NM_SOUTH) != 0) {
-                                                        bankDirection = 1;
+                                                        bankDirection = CD_NORTHEAST;
                                                     } else if ((this->bitFlag & (NM_SOUTHWEST | NM_NORTHWEST))
                                                         == (NM_SOUTHWEST | NM_NORTHWEST)) {
-                                                        bankDirection = 2;
+                                                        bankDirection = CD_EAST;
                                                     } else {
-                                                        bankDirection = 2;
+                                                        bankDirection = CD_EAST;
                                                     }
                                                 } else if (this->bitFlag == (NM_NORTHEAST | NM_NORTHWEST)) {
-                                                    bankDirection = 4;
+                                                    bankDirection = CD_SOUTH;
                                                 } else if (this->bitFlag == (NM_NORTHEAST | NM_SOUTHEAST)) {
-                                                    bankDirection = 6;
+                                                    bankDirection = CD_WEST;
                                                 } else if (this->bitFlag == (NM_SOUTHEAST | NM_SOUTHWEST)) {
-                                                    bankDirection = 0;
+                                                    bankDirection = CD_NORTH;
                                                 } else if (this->bitFlag == (NM_SOUTHWEST | NM_NORTHWEST)) {
-                                                    bankDirection = 2;
+                                                    bankDirection = CD_EAST;
                                                 } else if ((this->bitFlag & NM_NORTHEAST) != 0) {
-                                                    bankDirection = 5;
+                                                    bankDirection = CD_SOUTHWEST;
                                                 } else if ((this->bitFlag & NM_NORTHWEST) != 0) {
-                                                    bankDirection = 3;
+                                                    bankDirection = CD_SOUTHEAST;
                                                 } else if ((this->bitFlag & NM_SOUTHWEST) != 0) {
-                                                    bankDirection = 1;
+                                                    bankDirection = CD_NORTHEAST;
                                                 } else if ((this->bitFlag & NM_SOUTHEAST) != 0) {
-                                                    bankDirection = 7;
+                                                    bankDirection = CD_NORTHWEST;
                                                 }
-                                                bankDirection = (bankDirection - this->mapOrientation + 8) % 8;
+                                                bankDirection = (bankDirection - this->mapOrientation + CD_UPPER_LIMIT)
+                                                    % CD_UPPER_LIMIT;
                                                 this->GfxLayer[this->DAT_SomeTile]
                                                     = GMFirstPictureIndex::instance[5] + bankDirection * 16 + 780;
                                             }
@@ -1370,7 +1424,10 @@ namespace Map {
                                 this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[5] + 668
                                     + this->LuminesenceLayer[this->DAT_SomeTile] * 8
                                     + (this->RandomLayer[this->DAT_SomeTile] & 7);
-                                for (local_14_f = 0; local_14_f < 7; local_14_f++) {
+                                // the last TerrainFlagGraphicLookup entry is zero padding
+                                for (local_14_f = 0;
+                                    local_14_f < countof(DAT_TerrainDefinedData::instance.TerrainFlagGraphicLookup) - 1;
+                                    local_14_f++) {
                                     if (DAT_TerrainDefinedData::instance.TerrainFlagGraphicLookup[local_14_f].unk1
                                         == this->bitFlag) {
                                         if (local_14_f < 4) {
@@ -1601,11 +1658,13 @@ namespace Map {
                                 }
                             } else if ((this->LogicLayer[this->DAT_SomeTile] & L_MOAT) != 0) {
                                 this->bitFlag = 0;
-                                for (moatDirectionValue = 0; moatDirectionValue < 8; moatDirectionValue += 2) {
+                                for (moatDirectionValue = 0; moatDirectionValue < CD_UPPER_LIMIT;
+                                    moatDirectionValue += 2) {
                                     moatTile6 = this->DAT_SomeTile
-                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * 8 + moatDirectionValue];
+                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            + moatDirectionValue];
                                     if ((this->LogicLayer[moatTile6] & L_MOAT) != 0) {
-                                        this->bitFlag |= 0x80 >> moatDirectionValue;
+                                        this->bitFlag |= NM_NORTH >> moatDirectionValue;
                                     } else if (this->BuildingLayer[moatTile6] != 0) {
                                         buildingIDTmp = this->BuildingLayer[moatTile6];
                                         if (DAT_BuildingsState::instance.buildings[buildingIDTmp].buildingType
@@ -1613,7 +1672,7 @@ namespace Map {
                                             && MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile,
                                                    this)(moatTile6)
                                                 != 0) {
-                                            this->bitFlag |= 0x80 >> moatDirectionValue;
+                                            this->bitFlag |= NM_NORTH >> moatDirectionValue;
                                         }
                                     }
                                 }
@@ -1621,12 +1680,13 @@ namespace Map {
                                 this->bitFlag &= NM_CARDINALS;
                                 if (this->bitFlag == 0) {
                                     this->bitFlag = 0;
-                                    for (moatDirectionValue = 1; moatDirectionValue < 8; moatDirectionValue += 2) {
+                                    for (moatDirectionValue = 1; moatDirectionValue < CD_UPPER_LIMIT;
+                                        moatDirectionValue += 2) {
                                         moatTile6 = this->DAT_SomeTile
-                                            + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
+                                            + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
                                                 + moatDirectionValue];
                                         if ((this->LogicLayer[moatTile6] & L_MOAT) != 0) {
-                                            this->bitFlag |= 0x80 >> moatDirectionValue;
+                                            this->bitFlag |= NM_NORTH >> moatDirectionValue;
                                         } else if (this->BuildingLayer[moatTile6] != 0) {
                                             buildingIDTmp = this->BuildingLayer[moatTile6];
                                             if (DAT_BuildingsState::instance.buildings[buildingIDTmp].buildingType
@@ -1635,7 +1695,7 @@ namespace Map {
                                                        OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile, this)(
                                                        moatTile6)
                                                     != 0) {
-                                                this->bitFlag |= 0x80 >> moatDirectionValue;
+                                                this->bitFlag |= NM_NORTH >> moatDirectionValue;
                                             }
                                         }
                                     }
@@ -1662,7 +1722,10 @@ namespace Map {
                                 this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[5] + 204
                                     + this->LuminesenceLayer[this->DAT_SomeTile] * 4
                                     + (this->RandomLayer[this->DAT_SomeTile] & 3);
-                                for (local_14_f = 0; local_14_f < 7; local_14_f++) {
+                                // the last TerrainFlagGraphicLookup entry is zero padding
+                                for (local_14_f = 0;
+                                    local_14_f < countof(DAT_TerrainDefinedData::instance.TerrainFlagGraphicLookup) - 1;
+                                    local_14_f++) {
                                     if (DAT_TerrainDefinedData::instance.TerrainFlagGraphicLookup[local_14_f].unk1
                                         == this->bitFlag) {
                                         if (local_14_f < 4) {
@@ -1700,11 +1763,11 @@ namespace Map {
                                 if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_UNNAMED_0x80) != 0) {
                                 wallAlpha:
                                     leftAlphaTileRef = this->DAT_SomeTile
-                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
-                                            + (13 - this->mapOrientation) % 8];
+                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            + (CD_UPPER_LIMIT + CD_SOUTHWEST - this->mapOrientation) % CD_UPPER_LIMIT];
                                     rightAlphaTile = this->DAT_SomeTile
-                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * 8
-                                            + (9 - this->mapOrientation) % 8];
+                                        + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
+                                            + (CD_UPPER_LIMIT + CD_NORTHEAST - this->mapOrientation) % CD_UPPER_LIMIT];
                                     if ((this->MiscDisplayLayer[leftAlphaTileRef] & MD_SEA_UNNAMED_0x80) != 0) {
                                         if ((this->MiscDisplayLayer[rightAlphaTile] & MD_SEA_UNNAMED_0x80) != 0) {
                                             if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH
