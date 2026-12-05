@@ -25219,7 +25219,7 @@ SHC_3BB0A8C1_0x004A3B20 | 48.1% | loop collapsed, alloc
 
 SHC_3BB0A8C1_0x004A3E80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A4140 | 85.5% | Style pass, asm differs
+SHC_3BB0A8C1_0x004A4140 | 99.5% | Tower range check emits sub 0x4a where the original has add -0x4a
 
 SHC_3BB0A8C1_0x004A4470 | 68.8% | goto removed via full flag
 
