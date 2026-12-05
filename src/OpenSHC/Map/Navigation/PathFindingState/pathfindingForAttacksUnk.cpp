@@ -1,5 +1,3 @@
-#include "../PathFindingState.func.hpp"
-
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
@@ -32,14 +30,14 @@ namespace Map {
         void PathFindingState::pathfindingForAttacksUnk(
             int tribeID, int buildingID, int param_3, dword param_4, int param_5)
         {
+            int _destIndex = 0;
             int const _buildingY = DAT_BuildingsState::instance.buildings[buildingID].y;
-            int const _size = DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight;
+            int _size = DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight;
             int const _buildingX = DAT_BuildingsState::instance.buildings[buildingID].x;
             int const _foundationHeight
                 = DAT_TileMapState::instance.DefaultHeightLayer[DAT_BuildingsState::instance.buildings[buildingID]
                         .currentTilePositionAdjusted];
             int const _targetUnitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
-            int _destIndex = 0;
             BOOLEnum const _assassinsTribe = MACRO_CALL_MEMBER(
                 OpenSHC::Map::Units::TribesState_Func::isTribeAllAssassins, DAT_TribesState::ptr)(tribeID);
             param_3 *= 2;
@@ -105,12 +103,12 @@ namespace Map {
             }
             // then the rings of larger footprints, allowing a bigger step in height each ring
             int _heightTolerance = 0x20;
-            for (int _ringSize = _size + 1; _ringSize < 14; _ringSize++) {
-                _count = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[_ringSize];
-                _index = 0;
-                for (int _i = 0; _i < _count; _i++) {
+            for (_size++; _size < 14; _size++) {
+                _count = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[_size];
+                int _ringIndex = 0;
+                for (int _j = 0; _j < _count; _j++) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingEntrancesOffset,
-                        DAT_BuildingsState::ptr)(_ringSize, 1, _index, 0);
+                        DAT_BuildingsState::ptr)(_size, 1, _ringIndex, 0);
                     uint const _y = _buildingY + DAT_BuildingsState::instance.DAT_TempYOffset;
                     uint const _x = DAT_BuildingsState::instance.DAT_TempXOffset + _buildingX;
                     if (_x > MC_MAP_XY_LIMIT_INCLUSIVE || _y > MC_MAP_XY_LIMIT_INCLUSIVE
@@ -142,9 +140,9 @@ namespace Map {
                             return;
                         }
                     }
-                    _index++;
-                    if (_index >= _count) {
-                        _index = 0;
+                    _ringIndex++;
+                    if (_ringIndex >= _count) {
+                        _ringIndex = 0;
                     }
                 }
                 _heightTolerance += 0x10;

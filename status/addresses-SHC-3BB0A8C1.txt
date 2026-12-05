@@ -25299,7 +25299,7 @@ SHC_3BB0A8C1_0x004A6ED0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A7090 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A75B0 | 49.4% | frame two slots larger (0x30 vs 0x28), x and building id not kept in registers
+SHC_3BB0A8C1_0x004A75B0 | 86.7% | size reused as ring size, slot packing
 
 SHC_3BB0A8C1_0x004A79A0 | 71.7% | start tile kept doubled, loop rotation in passes
 
