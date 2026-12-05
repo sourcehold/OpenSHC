@@ -40,13 +40,13 @@ namespace Rendering {
         int overlayY;
 
         this->unitBatchedRenderCounterUntil6 = this->unitBatchedRenderCounterUntil6 + 1;
-        int _drawX = 0;
         int _drawY = 0;
         int _renderBatchSize = 0;
         int _unitID = 0;
         int _imageID = 0;
-        int _blendStrength = 0;
         int _gmID = 0;
+        int _blendStrength = 0;
+        int _drawX = 0;
         if (5 < this->unitBatchedRenderCounterUntil6) {
             this->unitBatchedRenderCounterUntil6 = 1;
         }
@@ -351,8 +351,8 @@ namespace Rendering {
                             barY = barY - 6 + _drawY;
                             barImage = DAT_UnitsState::instance.units[_unitID].healthbar + 17;
                         } else {
-                            barY = barY - 8 + _drawY;
                             barImage = DAT_UnitsState::instance.units[_unitID].healthbar + 228 + lordRating * 11;
+                            barY = barY - 8 + _drawY;
                         }
                     } else {
                         int const fearFactor
