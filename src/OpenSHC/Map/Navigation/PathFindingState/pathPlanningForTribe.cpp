@@ -4,7 +4,10 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Location/Point8ShortXY.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -19,42 +22,35 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        using OpenSHC::Map::Location::Point8ShortXY;
+        using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+        using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
+
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A79A0
         void PathFindingState::pathPlanningForTribe(
             uint tribeID, undefined4 targetUnitID, uint x, uint y, int unitCount, dword area, int playerID)
         {
-            int iVar5;
-            BOOLEnum BVar6;
-            int (*paiVar9)[8];
-            int* _pDest2;
-            uint uVar11;
-            int* _pDest3;
-            int iVar12;
-            int _destIndex;
-            int* _pDest1;
-            _destIndex = 0;
-            BOOL _assasinsTribe = MACRO_CALL_MEMBER(
+            int _destIndex = 0;
+            BOOLEnum const _assassinsTribe = MACRO_CALL_MEMBER(
                 OpenSHC::Map::Units::TribesState_Func::isTribeAllAssassins, DAT_TribesState::ptr)(tribeID);
-            if (399 < x) {
+            if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return;
             }
-            if (399 < y) {
+            if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == '\0') {
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
                 return;
             }
-            this->searchGeneration = this->searchGeneration + 1;
-            if (32000 < this->searchGeneration) {
+            this->searchGeneration++;
+            if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
             }
-            unitCount = unitCount * 2;
-            if (500 < unitCount) {
+            unitCount *= 2;
+            if (unitCount > 500) {
                 unitCount = 500;
             } else if (unitCount < 50) {
                 unitCount = 50;
@@ -64,170 +60,146 @@ namespace Map {
             this->searchQueue.currentDistance = 1;
             this->searchQueue.yQueue[0] = (short)y;
             this->searchQueue.xQueue[0] = (short)x;
-            int iVar4 = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            this->searchQueue.tilesQueue[0] = iVar4;
-            DAT_TileMapState::instance.CertainPathLayer[iVar4] = 1;
+            int const _startTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            this->searchQueue.tilesQueue[0] = _startTile;
+            DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            if (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                while (uVar11 = this->searchQueue.tilesQueue[this->searchQueue.readIndex], uVar11 <= 0x13a0f) {
-                    int sVar2 = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
-                    int sVar1 = (int)this->searchQueue.xQueue[this->searchQueue.readIndex];
-                    this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[uVar11];
-                    if ((0x13a10 < (int)this->searchQueue.currentDistance)
-                        || (10 < (int)this->searchQueue.currentDistance))
-                        break;
-                    for (int _direction = 0; _direction < 8; _direction = _direction + 1) {
-                        iVar12 = DAT_TileMapState::instance.directionTranslationMatrix[sVar2][_direction] + uVar11;
-                        if (DAT_TileMapState::instance.WalkLayer[iVar12] != this->searchGeneration
-                            && ((area == (int)(short)DAT_TileMapState::instance.PathConnectionLayer[iVar12]
-                                    || (iVar5 = MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
-                                                                      calculateCanPlayerUnitsNavigateToAreaFromArea,
-                                            DAT_PathFindingState::ptr)(playerID, (dword)((int)(area)),
-                                            (dword)((int)((
-                                                int)(short)DAT_TileMapState::instance.PathConnectionLayer[iVar12])),
-                                            0),
-                                        iVar5 != 0))
-                                || ((_assasinsTribe != 0
-                                    && (BVar6 = MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
-                                                                      calculateCanReachUsingCachedAreaLogic,
-                                            DAT_PathFindingState::ptr)(iVar4, iVar12),
-                                        BVar6 != FALSE))))) {
-                            short sVar3
-                                = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                      .short_.xOffset;
-                            DAT_TileMapState::instance.CertainPathLayer[iVar12]
-                                = (short)this->searchQueue.currentDistance + 1;
-                            DAT_TileMapState::instance.WalkLayer[iVar12] = (short)this->searchGeneration;
-                            this->searchQueue.xQueue[this->searchQueue.writeIndex] = sVar3 + sVar1;
-                            this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                                = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                      .short_.yOffset
-                                + sVar2;
-                            this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = iVar12;
-                            this->searchQueue.writeIndex = this->searchQueue.writeIndex + 1;
-                            if (0x13a10 <= (int)this->searchQueue.writeIndex) {
-                                this->searchQueue.writeIndex = 0;
-                            }
+            // collect the tiles within 10 steps that the tribe can reach
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+                uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
+                    break;
+                }
+                int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
+                int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT || this->searchQueue.currentDistance > 10) {
+                    break;
+                }
+                for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
+                    int const _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
+                    if (DAT_TileMapState::instance.WalkLayer[_next] == this->searchGeneration) {
+                        continue;
+                    }
+                    int const _nextArea = DAT_TileMapState::instance.PathConnectionLayer[_next];
+                    if (area != _nextArea
+                        && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
+                                                 calculateCanPlayerUnitsNavigateToAreaFromArea,
+                               DAT_PathFindingState::ptr)(playerID, area, _nextArea, 0)
+                            == 0) {
+                        if (_assassinsTribe == FALSE) {
+                            continue;
+                        }
+                        if (MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Navigation::PathFindingState_Func::calculateCanReachUsingCachedAreaLogic,
+                                DAT_PathFindingState::ptr)(_startTile, _next)
+                            == FALSE) {
+                            continue;
                         }
                     }
-
-                    this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                    if (0x13a10 <= (int)this->searchQueue.readIndex) {
-                        this->searchQueue.readIndex = 0;
+                    DAT_TileMapState::instance.CertainPathLayer[_next] = (short)this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                    this->searchQueue.xQueue[this->searchQueue.writeIndex]
+                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.xOffset
+                        + _x;
+                    this->searchQueue.yQueue[this->searchQueue.writeIndex]
+                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
+                        + _y;
+                    this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
+                    this->searchQueue.writeIndex++;
+                    if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
+                        this->searchQueue.writeIndex = 0;
                     }
-                    if (this->searchQueue.readIndex == this->searchQueue.writeIndex)
-                        break;
+                }
+                this->searchQueue.readIndex++;
+                if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
+                    this->searchQueue.readIndex = 0;
                 }
             }
-            this->searchQueue.readIndex = 0;
-            if (0 < (int)this->searchQueue.writeIndex) {
-                _pDest1 = &this->searchQueue.destinationsArray[0].tile2OrAHelper;
-                do {
-                    /*
-                      warning
-                     */
-                    tribeID = (uint)DAT_TileMapState::instance.HeightLayer[iVar4];
-                    if ((DAT_TileMapState::instance.LogicLayer[iVar4] & 0x10000000U) != 0) {
-                        iVar12 = MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                            DAT_BuildingsState::ptr)((int)DAT_TileMapState::instance.BuildingLayer[iVar4]);
-                        tribeID = tribeID + iVar12;
+            // first the ring two tiles away, at a similar height
+            for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;
+                this->searchQueue.readIndex++) {
+                int _startHeight = DAT_TileMapState::instance.HeightLayer[_startTile];
+                if ((DAT_TileMapState::instance.LogicLayer[_startTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                    _startHeight += MACRO_CALL_MEMBER(
+                        OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_startTile]);
+                }
+                int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                int _height = DAT_TileMapState::instance.HeightLayer[_tile];
+                if ((DAT_TileMapState::instance.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                    _height += MACRO_CALL_MEMBER(
+                        OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_tile]);
+                }
+                int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
+                int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
+                if (_distance <= _yDistance) {
+                    _distance = _yDistance;
+                }
+                if (_distance == 2 && abs(_startHeight - _height) < 0x20) {
+                    this->searchQueue.destinationsArray[_destIndex].tile1
+                        = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                    this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 1;
+                    _destIndex++;
+                    if (_destIndex >= unitCount) {
+                        return;
                     }
-                    iVar12 = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                    uVar11 = (uint)DAT_TileMapState::instance.HeightLayer[iVar12];
-                    if ((DAT_TileMapState::instance.LogicLayer[iVar12] & 0x10000000U) != 0) {
-                        iVar12 = MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                            DAT_BuildingsState::ptr)((int)DAT_TileMapState::instance.BuildingLayer[iVar12]);
-                        uVar11 = uVar11 + iVar12;
-                    }
-                    iVar5 = abs(y - (int)this->searchQueue.yQueue[this->searchQueue.readIndex]);
-                    iVar12 = abs(x - (int)this->searchQueue.xQueue[this->searchQueue.readIndex]);
-                    if (iVar12 <= iVar5) {
-                        iVar12 = iVar5;
-                    }
-                    if (iVar12 == 2 && (abs(tribeID - uVar11) < 0x20)) {
-                        _pDest1[-1] = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                        _destIndex = _destIndex + 1;
-                        *_pDest1 = 1;
-                        _pDest1 = _pDest1 + 3;
-                        if (_destIndex >= unitCount) {
-                            return;
-                        }
-                    }
-                    this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                } while (this->searchQueue.readIndex < this->searchQueue.writeIndex);
+                }
             }
             // the adjacent ring only when the first one found too few destinations
-            if (_destIndex <= 4) {
-                this->searchQueue.readIndex = 0;
-                if (0 < (int)this->searchQueue.writeIndex) {
-                    _pDest2 = &((PathFindingStatePartB*)(this->climbData + 200))
-                                   ->destinationsArray[_destIndex]
-                                   .tile2OrAHelper;
-                    do {
-                        tribeID = (uint)DAT_TileMapState::instance.HeightLayer[iVar4];
-                        if ((DAT_TileMapState::instance.LogicLayer[iVar4] & 0x10000000U) != 0) {
-                            iVar12 = MACRO_CALL_MEMBER(
-                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                DAT_BuildingsState::ptr)((int)DAT_TileMapState::instance.BuildingLayer[iVar4]);
-                            tribeID = tribeID + iVar12;
-                        }
-                        iVar12 = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                        uVar11 = (uint)DAT_TileMapState::instance.HeightLayer[iVar12];
-                        if ((DAT_TileMapState::instance.LogicLayer[iVar12] & 0x10000000U) != 0) {
-                            iVar12 = MACRO_CALL_MEMBER(
-                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                DAT_BuildingsState::ptr)((int)DAT_TileMapState::instance.BuildingLayer[iVar12]);
-                            uVar11 = uVar11 + iVar12;
-                        }
-                        iVar5 = abs(y - (int)this->searchQueue.yQueue[this->searchQueue.readIndex]);
-                        iVar12 = abs(x - (int)this->searchQueue.xQueue[this->searchQueue.readIndex]);
-                        if (iVar12 <= iVar5) {
-                            iVar12 = iVar5;
-                        }
-                        if (iVar12 == 1 && (abs(tribeID - uVar11) < 0x20)) {
-                            _destIndex = _destIndex + 1;
-                            ((PathHelper12*)(_pDest2 - 1))->tile1
-                                = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                            *_pDest2 = 1;
-                            _pDest2 = _pDest2 + 3;
-                            if (_destIndex >= unitCount) {
-                                return;
-                            }
-                        }
-                        this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                    } while (this->searchQueue.readIndex < this->searchQueue.writeIndex);
-                }
-            }
-            this->searchQueue.readIndex = 0;
-            if (0 < (int)this->searchQueue.writeIndex) {
-                _pDest3
-                    = &((PathFindingStatePartB*)(this->climbData + 200))->destinationsArray[_destIndex].tile2OrAHelper;
-                do {
-                    uint _yDiff3 = y - (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
-                    iVar12 = abs(_yDiff3);
-                    uint _xDiff3 = x - (int)this->searchQueue.xQueue[this->searchQueue.readIndex];
-                    iVar4 = abs(_xDiff3);
-                    if (iVar4 <= iVar12) {
-                        iVar4 = iVar12;
+            if (_destIndex < 5) {
+                for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;
+                    this->searchQueue.readIndex++) {
+                    int _startHeight = DAT_TileMapState::instance.HeightLayer[_startTile];
+                    if ((DAT_TileMapState::instance.LogicLayer[_startTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                        _startHeight += MACRO_CALL_MEMBER(
+                            OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_startTile]);
                     }
-                    if (2 < iVar4) {
-                        ((PathHelper12*)(_pDest3 - 1))->tile1
+                    int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                    int _height = DAT_TileMapState::instance.HeightLayer[_tile];
+                    if ((DAT_TileMapState::instance.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                        _height += MACRO_CALL_MEMBER(
+                            OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_tile]);
+                    }
+                    int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
+                    int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
+                    if (_distance <= _yDistance) {
+                        _distance = _yDistance;
+                    }
+                    if (_distance == 1 && abs(_startHeight - _height) < 0x20) {
+                        this->searchQueue.destinationsArray[_destIndex].tile1
                             = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                        _destIndex = _destIndex + 1;
-                        *_pDest3 = 0;
-                        _pDest3 = _pDest3 + 3;
+                        this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 1;
+                        _destIndex++;
                         if (_destIndex >= unitCount) {
                             return;
                         }
                     }
-                    this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                } while (this->searchQueue.readIndex < this->searchQueue.writeIndex);
+                }
+            }
+            // then everything further out, at any height
+            for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;
+                this->searchQueue.readIndex++) {
+                int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
+                int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
+                if (_distance <= _yDistance) {
+                    _distance = _yDistance;
+                }
+                if (_distance > 2) {
+                    this->searchQueue.destinationsArray[_destIndex].tile1
+                        = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                    this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 0;
+                    _destIndex++;
+                    if (_destIndex >= unitCount) {
+                        return;
+                    }
+                }
             }
             this->searchQueue.destinationsArray[_destIndex].tile1 = 0;
-            ((PathFindingStatePartB*)(this->climbData + 200))->destinationsArray[_destIndex].tile2OrAHelper = 0;
-            return;
+            this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 0;
         }
 
     }

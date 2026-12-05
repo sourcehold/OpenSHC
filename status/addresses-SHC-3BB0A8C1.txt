@@ -25301,7 +25301,7 @@ SHC_3BB0A8C1_0x004A7090 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A75B0 | 49.2% | Style pass, asm differs
 
-SHC_3BB0A8C1_0x004A79A0 | 65.3% | goto removed, alloc
+SHC_3BB0A8C1_0x004A79A0 | 71.7% | start tile kept doubled, loop rotation in passes
 
 SHC_3BB0A8C1_0x004A7F50 | 93.3% | candidate address operand order, alloc
 
