@@ -144,14 +144,13 @@ namespace Map {
                         this->LogicLayer[tile]
                             = this->LogicLayer[tile] & ~(L_UNKNOWN_WALL_RELATED | L_BOULDERS | L_PEBBLES | L_IRON)
                             | L_WALL_OR_GATEHOUSE;
-                        ushort const unit = this->UnitLayer[tile];
+                        short const unit = this->UnitLayer[tile];
                         if (unit != 0
-                            && DAT_UnitsState::instance.units[(short)unit].unitType
-                                == OpenSHC::Map::Units::UT_CHICKEN) {
-                            DAT_UnitsState::instance.units[(short)unit].state.generic
+                            && DAT_UnitsState::instance.units[unit].unitType == OpenSHC::Map::Units::UT_CHICKEN) {
+                            DAT_UnitsState::instance.units[unit].state.generic
                                 = OpenSHC::Map::Units::States::US_DISAPPEAR;
-                            DAT_UnitsState::instance.units[(short)unit].updateTickTracker = 0;
-                            DAT_UnitsState::instance.units[(short)unit].disappearFadeAlphaCountdown = 0;
+                            DAT_UnitsState::instance.units[unit].updateTickTracker = 0;
+                            DAT_UnitsState::instance.units[unit].disappearFadeAlphaCountdown = 0;
                         }
                         if ((this->LogicLayer[tile] & L_PLAIN2_AND_PITCH) != 0) {
                             this->LogicLayer[tile] &= ~L_PLAIN2_AND_PITCH;
