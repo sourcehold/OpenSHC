@@ -77,21 +77,18 @@ namespace Map {
             this->searchQueue.tilesQueue[0] = _startTile;
             DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            if (this->searchQueue.readIndex == this->searchQueue.writeIndex) {
-                return _bestUnitID;
-            }
-            do {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
-                    return _bestUnitID;
+                    break;
                 }
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
-                    return _bestUnitID;
+                    break;
                 }
                 if (this->searchQueue.currentDistance > param_4) {
-                    return _bestUnitID;
+                    break;
                 }
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
                     int const _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
@@ -177,7 +174,7 @@ namespace Map {
                 if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
                     this->searchQueue.readIndex = 0;
                 }
-            } while (this->searchQueue.readIndex != this->searchQueue.writeIndex);
+            }
             return _bestUnitID;
         }
 
