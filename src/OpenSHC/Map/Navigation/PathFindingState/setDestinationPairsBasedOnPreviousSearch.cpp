@@ -1,6 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -17,32 +18,30 @@ namespace Map {
             this->searchQueue.readIndex = 0;
             if (this->searchQueue.writeIndex != 0) {
                 do {
-                    uint y = (uint)this->searchQueue.yQueue[this->searchQueue.readIndex];
+                    uint y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                     int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                     uint x = _tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
                     uint _attackedDistance
-                        = (uint)DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile];
+                        = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile];
+                    int _distance = DAT_TileMapState::instance.CertainPathLayer[_tile];
                     if (DAT_TileMapState::instance.WalkLayer[_tile] == this->searchGeneration && _attackedDistance != 0
-                        && _attackedDistance - 4294967224 < 4
-                        && DAT_TileMapState::instance.CertainPathLayer[_tile] < 0x4c
-                        && DAT_TileMapState::instance.CertainPathLayer[_tile] != 100) {
+                        && _attackedDistance >= 72 && _attackedDistance <= 75 && _distance <= 75 && _distance != 100) {
                         MACRO_CALL_MEMBER(
                             OpenSHC::Map::Navigation::PathFindingState_Func::budgetFloodFillOnCertainPathLayer, this)(
-                            x, y, (int)(100), (int)(50));
+                            x, y, 100, 50);
                         DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[playerIDMin1][_pair].x = x;
                         DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[playerIDMin1][_pair].y = y;
-                        _pair = _pair + 1;
+                        _pair++;
                     }
-                    if (_pair >= 40) {
+                    if (_pair >= countof(DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[0])) {
                         return;
                     }
-                    this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                    if (0x13a10 <= (int)this->searchQueue.readIndex) {
+                    this->searchQueue.readIndex++;
+                    if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
                         this->searchQueue.readIndex = 0;
                     }
                 } while (this->searchQueue.readIndex != this->searchQueue.writeIndex);
             }
-            return;
         }
 
     }
