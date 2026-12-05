@@ -16,33 +16,33 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4BB0
         void PathFindingState::recountUnitsUsingClimbData(int climbDataID)
         {
-            int _counter = 0;
-            int _canBeUsed = this->climbData[climbDataID].canBeUsed;
             this->climbData[climbDataID].numberOfUnitsUsing = 0;
-            if (_canBeUsed != 0) {
-                do {
-                    int* _ptrUnitID = &this->climbData[climbDataID].unitIDs[_counter];
-                    int _unitID = *_ptrUnitID;
-                    if (_unitID != 0) {
-                        int* _ptrUnitUID = &this->climbData[climbDataID].unitUIDs[_counter];
-                        int _unitUID = *_ptrUnitUID;
-                        if (DAT_UnitsState::instance.units[_unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
-                            *_ptrUnitID = 0;
-                            *_ptrUnitUID = 0;
-                        } else if (DAT_UnitsState::instance.units[_unitID].uid != _unitUID) {
-                            *_ptrUnitID = 0;
-                            *_ptrUnitUID = 0;
-                        } else if (DAT_UnitsState::instance.units[_unitID].climbDataID != climbDataID) {
-                            *_ptrUnitID = 0;
-                            *_ptrUnitUID = 0;
-                        } else {
-                            this->climbData[climbDataID].numberOfUnitsUsing
-                                = this->climbData[climbDataID].numberOfUnitsUsing + 1;
-                        }
-                    }
-                    _counter = _counter + 1;
-                } while (_counter < 50);
+            if (!this->climbData[climbDataID].canBeUsed) {
+                return;
             }
+            // drop the units that left the climb point, count the rest
+            int slot = 0;
+            do {
+                int* const slotUnitID = &this->climbData[climbDataID].unitIDs[slot];
+                int const unitID = *slotUnitID;
+                if (unitID != 0) {
+                    int* const slotUnitUID = &this->climbData[climbDataID].unitUIDs[slot];
+                    int const unitUID = *slotUnitUID;
+                    if (DAT_UnitsState::instance.units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
+                        *slotUnitID = 0;
+                        *slotUnitUID = 0;
+                    } else if (DAT_UnitsState::instance.units[unitID].uid != unitUID) {
+                        *slotUnitID = 0;
+                        *slotUnitUID = 0;
+                    } else if (DAT_UnitsState::instance.units[unitID].climbDataID != climbDataID) {
+                        *slotUnitID = 0;
+                        *slotUnitUID = 0;
+                    } else {
+                        this->climbData[climbDataID].numberOfUnitsUsing++;
+                    }
+                }
+                slot++;
+            } while (slot < countof(this->climbData[climbDataID].unitIDs));
         }
 
     }
