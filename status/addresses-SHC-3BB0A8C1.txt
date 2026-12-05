@@ -36887,7 +36887,7 @@ SHC_3BB0A8C1_0x004E5DD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E5E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E5ED0 | 85.7% | The original keeps isZoomedOutUnk in ecx across the loop's back edge (read after the call, reused at the loop head), so it does not copy the block after the orientation chain into each arm; a local copy spills instead
+SHC_3BB0A8C1_0x004E5ED0 | 86.0% | The original keeps isZoomedOutUnk in ecx across the loop's back edge (read after the call, reused at the loop head), so it does not copy the block after the orientation chain into each arm; a local copy spills instead (round-3 search: 60 permutations, best quick_diff 0.8604)
 
 SHC_3BB0A8C1_0x004E6308 | 0.0% | Pending
 

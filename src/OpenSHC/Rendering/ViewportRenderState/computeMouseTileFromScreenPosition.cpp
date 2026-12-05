@@ -45,8 +45,8 @@ namespace Rendering {
         } else if (DAT_TileMapState::instance.mapOrientation == 2) {
             orientationBase = 241208;
         }
-        int probeDoubledY = probeScreenY * 2 + 8;
         int probeOffset = probeScreenY - screenY;
+        int probeDoubledY = probeScreenY * 2 + 8;
 
         // a do-while on purpose: the same loop as a for adds an entry test the original does not have (0.88 -> 0.59)
         do {
