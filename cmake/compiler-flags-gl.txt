@@ -280,7 +280,6 @@ src/OpenSHC/Map/TileMapState/upgradeTowerLogicLayer.cpp
 src/OpenSHC/Map/TileMapState/setConstructionGFXLayerBasedOnPlacementChecks.cpp
 src/OpenSHC/Map/TileMapState/prepareMap.cpp
 src/OpenSHC/Map/TileMapState/toggleFlatView.cpp
-src/OpenSHC/Rendering/ViewportRenderState/xyAreValid.cpp
 src/OpenSHC/Map/TileMapState/checkBuildingCanBePlacedHere.cpp
 src/OpenSHC/Map/Units/UpdateLion.cpp
 src/OpenSHC/Map/Units/UpdateMerchant.cpp

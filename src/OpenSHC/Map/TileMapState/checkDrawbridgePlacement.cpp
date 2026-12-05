@@ -4,7 +4,6 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -21,12 +20,6 @@ namespace Map {
 
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
-    static __forceinline BOOLEnum isOnMap(uint x, uint y)
-    {
-        return x <= MC_MAP_XY_LIMIT_INCLUSIVE && y <= MC_MAP_XY_LIMIT_INCLUSIVE
-            && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x];
-    }
-
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA2D0
     void TileMapState::checkDrawbridgePlacement(int x, int y)
     {
@@ -39,8 +32,12 @@ namespace Map {
             int buildings[countof(DAT_TerrainDefinedData::instance.drawBridgeOffsets[0])];
             for (int count = 0; count < countof(buildings); count++) {
                 buildings[count] = 0;
-                if (!isOnMap(DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].x + x,
-                        DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].y + y)) {
+                int const offsetY = DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].y + y;
+                int const offsetX = DAT_TerrainDefinedData::instance.drawBridgeOffsets[rotation][count].x + x;
+                if (offsetX < 0 || offsetX > MC_MAP_XY_LIMIT_INCLUSIVE || offsetY < 0
+                    || offsetY > MC_MAP_XY_LIMIT_INCLUSIVE
+                    || !DAT_ViewportRenderState::instance
+                        .DAT_BinaryTileMap400x400[offsetY * MC_MAP_XY_LIMIT + offsetX]) {
                     break;
                 }
                 int const tile
