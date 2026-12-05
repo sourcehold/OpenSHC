@@ -105,8 +105,8 @@ namespace Rendering {
                     this->viewportState.someXOffset = 17;
                 } else if (DAT_WindowAndDirectDraw::instance.currentGameResolution
                     == OpenSHC::Rendering::SRE_1440x900) {
-                    this->viewportState.viewportWidth = 116;
                     this->viewportState.viewportHeight = 50;
+                    this->viewportState.viewportWidth = 116;
                     this->viewportState.mbr_0xac = 22;
                     this->viewportState.mbr_0xb0 = 60;
                     DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
@@ -130,8 +130,8 @@ namespace Rendering {
                     this->viewportState.viewportWidth = 154;
                     this->viewportState.mbr_0xac = 29;
                     this->viewportState.viewportHeight = 65;
-                    this->viewportState.mbr_0xb0 = 80;
                     DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
+                    this->viewportState.mbr_0xb0 = 80;
                     DAT_ScrollingHandler::instance.scrollDistanceLimit = 60;
                     DAT_ScrollingHandler::instance.scrollDistanceMin = 1;
                     this->viewportState.someYOffset = 76;
@@ -142,8 +142,8 @@ namespace Rendering {
                     this->viewportState.mbr_0xb0 = 96;
                     this->viewportState.viewportHeight = 85;
                     this->viewportState.mbr_0xac = 39;
-                    DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
                     DAT_ScrollingHandler::instance.scrollDistanceLimit = 60;
+                    DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
                     DAT_ScrollingHandler::instance.scrollDistanceMin = 1;
                     this->viewportState.someYOffset = 100;
                     this->viewportState.someXOffset = 16;
@@ -194,8 +194,8 @@ namespace Rendering {
                 } else if (DAT_WindowAndDirectDraw::instance.currentGameResolution
                     == OpenSHC::Rendering::SRE_1600x900) {
                     this->viewportState.viewportWidth = 116;
-                    this->viewportState.mbr_0xb0 = 60;
                     this->viewportState.viewportHeight = 55;
+                    this->viewportState.mbr_0xb0 = 60;
                     this->viewportState.mbr_0xac = 24;
                     DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
                     DAT_ScrollingHandler::instance.scrollDistanceLimit = 60;
@@ -309,8 +309,8 @@ namespace Rendering {
                 } else if (DAT_WindowAndDirectDraw::instance.currentGameResolution
                     == OpenSHC::Rendering::SRE_2560x1440) {
                     this->viewportState.viewportWidth = 368;
-                    this->viewportState.mbr_0xb0 = 120;
                     this->viewportState.viewportHeight = 170;
+                    this->viewportState.mbr_0xb0 = 120;
                     this->viewportState.mbr_0xac = 71;
                     DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
                     DAT_ScrollingHandler::instance.scrollDistanceLimit = 60;
@@ -364,8 +364,8 @@ namespace Rendering {
                 } else if (DAT_WindowAndDirectDraw::instance.currentGameResolution
                     == OpenSHC::Rendering::SRE_1600x900) {
                     this->viewportState.viewportWidth = 232;
-                    this->viewportState.mbr_0xb0 = 85;
                     this->viewportState.viewportHeight = 110;
+                    this->viewportState.mbr_0xb0 = 85;
                     this->viewportState.mbr_0xac = 50;
                     DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
                     DAT_ScrollingHandler::instance.scrollDistanceLimit = 60;
@@ -419,8 +419,8 @@ namespace Rendering {
                 this->viewportState.viewportWidth = 48;
                 this->viewportState.viewportHeight = 25;
                 this->viewportState.mbr_0xac = 10;
-                this->viewportState.mbr_0xb0 = 30;
                 DAT_ScrollingHandler::instance.scrollAccelerationInterval = 40;
+                this->viewportState.mbr_0xb0 = 30;
                 DAT_ScrollingHandler::instance.scrollDistanceLimit = 20;
                 DAT_ScrollingHandler::instance.scrollDistanceMin = 1;
                 this->viewportState.someYOffset = 30;
@@ -469,8 +469,8 @@ namespace Rendering {
                 this->viewportState.viewportWidth = 138;
                 this->viewportState.mbr_0xac = 39;
                 this->viewportState.viewportHeight = 65;
-                this->viewportState.mbr_0xb0 = 80;
                 DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
+                this->viewportState.mbr_0xb0 = 80;
                 DAT_ScrollingHandler::instance.scrollDistanceLimit = 60;
                 DAT_ScrollingHandler::instance.scrollDistanceMin = 1;
                 this->viewportState.someYOffset = 76;
@@ -528,8 +528,8 @@ namespace Rendering {
             } else if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_1600x900) {
                 this->viewportState.viewportWidth = 100;
                 this->viewportState.mbr_0xb0 = 60;
-                this->viewportState.viewportHeight = 55;
                 this->viewportState.mbr_0xac = 24;
+                this->viewportState.viewportHeight = 55;
                 DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
                 DAT_ScrollingHandler::instance.scrollDistanceLimit = 60;
                 DAT_ScrollingHandler::instance.scrollDistanceMin = 1;
