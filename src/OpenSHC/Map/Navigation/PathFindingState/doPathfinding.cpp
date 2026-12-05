@@ -19,8 +19,8 @@ namespace Map {
         dword PathFindingState::doPathfinding(int param_1, int param_2)
         {
             BOOLEnum BVar3;
-            ushort const unitArea
-                = DAT_TileMapState::instance
+            int const unitArea
+                = (ushort)DAT_TileMapState::instance
                       .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[this->unitY].addXgetTile
                           + this->unitX];
             ushort const destinationArea
@@ -60,14 +60,14 @@ namespace Map {
                     OpenSHC::Map::Navigation::PathFindingState_Func::findLinkageBasedPathOrWalkRadius, this)(
                     this->unitX, (uint)(this->unitY), this->destinationX, this->destinationY, 100000, FALSE);
             } else {
-                if (this->allAssassinsUnk == 0) {
-                    BVar3 = MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk, this)(
-                        this->unitX, this->unitY, this->destinationX, this->destinationY, iVar4, 0);
-                } else {
+                if (this->allAssassinsUnk != 0) {
                     BVar3 = MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::findLinkageBasedPathOrWalkRadius, this)(
                         this->unitX, (uint)(this->unitY), this->destinationX, this->destinationY, iVar4, FALSE);
+                } else {
+                    BVar3 = MACRO_CALL_MEMBER(
+                        OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk, this)(
+                        this->unitX, this->unitY, this->destinationX, this->destinationY, iVar4, 0);
                 }
                 if (BVar3 == FALSE) {
                     if (this->allAssassinsUnk != 0) {
@@ -90,17 +90,16 @@ namespace Map {
             if (BVar3 == FALSE) {
                 return (dword)(0);
             }
-            if (this->allAssassinsUnk == 0) {
-                if (this->climbIsIllegal == 0) {
-                    iVar4 = 1;
-                } else {
-                    iVar4 = 2;
-                }
+            if (this->allAssassinsUnk != 0) {
+                MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::traceAndCommitPathPlan, this)(
+                    this->unitX, (uint)(this->unitY), (uint)(this->destinationX), (uint)(this->destinationY), 3);
+            } else if (this->climbIsIllegal != 0) {
+                MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::traceAndCommitPathPlan, this)(
+                    this->unitX, (uint)(this->unitY), (uint)(this->destinationX), (uint)(this->destinationY), 2);
             } else {
-                iVar4 = 3;
+                MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::traceAndCommitPathPlan, this)(
+                    this->unitX, (uint)(this->unitY), (uint)(this->destinationX), (uint)(this->destinationY), 1);
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::traceAndCommitPathPlan, this)(
-                this->unitX, (uint)(this->unitY), (uint)(this->destinationX), (uint)(this->destinationY), iVar4);
             if ((param_2 == 0) && (this->field_0x94 != 0)) {
                 this->searchQueue.pathPlanIndex = 0;
                 iVar4 = MACRO_CALL_MEMBER(
