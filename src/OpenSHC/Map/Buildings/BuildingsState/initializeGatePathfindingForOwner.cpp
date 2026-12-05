@@ -18,12 +18,14 @@ namespace Map {
                     && DAT_BuildingsState::instance.buildings[buildingID].owner == param_1
                     && (DAT_BuildingsState::instance.buildings[buildingID].buildingType == BT_GATEHOUSELARGE
                         || DAT_BuildingsState::instance.buildings[buildingID].buildingType == BT_GATEHOUSESMALL)
-                    && DAT_BuildingsState::instance.buildings[buildingID].field203_0x2c6 == 0) {
+                    && DAT_BuildingsState::instance.buildings[buildingID].field_0x2c6 == 0) {
                     DAT_PathFindingState::instance
                         .climbData[DAT_BuildingsState::instance.buildings[buildingID].laddermanDataID]
                         .isRecognizedByPathfinding = 1;
-                    DAT_BuildingsState::instance.buildings[buildingID].pathLinkageRelated2 = 0;
-                    DAT_BuildingsState::instance.buildings[buildingID].gateState = 11;
+                    DAT_BuildingsState::instance.buildings[buildingID].gatePhase
+                        = OpenSHC::Map::Buildings::Enums::GP_OPEN;
+                    DAT_BuildingsState::instance.buildings[buildingID].gateCommand
+                        = OpenSHC::Map::Buildings::Enums::GC_OPEN;
                     DAT_BuildingsState::instance.buildings[buildingID].gateCloseOpenTimer = 2500;
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageTileMapRelatedToGates,

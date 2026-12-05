@@ -10,9 +10,9 @@ namespace Map {
         int UnitsState::getRawDeerCount()
         {
             int _deerCount = 0;
-            for (int unitID = 1; unitID < 2500; ++unitID) {
+            for (int unitID = 1; unitID < countof(this->units); ++unitID) {
                 if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_ANTELOPESHDEER) {
-                    _deerCount = _deerCount + 1;
+                    ++_deerCount;
                 }
             }
             return _deerCount;

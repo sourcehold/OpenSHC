@@ -66,7 +66,7 @@ namespace Map {
         UpdateEntity_28;
 
         MACRO_FUNCTION_RESOLVER(
-            uint(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004023F0, &OpenSHC::Map::Entities::UpdateEntity_29)
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004023F0, &OpenSHC::Map::Entities::UpdateEntity_29)
         UpdateEntity_29;
 
         MACRO_FUNCTION_RESOLVER(

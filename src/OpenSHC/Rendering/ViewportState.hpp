@@ -18,7 +18,7 @@ namespace Rendering {
         undefined4 field_0x0; // 0x00000000 length: 4
         int mouseTileX; // 0x00000004 length: 4
         int mouseTileY; // 0x00000008 length: 4
-        int mouseTile; // 0x0000000C length: 4
+        int mouseFlatTile; // 0x0000000C length: 4
         int previousMouseTile; // 0x00000010 length: 4
         undefined4 field_0x14; // 0x00000014 length: 4
         undefined4 field_0x18; // 0x00000018 length: 4
@@ -44,7 +44,7 @@ namespace Rendering {
         int mouseY; // 0x00000068 length: 4
         undefined4 field_0x6c; // 0x0000006C length: 4
         int mouseAtomRefFloorTile; // 0x00000070 length: 4
-        undefined4 ptrColor; // 0x00000074 length: 4
+        ushort* ptrColor; // 0x00000074 length: 4
         int viewportX; // 0x00000078 length: 4
         int viewportY; // 0x0000007C length: 4
         int currentCameraOffsetX; // 0x00000080 length: 4

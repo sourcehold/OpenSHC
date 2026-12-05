@@ -24,13 +24,13 @@ namespace Map {
                 return;
             }
             UnitTypeShort _unitType = this->units[unitID].unitType;
-            this->units[unitID].orientation = (short)DAT_DirectionAlgorithmState::instance.orientation;
+            this->units[unitID].orientation = DAT_DirectionAlgorithmState::instance.orientation;
             if (_unitType != OpenSHC::Map::Units::UT_E_KNIGHT) {
                 return;
             }
-            this->units[unitID].orientation = this->units[unitID].orientation - 1;
+            --this->units[unitID].orientation;
             if (this->units[unitID].orientation < 0) {
-                this->units[unitID].orientation = this->units[unitID].orientation + 8;
+                this->units[unitID].orientation += 8;
             }
         }
 

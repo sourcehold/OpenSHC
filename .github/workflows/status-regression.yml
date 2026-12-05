@@ -1,7 +1,7 @@
 name: status-regression
 
 # Reports every status entry that is below the best match already known -- on
-# main, or on any fork's reimpl/ branches. The point is that a worse-matching
+# main, or on any branch of any fork. The point is that a worse-matching
 # file cannot reach main unnoticed.
 #
 # It runs twice per change, off the same status-rollup run:
@@ -144,16 +144,27 @@ jobs:
             exit 0
           fi
 
-      - name: Fetch fork reimpl/ branches
+      # Before the fork fetch, and that order is load-bearing: a pull request
+      # normally comes FROM a fork branch, so the shallow fetch below
+      # grafts the very commit under test as parentless and destroys its
+      # history. Read the diff while the history is still intact.
+      - name: List the files the change touches
+        id: touched
         if: ${{ steps.ctx.outputs.mode != 'skip' && steps.fetch.outputs.gone != 'yes' }}
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REPO: ${{ github.repository }}
+          PR_REF: refs/remotes/under-test
+          BASE_REF: HEAD
         run: |
-          chmod +x tools/reimplementation-helper/todo/fetch_fork_branches.sh
-          tools/reimplementation-helper/todo/fetch_fork_branches.sh "$REPO"
+          set -euo pipefail
+          mb=$(git merge-base "$BASE_REF" "$PR_REF") || {
+            echo "No merge base between $BASE_REF and $PR_REF; both need real history." >&2
+            exit 1
+          }
+          echo "merge base: $mb"
+          git diff --name-only --diff-filter=d "$mb" "$PR_REF" > touched.txt
+          echo "files changed since the merge base: $(wc -l < touched.txt)"
 
-      # A fork's own reimpl/ branch must not count as prior art against the PR
+      # A fork's own branch must not count as prior art against the PR
       # that proposes it, so collect the head SHA of every PR under test.
       - name: Collect the PR head SHAs to exclude
         id: heads
@@ -181,9 +192,19 @@ jobs:
         env:
           PR_REF: refs/remotes/under-test
           BASE_REF: HEAD
+          # Worked out above, while the commit under test still had its history.
+          TOUCHED_LIST: touched.txt
           PR_HEAD_SHA: ${{ steps.heads.outputs.shas }}
           LABEL: ${{ steps.ctx.outputs.mode == 'queue' && 'this merge group' || 'this PR' }}
           OUT: status_regression.md
+          # The script adds every fork as a remote and shallow-fetches its
+          # branches itself, after it has settled the touched-file list
+          # (TOUCHED_LIST above) -- that fetch grafts the commit under test as
+          # parentless when the PR comes from one of those branches, so the
+          # order matters and belongs with the code that depends on it.
+          REIMPL_FETCH_FORKS: '1'
+          REIMPL_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           python -I tools/reimplementation-helper/todo/status_regression.py | tee regression.log

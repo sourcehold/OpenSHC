@@ -15,10 +15,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053A020
     BOOLEnum Units::CurrentUnitHasHealer()
     {
-        for (int i = 1; i < (int)DAT_UnitsState::instance.maxUnitCount; ++i) {
-            if (DAT_UnitsState::instance.units[i].logicalState != OpenSHC::Map::Units::ULS_INVISIBLE
-                && DAT_UnitsState::instance.units[i].owner == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                && DAT_UnitsState::instance.units[i].unitType == OpenSHC::Map::Units::UT_HEALER) {
+        int const currentPlayer = DAT_GameSynchronyState::instance.currentPlayerSlotID;
+        for (int unitID = 1; unitID < DAT_UnitsState::instance.maxUnitCount; ++unitID) {
+            if (DAT_UnitsState::instance.units[unitID].logicalState != OpenSHC::Map::Units::ULS_INVISIBLE
+                && DAT_UnitsState::instance.units[unitID].owner == currentPlayer
+                && DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_HEALER) {
                 return TRUE;
             }
         }

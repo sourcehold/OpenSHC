@@ -39,11 +39,11 @@ namespace Input {
         int previousScreenSpaceX; // 0x00000020 length: 4
         int previousScreenSpaceY; // 0x00000024 length: 4
         BOOLEnum draggingStopped; // 0x00000028 length: 4
-        undefined4 midClickStop; // 0x0000002C length: 4
-        undefined4 rightClickStop; // 0x00000030 length: 4
-        undefined4 leftClickStart; // 0x00000034 length: 4
-        undefined4 midClickStart; // 0x00000038 length: 4
-        undefined4 rightClickStart; // 0x0000003C length: 4
+        BOOLEnum midClickStop; // 0x0000002C length: 4
+        BOOLEnum rightClickStop; // 0x00000030 length: 4
+        BOOLEnum leftClickStart; // 0x00000034 length: 4
+        BOOLEnum midClickStart; // 0x00000038 length: 4
+        BOOLEnum rightClickStart; // 0x0000003C length: 4
         BOOLEnum leftClickState; // 0x00000040 length: 4
         BOOLEnum midClickState; // 0x00000044 length: 4
         BOOLEnum rightClickState; // 0x00000048 length: 4
@@ -54,10 +54,10 @@ namespace Input {
         int lastSetCursorType; // 0x0000005C length: 4
         RECT selectionBox; // 0x00000060 length: 16
         RECT previousSelectionBox; // 0x00000070 length: 16
-        undefined4 hitboxXStart; // 0x00000080 length: 4
-        undefined4 hitboxYStart; // 0x00000084 length: 4
-        undefined4 hitboxXEnd; // 0x00000088 length: 4
-        undefined4 hitboxYEnd; // 0x0000008C length: 4
+        int hitboxXStart; // 0x00000080 length: 4
+        int hitboxYStart; // 0x00000084 length: 4
+        int hitboxXEnd; // 0x00000088 length: 4
+        int hitboxYEnd; // 0x0000008C length: 4
         int selectionBoxMode; // 0x00000090 length: 4
         undefined4 selectionBoxState; // 0x00000094 length: 4
         int savedSelectionBoxState; // 0x00000098 length: 4

@@ -9,14 +9,14 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00469A70
-    int FontSizeClass::getWidthOfText(char* text, int length)
+    int FontSizeClass::getWidthOfText(char const* text, int length)
     {
         int _currentLineWidthUnk = 0;
         int _maxSingleLineWidth = -1;
 
-        int pendingFirstGlyphAdjustUnk = DAT_TextManagerObject::instance.field9_0x24;
-        if (DAT_TextManagerObject::instance.field9_0x24 <= DAT_TextManagerObject::instance.field10_0x28) {
-            pendingFirstGlyphAdjustUnk = DAT_TextManagerObject::instance.field10_0x28;
+        int pendingFirstGlyphAdjustUnk = DAT_TextManagerObject::instance.field_0x24;
+        if (DAT_TextManagerObject::instance.field_0x24 <= DAT_TextManagerObject::instance.field_0x28) {
+            pendingFirstGlyphAdjustUnk = DAT_TextManagerObject::instance.field_0x28;
         }
 
         int firstGlyphAdjustImageIdUnk = 0;

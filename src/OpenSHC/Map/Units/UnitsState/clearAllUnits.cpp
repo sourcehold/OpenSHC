@@ -15,10 +15,10 @@ namespace Map {
             this->unitCount = 0;
             this->unknownInitially0_01 = 0;
             this->totalUnitsInSelection = 0;
-            for (int i = 0; i < 9; i++) {
+            for (int i = 0; i < countof(this->unitCountOfSelection); ++i) {
                 this->unitCountOfSelection[i] = 0;
             }
-            for (int unitID = 0; unitID < 2500; ++unitID) {
+            for (int unitID = 0; unitID < countof(this->units); ++unitID) {
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                     sizeof(Unit), 0, &this->units[unitID]);
             }

@@ -3,7 +3,7 @@
 The match percentages in status/addresses-SHC-*.txt are taken for granted, as
 in status_rollup.py: nothing is re-measured here. For every id whose status
 line the PR changes, the PR's percentage is compared against the best already
-known anywhere -- the base branch plus every fork's reimpl/ branches -- and the
+known anywhere -- the base branch plus every branch of every fork -- and the
 ones that come out lower are reported, grouped by the cpp file the resolver in
 the base branch's headers points at.
 
@@ -26,10 +26,21 @@ Environment:
                    "what the PR changed" (default HEAD)
     PR_HEAD_SHA    if set, any remote branch at one of these commits (whitespace
                    or comma separated) is left out of the baseline, so a fork's
-                   own reimpl/ branch cannot be counted as prior art against the
+                   own branch cannot be counted as prior art against the
                    PR that proposes it. A merge group may hold several PRs, hence
                    the list.
-    REIMPL_FILTER  regex of remote-tracking branches to include (default '/reimpl/')
+    REIMPL_FILTER  regex narrowing the remote-tracking branches to include
+                   (default: all of them)
+    REIMPL_FETCH_FORKS  '1' to add every fork as a remote and shallow-fetch its
+                   branches first, so the baseline covers every fork
+                   without a separate fetch step (needs gh, authenticated). The
+                   fetch happens only after the touched-file list is settled,
+                   because it grafts the commit under test as parentless.
+    REIMPL_REPO    repository whose forks are enumerated, as owner/name (default:
+                   the origin remote, else sourcehold/OpenSHC)
+    TOUCHED_LIST   file of one changed path per line; when set it is used instead
+                   of asking git, so the list can be worked out before anything
+                   shallow is fetched into the repository
     OUT            markdown report path (default status_regression.md)
     FAIL_ON_REGRESSION  '1' to exit 2 when something regressed
 
@@ -39,7 +50,8 @@ Output: the markdown report, and a summary on stdout.
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from status_rollup import rows_at, header_cpp_map, reimpl_refs, best_per_id, run, parse_resolvers
+from status_rollup import (rows_at, header_cpp_map, reimpl_refs, best_per_id, run,
+                           parse_resolvers, fetch_fork_branches)
 
 # status files carry one decimal, so compare with a tolerance below that
 EPS = 0.05
@@ -55,9 +67,20 @@ def touched_files(base_ref, pr_ref):
     every one of those as something this change did.
 
     None means the question could not be answered -- no merge base, because one
-    of the refs was fetched shallow -- and the caller then falls back to
-    comparing the status files alone.
+    of the refs is shallow.
+
+    TOUCHED_LIST short-circuits all of it: a file of one path per line, worked
+    out earlier by the caller. CI needs that, because fetching the fork
+    branches shallow grafts the commit under test as parentless whenever the
+    pull request comes FROM one of those branches, which is the normal case --
+    the history has to be read before that happens.
     """
+    listed = os.environ.get('TOUCHED_LIST')
+    if listed:
+        with open(listed, encoding='utf-8') as f:
+            paths = set(l.strip() for l in f if l.strip())
+        return paths, '(from %s)' % listed
+
     rc, out = run(['git', 'merge-base', base_ref, pr_ref])
     mb = out.strip()
     if rc != 0 or not mb:
@@ -96,18 +119,14 @@ def main():
         return 0
     base_rows = rows_at(base_ref)
 
-    # The PR's own branch may also be one of the fetched fork reimpl/ branches.
-    exclude = set(os.environ.get('PR_HEAD_SHA', '').replace(',', ' ').split())
-    refs = reimpl_refs(exclude_shas=exclude)
-    best, at100, seen = best_per_id(refs)
-    print('baseline refs with a status file: %d' % len(seen))
-
-    cpp_of = header_cpp_map()
-
     # Which .cpp files does the change actually touch? A status line can differ
     # for reasons that are not this change's doing -- most often a branch that
     # has not been updated since main improved the same function -- so an entry
     # only counts when the change also edits the file behind it.
+    #
+    # This is answered BEFORE any fork branch is fetched: a shallow fetch grafts
+    # the commit under test as parentless whenever the PR comes from one of those
+    # branches, and the merge base is then unanswerable.
     touched, mb = touched_files(base_ref, pr_ref)
     if touched is None:
         # Not something to work around: without the file list this would compare
@@ -120,12 +139,23 @@ def main():
         )
         return 1
 
+    if os.environ.get('REIMPL_FETCH_FORKS') == '1':
+        fetch_fork_branches(os.environ.get('REIMPL_REPO'))
+
+    # The PR's own branch may also be one of the fetched fork branches.
+    exclude = set(os.environ.get('PR_HEAD_SHA', '').replace(',', ' ').split())
+    refs = reimpl_refs(exclude_shas=exclude)
+    best, at100, seen = best_per_id(refs)
+    print('baseline refs with a status file: %d' % len(seen))
+
+    cpp_of = header_cpp_map()
+
     # A resolver the change itself adds or moves is not in the base headers, so
     # re-read the .func.hpp files it touches at the PR's own ref.
     cpp_of = dict(cpp_of)
     cpp_of.update(resolvers_at(pr_ref, sorted(p for p in touched if p.endswith('.func.hpp'))))
     cpp_touched = set(p for p in touched if p.endswith('.cpp'))
-    print('merge base: %s' % mb[:12])
+    print('merge base: %s' % (mb if mb.startswith('(') else mb[:12]))
     print('files changed since the merge base: %d (%d .cpp)' % (len(touched), len(cpp_touched)))
 
     # Every entry behind a touched file, whatever its percentage says. What the
@@ -154,12 +184,12 @@ def main():
     if not worse:
         lines.append(
             'No regression: none of the %d status entries behind the files %s changes is below the best match '
-            "already known on `%s` or on any fork's `reimpl/` branch." % (len(changed), label, base_ref)
+            "already known on `%s` or on any fork's branches." % (len(changed), label, base_ref)
         )
     else:
         lines.append(
             '%d of the %d status entries behind the files %s changes are **below the best match already known** '
-            "on `%s` or on a fork's `reimpl/` branch:" % (len(worse), len(changed), label, base_ref)
+            "on `%s` or on a fork's branch:" % (len(worse), len(changed), label, base_ref)
         )
         lines.append('')
         lines.append('| file | id | here | best known | where | known remark |')
