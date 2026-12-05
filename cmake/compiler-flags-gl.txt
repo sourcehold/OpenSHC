@@ -448,6 +448,8 @@ src/OpenSHC/Map/Units/UpdateHunter.cpp
 src/OpenSHC/Map/Units/UpdateAppleFarmer.cpp
 src/OpenSHC/Map/Units/UpdateJester.cpp
 src/OpenSHC/Map/Units/UpdateSlave.cpp
+src/OpenSHC/UI/StatusMenus/RenderStatusMenu_Overview.cpp
+src/OpenSHC/UI/Helpers/SomeFearFactorComputation.cpp
 src/OpenSHC/Map/Units/UpdateHealer.cpp
 src/OpenSHC/Map/Units/UpdateSpearman.cpp
 src/OpenSHC/Map/Units/UpdateSlinger.cpp
