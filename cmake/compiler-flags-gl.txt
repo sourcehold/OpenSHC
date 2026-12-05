@@ -460,3 +460,5 @@ src/OpenSHC/Map/Units/UpdateTanner.cpp
 src/OpenSHC/Map/Units/UpdateQuarryWorker.cpp
 src/OpenSHC/Map/Units/UpdateBaker.cpp
 src/OpenSHC/Map/Units/UpdateBrewer.cpp
+src/OpenSHC/UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_TextInputRelatedUnk.cpp
+src/OpenSHC/Text/TextEditorState/helpToken.cpp
