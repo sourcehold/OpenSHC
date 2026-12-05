@@ -170,12 +170,15 @@ namespace Map {
                 DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance, owner,
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x,
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y, 0, 10);
-            if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY
-                && DAT_GameState::instance.mapAndTime.field3171_0x27a8 == 0
-                && DAT_GameState::instance.mapAndTime.field3172_0x27ac
+            if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
+                || DAT_GameState::instance.mapAndTime.field3171_0x27a8 != 0
+                || DAT_GameState::instance.mapAndTime.field3172_0x27ac
                         + DAT_GameState::instance.mapAndTime.field3170_0x27a4
-                    <= 2
-                && DAT_GameState::instance.playerDataArray[owner].totalEnemyUnitsCount <= 0) {
+                    > 2
+                || DAT_GameState::instance.playerDataArray[owner].totalEnemyUnitsCount > 0) {
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].cachedState
+                    = OpenSHC::Map::Units::States::US_STATE_12Unk;
+            } else {
                 if (random == 8) {
                     // walk with the lady
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].cachedState
@@ -199,10 +202,7 @@ namespace Map {
                         = OpenSHC::Map::Units::States::US_LOOK_AROUNDUnk;
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetID_OR_targetBuildingID
                         = (short)tower;
-                } else if (unit == 0) {
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].cachedState
-                        = OpenSHC::Map::Units::States::US_SIT_DOWNUnk;
-                } else {
+                } else if (unit != 0) {
                     // talk to a unit
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].cachedState
                         = OpenSHC::Map::Units::States::US_AIM_WEAPONUnk;
@@ -211,10 +211,10 @@ namespace Map {
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                         = DAT_UnitsState::instance.units[unit].uid;
+                } else {
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].cachedState
+                        = OpenSHC::Map::Units::States::US_SIT_DOWNUnk;
                 }
-            } else {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].cachedState
-                    = OpenSHC::Map::Units::States::US_STATE_12Unk;
             }
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].resourceToDeposit = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
@@ -889,30 +889,33 @@ namespace Map {
             int attacker = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[attacker] == -1) {
                 // AI players give up on walls that are too dangerous
-                int danger = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105
-                                 [DAT_TroopValueState::instance.attackInfo.playerInfo[attacker - 1]
-                                         .currentPlayerID_OR_attackedPlayerID_OR_one]
-                                 [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile];
-                int tolerance = DAT_TroopValueState::instance.attackInfo.playerInfo[attacker - 1].someMinimumDistance;
-                if (isWall == 0) {
-                    if (DAT_BuildingDefinedData::instance
-                                .IsGateOrTowerArray[DAT_BuildingsState::instance.buildings[building].buildingType]
-                            != FALSE
-                        && danger > tolerance + 10
-                        && MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::moveUnitToBehaviorTarget,
-                               DAT_TribesState::ptr)(DAT_CurrentUnitSlotID::instance,
-                               DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
-                                   .unknownDigMoatOrWallAttackFlag1015)
-                            == 0) {
-                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                            = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
+                if (isWall != 0) {
+                    if (DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105
+                                [DAT_TroopValueState::instance.attackInfo.playerInfo[attacker - 1]
+                                        .currentPlayerID_OR_attackedPlayerID_OR_one]
+                                [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile]
+                            > DAT_TroopValueState::instance.attackInfo.playerInfo[attacker - 1].someMinimumDistance + 15
+                        && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationNearTargetedBuilding,
+                               DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance, 1)
+                            != 0) {
                         return;
                     }
-                } else if (danger > tolerance + 15
-                    && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationNearTargetedBuilding,
-                           DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance, 1)
-                        != 0) {
+                } else if (DAT_BuildingDefinedData::instance
+                               .IsGateOrTowerArray[DAT_BuildingsState::instance.buildings[building].buildingType]
+                        != FALSE
+                    && DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105
+                            [DAT_TroopValueState::instance.attackInfo.playerInfo[attacker - 1]
+                                    .currentPlayerID_OR_attackedPlayerID_OR_one]
+                            [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile]
+                        > DAT_TroopValueState::instance.attackInfo.playerInfo[attacker - 1].someMinimumDistance + 10
+                    && MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::moveUnitToBehaviorTarget,
+                           DAT_TribesState::ptr)(DAT_CurrentUnitSlotID::instance,
+                           DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
+                               .unknownDigMoatOrWallAttackFlag1015)
+                        == 0) {
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
+                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
                     return;
                 }
             }
