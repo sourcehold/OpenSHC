@@ -6233,7 +6233,7 @@ SHC_3BB0A8C1_0x00420A30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00420BF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00420D20 | 87.0% | outpost case kept inline
+SHC_3BB0A8C1_0x00420D20 | 93.0% | outpost case kept inline (the original outlines it after the return); the rest is jump displacements
 
 SHC_3BB0A8C1_0x004217B0 | 0.0% | Pending
 
@@ -6509,7 +6509,7 @@ SHC_3BB0A8C1_0x00421A40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00421BE0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00421D70 | 90.6% | register allocation differs
+SHC_3BB0A8C1_0x00421D70 | 90.6% | building branch: the original re-reads the type through its kept address for the siege call, we spill the value
 
 SHC_3BB0A8C1_0x00422230 | 100.0% | Reimplemented
 
