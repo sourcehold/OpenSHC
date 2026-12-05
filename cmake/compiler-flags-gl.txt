@@ -450,6 +450,10 @@ src/OpenSHC/Map/Units/UpdateJester.cpp
 src/OpenSHC/Map/Units/UpdateSlave.cpp
 src/OpenSHC/Map/Units/UpdateHealer.cpp
 src/OpenSHC/Map/Units/UpdateSpearman.cpp
+src/OpenSHC/Rendering/ProcessCreditsScriptCommands.cpp
+src/OpenSHC/UI/Credits/InsertElementIntoAnArrayAt_ec0348.cpp
+src/OpenSHC/UI/Credits/InsertElementIntoArrayAt_ec0348_3.cpp
+src/OpenSHC/UI/Credits/InsertElementIntoArrayAt_ec0348_2.cpp
 src/OpenSHC/Map/Units/UpdateSlinger.cpp
 src/OpenSHC/Map/Units/UpdateWoodcutter.cpp
 src/OpenSHC/Map/Units/UpdateFletcher.cpp
