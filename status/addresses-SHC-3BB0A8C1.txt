@@ -46387,15 +46387,15 @@ SHC_3BB0A8C1_0x00521210 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00521240 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00521280 | 0.0% | Pending
+SHC_3BB0A8C1_0x00521280 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00521500 | 0.0% | Pending
+SHC_3BB0A8C1_0x00521500 | 96.3% | Reimplemented; the original sign-extends the unit's tribe ID as it loads it, ours copies the short and extends it at the index (round-3 search: 24 generated forms plus 51 permutations, best quick_diff 0.9908)
 
 SHC_3BB0A8C1_0x00521690 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00521720 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005217E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005217E0 | 92.4% | Knight count is copied through eax; the original loads it straight into edi
 
 SHC_3BB0A8C1_0x00521A48 | 0.0% | Pending
 
@@ -46505,7 +46505,7 @@ SHC_3BB0A8C1_0x00521A8E | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00521A8F | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00521A90 | 0.0% | Pending
+SHC_3BB0A8C1_0x00521A90 | 94.4% | unitID load hoisted above the range chain; knight count is copied through eax
 
 SHC_3BB0A8C1_0x00521E50 | 0.0% | Pending
 
@@ -46633,9 +46633,9 @@ SHC_3BB0A8C1_0x00521EA5 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00521EA6 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00521EB0 | 82.4% | pop esi scheduling
+SHC_3BB0A8C1_0x00521EB0 | 94.1% | Reimplemented, asm differs
 
-SHC_3BB0A8C1_0x00521EF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00521EF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522030 | 0.0% | Pending
 
@@ -46763,7 +46763,7 @@ SHC_3BB0A8C1_0x00522082 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00522083 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00522090 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522090 | 98.0% | param load hoisted, asm differs
 
 SHC_3BB0A8C1_0x00522110 | 100.0% | Reimplemented
 
@@ -46781,9 +46781,9 @@ SHC_3BB0A8C1_0x005222B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00522360 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522390 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522390 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522410 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522410 | 64.1% | the original keeps zero in ecx and saves only esi/edi; ours keeps zero in edi and needs ebx
 
 SHC_3BB0A8C1_0x005224E0 | 100.0% | Reimplemented
 
@@ -46791,15 +46791,15 @@ SHC_3BB0A8C1_0x00522520 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522550 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522590 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522590 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522630 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522630 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522720 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522720 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005227E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005227E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522890 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522890 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522950 | 100.0% | Reimplemented
 
@@ -46815,11 +46815,11 @@ SHC_3BB0A8C1_0x00522C20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522C50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522CA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522DD0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522EF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00522EF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522F70 | 100.0% | Reimplemented
 
@@ -46861,7 +46861,7 @@ SHC_3BB0A8C1_0x005237F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00523920 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00523A30 | 0.0% | Pending
+SHC_3BB0A8C1_0x00523A30 | 82.5% | Constant 1 in edi with the unit index on the stack
 
 SHC_3BB0A8C1_0x00523B00 | 0.0% | Pending
 
@@ -46871,7 +46871,7 @@ SHC_3BB0A8C1_0x00523E30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00523EB0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00523EF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00523EF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00523F70 | 100.0% | Reimplemented
 
@@ -46891,11 +46891,11 @@ SHC_3BB0A8C1_0x005242B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524340 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005244D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005244D0 | 71.3% | Register allocation: the merged arm tail lands after 0x3f7, not after 0x3f2 (round-4 search: 71 variants, best quick_diff 0.8400)
 
 SHC_3BB0A8C1_0x00524890 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524930 | 0.0% | Pending
+SHC_3BB0A8C1_0x00524930 | 58.7% | the original shares the argument pushes of the two non-horse path calls and keeps the sort index in ecx; ours pushes per call
 
 SHC_3BB0A8C1_0x005249C0 | 0.0% | Pending
 
@@ -46903,17 +46903,17 @@ SHC_3BB0A8C1_0x00524A10 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00524A30 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00524B30 | 0.0% | Pending
+SHC_3BB0A8C1_0x00524B30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524BF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524CA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00524CA0 | 66.1% | the original keeps the unit index in a stack slot and tribeID in ebp, and inlines the FALSE epilogue after the first guard
 
 SHC_3BB0A8C1_0x00524D80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00524E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524EF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00524EF0 | 72.6% | Register allocation: the bubble-sort counter takes ebx; the original keeps it in the tribeID parameter slot
 
 SHC_3BB0A8C1_0x00525060 | 0.0% | Pending
 
@@ -46945,13 +46945,13 @@ SHC_3BB0A8C1_0x00525870 | 97.1% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00525970 | 97.1% | Reimplemented, asm differs
 
-SHC_3BB0A8C1_0x00525A70 | 0.0% | Pending
+SHC_3BB0A8C1_0x00525A70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00525B70 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00525BA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00525BA0 | 96.1% | Scratch-register order in the spawn and herd-tail calls
 
-SHC_3BB0A8C1_0x00525F20 | 0.0% | Pending
+SHC_3BB0A8C1_0x00525F20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005260B0 | 100.0% | Reimplemented
 
@@ -46961,19 +46961,19 @@ SHC_3BB0A8C1_0x005262A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00526370 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005263A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005263A0 | 52.6% | Stack slot and register assignment differ (this is kept in edi; the original spills it)
 
 SHC_3BB0A8C1_0x005266F0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00526D50 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00526F00 | 0.0% | Pending
+SHC_3BB0A8C1_0x00526F00 | 90.3% | Register allocation: this and index swap edi/ebp (reg_scores tie)
 
-SHC_3BB0A8C1_0x005270F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005270F0 | 58.6% | this held in a register where the original spills it and keeps the loop index in ebp
 
-SHC_3BB0A8C1_0x00527330 | 0.0% | Pending
+SHC_3BB0A8C1_0x00527330 | 78.8% | the original compares the 16-bit fields against the zero held in bx and keeps the repeated time test unfolded (round-4 search: 37 variants, best quick_diff 0.9259)
 
-SHC_3BB0A8C1_0x00527440 | 0.0% | Pending
+SHC_3BB0A8C1_0x00527440 | 61.5% | the original lays out the game-mode checks after the first call inline; ours moves them and loads the arguments in another order (round-5 search: 150 variants, best quick_diff 0.7299)
 
 SHC_3BB0A8C1_0x005275A0 | 0.0% | Pending
 
@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 0.0% | Pending
+SHC_3BB0A8C1_0x00527C80 | 60.8% | register allocation; caching the tribe base (Tribe& or a shifted pointer) costs about 5 points, see the notes in the source
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
@@ -48877,9 +48877,9 @@ SHC_3BB0A8C1_0x0052A638 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052A640 | 98.4% | Reimplemented, one instruction off: MSVC anchors the strength-reduced loop pointer on XYPair::x where the original anchors on ::y, so the loop sentinel immediate differs
 
-SHC_3BB0A8C1_0x0052A700 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052A700 | 98.6% | loop end is a relocation (&field_0xcc4[40].y) where the original has the absolute 0xb4df44
 
-SHC_3BB0A8C1_0x0052A7D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052A7D0 | 83.7% | Aggressive-stance scan: the slot address and the tribe offset are hoisted differently (round-4 search: 50 variants, best quick_diff 0.8795)
 
 SHC_3BB0A8C1_0x0052ACB4 | 0.0% | Pending
 
@@ -49141,15 +49141,15 @@ SHC_3BB0A8C1_0x0052AD41 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052AD42 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052AD50 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052AD50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052B110 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052B110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052B390 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052B390 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052B630 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052B630 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052B860 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052B860 | 91.2% | Reimplemented; the original keeps two identical markTribeAsAnimalTribe arms (tribe types 17 and 18) that MSVC merges here whether both go through MACRO_CALL_MEMBER or both are direct calls; only one direct plus one resolver call keeps them apart (quick_diff 1.0), which bypasses the resolver, so it is not used
 
 SHC_3BB0A8C1_0x0052B9A0 | 0.0% | Pending
 
