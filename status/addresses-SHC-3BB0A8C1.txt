@@ -61371,7 +61371,7 @@ SHC_3BB0A8C1_0x00549082 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00549083 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00549090 | 71.4% | The constant 1 takes ebp (callee-saved) as in UpdateFireEater, while the original keeps it in ecx and writes later uses as immediates
+SHC_3BB0A8C1_0x00549090 | 71.4% | 71.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; the constant 1 takes ebp (callee-saved) as in UpdateFireEater, while the original keeps it in ecx and writes later uses as immediates
 
 SHC_3BB0A8C1_0x00549620 | 0.0% | Pending
 
