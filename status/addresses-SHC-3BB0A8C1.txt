@@ -2351,7 +2351,7 @@ SHC_3BB0A8C1_0x00407130 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00407190 | 80.8% | entityType cached in ebp after the field re-read; rock-arm register naming
+SHC_3BB0A8C1_0x00407190 | 84.2% | register rotation in the height arms (the original keeps both plain HeightLayer stores, we tail-merge them); unit-loop entry jumps
 
 SHC_3BB0A8C1_0x00407570 | 0.0% | Pending
 

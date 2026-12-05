@@ -50,10 +50,9 @@ namespace Map {
             uint const y = this->entityArray[entityID].yPosition;
             uint const x = this->entityArray[entityID].xPosition;
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            short const entityType = this->entityArray[entityID].entityType;
             int result = 1;
             this->entityArray[entityID].tile = tile;
-            if (entityType == Map::Entities::ET_SEAGULLUnk) {
+            if (this->entityArray[entityID].entityType == Map::Entities::ET_SEAGULLUnk) {
                 if (x <= 399 && y <= 399 && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] != 0
                     && !(DAT_TileMapState::instance.LogicLayer[tile] & 0x30)
                     && this->entityArray[entityID].height > 0) {
@@ -76,7 +75,13 @@ namespace Map {
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::markEntityDestroyed, this)(entityID);
                 return 0;
             }
-            if ((uint)(entityType - 10) <= 5) {
+            switch (this->entityArray[entityID].entityType) {
+            case Map::Entities::ET_FLAG_1:
+            case Map::Entities::ET_FLAG_4:
+            case Map::Entities::ET_FLAG_2:
+            case Map::Entities::ET_FLAG_3:
+            case Map::Entities::ET_BRAZIER:
+            case Map::Entities::ET_HEADS_ON_SPIKES:
                 DAT_TileMapState::instance.MiscDisplayLayer[tile]
                     = DAT_TileMapState::instance.MiscDisplayLayer[tile] | 0x1000;
                 if (this->entityArray[entityID].entityType != Map::Entities::ET_BRAZIER
@@ -141,10 +146,13 @@ namespace Map {
             }
             {
                 int unit = DAT_TileMapState::instance.UnitLayer[tile];
-                if (entityType != Map::Entities::ET_ARROW_AND_DEFAULT || this->entityArray[entityID].rng_2 != 2) {
+                if (this->entityArray[entityID].entityType != Map::Entities::ET_ARROW_AND_DEFAULT
+                    || this->entityArray[entityID].rng_2 != 2) {
                     if (this->entityArray[entityID].entityType == Map::Entities::ET_COW_POISON_CLOUD
-                        || entityType == Map::Entities::ET_TREBUCHET || entityType == Map::Entities::ET_CATAPULT
-                        || entityType == Map::Entities::ET_MANGONEL || this->entityArray[entityID].velocityUnk > 80) {
+                        || this->entityArray[entityID].entityType == Map::Entities::ET_TREBUCHET
+                        || this->entityArray[entityID].entityType == Map::Entities::ET_CATAPULT
+                        || this->entityArray[entityID].entityType == Map::Entities::ET_MANGONEL
+                        || this->entityArray[entityID].velocityUnk > 80) {
                         for (; unit != 0; unit = DAT_UnitsState::instance.units[unit].nextUnitOnTheSameTile) {
                             if (this->entityArray[entityID].logicalState == 2
                                 && MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::processEntityDamageToUnit,
