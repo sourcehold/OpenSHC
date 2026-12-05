@@ -94535,6 +94535,8 @@ enum {
     // label: DAT_AttackWaveDurationPerAttacker
     // location:
     SHC_3BB0A8C1_0x00B4C754 = 0x00B4C754,
+    // type: /int[9]
+    SHC_3BB0A8C1_0x00B4D0F0 = 0x00B4D0F0,
     // type: /pointer
     SHC_3BB0A8C1_0x00B4D138 = 0x00B4D138,
     // label: DAT_UnitSelectionDefinedData
