@@ -189,7 +189,7 @@ namespace Map {
                     DAT_GameSynchronyState::instance.finalResults.finalBuildingsDestroyedWeighted[playerID]
                         += DAT_BuildingDefinedData::instance.BuildingDestroyedScoreWeight[destroyedType];
                     DAT_GameSynchronyState::instance.finalResults.finalBuidingsDestroyed[owner] += 1;
-                    DAT_GameState::instance.playerDataArray[owner].attackedByPlayerArrayUnk[playerID][1] += 1;
+                    DAT_GameState::instance.playerDataArray[owner].attackedByPlayer[playerID].buildingsDestroyed += 1;
                 }
                 switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
                 case OpenSHC::Map::Buildings::BT_OILSMELTER:
