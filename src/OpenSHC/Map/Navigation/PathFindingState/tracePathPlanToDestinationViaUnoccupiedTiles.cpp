@@ -1,7 +1,8 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -13,65 +14,43 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
-
-        /*
-             @return bool whether destination was reached   decompilerscript: committed: 2025-01-30 21:57:43.216000
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x0049A370
         BOOLEnum PathFindingState::tracePathPlanToDestinationViaUnoccupiedTiles(uint x, uint y, uint destX, uint destY)
         {
-            byte* _pPathPlan;
-            int _budget;
-            int _heading;
-            int _result;
-            uint _ppIndex;
-            Point8* _cardinal;
-            int* _dirMatrix;
-            uchar* _linkage;
-            uchar* _occupancy;
-            int _fireCount;
-            int _destTile;
-            uint _gen;
-            int _tile;
-            short* _walkLayer;
-            if (399 < x || 399 < y) {
+            bool const onMap = x <= MC_MAP_XY_LIMIT_MIN_1 && y <= MC_MAP_XY_LIMIT_MIN_1
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            if (!onMap) {
                 return FALSE;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == '\0') {
+            bool const targetOnMap = destX <= MC_MAP_XY_LIMIT_MIN_1 && destY <= MC_MAP_XY_LIMIT_MIN_1
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[destY * MC_MAP_XY_LIMIT + destX] != 0;
+            if (!targetOnMap) {
                 return FALSE;
             }
-            if (399 < destX || 399 < destY) {
-                return FALSE;
-            }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[destY * 400 + destX] == '\0') {
-                return FALSE;
-            }
-            this->searchGeneration = this->searchGeneration + 1;
-            if (32000 < this->searchGeneration) {
+            ++this->searchGeneration;
+            if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, &DAT_TileMapState::instance.WalkLayer[0]);
             }
-            _budget = 0;
-            _result = 0;
-            _heading = 0;
-            _gen = (ushort)this->searchGeneration;
-            _fireCount = DAT_EntityState::instance.fireCount;
-            _tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            _destTile = DAT_ViewportRenderState::instance.translationMatrix[destY].addXgetTile + destX;
-            _occupancy = DAT_TileMapState::instance.OccupancyLayer;
-            _walkLayer = DAT_TileMapState::instance.WalkLayer;
-            _linkage = DAT_TileMapState::instance.PathLinkageLayer;
-            _dirMatrix = &DAT_TileMapState::instance.directionTranslationMatrix[0][0];
-            _cardinal = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix;
-            _pPathPlan = this->searchQueue.ptrPathPlan;
-            _ppIndex = this->searchQueue.pathPlanIndex;
-            // The walk itself is handwritten assembly in the original (0x0049A481..0x0049A5BB), in
-            // the same hand as LinkageNeighbourAsm.hpp: x, y, the tile and the walk layer stay in
-            // ebx, ecx, edx and edi across iterations, everything else is reloaded from its slot
-            // before each use, the direction is stored as a constant and read back, and the
-            // three-way compare on y then x picks the direction and its linkage bit.
+            int _steps = 0;
+            BOOLEnum _reached = FALSE;
+            // named so on purpose: under another name the frame's slots move
+            int _heading = 0;
+            // the low 16 bits, which the walk stores into WalkLayer
+            uint const _generation = (ushort)this->searchGeneration;
+            int const _fireCount = DAT_EntityState::instance.fireCount;
+            int const _tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            int const _destTile = DAT_ViewportRenderState::instance.translationMatrix[destY].addXgetTile + destX;
+            // the walk reaches the layers through these: an asm operand cannot name a resolver global
+            uchar* const _occupancyLayer = DAT_TileMapState::instance.OccupancyLayer;
+            short* const _walkLayer = DAT_TileMapState::instance.WalkLayer;
+            uchar* const _linkageLayer = DAT_TileMapState::instance.PathLinkageLayer;
+            int* const _directionMatrix = &DAT_TileMapState::instance.directionTranslationMatrix[0][0];
+            Point8* const _cardinalOffsets = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix;
+            byte* const _pathPlan = this->searchQueue.ptrPathPlan;
+            int _pathPlanIndex = this->searchQueue.pathPlanIndex;
+            // handwritten assembly in the original: x, y, the tile and the walk layer live in ebx, ecx, edx and edi
             // clang-format off
             __asm {
                 mov edi, _walkLayer
@@ -79,10 +58,10 @@ namespace Map {
                 mov ecx, y
                 mov edx, _tile
             trace_loop:
-                add dword ptr _budget, 1
-                cmp dword ptr _budget, 400
+                add dword ptr _steps, 1
+                cmp dword ptr _steps, 400
                 jge trace_exit
-                mov ax, word ptr _gen
+                mov ax, word ptr _generation
                 mov word ptr [edi + edx*2], ax
                 mov eax, _destTile
                 cmp edx, eax
@@ -90,12 +69,12 @@ namespace Map {
                 mov eax, _fireCount
                 cmp eax, 0
                 je trace_links
-                mov esi, _occupancy
+                mov esi, _occupancyLayer
                 mov al, byte ptr [esi + edx]
                 cmp al, 0
                 jne trace_exit
             trace_links:
-                mov esi, _linkage
+                mov esi, _linkageLayer
                 mov al, byte ptr [esi + edx]
                 cmp ecx, destY
                 jg trace_y_greater
@@ -155,15 +134,15 @@ namespace Map {
                 shl eax, 3
                 add eax, _heading
                 shl eax, 2
-                mov esi, _dirMatrix
+                mov esi, _directionMatrix
                 add edx, dword ptr [esi + eax]
-                mov esi, _cardinal
+                mov esi, _cardinalOffsets
                 mov eax, _heading
-                add ebx, dword ptr [esi + eax*8]
-                add ecx, dword ptr [esi + eax*8 + 4]
-                mov eax, _ppIndex
-                mov esi, _pPathPlan
-                add dword ptr _ppIndex, 1
+                add ebx, dword ptr [esi + eax*8]Point8.int_.xOffset
+                add ecx, dword ptr [esi + eax*8]Point8.int_.yOffset
+                mov eax, _pathPlanIndex
+                mov esi, _pathPlan
+                add dword ptr _pathPlanIndex, 1
                 test eax, 1
                 je trace_even_slot
                 shr eax, 1
@@ -180,13 +159,14 @@ namespace Map {
                 mov byte ptr [esi], al
                 jmp trace_loop
             trace_found:
-                mov dword ptr _result, 1
+                mov dword ptr _reached, 1
             trace_exit:
             }
             // clang-format on
-            this->searchQueue.pathPlanIndex = _ppIndex;
-            return (BOOLEnum)_result;
+            this->searchQueue.pathPlanIndex = _pathPlanIndex;
+            return _reached;
         }
+
     }
 }
 }

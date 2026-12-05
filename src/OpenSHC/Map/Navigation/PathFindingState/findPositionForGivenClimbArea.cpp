@@ -15,15 +15,13 @@ namespace Map {
         void PathFindingState::findPositionForGivenClimbArea(int area, uint ySpace, uint y)
         {
             if (ySpace > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == '\0') {
+                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
                 return;
             }
             int _baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
             for (int _directionIndex = 0; _directionIndex < 8; _directionIndex++) {
-                // DirectionArray holds signed offsets and the original loads it with movsx,
-                // but the generated header declares it byte
-                int _direction = (char)DAT_ClimbLogicDefinedData::instance.DirectionArray[_directionIndex];
-                if ((short)DAT_TileMapState::instance
+                int _direction = DAT_ClimbLogicDefinedData::instance.DirectionArray[_directionIndex];
+                if (DAT_TileMapState::instance
                         .PathConnectionLayer[DAT_TileMapState::instance.directionTranslationMatrix[y][_direction]
                             + _baseTile]
                     == area) {

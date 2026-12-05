@@ -15,10 +15,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A5B00
         BOOLEnum PathFindingState::calculateCanReachUsingCachedAreaLogic(int tile1, int tile2)
         {
-            // the original sign-extends this layer (movsx word ptr), but the generated header
-            // declares it ushort, so the signed read has to be spelled out at every site
-            int const _area1 = (short)DAT_TileMapState::instance.PathConnectionLayer[tile1];
-            int _area2 = (short)DAT_TileMapState::instance.PathConnectionLayer[tile2];
+            int const _area1 = DAT_TileMapState::instance.PathConnectionLayer[tile1];
+            int _area2 = DAT_TileMapState::instance.PathConnectionLayer[tile2];
             if (_area1 == _area2) {
                 return TRUE;
             }
@@ -30,14 +28,14 @@ namespace Map {
             }
             if (this->field_0x90 == 0) {
                 this->field_0x90 = 1;
-                for (int _index = 0; _index < 10; ++_index) {
+                for (int _index = 0; _index < countof(this->searchQueue.acceptAreaPairArray1); ++_index) {
                     this->searchQueue.acceptAreaPairArray1[_index].area1 = -1;
                     this->searchQueue.acceptAreaPairArray1[_index].area2 = -1;
                     this->searchQueue.rejectionAreaPairArray[_index].area1 = -1;
                     this->searchQueue.rejectionAreaPairArray[_index].area2 = -1;
                 }
             } else {
-                for (int _index = 0; _index < 10; ++_index) {
+                for (int _index = 0; _index < countof(this->searchQueue.acceptAreaPairArray1); ++_index) {
                     AreaPairInt const& _pair = this->searchQueue.acceptAreaPairArray1[_index];
                     if (_pair.area1 != -1) {
                         if (_pair.area1 == _area1 && _pair.area2 == _area2) {
@@ -48,7 +46,7 @@ namespace Map {
                         }
                     }
                 }
-                for (int _index = 0; _index < 10; ++_index) {
+                for (int _index = 0; _index < countof(this->searchQueue.rejectionAreaPairArray); ++_index) {
                     AreaPairInt const& _pair = this->searchQueue.rejectionAreaPairArray[_index];
                     if (_pair.area1 != -1) {
                         if (_pair.area1 == _area1 && _pair.area2 == _area2) {
@@ -68,7 +66,7 @@ namespace Map {
                 = MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::pathFindingWithBuildingsIncluded,
                     this)(_x1, _y1, _x2, _y2, 100000, 0);
             if (_canReach) {
-                for (int _index = 0; _index < 10; ++_index) {
+                for (int _index = 0; _index < countof(this->searchQueue.acceptAreaPairArray1); ++_index) {
                     if (this->searchQueue.acceptAreaPairArray1[_index].area1 == -1) {
                         this->searchQueue.acceptAreaPairArray1[_index].area1 = _area1;
                         this->searchQueue.acceptAreaPairArray1[_index].area2 = _area2;
@@ -77,7 +75,7 @@ namespace Map {
                 }
                 return TRUE;
             }
-            for (int _index = 0; _index < 10; ++_index) {
+            for (int _index = 0; _index < countof(this->searchQueue.rejectionAreaPairArray); ++_index) {
                 if (this->searchQueue.rejectionAreaPairArray[_index].area1 == -1) {
                     this->searchQueue.rejectionAreaPairArray[_index].area1 = _area1;
                     this->searchQueue.rejectionAreaPairArray[_index].area2 = _area2;

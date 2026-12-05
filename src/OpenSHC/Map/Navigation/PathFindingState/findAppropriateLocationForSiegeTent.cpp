@@ -1,6 +1,9 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -13,193 +16,131 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        /*
-          WARNING: Enum "MappersEnum": Some values do not have unique names
-         */
-        /*
-         * Finds an appropriate location for placing a siege tent near a target position.    * Uses breadth-first search
-         * (BFS) to explore tiles radiating outward from the starting position.    *     * @param this -
-         * PathFindingState object pointer    * @param distance? - Maximum search distance (typically 100 or 200 tiles)
-         * * @param ySpace - Starting X coordinate (0-399)    * @param y - Starting Y coordinate (0-399)    * @param
-         * selectionID - ID for selected unit/object (unused in function body)    * @param requiredDistanceFromAIZone -
-         * Exact match required for AI zone tactical distance if   nonzero    * @param playerID - Current player's ID
-         * * @return Tile index of valid siege tent location, or 0 if none found      decompilerscript: committed:
-         * 2025-01-30 21:57:43.216000
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x0049F7D0
         dword PathFindingState::findAppropriateLocationForSiegeTent(
-            int distanceUnk, uint ySpace, uint y, undefined4 selectionID, uint requiredDistanceFromAIZone, int playerID)
+            int distanceUnk, uint x, uint y, undefined4 selectionID, uint requiredDistanceFromAIZone, int playerID)
         {
-            /*
-              === INITIAL VALIDATION ===   Check if coordinates are within map bounds (400x400) and if the tileUnk is
-              walkable
-             */
-            if (399 < ySpace || 399 < y
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + ySpace] == '\0') {
-                /*
-                  Invalid position - out of bounds or unwalkable
-                 */
-                return (dword)(0);
+            bool const onMap = x <= MC_MAP_XY_LIMIT_MIN_1 && y <= MC_MAP_XY_LIMIT_MIN_1
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            if (!onMap) {
+                return 0;
             }
-            /*
-              === PATHFINDING STATE INITIALIZATION ===   Increment calculation counter (for profiling/debugging)
-             */
-            this->calculations = this->calculations + 1;
-            /*
-              Increment the "active flag" value used to mark visited tiles this search   iteration
-             */
-            this->searchGeneration = this->searchGeneration + 1;
-            /*
-              If flag value exceeds 32000, reset to 1 and clear the entire WalkLayer   This prevents underflow and
-              avoids having to clear the layer every search
-             */
-            if (32000 < this->searchGeneration) {
+            ++this->calculations;
+            ++this->searchGeneration;
+            if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                 this->searchGeneration = 1;
-                /*
-                  Clear 160800 bytes 80400 short values
-                 */
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    160800, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, &DAT_TileMapState::instance.WalkLayer[0]);
             }
-            /*
-              === BFS QUEUE INITIALIZATION ===   Initialize BFS queue indices      Current tileUnk being processed
-             */
             this->searchQueue.readIndex = 0;
-            /*
-              Next free slot in queue
-             */
             this->searchQueue.writeIndex = 1;
-            /*
-              Starting distance
-             */
             this->searchQueue.currentDistance = 1;
-            /*
-              Add starting position to queue
-             */
-            this->searchQueue.yQueue[0] = (short)y;
-            /*
-              Convert 2D coordinates to 1D tileUnk index
-             */
-            this->searchQueue.tilesQueue[0]
-                = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
-            /*
-              Mark starting tileUnk with distance 1
-             */
-            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]] = 1;
-            /*
-              Mark as visited with current active flag value
-             */
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            /*
-              === MAIN BFS LOOP ===   Continue while there are tiles in the queue to process
-             */
-            if (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                do {
-                    int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                    if (_tile < 0 || _tile >= 80400) {
-                        return (dword)(0);
+            this->searchQueue.yQueue[0] = y;
+            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            // the distance read back from the field, as the original does: a plain 1 reads lower
+            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
+                = this->searchQueue.currentDistance;
+            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
+            // a while: the read index steps and wraps at the end of the body
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+                int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if (_tile < 0) {
+                    return 0;
+                }
+                if (_tile >= MC_MAP_TILES_COUNT) {
+                    return 0;
+                }
+                int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                if (MC_MAP_TILES_COUNT < this->searchQueue.currentDistance) {
+                    return 0;
+                }
+                if (this->searchQueue.currentDistance > distanceUnk) {
+                    return 0;
+                }
+                for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
+                    if ((DAT_TileMapState::instance.PathLinkageLayer[_tile]
+                            & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction])
+                        == 0) {
+                        continue;
                     }
-                    /*
-                      Y coordinate and distance from start of the current tileUnk
-                     */
-                    int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                    this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
-                    /*
-                      Safety check, then stop once the search radius is exceeded
-                     */
-                    if ((int)this->searchQueue.currentDistance > 80400) { // 0x49F8D5 signed jg
-                        return (dword)(0);
+                    int const _candidate
+                        = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
+                    if (DAT_TileMapState::instance.WalkLayer[_candidate] == this->searchGeneration) {
+                        continue;
                     }
-                    if ((int)this->searchQueue.currentDistance
-                        > distanceUnk) { // 0x49F8EA signed jg (diffemu 2026-10-16)
-                        return (dword)(0);
-                    }
-                    /*
-                      === EXPLORE 8 ADJACENT TILES ===
-                     */
-                    for (int _direction = 0; _direction < 8; _direction++) {
-                        if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction]
-                                & DAT_TileMapState::instance.PathLinkageLayer[_tile])
-                            == 0)
-                            continue;
-                        dword _offsetTile
-                            = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
-                        if (DAT_TileMapState::instance.WalkLayer[_offsetTile] == this->searchGeneration)
-                            continue;
-                        /*
-                          === AI Zone DISTANCE CHECK ===   If specified (i.e. not 0), then the strategic distance of
-                          the current tileUnk must be exactly that value
-                         */
-                        int _zoneOk = 1;
-                        if (requiredDistanceFromAIZone != 0 && *(byte*)(*(int*)(((int)&DAT_TroopValueState::instance.attackInfo + 0x301d0 /* old hackValuesArray: AttackInfoSubElement of player p at +0x301C0 + p*0x177BC */) + playerID * 0x177bc + -0x10) * 0x13a10 + 0x1ee2998 + _offsetTile) != requiredDistanceFromAIZone) {
-                            _zoneOk = 0;
+                    BOOLEnum _zoneDistanceMatches = TRUE;
+                    if (requiredDistanceFromAIZone != 0) {
+                        int const _plane = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
+                                               .currentPlayerID_OR_attackedPlayerID_OR_one;
+                        if (DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[_plane][_candidate]
+                            != requiredDistanceFromAIZone) {
+                            _zoneDistanceMatches = FALSE;
                         }
-                        /*
-                          === SIEGE TENT PLACEMENT VALIDATION ===   Only beyond distance 4, on a tileUnk without units
-                         */
-                        if ((int)this->searchQueue.currentDistance > 4
-                            && DAT_TileMapState::instance.UnitLayer[_offsetTile] == 0 && _zoneOk) {
-                            /*
-                              All 8 surrounding tiles must be free (no impassable terrain 0x4a7014b1 / 4, units or
-                              buildings) and the terrain flat (high spread < 12)
-                             */
-                            int _maxHeight = DAT_TileMapState::instance.HeightLayer[_offsetTile];
-                            int _minHeight = _maxHeight;
-                            int _row = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                           .int_.yOffset
-                                + _y;
-                            int _free = 0;
-                            for (int _around = 0; _around < 8; _around++) {
-                                int _neighbour = DAT_TileMapState::instance.directionTranslationMatrix[_row][_around]
-                                    + _offsetTile;
-                                if ((DAT_TileMapState::instance.LogicLayer[_neighbour] & 0x4a7014b1) != 0
-                                    || (DAT_TileMapState::instance.LogicLayer[_neighbour] & 4) != 0
-                                    || DAT_TileMapState::instance.UnitLayer[_neighbour] != 0
-                                    || DAT_TileMapState::instance.BuildingLayer[_neighbour] != 0)
-                                    break;
-                                int _height = DAT_TileMapState::instance.HeightLayer[_neighbour];
-                                if (_height > _maxHeight) {
-                                    _maxHeight = _height;
-                                } else if (_height < _minHeight) {
-                                    _minHeight = _height;
-                                }
-                                _free = _free + 1;
-                            }
-                            if (_free == 8 && _maxHeight - _minHeight < 12) {
-                                /*
-                                  FOUND VALID LOCATION!
-                                 */
-                                return _offsetTile;
-                            }
-                        }
-                        /*
-                          === ADD TILE TO BFS QUEUE ===
-                         */
-                        DAT_TileMapState::instance.CertainPathLayer[_offsetTile]
-                            = (short)this->searchQueue.currentDistance + 1;
-                        DAT_TileMapState::instance.WalkLayer[_offsetTile] = (short)this->searchGeneration;
-                        this->searchQueue.yQueue[this->searchQueue.writeIndex]
+                    }
+                    // a tent goes at least five steps out from the start
+                    if (this->searchQueue.currentDistance > 4 && DAT_TileMapState::instance.UnitLayer[_candidate] == 0
+                        && _zoneDistanceMatches) {
+                        int _maxHeight = DAT_TileMapState::instance.HeightLayer[_candidate];
+                        int _minHeight = _maxHeight;
+                        int const _candidateY
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                  .short_.yOffset
-                            + (short)_y;
-                        this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _offsetTile;
-                        this->searchQueue.writeIndex = this->searchQueue.writeIndex + 1;
-                        if ((int)this->searchQueue.writeIndex >= 80400) {
-                            this->searchQueue.writeIndex = 0;
+                                  .int_.yOffset
+                            + _y;
+                        int _freeNeighbours = 0;
+                        // a tent needs the eight tiles around it free, and their heights less than 12 apart
+                        for (int _aroundDirection = 0; _aroundDirection < Enums::PFC_DIRECTIONS; ++_aroundDirection) {
+                            int const _neighbour
+                                = DAT_TileMapState::instance.directionTranslationMatrix[_candidateY][_aroundDirection]
+                                + _candidate;
+                            uint const _neighbourLogic = DAT_TileMapState::instance.LogicLayer[_neighbour];
+                            if ((_neighbourLogic
+                                    & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
+                                        | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
+                                        | LogicHelpers::L_RIVER | LogicHelpers::L_FORD
+                                        | LogicHelpers::L_CRENEL_VARIATIONUnk | LogicHelpers::L_FARM_FIELD_HOP
+                                        | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT))
+                                != 0) {
+                                break;
+                            }
+                            if ((_neighbourLogic & LogicHelpers::L_PLAIN1_AND_FARM) != 0) {
+                                break;
+                            }
+                            if (DAT_TileMapState::instance.UnitLayer[_neighbour] != 0) {
+                                break;
+                            }
+                            if (DAT_TileMapState::instance.BuildingLayer[_neighbour] != 0) {
+                                break;
+                            }
+                            int const _height = DAT_TileMapState::instance.HeightLayer[_neighbour];
+                            if (_height > _maxHeight) {
+                                _maxHeight = _height;
+                            } else if (_height < _minHeight) {
+                                _minHeight = _height;
+                            }
+                            ++_freeNeighbours;
+                        }
+                        if (_freeNeighbours == Enums::PFC_DIRECTIONS && _maxHeight - _minHeight < 12) {
+                            return _candidate;
                         }
                     }
-                    /*
-                      === ADVANCE TO NEXT TILE IN QUEUE ===
-                     */
-                    this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                    if ((int)this->searchQueue.readIndex >= 80400) {
-                        this->searchQueue.readIndex = 0;
+                    DAT_TileMapState::instance.CertainPathLayer[_candidate] = this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState::instance.WalkLayer[_candidate] = this->searchGeneration;
+                    this->searchQueue.yQueue[this->searchQueue.writeIndex]
+                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
+                        + _y;
+                    this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _candidate;
+                    ++this->searchQueue.writeIndex;
+                    if (MC_MAP_TILES_COUNT <= this->searchQueue.writeIndex) {
+                        this->searchQueue.writeIndex = 0;
                     }
-                } while (this->searchQueue.readIndex != this->searchQueue.writeIndex);
-            } /*
-   No valid location found
-  */
-            return (dword)(0);
+                }
+                ++this->searchQueue.readIndex;
+                if (MC_MAP_TILES_COUNT <= this->searchQueue.readIndex) {
+                    this->searchQueue.readIndex = 0;
+                }
+            }
+            return 0;
         }
 
     }

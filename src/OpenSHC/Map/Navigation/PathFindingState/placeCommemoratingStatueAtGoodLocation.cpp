@@ -4,9 +4,9 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Commands/MappersEnum.hpp"
-#include "OpenSHC/Map/Location/Point8ShortXY.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -22,7 +22,6 @@ namespace Map {
     namespace Navigation {
 
         using OpenSHC::Commands::MappersEnum;
-        using OpenSHC::Map::Location::Point8ShortXY;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A21B0
@@ -30,17 +29,17 @@ namespace Map {
         {
             int _startX = DAT_GameState::instance.playerDataArray[playerID].someKeepRelatedX2;
             int _startY = DAT_GameState::instance.playerDataArray[playerID].someKeepRelatedY2;
-            if ((uint)_startX > MC_MAP_XY_LIMIT_MIN_1 || (uint)_startY > MC_MAP_XY_LIMIT_MIN_1
+            if (_startX < 0 || _startX > MC_MAP_XY_LIMIT_MIN_1 || _startY < 0 || _startY > MC_MAP_XY_LIMIT_MIN_1
                 || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[_startY * MC_MAP_XY_LIMIT + _startX]
-                    == '\0') {
+                    == 0) {
                 return;
             }
             this->calculations += 1;
             this->searchGeneration += 1;
-            if (32000 < this->searchGeneration) {
+            if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, (void*)(DAT_TileMapState::instance.WalkLayer));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, &DAT_TileMapState::instance.WalkLayer[0]);
             }
             this->searchQueue.currentDistance = 1;
             this->searchQueue.readIndex = 0;
@@ -83,7 +82,7 @@ namespace Map {
                     DAT_BuildingsState::instance.buildings[_tile].statueCommemoratingPlayerID = playerID;
                     return;
                 }
-                for (int _direction = 0; _direction < 8; ++_direction) {
+                for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
                     int _candidate = DAT_TileMapState::instance.directionTranslationMatrix[_startY][_direction] + _tile;
                     if (DAT_TileMapState::instance.WalkLayer[_candidate] != this->searchGeneration
                         && (DAT_TileMapState::instance.LogicLayer[_candidate]

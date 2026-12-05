@@ -2,9 +2,9 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
-#include "OpenSHC/Map/Location/Point8ShortXY.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -14,13 +14,12 @@
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
-        using OpenSHC::Map::Location::Point8ShortXY;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0049A6D0
         void PathFindingState::raiseLand2(uint ySpace, uint y, int maxDistance)
         {
             if (ySpace > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == '\0') {
+                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
                 return;
             }
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
@@ -46,10 +45,10 @@ namespace Map {
                 if (this->searchQueue.currentDistance > maxDistance)
                     break;
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::raiseLand, DAT_TileMapState::ptr)(tileUnk, _y, 4, 1);
-                for (int _direction = 0; _direction < 8; ++_direction) {
+                for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
                     int _candidate = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + tileUnk;
                     if (DAT_TileMapState::instance.CertainPathLayer[_candidate] <= 0
-                        && DAT_TileMapState::instance.PathConnectionLayer[_candidate] == _startArea
+                        && (ushort)DAT_TileMapState::instance.PathConnectionLayer[_candidate] == _startArea
                         && (DAT_TileMapState::instance.LogicLayer[_candidate]
                                & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
                             == 0) {
@@ -75,9 +74,9 @@ namespace Map {
                     this->searchQueue.readIndex = 0;
                 }
             }
-            DAT_TileMapState::instance.forceUpdateLogicalAndMiscDisplayLayers = 1;
-            DAT_TileMapState::instance.forceUpdateTextureTilemap = 1;
-            DAT_TileMapState::instance.forceUpdateGFXLayers = 1;
+            DAT_TileMapState::instance.forceUpdateLogicalAndMiscDisplayLayers = TRUE;
+            DAT_TileMapState::instance.forceUpdateTextureTilemap = TRUE;
+            DAT_TileMapState::instance.forceUpdateGFXLayers = TRUE;
         }
 
     }

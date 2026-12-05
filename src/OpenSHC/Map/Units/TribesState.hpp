@@ -145,7 +145,7 @@ namespace Map {
 
             void setUnitStance(int tribeID, UnitStanceEnum unitStance);
 
-            void addRallyPoint(int tribeID, short destinationX, short destinationY, int step);
+            void addRallyPoint(int tribeID, int destinationX, int destinationY, int step);
 
             void snapshotSelectionTribeAndComputeStance(int playerID);
 
@@ -298,7 +298,7 @@ namespace Map {
 
             void moveTribeToNearbyClearTile(int tribeID);
 
-            int moveTribeToIndexedNearbyTile(int param_1);
+            void moveTribeToIndexedNearbyTile(int tribeID);
 
             void updateTribeCombatStanceBehavior(int tribeID);
 

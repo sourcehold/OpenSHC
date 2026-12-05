@@ -49,8 +49,8 @@ namespace Map {
         int field_0x854[20]; // 0x00000854 length: 80
         int Tree_2_B[124]; // 0x000008A4 length: 496
         int Tree_2_A[120]; // 0x00000A94 length: 480
-        byte Tree_1_A[168]; // 0x00000C74 length: 168
-        byte Tree_1_B[720]; // 0x00000D1C length: 720
+        char Tree_1_A[168]; // 0x00000C74 length: 168
+        char Tree_1_B[720]; // 0x00000D1C length: 720
         XYPair TreeSpreadOffsets[8]; // 0x00000FEC length: 64
         int WindRelatedArray[40]; // 0x0000102C length: 160
 

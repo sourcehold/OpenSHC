@@ -20,9 +20,9 @@ namespace Map {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004995E0
-        BOOLEnum PathFindingState::updateSeparateAreaTileMap(int forceUpdate)
+        BOOLEnum PathFindingState::updateSeparateAreaTileMap(BOOLEnum forceUpdate)
         {
-            if (forceUpdate != 0) {
+            if (forceUpdate) {
                 this->toggleUpdateSeparateAreaTileMap = 1;
                 DAT_GameState::instance.mapAndTime.counterForUpdatingSeparateAreaTileMaps = 0;
             }
@@ -42,7 +42,7 @@ namespace Map {
               queue through these locals; see LinkageNeighbourAsm.hpp. The queue end lives in the forceUpdate
               parameter slot, as it does in the original.
              */
-            ushort* _areaLayer;
+            short* _areaLayer;
             int* _zoneSizes;
             short* _yQueue;
             int* _tilesQueue;
@@ -67,7 +67,7 @@ namespace Map {
                 sizeof(DAT_TileMapState::instance.PathConnectionLayer), 0,
                 (void*)(DAT_TileMapState::instance.PathConnectionLayer));
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                4000, '\0', (void*)(this->zoneSizesArray));
+                4000, 0, (void*)(this->zoneSizesArray));
             MACRO_CALL_MEMBER(
                 OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(1);
             int _row = 0;
@@ -84,7 +84,7 @@ namespace Map {
                   (cmp byte ptr [eax*2 + ..], 0), so an area ID that is a multiple of 256
                   reads as unassigned here. Kept as the original has it.
                  */
-                if ((char)DAT_TileMapState::instance.PathConnectionLayer[_first] != '\0'
+                if ((char)DAT_TileMapState::instance.PathConnectionLayer[_first] != 0
                     || (DAT_TileMapState::instance.LogicLayer[_first]
                            & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
                                | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
@@ -155,8 +155,8 @@ namespace Map {
                 }
             }
             this->totalZones = (short)_areaID;
-            for (int _zone = 1; _zone < 1000; _zone = _zone + 1) {
-                this->sum = this->sum + this->zoneSizesArray[_zone];
+            for (int _zone = 1; _zone < countof(this->zoneSizesArray); _zone = _zone + 1) {
+                this->sum += this->zoneSizesArray[_zone];
             }
             MACRO_CALL_MEMBER(
                 OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(0);

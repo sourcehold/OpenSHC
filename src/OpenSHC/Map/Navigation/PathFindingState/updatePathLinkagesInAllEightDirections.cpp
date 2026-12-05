@@ -1,6 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -20,14 +21,14 @@ namespace Map {
             MACRO_CALL_MEMBER(
                 OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageLayerBasedOnBuildingsUnk, this)(
                 y, tile);
-            for (int _direction = 0; _direction < 8; ++_direction) {
+            for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
                 int _nextTile = DAT_TileMapState::instance.directionTranslationMatrix[y][_direction] + tile;
                 int _nextY
                     = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + y;
                 BOOLEnum _tileIsKeepUnk = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageLayerBasedOnBuildingsUnk, this)(
                     _nextY, _nextTile);
-                if (_tileIsKeepUnk != FALSE) {
+                if (_tileIsKeepUnk) {
                     _someLinkageResult = TRUE;
                 }
             }

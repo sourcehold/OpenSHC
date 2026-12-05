@@ -1,9 +1,9 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Map/Location/Point8ShortXY.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -13,22 +13,21 @@
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
-        using OpenSHC::Map::Location::Point8ShortXY;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0049CB00
-        void PathFindingState::computeNextRallyPointDestination(int unitID, int xPos, int yPos)
+        void PathFindingState::computeNextRallyPointDestination(int unitID, uint xPos, uint yPos)
         {
             this->calculations += 1;
             this->ALG_ResultTile = 0;
             this->ALG_ResultY = 0;
             this->ALG_ResultX = 0;
-            if ((uint)xPos <= MC_MAP_XY_LIMIT_MIN_1 && (uint)yPos <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[yPos * MC_MAP_XY_LIMIT + xPos] != '\0') {
+            if (xPos <= MC_MAP_XY_LIMIT_MIN_1 && yPos <= MC_MAP_XY_LIMIT_MIN_1
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[yPos * MC_MAP_XY_LIMIT + xPos] != 0) {
                 this->searchGeneration += 1;
-                if (32000 < this->searchGeneration) {
+                if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                     this->searchGeneration = 1;
                     MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        sizeof(DAT_TileMapState::instance.WalkLayer), 0, (void*)(DAT_TileMapState::instance.WalkLayer));
+                        sizeof(DAT_TileMapState::instance.WalkLayer), 0, &DAT_TileMapState::instance.WalkLayer[0]);
                 }
                 this->searchQueue.readIndex = 0;
                 this->searchQueue.writeIndex = 1;
@@ -48,8 +47,7 @@ namespace Map {
                     int _cX = this->searchQueue.xQueue[this->searchQueue.readIndex];
                     int _cY = this->searchQueue.yQueue[this->searchQueue.readIndex];
                     int _unitID = DAT_TileMapState::instance.UnitLayer[_cTile];
-                    if (_unitID == unitID
-                        || (DAT_TileMapState::instance.OccupancyLayer[_cTile] == '\0' && _unitID == 0)) {
+                    if (_unitID == unitID || (DAT_TileMapState::instance.OccupancyLayer[_cTile] == 0 && _unitID == 0)) {
                         this->ALG_ResultTile = _cTile;
                         this->ALG_ResultY = _cY;
                         this->ALG_ResultX = _cX;
@@ -59,15 +57,9 @@ namespace Map {
                     if (MC_MAP_TILES_COUNT < this->searchQueue.currentDistance) {
                         return;
                     }
-                    for (int _direction = 0; _direction < 8; _direction = _direction + 2) {
+                    for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; _direction = _direction + 2) {
                         int _cTile2 = DAT_TileMapState::instance.directionTranslationMatrix[_cY][_direction] + _cTile;
                         uint _logic = DAT_TileMapState::instance.LogicLayer[_cTile2];
-                        /*
-                          177 == test against sea, rocky, and borders
-                         */
-                        /*
-                          268440576 == test against building tree keep
-                         */
                         if (DAT_TileMapState::instance.WalkLayer[_cTile2] != this->searchGeneration
                             && (_logic
                                    & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE

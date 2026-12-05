@@ -8,9 +8,13 @@
 
 #pragma once
 
+#include "OpenSHC/Map/Rocks/Enums/RockTypeShort.hpp"
+
 namespace OpenSHC {
 namespace Map {
     namespace Rocks {
+
+        using OpenSHC::Map::Rocks::Enums::RockTypeShort;
 
 #pragma pack(push, 1)
         // SIZE: 0x00000020
@@ -21,9 +25,9 @@ namespace Map {
             int uid; // 0x00000008 length: 4
             short one; // 0x0000000C length: 2
             short unknownGMID; // 0x0000000E length: 2
-            short type; // 0x00000010 length: 2
-            ushort x; // 0x00000012 length: 2
-            ushort y; // 0x00000014 length: 2
+            RockTypeShort type; // 0x00000010 length: 2
+            short x; // 0x00000012 length: 2
+            short y; // 0x00000014 length: 2
             short size; // 0x00000016 length: 2
             short orientation; // 0x00000018 length: 2
             undefined1 padding_0x1a[6]; // 0x0000001A length: 6

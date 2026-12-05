@@ -2,6 +2,8 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -15,87 +17,87 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        /*
-          WARNING: Enum "MappersEnum": Some values do not have unique names
-         */
-        /*
-          decompilerscript: committed: 2025-01-30 21:57:43.216000
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x0049F2D0
-        int PathFindingState::findSupportPointIndex(int max, uint ySpace, uint y, int tribeID)
+        int PathFindingState::findSupportPointIndex(int max, uint x, uint y, int tribeID)
         {
-            int iVar4;
-            int iVar5;
-            int tileUnk;
-            if (399 < ySpace || 399 < y
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + ySpace] == '\0') {
+            bool const onMap = x <= MC_MAP_XY_LIMIT_MIN_1 && y <= MC_MAP_XY_LIMIT_MIN_1
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            if (!onMap) {
                 return 0;
             }
-            this->calculations = this->calculations + 1;
-            this->searchGeneration = this->searchGeneration + 1;
-            if (32000 < this->searchGeneration) {
+            ++this->calculations;
+            ++this->searchGeneration;
+            if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, &DAT_TileMapState::instance.WalkLayer[0]);
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            this->searchQueue.yQueue[0] = (short)y;
-            this->searchQueue.xQueue[0] = (short)ySpace;
-            this->searchQueue.tilesQueue[0]
-                = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
+            this->searchQueue.yQueue[0] = y;
+            this->searchQueue.xQueue[0] = x;
+            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
-                = (short)this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+                = this->searchQueue.currentDistance;
+            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
+            // a while: the read index steps and wraps at the end of the body
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                iVar4 = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                if (iVar4 < 0 || 0x13a10 <= iVar4) {
-                    break;
+                int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if (_tile < 0) {
+                    return 0;
                 }
-                int sVar1 = (int)this->searchQueue.xQueue[this->searchQueue.readIndex];
-                int sVar2 = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[iVar4];
-                if (0x13a10 < (int)this->searchQueue.currentDistance) {
-                    break;
+                if (_tile >= MC_MAP_TILES_COUNT) {
+                    return 0;
                 }
-                if ((int)this->searchQueue.currentDistance > max) {
-                    break;
+                int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
+                int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                if (MC_MAP_TILES_COUNT < this->searchQueue.currentDistance) {
+                    return 0;
                 }
-                for (int iVar6 = 0; iVar6 < 8; iVar6 = iVar6 + 1) {
-                    if ((DAT_TileMapState::instance.PathLinkageLayer[iVar4]
-                            & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[iVar6])
-                            != 0
-                        && (tileUnk = DAT_TileMapState::instance.directionTranslationMatrix[sVar2][iVar6] + iVar4,
-                            DAT_TileMapState::instance.WalkLayer[tileUnk] != this->searchGeneration)) {
-                        if (4 < (int)this->searchQueue.currentDistance
-                            && (DAT_TileMapState::instance.AIInfoLayer[tileUnk] & 0x40) != 0
-                            && (iVar5
-                                = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::getSupportPointIndex,
-                                    DAT_TroopValueState::ptr)(tileUnk),
-                                iVar5 != 0)
-                            && iVar5 != DAT_TribesState::instance.tribes[tribeID].supportPointIndex
-                            && DAT_TroopValueState::instance.attackInfo.supportPointsArray[iVar5].tribeID == 0) {
-                            return iVar5;
-                        }
-                        DAT_TileMapState::instance.CertainPathLayer[tileUnk]
-                            = (short)this->searchQueue.currentDistance + 1;
-                        short sVar3
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[iVar6].short_.xOffset;
-                        DAT_TileMapState::instance.WalkLayer[tileUnk] = (short)this->searchGeneration;
-                        this->searchQueue.xQueue[this->searchQueue.writeIndex] = sVar3 + sVar1;
-                        this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[iVar6].short_.yOffset
-                            + sVar2;
-                        this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = tileUnk;
-                        this->searchQueue.writeIndex = this->searchQueue.writeIndex + 1;
-                        if (0x13a10 <= (int)this->searchQueue.writeIndex) {
-                            this->searchQueue.writeIndex = 0;
+                if (this->searchQueue.currentDistance > max) {
+                    return 0;
+                }
+                for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
+                    if ((DAT_TileMapState::instance.PathLinkageLayer[_tile]
+                            & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction])
+                        == 0) {
+                        continue;
+                    }
+                    int const _candidate
+                        = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
+                    if (DAT_TileMapState::instance.WalkLayer[_candidate] == this->searchGeneration) {
+                        continue;
+                    }
+                    if (this->searchQueue.currentDistance > 4
+                        && (DAT_TileMapState::instance.AIInfoLayer[_candidate] & 0x40) != 0) {
+                        int const _supportPoint
+                            = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TroopValueState_Func::getSupportPointIndex,
+                                DAT_TroopValueState::ptr)(_candidate);
+                        if (_supportPoint != 0
+                            && _supportPoint != DAT_TribesState::instance.tribes[tribeID].supportPointIndex
+                            && DAT_TroopValueState::instance.attackInfo.supportPointsArray[_supportPoint].tribeID
+                                == 0) {
+                            return _supportPoint;
                         }
                     }
+                    DAT_TileMapState::instance.CertainPathLayer[_candidate] = this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState::instance.WalkLayer[_candidate] = this->searchGeneration;
+                    this->searchQueue.xQueue[this->searchQueue.writeIndex]
+                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.xOffset
+                        + _x;
+                    this->searchQueue.yQueue[this->searchQueue.writeIndex]
+                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
+                        + _y;
+                    this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _candidate;
+                    ++this->searchQueue.writeIndex;
+                    if (MC_MAP_TILES_COUNT <= this->searchQueue.writeIndex) {
+                        this->searchQueue.writeIndex = 0;
+                    }
                 }
-                this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                if (0x13a10 <= (int)this->searchQueue.readIndex) {
+                ++this->searchQueue.readIndex;
+                if (MC_MAP_TILES_COUNT <= this->searchQueue.readIndex) {
                     this->searchQueue.readIndex = 0;
                 }
             }

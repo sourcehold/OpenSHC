@@ -3,6 +3,7 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -17,33 +18,27 @@ namespace Map {
     namespace Navigation {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A01D0
-        dword PathFindingState::findBestAttackTileByPathCost(uint param_1, uint param_2, int param_3, uint param_4)
+        int PathFindingState::findBestAttackTileByPathCost(uint x, uint y, int playerID, uint cost)
         {
-            /*
-              one slot holds two things, as in the original: the 1000 returned when the search
-              cannot start, and then each neighbour tile the search steps onto
-             */
             dword _candidate = 1000;
             int _bestScore = 1000;
             dword _bestTile = 0;
-            if (param_1 > MC_MAP_XY_LIMIT_MIN_1 || param_2 > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[param_2 * MC_MAP_XY_LIMIT + param_1]
-                    == '\0') {
+            if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
+                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
                 return _candidate;
             }
             this->calculations += 1;
             this->searchGeneration += 1;
-            if (32000 < this->searchGeneration) {
+            if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, (void*)(DAT_TileMapState::instance.WalkLayer));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, &DAT_TileMapState::instance.WalkLayer[0]);
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            this->searchQueue.yQueue[0] = param_2;
-            this->searchQueue.tilesQueue[0]
-                = DAT_ViewportRenderState::instance.translationMatrix[param_2].addXgetTile + param_1;
+            this->searchQueue.yQueue[0] = y;
+            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
                 = this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
@@ -60,19 +55,14 @@ namespace Map {
                 if (MC_MAP_TILES_COUNT < this->searchQueue.currentDistance) {
                     return _bestTile;
                 }
-                for (int _direction = 0; _direction < 8; ++_direction) {
+                for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
                     if ((DAT_TileMapState::instance.PathLinkageLayer[_queuedTile]
                             & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction])
                         != 0) {
                         _candidate
                             = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _queuedTile;
                         if (DAT_TileMapState::instance.WalkLayer[_candidate] != this->searchGeneration) {
-                            /*
-                              attackInfo + 0x301C0 + playerID * sizeof(AttackInfoSubElement) is
-                              playerInfo[playerID - 1], whose first field selects which of the nine
-                              pathfinding cost planes this search reads
-                             */
-                            int _plane = DAT_TroopValueState::instance.attackInfo.playerInfo[param_3 - 1]
+                            int _plane = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                              .currentPlayerID_OR_attackedPlayerID_OR_one;
                             uint _hackValue
                                 = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[_plane][_candidate];
@@ -81,7 +71,7 @@ namespace Map {
                             if (((_entity == 0)
                                     || (DAT_EntityState::instance.entityArray[_entity].entityType
                                         != OpenSHC::Map::Entities::ET_FIRE))
-                                && _hackValue == param_4) {
+                                && _hackValue == cost) {
                                 if ((10 < this->searchQueue.currentDistance) && (_bestTile != 0)) {
                                     return _bestTile;
                                 }
