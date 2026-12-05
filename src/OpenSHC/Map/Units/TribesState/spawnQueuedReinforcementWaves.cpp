@@ -344,8 +344,8 @@ namespace Map {
                                 dVar4 = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnUnitsIntoNewTribe, this)(
                                     _destinationIndexTracker, _tribeType, (int)(*piVar7), (int)(piVar7[1]), _playerID,
                                     (UnitType)((int)(_unitType)), ((UnitType)0), _unitType1Count, 0);
-                                this->tribes[dVar4].unknownAttackRelatedUpdateCounter = 0x32;
                                 bVar2 = TRUE;
+                                this->tribes[dVar4].unknownAttackRelatedUpdateCounter = 0x32;
                                 _destinationIndexTracker = _destinationIndexTracker + 1;
                             }
                             _playerID = _playerID + 1;
@@ -427,8 +427,8 @@ namespace Map {
                                 dVar4 = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnUnitsIntoNewTribe, this)(
                                     _destinationIndexTracker, _tribeType, (int)(*piVar7), (int)(piVar7[1]), iVar5,
                                     (UnitType)((int)(_unitType)), ((UnitType)0), _unitType1Count, 0);
-                                this->tribes[dVar4].unknownAttackRelatedUpdateCounter = 0x32;
                                 bVar2 = TRUE;
+                                this->tribes[dVar4].unknownAttackRelatedUpdateCounter = 0x32;
                                 _destinationIndexTracker = _destinationIndexTracker + 1;
                             }
                             iVar5 = iVar5 + 1;
@@ -555,16 +555,16 @@ namespace Map {
                                             (int)(piVar7[1]), local_4, (UnitType)((int)(_unitType)), ((UnitType)0),
                                             iVar5, 0);
                                         this->tribes[dVar4].unknownAttackRelatedUpdateCounter = 0x32;
-                                        bVar1 = true;
                                         _destinationIndexTracker = _destinationIndexTracker + 1;
+                                        bVar1 = true;
                                         break;
                                     }
                                     iVar3 = iVar3 + 1;
                                 } while (iVar3 < 0x14);
                             }
                             _unitType1Count = _unitType1Count + 0x14;
-                            local_4 = local_4 + 1;
                             piVar7 = piVar7 + 0xe7d;
+                            local_4 = local_4 + 1;
                         } while (local_4 < 9);
                         if (!bVar1) {
                             DAT_GameState::instance.mapAndTime.countUpTo201 = -1;
