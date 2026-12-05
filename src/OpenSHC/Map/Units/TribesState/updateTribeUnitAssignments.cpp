@@ -52,8 +52,8 @@ namespace Map {
                           block. The `<= 0` sense itself is right and stays - see above.
                          */
                         if (0 < _size) {
-                            int const _tribeSize = (int)_size;
                             int local_4 = 0;
+                            int const _tribeSize = (int)_size;
                             if (0 < _tribeSize) {
                                 do {
                                     _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe,
