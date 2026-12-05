@@ -6,6 +6,8 @@
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -18,27 +20,28 @@
 namespace OpenSHC {
 namespace Game {
 
-    using DE::SHCDE::eSFX;
-    using Map::Entities::EntityType;
+    using namespace Map::LogicHelpers;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00459A20
     void GameStateStructures::spawnPoisonCloudsAroundBuilding(int buildingID)
     {
-        // The decrement sits in each failure branch rather than in the loop header: that is what makes MSVC emit the
-        // original's read-modify-write on the stack slot.
         for (int attemptsLeft = 20; attemptsLeft > 0;) {
-            uint xPosition
+            uint const xPosition
                 = SEC_RNG::instance.currentNumber2 % 30 - 15 + DAT_BuildingsState::instance.buildings[buildingID].x;
-            uint yPosition = (SEC_RNG::instance.currentNumber2 >> 8) % 30 - 15
+            uint const yPosition = (SEC_RNG::instance.currentNumber2 >> 8) % 30 - 15
                 + DAT_BuildingsState::instance.buildings[buildingID].y;
             MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-            if (xPosition > 399 || yPosition > 399
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[yPosition * 400 + xPosition] == 0) {
+            if (xPosition > Map::MC_MAP_XY_LIMIT_MIN_1 || yPosition > Map::MC_MAP_XY_LIMIT_MIN_1
+                || DAT_ViewportRenderState::instance
+                        .DAT_BinaryTileMap400x400[yPosition * Map::MC_MAP_XY_LIMIT + xPosition]
+                    == 0) {
                 attemptsLeft--;
                 continue;
             }
             int const tile = DAT_ViewportRenderState::instance.translationMatrix[yPosition].addXgetTile + xPosition;
-            if ((DAT_TileMapState::instance.LogicLayer[tile] & 0x4a5014b1U) != 0) {
+            if (DAT_TileMapState::instance.LogicLayer[tile]
+                & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER | L_CRENEL_VARIATIONUnk
+                    | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT)) {
                 attemptsLeft--;
                 continue;
             }
@@ -55,5 +58,5 @@ namespace Game {
         }
     }
 
-}
-}
+} // namespace Game
+} // namespace OpenSHC
