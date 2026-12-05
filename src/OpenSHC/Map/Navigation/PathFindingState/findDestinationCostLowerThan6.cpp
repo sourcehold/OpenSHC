@@ -1,5 +1,6 @@
 #include "../PathFindingState.func.hpp"
 
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -18,8 +19,8 @@ namespace Map {
             this->searchQueue.readIndex = 0;
             if (this->searchQueue.writeIndex != 0) {
                 byte* _pCost = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[tile];
-                do {
-                    int _y = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
+                while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+                    int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                     int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                     int _x = _tile - DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile;
                     if (DAT_TileMapState::instance.WalkLayer[_tile] == this->searchGeneration
@@ -30,11 +31,11 @@ namespace Map {
                         this->ALG_ResultTile = _tile;
                         return TRUE;
                     }
-                    this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                    if (0x13a10 <= (int)this->searchQueue.readIndex) {
+                    this->searchQueue.readIndex++;
+                    if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
                         this->searchQueue.readIndex = 0;
                     }
-                } while (this->searchQueue.readIndex != this->searchQueue.writeIndex);
+                }
             }
             return FALSE;
         }

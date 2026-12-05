@@ -24659,7 +24659,7 @@ SHC_3BB0A8C1_0x0049C370 | 80.0% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x0049C4A0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049C5C0 | 88.2% | range check, alloc
+SHC_3BB0A8C1_0x0049C5C0 | 92.2% | Cost row pointer formed with add instead of lea; index operand order and loop-end compare order differ
 
 SHC_3BB0A8C1_0x0049C690 | 77.1% | loop collapsed, goto removed
 
