@@ -29,10 +29,10 @@ namespace Map {
         } else {
             partIndex = orientation / 2;
         }
-        ushort tileBuildingID = MACRO_CALL_MEMBER(
+        short tileBuildingID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, 15);
-        int buildingID = (short)tileBuildingID;
+        int buildingID = tileBuildingID;
         this->placedBuildingID = buildingID;
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
         do {
@@ -56,7 +56,7 @@ namespace Map {
         tileBuildingID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
             playerID, x, y, averageHeight, OpenSHC::Map::Buildings::BT_CAMPFIRE, 4, playerID, 15);
-        buildingID = (short)tileBuildingID;
+        buildingID = tileBuildingID;
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
         DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
         DAT_BuildingsState::instance.buildings[smelterID].quarryStockpileID = tileBuildingID;

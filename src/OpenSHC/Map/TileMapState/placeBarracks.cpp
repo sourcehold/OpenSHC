@@ -36,10 +36,10 @@ namespace Map {
         } else {
             partIndex = orientation / 2;
         }
-        ushort placedID = MACRO_CALL_MEMBER(
+        short placedID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, 15);
-        int buildingID = (short)placedID;
+        int buildingID = placedID;
         this->placedBuildingID = buildingID;
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
         do {
@@ -63,7 +63,7 @@ namespace Map {
         placedID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
             playerID, x, y, averageHeight, OpenSHC::Map::Buildings::BT_PARADEGROUND3, 5, playerID, 15);
-        buildingID = (short)placedID;
+        buildingID = placedID;
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
         DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
         int campIndex = 0;
@@ -92,7 +92,7 @@ namespace Map {
         placedID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
             playerID, x, y, averageHeight, OpenSHC::Map::Buildings::BT_PARADEGROUND4, 5, playerID, 15);
-        buildingID = (short)placedID;
+        buildingID = placedID;
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
         DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
         campIndex = 0;
@@ -121,7 +121,7 @@ namespace Map {
         placedID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
             playerID, x, y, averageHeight, OpenSHC::Map::Buildings::BT_PARADEGROUND2, 5, playerID, 15);
-        buildingID = (short)placedID;
+        buildingID = placedID;
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
         DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
         campIndex = 0;
