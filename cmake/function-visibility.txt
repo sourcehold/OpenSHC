@@ -456,3 +456,7 @@ OpenSHC::Map::Units::UpdateFireBallista
     OpenSHC::Map::Units::UnitsState::deselectUnit
 OpenSHC::Map::Units::UpdateHorseArcher
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::TribesState::computeTribePercentages
+    OpenSHC::Map::Units::TribesState::getSpecificUnitFromTribe
+    OpenSHC::Map::Units::TribesState::removeUnitFromTribe
+    OpenSHC::Map::Units::UnitsState::isComputerManagedNonPeasant
