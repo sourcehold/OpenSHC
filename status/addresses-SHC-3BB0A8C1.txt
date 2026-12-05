@@ -2449,7 +2449,7 @@ SHC_3BB0A8C1_0x004082A0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004083A0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004084A0 | 94.8% | x87 operand order in the atan argument; loop-top alignment pad from the function address
+SHC_3BB0A8C1_0x004084A0 | 99.1% | only the x87 pops in the speed == 0 branch differ (fstp st(1)/st(3) against our st(4)/st(0))
 
 SHC_3BB0A8C1_0x00408770 | 0.0% | Pending
 

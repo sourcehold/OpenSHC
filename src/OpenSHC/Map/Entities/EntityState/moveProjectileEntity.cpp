@@ -28,7 +28,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004084A0
         BOOLEnum EntityState::moveProjectileEntity(int entityID)
         {
-            double const speed = this->entityArray[entityID].speedUnk;
+            double speed = this->entityArray[entityID].speedUnk;
             double const vCos = this->entityArray[entityID].vCos;
             double const vSin = this->entityArray[entityID].vSin;
             int height = this->entityArray[entityID].height - this->entityArray[entityID].startingHeight;
@@ -45,9 +45,9 @@ namespace Map {
             int const targetHeight = (long)(rise + rise);
             double angle;
             if (speed != 0) {
-                double const before = speed - this->entityArray[entityID]._elapsedTimeOrGravityAccumulator;
-                angle = atan((rise - (vSin * before - before * before * 4.906)) / (distance - vCos * before) * 3.0)
-                    * 180.0 / 3.1415926535;
+                speed -= this->entityArray[entityID]._elapsedTimeOrGravityAccumulator;
+                angle = atan((rise - (vSin * speed - speed * speed * 4.906)) / (distance - vCos * speed) * 3.0) * 180.0
+                    / 3.1415926535;
             } else {
                 angle = this->entityArray[entityID].startingAngle;
             }
