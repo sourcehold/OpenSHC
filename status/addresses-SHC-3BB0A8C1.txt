@@ -25935,7 +25935,7 @@ SHC_3BB0A8C1_0x004AFDA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AFE10 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B0390 | 68.2% | Ported from gynt, asm differs
+SHC_3BB0A8C1_0x004B0390 | 68.2% | the original keeps aiIndex in ebx from entry and uses it as the zero register, ours spills aiIndex to a stack local (push ecx) and zeroes edi; halfWidth is sunk into each branch in the original. Scoping aiIndex per branch or inlining textWidth / 2 scores lower
 
 SHC_3BB0A8C1_0x004B07C0 | 100.0% | Reimplemented
 
@@ -36267,17 +36267,17 @@ SHC_3BB0A8C1_0x004DD100 | 96.3% | Stores after rep stosd use the zeroed eax
 
 SHC_3BB0A8C1_0x004DD300 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DD350 | 87.2% | temporary register rotation
+SHC_3BB0A8C1_0x004DD350 | 90.7% | the original loads ecx = TextManager in both arms of the hint-revealed branch, ours hoists it (shifts registers in the click arm); objectives offset is built as -0x1e - borderHeight + bottom in the original, ours folds it (4 bytes, shifts the tail)
 
 SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DE300 | 75.3% | volatile post-loop reads
+SHC_3BB0A8C1_0x004DE300 | 75.3% | register and slot allocation across the whole function (556 diff lines); not a single structural cause found
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DFB90 | 79.6% | Register and stack-slot allocation in the row loop
+SHC_3BB0A8C1_0x004DFB90 | 80.4% | stack-slot order in the row loop: the original frame has a 20-byte and an 8-byte block where we have the three hardcodedMapGroup ints, and one local fewer (slot_map.py)
 
 SHC_3BB0A8C1_0x004E0A50 | 0.0% | Pending
 
