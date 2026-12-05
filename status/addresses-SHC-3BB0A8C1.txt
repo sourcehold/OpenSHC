@@ -469,7 +469,7 @@ SHC_3BB0A8C1_0x00401EA0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00401FF0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00402180 | 0.0% | Pending
+SHC_3BB0A8C1_0x00402180 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00402260 | 0.0% | Pending
 
@@ -491,7 +491,7 @@ SHC_3BB0A8C1_0x00402730 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00402820 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00402900 | 0.0% | Pending
+SHC_3BB0A8C1_0x00402900 | 68.2% | original keeps 0 in edi, ours uses immediates
 
 SHC_3BB0A8C1_0x00402A0C | 0.0% | Pending
 
@@ -517,17 +517,17 @@ SHC_3BB0A8C1_0x00402BC8 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00402BCC | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00402BD0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00402BD0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402C50 | 0.0% | Pending
+SHC_3BB0A8C1_0x00402C50 | 79.2% | the original spills param_4 * 4 and heightDifference / 2 into their own parameter slots (fild/fimul from [ebp+0x14]/[ebp+0x18]), we use a temp
 
 SHC_3BB0A8C1_0x00402DA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402E20 | 0.0% | Pending
+SHC_3BB0A8C1_0x00402E20 | 57.8% | frame/register allocation: the original keeps clearance in ebp and adds 10 to height in its parameter slot, ours keeps height in ebp; slot order differs (slot_map: ours 19 slots, original 17). The separate set-up/stepping dispatch is right: inlining each stepping loop into its set-up branch drops to 32.6, because the original lays the loop bodies out in dispatch order 3, 0, 2, 1
 
 SHC_3BB0A8C1_0x00403200 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004036F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004036F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00403790 | 100.0% | Pending
 
@@ -543,9 +543,9 @@ SHC_3BB0A8C1_0x004039B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004039F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00403A20 | 0.0% | Pending
+SHC_3BB0A8C1_0x00403A20 | 100.0% | Reimplemented (counted: only float constant names and the CRT math helpers (_CIcos, _CIsin) differ)
 
-SHC_3BB0A8C1_0x00403FF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00403FF0 | 100.0% | Reimplemented (counted: only float constant names and the CRT math helpers (_CIcos, _CIsin) differ)
 
 SHC_3BB0A8C1_0x004044E4 | 0.0% | Pending
 
@@ -1183,7 +1183,7 @@ SHC_3BB0A8C1_0x00404A10 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00404A70 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00404AE0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00404AE0 | 98.4% | entityID and the constant 1 swap edi/ebp; field-store scheduling (targetX before targetY measured worse)
 
 SHC_3BB0A8C1_0x00404B70 | 0.0% | Pending
 
@@ -1623,7 +1623,7 @@ SHC_3BB0A8C1_0x00405125 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00405130 | 100.0% | Reimplemented (counted: only the constant 0x10300131 is shown as an address label in ours)
 
-SHC_3BB0A8C1_0x004052E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004052E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004054AC | 0.0% | Pending
 
@@ -1699,7 +1699,7 @@ SHC_3BB0A8C1_0x004054D5 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004054E0 | 100.0% | Pending
 
-SHC_3BB0A8C1_0x00405680 | 0.0% | Pending
+SHC_3BB0A8C1_0x00405680 | 85.3% | IgniteFireAtMiniTile argument scheduling picks different tail-merge points
 
 SHC_3BB0A8C1_0x00405B70 | 100.0% | Reimplemented
 
@@ -1707,7 +1707,7 @@ SHC_3BB0A8C1_0x00405C00 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00405CF0 | 100.0% | Pending
 
-SHC_3BB0A8C1_0x00405DA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00405DA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0040612C | 0.0% | Pending
 
@@ -2343,7 +2343,7 @@ SHC_3BB0A8C1_0x00406648 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00406650 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00406900 | 0.0% | Pending
+SHC_3BB0A8C1_0x00406900 | 97.4% | only the axisCase 3 tail differs: the original reads pathError before adding pathStepY to y and reuses it for the error update; a pathError local, operand order and a stepY local all score the same or lower
 
 SHC_3BB0A8C1_0x00406FD0 | 0.0% | Pending
 
@@ -2351,7 +2351,7 @@ SHC_3BB0A8C1_0x00407130 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00407190 | 0.0% | Pending
+SHC_3BB0A8C1_0x00407190 | 87.5% | unit-loop entry jumps (the original enters two unit loops through a jmp to the test); register rotation in the gate-house loop
 
 SHC_3BB0A8C1_0x00407570 | 0.0% | Pending
 
@@ -2441,7 +2441,7 @@ SHC_3BB0A8C1_0x004081D4 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004081D5 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004081E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004081E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00408250 | 100.0% | Reimplemented
 
@@ -2449,11 +2449,11 @@ SHC_3BB0A8C1_0x004082A0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004083A0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004084A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004084A0 | 99.1% | only the x87 pops in the speed == 0 branch differ (fstp st(1)/st(3) against our st(4)/st(0))
 
 SHC_3BB0A8C1_0x00408770 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004087C0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004087C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00408D90 | 0.0% | Pending
 
