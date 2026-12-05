@@ -117,7 +117,7 @@ namespace Map {
             (PackagedFileMagicNum)FilePackagerObj::instance.versionNumOfCurrentFileTypeUnk,
             (PackagedFileMagicNum)FilePackagerObj::instance.packagerMapVersionNumUnk);
         MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::upgradeBuildingsForMapVersion,
-            DAT_BuildingsState::ptr)((PackagedFileMagicNum)FilePackagerObj::instance.versionNumOfCurrentFileTypeUnk,
+            DAT_BuildingsState::ptr)(FilePackagerObj::instance.versionNumOfCurrentFileTypeUnk,
             (PackagedFileMagicNum)FilePackagerObj::instance.packagerMapVersionNumUnk);
         MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::upgradeTreesAndRocksForMapVersion,
             DAT_LandscapeState::ptr)((PackagedFileMagicNum)FilePackagerObj::instance.versionNumOfCurrentFileTypeUnk,
