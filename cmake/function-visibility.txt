@@ -466,3 +466,5 @@ OpenSHC::Map::Units::UpdateBrewer
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
     OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
     OpenSHC::Map::Units::UnitsState::commitUnitLocation
+OpenSHC::Map::Units::UpdateMonk
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
