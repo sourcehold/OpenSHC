@@ -23,15 +23,16 @@ namespace Map {
             if (DAT_UnitsState::instance.units[unitID].tunnelerFinishedDigging != 2) {
                 return;
             }
-            short speed = this->tribes[DAT_UnitsState::instance.units[targetUnitID].tribeID].minimumMovementSpeed;
-            int targetFactor = speed;
-            if (speed <= 1) {
+            short const targetSpeed
+                = this->tribes[DAT_UnitsState::instance.units[targetUnitID].tribeID].minimumMovementSpeed;
+            short const unitSpeed = this->tribes[DAT_UnitsState::instance.units[unitID].tribeID].minimumMovementSpeed;
+            int targetFactor = targetSpeed;
+            if (targetSpeed <= 1) {
                 targetFactor = 1;
             }
             targetFactor *= 4;
-            speed = this->tribes[DAT_UnitsState::instance.units[unitID].tribeID].minimumMovementSpeed;
-            int unitStep = speed;
-            if (speed <= 1) {
+            int unitStep = unitSpeed;
+            if (unitSpeed <= 1) {
                 unitStep = 1;
             }
             unitStep *= 4;
