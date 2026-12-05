@@ -672,7 +672,7 @@ namespace Rendering {
                     }
                     break;
                 case OpenSHC::Map::Buildings::BT_GRANARY:
-                    for (slot = 0; slot < 16; slot++) {
+                    for (slot = 0; slot <= 15; slot++) {
                         if (DAT_BuildingsState::instance.buildings[tileIndex].tileRefs[slot] == param_4) {
                             break;
                         }
@@ -960,7 +960,7 @@ namespace Rendering {
                     iVar10 = 0;
                     if (slot == iVar9) {
                         iVar10 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage1;
-                    } else if (slot == local_10) {
+                    } else if (local_10 == slot) {
                         iVar10 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage3;
                     } else if (slot == local_18) {
                         iVar10 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage9;
