@@ -15,7 +15,7 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00518930
         void TroopValueState::assignBehaviorTypeToNearbyTribes(
-            SomeTribeBehaviorType param_1, undefined4 param_2, short param_3, short param_4)
+            SomeTribeBehaviorType tribeBehaviorType, undefined4 param_2, int upperLimitBase, int upperLimitStep)
         {
             DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated = 0;
             for (int _index = 0; _index < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize; ++_index) {
@@ -29,14 +29,14 @@ namespace Map {
                         DAT_PathFindingState::ptr)(DAT_TribesState::instance.tribes[_tribeID].owner, _area,
                         DAT_TroopValueState::instance.attackInfo.someArea, 1)) {
                     DAT_TribesState::instance.tribes[_tribeID].someUpdateUpperLimit
-                        = ((short)_index + 1) * param_4 + param_3;
+                        = ((short)_index + 1) * upperLimitStep + upperLimitBase;
                     DAT_TribesState::instance.tribes[_tribeID].attackInfo_someCounter1
                         = (short)DAT_TroopValueState::instance.attackInfo.someCounter1;
                     DAT_TribesState::instance.tribes[_tribeID].someCounter1
                         = (short)DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated;
                     DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated
                         = DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated + 1;
-                    DAT_TribesState::instance.tribes[_tribeID].tribeBehaviorType = (undefined2)param_1;
+                    DAT_TribesState::instance.tribes[_tribeID].tribeBehaviorType = (undefined2)tribeBehaviorType;
                     if (DAT_TroopValueState::instance.attackInfo.unknownTribeCounterRelated >= 5) {
                         return;
                     }
