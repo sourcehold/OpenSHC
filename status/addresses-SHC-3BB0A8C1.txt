@@ -24365,7 +24365,7 @@ SHC_3BB0A8C1_0x004974D0 | 91.3% | Second range check: push order and return bloc
 
 SHC_3BB0A8C1_0x00497690 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00497740 | 84.3% | Style pass, asm differs
+SHC_3BB0A8C1_0x00497740 | 96.4% | early-return epilogue placement, one zero store
 
 SHC_3BB0A8C1_0x00497B80 | 86.7% | Style pass, asm differs
 
