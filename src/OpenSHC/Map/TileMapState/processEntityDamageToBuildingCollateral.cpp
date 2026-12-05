@@ -49,7 +49,6 @@ namespace Map {
 
     using OpenSHC::DE::SHCDE::eSFX;
     using OpenSHC::Game::GameMode;
-    using OpenSHC::Map::Buildings::BuildingLogicalState;
     using OpenSHC::Map::Entities::EntityType;
     using OpenSHC::Map::Units::States::UnitState;
 
@@ -118,7 +117,7 @@ namespace Map {
             }
 
             int buildingID = this->BuildingLayer[brushTile];
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == (BuildingLogicalState)0
+            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == OpenSHC::Map::Buildings::BLS_NONE
                 || DAT_BuildingsState::instance.buildings[buildingID].logicalState
                     == OpenSHC::Map::Buildings::BLS_REMOVE) {
                 continue;

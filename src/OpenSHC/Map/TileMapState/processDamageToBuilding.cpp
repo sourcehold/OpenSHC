@@ -51,7 +51,6 @@ namespace Map {
 
     using OpenSHC::DE::SHCDE::eSFX;
     using OpenSHC::Game::GameMode;
-    using OpenSHC::Map::Buildings::BuildingLogicalState;
     using OpenSHC::Map::Entities::EntityType;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_APPLE;
     using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_DAIRY;
@@ -76,7 +75,7 @@ namespace Map {
         uint logic = this->LogicLayer[tile];
         if ((logic & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0 || this->BuildingLayer[tile] != 0) {
             int buildingID = this->BuildingLayer[tile];
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == (BuildingLogicalState)0) {
+            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == OpenSHC::Map::Buildings::BLS_NONE) {
                 return TRUE;
             }
             if (DAT_BuildingsState::instance.buildings[buildingID].logicalState
