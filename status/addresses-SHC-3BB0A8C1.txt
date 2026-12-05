@@ -37217,7 +37217,7 @@ SHC_3BB0A8C1_0x004E8429 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E842A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004E8430 | 77.2% | reg alloc: mouseX/mouseY regs
+SHC_3BB0A8C1_0x004E8430 | 78.9% | round-3 search (140 permutations, best quick_diff 0.8107): the original spills windowY/windowX to the stack and keeps mouseY in ebp, and holds a zero in ecx across the minimap branch; register allocation
 
 SHC_3BB0A8C1_0x004E8BFC | 0.0% | Pending
 

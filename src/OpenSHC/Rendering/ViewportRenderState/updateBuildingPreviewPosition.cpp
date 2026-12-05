@@ -192,12 +192,9 @@ namespace Rendering {
 
         this->viewportState.field_0x4c = DAT_MapRenderDefinedData::instance.field_0x1024[quadrantY][quadrantX];
         this->viewportState.field_0x50 = DAT_MapRenderDefinedData::instance.field_0x1424[quadrantY][quadrantX];
-        this->viewportState.field_0x58
-            = DAT_UnitPropertiesDefinedData::instance
-                  .field_0x10f4c[this->viewportState.field_0x4c + this->viewportState.field_0x50 * 8][0];
-        this->viewportState.field_0x5c
-            = DAT_UnitPropertiesDefinedData::instance
-                  .field_0x10f4c[this->viewportState.field_0x4c + this->viewportState.field_0x50 * 8][1];
+        int const subTile = this->viewportState.field_0x4c + this->viewportState.field_0x50 * 8;
+        this->viewportState.field_0x58 = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[subTile][0];
+        this->viewportState.field_0x5c = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[subTile][1];
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::setupMouseTileXY2, this)();
 
         int lastBuildingID = -1;
@@ -289,8 +286,8 @@ namespace Rendering {
                         <= mouseYScreenSpace
                     || DAT_TileMapState::instance.disableElevationRendering != 0
                     || DAT_TileMapState::instance.flatViewToggleValue2 != 0) {
-                    this->viewportState.field_0x48 = DAT_TileMapState::instance.BuildingWasLayer[probeTile];
                     hoveredBuildingID = -1;
+                    this->viewportState.field_0x48 = DAT_TileMapState::instance.BuildingWasLayer[probeTile];
                 }
             } else if (probeBuildingID != this->viewportState.field_0x18 && probeBuildingID != hoveredBuildingID
                 && probeBuildingID != lastBuildingID) {
