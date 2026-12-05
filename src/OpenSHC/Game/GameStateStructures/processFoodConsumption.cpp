@@ -7,6 +7,8 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Game/Resources/FoodTypeEnum.hpp"
+#include "OpenSHC/Game/Resources/FoodTypeEnumInt.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -120,26 +122,30 @@ namespace Game {
                 PLAYER_FIELD(int, foodClock) = 0;
                 PLAYER_FIELD(int, foodTypesCurrentlyEaten) = PLAYER_FIELD(int, foodTypesInStock);
                 for (;;) {
-                    ++PLAYER_FIELD(int, foodTypeToBeEatenNext);
-                    if (PLAYER_FIELD(int, foodTypeToBeEatenNext) > 3) {
-                        PLAYER_FIELD(int, foodTypeToBeEatenNext) = 0;
+                    ++PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext);
+                    if (PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) > Resources::FTE_APPLE) {
+                        PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) = Resources::FTE_BREAD;
                     }
-                    if (PLAYER_FIELD(int, foodTypeToBeEatenNext) == 0 && PLAYER_FIELD(int, breadCount) > 0) {
+                    if (PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) == Resources::FTE_BREAD
+                        && PLAYER_FIELD(int, breadCount) > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_BREAD, 1, 0);
                         break;
                     }
-                    if (PLAYER_FIELD(int, foodTypeToBeEatenNext) == 1 && PLAYER_FIELD(int, cheeseCount) > 0) {
+                    if (PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) == Resources::FTE_CHEESE
+                        && PLAYER_FIELD(int, cheeseCount) > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_CHEESE, 1, 0);
                         break;
                     }
-                    if (PLAYER_FIELD(int, foodTypeToBeEatenNext) == 2 && PLAYER_FIELD(int, meatCount) > 0) {
+                    if (PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) == Resources::FTE_MEAT
+                        && PLAYER_FIELD(int, meatCount) > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_MEAT, 1, 0);
                         break;
                     }
-                    if (PLAYER_FIELD(int, foodTypeToBeEatenNext) == 3 && PLAYER_FIELD(int, appleCount) > 0) {
+                    if (PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) == Resources::FTE_APPLE
+                        && PLAYER_FIELD(int, appleCount) > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_APPLE, 1, 0);
                         break;
