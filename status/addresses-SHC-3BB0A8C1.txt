@@ -16275,7 +16275,7 @@ SHC_3BB0A8C1_0x004476AC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004476AD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004476B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004476B0 | 89.0% | the original emits two renderText2 calls for the needed branch (3 / needed+4); splitting the call in source swaps the employees/needed registers (84.6); epilogue placed mid-function in the original
 
 SHC_3BB0A8C1_0x004479F8 | 0.0% | Pending
 
@@ -18707,7 +18707,7 @@ SHC_3BB0A8C1_0x0045EF80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0045EF84 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0045EF90 | 0.0% | Pending
+SHC_3BB0A8C1_0x0045EF90 | 82.4% | y and right - 1 swap ebp and edi
 
 SHC_3BB0A8C1_0x0045F080 | 100.0% | Reimplemented
 
@@ -23935,7 +23935,7 @@ SHC_3BB0A8C1_0x004940A9 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004940AA | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004940B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004940B0 | 86.6% | Zero kept in a register
 
 SHC_3BB0A8C1_0x004941A0 | 0.0% | Pending
 
@@ -25897,7 +25897,7 @@ SHC_3BB0A8C1_0x004AEF5C | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004AEF60 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004AEF70 | 0.0% | Pending
+SHC_3BB0A8C1_0x004AEF70 | 97.2% | AI name index loads scheduled differently
 
 SHC_3BB0A8C1_0x004AF4C0 | 100.0% | Reimplemented
 
@@ -32105,9 +32105,9 @@ SHC_3BB0A8C1_0x004BFE12 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BFE13 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BFE20 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BFE20 | 84.0% | we tail-merge the 0x13 arm into the identical 0x25 tail, the original keeps its own call sequence; break/if forms and case order score lower
 
-SHC_3BB0A8C1_0x004BFFA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BFFA0 | 87.6% | the original pushes 0, 0, 0x12 before the branch and the colour as an immediate in each arm; ours keeps the colour in edx. Duplicating the call per arm, a ternary colour or month locals all score lower
 
 SHC_3BB0A8C1_0x004C0040 | 100.0% | Reimplemented, only the atol call target differs
 
@@ -33245,7 +33245,7 @@ SHC_3BB0A8C1_0x004C1760 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1764 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C1770 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C1770 | 95.9% | jmp displacement to the tail-called clearAnyOtherModalDialogs differs; HeightLayer read is symbolised on our side only; loop-top alignment pad
 
 SHC_3BB0A8C1_0x004C1A7B | 0.0% | Pending
 
@@ -38629,7 +38629,7 @@ SHC_3BB0A8C1_0x004F4180 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004F4270 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004F4290 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F4290 | 70.7% | slider half: the original keeps size in ebp and the min pointer in a stack slot, and lays out the drag path after the click path epilogue; moving the offset init or sharing the final clamp scores lower
 
 SHC_3BB0A8C1_0x004F49D0 | 100.0% | Reimplemented
 
