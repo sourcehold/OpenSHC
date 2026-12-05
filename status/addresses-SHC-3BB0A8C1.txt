@@ -36401,7 +36401,7 @@ SHC_3BB0A8C1_0x004E25A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E2600 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2630 | 53.5% | alloc: facing/imageID regs swapped
+SHC_3BB0A8C1_0x004E2630 | 53.5% | Register allocation differs: the ten compares give facingDirection the top benefit (25 against 6 and 5), so it takes ecx, while the original serves it last (esi); reading it after the imageID check orders the code like the original but scores lower
 
 SHC_3BB0A8C1_0x004E26D0 | 100.0% | Reimplemented
 
@@ -36887,7 +36887,7 @@ SHC_3BB0A8C1_0x004E5DD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E5E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E5ED0 | 85.7% | orientation tail duplicated
+SHC_3BB0A8C1_0x004E5ED0 | 85.7% | The original keeps isZoomedOutUnk in ecx across the loop's back edge (read after the call, reused at the loop head), so it does not copy the block after the orientation chain into each arm; a local copy spills instead
 
 SHC_3BB0A8C1_0x004E6308 | 0.0% | Pending
 
@@ -36981,7 +36981,7 @@ SHC_3BB0A8C1_0x004E6410 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E64D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E66F0 | 87.1% | cross-jumped arm suffixes diff
+SHC_3BB0A8C1_0x004E66F0 | 87.1% | Late tail merge pairs the arms differently: the original folds the someYOffset 100 arms of the zoomed-out chains together and the last 1600x900 arm into the 1600x1200 arm; all arms are still separate and identical at the final pass
 
 SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
