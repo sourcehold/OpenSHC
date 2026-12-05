@@ -63723,7 +63723,7 @@ SHC_3BB0A8C1_0x005606FC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x005606FD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00560700 | 69.9% | Register allocation and block layout differ
+SHC_3BB0A8C1_0x00560700 | 98.7% | Register choices only: the constants 1 and 0 of the walking state swap eax and ecx, and one dead lea after the moat countdown targets eax instead of esi
 
 SHC_3BB0A8C1_0x00561B3C | 0.0% | Pending
 
