@@ -16,281 +16,282 @@ namespace Map {
         int PathFindingState::calculateCanPlayerUnitsNavigateToAreaFromArea(
             int playerID, dword fromArea, dword toArea, int permitClimb)
         {
-            int iVar1;
-            dword dVar2;
-            dword dVar3;
-            dword dVar4;
-            dword adStack_960[200];
-            int aiStack_640[400];
-            if (fromArea != toArea) {
-                int iVar5 = 0;
-                if (toArea == 0) {
-                    return 0;
+            int _candidateCount;
+            int _readIndex;
+            int _reachedCount;
+            int _candidate;
+            int _climbIndex;
+            int _index;
+            dword _area;
+            int _other;
+            int _second;
+            dword _reachedAreas[200];
+            struct {
+                int climbIndex;
+                int visited;
+            } _candidates[200];
+            if (fromArea == toArea) {
+                return fromArea;
+            }
+            _reachedCount = 0;
+            if (toArea == 0) {
+                return 0;
+            }
+            if (fromArea == 0) {
+                return 0;
+            }
+            this->DAT_Test_likely++;
+            _candidateCount = 0;
+            _readIndex = 0;
+            for (_index = 1; _index < this->maxClimbDataCount; _index++) {
+                if (this->climbData[_index].canBeUsed != 1 || this->climbData[_index].isRecognizedByPathfinding == 0) {
+                    continue;
                 }
-                if (fromArea == 0) {
-                    return 0;
+                if (this->climbData[_index].type == 1) {
+                    if (permitClimb == 0) {
+                        continue;
+                    }
+                } else if (permitClimb == 2) {
+                    continue;
                 }
-                int iVar7 = 1;
-                this->DAT_Test_likely = this->DAT_Test_likely + 1;
-                int local_96c = 0;
-                int local_968 = 0;
-                for (iVar7 = 1; iVar7 < this->maxClimbDataCount; iVar7 = iVar7 + 1) {
-                    if (this->climbData[iVar7].canBeUsed == 1
-                        && this->climbData[iVar7].isRecognizedByPathfinding != 0) {
-                        if (this->climbData[iVar7].type == 1) {
-                            if (permitClimb == 0) {
+                if (playerID != 0
+                    && DAT_GameState::instance.mapAndTime.playerTeams[this->climbData[_index].owner]
+                        != DAT_GameState::instance.mapAndTime.playerTeams[playerID]
+                    && DAT_BuildingsState::instance.buildings[this->climbData[_index].buildingID].field_0x2c6 == 0) {
+                    continue;
+                }
+                _candidates[_candidateCount].visited = 0;
+                _candidates[_candidateCount].climbIndex = _index;
+                _candidateCount++;
+            }
+            // first without ladders
+            this->field_0xc0 = 0;
+            if (_candidateCount > 0) {
+                for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
+                    _climbIndex = _candidates[_candidate].climbIndex;
+                    if (this->climbData[_climbIndex].type == 1) {
+                        continue;
+                    }
+                    _other = this->climbData[_climbIndex].area;
+                    if (_other == toArea) {
+                        _other = this->climbData[_climbIndex].wallGroupAreaID;
+                        if (_other == fromArea) {
+                            return toArea;
+                        }
+                        _second = this->climbData[_climbIndex].buildingArea;
+                        if (_second == fromArea) {
+                            return toArea;
+                        }
+                        _reachedAreas[_reachedCount] = _other;
+                        _reachedCount++;
+                        _candidates[_candidate].visited = 1;
+                        if (_second > 0) {
+                            _reachedAreas[_reachedCount] = _second;
+                            _reachedCount++;
+                        }
+                    } else if (this->climbData[_climbIndex].wallGroupAreaID == toArea) {
+                        if (_other == fromArea) {
+                            return toArea;
+                        }
+                        _second = this->climbData[_climbIndex].buildingArea;
+                        if (_second == fromArea) {
+                            return toArea;
+                        }
+                        _reachedAreas[_reachedCount] = _other;
+                        _reachedCount++;
+                        _candidates[_candidate].visited = 1;
+                        if (_second > 0) {
+                            _reachedAreas[_reachedCount] = _second;
+                            _reachedCount++;
+                        }
+                    } else if (this->climbData[_climbIndex].buildingArea == toArea) {
+                        _second = this->climbData[_climbIndex].wallGroupAreaID;
+                        if (_other == fromArea) {
+                            return toArea;
+                        }
+                        if (_second == fromArea) {
+                            return toArea;
+                        }
+                        _reachedAreas[_reachedCount] = _other;
+                        _reachedCount++;
+                        _candidates[_candidate].visited = 1;
+                        _reachedAreas[_reachedCount] = _second;
+                        _reachedCount++;
+                    }
+                }
+                if (_reachedCount > 0) {
+                    do {
+                        _area = _reachedAreas[_readIndex];
+                        _readIndex++;
+                        for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
+                            if (_candidates[_candidate].visited == 1) {
                                 continue;
                             }
-                        } else if (permitClimb == 2) {
-                            continue;
-                        }
-                        if (playerID == 0
-                            || DAT_GameState::instance.mapAndTime.playerTeams[this->climbData[iVar7].owner]
-                                == DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-                            || DAT_BuildingsState::instance.buildings[this->climbData[iVar7].buildingID].field_0x2c6
-                                != 0) {
-                            aiStack_640[local_96c * 2 + 1] = 0;
-                            aiStack_640[local_96c * 2] = iVar7;
-                            local_96c = local_96c + 1;
-                        }
-                    }
-                }
-                int iVar6 = 0;
-                this->field_0xc0 = 0;
-                if (0 < local_96c) {
-                    do {
-                        iVar1 = aiStack_640[iVar6 * 2];
-                        if (this->climbData[iVar1].type != 1) {
-                            dVar2 = this->climbData[iVar1].area;
-                            if (dVar2 == toArea) {
-                                dVar2 = this->climbData[iVar1].wallGroupAreaID;
-                                if ((dVar2 == fromArea)
-                                    || (dVar3 = this->climbData[iVar1].buildingArea, dVar3 == fromArea)) {
-                                    return (int)(toArea);
+                            _climbIndex = _candidates[_candidate].climbIndex;
+                            if (this->climbData[_climbIndex].type == 1) {
+                                continue;
+                            }
+                            _other = this->climbData[_climbIndex].area;
+                            if (_other == _area) {
+                                _other = this->climbData[_climbIndex].wallGroupAreaID;
+                                if (_other == fromArea) {
+                                    return _area;
                                 }
-                                adStack_960[iVar5] = dVar2;
-                                iVar5 = iVar5 + 1;
-                                aiStack_640[iVar6 * 2 + 1] = 1;
-                                if (0 < (int)dVar3) {
-                                    adStack_960[iVar5] = dVar3;
-                                    iVar5 = iVar5 + 1;
+                                _second = this->climbData[_climbIndex].buildingArea;
+                                if (_second == fromArea) {
+                                    return _area;
                                 }
-                            } else {
-                                dVar3 = this->climbData[iVar1].wallGroupAreaID;
-                                if (dVar3 == toArea) {
-                                    if (dVar2 == fromArea) {
-                                        return (int)(toArea);
-                                    }
-                                    dVar3 = this->climbData[iVar1].buildingArea;
-                                    if (dVar3 == fromArea) {
-                                        return (int)(toArea);
-                                    }
-                                    adStack_960[iVar5] = dVar2;
-                                    aiStack_640[iVar6 * 2 + 1] = 1;
-                                    iVar5 = iVar5 + 1;
-                                    if (0 < (int)dVar3) {
-                                        adStack_960[iVar5] = dVar3;
-                                        iVar5 = iVar5 + 1;
-                                    }
-                                } else if (this->climbData[iVar1].buildingArea == toArea) {
-                                    if (dVar2 == fromArea) {
-                                        return (int)(toArea);
-                                    }
-                                    if (dVar3 == fromArea) {
-                                        return (int)(toArea);
-                                    }
-                                    adStack_960[iVar5] = dVar2;
-                                    iVar5 = iVar5 + 1;
-                                    adStack_960[iVar5] = dVar3;
-                                    iVar5 = iVar5 + 1;
-                                    aiStack_640[iVar6 * 2 + 1] = 1;
+                                _reachedAreas[_reachedCount] = _other;
+                                _reachedCount++;
+                                _candidates[_candidate].visited = 1;
+                                if (_second > 0) {
+                                    _reachedAreas[_reachedCount] = _second;
+                                    _reachedCount++;
                                 }
+                            } else if (this->climbData[_climbIndex].wallGroupAreaID == _area) {
+                                if (_other == fromArea) {
+                                    return _area;
+                                }
+                                _second = this->climbData[_climbIndex].buildingArea;
+                                if (_second == fromArea) {
+                                    return _area;
+                                }
+                                _reachedAreas[_reachedCount] = _other;
+                                _reachedCount++;
+                                _candidates[_candidate].visited = 1;
+                                if (_second > 0) {
+                                    _reachedAreas[_reachedCount] = _second;
+                                    _reachedCount++;
+                                }
+                            } else if (this->climbData[_climbIndex].buildingArea == _area) {
+                                _second = this->climbData[_climbIndex].wallGroupAreaID;
+                                if (_other == fromArea) {
+                                    return _area;
+                                }
+                                if (_second == fromArea) {
+                                    return _area;
+                                }
+                                _reachedAreas[_reachedCount] = _other;
+                                _reachedCount++;
+                                _candidates[_candidate].visited = 1;
+                                _reachedAreas[_reachedCount] = _second;
+                                _reachedCount++;
                             }
                         }
-                        iVar6 = iVar6 + 1;
-                    } while (iVar6 < local_96c);
-                    if (0 < iVar5) {
-                        do {
-                            dVar2 = adStack_960[local_968];
-                            local_968 = local_968 + 1;
-                            iVar6 = 0;
-                            do {
-                                if ((aiStack_640[iVar6 * 2 + 1] != 1)
-                                    && (iVar1 = aiStack_640[iVar6 * 2], this->climbData[iVar1].type != 1)) {
-                                    /*
-                                      not a ladder
-                                     */
-                                    dVar3 = this->climbData[iVar1].area;
-                                    if (dVar3 == dVar2) {
-                                        dVar3 = this->climbData[iVar1].wallGroupAreaID;
-                                        if (dVar3 == fromArea) {
-                                            return (int)(dVar2);
-                                        }
-                                        dVar4 = this->climbData[iVar1].buildingArea;
-                                        if (dVar4 == fromArea) {
-                                            return (int)(dVar2);
-                                        }
-                                        adStack_960[iVar5] = dVar3;
-                                        iVar5 = iVar5 + 1;
-                                        aiStack_640[iVar6 * 2 + 1] = 1;
-                                        if (0 < (int)dVar4) {
-                                            adStack_960[iVar5] = dVar4;
-                                            iVar5 = iVar5 + 1;
-                                        }
-                                    } else {
-                                        dVar4 = this->climbData[iVar1].wallGroupAreaID;
-                                        if (dVar4 == dVar2) {
-                                            if (dVar3 == fromArea) {
-                                                return (int)(dVar2);
-                                            }
-                                            dVar4 = this->climbData[iVar1].buildingArea;
-                                            if (dVar4 == fromArea) {
-                                                return (int)(dVar2);
-                                            }
-                                            adStack_960[iVar5] = dVar3;
-                                            aiStack_640[iVar6 * 2 + 1] = 1;
-                                            iVar5 = iVar5 + 1;
-                                            if (0 < (int)dVar4) {
-                                                adStack_960[iVar5] = dVar4;
-                                                iVar5 = iVar5 + 1;
-                                            }
-                                        } else if (this->climbData[iVar1].buildingArea == dVar2) {
-                                            if (dVar3 == fromArea) {
-                                                return (int)(dVar2);
-                                            }
-                                            if (dVar4 == fromArea) {
-                                                return (int)(dVar2);
-                                            }
-                                            adStack_960[iVar5] = dVar3;
-                                            iVar5 = iVar5 + 1;
-                                            aiStack_640[iVar6 * 2 + 1] = 1;
-                                            adStack_960[iVar5] = dVar4;
-                                            iVar5 = iVar5 + 1;
-                                        }
-                                    }
-                                }
-                                iVar6 = iVar6 + 1;
-                            } while (iVar6 < local_96c);
-                        } while (local_968 < iVar5);
-                    }
+                    } while (_readIndex < _reachedCount);
                 }
-                iVar6 = 0;
-                this->field_0xc0 = 1;
-                DAT_PathFindingState::instance.field_0x98 = 1;
-                if (0 < local_96c) {
-                    do {
-                        iVar1 = aiStack_640[iVar6 * 2];
-                        dVar2 = this->climbData[iVar1].area;
-                        aiStack_640[iVar6 * 2 + 1] = 0;
-                        if (dVar2 == toArea) {
-                            dVar2 = this->climbData[iVar1].wallGroupAreaID;
-                            if ((dVar2 == fromArea)
-                                || (dVar3 = this->climbData[iVar1].buildingArea, dVar3 == fromArea)) {
-                                return (int)(toArea);
-                            }
-                            adStack_960[iVar5] = dVar2;
-                            iVar5 = iVar5 + 1;
-                            aiStack_640[iVar6 * 2 + 1] = 1;
-                            if (0 < (int)dVar3) {
-                                adStack_960[iVar5] = dVar3;
-                                iVar5 = iVar5 + 1;
-                            }
-                        } else {
-                            dVar3 = this->climbData[iVar1].wallGroupAreaID;
-                            if (dVar3 == toArea) {
-                                if (dVar2 == fromArea) {
-                                    return (int)(toArea);
-                                }
-                                dVar3 = this->climbData[iVar1].buildingArea;
-                                if (dVar3 == fromArea) {
-                                    return (int)(toArea);
-                                }
-                                adStack_960[iVar5] = dVar2;
-                                aiStack_640[iVar6 * 2 + 1] = 1;
-                                iVar5 = iVar5 + 1;
-                                if (0 < (int)dVar3) {
-                                    adStack_960[iVar5] = dVar3;
-                                    iVar5 = iVar5 + 1;
-                                }
-                            } else if (this->climbData[iVar1].buildingArea == toArea) {
-                                if ((dVar2 == fromArea) || (dVar3 == fromArea)) {
-                                    return (int)(toArea);
-                                }
-                                adStack_960[iVar5] = dVar2;
-                                iVar5 = iVar5 + 1;
-                                adStack_960[iVar5] = dVar3;
-                                iVar5 = iVar5 + 1;
-                                aiStack_640[iVar6 * 2 + 1] = 1;
-                            }
-                        }
-                        iVar6 = iVar6 + 1;
-                    } while (iVar6 < local_96c);
-                }
-                while (local_968 < iVar5) {
-                    dVar2 = adStack_960[local_968];
-                    local_968 = local_968 + 1;
-                    iVar6 = 0;
-                    if (0 < local_96c) {
-                        do {
-                            if (aiStack_640[iVar6 * 2 + 1] != 1) {
-                                iVar1 = aiStack_640[iVar6 * 2];
-                                dVar3 = this->climbData[iVar1].area;
-                                if (dVar3 == dVar2) {
-                                    dVar3 = this->climbData[iVar1].wallGroupAreaID;
-                                    if (dVar3 == fromArea) {
-                                        return (int)(dVar2);
-                                    }
-                                    dVar4 = this->climbData[iVar1].buildingArea;
-                                    if (dVar4 == fromArea) {
-                                        return (int)(dVar2);
-                                    }
-                                    adStack_960[iVar5] = dVar3;
-                                    iVar5 = iVar5 + 1;
-                                    aiStack_640[iVar6 * 2 + 1] = 1;
-                                    if (0 < (int)dVar4) {
-                                        adStack_960[iVar5] = dVar4;
-                                        iVar5 = iVar5 + 1;
-                                    }
-                                } else {
-                                    dVar4 = this->climbData[iVar1].wallGroupAreaID;
-                                    if (dVar4 == dVar2) {
-                                        if (dVar3 == fromArea) {
-                                            return (int)(dVar2);
-                                        }
-                                        dVar4 = this->climbData[iVar1].buildingArea;
-                                        if (dVar4 == fromArea) {
-                                            return (int)(dVar2);
-                                        }
-                                        adStack_960[iVar5] = dVar3;
-                                        aiStack_640[iVar6 * 2 + 1] = 1;
-                                        iVar5 = iVar5 + 1;
-                                        if (0 < (int)dVar4) {
-                                            adStack_960[iVar5] = dVar4;
-                                            iVar5 = iVar5 + 1;
-                                        }
-                                    } else if (this->climbData[iVar1].buildingArea == dVar2) {
-                                        if (dVar3 == fromArea) {
-                                            return (int)(dVar2);
-                                        }
-                                        if (dVar4 == fromArea) {
-                                            return (int)(dVar2);
-                                        }
-                                        adStack_960[iVar5] = dVar3;
-                                        iVar5 = iVar5 + 1;
-                                        aiStack_640[iVar6 * 2 + 1] = 1;
-                                        adStack_960[iVar5] = dVar4;
-                                        iVar5 = iVar5 + 1;
-                                    }
-                                }
-                            }
-                            iVar6 = iVar6 + 1;
-                        } while (iVar6 < local_96c);
-                    }
-                }
-                DAT_PathFindingState::instance.field_0x98 = 0;
-                fromArea = 0;
             }
-            return (int)(fromArea);
+            // then with them
+            this->field_0xc0 = 1;
+            DAT_PathFindingState::instance.field_0x98 = 1;
+            for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
+                _climbIndex = _candidates[_candidate].climbIndex;
+                _other = this->climbData[_climbIndex].area;
+                _candidates[_candidate].visited = 0;
+                if (_other == toArea) {
+                    _other = this->climbData[_climbIndex].wallGroupAreaID;
+                    if (_other == fromArea) {
+                        return toArea;
+                    }
+                    _second = this->climbData[_climbIndex].buildingArea;
+                    if (_second == fromArea) {
+                        return toArea;
+                    }
+                    _reachedAreas[_reachedCount] = _other;
+                    _reachedCount++;
+                    _candidates[_candidate].visited = 1;
+                    if (_second > 0) {
+                        _reachedAreas[_reachedCount] = _second;
+                        _reachedCount++;
+                    }
+                } else if (this->climbData[_climbIndex].wallGroupAreaID == toArea) {
+                    if (_other == fromArea) {
+                        return toArea;
+                    }
+                    _second = this->climbData[_climbIndex].buildingArea;
+                    if (_second == fromArea) {
+                        return toArea;
+                    }
+                    _reachedAreas[_reachedCount] = _other;
+                    _reachedCount++;
+                    _candidates[_candidate].visited = 1;
+                    if (_second > 0) {
+                        _reachedAreas[_reachedCount] = _second;
+                        _reachedCount++;
+                    }
+                } else if (this->climbData[_climbIndex].buildingArea == toArea) {
+                    _second = this->climbData[_climbIndex].wallGroupAreaID;
+                    if (_other == fromArea) {
+                        return toArea;
+                    }
+                    if (_second == fromArea) {
+                        return toArea;
+                    }
+                    _reachedAreas[_reachedCount] = _other;
+                    _reachedCount++;
+                    _candidates[_candidate].visited = 1;
+                    _reachedAreas[_reachedCount] = _second;
+                    _reachedCount++;
+                }
+            }
+            while (_readIndex < _reachedCount) {
+                _area = _reachedAreas[_readIndex];
+                _readIndex++;
+                for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
+                    if (_candidates[_candidate].visited == 1) {
+                        continue;
+                    }
+                    _climbIndex = _candidates[_candidate].climbIndex;
+                    _other = this->climbData[_climbIndex].area;
+                    if (_other == _area) {
+                        _other = this->climbData[_climbIndex].wallGroupAreaID;
+                        if (_other == fromArea) {
+                            return _area;
+                        }
+                        _second = this->climbData[_climbIndex].buildingArea;
+                        if (_second == fromArea) {
+                            return _area;
+                        }
+                        _reachedAreas[_reachedCount] = _other;
+                        _reachedCount++;
+                        _candidates[_candidate].visited = 1;
+                        if (_second > 0) {
+                            _reachedAreas[_reachedCount] = _second;
+                            _reachedCount++;
+                        }
+                    } else if (this->climbData[_climbIndex].wallGroupAreaID == _area) {
+                        if (_other == fromArea) {
+                            return _area;
+                        }
+                        _second = this->climbData[_climbIndex].buildingArea;
+                        if (_second == fromArea) {
+                            return _area;
+                        }
+                        _reachedAreas[_reachedCount] = _other;
+                        _reachedCount++;
+                        _candidates[_candidate].visited = 1;
+                        if (_second > 0) {
+                            _reachedAreas[_reachedCount] = _second;
+                            _reachedCount++;
+                        }
+                    } else if (this->climbData[_climbIndex].buildingArea == _area) {
+                        _second = this->climbData[_climbIndex].wallGroupAreaID;
+                        if (_other == fromArea) {
+                            return _area;
+                        }
+                        if (_second == fromArea) {
+                            return _area;
+                        }
+                        _reachedAreas[_reachedCount] = _other;
+                        _reachedCount++;
+                        _candidates[_candidate].visited = 1;
+                        _reachedAreas[_reachedCount] = _second;
+                        _reachedCount++;
+                    }
+                }
+            }
+            DAT_PathFindingState::instance.field_0x98 = 0;
+            return 0;
         }
 
     }
