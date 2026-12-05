@@ -4,8 +4,10 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        // inline: the functions that see this body load `this` again behind a call of it, as the original does
         // FUNCTION: STRONGHOLDCRUSADER 0x00409330
-        int BuildingsState::getBuildingResourceAmountByUid(int buildingID, int buildingUID, ResourceType resourceType)
+        inline int BuildingsState::getBuildingResourceAmountByUid(
+            int buildingID, int buildingUID, ResourceType resourceType)
         {
             if (this->buildings[buildingID].uid != buildingUID) {
                 return 0;
