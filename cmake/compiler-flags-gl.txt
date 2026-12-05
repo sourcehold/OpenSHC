@@ -450,6 +450,9 @@ src/OpenSHC/Map/Units/UpdateJester.cpp
 src/OpenSHC/Map/Units/UpdateSlave.cpp
 src/OpenSHC/Map/Units/UpdateHealer.cpp
 src/OpenSHC/Map/Units/UpdateSpearman.cpp
+src/OpenSHC/Rendering/ViewportRenderState/resetupViewport.cpp
+src/OpenSHC/Rendering/ViewportRenderState/setupViewport.cpp
+src/OpenSHC/Rendering/ViewportRenderState/setViewportBasedOnMapSize.cpp
 src/OpenSHC/Map/Units/UpdateSlinger.cpp
 src/OpenSHC/Map/Units/UpdateWoodcutter.cpp
 src/OpenSHC/Map/Units/UpdateFletcher.cpp

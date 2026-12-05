@@ -468,3 +468,8 @@ OpenSHC::Map::Units::UpdateFireBallista
     OpenSHC::Map::Units::UnitsState::deselectUnit
 OpenSHC::Map::Units::UpdateHorseArcher
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Rendering::ViewportRenderState::renderGmOverlayBuilding
+    OpenSHC::Map::Navigation::DirectionAlgorithmState::computeHealthPercentage
+    OpenSHC::UI::Rendering::TextureRenderCore::renderGM
+    OpenSHC::UI::Rendering::TextureRenderCore::renderGMWithAlphaMask
+    OpenSHC::UI::Rendering::TextureRenderCore::renderGMWithBlending
