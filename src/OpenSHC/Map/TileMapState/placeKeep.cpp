@@ -93,16 +93,28 @@ namespace Map {
         if (keepType == OpenSHC::Map::Buildings::BT_MANORHOUSE || keepType == OpenSHC::Map::Buildings::BT_STONEKEEP) {
             keepKind = 2;
         }
-
-        int const group = (keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE) * 4 + orientation / 2;
         tile = DAT_ViewportRenderState::instance
-                   .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 0].y + y]
+                   .translationMatrix[DAT_TerrainDefinedData::instance
+                                          .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE]
+                                                          [orientation / 2][0]
+                                          .y
+                       + y]
                    .addXgetTile
-            + DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 0].x + x;
-        buildingID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
-            DAT_BuildingsState::ptr)(playerID, DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 0].x + x,
-            DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 0].y + y, averageHeight,
-            OpenSHC::Map::Buildings::BT_KEEPDOOR_LEFT, 1, playerID, 15);
+            + DAT_TerrainDefinedData::instance
+                  .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2][0]
+                  .x
+            + x;
+        buildingID = MACRO_CALL_MEMBER(
+            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(playerID,
+            DAT_TerrainDefinedData::instance
+                    .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2][0]
+                    .x
+                + x,
+            DAT_TerrainDefinedData::instance
+                    .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2][0]
+                    .y
+                + y,
+            averageHeight, OpenSHC::Map::Buildings::BT_KEEPDOOR_LEFT, 1, playerID, 15);
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uid;
         DAT_BuildingsState::instance.buildings[buildingID].unknownManorHouseOrStoneKeepRelated = keepKind;
         DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
@@ -114,13 +126,27 @@ namespace Map {
             DAT_PathFindingState::ptr)(DAT_BuildingsState::instance.buildings[buildingID].y, tile);
 
         tile = DAT_ViewportRenderState::instance
-                   .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 1].y + y]
+                   .translationMatrix[DAT_TerrainDefinedData::instance
+                                          .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE]
+                                                          [orientation / 2][1]
+                                          .y
+                       + y]
                    .addXgetTile
-            + DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 1].x + x;
-        buildingID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
-            DAT_BuildingsState::ptr)(playerID, DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 1].x + x,
-            DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 1].y + y, averageHeight,
-            OpenSHC::Map::Buildings::BT_KEEPDOOR, 1, playerID, 15);
+            + DAT_TerrainDefinedData::instance
+                  .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2][1]
+                  .x
+            + x;
+        buildingID = MACRO_CALL_MEMBER(
+            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(playerID,
+            DAT_TerrainDefinedData::instance
+                    .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2][1]
+                    .x
+                + x,
+            DAT_TerrainDefinedData::instance
+                    .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2][1]
+                    .y
+                + y,
+            averageHeight, OpenSHC::Map::Buildings::BT_KEEPDOOR, 1, playerID, 15);
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uid;
         DAT_BuildingsState::instance.buildings[buildingID].unknownManorHouseOrStoneKeepRelated = keepKind / 2;
         DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
@@ -132,13 +158,27 @@ namespace Map {
             DAT_PathFindingState::ptr)(DAT_BuildingsState::instance.buildings[buildingID].y, tile);
 
         tile = DAT_ViewportRenderState::instance
-                   .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 2].y + y]
+                   .translationMatrix[DAT_TerrainDefinedData::instance
+                                          .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE]
+                                                          [orientation / 2][2]
+                                          .y
+                       + y]
                    .addXgetTile
-            + DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 2].x + x;
-        buildingID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
-            DAT_BuildingsState::ptr)(playerID, DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 2].x + x,
-            DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 2].y + y, averageHeight,
-            OpenSHC::Map::Buildings::BT_KEEPDOOR_RIGHT, 1, playerID, 15);
+            + DAT_TerrainDefinedData::instance
+                  .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2][2]
+                  .x
+            + x;
+        buildingID = MACRO_CALL_MEMBER(
+            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(playerID,
+            DAT_TerrainDefinedData::instance
+                    .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2][2]
+                    .x
+                + x,
+            DAT_TerrainDefinedData::instance
+                    .keepDoorOffsets[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2][2]
+                    .y
+                + y,
+            averageHeight, OpenSHC::Map::Buildings::BT_KEEPDOOR_RIGHT, 1, playerID, 15);
         DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uid;
         DAT_BuildingsState::instance.buildings[buildingID].unknownManorHouseOrStoneKeepRelated = keepKind;
         DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
@@ -149,8 +189,12 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
             DAT_PathFindingState::ptr)(DAT_BuildingsState::instance.buildings[buildingID].y, tile);
 
-        y += DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[0][group].yOffset;
-        x += DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[0][group].xOffset;
+        y += DAT_TerrainDefinedData::instance
+                 .keepOutbuildingOffsets_0x384[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2]
+                 .yOffset;
+        x += DAT_TerrainDefinedData::instance
+                 .keepOutbuildingOffsets_0x384[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2]
+                 .xOffset;
         buildingID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
             playerID, x, y, averageHeight, OpenSHC::Map::Buildings::BT_CAMPGROUND, 7, playerID, 15);
@@ -219,8 +263,14 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
             DAT_PathFindingState::ptr)(10, x, y);
 
-        x = DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[0][group].xOffset + baseX;
-        y = DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[0][group].yOffset + baseY;
+        x = DAT_TerrainDefinedData::instance
+                .keepOutbuildingOffsets_0x3e4[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2]
+                .xOffset
+            + baseX;
+        y = DAT_TerrainDefinedData::instance
+                .keepOutbuildingOffsets_0x3e4[keepType - OpenSHC::Map::Buildings::BT_MANORHOUSE][orientation / 2]
+                .yOffset
+            + baseY;
         index = 0;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, 5);

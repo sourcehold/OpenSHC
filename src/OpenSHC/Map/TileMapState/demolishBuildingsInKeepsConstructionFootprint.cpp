@@ -34,10 +34,11 @@ namespace Map {
 
         buildingType = (BuildingType)((short)buildingType - OpenSHC::Map::Buildings::BT_MANORHOUSE);
         {
-            int const tile = DAT_ViewportRenderState::instance
-                                 .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[buildingType][0].y + y]
-                                 .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[buildingType][0].x + x;
+            int const tile
+                = DAT_ViewportRenderState::instance
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][0].y + y]
+                      .addXgetTile
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][0].x + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
@@ -46,10 +47,11 @@ namespace Map {
         }
 
         {
-            int const tile = DAT_ViewportRenderState::instance
-                                 .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[buildingType][1].y + y]
-                                 .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[buildingType][1].x + x;
+            int const tile
+                = DAT_ViewportRenderState::instance
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][1].y + y]
+                      .addXgetTile
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][1].x + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
@@ -58,10 +60,11 @@ namespace Map {
         }
 
         {
-            int const tile = DAT_ViewportRenderState::instance
-                                 .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[buildingType][2].y + y]
-                                 .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[buildingType][2].x + x;
+            int const tile
+                = DAT_ViewportRenderState::instance
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][2].y + y]
+                      .addXgetTile
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][2].x + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,

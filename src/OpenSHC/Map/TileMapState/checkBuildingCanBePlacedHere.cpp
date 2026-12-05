@@ -416,19 +416,19 @@ namespace Map {
         if (commandShort == OpenSHC::Commands::M_MAPPER_KEEP1 || commandShort == OpenSHC::Commands::M_MAPPER_KEEP2
             || commandShort == OpenSHC::Commands::M_MAPPER_KEEP3) {
             int const keepIndex = command - OpenSHC::Commands::M_MAPPER_KEEP1;
-            for (int part = 0; part < 3; part++) {
+            for (int part = 0; part < countof(DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0]); part++) {
                 if (!MACRO_CALL_MEMBER(
                         OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid, DAT_ViewportRenderState::ptr)(
-                        DAT_TerrainDefinedData::instance.field_0x264[keepIndex][part].x + x,
-                        DAT_TerrainDefinedData::instance.field_0x264[keepIndex][part].y + y)) {
+                        DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][part].x + x,
+                        DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][part].y + y)) {
                     this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;
                 }
                 int const tile
                     = DAT_ViewportRenderState::instance
-                          .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[keepIndex][part].y + y]
+                          .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][part].y + y]
                           .addXgetTile
-                    + DAT_TerrainDefinedData::instance.field_0x264[keepIndex][part].x + x;
+                    + DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][part].x + x;
                 if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                     this->buildingPlacementFail = BPFS_OFF_MAP;
                     return;

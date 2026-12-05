@@ -81,8 +81,9 @@ namespace Map {
                 if (command == OpenSHC::Commands::M_MAPPER_KEEP1 || command == OpenSHC::Commands::M_MAPPER_KEEP2
                     || command == OpenSHC::Commands::M_MAPPER_KEEP3) {
                     int const keepIndex = command - OpenSHC::Commands::M_MAPPER_KEEP1;
-                    for (int part = 0; part != 3; part++) {
-                        XYPair const& offset = DAT_TerrainDefinedData::instance.field_0x264[keepIndex][part];
+                    for (int part = 0; part != countof(DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0]);
+                        part++) {
+                        XYPair const& offset = DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][part];
                         int const tile
                             = DAT_ViewportRenderState::instance.translationMatrix[offset.y + originY].addXgetTile
                             + offset.x + originX;
@@ -645,26 +646,29 @@ namespace Map {
             if (this->mapOrientation == MO_EAST) {
                 keepSpriteVariant = 1;
             }
-            int const tile1 = DAT_ViewportRenderState::instance
-                                  .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[0][0].y + originY]
-                                  .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[0][0].x + originX;
+            int const tile1
+                = DAT_ViewportRenderState::instance
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][0].y + originY]
+                      .addXgetTile
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][0].x + originX;
             this->ConstructionGFXLayer[tile1] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1315;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile1] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
-            int const tile2 = DAT_ViewportRenderState::instance
-                                  .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[0][1].y + originY]
-                                  .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[0][1].x + originX;
+            int const tile2
+                = DAT_ViewportRenderState::instance
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][1].y + originY]
+                      .addXgetTile
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][1].x + originX;
             this->ConstructionGFXLayer[tile2] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1326;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile2] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
-            int const tile3 = DAT_ViewportRenderState::instance
-                                  .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[0][2].y + originY]
-                                  .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[0][2].x + originX;
+            int const tile3
+                = DAT_ViewportRenderState::instance
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][2].y + originY]
+                      .addXgetTile
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][2].x + originX;
             this->ConstructionGFXLayer[tile3] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1319;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
@@ -710,27 +714,27 @@ namespace Map {
             int const keepIndex = buildingCommand - OpenSHC::Commands::M_MAPPER_KEEP1;
             int const tile1
                 = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[keepIndex][0].y + originY]
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][0].y + originY]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[keepIndex][0].x + originX;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][0].x + originX;
             this->ConstructionGFXLayer[tile1] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1313;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile1] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
             int const tile2
                 = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[keepIndex][1].y + originY]
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][1].y + originY]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[keepIndex][1].x + originX;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][1].x + originX;
             this->ConstructionGFXLayer[tile2] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1321;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile2] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
             }
             int const tile3
                 = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[keepIndex][2].y + originY]
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][2].y + originY]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[keepIndex][2].x + originX;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][2].x + originX;
             this->ConstructionGFXLayer[tile3] = GMFirstPictureIndex::instance[52] + keepSpriteVariant + 1317;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
