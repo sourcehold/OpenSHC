@@ -61229,7 +61229,7 @@ SHC_3BB0A8C1_0x00542D04 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00542D05 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00542D10 | 0.0% | Pending
+SHC_3BB0A8C1_0x00542D10 | 56.9% | Register allocation and block layout differ; the chain form compiles to the same code as the returning blocks
 
 SHC_3BB0A8C1_0x00543340 | 100.0% | Reimplemented
 
@@ -61237,7 +61237,7 @@ SHC_3BB0A8C1_0x00543B80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00543DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00544750 | 0.0% | Pending
+SHC_3BB0A8C1_0x00544750 | 64.7% | The constant 1 takes ebp, which the original gives to the owner
 
 SHC_3BB0A8C1_0x005451A0 | 0.0% | Pending
 
@@ -61251,7 +61251,7 @@ SHC_3BB0A8C1_0x00545D30 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00545F00 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x005464F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005464F0 | 98.6% | 98.6 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; two register choices differ: the random facing byte (dx against cx) and one frame-table index
 
 SHC_3BB0A8C1_0x00546BA0 | 0.0% | Pending
 
@@ -61371,7 +61371,7 @@ SHC_3BB0A8C1_0x00549082 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00549083 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00549090 | 0.0% | Pending
+SHC_3BB0A8C1_0x00549090 | 71.4% | 71.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; the constant 1 takes ebp (callee-saved) as in UpdateFireEater, while the original keeps it in ecx and writes later uses as immediates
 
 SHC_3BB0A8C1_0x00549620 | 0.0% | Pending
 
@@ -63723,7 +63723,7 @@ SHC_3BB0A8C1_0x005606FC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x005606FD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00560700 | 0.0% | Pending
+SHC_3BB0A8C1_0x00560700 | 98.7% | 98.7 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register choices only: the constants 1 and 0 of the walking state swap eax and ecx, and one dead lea after the moat countdown targets eax instead of esi
 
 SHC_3BB0A8C1_0x00561B3C | 0.0% | Pending
 
@@ -65161,7 +65161,7 @@ SHC_3BB0A8C1_0x00566750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00567320 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00567640 | 0.0% | Pending
+SHC_3BB0A8C1_0x00567640 | 55.8% | 55.8 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register allocation differs: the original keeps zero in ebx and the cathedral in ebx across the call, ours keeps the slot ID
 
 SHC_3BB0A8C1_0x00568264 | 0.0% | Pending
 
@@ -65461,7 +65461,7 @@ SHC_3BB0A8C1_0x0056B0E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0056B970 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0056C560 | 0.0% | Pending
+SHC_3BB0A8C1_0x0056C560 | 61.4% | Register allocation and block layout differ
 
 SHC_3BB0A8C1_0x0056DAC0 | 0.0% | Pending
 
