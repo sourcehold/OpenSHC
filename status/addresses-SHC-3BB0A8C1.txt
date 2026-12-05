@@ -24401,7 +24401,7 @@ SHC_3BB0A8C1_0x0049A2E0 | 96.3% | or-assign, store order alloc
 
 SHC_3BB0A8C1_0x0049A370 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0049A5E0 | 91.7% | Style pass, asm differs
+SHC_3BB0A8C1_0x0049A5E0 | 96.4% | Loop entry jump and two nibble shifts (shl dl vs shl edx) differ
 
 SHC_3BB0A8C1_0x0049A610 | 0.0% | Pending
 
