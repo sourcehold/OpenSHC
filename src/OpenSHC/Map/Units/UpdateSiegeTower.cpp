@@ -44,6 +44,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00544750
     void Units::UpdateSiegeTower()
     {
+        // counted by the AI check only, as in UpdateBatteringRam
+        int engineersInPlace = 0;
         int owner = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
         DAT_GameState::instance.playerDataArray[owner].armySize += 1;
         DAT_GameState::instance.playerDataArray[owner].currentSiegeWeaponCount += 1;
@@ -107,9 +109,7 @@ namespace Map {
                     != 4
                 ? OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk
                 : OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-            return;
-        }
-        if (state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
+        } else if (state == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
             // waiting for engineers to man the tower
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x58 = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
@@ -168,39 +168,49 @@ namespace Map {
                         .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                     == 4) {
                 // the AI's engineers have been moved away: check whether all are back
-                int present = 0;
-                for (int i = 0; i < 4; ++i) {
+                for (int i = 0;
+                    i < countof(DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].manningEngineerRef);
+                    ++i) {
                     int engineer
                         = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].manningEngineerRef[i];
                     if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].manningEngineerUIDRef[i]
-                            != DAT_UnitsState::instance.units[engineer].uid
-                        || MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::hasUnitReachedDestination,
-                               DAT_UnitsState::ptr)(engineer)
-                            == FALSE
-                        || abs(DAT_UnitsState::instance.units[engineer].buildingHeight
-                               - DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].buildingHeight
-                               - DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].terrainOrClimbHeight
-                               + DAT_UnitsState::instance.units[engineer].terrainOrClimbHeight)
-                            > 16) {
+                        != DAT_UnitsState::instance.units[engineer].uid) {
                         break;
                     }
-                    int dx = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microXPosition
-                            < DAT_UnitsState::instance.units[engineer].microXPosition
-                        ? DAT_UnitsState::instance.units[engineer].microXPosition
-                            - DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microXPosition
-                        : DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microXPosition
+                    if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::hasUnitReachedDestination,
+                            DAT_UnitsState::ptr)(engineer)) {
+                        break;
+                    }
+                    if (abs(DAT_UnitsState::instance.units[engineer].terrainOrClimbHeight
+                            - DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].terrainOrClimbHeight
+                            - DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].buildingHeight
+                            + DAT_UnitsState::instance.units[engineer].buildingHeight)
+                        > 16) {
+                        break;
+                    }
+                    int dx;
+                    if (DAT_UnitsState::instance.units[engineer].microXPosition
+                        > DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microXPosition) {
+                        dx = DAT_UnitsState::instance.units[engineer].microXPosition
+                            - DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microXPosition;
+                    } else {
+                        dx = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microXPosition
                             - DAT_UnitsState::instance.units[engineer].microXPosition;
-                    int dy = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microYPosition
-                            < DAT_UnitsState::instance.units[engineer].microYPosition
-                        ? DAT_UnitsState::instance.units[engineer].microYPosition
-                            - DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microYPosition
-                        : DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microYPosition
+                    }
+                    int dy;
+                    if (DAT_UnitsState::instance.units[engineer].microYPosition
+                        > DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microYPosition) {
+                        dy = DAT_UnitsState::instance.units[engineer].microYPosition
+                            - DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microYPosition;
+                    } else {
+                        dy = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microYPosition
                             - DAT_UnitsState::instance.units[engineer].microYPosition;
-                    if ((dy < dx ? dx : dy) < 30) {
-                        present += 1;
+                    }
+                    if (max(dx, dy) < 30) {
+                        engineersInPlace++;
                     }
                 }
-                if (present == 4) {
+                if (engineersInPlace == 4) {
                     for (int i = 0; i < 4; ++i) {
                         int engineer
                             = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].manningEngineerRef[i];
@@ -310,9 +320,7 @@ namespace Map {
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 = 4;
-            return;
-        }
-        if (state == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
+        } else if (state == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
             || state == OpenSHC::Map::Units::States::US_IDLEUnk) {
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].facingDirectionMapOrientationCorrected
                     == 0
@@ -451,9 +459,7 @@ namespace Map {
                 = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].digTileTarget = 0;
-            return;
-        }
-        if (state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
+        } else if (state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
             // docking at the wall
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSpeed = 5;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
@@ -517,7 +523,8 @@ namespace Map {
             }
             int current = DAT_CurrentUnitSlotID::instance;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic = (UnitState)9;
+            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
+                = OpenSHC::Map::Units::States::US_STATE_9Unk;
             // warn the player whose wall is attacked
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner
                     != DAT_GameSynchronyState::instance.currentPlayerSlotID
@@ -635,9 +642,7 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[towerBase].unitRefID = (short)DAT_CurrentUnitSlotID::instance;
             DAT_BuildingsState::instance.buildings[towerBase].unitRefUID
                 = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].uid;
-            return;
-        }
-        if (state == (UnitState)9) {
+        } else if (state == OpenSHC::Map::Units::States::US_STATE_9Unk) {
             // docked
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x64 = 2;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSpeed = 5;
@@ -698,9 +703,8 @@ namespace Map {
                                              .maxHealth
                 * DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].health
                 / DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].maxHealth);
-            return;
-        }
-        if (state == OpenSHC::Map::Units::States::US_DEATH_01 || state == OpenSHC::Map::Units::States::US_DEATH_03
+        } else if (state == OpenSHC::Map::Units::States::US_DEATH_01
+            || state == OpenSHC::Map::Units::States::US_DEATH_03
             || state == OpenSHC::Map::Units::States::US_STONE_DEATH_01) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSpeed = 10000;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
@@ -747,9 +751,7 @@ namespace Map {
                     DAT_BuildingsState::ptr)(
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1);
             }
-            return;
-        }
-        if (state == OpenSHC::Map::Units::States::US_DISAPPEAR
+        } else if (state == OpenSHC::Map::Units::States::US_DISAPPEAR
             || state == OpenSHC::Map::Units::States::US_JESTER_ROAM_TO) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState
                 = OpenSHC::Map::Units::ULS_REMOVE;

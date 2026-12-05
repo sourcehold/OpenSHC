@@ -61237,7 +61237,7 @@ SHC_3BB0A8C1_0x00543B80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00543DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00544750 | 62.4% | Register allocation and block layout differ
+SHC_3BB0A8C1_0x00544750 | 64.7% | The constant 1 takes ebp, which the original gives to the owner
 
 SHC_3BB0A8C1_0x005451A0 | 0.0% | Pending
 
