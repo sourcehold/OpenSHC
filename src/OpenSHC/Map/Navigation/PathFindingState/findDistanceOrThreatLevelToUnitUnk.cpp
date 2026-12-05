@@ -1,6 +1,9 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -14,131 +17,168 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        using OpenSHC::Map::Units::UnitLogicState;
+        using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+        using OpenSHC::Map::LogicHelpers::L_BORDER;
+        using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
+        using OpenSHC::Map::LogicHelpers::L_BUILDING;
+        using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_DAIRY;
+        using OpenSHC::Map::LogicHelpers::L_FARM_FIELD_HOP;
+        using OpenSHC::Map::LogicHelpers::L_MOAT;
+        using OpenSHC::Map::LogicHelpers::L_RIVER;
+        using OpenSHC::Map::LogicHelpers::L_ROCKY;
+        using OpenSHC::Map::LogicHelpers::L_SEA;
+        using OpenSHC::Map::LogicHelpers::L_TREE;
+        using OpenSHC::Map::Units::ULS_INVISIBLE;
+        using OpenSHC::Map::Units::UT_A_ARCHER;
+        using OpenSHC::Map::Units::UT_A_ASSASSIN;
+        using OpenSHC::Map::Units::UT_A_FIRETHROWER;
+        using OpenSHC::Map::Units::UT_A_HARCHER;
+        using OpenSHC::Map::Units::UT_A_SLAVE;
+        using OpenSHC::Map::Units::UT_A_SLINGER;
+        using OpenSHC::Map::Units::UT_A_SWORDSMAN;
+        using OpenSHC::Map::Units::UT_E_ARCHER;
+        using OpenSHC::Map::Units::UT_E_ENGINEER;
+        using OpenSHC::Map::Units::UT_E_KNIGHT;
+        using OpenSHC::Map::Units::UT_E_LADDER;
+        using OpenSHC::Map::Units::UT_E_MACE;
+        using OpenSHC::Map::Units::UT_E_MONK;
+        using OpenSHC::Map::Units::UT_E_PIKE;
+        using OpenSHC::Map::Units::UT_E_SPEAR;
+        using OpenSHC::Map::Units::UT_E_SWORD;
+        using OpenSHC::Map::Units::UT_E_XBOW;
+        using OpenSHC::Map::Units::UT_LORD;
+        using OpenSHC::Map::Units::UT_S_BALLISTA;
+        using OpenSHC::Map::Units::UT_S_BATTERINGRAM;
+        using OpenSHC::Map::Units::UT_S_CATAPULT;
+        using OpenSHC::Map::Units::UT_S_FBALLISTA;
+        using OpenSHC::Map::Units::UT_S_MANGONEL;
+        using OpenSHC::Map::Units::UT_S_SHIELD;
+        using OpenSHC::Map::Units::UT_S_TOWER;
+        using OpenSHC::Map::Units::UT_S_TREBUCHET;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A0B20
         int PathFindingState::findDistanceOrThreatLevelToUnitUnk(int param_1, int param_2, int param_3, int param_4)
         {
-            int (*paiVar3)[8];
-            int iVar4;
-            int iVar5;
-            int local_c;
-            int local_8;
-            this->calculations = this->calculations + 1;
-            this->searchGeneration = this->searchGeneration + 1;
-            local_c = 0;
-            local_8 = 0;
-            if (32000 < this->searchGeneration) {
+            int _bestUnitID = 0;
+            int _bestThreat = 0;
+            this->calculations++;
+            this->searchGeneration++;
+            if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
             }
             this->searchQueue.yQueue[0] = (short)param_3;
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            int _startTile = DAT_ViewportRenderState::instance.translationMatrix[param_3].addXgetTile + param_2;
+            int const _startTile = DAT_ViewportRenderState::instance.translationMatrix[param_3].addXgetTile + param_2;
             this->searchQueue.tilesQueue[0] = _startTile;
-            DAT_TileMapState::instance.CertainPathLayer[_startTile] = 1;
+            DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             if (this->searchQueue.readIndex == this->searchQueue.writeIndex) {
-                return 0;
+                return _bestUnitID;
             }
             do {
-                uint uVar2 = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                if (0x13a0f < uVar2) {
-                    return local_c;
+                uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
+                    return _bestUnitID;
                 }
-                int sVar1 = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[uVar2];
-                if (0x13a10 < (int)this->searchQueue.currentDistance) {
-                    return local_c;
+                int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
+                    return _bestUnitID;
                 }
-                if ((int)this->searchQueue.currentDistance > param_4) {
-                    return local_c;
+                if (this->searchQueue.currentDistance > param_4) {
+                    return _bestUnitID;
                 }
-                for (int _direction = 0; _direction < 8; _direction = _direction + 1) {
-                    iVar4 = DAT_TileMapState::instance.directionTranslationMatrix[sVar1][_direction] + uVar2;
-                    if ((DAT_TileMapState::instance.LogicLayer[iVar4] & 0x4a5014b1U) == 0
-                        && DAT_TileMapState::instance.WalkLayer[iVar4] != this->searchGeneration) {
-                        iVar5 = (int)(short)DAT_TileMapState::instance.UnitLayer[iVar4];
-                        DAT_TileMapState::instance.CertainPathLayer[iVar4]
-                            = (short)this->searchQueue.currentDistance + 1;
-                        DAT_TileMapState::instance.WalkLayer[iVar4] = (short)this->searchGeneration;
-                        this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                  .short_.yOffset
-                            + sVar1;
-                        this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = iVar4;
-                        this->searchQueue.writeIndex = this->searchQueue.writeIndex + 1;
-                        if (0x13a10 <= (int)this->searchQueue.writeIndex) {
-                            this->searchQueue.writeIndex = 0;
-                        }
-                        if (iVar5 != 0
-                            && DAT_GameState::instance.mapAndTime.playerTeams[param_1]
-                                != DAT_GameState::instance.mapAndTime
-                                    .playerTeams[DAT_UnitsState::instance.units[iVar5].owner]
-                            && DAT_UnitsState::instance.units[iVar5].logicalState != OpenSHC::Map::Units::ULS_INVISIBLE
-                            && DAT_UnitsState::instance.units[iVar5].dying == 0
-                            && DAT_UnitsState::instance.units[iVar5].isSelectable_OR_matchTime != 0) {
-                            switch (DAT_UnitsState::instance.units[iVar5].unitType) {
-                            case OpenSHC::Map::Units::UT_E_ARCHER:
-                            case OpenSHC::Map::Units::UT_E_XBOW:
-                            case OpenSHC::Map::Units::UT_A_ARCHER:
-                            case OpenSHC::Map::Units::UT_A_HARCHER:
-                            case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                                param_3 = 0xc;
-                                break;
-                            case OpenSHC::Map::Units::UT_E_SPEAR:
-                            case OpenSHC::Map::Units::UT_E_LADDER:
-                            case OpenSHC::Map::Units::UT_S_TOWER:
-                            case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
-                            case OpenSHC::Map::Units::UT_S_SHIELD:
-                            case OpenSHC::Map::Units::UT_A_SLAVE:
-                                param_3 = 4;
-                                break;
-                            case OpenSHC::Map::Units::UT_E_PIKE:
-                            case OpenSHC::Map::Units::UT_E_SWORD:
-                            case OpenSHC::Map::Units::UT_E_KNIGHT:
-                            case OpenSHC::Map::Units::UT_A_ASSASSIN:
-                            case OpenSHC::Map::Units::UT_A_SWORDSMAN:
-                                param_3 = 0;
-                                break;
-                            case OpenSHC::Map::Units::UT_E_MACE:
-                            case OpenSHC::Map::Units::UT_E_MONK:
-                                param_3 = 2;
-                                break;
-                            case OpenSHC::Map::Units::UT_E_ENGINEER:
-                            case OpenSHC::Map::Units::UT_S_CATAPULT:
-                            case OpenSHC::Map::Units::UT_A_FIRETHROWER:
-                                param_3 = 0x14;
-                                break;
-                            case OpenSHC::Map::Units::UT_S_TREBUCHET:
-                                param_3 = 0x1e;
-                                break;
-                            case OpenSHC::Map::Units::UT_S_MANGONEL:
-                            case OpenSHC::Map::Units::UT_S_BALLISTA:
-                                param_3 = 0x28;
-                                break;
-                            case OpenSHC::Map::Units::UT_LORD:
-                            case OpenSHC::Map::Units::UT_A_SLINGER:
-                                param_3 = 8;
-                            }
-                            param_3 = param_3 + 1 + this->searchQueue.currentDistance;
-                            if (param_3 > local_8) {
-                                local_8 = param_3;
-                                local_c = iVar5;
-                            }
-                        }
+                for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
+                    int const _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
+                    if ((DAT_TileMapState::instance.LogicLayer[_next]
+                            & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
+                                | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
+                            != 0
+                        || DAT_TileMapState::instance.WalkLayer[_next] == this->searchGeneration) {
+                        continue;
+                    }
+                    int const _unitID = DAT_TileMapState::instance.UnitLayer[_next];
+                    DAT_TileMapState::instance.CertainPathLayer[_next] = (short)this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                    this->searchQueue.yQueue[this->searchQueue.writeIndex]
+                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
+                        + _y;
+                    this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
+                    this->searchQueue.writeIndex++;
+                    if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
+                        this->searchQueue.writeIndex = 0;
+                    }
+                    if (_unitID == 0
+                        || DAT_GameState::instance.mapAndTime.playerTeams[param_1]
+                            == DAT_GameState::instance.mapAndTime
+                                .playerTeams[DAT_UnitsState::instance.units[_unitID].owner]
+                        || DAT_UnitsState::instance.units[_unitID].logicalState == ULS_INVISIBLE
+                        || DAT_UnitsState::instance.units[_unitID].dying != 0
+                        || DAT_UnitsState::instance.units[_unitID].isSelectable_OR_matchTime == 0) {
+                        continue;
+                    }
+                    // the threat of a visible enemy unit; other unit types keep the previous value
+                    switch (DAT_UnitsState::instance.units[_unitID].unitType) {
+                    case UT_S_MANGONEL:
+                    case UT_S_BALLISTA:
+                        param_3 = 40;
+                        break;
+                    case UT_S_TREBUCHET:
+                        param_3 = 30;
+                        break;
+                    case UT_E_ENGINEER:
+                    case UT_S_CATAPULT:
+                    case UT_A_FIRETHROWER:
+                        param_3 = 20;
+                        break;
+                    case UT_E_ARCHER:
+                    case UT_E_XBOW:
+                    case UT_A_ARCHER:
+                    case UT_A_HARCHER:
+                    case UT_S_FBALLISTA:
+                        param_3 = 12;
+                        break;
+                    case UT_LORD:
+                    case UT_A_SLINGER:
+                        param_3 = 8;
+                        break;
+                    case UT_E_SPEAR:
+                    case UT_E_LADDER:
+                    case UT_S_TOWER:
+                    case UT_S_BATTERINGRAM:
+                    case UT_S_SHIELD:
+                    case UT_A_SLAVE:
+                        param_3 = 4;
+                        break;
+                    case UT_E_MACE:
+                    case UT_E_MONK:
+                        param_3 = 2;
+                        break;
+                    case UT_E_PIKE:
+                    case UT_E_SWORD:
+                    case UT_E_KNIGHT:
+                    case UT_A_ASSASSIN:
+                    case UT_A_SWORDSMAN:
+                        param_3 = 0;
+                        break;
+                    }
+                    param_3 = param_3 + 1 + this->searchQueue.currentDistance;
+                    if (param_3 > _bestThreat) {
+                        _bestThreat = param_3;
+                        _bestUnitID = _unitID;
                     }
                 }
-
-                this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                if (0x13a10 <= (int)this->searchQueue.readIndex) {
+                this->searchQueue.readIndex++;
+                if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
                     this->searchQueue.readIndex = 0;
                 }
             } while (this->searchQueue.readIndex != this->searchQueue.writeIndex);
-            return local_c;
+            return _bestUnitID;
         }
 
     }
