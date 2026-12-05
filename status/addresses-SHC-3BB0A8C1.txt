@@ -36181,7 +36181,7 @@ SHC_3BB0A8C1_0x004DAD40 | 100.0% | Reimplemented (counted: only the loop-end sym
 
 SHC_3BB0A8C1_0x004DAE00 | 100.0% | Reimplemented (counted: only the loop-end symbol differs)
 
-SHC_3BB0A8C1_0x004DAE90 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DAE90 | 100.0% | Reimplemented (counted: only the 31.0f float constant name and the array-end data label differ)
 
 SHC_3BB0A8C1_0x004DAF50 | 100.0% | Reimplemented, only the loop's end address resolves to the next symbol
 
@@ -62539,7 +62539,7 @@ SHC_3BB0A8C1_0x00554CC0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00555880 | 93.2% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
-SHC_3BB0A8C1_0x005565D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005565D0 | 93.0% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
 SHC_3BB0A8C1_0x00557230 | 81.0% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
