@@ -14,145 +14,152 @@ namespace Map {
           climb data of that player's team, or on buildings with field_0x2c6 set, take part.
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x004A58A0
-        dword PathFindingState::findConnectingAreaBetweenTwoAreas(int param_1, dword param_2, dword param_3)
+        dword PathFindingState::findConnectingAreaBetweenTwoAreas(int playerID, dword fromArea, dword toArea)
         {
-            if (param_2 == param_3) {
-                return param_2;
-            }
-            dword const fromArea = param_2;
-            dword const toArea = param_3;
-            this->DAT_Test_gatehouse = this->DAT_Test_gatehouse + 1;
-            int candidateCount = 0;
-            int readIndex = 0;
-            dword reachedAreas[200];
+            int _candidateCount;
+            int _readIndex;
+            int _reachedCount;
+            int _candidate;
+            int _climbIndex;
+            int _index;
+            dword _area;
+            int _other;
+            int _second;
+            dword _reachedAreas[200];
             struct {
                 int climbIndex;
                 int visited;
-            } candidates[200];
-            for (int i = 1; i < this->maxClimbDataCount; ++i) {
-                if (this->climbData[i].canBeUsed != 1 || this->climbData[i].isRecognizedByPathfinding == 0
-                    || this->climbData[i].type == 1) {
+            } _candidates[200];
+            if (fromArea == toArea) {
+                return fromArea;
+            }
+            this->DAT_Test_gatehouse++;
+            _reachedCount = 0;
+            _candidateCount = 0;
+            _readIndex = 0;
+            for (_index = 1; _index < this->maxClimbDataCount; _index++) {
+                if (this->climbData[_index].canBeUsed != 1 || this->climbData[_index].isRecognizedByPathfinding == 0
+                    || this->climbData[_index].type == 1) {
                     continue;
                 }
-                if (param_1 != 0
-                    && DAT_GameState::instance.mapAndTime.playerTeams[this->climbData[i].owner]
-                        != DAT_GameState::instance.mapAndTime.playerTeams[param_1]
-                    && DAT_BuildingsState::instance.buildings[this->climbData[i].buildingID].field_0x2c6 == 0) {
+                if (playerID != 0
+                    && DAT_GameState::instance.mapAndTime.playerTeams[this->climbData[_index].owner]
+                        != DAT_GameState::instance.mapAndTime.playerTeams[playerID]
+                    && DAT_BuildingsState::instance.buildings[this->climbData[_index].buildingID].field_0x2c6 == 0) {
                     continue;
                 }
-                candidates[candidateCount].visited = 0;
-                candidates[candidateCount].climbIndex = i;
-                candidateCount = candidateCount + 1;
+                _candidates[_candidateCount].visited = 0;
+                _candidates[_candidateCount].climbIndex = _index;
+                _candidateCount++;
             }
-            int reachedCount = 0;
-            for (int candidate = 0; candidate < candidateCount; ++candidate) {
-                int const climbIndex = candidates[candidate].climbIndex;
-                dword other = this->climbData[climbIndex].area;
-                if (other == toArea) {
-                    other = this->climbData[climbIndex].wallGroupAreaID;
-                    if (other == fromArea) {
+            for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
+                _climbIndex = _candidates[_candidate].climbIndex;
+                _other = this->climbData[_climbIndex].area;
+                if (_other == toArea) {
+                    _other = this->climbData[_climbIndex].wallGroupAreaID;
+                    if (_other == fromArea) {
                         return toArea;
                     }
-                    int const buildingArea = this->climbData[climbIndex].buildingArea;
-                    if (buildingArea == fromArea) {
+                    _second = this->climbData[_climbIndex].buildingArea;
+                    if (_second == fromArea) {
                         return toArea;
                     }
-                    reachedAreas[reachedCount] = other;
-                    reachedCount = reachedCount + 1;
-                    candidates[candidate].visited = 1;
-                    if (buildingArea > 0) {
-                        reachedAreas[reachedCount] = buildingArea;
-                        reachedCount = reachedCount + 1;
+                    _reachedAreas[_reachedCount] = _other;
+                    _reachedCount++;
+                    _candidates[_candidate].visited = 1;
+                    if (_second > 0) {
+                        _reachedAreas[_reachedCount] = _second;
+                        _reachedCount++;
                     }
-                } else if (this->climbData[climbIndex].wallGroupAreaID == toArea) {
-                    if (other == fromArea) {
+                } else if (this->climbData[_climbIndex].wallGroupAreaID == toArea) {
+                    if (_other == fromArea) {
                         return toArea;
                     }
-                    int const buildingArea = this->climbData[climbIndex].buildingArea;
-                    if (buildingArea == fromArea) {
+                    _second = this->climbData[_climbIndex].buildingArea;
+                    if (_second == fromArea) {
                         return toArea;
                     }
-                    reachedAreas[reachedCount] = other;
-                    reachedCount = reachedCount + 1;
-                    candidates[candidate].visited = 1;
-                    if (buildingArea > 0) {
-                        reachedAreas[reachedCount] = buildingArea;
-                        reachedCount = reachedCount + 1;
+                    _reachedAreas[_reachedCount] = _other;
+                    _reachedCount++;
+                    _candidates[_candidate].visited = 1;
+                    if (_second > 0) {
+                        _reachedAreas[_reachedCount] = _second;
+                        _reachedCount++;
                     }
-                } else if (this->climbData[climbIndex].buildingArea == toArea) {
-                    int const wallGroupAreaID = this->climbData[climbIndex].wallGroupAreaID;
-                    if (other == fromArea) {
+                } else if (this->climbData[_climbIndex].buildingArea == toArea) {
+                    _second = this->climbData[_climbIndex].wallGroupAreaID;
+                    if (_other == fromArea) {
                         return toArea;
                     }
-                    if (wallGroupAreaID == fromArea) {
+                    if (_second == fromArea) {
                         return toArea;
                     }
-                    reachedAreas[reachedCount] = other;
-                    reachedCount = reachedCount + 1;
-                    candidates[candidate].visited = 1;
-                    reachedAreas[reachedCount] = wallGroupAreaID;
-                    reachedCount = reachedCount + 1;
+                    _reachedAreas[_reachedCount] = _other;
+                    _reachedCount++;
+                    _candidates[_candidate].visited = 1;
+                    _reachedAreas[_reachedCount] = _second;
+                    _reachedCount++;
                 }
             }
-            if (reachedCount <= 0) {
+            if (_reachedCount <= 0) {
                 return 0;
             }
             do {
-                dword const area = reachedAreas[readIndex];
-                readIndex = readIndex + 1;
-                for (int candidate = 0; candidate < candidateCount; ++candidate) {
-                    if (candidates[candidate].visited == 1) {
+                _area = _reachedAreas[_readIndex];
+                _readIndex++;
+                for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
+                    if (_candidates[_candidate].visited == 1) {
                         continue;
                     }
-                    int const climbIndex = candidates[candidate].climbIndex;
-                    dword other = this->climbData[climbIndex].area;
-                    if (other == area) {
-                        other = this->climbData[climbIndex].wallGroupAreaID;
-                        if (other == fromArea) {
-                            return area;
+                    _climbIndex = _candidates[_candidate].climbIndex;
+                    _other = this->climbData[_climbIndex].area;
+                    if (_other == _area) {
+                        _other = this->climbData[_climbIndex].wallGroupAreaID;
+                        if (_other == fromArea) {
+                            return _area;
                         }
-                        int const buildingArea = this->climbData[climbIndex].buildingArea;
-                        if (buildingArea == fromArea) {
-                            return area;
+                        _second = this->climbData[_climbIndex].buildingArea;
+                        if (_second == fromArea) {
+                            return _area;
                         }
-                        reachedAreas[reachedCount] = other;
-                        reachedCount = reachedCount + 1;
-                        candidates[candidate].visited = 1;
-                        if (buildingArea > 0) {
-                            reachedAreas[reachedCount] = buildingArea;
-                            reachedCount = reachedCount + 1;
+                        _reachedAreas[_reachedCount] = _other;
+                        _reachedCount++;
+                        _candidates[_candidate].visited = 1;
+                        if (_second > 0) {
+                            _reachedAreas[_reachedCount] = _second;
+                            _reachedCount++;
                         }
-                    } else if (this->climbData[climbIndex].wallGroupAreaID == area) {
-                        if (other == fromArea) {
-                            return area;
+                    } else if (this->climbData[_climbIndex].wallGroupAreaID == _area) {
+                        if (_other == fromArea) {
+                            return _area;
                         }
-                        int const buildingArea = this->climbData[climbIndex].buildingArea;
-                        if (buildingArea == fromArea) {
-                            return area;
+                        _second = this->climbData[_climbIndex].buildingArea;
+                        if (_second == fromArea) {
+                            return _area;
                         }
-                        reachedAreas[reachedCount] = other;
-                        reachedCount = reachedCount + 1;
-                        candidates[candidate].visited = 1;
-                        if (buildingArea > 0) {
-                            reachedAreas[reachedCount] = buildingArea;
-                            reachedCount = reachedCount + 1;
+                        _reachedAreas[_reachedCount] = _other;
+                        _reachedCount++;
+                        _candidates[_candidate].visited = 1;
+                        if (_second > 0) {
+                            _reachedAreas[_reachedCount] = _second;
+                            _reachedCount++;
                         }
-                    } else if (this->climbData[climbIndex].buildingArea == area) {
-                        int const wallGroupAreaID = this->climbData[climbIndex].wallGroupAreaID;
-                        if (other == fromArea) {
-                            return area;
+                    } else if (this->climbData[_climbIndex].buildingArea == _area) {
+                        _second = this->climbData[_climbIndex].wallGroupAreaID;
+                        if (_other == fromArea) {
+                            return _area;
                         }
-                        if (wallGroupAreaID == fromArea) {
-                            return area;
+                        if (_second == fromArea) {
+                            return _area;
                         }
-                        reachedAreas[reachedCount] = other;
-                        reachedCount = reachedCount + 1;
-                        candidates[candidate].visited = 1;
-                        reachedAreas[reachedCount] = wallGroupAreaID;
-                        reachedCount = reachedCount + 1;
+                        _reachedAreas[_reachedCount] = _other;
+                        _reachedCount++;
+                        _candidates[_candidate].visited = 1;
+                        _reachedAreas[_reachedCount] = _second;
+                        _reachedCount++;
                     }
                 }
-            } while (readIndex < reachedCount);
+            } while (_readIndex < _reachedCount);
             return 0;
         }
 
