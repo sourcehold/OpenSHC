@@ -4,17 +4,25 @@
 # float/double constants are __real@<IEEE-754 hex>, CRT functions their decorated name.
 # CRT functions are stubs: reccmp pairs them for labels but does not score their bodies.
 address|type|size|symbol
+0x0059e840|float|8|__real@3fdffe5ca0000000
 0x0059e848|float|8|__real@400921fb54411744
 0x0059e850|float|8|__real@4066800000000000
+0x0059e858|float|8|__real@3ff0000000000000
+0x0059e860|float|8|__real@4058119f3c70c997
 0x0059e868|float|8|__real@40239fbe76c8b439
 0x0059e870|float|8|__real@3fe8000000000000
 0x0059e878|float|8|__real@402e000000000000
+0x0059e880|float|8|__real@4008000000000000
+0x0059e890|float|8|__real@3fd0000000000000
+0x0059e898|float|8|__real@40139fbe76c8b439
 0x005a4e00|float|8|__real@4059000000000000
 0x005ab03c|float|4|__real@41f80000
 0x005ab0ac|float|4|__real@42000000
 0x005ab0b0|float|8|__real@403f000000000000
 0x005ab0f8|float|4|__real@42700000
+0x0057ecf1|stub||__isnan
 0x0057ed20|stub||__ftol2_sse
+0x0057ee10|stub||__CIatan
 0x0057eef0|stub||__CIsqrt
 0x0057eff0|stub||__CItan
 0x0057f120|stub||__CIcos
