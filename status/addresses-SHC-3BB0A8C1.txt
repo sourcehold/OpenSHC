@@ -49149,7 +49149,7 @@ SHC_3BB0A8C1_0x0052B390 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052B630 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052B860 | 91.2% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x0052B860 | 91.2% | Reimplemented; the original keeps two identical markTribeAsAnimalTribe arms (tribe types 17 and 18) that MSVC merges here, which shifts every branch by 10 bytes
 
 SHC_3BB0A8C1_0x0052B9A0 | 0.0% | Pending
 
