@@ -38317,7 +38317,7 @@ SHC_3BB0A8C1_0x004F1C50 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004F1C60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F1CE0 | 89.6% | Register allocation of tile arithmetic and parameter loads
+SHC_3BB0A8C1_0x004F1CE0 | 89.6% | Tile sum computed straight into edi; the original builds it in ebx and copies, which shifts the jump table
 
 SHC_3BB0A8C1_0x004F1FDC | 0.0% | Pending
 
@@ -49235,7 +49235,7 @@ SHC_3BB0A8C1_0x0052B9E8 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052B9F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052BA10 | 87.5% | ebx/ebp swap tile vs zero
+SHC_3BB0A8C1_0x0052BA10 | 87.5% | ebx/ebp swap between the shared zero constant and tile (tile is colored first and takes ebx on the tie)
 
 SHC_3BB0A8C1_0x0052BB40 | 0.0% | Pending
 
@@ -49299,7 +49299,7 @@ SHC_3BB0A8C1_0x0052DF60 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052E020 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052E120 | 77.5% | Binary-map base folded into the y*400 induction variable; register naming
+SHC_3BB0A8C1_0x0052E120 | 86.6% | Binary-map base folded into the y*400 induction variable; this kept in esi across the flood-fill call
 
 SHC_3BB0A8C1_0x0052E1A0 | 0.0% | Pending
 

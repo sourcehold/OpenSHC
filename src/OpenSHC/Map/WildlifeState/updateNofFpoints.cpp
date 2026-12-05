@@ -54,7 +54,7 @@ namespace Map {
                 int const areaID
                     = (short)DAT_TileMapState::instance
                           .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
-                if (separateAreaID != areaID || (uint)x > 399 || (uint)y > 399
+                if (separateAreaID != areaID || x < 0 || x > 399 || y < 0 || y > 399
                     || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == '\0') {
                     continue;
                 }
