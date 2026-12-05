@@ -1,5 +1,7 @@
 #include "../EntityState.func.hpp"
 
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 
 namespace OpenSHC {
@@ -10,7 +12,8 @@ namespace Map {
         void EntityState::flagUnitsWithActiveEntity()
         {
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
-                if (this->entityArray[entityID].logicalState == 2 && this->entityArray[entityID].unitID > 0) {
+                if (this->entityArray[entityID].logicalState == OpenSHC::Map::Entities::Enums::ELS_ACTIVE
+                    && this->entityArray[entityID].unitID > 0) {
                     DAT_UnitsState::instance.units[this->entityArray[entityID].unitID].field_0x39a = 1;
                 }
             }

@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -25,7 +26,7 @@ namespace Map {
             int const unitArea
                 = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
-                if (this->entityArray[entityID].logicalState != 2
+                if (this->entityArray[entityID].logicalState != OpenSHC::Map::Entities::Enums::ELS_ACTIVE
                     || this->entityArray[entityID].entityType != OpenSHC::Map::Entities::ET_COW_POISON_CLOUD
                     || this->entityArray[entityID].unknownAnimationFrameRelated > 1000
                     || this->entityArray[entityID].unknownDistanceRelatedValue != 0) {

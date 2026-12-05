@@ -1,6 +1,7 @@
 #include "../EntityState.func.hpp"
 
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -14,7 +15,8 @@ namespace Map {
         {
             DAT_EntityState::instance.fireCount = 0;
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
-                if (this->entityArray[entityID].logicalState != 0 && this->entityArray[entityID].logicalState == 2
+                if (this->entityArray[entityID].logicalState != OpenSHC::Map::Entities::Enums::ELS_UNUSED
+                    && this->entityArray[entityID].logicalState == OpenSHC::Map::Entities::Enums::ELS_ACTIVE
                     && this->entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_FIRE) {
                     DAT_TileMapState::instance.OccupancyLayer[this->entityArray[entityID].tile] |= 1
                         << (this->entityArray[entityID].owner - 1);

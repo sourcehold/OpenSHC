@@ -1,5 +1,7 @@
 #include "../EntityState.func.hpp"
 
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 
 namespace OpenSHC {
@@ -17,8 +19,8 @@ namespace Map {
                 return TRUE;
             }
             for (int i = 1; i < 25; i++) {
-                if (this->entityArray[i].logicalState != 0 && this->entityArray[i].entityType == entityType
-                    && this->entityArray[i].owner == playerID) {
+                if (this->entityArray[i].logicalState != OpenSHC::Map::Entities::Enums::ELS_UNUSED
+                    && this->entityArray[i].entityType == entityType && this->entityArray[i].owner == playerID) {
                     return TRUE;
                 }
             }

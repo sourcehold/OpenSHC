@@ -1,5 +1,7 @@
 #include "../Entities.func.hpp"
 
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 
@@ -13,7 +15,8 @@ namespace Map {
         if (variant == 0) {
             if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
                 >= 16) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+                    = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
                 DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 15;
             }
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
@@ -25,7 +28,8 @@ namespace Map {
         if (variant == 1) {
             if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
                 >= 8) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+                    = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
                 DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 7;
             }
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2

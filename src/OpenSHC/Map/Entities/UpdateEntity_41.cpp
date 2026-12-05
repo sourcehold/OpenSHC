@@ -1,6 +1,7 @@
 #include "../Entities.func.hpp"
 
 #include "OpenSHC/IO/Graphics/GmID.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
@@ -18,7 +19,8 @@ namespace Map {
         int const animTick
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
         if (DAT_EntityDefinedData::instance.SharedEntityAnimationFrames[animTick] <= 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+                = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
             DAT_GameState::instance.playerDataArray[ownerID].someCount33 = 70;
         } else {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength

@@ -1,6 +1,7 @@
 #include "../Entities.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -22,7 +23,8 @@ namespace Map {
                 - animFrame + 15;
         } else if (animFrame > 1016) {
             if (animFrame == 1024) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+                    = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
             } else {
                 DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
                     = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -39,7 +40,8 @@ namespace Map {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 += 16;
         }
         if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround != 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+                = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
             MACRO_CALL(OpenSHC::Map::Entities_Func::SomeFireSpreadFunction)(
                 DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].owner,
                 DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].microX,
@@ -55,7 +57,8 @@ namespace Map {
         }
         if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].orientation == 76) {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].orientation = 60;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+                = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
         }
     }
 

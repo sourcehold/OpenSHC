@@ -1,5 +1,7 @@
 #include "../EntityState.func.hpp"
 
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -14,7 +16,7 @@ namespace Map {
         {
             int entityID = this->everyTenTicks;
             for (; entityID < countof(this->entityArray); entityID++) {
-                if (this->entityArray[entityID].logicalState == 0) {
+                if (this->entityArray[entityID].logicalState == OpenSHC::Map::Entities::Enums::ELS_UNUSED) {
                     break;
                 }
                 if (entityID >= countof(this->entityArray) - 1) {
@@ -31,7 +33,7 @@ namespace Map {
             this->entityArray[entityID].microX = microX;
             this->entityArray[entityID].microY = microY;
             this->entityArray[entityID].height = height;
-            this->entityArray[entityID].logicalState = 5;
+            this->entityArray[entityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_SPAWNED_NO_MOVE;
             this->entityArray[entityID].colorUnk = 0;
             MACRO_CALL_MEMBER(EntityState_Func::setEntityParameters, this)(entityID, entityType, gmLookupValue);
             this->entityArray[entityID].field_0x12 = 0;

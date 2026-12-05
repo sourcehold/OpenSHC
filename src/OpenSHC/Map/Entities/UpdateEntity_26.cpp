@@ -1,5 +1,7 @@
 #include "../Entities.func.hpp"
 
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 
@@ -29,7 +31,8 @@ namespace Map {
         int const nextFrame
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated + 1;
         if (nextFrame > 71) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+                = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
         } else {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = nextFrame;
         }

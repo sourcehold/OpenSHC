@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
@@ -14,7 +15,7 @@ namespace Map {
         void EntityState::refreshPoisonCloudNearUnit(int unitID)
         {
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
-                if (this->entityArray[entityID].logicalState == 2
+                if (this->entityArray[entityID].logicalState == OpenSHC::Map::Entities::Enums::ELS_ACTIVE
                     && this->entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_COW_POISON_CLOUD
                     && this->entityArray[entityID].unknownAnimationFrameRelated <= 1000) {
                     MACRO_CALL_MEMBER(

@@ -1,5 +1,7 @@
 #include "../Entities.func.hpp"
 
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
 
@@ -38,7 +40,8 @@ namespace Map {
                 + 24;
             if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
                 >= 200) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+                    = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
                 return;
             }
             if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
@@ -64,7 +67,8 @@ namespace Map {
                 + frame;
             return;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
+        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+            = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
     }
 
 }

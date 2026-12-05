@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 
@@ -13,7 +14,7 @@ namespace Map {
         BOOLEnum EntityState::isBrazierNearby(int unitX, int unitY, int unitZ)
         {
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
-                if (this->entityArray[entityID].logicalState == 2
+                if (this->entityArray[entityID].logicalState == OpenSHC::Map::Entities::Enums::ELS_ACTIVE
                     && this->entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_BRAZIER) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
