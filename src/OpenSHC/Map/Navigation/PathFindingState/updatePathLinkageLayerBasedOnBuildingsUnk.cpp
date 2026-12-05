@@ -57,14 +57,14 @@ namespace Map {
             _height = DAT_TileMapState::instance.HeightLayer[tile];
             _building = DAT_TileMapState::instance.BuildingLayer[tile];
             _result = FALSE;
-            _maxHeight = _height + 16;
             _minHeight = _height - 16;
+            _maxHeight = _height + 16;
             if ((_logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
                 _height
                     += MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                         DAT_BuildingsState::ptr)(_building);
-                _maxHeight = _height + 16;
                 _minHeight = _height - 16;
+                _maxHeight = _height + 16;
             }
             if (_building != 0) {
                 if (DAT_BuildingDefinedData::instance
@@ -78,13 +78,13 @@ namespace Map {
                     _result = TRUE;
                 }
             }
-            int _onKeep = 0;
-            int _onStairs = 0;
-            int _onWall = 0;
-            int _onOpenGround = 0;
-            byte _blocked = 0;
             _kind = 0;
             _linkageResult = 0;
+            byte _blocked = 0;
+            int _onWall = 0;
+            int _onKeep = 0;
+            int _onStairs = 0;
+            int _onOpenGround = 0;
             DAT_TileMapState::instance.PathLinkageLayer[tile] = 0;
             // classify the tile itself
             if ((_logic & L_CLIMBABLE) == 0) {
