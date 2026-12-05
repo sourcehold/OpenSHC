@@ -41,9 +41,9 @@ namespace Map {
             int tile, int maxDestinations, int area, int playerID, int shortenedDistance, int direction)
         {
             BuildingTypeInt _buildingType;
+            int _dIndex = 0;
             int const _origY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
             int const _origX = tile - DAT_ViewportRenderState::instance.translationMatrix[_origY].addXgetTile;
-            int _dIndex = 0;
             int _maxDistance = 10;
             if (shortenedDistance == 1) {
                 _maxDistance = 3;
