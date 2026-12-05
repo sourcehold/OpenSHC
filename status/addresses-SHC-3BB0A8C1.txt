@@ -49149,7 +49149,7 @@ SHC_3BB0A8C1_0x0052B390 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052B630 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052B860 | 91.2% | Reimplemented; the original keeps two identical markTribeAsAnimalTribe arms (tribe types 17 and 18) that MSVC merges here, which shifts every branch by 10 bytes
+SHC_3BB0A8C1_0x0052B860 | 91.2% | Reimplemented; the original keeps two identical markTribeAsAnimalTribe arms (tribe types 17 and 18) that MSVC merges here whether both go through MACRO_CALL_MEMBER or both are direct calls; only one direct plus one resolver call keeps them apart (quick_diff 1.0), which bypasses the resolver, so it is not used
 
 SHC_3BB0A8C1_0x0052B9A0 | 0.0% | Pending
 
