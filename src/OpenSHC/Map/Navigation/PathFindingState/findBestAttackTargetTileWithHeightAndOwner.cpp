@@ -59,7 +59,7 @@ namespace Map {
             int _direction;
             int _next;
             int _height;
-            short _cost;
+            int _cost;
             _bestX = -1;
             _bestY = -1;
             _bestTile = 0xffffffff;
@@ -171,7 +171,7 @@ namespace Map {
                 /*
                   expand along the arc: 1 direction on even distances, 3 on odd ones
                  */
-                _count = ((int)(char)this->searchQueue.currentDistance & 1) * 2 | 1;
+                _count = ((signed char)this->searchQueue.currentDistance & 1) * 2 | 1;
                 _pArc = DAT_ClimbLogicDefinedData::instance.field_0x13c[param_4];
                 do {
                     _direction = *_pArc;
