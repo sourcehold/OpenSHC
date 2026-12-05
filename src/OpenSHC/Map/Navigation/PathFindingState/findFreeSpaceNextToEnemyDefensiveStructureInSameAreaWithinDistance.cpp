@@ -124,15 +124,15 @@ namespace Map {
                         == 0) {
                         // an enemy wall, tower, crenel or gatehouse next to the free tile
                         int _target = 0;
+                        int const _freeY = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                        int const _freeX = this->searchQueue.xQueue[this->searchQueue.readIndex];
                         for (int _index = 0; _index < 4; _index++) {
                             XYPair const* const _offset
                                 = &DAT_ClimbLogicDefinedData::instance
                                        .OrderedOrientationBasedCardinalDirectionList[direction][_index];
-                            int const _candidate2 = DAT_ViewportRenderState::instance
-                                                        .translationMatrix[_offset->y
-                                                            + this->searchQueue.yQueue[this->searchQueue.readIndex]]
-                                                        .addXgetTile
-                                + _offset->x + this->searchQueue.xQueue[this->searchQueue.readIndex];
+                            int const _candidate2
+                                = DAT_ViewportRenderState::instance.translationMatrix[_offset->y + _freeY].addXgetTile
+                                + _offset->x + _freeX;
                             if ((DAT_TileMapState::instance.LogicLayer[_candidate2]
                                     & (L_WALL_OR_GATEHOUSE | L_CRENEL | L_KEEP_NON_MANOR_HOUSE))
                                     != 0

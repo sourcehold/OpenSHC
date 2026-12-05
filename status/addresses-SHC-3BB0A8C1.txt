@@ -25303,7 +25303,7 @@ SHC_3BB0A8C1_0x004A75B0 | 49.4% | frame two slots larger (0x30 vs 0x28), x and b
 
 SHC_3BB0A8C1_0x004A79A0 | 71.7% | start tile kept doubled, loop rotation in passes
 
-SHC_3BB0A8C1_0x004A7F50 | 93.3% | candidate address operand order, alloc
+SHC_3BB0A8C1_0x004A7F50 | 93.7% | loop alignment jumps, read index register
 
 SHC_3BB0A8C1_0x004A80B0 | 0.0% | Pending
 
