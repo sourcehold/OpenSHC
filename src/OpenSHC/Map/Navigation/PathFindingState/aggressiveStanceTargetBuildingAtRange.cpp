@@ -3,7 +3,11 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Location/Point8ShortXY.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -19,152 +23,159 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        using OpenSHC::Game::GameMode;
-        using OpenSHC::Map::Location::Point8ShortXY;
+        using OpenSHC::Game::GM_SOLITARY;
+        using OpenSHC::Map::Buildings::BT_CAMPFIRE;
+        using OpenSHC::Map::Buildings::BT_CAMPGROUND;
+        using OpenSHC::Map::Buildings::BT_KEEPDOOR;
+        using OpenSHC::Map::Buildings::BT_KEEPDOOR_LEFT;
+        using OpenSHC::Map::Buildings::BT_KEEPDOOR_RIGHT;
+        using OpenSHC::Map::Buildings::BT_KILLINGPIT;
+        using OpenSHC::Map::Buildings::BT_MANORHOUSE;
+        using OpenSHC::Map::Buildings::BT_PARADEGROUND;
+        using OpenSHC::Map::Buildings::BT_PARADEGROUND2;
+        using OpenSHC::Map::Buildings::BT_PARADEGROUND3;
+        using OpenSHC::Map::Buildings::BT_PARADEGROUND4;
+        using OpenSHC::Map::Buildings::BT_PARADEGROUND5;
+        using OpenSHC::Map::Buildings::BT_SIGNPOST;
+        using OpenSHC::Map::Buildings::BT_STOCKPILE;
+        using OpenSHC::Map::Buildings::BT_STONEKEEP;
+        using OpenSHC::Map::Buildings::BT_STRONGHOLD;
+        using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+        using OpenSHC::Map::LogicHelpers::L_BORDER;
+        using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
+        using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
+        using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
+
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A1230
         void PathFindingState::aggressiveStanceTargetBuildingAtRange(int unitID, int maxDistance)
         {
-            int (*paiVar4)[8];
-            uint uVar5;
-            uint uVar7;
-            int _nextCandidate;
-            int _tile;
-            short sVar1 = DAT_UnitsState::instance.units[unitID].x;
-            uVar5 = (uint)sVar1;
-            short sVar2 = DAT_UnitsState::instance.units[unitID].y;
-            uVar7 = (uint)sVar2;
-            this->calculations = this->calculations + 1;
+            uint const _unitX = DAT_UnitsState::instance.units[unitID].x;
+            uint const _unitY = DAT_UnitsState::instance.units[unitID].y;
+            this->calculations++;
             this->ALG_ResultTile = 0;
             this->ALG_ResultY = 0;
             this->ALG_ResultX = 0;
-            if (uVar5 > 399 || uVar7 > 399) {
+            if (_unitX > MC_MAP_XY_LIMIT_INCLUSIVE || _unitY > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[uVar7 * 400 + uVar5] == '\0') {
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[_unitY * MC_MAP_XY_LIMIT + _unitX] == 0) {
                 return;
             }
-            this->searchGeneration = this->searchGeneration + 1;
-            if (32000 < this->searchGeneration) {
+            this->searchGeneration++;
+            if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
             }
             this->searchQueue.currentDistance = 1;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.readIndex = 0;
-            this->searchQueue.yQueue[0] = sVar2;
+            this->searchQueue.yQueue[0] = (short)_unitY;
+            this->searchQueue.xQueue[0] = (short)_unitX;
             this->searchQueue.tilesQueue[0]
-                = DAT_ViewportRenderState::instance.translationMatrix[uVar7].addXgetTile + uVar5;
-            this->searchQueue.xQueue[0] = sVar1;
-            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]] = 1;
+                = DAT_ViewportRenderState::instance.translationMatrix[_unitY].addXgetTile + _unitX;
+            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
+                = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            if ((DAT_TileMapState::instance.LogicLayer[this->searchQueue.tilesQueue[0]] & 0x30) == 0
-                && this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                while ((_tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex],
-                    -1 < _tile && (_tile < 0x13a10))) {
-                    sVar1 = this->searchQueue.xQueue[this->searchQueue.readIndex];
-                    this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[_tile];
-                    sVar2 = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                    if (0x13a10 < (int)this->searchQueue.currentDistance) {
-                        return;
+            if ((DAT_TileMapState::instance.LogicLayer[this->searchQueue.tilesQueue[0]] & (L_BORDER | L_BORDER_EDGE))
+                != 0) {
+                return;
+            }
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+                int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if (_tile < 0) {
+                    return;
+                }
+                if (_tile >= MC_MAP_TILES_COUNT) {
+                    return;
+                }
+                int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
+                int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
+                    return;
+                }
+                if (this->searchQueue.currentDistance > maxDistance) {
+                    return;
+                }
+                for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction += 2) {
+                    int const _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
+                    uint const _logic = DAT_TileMapState::instance.LogicLayer[_next];
+                    if (DAT_TileMapState::instance.WalkLayer[_next] == this->searchGeneration) {
+                        continue;
                     }
-                    if ((int)this->searchQueue.currentDistance > maxDistance) {
-                        return;
-                    }
-                    for (int _direction = 0; _direction < 8; _direction = _direction + 2) {
-                        _nextCandidate
-                            = DAT_TileMapState::instance.directionTranslationMatrix[sVar2][_direction] + _tile;
-                        uVar5 = DAT_TileMapState::instance.LogicLayer[_nextCandidate];
-                        if (DAT_TileMapState::instance.WalkLayer[_nextCandidate] != this->searchGeneration) {
-                            if (DAT_TileMapState::instance.BuildingLayer[_nextCandidate] == 0) {
-                                /*
-                                  Is wall or gatehouseIs wall or gatehouse
-                                 */
-                                /*
-                                  TODO:FIXME: WallOwnerLayer contains player ids, not necessarily team ids
-                                 */
-                                if ((uVar5 & 0x100) != 0
-                                    && (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY
-                                        || (DAT_GameState::instance.mapAndTime.skirmishStrongWalls == 0))
-                                    && DAT_GameState::instance.mapAndTime
-                                            .playerTeams[(DAT_TileMapState::instance.WallOwnerLayer[_nextCandidate] & 7)
-                                                + 1]
-                                        != DAT_GameState::instance.mapAndTime
-                                            .playerTeams[DAT_UnitsState::instance.units[unitID].owner]) {
-                                    this->ALG_ResultTile = _nextCandidate;
+                    short const _buildingID = DAT_TileMapState::instance.BuildingLayer[_next];
+                    if (_buildingID != 0) {
+                        // an enemy building that can be damaged
+                        if (DAT_GameState::instance.mapAndTime.playerTeams[DAT_UnitsState::instance.units[unitID].owner]
+                            != DAT_GameState::instance.mapAndTime
+                                .playerTeams[DAT_BuildingsState::instance.buildings[_buildingID].owner]) {
+                            switch (DAT_BuildingsState::instance.buildings[_buildingID].buildingType) {
+                            case BT_STOCKPILE:
+                            case BT_MANORHOUSE:
+                            case BT_STONEKEEP:
+                            case BT_STRONGHOLD:
+                            case BT_CAMPFIRE:
+                            case BT_SIGNPOST:
+                            case BT_PARADEGROUND:
+                            case BT_CAMPGROUND:
+                            case BT_PARADEGROUND2:
+                            case BT_PARADEGROUND3:
+                            case BT_PARADEGROUND4:
+                            case BT_PARADEGROUND5:
+                            case BT_KILLINGPIT:
+                            case BT_KEEPDOOR_LEFT:
+                            case BT_KEEPDOOR_RIGHT:
+                            case BT_KEEPDOOR:
+                                break;
+                            default:
+                                if (MACRO_CALL_MEMBER(
+                                        OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHasHealthProperty,
+                                        DAT_BuildingsState::ptr)(_buildingID, _next)
+                                    != FALSE) {
+                                    this->ALG_ResultTile = _next;
                                     return;
-                                }
-                            } else {
-                                uVar7 = (uint)DAT_TileMapState::instance.BuildingLayer[_nextCandidate];
-                                if (DAT_GameState::instance.mapAndTime
-                                        .playerTeams[DAT_UnitsState::instance.units[unitID].owner]
-                                    != DAT_GameState::instance.mapAndTime
-                                        .playerTeams[DAT_BuildingsState::instance.buildings[uVar7].owner]) {
-                                    switch (DAT_BuildingsState::instance.buildings[uVar7].buildingType) {
-                                    case OpenSHC::Map::Buildings::BT_STOCKPILE:
-                                    case OpenSHC::Map::Buildings::BT_MANORHOUSE:
-                                    case OpenSHC::Map::Buildings::BT_STONEKEEP:
-                                    case OpenSHC::Map::Buildings::BT_STRONGHOLD:
-                                    case OpenSHC::Map::Buildings::BT_CAMPFIRE:
-                                    case OpenSHC::Map::Buildings::BT_SIGNPOST:
-                                    case OpenSHC::Map::Buildings::BT_PARADEGROUND:
-                                    case OpenSHC::Map::Buildings::BT_CAMPGROUND:
-                                    case OpenSHC::Map::Buildings::BT_PARADEGROUND2:
-                                    case OpenSHC::Map::Buildings::BT_PARADEGROUND3:
-                                    case OpenSHC::Map::Buildings::BT_PARADEGROUND4:
-                                    case OpenSHC::Map::Buildings::BT_PARADEGROUND5:
-                                    case OpenSHC::Map::Buildings::BT_KILLINGPIT:
-                                    case OpenSHC::Map::Buildings::BT_KEEPDOOR_LEFT:
-                                    case OpenSHC::Map::Buildings::BT_KEEPDOOR_RIGHT:
-                                    case OpenSHC::Map::Buildings::BT_KEEPDOOR:
-                                        break;
-                                    default:
-                                        BOOLEnum BVar3 = MACRO_CALL_MEMBER(
-                                            OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHasHealthProperty,
-                                            DAT_BuildingsState::ptr)(uVar7, _nextCandidate);
-                                        if (BVar3 != FALSE) {
-                                            this->ALG_ResultTile = _nextCandidate;
-                                            return;
-                                        }
-                                    }
-                                }
-                            }
-                            if ((uVar5 & 0x30) == 0) {
-                                /*
-                                  If not the border, enqueue next candidate
-                                 */
-                                DAT_TileMapState::instance.CertainPathLayer[_nextCandidate]
-                                    = (short)this->searchQueue.currentDistance + 1;
-                                DAT_TileMapState::instance.WalkLayer[_nextCandidate] = (short)this->searchGeneration;
-                                this->searchQueue.xQueue[this->searchQueue.writeIndex]
-                                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                          .short_.xOffset
-                                    + sVar1;
-                                this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                          .short_.yOffset
-                                    + sVar2;
-                                this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _nextCandidate;
-                                this->searchQueue.writeIndex = this->searchQueue.writeIndex + 1;
-                                if (0x13a10 <= (int)this->searchQueue.writeIndex) {
-                                    this->searchQueue.writeIndex = 0;
                                 }
                             }
                         }
-                    }
-
-                    this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
-                    if (0x13a10 <= (int)this->searchQueue.readIndex) {
-                        this->searchQueue.readIndex = 0;
-                    }
-                    if (this->searchQueue.readIndex == this->searchQueue.writeIndex) {
+                    } else if ((_logic & L_WALL_OR_GATEHOUSE) != 0
+                        && (DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY
+                            || DAT_GameState::instance.mapAndTime.skirmishStrongWalls == 0)
+                        && DAT_GameState::instance.mapAndTime
+                                .playerTeams[(DAT_TileMapState::instance.WallOwnerLayer[_next] & WO_OWNER_MASK) + 1]
+                            != DAT_GameState::instance.mapAndTime
+                                .playerTeams[DAT_UnitsState::instance.units[unitID].owner]) {
+                        // an enemy wall, unless skirmish walls are strong; WallOwnerLayer holds the player, not the
+                        // team
+                        this->ALG_ResultTile = _next;
                         return;
                     }
+                    if ((_logic & (L_BORDER | L_BORDER_EDGE)) == 0) {
+                        DAT_TileMapState::instance.CertainPathLayer[_next]
+                            = (short)this->searchQueue.currentDistance + 1;
+                        DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                        this->searchQueue.xQueue[this->searchQueue.writeIndex]
+                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
+                                  .short_.xOffset
+                            + _x;
+                        this->searchQueue.yQueue[this->searchQueue.writeIndex]
+                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
+                                  .short_.yOffset
+                            + _y;
+                        this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
+                        this->searchQueue.writeIndex++;
+                        if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
+                            this->searchQueue.writeIndex = 0;
+                        }
+                    }
+                }
+                this->searchQueue.readIndex++;
+                if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
+                    this->searchQueue.readIndex = 0;
                 }
             }
-            return;
         }
 
     }
