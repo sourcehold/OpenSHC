@@ -174,8 +174,8 @@ namespace Map {
                         continue;
                     }
                     tile = DAT_TroopValueState::instance.tile;
-                    y = DAT_TroopValueState::instance.y;
                     x = DAT_TroopValueState::instance.x;
+                    y = DAT_TroopValueState::instance.y;
                 } else {
                     continue;
                 }
