@@ -44,7 +44,7 @@ namespace Map {
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
-                    return TRUE;
+                    break;
                 }
                 int _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
@@ -55,13 +55,13 @@ namespace Map {
                     _distance = _distX;
                 }
                 if (_distance < _lowestDist) {
-                    *pY = _y;
                     *pX = _x;
+                    *pY = _y;
                     _lowestDist = _distance;
                 }
                 this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
-                    return TRUE;
+                    break;
                 }
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction += 2) {
                     int _candidate = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
