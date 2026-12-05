@@ -523,7 +523,7 @@ SHC_3BB0A8C1_0x00402C50 | 72.6% | the original spills param_4 * 4 and heightDiff
 
 SHC_3BB0A8C1_0x00402DA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402E20 | 57.8% | loop layout matches; height enregistered and clearance in esi instead of ebp
+SHC_3BB0A8C1_0x00402E20 | 57.8% | frame/register allocation: the original keeps clearance in ebp and adds 10 to height in its parameter slot, ours keeps height in ebp; slot order differs (slot_map: ours 19 slots, original 17). The separate set-up/stepping dispatch is right: inlining each stepping loop into its set-up branch drops to 32.6, because the original lays the loop bodies out in dispatch order 3, 0, 2, 1
 
 SHC_3BB0A8C1_0x00403200 | 0.0% | Pending
 
