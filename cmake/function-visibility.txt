@@ -468,3 +468,12 @@ OpenSHC::Map::Units::UpdateFireBallista
     OpenSHC::Map::Units::UnitsState::deselectUnit
 OpenSHC::Map::Units::UpdateHorseArcher
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::TroopValueState::recomputeAttackInfo
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingHeightForBuildingID
+    OpenSHC::Map::Buildings::BuildingsState::hasHumanPlayerUnitsOnBuilding
+    OpenSHC::Game::GameStateStructures::getTeamsDifferent
+    OpenSHC::IO::LowLevelMemory::fillMemory_ByteValue
+    OpenSHC::Map::Navigation::PathFindingState::updateAIZoneWithFloodFill0x20
+    OpenSHC::Map::Units::TroopValueState::attackInfoHasArch2Building
+    OpenSHC::Map::Units::TroopValueState::attackInfoHasHigh2Building
+    OpenSHC::Map::Units::TroopValueState::getTileInTargetedBuildingTiles
