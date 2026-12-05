@@ -28,10 +28,10 @@ namespace Map {
             int playerID, int sameTeamUnits, int someLogicalTileProperty, int tile, int distance)
         {
             this->calculations++;
-            this->searchGeneration++;
             this->ALGO_TotalTroopValue = 0;
             this->ALGO_TotalTroopCount = 0;
             this->field_0x64 = 0;
+            this->searchGeneration++;
             if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
@@ -56,8 +56,9 @@ namespace Map {
                     // sameTeamUnits 1 counts the player's team, 0 every other team, anything else all units
                     if (sameTeamUnits == 1) {
                         if (DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-                            != DAT_GameState::instance.mapAndTime
+                            == DAT_GameState::instance.mapAndTime
                                 .playerTeams[DAT_UnitsState::instance.units[unitID].owner]) {
+                        } else {
                             continue;
                         }
                     } else if (sameTeamUnits == 0
