@@ -228,9 +228,9 @@ namespace Map {
                 }
             }
             if (((DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].fixedRng
-                     ^ DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
+                     ^ DAT_GameState::instance.mapAndTime.totalGameTicksUnk ^ 8)
                     & 15)
-                    != 8
+                    != 0
                 || DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                     != OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk) {
                 return;
@@ -252,19 +252,19 @@ namespace Map {
                         > 16) {
                     continue;
                 }
-                int dx = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microXPosition
-                        < DAT_UnitsState::instance.units[i].microXPosition
+                int dx = DAT_UnitsState::instance.units[i].microXPosition
+                        > DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microXPosition
                     ? DAT_UnitsState::instance.units[i].microXPosition
                         - DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microXPosition
                     : DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microXPosition
                         - DAT_UnitsState::instance.units[i].microXPosition;
-                int dy = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microYPosition
-                        < DAT_UnitsState::instance.units[i].microYPosition
+                int dy = DAT_UnitsState::instance.units[i].microYPosition
+                        > DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microYPosition
                     ? DAT_UnitsState::instance.units[i].microYPosition
                         - DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microYPosition
                     : DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].microYPosition
                         - DAT_UnitsState::instance.units[i].microYPosition;
-                if ((dy < dx ? dx : dy) < 30 && crewCount[DAT_UnitsState::instance.units[i].owner] < 4) {
+                if ((dx > dy ? dx : dy) < 30 && crewCount[DAT_UnitsState::instance.units[i].owner] < 4) {
                     crew[DAT_UnitsState::instance.units[i].owner][crewCount[DAT_UnitsState::instance.units[i].owner]]
                         = i;
                     crewCount[DAT_UnitsState::instance.units[i].owner] += 1;
@@ -273,12 +273,13 @@ namespace Map {
             int crewOwner = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
             if (crewCount[crewOwner] != 4) {
                 // the tower is captured by the engineers of another player
-                crewOwner = 1;
-                while (crewCount[crewOwner] != 4) {
-                    crewOwner += 1;
-                    if (crewOwner >= 9) {
-                        return;
+                for (crewOwner = 1; crewOwner < 9; ++crewOwner) {
+                    if (crewCount[crewOwner] == 4) {
+                        break;
                     }
+                }
+                if (crewOwner >= 9) {
+                    return;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::deselectUnit, DAT_UnitsState::ptr)(
                     DAT_CurrentUnitSlotID::instance);
@@ -521,7 +522,6 @@ namespace Map {
                 != FALSE) {
                 return;
             }
-            int current = DAT_CurrentUnitSlotID::instance;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                 = OpenSHC::Map::Units::States::US_STATE_9Unk;
@@ -546,14 +546,12 @@ namespace Map {
             }
             if (DAT_GameSynchronyState::instance
                     .currentPlayerFullIDArray[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner]
-                == -1) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
-                    current, DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].tribeID);
-            } else {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::deselectUnit, DAT_UnitsState::ptr)(current);
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::UnitsState_Func::clearOrDeselectUnitFromSelection, DAT_UnitsState::ptr)(
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner, current, 0);
+                != -1) {
+                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::deselectUnit, DAT_UnitsState::ptr)(
+                    DAT_CurrentUnitSlotID::instance);
+                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::clearOrDeselectUnitFromSelection,
+                    DAT_UnitsState::ptr)(DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner,
+                    DAT_CurrentUnitSlotID::instance, 0);
                 int offsetIndex = SEC_RNG::instance.currentNumber2 % 16;
                 MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
                 // the engineers leave the tower
@@ -587,7 +585,7 @@ namespace Map {
                         offsetIndex = (offsetIndex + 1) % 16;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Map::Navigation::PathFindingState_Func::findWalkableTileThatDoesNotContainUnit,
-                            DAT_PathFindingState::ptr)(current,
+                            DAT_PathFindingState::ptr)(DAT_CurrentUnitSlotID::instance,
                             dx + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x,
                             dy + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y, 1);
                         tile = DAT_PathFindingState::instance.ALG_ResultTile;
@@ -632,6 +630,10 @@ namespace Map {
                 }
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 = 0;
+            } else {
+                MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
+                    DAT_CurrentUnitSlotID::instance,
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].tribeID);
             }
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(owner,
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x - 1,
