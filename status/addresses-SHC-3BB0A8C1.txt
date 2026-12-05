@@ -2449,7 +2449,7 @@ SHC_3BB0A8C1_0x004082A0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004083A0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004084A0 | 90.1% | atan arm x87 fxch scheduling; unresolved rdata constants and CRT calls
+SHC_3BB0A8C1_0x004084A0 | 93.1% | x87 operand order in the atan argument; loop-top alignment pad from the function address; 4.906, 0.25, 3.0 and __CIatan need float-literals.csv rows (94.8 with them)
 
 SHC_3BB0A8C1_0x00408770 | 0.0% | Pending
 
