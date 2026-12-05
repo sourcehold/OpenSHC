@@ -38317,7 +38317,7 @@ SHC_3BB0A8C1_0x004F1C50 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004F1C60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F1CE0 | 89.6% | Tile sum computed straight into edi; the original builds it in ebx and copies, which shifts the jump table
+SHC_3BB0A8C1_0x004F1CE0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F1FDC | 0.0% | Pending
 
