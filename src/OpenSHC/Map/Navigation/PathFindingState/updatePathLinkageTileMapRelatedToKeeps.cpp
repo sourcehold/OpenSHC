@@ -45,9 +45,9 @@ namespace Map {
                 DAT_TileMapState::instance.PathLinkageLayer[tileBelow] |= 1;
                 return;
             }
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[row].addXgetTile + x;
-            DAT_TileMapState::instance.PathLinkageLayer[tile] |= 4;
-            DAT_TileMapState::instance.PathLinkageLayer[tile + 1] |= 0x40;
+            x += DAT_ViewportRenderState::instance.translationMatrix[row].addXgetTile;
+            DAT_TileMapState::instance.PathLinkageLayer[x] |= 4;
+            DAT_TileMapState::instance.PathLinkageLayer[x + 1] |= 0x40;
         }
 
     }
