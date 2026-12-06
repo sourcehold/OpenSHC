@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
@@ -23,31 +24,31 @@ namespace Map {
             int newMaxEntityCount = 0;
             for (DAT_CurrentEntityID::instance = 1; (int)DAT_CurrentEntityID::instance < this->maxEntityCount;
                 DAT_CurrentEntityID::instance++) {
-                if (this->entityArray[DAT_CurrentEntityID::instance].logicalState == 0) {
+                if (this->entityArray[DAT_CurrentEntityID::instance].logicalState == Enums::ELS_UNUSED) {
                     continue;
                 }
                 newMaxEntityCount = DAT_CurrentEntityID::instance + 1;
                 this->totalEntityCount++;
                 switch (this->entityArray[DAT_CurrentEntityID::instance].logicalState) {
-                case 1:
-                    this->entityArray[DAT_CurrentEntityID::instance].logicalState = 2;
+                case Enums::ELS_SPAWNED:
+                    this->entityArray[DAT_CurrentEntityID::instance].logicalState = Enums::ELS_ACTIVE;
                     break;
-                case 5:
-                    this->entityArray[DAT_CurrentEntityID::instance].logicalState = 6;
+                case Enums::ELS_SPAWNED_NO_MOVE:
+                    this->entityArray[DAT_CurrentEntityID::instance].logicalState = Enums::ELS_ACTIVE_NO_MOVE;
                     break;
-                case 4:
+                case Enums::ELS_PROJECTILE_SPAWNED:
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::activateProjectileEntity, this)(
                         DAT_CurrentEntityID::instance);
                     break;
-                case 7:
+                case Enums::ELS_FADING_OUT:
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::tickEntityDecayCounter, this)(
                         DAT_CurrentEntityID::instance);
                     continue;
-                case 8:
+                case Enums::ELS_FADING_OUT_UPDATING:
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::tickEntityDecayCounter, this)(
                         DAT_CurrentEntityID::instance);
                     break;
-                case 3:
+                case Enums::ELS_REMOVE:
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::deleteEntity, this)(
                         DAT_CurrentEntityID::instance);
                     continue;
@@ -64,7 +65,7 @@ namespace Map {
                     this->entityArray[DAT_CurrentEntityID::instance].field_0x12 = 0;
                 }
                 this->entityArray[DAT_CurrentEntityID::instance].field_0x12++;
-                if (this->entityArray[DAT_CurrentEntityID::instance].logicalState != 6) {
+                if (this->entityArray[DAT_CurrentEntityID::instance].logicalState != Enums::ELS_ACTIVE_NO_MOVE) {
                     switch (this->entityArray[DAT_CurrentEntityID::instance].entityType) {
                     case Map::Entities::ET_FIRE:
                         break;
