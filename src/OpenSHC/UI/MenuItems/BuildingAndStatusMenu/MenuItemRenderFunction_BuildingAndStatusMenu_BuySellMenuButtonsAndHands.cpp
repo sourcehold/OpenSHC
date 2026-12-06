@@ -120,7 +120,7 @@ namespace UI {
                 int const failState
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                           .storageMarketFailState;
-                if (failState != 0) {
+                if (failState != Game::Player::Enums::SMFS_NONE) {
                     // Why the last deal failed, for a second: 9 "Not enough gold", 10 "Not enough goods", 13 to 18
                     // "No Granary built" to "No space in Armory".
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
@@ -134,7 +134,7 @@ namespace UI {
                                 .timeStorageMarketFailState)
                         > 1000) {
                         DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .storageMarketFailState = 0;
+                            .storageMarketFailState = Game::Player::Enums::SMFS_NONE;
                     }
                     return;
                 }
