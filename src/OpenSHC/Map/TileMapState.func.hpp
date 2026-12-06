@@ -492,7 +492,7 @@ namespace Map {
             void (TileMapState::*)(), false, Address::SHC_3BB0A8C1_0x005017A0, &TileMapState::forceFullTileMapRedraw)
         forceFullTileMapRedraw;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, int, int), false, Address::SHC_3BB0A8C1_0x005017C0,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x005017C0,
             &TileMapState::useEraserBrush)
         useEraserBrush;
 
@@ -660,7 +660,7 @@ namespace Map {
             &TileMapState::applyTreeBrushToLogicalLayer)
         applyTreeBrushToLogicalLayer;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(uint, int, uint), false, Address::SHC_3BB0A8C1_0x00508EC0,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, uint), false, Address::SHC_3BB0A8C1_0x00508EC0,
             &TileMapState::eraseAreaWithBrush)
         eraseAreaWithBrush;
 
@@ -688,7 +688,7 @@ namespace Map {
             void (TileMapState::*)(), false, Address::SHC_3BB0A8C1_0x005114C0, &TileMapState::updatePitchDitches)
         updatePitchDitches;
 
-        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, uint, uint), false, Address::SHC_3BB0A8C1_0x005116E0,
+        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x005116E0,
             &TileMapState::placePitchDitch)
         placePitchDitch;
 
