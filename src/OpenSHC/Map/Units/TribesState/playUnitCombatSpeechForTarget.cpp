@@ -5,7 +5,6 @@
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
-#include "OpenSHC/Map/Units/UnitTypeInt.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
