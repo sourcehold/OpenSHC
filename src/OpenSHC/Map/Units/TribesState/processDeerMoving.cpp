@@ -70,9 +70,9 @@ namespace Map {
                 }
                 return;
             }
-            if (this->tribes[tribeID].initialMoveOrderGiven == 0) {
+            if (this->tribes[tribeID].initialMoveOrderGiven == Map::Units::TIMS_NOT_GIVEN) {
                 int const unitID = this->tribes[tribeID].selectionTargetUnitID;
-                this->tribes[tribeID].initialMoveOrderGiven = 1;
+                this->tribes[tribeID].initialMoveOrderGiven = Map::Units::TIMS_GIVEN;
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(tribeID,
                     DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0, 0,
                     Map::Units::Instructions::UMSE_0);

@@ -46,7 +46,7 @@ namespace Map {
                 this->tribes[tribeID].movementSpeed = (short)minSpeed;
                 this->tribes[tribeID].field_0x200 = 0;
                 this->tribes[tribeID].field_0x202 = 0;
-                this->tribes[tribeID].initialMoveOrderGiven = 0;
+                this->tribes[tribeID].initialMoveOrderGiven = Map::Units::TIMS_NOT_GIVEN;
                 this->tribes[tribeID].field_0x208 = 0;
                 this->tribes[tribeID].unitsHealthPercentage = (short)(healthSum / size);
                 this->tribes[tribeID].field_0x20c = 0;

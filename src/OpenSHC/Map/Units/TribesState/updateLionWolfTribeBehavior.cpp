@@ -37,24 +37,24 @@ namespace Map {
             if (noTunnelers
                 && MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnDeerLionOrRabbit, this)(
                     tribeID, 500, Map::Units::UT_LIONSHWOLF)) {
-                this->tribes[tribeID].initialMoveOrderGiven = 1;
+                this->tribes[tribeID].initialMoveOrderGiven = Map::Units::TIMS_GIVEN;
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                 return;
             }
-            ushort const moveOrder = this->tribes[tribeID].initialMoveOrderGiven;
-            if (moveOrder == 0) {
+            TribeInitialMoveStateShort const moveOrder = this->tribes[tribeID].initialMoveOrderGiven;
+            if (moveOrder == Map::Units::TIMS_NOT_GIVEN) {
                 int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                this->tribes[tribeID].initialMoveOrderGiven = 2;
+                this->tribes[tribeID].initialMoveOrderGiven = Map::Units::TIMS_ROAMING;
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(tribeID,
                     DAT_UnitsState::instance.units[targetUnitID].x, DAT_UnitsState::instance.units[targetUnitID].y, 0,
                     0, Map::Units::Instructions::UMSE_0);
                 this->tribes[tribeID].tribeBehaviorType = Map::Units::STBT_1;
                 return;
             }
-            if (moveOrder == 1) {
+            if (moveOrder == Map::Units::TIMS_GIVEN) {
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                this->tribes[tribeID].initialMoveOrderGiven = 2;
+                this->tribes[tribeID].initialMoveOrderGiven = Map::Units::TIMS_ROAMING;
                 MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
                     DAT_WildlifeState::ptr)(tribeID, 2, 0);
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::standUpAllTribeUnits, this)(tribeID);
