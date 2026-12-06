@@ -29,7 +29,7 @@ namespace Map {
                     currentTribeID, unitSelectionIndex);
                 UnitLogicStateShort const logicalState = DAT_UnitsState::instance.units[unitID].logicalState;
                 ++unitSelectionIndex;
-                if ((logicalState == 1 || logicalState == Map::Units::ULS_NORMAL
+                if ((logicalState == Map::Units::ULS_SPAWNED || logicalState == Map::Units::ULS_NORMAL
                         || logicalState == Map::Units::ULS_TRANSITIONING)
                     && unitSelectionIndex >= smallerSize) {
                     DAT_UnitsState::instance.units[unitID].logicalState = Map::Units::ULS_REMOVE;
