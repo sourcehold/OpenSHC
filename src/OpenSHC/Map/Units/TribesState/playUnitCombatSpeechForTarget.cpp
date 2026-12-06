@@ -3,6 +3,7 @@
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
+#include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/Units/UnitTypeInt.hpp"
 
@@ -33,23 +34,33 @@ namespace Map {
             case Map::Units::UT_A_FIRETHROWER: {
                 int range;
                 if (unitType == Map::Units::UT_E_ARCHER) {
-                    range = DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[1]
-                        * DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[1];
+                    range = DAT_EntityDefinedData::instance
+                                .EntityTypeArrayForProjectileRange[Map::Entities::ET_ARROW_AND_DEFAULT]
+                        * DAT_EntityDefinedData::instance
+                              .EntityTypeArrayForProjectileRange[Map::Entities::ET_ARROW_AND_DEFAULT];
                 } else if (unitType == Map::Units::UT_E_XBOW) {
-                    range = DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[7]
-                        * DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[7];
+                    range = DAT_EntityDefinedData::instance
+                                .EntityTypeArrayForProjectileRange[Map::Entities::ET_CROSSBOWARROW]
+                        * DAT_EntityDefinedData::instance
+                              .EntityTypeArrayForProjectileRange[Map::Entities::ET_CROSSBOWARROW];
                 } else if (unitType == Map::Units::UT_A_ARCHER) {
-                    range = DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[1]
-                        * DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[1];
+                    range = DAT_EntityDefinedData::instance
+                                .EntityTypeArrayForProjectileRange[Map::Entities::ET_ARROW_AND_DEFAULT]
+                        * DAT_EntityDefinedData::instance
+                              .EntityTypeArrayForProjectileRange[Map::Entities::ET_ARROW_AND_DEFAULT];
                 } else if (unitType == Map::Units::UT_A_SLINGER) {
-                    range = DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[33]
-                        * DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[33];
+                    range = DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[Map::Entities::ET_SLINGER]
+                        * DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[Map::Entities::ET_SLINGER];
                 } else if (unitType == Map::Units::UT_A_HARCHER) {
-                    range = DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[1]
-                        * DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[1];
+                    range = DAT_EntityDefinedData::instance
+                                .EntityTypeArrayForProjectileRange[Map::Entities::ET_ARROW_AND_DEFAULT]
+                        * DAT_EntityDefinedData::instance
+                              .EntityTypeArrayForProjectileRange[Map::Entities::ET_ARROW_AND_DEFAULT];
                 } else if (unitType == Map::Units::UT_A_FIRETHROWER) {
-                    range = DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[34]
-                        * DAT_EntityDefinedData::instance.EntityTypeArrayForProjectileRange[34];
+                    range = DAT_EntityDefinedData::instance
+                                .EntityTypeArrayForProjectileRange[Map::Entities::ET_FIRETHROWER]
+                        * DAT_EntityDefinedData::instance
+                              .EntityTypeArrayForProjectileRange[Map::Entities::ET_FIRETHROWER];
                 } else {
                     range = unitID;
                 }
