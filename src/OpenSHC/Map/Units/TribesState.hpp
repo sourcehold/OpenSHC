@@ -123,9 +123,9 @@ namespace Map {
 
             BOOLEnum unitIsSelectedByPlayer(uint unitID);
 
-            void addUnitToTribe(uint unitID, int tribeID);
+            void addUnitToTribe(int unitID, int tribeID);
 
-            void removeUnitFromThisTribeIfInTribe(uint unitID, int tribeID);
+            void removeUnitFromThisTribeIfInTribe(int unitID, int tribeID);
 
             int getAvailableTribeID(int playerID);
 
@@ -263,7 +263,7 @@ namespace Map {
 
             void clearTribesNotOfUnitType(int playerID, int unitType);
 
-            void removeUnitFromTribe(uint unitID, int tribeID);
+            void removeUnitFromTribe(int unitID, int tribeID);
 
             int popUnitFromTribe(int tribeID);
 

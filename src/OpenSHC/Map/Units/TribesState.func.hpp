@@ -128,10 +128,10 @@ namespace Map {
             unitIsSelectedByPlayer;
 
             MACRO_FUNCTION_RESOLVER(
-                void (TribesState::*)(uint, int), false, Address::SHC_3BB0A8C1_0x00522590, &TribesState::addUnitToTribe)
+                void (TribesState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00522590, &TribesState::addUnitToTribe)
             addUnitToTribe;
 
-            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(uint, int), false, Address::SHC_3BB0A8C1_0x00522630,
+            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00522630,
                 &TribesState::removeUnitFromThisTribeIfInTribe)
             removeUnitFromThisTribeIfInTribe;
 
@@ -396,7 +396,7 @@ namespace Map {
                 &TribesState::clearTribesNotOfUnitType)
             clearTribesNotOfUnitType;
 
-            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(uint, int), false, Address::SHC_3BB0A8C1_0x00525A70,
+            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00525A70,
                 &TribesState::removeUnitFromTribe)
             removeUnitFromTribe;
 

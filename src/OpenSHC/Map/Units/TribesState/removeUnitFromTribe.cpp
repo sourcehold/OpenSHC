@@ -10,11 +10,11 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00525A70
-        void TribesState::removeUnitFromTribe(uint unitID, int tribeID)
+        void TribesState::removeUnitFromTribe(int unitID, int tribeID)
         {
             if (DAT_UnitsState::instance.units[unitID].tribeID != 0
-                || (this->tribes[tribeID].unitSelectionBitMasked[(int)unitID / 16]
-                       & DAT_UnitSelectionDefinedData::instance.BitMaskHelper[(int)unitID % 16])
+                || (this->tribes[tribeID].unitSelectionBitMasked[unitID / 16]
+                       & DAT_UnitSelectionDefinedData::instance.BitMaskHelper[unitID % 16])
                     != 0) {
                 short const size = this->tribes[tribeID].size;
                 if (size > 0) {
@@ -23,8 +23,8 @@ namespace Map {
                 if (this->tribes[tribeID].size <= 0) {
                     this->tribes[tribeID].tribeState = Map::Enums::TS_DISBANDED;
                 }
-                int const wordIndex = (int)unitID / 16;
-                int const bitIndex = (int)unitID % 16;
+                int const wordIndex = unitID / 16;
+                int const bitIndex = unitID % 16;
                 this->tribes[tribeID].unitSelectionBitMasked[wordIndex]
                     &= DAT_UnitSelectionDefinedData::instance.BitMaskHelper2[bitIndex];
                 if (DAT_UnitsState::instance.units[unitID].tribeID == tribeID) {
