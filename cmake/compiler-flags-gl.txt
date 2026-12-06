@@ -280,6 +280,11 @@ src/OpenSHC/Map/Units/UpdateMinerIronFetcher.cpp
 src/OpenSHC/Map/Units/UpdateWorker_ConsiderTakingABreakUnk.cpp
 src/OpenSHC/Map/Units/UnitsState/isWorkplaceBuildingOnAdjacentTile.cpp
 src/OpenSHC/Map/Units/ConsiderHavingABreakNowUnk.cpp
+src/OpenSHC/Map/WildlifeState/floodFillField13FromCell.cpp
+src/OpenSHC/Map/WildlifeState/floodFillField20FromCell.cpp
+src/OpenSHC/Map/WildlifeState/updateWildlife.cpp
+src/OpenSHC/Map/LandscapeState/getValueFrom0UpTo3ForTreeTypeAndTreeStage.cpp
+src/OpenSHC/Map/LandscapeState/updateTreeStage.cpp
 src/OpenSHC/Map/Units/UnitsState/acquireShootTarget.cpp
 src/OpenSHC/Map/Units/UnitsState/calculateUnitMovementSpeed.cpp
 src/OpenSHC/Map/Units/UnitsState/chooseHusbandAndWife.cpp
