@@ -362,20 +362,95 @@ namespace Map {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 0;
             }
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSheetFrameOffset = 9;
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].moveInstructionSpeedDelayTracker == 0) {
+            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].moveInstructionSpeedDelayTracker != 0) {
+                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].moveInstructionSpeedDelayTracker
+                    > 70) {
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = -1;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
+                } else {
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
+                }
+            } else {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSheetFrameOffset = 9;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 1;
-            } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].moveInstructionSpeedDelayTracker
-                <= 70) {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
-            } else {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = -1;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
             }
             int current = DAT_CurrentUnitSlotID::instance;
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::hasUnitReachedDestination, DAT_UnitsState::ptr)(
                     current)
-                == FALSE) {
+                != FALSE) {
+                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetingType
+                    == OpenSHC::Map::Units::UIT_ATTACK_WALL) {
+                    if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::isAtSecondaryDestination,
+                            DAT_UnitsState::ptr)(current)
+                        != FALSE) {
+                        if (MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Units::UnitsState_Func::findFreeTileNearby, DAT_UnitsState::ptr)(
+                                current, DAT_UnitsState::instance.units[current].targetedBuildingTile)
+                            == DAT_UnitsState::instance.units[current].digTileTarget) {
+                            // arrived at the wall
+                            DAT_UnitsState::instance.units[current].state.generic
+                                = OpenSHC::Map::Units::States::US_STAND_UPUnk;
+                            return;
+                        }
+                    } else if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit,
+                                   DAT_UnitsState::ptr)(current,
+                                   DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].destinationX_2Unk,
+                                   DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].destinationY_2Unk, 0)
+                        != FALSE) {
+                        return;
+                    }
+                    int freeTile;
+                    int wallTile;
+                    if (MACRO_CALL_MEMBER(
+                            OpenSHC::Map::Navigation::PathFindingState_Func::findAccessibleWallAndNearbyFreeTile,
+                            DAT_PathFindingState::ptr)(DAT_CurrentUnitSlotID::instance,
+                            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile,
+                            &freeTile, &wallTile)
+                        != FALSE) {
+                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit,
+                            DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance,
+                            freeTile
+                                - DAT_ViewportRenderState::instance
+                                    .translationMatrix[DAT_ViewportRenderState::instance
+                                            .tileTranslationMatrix_YComponent[freeTile]]
+                                    .addXgetTile,
+                            DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[freeTile], 0);
+                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetingType
+                            = OpenSHC::Map::Units::UIT_ATTACK_WALL;
+                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
+                            = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
+                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetID_OR_targetBuildingID
+                            = (short)wallTile;
+                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile = wallTile;
+                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].digTileTarget = freeTile;
+                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].attackAtTileY
+                            = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[wallTile];
+                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].attackAtTileX = (short)wallTile
+                            - (short)DAT_ViewportRenderState::instance
+                                  .translationMatrix[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
+                                          .attackAtTileY]
+                                  .addXgetTile;
+                        return;
+                    }
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
+                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x3bc = 0;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetingType
+                        = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile = 0;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].digTileTarget = 0;
+                } else {
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
+                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x3bc = 0;
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile = 0;
+                    return;
+                }
+            } else {
                 // keep looking for a better place at the wall
                 if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetingType
                         == OpenSHC::Map::Units::UIT_ATTACK_WALL
@@ -393,73 +468,6 @@ namespace Map {
                 }
                 return;
             }
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetingType
-                != OpenSHC::Map::Units::UIT_ATTACK_WALL) {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x3bc = 0;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile = 0;
-                return;
-            }
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::isAtSecondaryDestination, DAT_UnitsState::ptr)(
-                    current)
-                == FALSE) {
-                if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
-                        current, DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].destinationX_2Unk,
-                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].destinationY_2Unk, 0)
-                    != FALSE) {
-                    return;
-                }
-            } else if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::findFreeTileNearby, DAT_UnitsState::ptr)(
-                           current, DAT_UnitsState::instance.units[current].targetedBuildingTile)
-                == DAT_UnitsState::instance.units[current].digTileTarget) {
-                // arrived at the wall
-                DAT_UnitsState::instance.units[current].state.generic = OpenSHC::Map::Units::States::US_STAND_UPUnk;
-                return;
-            }
-            int freeTile;
-            int wallTile;
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findAccessibleWallAndNearbyFreeTile,
-                    DAT_PathFindingState::ptr)(DAT_CurrentUnitSlotID::instance,
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile, &freeTile,
-                    &wallTile)
-                != FALSE) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
-                    DAT_CurrentUnitSlotID::instance,
-                    freeTile
-                        - DAT_ViewportRenderState::instance
-                            .translationMatrix[DAT_ViewportRenderState::instance
-                                    .tileTranslationMatrix_YComponent[freeTile]]
-                            .addXgetTile,
-                    DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[freeTile], 0);
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetingType
-                    = OpenSHC::Map::Units::UIT_ATTACK_WALL;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                    = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetID_OR_targetBuildingID
-                    = (short)wallTile;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile = wallTile;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].digTileTarget = freeTile;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].attackAtTileY
-                    = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[wallTile];
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].attackAtTileX = (short)wallTile
-                    - (short)DAT_ViewportRenderState::instance
-                          .translationMatrix[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
-                                  .attackAtTileY]
-                          .addXgetTile;
-                return;
-            }
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x3bc = 0;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetingType
-                = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile = 0;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].digTileTarget = 0;
         } else if (state == OpenSHC::Map::Units::States::US_STAND_UPUnk) {
             // docking at the wall
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSpeed = 5;
@@ -580,14 +588,15 @@ namespace Map {
                     int x;
                     int y;
                     while (tile == 0) {
-                        int dx = DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][0];
-                        int dy = DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][1];
-                        offsetIndex = (offsetIndex + 1) % 16;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Map::Navigation::PathFindingState_Func::findWalkableTileThatDoesNotContainUnit,
                             DAT_PathFindingState::ptr)(DAT_CurrentUnitSlotID::instance,
-                            dx + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x,
-                            dy + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y, 1);
+                            DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][0]
+                                + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x,
+                            DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][1]
+                                + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y,
+                            1);
+                        offsetIndex = (offsetIndex + 1) % 16;
                         tile = DAT_PathFindingState::instance.ALG_ResultTile;
                         y = DAT_PathFindingState::instance.ALG_ResultY;
                         x = DAT_PathFindingState::instance.ALG_ResultX;
