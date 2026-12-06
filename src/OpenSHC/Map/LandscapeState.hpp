@@ -25,8 +25,8 @@ namespace Map {
     using OpenSHC::Commands::MappersEnum;
     using OpenSHC::IO::PackagedFileMagicNum;
     using OpenSHC::Map::WindState;
-    using OpenSHC::Map::Rocks::Enums::RockType;
     using OpenSHC::Map::Rocks::Rock;
+    using OpenSHC::Map::Rocks::Enums::RockType;
     using OpenSHC::Map::Trees::Tree;
     using OpenSHC::Map::Trees::TreeType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
