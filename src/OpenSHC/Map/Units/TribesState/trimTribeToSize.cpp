@@ -16,15 +16,14 @@ namespace Map {
             // fixme: the original ignores tribeID and trims the tribe in DAT_CurrentTribeID
             int const currentTribeID = DAT_CurrentTribeID::instance;
             int unitSelectionIndex = 0;
-            TribesState* const shifted = (TribesState*)((char*)this + currentTribeID * sizeof(Tribe));
             if (this->tribes[currentTribeID].tribeState == Map::Enums::TS_UNUSED) {
                 return;
             }
-            int const size = shifted->tribes[0].size;
+            int const size = this->tribes[currentTribeID].size;
             if (size < smallerSize || size <= 0) {
                 return;
             }
-            for (; unitSelectionIndex < shifted->tribes[0].size;) {
+            for (; unitSelectionIndex < this->tribes[currentTribeID].size;) {
                 int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     currentTribeID, unitSelectionIndex);
                 UnitLogicStateShort const logicalState = DAT_UnitsState::instance.units[unitID].logicalState;

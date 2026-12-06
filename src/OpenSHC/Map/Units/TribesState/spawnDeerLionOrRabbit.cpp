@@ -26,8 +26,7 @@ namespace Map {
             if (this->tribes[tribeID].predatorNearby != 0) {
                 return FALSE;
             }
-            TribesState* const shifted = (TribesState*)((char*)this + tribeID * sizeof(Tribe));
-            int const targetUnitID = shifted->tribes[0].selectionTargetUnitID;
+            int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
             int unitID = targetUnitID;
             if (unitType == Map::Units::UT_ANTELOPESHDEER) {
                 unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getNonDyingUnit, this)(tribeID);
@@ -38,18 +37,18 @@ namespace Map {
             int const x = DAT_UnitsState::instance.units[unitID].x;
             int const y = DAT_UnitsState::instance.units[unitID].y;
             int const terrainHeight = DAT_UnitsState::instance.units[unitID].terrainOrClimbHeight;
-            short const herdMinSize = shifted->tribes[0].herdMinSize;
-            short const size = shifted->tribes[0].size;
+            short const herdMinSize = this->tribes[tribeID].herdMinSize;
+            short const size = this->tribes[tribeID].size;
             int const roll = SEC_RNG::instance.currentNumber2 & 0x7f;
             if (size <= herdMinSize) {
                 spawnInterval /= 4;
             }
-            ++shifted->tribes[0].field_0x284;
-            if (shifted->tribes[0].field_0x284 < spawnInterval) {
+            ++this->tribes[tribeID].field_0x284;
+            if (this->tribes[tribeID].field_0x284 < spawnInterval) {
                 return FALSE;
             }
-            shifted->tribes[0].field_0x284 = 0;
-            if (size >= shifted->tribes[0].herdMaxSize) {
+            this->tribes[tribeID].field_0x284 = 0;
+            if (size >= this->tribes[tribeID].herdMaxSize) {
                 return FALSE;
             }
             int chance;
