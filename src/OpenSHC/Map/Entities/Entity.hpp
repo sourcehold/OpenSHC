@@ -9,12 +9,14 @@
 #pragma once
 
 #include "OpenSHC/Map/Entities/EntityTypeShort.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalStateShort.hpp"
 
 namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
         using OpenSHC::Map::Entities::EntityTypeShort;
+        using OpenSHC::Map::Entities::Enums::EntityLogicalStateShort;
 
 #pragma pack(push, 1)
         // SIZE: 0x000000E8
@@ -36,7 +38,7 @@ namespace Map {
             short nextEntityOnThisTileByID; // 0x0000001E length: 2
             short imageID; // 0x00000020 length: 2
             byte unused_0x22[6]; // 0x00000022 length: 6
-            short logicalState; // 0x00000028 length: 2
+            EntityLogicalStateShort logicalState; // 0x00000028 length: 2
             EntityTypeShort entityType; // 0x0000002A length: 2
             short owner; // 0x0000002C length: 2
             byte unused_0x2e[2]; // 0x0000002E length: 2
