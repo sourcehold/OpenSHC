@@ -18,7 +18,7 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00526F00
         BOOLEnum TribesState::commandUnitsToLocation(
-            int tribeID, uint destinationX, uint destinationY, undefined4 matchUnitSpeeds)
+            int tribeID, uint destinationX, uint destinationY, bool matchUnitSpeeds)
         {
             int index = 0;
             BOOLEnum noneCommanded;
@@ -68,7 +68,7 @@ namespace Map {
                         DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 1;
                         continue;
                     }
-                    if ((char)matchUnitSpeeds == 0) {
+                    if (!matchUnitSpeeds) {
                         UnitTypeShort const unitType = DAT_UnitsState::instance.units[unitID].unitType;
                         if (unitType == Map::Units::UT_S_FBALLISTA || unitType == Map::Units::UT_S_CATAPULT
                             || unitType == Map::Units::UT_S_SHIELD || unitType == Map::Units::UT_S_TOWER
@@ -90,7 +90,7 @@ namespace Map {
             if (noneCommanded) {
                 return FALSE;
             }
-            if ((char)matchUnitSpeeds != 0) {
+            if (matchUnitSpeeds) {
                 DAT_TribesState::instance.tribes[tribeID].freeUnitSpeeds = 0;
             }
             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(

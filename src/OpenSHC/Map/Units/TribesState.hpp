@@ -285,7 +285,7 @@ namespace Map {
                 int tribeID, uint x1, uint y1, int rallyBool, int storeAsRallyPoint, UnitMatchSpeedEnum speedMatching);
 
             BOOLEnum commandUnitsToLocation(
-                int tribeID, uint destinationX, uint destinationY, undefined4 matchUnitSpeeds);
+                int tribeID, uint destinationX, uint destinationY, bool matchUnitSpeeds);
 
             void computeTribePercentages(int tribeID);
 

@@ -432,7 +432,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x005263A0, &TribesState::giveTribeMoveInstruction)
             giveTribeMoveInstruction;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (TribesState::*)(int, uint, uint, undefined4), false,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (TribesState::*)(int, uint, uint, bool), false,
                 Address::SHC_3BB0A8C1_0x00526F00, &TribesState::commandUnitsToLocation)
             commandUnitsToLocation;
 
