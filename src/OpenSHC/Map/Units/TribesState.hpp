@@ -59,7 +59,7 @@ namespace Map {
             UnitIDMovementDistancePair someUnitIDMovementDistancePair[1001]; // 0x000FA410 length: 4004
             int someUnitIDArrayCount; // 0x000FB3B4 length: 4
             int fcn_mtribe; // 0x000FB3B8 length: 4
-            int tribeCopiedToSlot0; // 0x000FB3BC length: 4
+            BOOLEnum tribeCopiedToSlot0; // 0x000FB3BC length: 4
             int unknownX_01; // 0x000FB3C0 length: 4
             int unknownY_01; // 0x000FB3C4 length: 4
             DWORD constructorTime; // 0x000FB3C8 length: 4
@@ -91,15 +91,15 @@ namespace Map {
 
             UnitType getMajoritySelectedUnitType(int tribeID, int* maximumCount);
 
-            void playUnitSelectionSound(int param_1);
+            void playUnitSelectionSound(int tribeID);
 
             void playUnitCombatSpeechForTarget(int selectionID, int unitID);
 
             void playUnitSelectSpeech(undefined4 param_1);
 
-            void playUnitMoveSpeech(undefined4 param_1);
+            void playUnitMoveSpeech(int tribeID);
 
-            void playAttackCommandFeedback(int param_1);
+            void playAttackCommandFeedback(int tribeID);
 
             void playPatrolCommandSpeech(undefined4 param_1);
 
@@ -123,9 +123,9 @@ namespace Map {
 
             BOOLEnum unitIsSelectedByPlayer(uint unitID);
 
-            void addUnitToTribe(uint unitID, int tribeID);
+            void addUnitToTribe(int unitID, int tribeID);
 
-            void removeUnitFromThisTribeIfInTribe(uint unitID, int tribeID);
+            void removeUnitFromThisTribeIfInTribe(int unitID, int tribeID);
 
             int getAvailableTribeID(int playerID);
 
@@ -151,7 +151,7 @@ namespace Map {
 
             void importStoredInfoFromSlot0(undefined4 param_1, int tribeID);
 
-            void trimTribeToSize(undefined4 tribeID, int smallerSize);
+            void trimTribeToSize(int tribeID, int smallerSize);
 
             void spawnUnitsForAITribe(AITribeType tribeType, int tileX, int tileY, int spawnOwnerUnk, UnitType unitType,
                 int unitCount, int ownerPlayerIndex);
@@ -263,13 +263,13 @@ namespace Map {
 
             void clearTribesNotOfUnitType(int playerID, int unitType);
 
-            void removeUnitFromTribe(uint unitID, int tribeID);
+            void removeUnitFromTribe(int unitID, int tribeID);
 
             int popUnitFromTribe(int tribeID);
 
             dword createAnimal(MappersEnum animalType, uint x, uint y, int tile);
 
-            BOOLEnum spawnDeerLionOrRabbit(int tribeID, int param_2, UnitType unitType);
+            BOOLEnum spawnDeerLionOrRabbit(int tribeID, int spawnInterval, UnitType unitType);
 
             BOOLEnum trySpawnAdditionalWildlifeForTribe(
                 int tribeID, int spawnIntervalTicks, int maxUnitsOfType, int unitType);
@@ -285,7 +285,7 @@ namespace Map {
                 int tribeID, uint x1, uint y1, int rallyBool, int storeAsRallyPoint, UnitMatchSpeedEnum speedMatching);
 
             BOOLEnum commandUnitsToLocation(
-                int tribeID, uint destinationX, uint destinationY, undefined4 matchUnitSpeeds);
+                int tribeID, uint destinationX, uint destinationY, bool matchUnitSpeeds);
 
             void computeTribePercentages(int tribeID);
 
@@ -304,11 +304,11 @@ namespace Map {
 
             void processDeerMoving(int tribeID);
 
-            void updateLionWolfTribeBehavior(int param_1);
+            void updateLionWolfTribeBehavior(int tribeID);
 
             void updateRabbitTribeBehavior(int tribeID);
 
-            void updateCamelTribeBehavior(int param_1);
+            void updateCamelTribeBehavior(int tribeID);
 
             void updateTribes();
         };
