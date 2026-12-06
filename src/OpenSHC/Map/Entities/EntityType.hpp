@@ -18,6 +18,8 @@ namespace Map {
             ET_CATAPULT = 2, // 0x00000002
             ET_TREBUCHET = 3, // 0x00000003
             ET_MANGONEL = 4, // 0x00000004
+            ET_FIRETHROW_SECONDARY = 5, // 0x00000005
+            ET_ARROWS_SECONDARY = 6, // 0x00000006
             ET_CROSSBOWARROW = 7, // 0x00000007
             ET_UNKNOWN_8 = 8, // 0x00000008
             ET_FIRE = 9, // 0x00000009
@@ -31,6 +33,7 @@ namespace Map {
             ET_DUST_CLOUD = 21, // 0x00000015
             ET_COW_POISON_CLOUD = 22, // 0x00000016
             ET_COW_FLYING = 23, // 0x00000017
+            ET_IMPACT_DEBRIS = 27, // 0x0000001B
             ET_SEAGULLUnk = 29, // 0x0000001D
             ET_UNKNOWN_30 = 30, // 0x0000001E
             ET_SLINGER = 33, // 0x00000021
