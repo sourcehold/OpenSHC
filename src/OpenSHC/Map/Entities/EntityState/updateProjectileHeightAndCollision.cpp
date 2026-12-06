@@ -6,7 +6,7 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004081E0
         void EntityState::updateProjectileHeightAndCollision(
-            uint entityID, undefined4 heightOffset, int angle, int skipCollision)
+            int entityID, int heightOffset, int angle, BOOLEnum skipCollision)
         {
             this->entityArray[entityID].height = this->entityArray[entityID].startingHeight + heightOffset;
             if (this->entityArray[entityID].height <= 2 && !skipCollision) {
