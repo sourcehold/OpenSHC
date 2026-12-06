@@ -91,15 +91,15 @@ namespace Map {
 
             UnitType getMajoritySelectedUnitType(int tribeID, int* maximumCount);
 
-            void playUnitSelectionSound(int param_1);
+            void playUnitSelectionSound(int tribeID);
 
             void playUnitCombatSpeechForTarget(int selectionID, int unitID);
 
             void playUnitSelectSpeech(undefined4 param_1);
 
-            void playUnitMoveSpeech(undefined4 param_1);
+            void playUnitMoveSpeech(int tribeID);
 
-            void playAttackCommandFeedback(int param_1);
+            void playAttackCommandFeedback(int tribeID);
 
             void playPatrolCommandSpeech(undefined4 param_1);
 
@@ -151,7 +151,7 @@ namespace Map {
 
             void importStoredInfoFromSlot0(undefined4 param_1, int tribeID);
 
-            void trimTribeToSize(undefined4 tribeID, int smallerSize);
+            void trimTribeToSize(int tribeID, int smallerSize);
 
             void spawnUnitsForAITribe(AITribeType tribeType, int tileX, int tileY, int spawnOwnerUnk, UnitType unitType,
                 int unitCount, int ownerPlayerIndex);
@@ -269,7 +269,7 @@ namespace Map {
 
             dword createAnimal(MappersEnum animalType, uint x, uint y, int tile);
 
-            BOOLEnum spawnDeerLionOrRabbit(int tribeID, int param_2, UnitType unitType);
+            BOOLEnum spawnDeerLionOrRabbit(int tribeID, int spawnInterval, UnitType unitType);
 
             BOOLEnum trySpawnAdditionalWildlifeForTribe(
                 int tribeID, int spawnIntervalTicks, int maxUnitsOfType, int unitType);
@@ -304,11 +304,11 @@ namespace Map {
 
             void processDeerMoving(int tribeID);
 
-            void updateLionWolfTribeBehavior(int param_1);
+            void updateLionWolfTribeBehavior(int tribeID);
 
             void updateRabbitTribeBehavior(int tribeID);
 
-            void updateCamelTribeBehavior(int param_1);
+            void updateCamelTribeBehavior(int tribeID);
 
             void updateTribes();
         };

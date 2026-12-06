@@ -12,7 +12,7 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00521EF0
-        void TribesState::playUnitMoveSpeech(undefined4 tribeID)
+        void TribesState::playUnitMoveSpeech(int tribeID)
         {
             int const unitID
                 = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);

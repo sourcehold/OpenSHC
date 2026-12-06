@@ -75,7 +75,7 @@ namespace Map {
                 &TribesState::playUnitSelectSpeech)
             playUnitSelectSpeech;
 
-            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(undefined4), false, Address::SHC_3BB0A8C1_0x00521EF0,
+            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int), false, Address::SHC_3BB0A8C1_0x00521EF0,
                 &TribesState::playUnitMoveSpeech)
             playUnitMoveSpeech;
 
@@ -183,7 +183,7 @@ namespace Map {
                 &TribesState::importStoredInfoFromSlot0)
             importStoredInfoFromSlot0;
 
-            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(undefined4, int), false, Address::SHC_3BB0A8C1_0x00522EF0,
+            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00522EF0,
                 &TribesState::trimTribeToSize)
             trimTribeToSize;
 

@@ -11,7 +11,7 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00522EF0
-        void TribesState::trimTribeToSize(undefined4 tribeID, int smallerSize)
+        void TribesState::trimTribeToSize(int tribeID, int smallerSize)
         {
             // fixme: the original ignores tribeID and trims the tribe in DAT_CurrentTribeID
             int const currentTribeID = DAT_CurrentTribeID::instance;
