@@ -23,7 +23,7 @@ namespace Game {
         typedef struct IngameScenarioEventItemContent {
 
             int actionData; // 0x00000000 length: 4
-            ScenarioEventTypeInt ScenarioEventType; // 0x00000004 length: 4
+            ScenarioEventTypeInt scenarioEventType; // 0x00000004 length: 4
             short allOrAnyCondition; // 0x00000008 length: 2
             byte repeat; // 0x0000000A length: 1
             byte repeatMonths; // 0x0000000B length: 1
