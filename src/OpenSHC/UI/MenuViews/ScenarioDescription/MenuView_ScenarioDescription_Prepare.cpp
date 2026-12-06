@@ -99,7 +99,7 @@ namespace UI {
             if (!DAT_GameCore::instance.gameSuspended) {
                 if (DAT_GameCore::instance.gameMode_2 != Game::GM_BUILDERUnk) {
                     MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderForMissionIndex,
-                        DAT_MapPropertiesState::ptr)((char*)DAT_GameCore::instance.missionNumber1to20);
+                        DAT_MapPropertiesState::ptr)(DAT_GameCore::instance.missionNumber1to20);
                 }
                 for (int event = 0; event < countof(DAT_MapPropertiesState::instance.SEC_EventsExtra); event++) {
                     for (int condition = 0;
