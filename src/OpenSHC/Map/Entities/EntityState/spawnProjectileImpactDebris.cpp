@@ -309,7 +309,7 @@ namespace Map {
             }
             for (int i = 0; i < this->entityArray[entityID].rng_1 % 8 + 5; i++) {
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(0, 0, 0, microX, microY,
-                    this->entityArray[entityID].height, targetX, targetY, 8, (EntityType)27, 0);
+                    this->entityArray[entityID].height, targetX, targetY, 8, ET_IMPACT_DEBRIS, 0);
             }
             int const height = this->entityArray[entityID].height;
             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(
