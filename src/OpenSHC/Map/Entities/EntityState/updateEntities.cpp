@@ -22,7 +22,7 @@ namespace Map {
             }
             this->totalEntityCount = 0;
             int newMaxEntityCount = 0;
-            for (DAT_CurrentEntityID::instance = 1; (int)DAT_CurrentEntityID::instance < this->maxEntityCount;
+            for (DAT_CurrentEntityID::instance = 1; DAT_CurrentEntityID::instance < this->maxEntityCount;
                 DAT_CurrentEntityID::instance++) {
                 if (this->entityArray[DAT_CurrentEntityID::instance].logicalState == Enums::ELS_UNUSED) {
                     continue;
