@@ -65461,7 +65461,7 @@ SHC_3BB0A8C1_0x0056B0E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0056B970 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0056C560 | 65.6% | register allocation and block layout differ; the original holds more constants in registers and merges the two hurt-SFX calls
+SHC_3BB0A8C1_0x0056C560 | 66.1% | register allocation and block layout differ; the original holds more constants in registers and merges the two hurt-SFX calls
 
 SHC_3BB0A8C1_0x0056DAC0 | 0.0% | Pending
 

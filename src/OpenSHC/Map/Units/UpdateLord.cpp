@@ -603,7 +603,14 @@ namespace Map {
                     && DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0xd0 > 10) {
                     if (MACRO_CALL_MEMBER(
                             OpenSHC::Game::GameStateStructures_Func::checkKeepEnclosed, DAT_GameState::ptr)(owner)
-                        == FALSE) {
+                        != FALSE) {
+                        x = DAT_GameState::instance.playerDataArray[owner]
+                                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
+                                .xEntry;
+                        y = DAT_GameState::instance.playerDataArray[owner]
+                                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
+                                .yEntry;
+                    } else {
                         if (DAT_GameState::instance.playerDataArray[owner].totalEnemyRangedTroopValue < 100
                             && DAT_GameState::instance.playerDataArray[owner].totalEnemyTroopValue < 200) {
                             x = DAT_GameState::instance.playerDataArray[owner]
@@ -626,13 +633,6 @@ namespace Map {
                                 }
                             }
                         }
-                    } else {
-                        x = DAT_GameState::instance.playerDataArray[owner]
-                                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
-                                .xEntry;
-                        y = DAT_GameState::instance.playerDataArray[owner]
-                                .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
-                                .yEntry;
                     }
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
