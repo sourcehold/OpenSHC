@@ -46,7 +46,7 @@ namespace Map {
         XYPair Stockpile_BuildingPartsOffsets[4]; // 0x000001BC length: 32
         XYPair StockpilePathableOffsets[9]; // 0x000001DC length: 72
         undefined1 padding_0x224[64]; // 0x00000224 length: 64
-        XYPair field_0x264[3][12]; // 0x00000264 length: 288
+        XYPair keepDoorOffsets[3][4][3]; // 0x00000264 length: 288
         Point8IntXY keepOutbuildingOffsets_0x384[3][4]; // 0x00000384 length: 96
         Point8IntXY keepOutbuildingOffsets_0x3e4[3][4]; // 0x000003E4 length: 96
         XYPair field_0x444[24]; // 0x00000444 length: 192
