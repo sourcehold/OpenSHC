@@ -7,7 +7,7 @@ namespace OpenSHC {
 namespace UI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0043E5A0
-    undefined4 Helpers::SomeFearFactorComputation()
+    int Helpers::SomeFearFactorComputation()
     {
         // Picks a message number from the player's fear factor level (-5 .. 5).
         int const fearFactor

@@ -86,15 +86,15 @@ namespace UI {
                     FALSE, 0);
                 textOffset = 0x28;
             } else {
-                if (!DAT_00ed2798::instance) {
+                if (DAT_00ed2798::instance == UI::Enums::SDP_BRIEFING) {
                     int const objectivesBottom = MACRO_CALL(UI::Rendering_Func::RenderMissionObjectivesUnk)();
                     textOffset = objectivesBottom - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - 0x1e;
                 }
-                if (DAT_00ed2798::instance == 1) {
+                if (DAT_00ed2798::instance == UI::Enums::SDP_OBJECTIVES) {
                     MACRO_CALL(UI::Rendering_Func::RenderMissionObjectivesUnk)();
                     return;
                 }
-                if (DAT_00ed2798::instance == 2) {
+                if (DAT_00ed2798::instance == UI::Enums::SDP_HINTS) {
                     int const mission = DAT_GameCore::instance.missionNumber1to20;
                     int hintCount;
                     eTextSections hintSection;
@@ -160,7 +160,7 @@ namespace UI {
                         }
                     }
                 }
-                if (DAT_00ed2798::instance) {
+                if (DAT_00ed2798::instance != UI::Enums::SDP_BRIEFING) {
                     return;
                 }
             }
