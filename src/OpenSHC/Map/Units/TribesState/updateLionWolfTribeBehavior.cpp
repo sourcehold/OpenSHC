@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/WildlifeState.func.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
+#include "OpenSHC/Map/Units/TribeInitialMoveState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -41,7 +42,7 @@ namespace Map {
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                 return;
             }
-            TribeInitialMoveStateShort const moveOrder = this->tribes[tribeID].initialMoveOrderGiven;
+            ushort const moveOrder = this->tribes[tribeID].initialMoveOrderGiven;
             if (moveOrder == Map::Units::TIMS_NOT_GIVEN) {
                 int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;

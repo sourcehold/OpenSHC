@@ -1,5 +1,6 @@
 #include "../TribesState.func.hpp"
 
+#include "OpenSHC/Map/Units/TribeInitialMoveState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"

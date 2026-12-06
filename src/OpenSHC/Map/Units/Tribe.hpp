@@ -11,7 +11,6 @@
 #include "OpenSHC/AI/Tribes/AITribeTypeShort.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnumShort.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorTypeShort.hpp"
-#include "OpenSHC/Map/Units/TribeInitialMoveStateShort.hpp"
 #include "OpenSHC/Map/Units/UnitTypeShort.hpp"
 
 namespace OpenSHC {
@@ -64,7 +63,7 @@ namespace Map {
             short maximumMovementSpeed; // 0x000001FE length: 2
             short field_0x200; // 0x00000200 length: 2
             short field_0x202; // 0x00000202 length: 2
-            TribeInitialMoveStateShort initialMoveOrderGiven; // 0x00000204 length: 2
+            ushort initialMoveOrderGiven; // 0x00000204 length: 2
             short isRallyingUnk; // 0x00000206 length: 2
             short field_0x208; // 0x00000208 length: 2
             short unitsHealthPercentage; // 0x0000020A length: 2
