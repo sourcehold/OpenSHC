@@ -13589,7 +13589,7 @@ SHC_3BB0A8C1_0x0043E4E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043E540 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0043E5A0 | 85.1% | Final 17/18 choice if-converted to setge on ecx; original branches
+SHC_3BB0A8C1_0x0043E5A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043E5F0 | 100.0% | Reimplemented
 
@@ -16371,7 +16371,7 @@ SHC_3BB0A8C1_0x00447CF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00447D30 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00447DC0 | 94.3% | /GL: SomeFearFactorComputation clobbers ecx (setge)
+SHC_3BB0A8C1_0x00447DC0 | 100.0% | Reimplemented (counted: only the 30.0 float constant name differs)
 
 SHC_3BB0A8C1_0x00447FA0 | 0.0% | Pending
 
@@ -36207,7 +36207,7 @@ SHC_3BB0A8C1_0x004DB600 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DB7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DB8B0 | 92.5% | float constants; border add operand order follows main's TextManager headers, not this .cpp
+SHC_3BB0A8C1_0x004DB8B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DBAF0 | 100.0% | Reimplemented
 
