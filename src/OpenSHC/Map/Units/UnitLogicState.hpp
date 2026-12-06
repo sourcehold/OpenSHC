@@ -14,6 +14,7 @@ namespace Map {
         typedef enum UnitLogicState {
 
             ULS_INVISIBLE = 0, // 0x00000000
+            ULS_SPAWNED = 1, // 0x00000001
             ULS_NORMAL = 2, // 0x00000002
             ULS_REMOVE = 3, // 0x00000003
             ULS_TRANSITIONING = 4 // 0x00000004

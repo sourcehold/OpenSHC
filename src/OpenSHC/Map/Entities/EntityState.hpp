@@ -136,7 +136,7 @@ namespace Map {
 
             undefined4 processEntityHitBuildingOrUnit(int entityID);
 
-            void updateProjectileHeightAndCollision(uint entityID, undefined4 param_2, int param_3, int param_4);
+            void updateProjectileHeightAndCollision(int entityID, int heightOffset, int angle, BOOLEnum skipCollision);
 
             int spawnEntityEffect2(int microX, int microY, int height, EntityType entityType, int gmLookupValue);
 
