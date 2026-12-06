@@ -33,6 +33,7 @@ namespace Map {
             ET_DUST_CLOUD = 21, // 0x00000015
             ET_COW_POISON_CLOUD = 22, // 0x00000016
             ET_COW_FLYING = 23, // 0x00000017
+            ET_IMPACT_DEBRIS = 27, // 0x0000001B
             ET_SEAGULLUnk = 29, // 0x0000001D
             ET_UNKNOWN_30 = 30, // 0x0000001E
             ET_SLINGER = 33, // 0x00000021
