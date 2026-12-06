@@ -10,7 +10,7 @@ namespace Map {
       char* that starts at MissionAestheticsDefinedData.field_0x3c. Does nothing when the number is out of range.
      */
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6820
-    void MapPropertiesState::loadMapSiegeHeaderForMissionIndex(char* missionNumber)
+    void MapPropertiesState::loadMapSiegeHeaderForMissionIndex(int missionNumber)
     {
         // fixme: the header declares the mission number as char*, it is an int
         missionNumber--;
