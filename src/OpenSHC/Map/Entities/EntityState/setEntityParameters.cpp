@@ -26,7 +26,7 @@ namespace Map {
             if (gmLookupValue == 1) {
                 this->entityArray[entityID].unkThree_1 = 5;
                 this->entityArray[entityID].unkOne_1 = 3;
-                this->entityArray[entityID].unkMinusOne = 16;
+                this->entityArray[entityID].blendStrength = 16;
             }
         }
 

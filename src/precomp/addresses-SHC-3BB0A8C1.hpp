@@ -722,11 +722,11 @@ enum {
     // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x00401DB0 = 0x00401DB0,
-    // label: UpdateEntity_20_37
+    // label: UpdateBallistaBoltEntity
     // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x00401E20 = 0x00401E20,
-    // label: UpdateEntity_21
+    // label: UpdateDustCloudEntity
     // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x00401EA0 = 0x00401EA0,
@@ -738,7 +738,7 @@ enum {
     // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x00402180 = 0x00402180,
-    // label: UpdateEntity_26
+    // label: UpdateExplosionEntity
     // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x00402260 = 0x00402260,
@@ -746,11 +746,11 @@ enum {
     // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x00402330 = 0x00402330,
-    // label: UpdateEntity_28
+    // label: UpdateCrowEntity
     // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x004023A0 = 0x004023A0,
-    // label: UpdateEntity_29
+    // label: UpdateSeagullEntity
     // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x004023F0 = 0x004023F0,
@@ -43637,7 +43637,7 @@ enum {
     SHC_3BB0A8C1_0x004F237D = 0x004F237D,
     // type: /byte
     SHC_3BB0A8C1_0x004F237E = 0x004F237E,
-    // label: UpdateTree1
+    // label: UpdateFruitTree
     // location: OpenSHC/Map/Trees
     // type: function
     SHC_3BB0A8C1_0x004F2380 = 0x004F2380,
@@ -43651,7 +43651,7 @@ enum {
     SHC_3BB0A8C1_0x004F262C = 0x004F262C,
     // type: /undefined *32
     SHC_3BB0A8C1_0x004F2630 = 0x004F2630,
-    // label: UpdateTree5
+    // label: UpdatePalmShrub
     // location: OpenSHC/Map/Trees
     // type: function
     SHC_3BB0A8C1_0x004F2640 = 0x004F2640,
@@ -43673,19 +43673,19 @@ enum {
     SHC_3BB0A8C1_0x004F28E4 = 0x004F28E4,
     // type: /undefined *32
     SHC_3BB0A8C1_0x004F28E8 = 0x004F28E8,
-    // label: UpdateTree16
+    // label: UpdatePipeCactus
     // location: OpenSHC/Map/Trees
     // type: function
     SHC_3BB0A8C1_0x004F28F0 = 0x004F28F0,
-    // label: UpdateTree17
+    // label: UpdateSucculent
     // location: OpenSHC/Map/Trees
     // type: function
     SHC_3BB0A8C1_0x004F2920 = 0x004F2920,
-    // label: UpdateTree18
+    // label: UpdateCycad
     // location: OpenSHC/Map/Trees
     // type: function
     SHC_3BB0A8C1_0x004F2970 = 0x004F2970,
-    // label: UpdateTree19
+    // label: UpdatePricklyPear
     // location: OpenSHC/Map/Trees
     // type: function
     SHC_3BB0A8C1_0x004F29C0 = 0x004F29C0,
@@ -94535,6 +94535,8 @@ enum {
     // label: DAT_AttackWaveDurationPerAttacker
     // location:
     SHC_3BB0A8C1_0x00B4C754 = 0x00B4C754,
+    // type: /int[9]
+    SHC_3BB0A8C1_0x00B4D0F0 = 0x00B4D0F0,
     // type: /pointer
     SHC_3BB0A8C1_0x00B4D138 = 0x00B4D138,
     // label: DAT_UnitSelectionDefinedData
@@ -95336,7 +95338,7 @@ enum {
     SHC_3BB0A8C1_0x00B95778 = 0x00B95778,
     // label: DAT_CurrentEntityID
     // location:
-    // type: /uint
+    // type: /int
     SHC_3BB0A8C1_0x00B95780 = 0x00B95780,
     // label: DAT_CurrentBuildingID
     // location:
@@ -97475,7 +97477,9 @@ enum {
     SHC_3BB0A8C1_0x00ED2790 = 0x00ED2790,
     // type: /undefined4
     SHC_3BB0A8C1_0x00ED2794 = 0x00ED2794,
-    // type: /undefined4
+    // label: DAT_00ed2798
+    // location:
+    // type: OpenSHC/UI/Enums/ScenarioDescriptionPageInt
     SHC_3BB0A8C1_0x00ED2798 = 0x00ED2798,
     // type: OpenSHC/WindowsHelper/Enums/BOOLEnum
     SHC_3BB0A8C1_0x00ED279C = 0x00ED279C,
