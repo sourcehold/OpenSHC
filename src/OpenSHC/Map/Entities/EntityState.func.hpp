@@ -182,7 +182,7 @@ namespace Map {
                 &EntityState::processEntityHitBuildingOrUnit)
             processEntityHitBuildingOrUnit;
 
-            MACRO_FUNCTION_RESOLVER(void (EntityState::*)(uint, undefined4, int, int), false,
+            MACRO_FUNCTION_RESOLVER(void (EntityState::*)(int, int, int, BOOLEnum), false,
                 Address::SHC_3BB0A8C1_0x004081E0, &EntityState::updateProjectileHeightAndCollision)
             updateProjectileHeightAndCollision;
 
