@@ -1,6 +1,6 @@
 """Compile ONE source file and diff its code against the original function, in seconds.
 
-usage: quick_diff.py FILE.cpp... [-q] [-s] [-d] [--name FUNCTION]
+usage: quick_diff.py FILE.cpp... [-q] [-s] [-d] [--structural] [--name FUNCTION]
 
 Compiles each file with a DLL compile command plus /FA (no link, no reccmp), disassembles the original function
 at the file's `// FUNCTION:` address straight from `_original/` with capstone, normalizes both streams (globals,
@@ -9,6 +9,13 @@ call/jump targets and esp slots become tokens) and prints a difflib ratio and a 
 stack-slot assignment (declaration order) once everything else matches. `-d` writes a branch target as `Lf` or `Lb`
 (forward/backward) instead of `L`: a layout where the same block copy exists on both sides but the jumps reach a
 different one scores 1.0000 without it and ~97% in reccmp.
+
+`--structural` adds `structural_diff.py`'s tiers for the same compile - `kind` (mnemonics only), `shape`
+(registers and constants anonymised) and `delta` (per-mnemonic count mismatches, listed) - and prints the diff on
+the anonymised `shape` lines, so what is left reads as instructions rather than as register names. Unlike
+`structural_diff.py`, which only scores files in the build list, this takes any file, so it scores a variant
+before it replaces the source. Rank by delta first and kind second: the ratio is dominated by register naming and
+can rise while the structure gets worse.
 
 This is a triage loop, not the score: it is stricter than reccmp about register names and looser about stack
 offsets and constants, so confirm a 1.0000 with `reccmp_report.py --run`. Unlike reccmp it shows the *whole*
@@ -30,10 +37,11 @@ import common
 
 quiet = '-q' in sys.argv
 keep_slots = '-s' in sys.argv
+structural = '--structural' in sys.argv
 keep_direction = '-d' in sys.argv
 # --name NAME: diff that function of a file holding several `// FUNCTION:` markers (default: the first)
 want = sys.argv[sys.argv.index('--name') + 1] if '--name' in sys.argv else None
-_skip = {'-q', '-s', '-d', '--name'} | ({want} if want else set())
+_skip = {'-q', '-s', '-d', '--structural', '--name'} | ({want} if want else set())
 files = [os.path.abspath(f) for f in sys.argv[1:] if f not in _skip]
 if not files and __name__ == "__main__":
     sys.exit(__doc__)
@@ -224,6 +232,14 @@ def main():
             continue
         ratio = difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
         print('##### %s  ratio %.4f  orig %d ours %d' % (os.path.basename(f), ratio, len(a), len(b)))
+        if structural:
+            # imported here: structural_diff imports this module in turn, through asm_streams
+            import structural_diff
+            m = structural_diff.measure(f, os.path.basename(f), None, pair=(a, b))
+            print('kind %.4f  shape %.4f  delta %d  %s' % (
+                m['kind'], m['shape'], m['delta'],
+                ' '.join('%s %d/%d' % (k, n, o) for k, n, o in m['deltas'])))
+            a, b = [structural_diff.shape(l) for l in a], [structural_diff.shape(l) for l in b]
         if not quiet:
             for l in difflib.unified_diff(a, b, lineterm='', n=2):
                 if not l.startswith(('---', '+++')):

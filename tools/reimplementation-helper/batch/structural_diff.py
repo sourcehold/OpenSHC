@@ -121,8 +121,9 @@ def ratio(a, b):
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
-def measure(path, name, raw):
-    orig, ours = asm_streams.streams(path)
+def measure(path, name, raw, pair=None):
+    # `pair` takes streams the caller already has, so `quick_diff.py --structural` does not compile twice
+    orig, ours = pair or asm_streams.streams(path)
     if ours is None:
         return None
     mo, mu = asm_streams.mnemonics(orig), asm_streams.mnemonics(ours)
