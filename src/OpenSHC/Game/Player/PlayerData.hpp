@@ -13,9 +13,11 @@
 #include "OpenSHC/AI/AIStrengthTypeInt.hpp"
 #include "OpenSHC/AI/AITypeInt.hpp"
 #include "OpenSHC/Coordinates/XYPairShort.hpp"
+#include "OpenSHC/Game/Player/AttackedByPlayerStatistics.hpp"
 #include "OpenSHC/Game/Player/BuildingEntryInfo.hpp"
 #include "OpenSHC/Game/Player/Enums/StorageMarketFailStateEnumInt.hpp"
 #include "OpenSHC/Game/Player/UnknownPlayerDataStructure.hpp"
+#include "OpenSHC/Game/Resources/FoodTypeEnumInt.hpp"
 #include "OpenSHC/Game/Resources/ResourceTypeInt.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -28,9 +30,11 @@ namespace Game {
         using OpenSHC::AI::AIStrengthTypeInt;
         using OpenSHC::AI::AITypeInt;
         using OpenSHC::Coordinates::XYPairShort;
+        using OpenSHC::Game::Player::AttackedByPlayerStatistics;
         using OpenSHC::Game::Player::BuildingEntryInfo;
         using OpenSHC::Game::Player::UnknownPlayerDataStructure;
         using OpenSHC::Game::Player::Enums::StorageMarketFailStateEnumInt;
+        using OpenSHC::Game::Resources::FoodTypeEnumInt;
         using OpenSHC::Game::Resources::ResourceTypeInt;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -119,7 +123,7 @@ namespace Game {
             int foodTypesInStock; // 0x000020A0 length: 4
             int weeksWithoutFood; // 0x000020A4 length: 4
             int foodTypesCurrentlyEaten; // 0x000020A8 length: 4
-            int foodTypeToBeEatenNext; // 0x000020AC length: 4
+            FoodTypeEnumInt foodTypeToBeEatenNext; // 0x000020AC length: 4
             int foodClockSpeed; // 0x000020B0 length: 4
             int foodClock; // 0x000020B4 length: 4
             int currentArchers; // 0x000020B8 length: 4
@@ -327,7 +331,7 @@ namespace Game {
             int totalMaxDefaultTroops; // 0x00002BD0 length: 4
             int attackedPlayerID_2Unk; // 0x00002BD4 length: 4
             int attackedPlayerID; // 0x00002BD8 length: 4
-            int attackedByPlayerArrayUnk[10][8]; // 0x00002BDC length: 320
+            AttackedByPlayerStatistics attackedByPlayer[10]; // 0x00002BDC length: 320
             int aivUnitLocationSlots[22][10]; // 0x00002D1C length: 880
             int aivUnitLocationSlotLocationCount[22]; // 0x0000308C length: 88
             int totalTroopsType0; // 0x000030E4 length: 4
