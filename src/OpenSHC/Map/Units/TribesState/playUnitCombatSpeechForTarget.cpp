@@ -22,7 +22,7 @@ namespace Map {
             int selectedCount;
             int const otherUnitID
                 = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
-            UnitTypeInt const unitType = MACRO_CALL_MEMBER(
+            UnitType const unitType = MACRO_CALL_MEMBER(
                 Map::Units::TribesState_Func::getMajoritySelectedUnitType, this)(selectionID, &selectedCount);
             int const tribeSize = DAT_TribesState::instance.tribes[selectionID].size;
             switch (unitType) {
@@ -69,11 +69,9 @@ namespace Map {
                 int const unitX = DAT_UnitsState::instance.units[unitID].x;
                 int const unitY = DAT_UnitsState::instance.units[unitID].y;
                 if ((otherX - unitX) * (otherX - unitX) + (otherY - unitY) * (otherY - unitY) > range) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
-                        (UnitType)unitType, 30);
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 30);
                 } else {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
-                        (UnitType)unitType, 25);
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 25);
                 }
                 if (unitType != Map::Units::UT_A_HARCHER) {
                     return;
@@ -117,7 +115,7 @@ namespace Map {
                 MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                     DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
                     DE::SHCDE::FX_HORSE_WHINNY);
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)((UnitType)unitType, 21);
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 21);
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
@@ -139,7 +137,7 @@ namespace Map {
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
                         DE::SHCDE::FX_SWORDWALK_3);
                 }
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)((UnitType)unitType, 21);
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 21);
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
@@ -147,7 +145,7 @@ namespace Map {
                 }
                 return;
             case Map::Units::UT_E_SPEAR:
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)((UnitType)unitType, 21);
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 21);
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
@@ -160,11 +158,9 @@ namespace Map {
                 UnitTypeShort const targetType = DAT_UnitsState::instance.units[unitID].unitType;
                 if (targetType == Map::Units::UT_E_KNIGHT || targetType == Map::Units::UT_E_SWORD
                     || targetType == Map::Units::UT_LORD) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
-                        (UnitType)unitType, 17);
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 17);
                 } else {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
-                        (UnitType)unitType, 21);
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 21);
                 }
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
@@ -185,11 +181,10 @@ namespace Map {
                 if (targetType != Map::Units::UT_E_KNIGHT && targetType != Map::Units::UT_E_SWORD
                     && targetType != Map::Units::UT_E_MACE && targetType != Map::Units::UT_E_PIKE
                     && targetType != Map::Units::UT_LORD) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
-                        (UnitType)unitType, 21);
+                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 21);
                     return;
                 }
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)((UnitType)unitType, 17);
+                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(unitType, 17);
                 return;
             }
             case Map::Units::UT_E_ENGINEER:
