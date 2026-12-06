@@ -88,7 +88,7 @@ namespace Map {
                     if (_buildingID != 0
                         && DAT_GameState::instance.mapAndTime.playerTeams[param_1]
                             != DAT_GameState::instance.mapAndTime
-                                   .playerTeams[DAT_BuildingsState::instance.buildings[_buildingID].owner]
+                                .playerTeams[DAT_BuildingsState::instance.buildings[_buildingID].owner]
                         && DAT_BuildingsState::instance.buildings[_buildingID].logicalState != 0
                         && DAT_BuildingsState::instance.buildings[_buildingID].logicalState != BLS_REMOVE
                         && DAT_BuildingsState::instance.buildings[_buildingID].fireDuration == 0) {
