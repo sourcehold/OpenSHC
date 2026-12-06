@@ -12,26 +12,25 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6820
     void MapPropertiesState::loadMapSiegeHeaderForMissionIndex(int missionNumber)
     {
-        // fixme: the header declares the mission number as char*, it is an int
         missionNumber--;
-        if ((int)missionNumber < 5) {
+        if (missionNumber < 5) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[(int)missionNumber]);
+                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[missionNumber]);
             return;
         }
-        if ((int)missionNumber < 10) {
+        if (missionNumber < 10) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[(int)missionNumber]);
+                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[missionNumber]);
             return;
         }
-        if ((int)missionNumber < 15) {
+        if (missionNumber < 15) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[(int)missionNumber]);
+                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[missionNumber]);
             return;
         }
-        if ((int)missionNumber < 20) {
+        if (missionNumber < 20) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[(int)missionNumber]);
+                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[missionNumber]);
         }
     }
 
