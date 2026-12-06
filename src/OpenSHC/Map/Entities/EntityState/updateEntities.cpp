@@ -221,13 +221,15 @@ namespace Map {
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnEntityEffect2, this)(
                                     this->entityArray[DAT_CurrentEntityID::instance].microX,
                                     this->entityArray[DAT_CurrentEntityID::instance].microY,
-                                    this->entityArray[DAT_CurrentEntityID::instance].height, (EntityType)5,
+                                    this->entityArray[DAT_CurrentEntityID::instance].height,
+                                    Map::Entities::ET_FIRETHROW_SECONDARY,
                                     this->entityArray[DAT_CurrentEntityID::instance].gmLookupValue);
                             } else {
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnEntityEffect1, this)(
                                     this->entityArray[DAT_CurrentEntityID::instance].microX,
                                     this->entityArray[DAT_CurrentEntityID::instance].microY,
-                                    this->entityArray[DAT_CurrentEntityID::instance].height, (EntityType)6,
+                                    this->entityArray[DAT_CurrentEntityID::instance].height,
+                                    Map::Entities::ET_ARROWS_SECONDARY,
                                     this->entityArray[DAT_CurrentEntityID::instance].gmID,
                                     this->entityArray[DAT_CurrentEntityID::instance].graphicType2);
                             }
