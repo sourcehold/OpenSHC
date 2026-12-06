@@ -16,6 +16,7 @@
 #include "OpenSHC/Game/Player/BuildingEntryInfo.hpp"
 #include "OpenSHC/Game/Player/Enums/StorageMarketFailStateEnumInt.hpp"
 #include "OpenSHC/Game/Player/UnknownPlayerDataStructure.hpp"
+#include "OpenSHC/Game/Resources/FoodTypeEnumInt.hpp"
 #include "OpenSHC/Game/Resources/ResourceTypeInt.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -31,6 +32,7 @@ namespace Game {
         using OpenSHC::Game::Player::BuildingEntryInfo;
         using OpenSHC::Game::Player::UnknownPlayerDataStructure;
         using OpenSHC::Game::Player::Enums::StorageMarketFailStateEnumInt;
+        using OpenSHC::Game::Resources::FoodTypeEnumInt;
         using OpenSHC::Game::Resources::ResourceTypeInt;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -119,7 +121,7 @@ namespace Game {
             int foodTypesInStock; // 0x000020A0 length: 4
             int weeksWithoutFood; // 0x000020A4 length: 4
             int foodTypesCurrentlyEaten; // 0x000020A8 length: 4
-            int foodTypeToBeEatenNext; // 0x000020AC length: 4
+            FoodTypeEnumInt foodTypeToBeEatenNext; // 0x000020AC length: 4
             int foodClockSpeed; // 0x000020B0 length: 4
             int foodClock; // 0x000020B4 length: 4
             int currentArchers; // 0x000020B8 length: 4
