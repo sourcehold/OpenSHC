@@ -5,6 +5,7 @@
 #include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 #include "OpenSHC/Map/LandscapeState.hpp"
+#include "OpenSHC/Map/Rocks/Enums/RockType.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
@@ -13,6 +14,7 @@ namespace Map {
 
         using OpenSHC::Commands::MappersEnum;
         using OpenSHC::IO::PackagedFileMagicNum;
+        using OpenSHC::Map::Rocks::Enums::RockType;
         using OpenSHC::Map::Trees::TreeType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -51,7 +53,7 @@ namespace Map {
             &LandscapeState::setCurrentTimeOnSomeTrees)
         setCurrentTimeOnSomeTrees;
 
-        MACRO_FUNCTION_RESOLVER(int (LandscapeState::*)(undefined4, undefined4, int, undefined4, undefined4), false,
+        MACRO_FUNCTION_RESOLVER(int (LandscapeState::*)(int, int, RockType, int, int), false,
             Address::SHC_3BB0A8C1_0x004F2140, &LandscapeState::createRock)
         createRock;
 
