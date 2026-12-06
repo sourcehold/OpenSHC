@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -17,6 +18,10 @@ namespace OpenSHC {
 namespace Map {
 
     using Game::GameMode2;
+    using Game::ScenarioEvents::Enums::SET_LOSE;
+    using Game::ScenarioEvents::Enums::SET_LOSE_AND_MESSAGE;
+    using Game::ScenarioEvents::Enums::SET_WIN;
+    using Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE;
     using Map::Units::UnitLogicState;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004BDE40
@@ -29,23 +34,23 @@ namespace Map {
         for (int i = 0; i < this->eventsCount; i++) {
             // a goal with a time limit sets the deadline
             if (this->scenarioEvents[i].header.tl_type == 3
-                && (this->scenarioEvents[i].data.scenario.ScenarioEventType == 1
-                    || this->scenarioEvents[i].data.scenario.ScenarioEventType == 0x1b)
+                && (this->scenarioEvents[i].data.scenario.scenarioEventType == SET_LOSE
+                    || this->scenarioEvents[i].data.scenario.scenarioEventType == SET_LOSE_AND_MESSAGE)
                 && this->scenarioEvents[i].data.scenario.conditions[0].enabled) {
                 deadlineMonth = this->scenarioEvents[i].header.month;
                 deadlineYear = this->scenarioEvents[i].header.year;
             }
             if (this->scenarioEvents[i].header.tl_type != 3
-                || (this->scenarioEvents[i].data.scenario.ScenarioEventType != 0
-                    && this->scenarioEvents[i].data.scenario.ScenarioEventType != 0x1a)) {
+                || (this->scenarioEvents[i].data.scenario.scenarioEventType != SET_WIN
+                    && this->scenarioEvents[i].data.scenario.scenarioEventType != SET_WIN_AND_MESSAGE)) {
                 continue;
             }
             // only the last win condition counts
             bool superseded = false;
             for (int later = i + 1; later < this->eventsCount; later++) {
                 if (this->scenarioEvents[later].header.tl_type == 3
-                    && (this->scenarioEvents[later].data.scenario.ScenarioEventType == 0
-                        || this->scenarioEvents[later].data.scenario.ScenarioEventType == 0x1a)) {
+                    && (this->scenarioEvents[later].data.scenario.scenarioEventType == SET_WIN
+                        || this->scenarioEvents[later].data.scenario.scenarioEventType == SET_WIN_AND_MESSAGE)) {
                     superseded = true;
                     break;
                 }
