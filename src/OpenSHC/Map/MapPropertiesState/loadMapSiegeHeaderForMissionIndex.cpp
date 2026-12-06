@@ -1,6 +1,4 @@
-#include "../../Map.func.hpp"
-
-#include "OpenSHC/Map/MapPropertiesState.func.hpp"
+#include "../MapPropertiesState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_MissionAestheticsDefinedData.hpp"
 
@@ -8,34 +6,33 @@ namespace OpenSHC {
 namespace Map {
 
     /*
-      Looks up the map filename for mission index param_1 (1-based, range 1-20) from
-      MissionAestheticsDefinedData.field15_0x3c and calls loadMapSiegeHeaderSections. Covers all four   groups of 5
-      missions (1-5, 6-10, 11-15, 16-20). Does nothing if param_1 is out of range.      renamed by: Claude Sonnet 4.6
+      Loads the siege header sections of the map for a 1-based mission number (1-20). The map names are a list of
+      char* that starts at MissionAestheticsDefinedData.field_0x3c. Does nothing when the number is out of range.
      */
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6820
-    void MapPropertiesState::loadMapSiegeHeaderForMissionIndex(char* param_1)
+    void MapPropertiesState::loadMapSiegeHeaderForMissionIndex(int missionNumber)
     {
-        param_1 = param_1 - 1;
-        if ((int)param_1 < 5) {
+        missionNumber--;
+        if (missionNumber < 5) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[(int)param_1]);
+                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[missionNumber]);
             return;
         }
-        if ((int)param_1 < 10) {
+        if (missionNumber < 10) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[(int)param_1]);
+                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[missionNumber]);
             return;
         }
-        if ((int)param_1 < 15) {
+        if (missionNumber < 15) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[(int)param_1]);
+                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[missionNumber]);
             return;
         }
-        if ((int)param_1 < 20) {
+        if (missionNumber < 20) {
             MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderSections, this)(
-                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[(int)param_1]);
+                (char*)(&DAT_MissionAestheticsDefinedData::instance.field_0x3c)[missionNumber]);
         }
     }
 
-}
-}
+} // namespace Map
+} // namespace OpenSHC
