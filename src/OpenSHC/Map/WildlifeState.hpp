@@ -8,12 +8,14 @@
 
 #pragma once
 
+#include "OpenSHC/Map/Enums/DebugDataMapDataDisplayTypeInt.hpp"
 #include "OpenSHC/Map/Wildlife/WildlifeGridElement.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::DebugDataMapDataDisplayTypeInt;
     using OpenSHC::Map::Wildlife::WildlifeGridElement;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -23,7 +25,7 @@ namespace Map {
     class WildlifeState {
     public:
         WildlifeGridElement grid[40][40]; // 0x00000000 length: 256000
-        int DAT_DebugDataMapDataDisplayType; // 0x0003E800 length: 4
+        DebugDataMapDataDisplayTypeInt DAT_DebugDataMapDataDisplayType; // 0x0003E800 length: 4
         int casDisRelated; // 0x0003E804 length: 4
         int candidateIndex; // 0x0003E808 length: 4
         int candidateIndex2; // 0x0003E80C length: 4
