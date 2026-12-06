@@ -83,7 +83,7 @@ namespace Map {
                 this->tribes[tribeID].unknownCounter01 = 0;
                 return;
             }
-            ushort const predatorNearby = this->tribes[tribeID].predatorNearby;
+            short const predatorNearby = this->tribes[tribeID].predatorNearby;
             if (predatorNearby != 0) {
                 if (predatorNearby == 1) {
                     MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
@@ -106,7 +106,7 @@ namespace Map {
                     }
                 }
                 ++this->tribes[tribeID].predatorNearby;
-                if ((short)this->tribes[tribeID].predatorNearby >= 800) {
+                if (this->tribes[tribeID].predatorNearby >= 800) {
                     this->tribes[tribeID].predatorNearby = 0;
                 }
                 return;
@@ -119,7 +119,7 @@ namespace Map {
                     this->tribes[tribeID].wanderIntervalTicks = 200;
                 }
                 ++this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
-                if ((short)this->tribes[tribeID].unknownAttackRelatedUpdateCounter
+                if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter
                     >= this->tribes[tribeID].wanderIntervalTicks) {
                     this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                     this->tribes[tribeID].wanderIntervalTicks = (4 - (SEC_RNG::instance.currentNumber2 & 3)) * 200;

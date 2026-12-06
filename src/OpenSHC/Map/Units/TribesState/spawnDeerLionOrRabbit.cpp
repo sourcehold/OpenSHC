@@ -45,7 +45,7 @@ namespace Map {
                 spawnInterval /= 4;
             }
             ++shifted->tribes[0].field_0x284;
-            if ((short)shifted->tribes[0].field_0x284 < spawnInterval) {
+            if (shifted->tribes[0].field_0x284 < spawnInterval) {
                 return FALSE;
             }
             shifted->tribes[0].field_0x284 = 0;

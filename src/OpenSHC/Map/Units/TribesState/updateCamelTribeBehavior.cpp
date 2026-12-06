@@ -85,7 +85,7 @@ namespace Map {
                     timeout = 10;
                 }
                 ++this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
-                if ((short)this->tribes[tribeID].unknownAttackRelatedUpdateCounter >= timeout) {
+                if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter >= timeout) {
                     this->tribes[tribeID].tribeBehaviorType = 0;
                     this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                 }
