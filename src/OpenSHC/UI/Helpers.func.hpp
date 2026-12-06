@@ -86,8 +86,8 @@ namespace UI {
             &OpenSHC::UI::Helpers::SomePopularityRelatedComputation)
         SomePopularityRelatedComputation;
 
-        MACRO_FUNCTION_RESOLVER(undefined4(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0043E5A0,
-            &OpenSHC::UI::Helpers::SomeFearFactorComputation)
+        MACRO_FUNCTION_RESOLVER(
+            int(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0043E5A0, &OpenSHC::UI::Helpers::SomeFearFactorComputation)
         SomeFearFactorComputation;
 
         MACRO_FUNCTION_RESOLVER(
