@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Entities/Enums/ProjectileCurveType.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
 
@@ -66,7 +67,7 @@ namespace Map {
             int const curveType
                 = DAT_EntityDefinedData::instance
                       .EntityArrayCurveTypeForProjectileType[(short)this->entityArray[entityID].entityType];
-            if (curveType == 0) {
+            if (curveType == Enums::PCT_SOLVE_ANGLE) {
                 int const distanceRaw = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::computeLineOfSightDistance,
                     this)(x, y, height, targetX, targetY, targetZ, 1);
                 this->entityArray[entityID].field_0x94 = (short)distanceRaw;
@@ -77,7 +78,7 @@ namespace Map {
                     = (short)MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::math_atan_1, this)(
                         (short)this->entityArray[entityID].entityType, (double)this->entityArray[entityID].velocityUnk,
                         distance, this->entityArray[entityID].heightDifference);
-            } else if (curveType == 1) {
+            } else if (curveType == Enums::PCT_SOLVE_VELOCITY) {
                 int const distanceRaw = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::computeLineOfSightDistance,
                     this)(x, y, height, targetX, targetY, targetZ, 1);
                 this->entityArray[entityID].field_0x94 = (short)distanceRaw;
@@ -88,7 +89,7 @@ namespace Map {
                     Map::Entities::EntityState_Func::computeVelocity, this)(
                     (short)this->entityArray[entityID].entityType, (double)this->entityArray[entityID].startingAngle,
                     distance, this->entityArray[entityID].heightDifference);
-            } else if (curveType == 2) {
+            } else if (curveType == Enums::PCT_SOLVE_VELOCITY_LOW_ARC) {
                 int const distanceRaw = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::computeLineOfSightDistance,
                     this)(x, y, height, targetX, targetY, targetZ, 1);
                 this->entityArray[entityID].field_0x94 = (short)distanceRaw;
@@ -110,11 +111,11 @@ namespace Map {
                     this->entityArray[entityID].velocityUnk = (short)MACRO_CALL_MEMBER(
                         Map::Entities::EntityState_Func::computeVelocity, this)(type, 15.0, distance, heightDifference);
                 }
-            } else if (curveType == 3) {
+            } else if (curveType == Enums::PCT_RANDOM_ARC) {
                 ushort const rng = (ushort)this->entityArray[entityID].rng_1;
                 this->entityArray[entityID].startingAngle = (rng & 0xf) + 8;
                 this->entityArray[entityID].velocityUnk = (rng & 7) + 0x15;
-            } else if (curveType == 4) {
+            } else if (curveType == Enums::PCT_RANDOM_SCATTER) {
                 this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 20 + 16);
                 if (this->entityArray[entityID].rng_1 & 0x80) {
                     this->entityArray[entityID].startingAngle = -this->entityArray[entityID].startingAngle;
@@ -124,13 +125,13 @@ namespace Map {
                     this->entityArray[entityID].velocityUnk = -this->entityArray[entityID].velocityUnk;
                 }
                 return;
-            } else if (curveType == 5) {
+            } else if (curveType == Enums::PCT_DRIFT) {
                 this->entityArray[entityID].velocityUnk = 0;
                 this->entityArray[entityID].startingAngle = this->entityArray[entityID].rng_1 & 7;
                 this->entityArray[entityID].graphicRotationUnk
                     = (short)((this->entityArray[entityID].rng_1 >> 8) & 0x3f);
                 return;
-            } else if (curveType == 6) {
+            } else if (curveType == Enums::PCT_SOLVE_ANGLE_CAPPED) {
                 int const distanceRaw = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::computeLineOfSightDistance,
                     this)(x, y, height, targetX, targetY, targetZ, 1);
                 this->entityArray[entityID].field_0x94 = (short)distanceRaw;
@@ -144,9 +145,9 @@ namespace Map {
                     = (short)MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::math_atan_1, this)(
                         (short)this->entityArray[entityID].entityType, (double)this->entityArray[entityID].velocityUnk,
                         distance, this->entityArray[entityID].heightDifference);
-            } else if (curveType == 7 || curveType == 10) {
+            } else if (curveType == Enums::PCT_NONE || curveType == Enums::PCT_RISING) {
                 return;
-            } else if (curveType == 8) {
+            } else if (curveType == Enums::PCT_RANDOM_ARC_BY_SOURCE) {
                 if (this->entityArray[entityID].unitID_OR_seaGullID == 0) {
                     this->entityArray[entityID].startingAngle = (short)(this->entityArray[entityID].rng_1 % 60) + 8;
                     this->entityArray[entityID].velocityUnk = (this->entityArray[entityID].rng_1 & 7) + 0x23;
@@ -164,7 +165,7 @@ namespace Map {
                     this->entityArray[entityID]._elapsedTimeOrGravityAccumulator
                         = this->entityArray[entityID]._elapsedTimeOrGravityAccumulator * 0.75;
                 }
-            } else if (curveType == 9) {
+            } else if (curveType == Enums::PCT_FLAT) {
                 this->entityArray[entityID].startingAngle = 0;
             }
             if ((this->entityArray[entityID].entityType == Map::Entities::ET_ARROW_AND_DEFAULT

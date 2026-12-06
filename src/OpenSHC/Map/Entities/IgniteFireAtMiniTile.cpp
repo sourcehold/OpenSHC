@@ -72,8 +72,9 @@ namespace Map {
                 = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(
                     0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0, Map::Entities::ET_FIRE, 0);
             if (two >= 3 && !(DAT_TileMapState::instance.RandomLayer[tile] & 3)) {
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(
-                    0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0, (EntityType)26, 0);
+                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0,
+                    playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0,
+                    Map::Entities::EntityTypeInt__ET_EXPLOSION, 0);
             }
             if (entityID) {
                 DAT_EntityState::instance.entityArray[entityID].fireParameter_0xb6 = (short)two;

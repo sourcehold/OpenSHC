@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
@@ -26,17 +27,17 @@ namespace Map {
             int newMaxEntityCount = 0;
             for (DAT_CurrentEntityID::instance = 1; (int)DAT_CurrentEntityID::instance < this->maxEntityCount;
                 DAT_CurrentEntityID::instance = DAT_CurrentEntityID::instance + 1) {
-                if (this->entityArray[DAT_CurrentEntityID::instance].logicalState == 0) {
+                if (this->entityArray[DAT_CurrentEntityID::instance].logicalState == Enums::ELS_UNUSED) {
                     continue;
                 }
                 newMaxEntityCount = DAT_CurrentEntityID::instance + 1;
                 this->totalEntityCount = this->totalEntityCount + 1;
                 switch (this->entityArray[DAT_CurrentEntityID::instance].logicalState) {
                 case 1:
-                    this->entityArray[DAT_CurrentEntityID::instance].logicalState = 2;
+                    this->entityArray[DAT_CurrentEntityID::instance].logicalState = Enums::ELS_ACTIVE;
                     break;
                 case 5:
-                    this->entityArray[DAT_CurrentEntityID::instance].logicalState = 6;
+                    this->entityArray[DAT_CurrentEntityID::instance].logicalState = Enums::ELS_ACTIVE_NO_MOVE;
                     break;
                 case 4:
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::activateProjectileEntity, this)(
@@ -69,7 +70,7 @@ namespace Map {
                 }
                 this->entityArray[DAT_CurrentEntityID::instance].field_0x12
                     = this->entityArray[DAT_CurrentEntityID::instance].field_0x12 + 1;
-                if (this->entityArray[DAT_CurrentEntityID::instance].logicalState != 6) {
+                if (this->entityArray[DAT_CurrentEntityID::instance].logicalState != Enums::ELS_ACTIVE_NO_MOVE) {
                     switch (this->entityArray[DAT_CurrentEntityID::instance].entityType) {
                     case Map::Entities::ET_FIRE:
                         break;
@@ -252,13 +253,15 @@ namespace Map {
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnEntityEffect2, this)(
                                     this->entityArray[DAT_CurrentEntityID::instance].microX,
                                     this->entityArray[DAT_CurrentEntityID::instance].microY,
-                                    this->entityArray[DAT_CurrentEntityID::instance].height, (EntityType)5,
+                                    this->entityArray[DAT_CurrentEntityID::instance].height,
+                                    Map::Entities::ET_FIRETHROW_SECONDARY,
                                     this->entityArray[DAT_CurrentEntityID::instance].gmLookupValue);
                             } else {
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnEntityEffect1, this)(
                                     this->entityArray[DAT_CurrentEntityID::instance].microX,
                                     this->entityArray[DAT_CurrentEntityID::instance].microY,
-                                    this->entityArray[DAT_CurrentEntityID::instance].height, (EntityType)6,
+                                    this->entityArray[DAT_CurrentEntityID::instance].height,
+                                    Map::Entities::ET_ARROWS_SECONDARY,
                                     this->entityArray[DAT_CurrentEntityID::instance].gmID,
                                     this->entityArray[DAT_CurrentEntityID::instance].graphicType2);
                             }

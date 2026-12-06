@@ -311,11 +311,11 @@ namespace Map {
             }
             for (int i = 0; i < this->entityArray[param_1].rng_1 % 8 + 5; i++) {
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(0, 0, 0, microX, microY,
-                    this->entityArray[param_1].height, targetX, targetY, 8, ((EntityType)0x1b), 0);
+                    this->entityArray[param_1].height, targetX, targetY, 8, Map::Entities::ET_IMPACT_DEBRIS, 0);
             }
             int const height = this->entityArray[param_1].height;
             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(
-                0, 0, 0, microX, microY, height, microX + 1, microY + 1, height, ((EntityType)0x1e), 0);
+                0, 0, 0, microX, microY, height, microX + 1, microY + 1, height, Map::Entities::ET_UNKNOWN_30, 0);
         }
 
     }

@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -35,9 +36,9 @@ namespace Map {
                 return 0;
             }
             if (entityType != ~Map::Entities::ET_UNKNOWN) {
-                if ((uint)(entityType - ((EntityType)0x28)) <= 7) {
+                if ((uint)(entityType - Map::Entities::ET_GOLD_POPUP) <= 7) {
                     for (entityID = 1; (int)entityID < 25; entityID++) {
-                        if (this->entityArray[entityID].logicalState == 0) {
+                        if (this->entityArray[entityID].logicalState == Enums::ELS_UNUSED) {
                             break;
                         }
                         if ((int)entityID >= 24) {
@@ -46,7 +47,7 @@ namespace Map {
                     }
                 } else {
                     for (entityID = this->everyTenTicks; (int)entityID < 3000; entityID++) {
-                        if (this->entityArray[entityID].logicalState == 0) {
+                        if (this->entityArray[entityID].logicalState == Enums::ELS_UNUSED) {
                             break;
                         }
                         if ((int)entityID >= 2999) {
@@ -56,7 +57,7 @@ namespace Map {
                             case Map::Entities::ET_TREBUCHET:
                             case Map::Entities::ET_MANGONEL:
                             case Map::Entities::ET_CROSSBOWARROW:
-                            case ((EntityType)8):
+                            case Map::Entities::ET_UNKNOWN_8:
                             case Map::Entities::ET_COW_POISON_CLOUD:
                             case Map::Entities::ET_COW_FLYING:
                             case ((EntityType)0x18):
@@ -73,14 +74,14 @@ namespace Map {
                             case ((EntityType)0x5e):
                                 this->maxEntityCount = 3000;
                                 for (entityID = 25; (int)entityID < 3000; entityID++) {
-                                    if (this->entityArray[entityID].logicalState == 0) {
+                                    if (this->entityArray[entityID].logicalState == Enums::ELS_UNUSED) {
                                         goto found;
                                     }
                                     switch (this->entityArray[entityID].entityType) {
                                     case Map::Entities::ET_FIRE:
                                     case Map::Entities::ET_DUST_CLOUD:
-                                    case ((EntityType)0x1b):
-                                    case ((EntityType)0x1e):
+                                    case Map::Entities::ET_IMPACT_DEBRIS:
+                                    case Map::Entities::ET_UNKNOWN_30:
                                     case ((EntityType)0x1f):
                                         MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::deleteEntity, this)(
                                             entityID);
@@ -99,7 +100,7 @@ namespace Map {
                 }
             } else {
                 entityID = 0;
-                entityType = ((EntityType)8);
+                entityType = Map::Entities::ET_UNKNOWN_8;
             }
         found:
             this->entityArray[entityID].rng_2 = 0;
@@ -128,7 +129,7 @@ namespace Map {
                     bVar1 = TRUE;
                     this->entityArray[entityID].rng_2 = 2;
                     entityType = ((EntityType)0x18);
-                } else if (entityType == ((EntityType)0x1b)) {
+                } else if (entityType == Map::Entities::ET_IMPACT_DEBRIS) {
                     targetX = targetX + -0xa0 + ((int)SEC_RNG::instance.currentNumber2 % 0x50) * 4;
                     targetY = targetY + -0xa0 + (((int)SEC_RNG::instance.currentNumber2 >> 8) % 0x50) * 4;
                 } else if (entityType == ((EntityType)0x20)) {
@@ -146,7 +147,7 @@ namespace Map {
             case Map::Entities::ET_COW_FLYING:
             case ((EntityType)0x18):
             case ((EntityType)0x19):
-            case ((EntityType)0x1b):
+            case Map::Entities::ET_IMPACT_DEBRIS:
             case ((EntityType)0x20):
             case Map::Entities::ET_SLINGER:
             case Map::Entities::ET_FIRETHROWER:
@@ -190,7 +191,7 @@ namespace Map {
             this->entityArray[entityID].microX = (short)microX;
             this->entityArray[entityID].heightDifference = targetZUnk - totalHeight;
             this->entityArray[entityID].x_2 = (short)microX;
-            this->entityArray[entityID].logicalState = 1;
+            this->entityArray[entityID].logicalState = Enums::ELS_SPAWNED;
             this->entityArray[entityID].microY = (short)microY;
             this->entityArray[entityID].targetX = (short)targetX;
             this->entityArray[entityID].y_2 = (short)microY;
@@ -227,7 +228,7 @@ namespace Map {
                     this->entityArray[entityID].unknownAnimationFrameRelated = 200;
                 }
             }
-            if (entityType == ((EntityType)8)) {
+            if (entityType == Map::Entities::ET_UNKNOWN_8) {
                 this->entityArray[entityID].rng_1 = DAT_UnitsState::instance.units[unitID].fixedRng;
             } else {
                 this->entityArray[entityID].rng_1 = (int)SEC_RNG::instance.currentNumber2;

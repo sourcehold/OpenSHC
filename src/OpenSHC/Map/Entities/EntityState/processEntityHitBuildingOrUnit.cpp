@@ -12,6 +12,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -64,11 +65,11 @@ namespace Map {
                 return 0;
             }
             if (x > 399 || y > 399) {
-                this->entityArray[entityID].logicalState = 3;
+                this->entityArray[entityID].logicalState = Enums::ELS_REMOVE;
                 return 0;
             }
             if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
-                this->entityArray[entityID].logicalState = 3;
+                this->entityArray[entityID].logicalState = Enums::ELS_REMOVE;
                 return 0;
             }
             if (DAT_TileMapState::instance.LogicLayer[tile] & 0x30) {
@@ -152,7 +153,7 @@ namespace Map {
                         || this->entityArray[entityID].entityType == Map::Entities::ET_MANGONEL
                         || this->entityArray[entityID].velocityUnk > 80) {
                         for (; unit != 0; unit = DAT_UnitsState::instance.units[unit].nextUnitOnTheSameTile) {
-                            if (this->entityArray[entityID].logicalState == 2
+                            if (this->entityArray[entityID].logicalState == Enums::ELS_ACTIVE
                                 && MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::processEntityDamageToUnit,
                                     DAT_UnitsState::ptr)(unit, entityID, 0)) {
                                 if (this->entityArray[entityID].entityType == Map::Entities::ET_COW_FLYING) {
@@ -177,7 +178,7 @@ namespace Map {
                                 neighbour != 0;
                                 neighbour = DAT_UnitsState::instance.units[neighbour].nextUnitOnTheSameTile) {
                                 if (DAT_UnitsState::instance.units[neighbour].field_0x90 != 0
-                                    && this->entityArray[entityID].logicalState == 2
+                                    && this->entityArray[entityID].logicalState == Enums::ELS_ACTIVE
                                     && MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::processEntityDamageToUnit,
                                         DAT_UnitsState::ptr)(neighbour, entityID, 1)) {
                                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::markEntityDestroyed, this)(
@@ -203,7 +204,7 @@ namespace Map {
                                 - MACRO_CALL_MEMBER(
                                     Map::TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(neighbourTile))
                                 < 120
-                            && this->entityArray[entityID].logicalState == 2) {
+                            && this->entityArray[entityID].logicalState == Enums::ELS_ACTIVE) {
                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::processEntityDamageToUnit,
                                 DAT_UnitsState::ptr)(unit, entityID, 1);
                         }
@@ -219,7 +220,7 @@ namespace Map {
                                 - MACRO_CALL_MEMBER(
                                     Map::TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(blastTile))
                                 < 120
-                            && this->entityArray[entityID].logicalState == 2) {
+                            && this->entityArray[entityID].logicalState == Enums::ELS_ACTIVE) {
                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::processEntityDamageToUnit,
                                 DAT_UnitsState::ptr)(unit, entityID, 2);
                         }
@@ -289,7 +290,7 @@ namespace Map {
                             }
                         }
                     }
-                } else if (hitType == ((EntityType)0x1b)) {
+                } else if (hitType == Map::Entities::ET_IMPACT_DEBRIS) {
                     if (height <= DAT_TileMapState::instance.DefaultHeightLayer[tile]) {
                         this->entityArray[entityID].someCounter_OR_hitGround = 1;
                         if ((DAT_TileMapState::instance.LogicLayer[tile] & 0x40100001)
@@ -305,7 +306,7 @@ namespace Map {
                                 DE::SHCDE::FX_MED_PLOP);
                         }
                     }
-                } else if (hitType == ((EntityType)8)) {
+                } else if (hitType == Map::Entities::ET_UNKNOWN_8) {
                     if (abs(height - this->entityArray[entityID].targetZ) < 20 || height <= 8) {
                         this->entityArray[entityID].someCounter_OR_hitGround = 1;
                     }
@@ -341,7 +342,7 @@ namespace Map {
                                 = DAT_TileMapState::instance.HeightLayer[this->entityArray[entityID].tile] + 2;
                             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(1, 0, 0,
                                 microX, microY, splashHeight, microX, microY, splashHeight, ((EntityType)0x1f), 0);
-                            this->entityArray[entityID].logicalState = 3;
+                            this->entityArray[entityID].logicalState = Enums::ELS_REMOVE;
                             result = 0;
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                                 this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
@@ -456,7 +457,7 @@ namespace Map {
                                         DAT_TileMapState::instance.HeightLayer[this->entityArray[entityID].tile] + 2,
                                         SEC_RNG::instance.currentNumber2 % 80 - 40 + microX,
                                         (SEC_RNG::instance.currentNumber2 >> 8) % 80 - 40 + microY, 8,
-                                        ((EntityType)0x1b), 0);
+                                        Map::Entities::ET_IMPACT_DEBRIS, 0);
                                 }
                                 {
                                     int const splashHeight
@@ -480,8 +481,8 @@ namespace Map {
                                     microX, microY,
                                     DAT_TileMapState::instance.HeightLayer[this->entityArray[entityID].tile] + 2,
                                     SEC_RNG::instance.currentNumber2 % 80 - 40 + microX,
-                                    (SEC_RNG::instance.currentNumber2 >> 8) % 80 - 40 + microY, 8, ((EntityType)0x1b),
-                                    0);
+                                    (SEC_RNG::instance.currentNumber2 >> 8) % 80 - 40 + microY, 8,
+                                    Map::Entities::ET_IMPACT_DEBRIS, 0);
                             }
                         }
                     } else {

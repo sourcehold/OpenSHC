@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Entities.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
@@ -163,7 +164,8 @@ namespace Map {
                     }
                 }
             } else if (state == 2) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState = 3;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+                    = Entities::Enums::ELS_REMOVE;
             }
         } else {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = frame;
