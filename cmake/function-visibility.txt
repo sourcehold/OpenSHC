@@ -318,6 +318,18 @@ OpenSHC::Map::Units::UpdateBaker
     OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
     OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
     OpenSHC::Map::Units::UnitsState::commitUnitLocation
+OpenSHC::Map::Units::UpdateBrewer
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingTileIDs
+    OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated
+    OpenSHC::Map::Units::ConsiderHavingABreakNowUnk
+    OpenSHC::Map::Units::SetStateToFreetimeWalking
+    OpenSHC::Map::Units::ComputeGoodsProduced
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::setupUnitSharingCurrentTilePosition
+    OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk
+    OpenSHC::Map::Units::UnitsState::commitUnitLocation
 OpenSHC::Map::Units::UpdatePoleTurner
     OpenSHC::Map::Buildings::BuildingsState::getBuildingResourceAmountByUid
     OpenSHC::Map::Units::UnitsState::setupUnitSharingTileIDs
