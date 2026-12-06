@@ -4,9 +4,9 @@
 #include "OpenSHC/Map/WildlifeState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Units/Enums/TribeInitialMoveState.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
-#include "OpenSHC/Map/Units/TribeInitialMoveState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -71,9 +71,9 @@ namespace Map {
                 }
                 return;
             }
-            if (this->tribes[tribeID].initialMoveOrderGiven == Map::Units::TIMS_NOT_GIVEN) {
+            if (this->tribes[tribeID].initialMoveOrderGiven == Map::Units::Enums::TIMS_NOT_GIVEN) {
                 int const unitID = this->tribes[tribeID].selectionTargetUnitID;
-                this->tribes[tribeID].initialMoveOrderGiven = Map::Units::TIMS_GIVEN;
+                this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_GIVEN;
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(tribeID,
                     DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, 0, 0,
                     Map::Units::Instructions::UMSE_0);
