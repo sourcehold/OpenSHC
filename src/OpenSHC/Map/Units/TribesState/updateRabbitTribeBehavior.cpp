@@ -31,7 +31,7 @@ namespace Map {
                                        .marshTiles;
             BOOLEnum const noTunnelers = MACRO_CALL_MEMBER(
                 Map::Units::TribesState_Func::isTribeFreeOfTunnelingUnits, this)(tribeID, this->tribes[tribeID].uid);
-            this->tribes[tribeID].unkIsAnimalTribe = 1;
+            this->tribes[tribeID].unkIsAnimalTribe = TRUE;
             int spawnInterval = 80;
             if (DAT_GameState::instance.mapAndTime.eventCountdownRabbitInfestation) {
                 spawnInterval = 3;

@@ -21,7 +21,7 @@ namespace Map {
             BOOLEnum const noTunnelers = MACRO_CALL_MEMBER(
                 Map::Units::TribesState_Func::isTribeFreeOfTunnelingUnits, this)(tribeID, this->tribes[tribeID].uid);
             ++this->tribes[tribeID].unknownCounter01;
-            this->tribes[tribeID].unkIsAnimalTribe = 1;
+            this->tribes[tribeID].unkIsAnimalTribe = TRUE;
             if (this->tribes[tribeID].unknownCounter01 >= 8000) {
                 this->tribes[tribeID].unknownCounter01 = 4000;
             }
@@ -30,7 +30,7 @@ namespace Map {
                 if (countdown == 100) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::setStateForAllTribeUnits, this)(
                         tribeID, Map::Units::States::US_UNKNOWN_208);
-                    this->tribes[tribeID].unknownBool01 = 1;
+                    this->tribes[tribeID].unknownBool01 = TRUE;
                 }
                 return;
             }

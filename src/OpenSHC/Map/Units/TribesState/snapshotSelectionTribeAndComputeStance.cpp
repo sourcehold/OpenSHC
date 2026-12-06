@@ -15,7 +15,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00522CA0
         void TribesState::snapshotSelectionTribeAndComputeStance(int playerID)
         {
-            this->tribeCopiedToSlot0 = 0;
+            this->tribeCopiedToSlot0 = FALSE;
             int stanceCount[3];
             stanceCount[0] = 0;
             stanceCount[1] = 0;
@@ -38,7 +38,7 @@ namespace Map {
             }
             if (lastTribeID != -1 && !multipleTribes) {
                 this->tribes[0] = this->tribes[lastTribeID];
-                this->tribeCopiedToSlot0 = 1;
+                this->tribeCopiedToSlot0 = TRUE;
                 return;
             }
             if (stanceCount[2] + stanceCount[1] + stanceCount[0] != 0) {

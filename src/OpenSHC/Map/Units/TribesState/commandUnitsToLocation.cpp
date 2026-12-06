@@ -35,16 +35,16 @@ namespace Map {
                         continue;
                     }
                     short const goToRallyPoint = DAT_UnitsState::instance.units[unitID].goToRallyPoint;
-                    DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 0;
+                    DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = FALSE;
                     if (goToRallyPoint != 0 || DAT_UnitsState::instance.units[unitID].isSelectable_OR_matchTime == 0) {
-                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 1;
+                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = TRUE;
                         continue;
                     }
                     MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
                         DAT_DirectionAlgorithmState::ptr)(destinationX, destinationY,
                         DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y);
                     if (DAT_DirectionAlgorithmState::instance.distanceHigh <= 4) {
-                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 1;
+                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = TRUE;
                         continue;
                     }
                     if (DAT_UnitsState::instance.units[unitID].movementType_OR_targetUnitID != 0
@@ -53,7 +53,7 @@ namespace Map {
                                         .targetedUnitID__OR__engineerMannedSiegeEngineRef]
                                 .logicalState
                             == Map::Units::ULS_NORMAL) {
-                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 1;
+                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = TRUE;
                         continue;
                     }
                     short const shootTarget = DAT_UnitsState::instance.units[unitID].shootTargetedUnit;
@@ -61,11 +61,11 @@ namespace Map {
                         && DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_A_HARCHER
                         && DAT_UnitsState::instance.units[unitID].targetUID
                             == DAT_UnitsState::instance.units[shootTarget].uid) {
-                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 1;
+                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = TRUE;
                         continue;
                     }
                     if (DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_MELEE_ATTACK) {
-                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 1;
+                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = TRUE;
                         continue;
                     }
                     if (!matchUnitSpeeds) {
@@ -73,17 +73,17 @@ namespace Map {
                         if (unitType == Map::Units::UT_S_FBALLISTA || unitType == Map::Units::UT_S_CATAPULT
                             || unitType == Map::Units::UT_S_SHIELD || unitType == Map::Units::UT_S_TOWER
                             || unitType == Map::Units::UT_S_BATTERINGRAM) {
-                            DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 1;
+                            DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = TRUE;
                             continue;
                         }
                     }
                     if (DAT_UnitsState::instance.units[unitID].engineerRelatedUnk != 0
                         && (DAT_UnitsState::instance.units[unitID].resourceToDeposit == 0
                             || DAT_UnitsState::instance.units[unitID].field_0x3c4 != 0)) {
-                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 1;
+                        DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = TRUE;
                         continue;
                     }
-                    DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = 0;
+                    DAT_UnitsState::instance.units[unitID].rallyRelatedFlag = FALSE;
                     noneCommanded = FALSE;
                 } while (index < this->tribes[tribeID].size);
             }

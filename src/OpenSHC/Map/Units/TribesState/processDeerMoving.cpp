@@ -42,7 +42,7 @@ namespace Map {
                            [DAT_UnitsState::instance.units[targetUnitID].y / Map::MC_MAP_SECTOR_SIZE]
                       .lionCount;
             short const size = this->tribes[tribeID].size;
-            this->tribes[tribeID].unkIsAnimalTribe = 1;
+            this->tribes[tribeID].unkIsAnimalTribe = TRUE;
             if (size > 30) {
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::trimTribeToSize, this)(tribeID, 30);
                 this->tribes[tribeID].herdMinSize = 15;
