@@ -45843,13 +45843,13 @@ SHC_3BB0A8C1_0x0051AC80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051ACB0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051ACE0 | 95.4% | eax/ecx register naming only
+SHC_3BB0A8C1_0x0051ACE0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051ACF0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0051AE00 | 95.6% | eax/ecx register naming only
+SHC_3BB0A8C1_0x0051AE00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051AE90 | 95.6% | eax/ecx register naming only
+SHC_3BB0A8C1_0x0051AE90 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051AF20 | 100.0% | Reimplemented
 
