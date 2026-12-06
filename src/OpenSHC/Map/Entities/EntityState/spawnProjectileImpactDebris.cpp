@@ -21,8 +21,6 @@ namespace Map {
             int x = microX & 7;
             uint const wallFlags = MACRO_CALL_MEMBER(Map::TileMapState_Func::setBitFlagBasedOnWallTowerGatehouseOrKeep,
                 DAT_TileMapState::ptr)(microX / 8, microY / 8);
-            // orientation - 60 is one of sixteen directions; 60, 64, 68 and 72 run along an axis and keep
-            // their target, the others bounce off the wall side the sub-tile position is closer to.
             switch (this->entityArray[entityID].orientation) {
             case 60:
             case 64:

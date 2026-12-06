@@ -42,7 +42,6 @@ namespace Map {
             }
         }
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkOne_1 = 3;
-        // the animation table follows the tracker; tracker 3 also advances the frame every tick instead of every third
         int frame;
         switch (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker) {
         case 0:
@@ -57,7 +56,6 @@ namespace Map {
             break;
         case 3:
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkOne_1 = 1;
-            /* falls through into case 2 */
         case 2:
             frame = DAT_EntityDefinedData::instance
                         .FlagAnimationFrames3[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]

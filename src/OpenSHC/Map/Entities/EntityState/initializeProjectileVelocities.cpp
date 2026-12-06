@@ -91,7 +91,6 @@ namespace Map {
                 this->entityArray[entityID].totalFlightDistance = distanceRaw;
                 this->entityArray[entityID].clearanceStepsRemaining = this->lineOfSightClearanceSteps;
                 short const distance = distanceRaw;
-                // from above, aim low first
                 if (this->entityArray[entityID].height > this->entityArray[entityID].targetZ) {
                     this->entityArray[entityID].startingAngle = 3;
                 }
