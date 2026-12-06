@@ -33,7 +33,7 @@ namespace Map {
                 this->scenarioEvents[this->currentEventID].header.month -= 12;
                 this->scenarioEvents[this->currentEventID].header.year += 1;
             }
-            this->scenarioEvents[this->currentEventID].data.scenario.ScenarioEventType = SET_LOSE;
+            this->scenarioEvents[this->currentEventID].data.scenario.scenarioEventType = SET_LOSE;
             this->scenarioEvents[this->currentEventID].data.scenario.conditions[SECI_NO_PEOPLE_LEFT].enabled = 1;
 
             this->currentEventID = this->eventsCount;
@@ -48,7 +48,7 @@ namespace Map {
                 this->scenarioEvents[this->currentEventID].header.year += 1;
             }
             this->scenarioEvents[this->currentEventID].data.scenario.allOrAnyCondition = 0;
-            this->scenarioEvents[this->currentEventID].data.scenario.ScenarioEventType = SET_WIN;
+            this->scenarioEvents[this->currentEventID].data.scenario.scenarioEventType = SET_WIN;
             this->scenarioEvents[this->currentEventID].data.scenario.conditions[SECI_ENEMY_LORD_KILLED].enabled = 1;
             this->scenarioEvents[this->currentEventID].data.scenario.conditions[SECI_NO_ENEMY_ON_MAP].enabled = 1;
         } else if (playerSlotID == 1) {
@@ -64,7 +64,7 @@ namespace Map {
                 this->scenarioEvents[this->currentEventID].header.year += 1;
             }
             this->scenarioEvents[this->currentEventID].data.scenario.allOrAnyCondition = 0;
-            this->scenarioEvents[this->currentEventID].data.scenario.ScenarioEventType = SET_LOSE;
+            this->scenarioEvents[this->currentEventID].data.scenario.scenarioEventType = SET_LOSE;
             this->scenarioEvents[this->currentEventID].data.scenario.conditions[SECI_LORD_KILLED].enabled = 1;
             this->scenarioEvents[this->currentEventID].data.scenario.conditions[SECI_NO_PEOPLE_LEFT].enabled = 1;
 
@@ -80,7 +80,7 @@ namespace Map {
                 this->scenarioEvents[this->currentEventID].header.year += 1;
             }
             this->scenarioEvents[this->currentEventID].data.scenario.allOrAnyCondition = 0;
-            this->scenarioEvents[this->currentEventID].data.scenario.ScenarioEventType = SET_WIN;
+            this->scenarioEvents[this->currentEventID].data.scenario.scenarioEventType = SET_WIN;
             this->scenarioEvents[this->currentEventID].data.scenario.conditions[SECI_NO_ENEMY_ON_MAP].enabled = 1;
         }
         MACRO_CALL_MEMBER(MapPropertiesState_Func::sortEventsByDate, this)();

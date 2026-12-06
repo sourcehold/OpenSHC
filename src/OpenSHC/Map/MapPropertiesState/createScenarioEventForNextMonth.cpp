@@ -29,7 +29,7 @@ namespace Map {
             this->scenarioEvents[this->currentEventID].header.year += 1;
         }
         this->scenarioEvents[this->currentEventID].data.scenario.allOrAnyCondition = 0;
-        this->scenarioEvents[this->currentEventID].data.scenario.ScenarioEventType = SET_LOSE;
+        this->scenarioEvents[this->currentEventID].data.scenario.scenarioEventType = SET_LOSE;
         this->scenarioEvents[this->currentEventID].data.scenario.conditions[SECI_LORD_KILLED].enabled = 1;
         MACRO_CALL_MEMBER(MapPropertiesState_Func::sortEventsByDate, this)();
     }
