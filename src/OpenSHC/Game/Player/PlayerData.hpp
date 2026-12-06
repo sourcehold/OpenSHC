@@ -13,6 +13,7 @@
 #include "OpenSHC/AI/AIStrengthTypeInt.hpp"
 #include "OpenSHC/AI/AITypeInt.hpp"
 #include "OpenSHC/Coordinates/XYPairShort.hpp"
+#include "OpenSHC/Game/Player/AttackedByPlayerStatistics.hpp"
 #include "OpenSHC/Game/Player/BuildingEntryInfo.hpp"
 #include "OpenSHC/Game/Player/Enums/StorageMarketFailStateEnumInt.hpp"
 #include "OpenSHC/Game/Player/UnknownPlayerDataStructure.hpp"
@@ -29,6 +30,7 @@ namespace Game {
         using OpenSHC::AI::AIStrengthTypeInt;
         using OpenSHC::AI::AITypeInt;
         using OpenSHC::Coordinates::XYPairShort;
+        using OpenSHC::Game::Player::AttackedByPlayerStatistics;
         using OpenSHC::Game::Player::BuildingEntryInfo;
         using OpenSHC::Game::Player::UnknownPlayerDataStructure;
         using OpenSHC::Game::Player::Enums::StorageMarketFailStateEnumInt;
@@ -329,7 +331,7 @@ namespace Game {
             int totalMaxDefaultTroops; // 0x00002BD0 length: 4
             int attackedPlayerID_2Unk; // 0x00002BD4 length: 4
             int attackedPlayerID; // 0x00002BD8 length: 4
-            int attackedByPlayerArrayUnk[10][8]; // 0x00002BDC length: 320
+            AttackedByPlayerStatistics attackedByPlayer[10]; // 0x00002BDC length: 320
             int aivUnitLocationSlots[22][10]; // 0x00002D1C length: 880
             int aivUnitLocationSlotLocationCount[22]; // 0x0000308C length: 88
             int totalTroopsType0; // 0x000030E4 length: 4
