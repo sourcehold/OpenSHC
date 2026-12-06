@@ -500,7 +500,7 @@ namespace Map {
 
         void forceFullTileMapRedraw();
 
-        void useEraserBrush(uint x, int y, int brush);
+        void useEraserBrush(int x, int y, int brush);
 
         void updateShowHiLayerOrResetChangedLayer();
 
@@ -599,7 +599,7 @@ namespace Map {
 
         void applyTreeBrushToLogicalLayer(int treeID, BOOLEnum noVariation);
 
-        void eraseAreaWithBrush(uint x, int y, uint brush);
+        void eraseAreaWithBrush(int x, int y, uint brush);
 
         void updateGfxLayer();
 
@@ -613,7 +613,7 @@ namespace Map {
 
         void updatePitchDitches();
 
-        int placePitchDitch(int playerID, uint x, uint y);
+        int placePitchDitch(int playerID, int x, int y);
 
         void updateGameRelatedValue();
 
