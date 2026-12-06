@@ -3,6 +3,7 @@
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
@@ -156,31 +157,31 @@ namespace Map {
                             }
                             this->entityArray[DAT_CurrentEntityID::instance].velocityUnk = 0;
                             switch (this->entityArray[DAT_CurrentEntityID::instance].startingAngle) {
-                            case 0:
+                            case Map::Enums::CD_NORTH:
                                 this->entityArray[DAT_CurrentEntityID::instance].microY--;
                                 break;
-                            case 4:
+                            case Map::Enums::CD_SOUTH:
                                 this->entityArray[DAT_CurrentEntityID::instance].microY++;
                                 break;
-                            case 2:
+                            case Map::Enums::CD_EAST:
                                 this->entityArray[DAT_CurrentEntityID::instance].microX++;
                                 break;
-                            case 6:
+                            case Map::Enums::CD_WEST:
                                 this->entityArray[DAT_CurrentEntityID::instance].microX--;
                                 break;
-                            case 7:
+                            case Map::Enums::CD_NORTHWEST:
                                 this->entityArray[DAT_CurrentEntityID::instance].microX--;
                                 this->entityArray[DAT_CurrentEntityID::instance].microY--;
                                 break;
-                            case 1:
+                            case Map::Enums::CD_NORTHEAST:
                                 this->entityArray[DAT_CurrentEntityID::instance].microX++;
                                 this->entityArray[DAT_CurrentEntityID::instance].microY--;
                                 break;
-                            case 5:
+                            case Map::Enums::CD_SOUTHWEST:
                                 this->entityArray[DAT_CurrentEntityID::instance].microX--;
                                 this->entityArray[DAT_CurrentEntityID::instance].microY++;
                                 break;
-                            case 3:
+                            case Map::Enums::CD_SOUTHEAST:
                                 this->entityArray[DAT_CurrentEntityID::instance].microX++;
                                 this->entityArray[DAT_CurrentEntityID::instance].microY++;
                                 break;
