@@ -18,6 +18,8 @@ namespace Map {
             ET_CATAPULT = 2, // 0x00000002
             ET_TREBUCHET = 3, // 0x00000003
             ET_MANGONEL = 4, // 0x00000004
+            ET_FIRETHROW_SECONDARY = 5, // 0x00000005
+            ET_ARROWS_SECONDARY = 6, // 0x00000006
             ET_CROSSBOWARROW = 7, // 0x00000007
             ET_UNKNOWN_8 = 8, // 0x00000008
             ET_FIRE = 9, // 0x00000009
