@@ -55,7 +55,7 @@ namespace UI {
 
         int __cdecl SomePopularityRelatedComputation();
 
-        undefined4 __cdecl SomeFearFactorComputation();
+        int __cdecl SomeFearFactorComputation();
 
         int __cdecl SomeGoldRelatedComputation();
 
