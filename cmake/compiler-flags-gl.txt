@@ -459,4 +459,7 @@ src/OpenSHC/Map/Units/UpdatePoleTurner.cpp
 src/OpenSHC/Map/Units/UpdateBlacksmith.cpp
 src/OpenSHC/Map/Units/UpdateArmorer.cpp
 src/OpenSHC/Map/Units/UpdateTanner.cpp
+src/OpenSHC/Map/Units/UpdateQuarryWorker.cpp
+src/OpenSHC/Map/Units/UpdateBaker.cpp
+src/OpenSHC/Map/Units/UpdateBrewer.cpp
 src/OpenSHC/Map/Entities/IgniteFireAtMiniTile.cpp
