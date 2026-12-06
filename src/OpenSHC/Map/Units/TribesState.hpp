@@ -59,7 +59,7 @@ namespace Map {
             UnitIDMovementDistancePair someUnitIDMovementDistancePair[1001]; // 0x000FA410 length: 4004
             int someUnitIDArrayCount; // 0x000FB3B4 length: 4
             int fcn_mtribe; // 0x000FB3B8 length: 4
-            int tribeCopiedToSlot0; // 0x000FB3BC length: 4
+            BOOLEnum tribeCopiedToSlot0; // 0x000FB3BC length: 4
             int unknownX_01; // 0x000FB3C0 length: 4
             int unknownY_01; // 0x000FB3C4 length: 4
             DWORD constructorTime; // 0x000FB3C8 length: 4
