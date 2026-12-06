@@ -79,11 +79,11 @@ namespace UI {
                 s_briefing_back12_tgx_005ab4b0);
             if (DAT_MenuView_TriggerPrepare::instance != 2) {
                 if (DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION) {
-                    DAT_00ed2798::instance = 0;
+                    DAT_00ed2798::instance = UI::Enums::SDP_BRIEFING;
                 } else {
-                    DAT_00ed2798::instance = 1;
+                    DAT_00ed2798::instance = UI::Enums::SDP_OBJECTIVES;
                     if (DAT_GameCore::instance.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
-                        DAT_00ed2798::instance = 0;
+                        DAT_00ed2798::instance = UI::Enums::SDP_BRIEFING;
                     }
                 }
             }
