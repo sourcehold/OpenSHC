@@ -46783,7 +46783,7 @@ SHC_3BB0A8C1_0x00522360 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00522390 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00522410 | 64.1% | the original keeps zero in ecx and saves only esi/edi; ours keeps zero in edi and needs ebx
+SHC_3BB0A8C1_0x00522410 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005224E0 | 100.0% | Reimplemented
 
