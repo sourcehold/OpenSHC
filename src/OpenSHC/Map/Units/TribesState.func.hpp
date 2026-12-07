@@ -380,7 +380,7 @@ namespace Map {
                 void (TribesState::*)(int), false, Address::SHC_3BB0A8C1_0x00525470, &TribesState::removeAllTribeUnits)
             removeAllTribeUnits;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (TribesState::*)(uint), false, Address::SHC_3BB0A8C1_0x005254C0,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (TribesState::*)(uint), true, Address::SHC_3BB0A8C1_0x005254C0,
                 &TribesState::addUnitToNewTribe)
             addUnitToNewTribe;
 

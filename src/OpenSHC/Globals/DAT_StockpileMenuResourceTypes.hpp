@@ -17,7 +17,7 @@ namespace OpenSHC {
 
 using OpenSHC::Game::Resources::ResourceTypeInt;
 
-MACRO_STRUCT_RESOLVER(ResourceTypeInt[8], false, Address::SHC_3BB0A8C1_0x00617ED0) DAT_StockpileMenuResourceTypes;
+MACRO_STRUCT_RESOLVER(ResourceTypeInt[8], true, Address::SHC_3BB0A8C1_0x00617ED0) DAT_StockpileMenuResourceTypes;
 } // namespace OpenSHC
 
 MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00617ED0);

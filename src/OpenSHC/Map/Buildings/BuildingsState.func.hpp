@@ -29,7 +29,7 @@ namespace Map {
                 &BuildingsState::Constructor_BuildingsState)
             Constructor_BuildingsState;
 
-            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, int, ResourceType), false,
+            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, int, ResourceType), true,
                 Address::SHC_3BB0A8C1_0x00409330, &BuildingsState::getBuildingResourceAmountByUid)
             getBuildingResourceAmountByUid;
 
@@ -117,7 +117,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x0040AC00, &BuildingsState::findNextBuildingForPlayerAndOneOfThreeTypes)
             findNextBuildingForPlayerAndOneOfThreeTypes;
 
-            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, int, int, int), false,
+            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, int, int, int), true,
                 Address::SHC_3BB0A8C1_0x0040AC80, &BuildingsState::canNavigateToDefensiveBuilding)
             canNavigateToDefensiveBuilding;
 
@@ -125,7 +125,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x0040ADB0, &BuildingsState::findNextReachableDefensiveBuildingForPlayer)
             findNextReachableDefensiveBuildingForPlayer;
 
-            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, BuildingType), false, Address::SHC_3BB0A8C1_0x0040AEF0,
+            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, BuildingType), true, Address::SHC_3BB0A8C1_0x0040AEF0,
                 &BuildingsState::pickARandomBuildingOfType)
             pickARandomBuildingOfType;
 
@@ -157,7 +157,7 @@ namespace Map {
                 &BuildingsState::setBuildingInitialEntryTileTry)
             setBuildingInitialEntryTileTry;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (BuildingsState::*)(int), false, Address::SHC_3BB0A8C1_0x0040B660,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (BuildingsState::*)(int), true, Address::SHC_3BB0A8C1_0x0040B660,
                 &BuildingsState::prepareCampgroundCoords)
             prepareCampgroundCoords;
 
@@ -197,7 +197,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x0040BEE0, &BuildingsState::extendResourceCountdownForPlayerBuildingsOfType)
             extendResourceCountdownForPlayerBuildingsOfType;
 
-            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, ResourceType, int), false,
+            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, ResourceType, int), true,
                 Address::SHC_3BB0A8C1_0x0040BF40, &BuildingsState::canBuildingStoreTheAmount)
             canBuildingStoreTheAmount;
 
@@ -209,7 +209,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x0040BFD0, &BuildingsState::getBuildingStorageTypeForResourceType)
             getBuildingStorageTypeForResourceType;
 
-            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(ResourceType, int, int), false,
+            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(ResourceType, int, int), true,
                 Address::SHC_3BB0A8C1_0x0040BFE0, &BuildingsState::getStorageBuildingForResourceTypeAndAmount)
             getStorageBuildingForResourceTypeAndAmount;
 
@@ -289,7 +289,7 @@ namespace Map {
                 &BuildingsState::setupMercenaryPostCampgroundPositions)
             setupMercenaryPostCampgroundPositions;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (BuildingsState::*)(int, int, int), false,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (BuildingsState::*)(int, int, int), true,
                 Address::SHC_3BB0A8C1_0x0040D6E0, &BuildingsState::isSpaceAvailableAtUnitRallyPoint)
             isSpaceAvailableAtUnitRallyPoint;
 
@@ -317,7 +317,7 @@ namespace Map {
                 &BuildingsState::findFreeTunnelerAssemblyTile)
             findFreeTunnelerAssemblyTile;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (BuildingsState::*)(int, int), false, Address::SHC_3BB0A8C1_0x0040E610,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (BuildingsState::*)(int, int), true, Address::SHC_3BB0A8C1_0x0040E610,
                 &BuildingsState::findFreeCathedralAssemblyTile)
             findFreeCathedralAssemblyTile;
 
@@ -369,7 +369,7 @@ namespace Map {
                 &BuildingsState::destroySignpostData)
             destroySignpostData;
 
-            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, int), false, Address::SHC_3BB0A8C1_0x0040F360,
+            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, int), true, Address::SHC_3BB0A8C1_0x0040F360,
                 &BuildingsState::updateBuildingSignpostCounter)
             updateBuildingSignpostCounter;
 
@@ -569,7 +569,7 @@ namespace Map {
                 &BuildingsState::findAccessibleAreaNearBuildingLocation)
             findAccessibleAreaNearBuildingLocation;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (BuildingsState::*)(int, int, ResourceType, int, int, int), false,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (BuildingsState::*)(int, int, ResourceType, int, int, int), true,
                 Address::SHC_3BB0A8C1_0x0041BB30, &BuildingsState::addResourceToStockpile)
             addResourceToStockpile;
 
@@ -629,11 +629,11 @@ namespace Map {
                 &BuildingsState::deleteBuilding)
             deleteBuilding;
 
-            MACRO_FUNCTION_RESOLVER(void (BuildingsState::*)(uint), false, Address::SHC_3BB0A8C1_0x00421990,
+            MACRO_FUNCTION_RESOLVER(void (BuildingsState::*)(uint), true, Address::SHC_3BB0A8C1_0x00421990,
                 &BuildingsState::destroyBuildingAndLinkedDuplicates)
             destroyBuildingAndLinkedDuplicates;
 
-            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00421A40,
+            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(int, int), true, Address::SHC_3BB0A8C1_0x00421A40,
                 &BuildingsState::buildingIsAccessible)
             buildingIsAccessible;
 
@@ -645,7 +645,7 @@ namespace Map {
                 &BuildingsState::giveBackResourceForDestroyedBuilding)
             giveBackResourceForDestroyedBuilding;
 
-            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(ResourceType, int, int), false,
+            MACRO_FUNCTION_RESOLVER(int (BuildingsState::*)(ResourceType, int, int), true,
                 Address::SHC_3BB0A8C1_0x00422230, &BuildingsState::getBuildingThatCanStoreThisResource)
             getBuildingThatCanStoreThisResource;
 

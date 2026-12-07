@@ -42,7 +42,7 @@ namespace Game {
             &GameStateStructures::isFullIDEqualsToMinus1)
         isFullIDEqualsToMinus1;
 
-        MACRO_FUNCTION_RESOLVER(void (GameStateStructures::*)(int, int), false, Address::SHC_3BB0A8C1_0x004563D0,
+        MACRO_FUNCTION_RESOLVER(void (GameStateStructures::*)(int, int), true, Address::SHC_3BB0A8C1_0x004563D0,
             &GameStateStructures::processUnitLossStatistic)
         processUnitLossStatistic;
 
@@ -103,7 +103,7 @@ namespace Game {
             &GameStateStructures::validateBuildingCategoryReference)
         validateBuildingCategoryReference;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum (GameStateStructures::*)(int), false, Address::SHC_3BB0A8C1_0x004574C0,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum (GameStateStructures::*)(int), true, Address::SHC_3BB0A8C1_0x004574C0,
             &GameStateStructures::checkKeepEnclosed)
         checkKeepEnclosed;
 
@@ -139,7 +139,7 @@ namespace Game {
             &GameStateStructures::swapOwnership)
         swapOwnership;
 
-        MACRO_FUNCTION_RESOLVER(void (GameStateStructures::*)(int), false, Address::SHC_3BB0A8C1_0x00457B40,
+        MACRO_FUNCTION_RESOLVER(void (GameStateStructures::*)(int), true, Address::SHC_3BB0A8C1_0x00457B40,
             &GameStateStructures::destroyPlayerCompletely)
         destroyPlayerCompletely;
 

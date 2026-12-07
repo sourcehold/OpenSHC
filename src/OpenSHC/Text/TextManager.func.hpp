@@ -107,7 +107,7 @@ namespace Text {
             void (TextManager::*)(int), false, Address::SHC_3BB0A8C1_0x00469FA0, &TextManager::fillIntegerTextBuffer)
         fillIntegerTextBuffer;
 
-        MACRO_FUNCTION_RESOLVER(char* (TextManager::*)(eTextSections, int), false, Address::SHC_3BB0A8C1_0x0046A050,
+        MACRO_FUNCTION_RESOLVER(char* (TextManager::*)(eTextSections, int), true, Address::SHC_3BB0A8C1_0x0046A050,
             &TextManager::getTextStringInGroupAtOffset)
         getTextStringInGroupAtOffset;
 

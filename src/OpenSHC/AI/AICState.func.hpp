@@ -523,7 +523,7 @@ namespace AI {
             void (AICState::*)(int), false, Address::SHC_3BB0A8C1_0x004D0830, &AICState::playAnger1BikFromPlayer)
         playAnger1BikFromPlayer;
 
-        MACRO_FUNCTION_RESOLVER(void (AICState::*)(int, int), false, Address::SHC_3BB0A8C1_0x004D08B0,
+        MACRO_FUNCTION_RESOLVER(void (AICState::*)(int, int), true, Address::SHC_3BB0A8C1_0x004D08B0,
             &AICState::playPlayerKilledBiksFromKilledAndKillerPlayer)
         playPlayerKilledBiksFromKilledAndKillerPlayer;
 

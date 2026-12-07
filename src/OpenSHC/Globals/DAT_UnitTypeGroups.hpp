@@ -17,7 +17,7 @@ namespace OpenSHC {
 
 using OpenSHC::Map::Units::UnitTypeInt;
 
-MACRO_STRUCT_RESOLVER(UnitTypeInt[3][9], false, Address::SHC_3BB0A8C1_0x006181E0) DAT_UnitTypeGroups;
+MACRO_STRUCT_RESOLVER(UnitTypeInt[3][9], true, Address::SHC_3BB0A8C1_0x006181E0) DAT_UnitTypeGroups;
 } // namespace OpenSHC
 
 MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x006181E0);

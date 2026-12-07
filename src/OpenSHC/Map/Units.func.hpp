@@ -38,15 +38,15 @@ namespace Map {
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00530A90, &OpenSHC::Map::Units::UpdateBurningAnimal2)
         UpdateBurningAnimal2;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int unitID, BOOLEnum updateAV), false, Address::SHC_3BB0A8C1_0x00530B40,
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int unitID, BOOLEnum updateAV), true, Address::SHC_3BB0A8C1_0x00530B40,
             &OpenSHC::Map::Units::IncrementAndOptionalUpdateAVValueRelated)
         IncrementAndOptionalUpdateAVValueRelated;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(int unitID, UnitState nextUnitState), false,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(int unitID, UnitState nextUnitState), true,
             Address::SHC_3BB0A8C1_0x00530C40, &OpenSHC::Map::Units::ConsiderHavingABreakNowUnk)
         ConsiderHavingABreakNowUnk;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(int unitID, int shouldFindNewGoodThing, int param_3), false,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(int unitID, int shouldFindNewGoodThing, int param_3), true,
             Address::SHC_3BB0A8C1_0x00530CF0, &OpenSHC::Map::Units::SetStateToFreetimeWalking)
         SetStateToFreetimeWalking;
 
@@ -54,7 +54,7 @@ namespace Map {
             &OpenSHC::Map::Units::CheckUnitProductionPaused)
         CheckUnitProductionPaused;
 
-        MACRO_FUNCTION_RESOLVER(int(__cdecl*)(int unitID, int goodsCount, BOOLEnum boost), false,
+        MACRO_FUNCTION_RESOLVER(int(__cdecl*)(int unitID, int goodsCount, BOOLEnum boost), true,
             Address::SHC_3BB0A8C1_0x00530D70, &OpenSHC::Map::Units::ComputeGoodsProduced)
         ComputeGoodsProduced;
 
@@ -63,7 +63,7 @@ namespace Map {
         WarnIfPlayersGranaryIsFull;
 
         MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00530EB0, &OpenSHC::Map::Units::PlayStockpileIsFullWarning)
+            void(__cdecl*)(), true, Address::SHC_3BB0A8C1_0x00530EB0, &OpenSHC::Map::Units::PlayStockpileIsFullWarning)
         PlayStockpileIsFullWarning;
 
         MACRO_FUNCTION_RESOLVER(
@@ -86,7 +86,7 @@ namespace Map {
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053C300, &OpenSHC::Map::Units::UpdateShield)
         UpdateShield;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(int unitID), false, Address::SHC_3BB0A8C1_0x0053CAC0,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(int unitID), true, Address::SHC_3BB0A8C1_0x0053CAC0,
             &OpenSHC::Map::Units::UpdateWorker_ConsiderTakingABreakUnk)
         UpdateWorker_ConsiderTakingABreakUnk;
 
@@ -127,7 +127,7 @@ namespace Map {
         UpdateRabbit;
 
         MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00542D10, &OpenSHC::Map::Units::UpdateCow)
+            void(__cdecl*)(), true, Address::SHC_3BB0A8C1_0x00542D10, &OpenSHC::Map::Units::UpdateCow)
         UpdateCow;
 
         MACRO_FUNCTION_RESOLVER(
@@ -143,7 +143,7 @@ namespace Map {
         UpdateLady;
 
         MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00544750, &OpenSHC::Map::Units::UpdateSiegeTower)
+            void(__cdecl*)(), true, Address::SHC_3BB0A8C1_0x00544750, &OpenSHC::Map::Units::UpdateSiegeTower)
         UpdateSiegeTower;
 
         MACRO_FUNCTION_RESOLVER(
@@ -151,7 +151,7 @@ namespace Map {
         UpdateBatteringRam;
 
         MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x005464F0, &OpenSHC::Map::Units::UpdateChicken)
+            void(__cdecl*)(), true, Address::SHC_3BB0A8C1_0x005464F0, &OpenSHC::Map::Units::UpdateChicken)
         UpdateChicken;
 
         MACRO_FUNCTION_RESOLVER(
@@ -163,14 +163,14 @@ namespace Map {
         UpdateChild;
 
         MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00549090, &OpenSHC::Map::Units::UpdateJuggler)
+            void(__cdecl*)(), true, Address::SHC_3BB0A8C1_0x00549090, &OpenSHC::Map::Units::UpdateJuggler)
         UpdateJuggler;
 
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00549650, &OpenSHC::Map::Units::UpdateFireEater)
         UpdateFireEater;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(int unitID), false, Address::SHC_3BB0A8C1_0x00549B30,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(int unitID), true, Address::SHC_3BB0A8C1_0x00549B30,
             &OpenSHC::Map::Units::SetRestingForUnit)
         SetRestingForUnit;
 
@@ -227,7 +227,7 @@ namespace Map {
         UpdateBaker;
 
         MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x005565D0, &OpenSHC::Map::Units::UpdateBrewer)
+            void(__cdecl*)(), true, Address::SHC_3BB0A8C1_0x005565D0, &OpenSHC::Map::Units::UpdateBrewer)
         UpdateBrewer;
 
         MACRO_FUNCTION_RESOLVER(
@@ -263,7 +263,7 @@ namespace Map {
         UpdatePikeman;
 
         MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00560700, &OpenSHC::Map::Units::UpdateMaceman)
+            void(__cdecl*)(), true, Address::SHC_3BB0A8C1_0x00560700, &OpenSHC::Map::Units::UpdateMaceman)
         UpdateMaceman;
 
         MACRO_FUNCTION_RESOLVER(
@@ -295,7 +295,7 @@ namespace Map {
         UpdateDrunkard;
 
         MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00567640, &OpenSHC::Map::Units::UpdateMonk)
+            void(__cdecl*)(), true, Address::SHC_3BB0A8C1_0x00567640, &OpenSHC::Map::Units::UpdateMonk)
         UpdateMonk;
 
         MACRO_FUNCTION_RESOLVER(
@@ -319,7 +319,7 @@ namespace Map {
         UpdateHunterDog;
 
         MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0056C560, &OpenSHC::Map::Units::UpdateLord)
+            void(__cdecl*)(), true, Address::SHC_3BB0A8C1_0x0056C560, &OpenSHC::Map::Units::UpdateLord)
         UpdateLord;
 
         MACRO_FUNCTION_RESOLVER(
