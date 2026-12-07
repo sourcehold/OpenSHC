@@ -6,7 +6,7 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00474250
-    void TextManager::renderTextToScreen(char const* text, int xPos, int yPos, TextAlignment alignment, BGR24 color,
+    void TextManager::renderTextToScreen(char const* text, int xPos, int yPos, int alignmentOrCenterWidth, BGR24 color,
         int fontSize, BOOLEnum keepXOffset, int blendStrength)
     {
         if (keepXOffset == FALSE) {
@@ -17,9 +17,9 @@ namespace Text {
         }
         int const textWidth = MACRO_CALL_MEMBER(
             FontSizeClass_Func::getWidthOfText, &this->fontSizeClassArray[fontSize])(text, strlen(text));
-        if (alignment > 0) {
-            xPos += (alignment - textWidth) / 2;
-        } else if (alignment < 0) {
+        if (alignmentOrCenterWidth > 0) {
+            xPos += (alignmentOrCenterWidth - textWidth) / 2;
+        } else if (alignmentOrCenterWidth < 0) {
             xPos -= textWidth;
         } else {
             xPos += this->currentXOffset_0x0;
