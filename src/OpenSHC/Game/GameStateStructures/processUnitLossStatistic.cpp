@@ -78,8 +78,8 @@ namespace Game {
                     DAT_GameSynchronyState::instance.finalResults.finalTroopsKilledWeighted[enemyPlayerID] += lossValue;
                 }
             }
-            DAT_GameState::instance.playerDataArray[playerID].attackedByPlayerArrayUnk[enemyPlayerID][2]
-                = DAT_GameState::instance.playerDataArray[playerID].attackedByPlayerArrayUnk[enemyPlayerID][2] + 1;
+            DAT_GameState::instance.playerDataArray[playerID].attackedByPlayer[enemyPlayerID].unitsLost
+                = DAT_GameState::instance.playerDataArray[playerID].attackedByPlayer[enemyPlayerID].unitsLost + 1;
         }
         if (DAT_UnitsState::instance.units[unitID].isSelected != 0) {
             DAT_GameCore::instance.countdown = 1;
