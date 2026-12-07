@@ -45,8 +45,10 @@ namespace Map {
                 int const unitID = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, unitSelectionIndex);
                 ++unitSelectionIndex;
-                if (DAT_UnitsState::instance.units[unitID].logicalState != ULS_NORMAL
-                    || DAT_UnitsState::instance.units[unitID].dying != 0) {
+                if (DAT_UnitsState::instance.units[unitID].logicalState != ULS_NORMAL) {
+                    continue;
+                }
+                if (DAT_UnitsState::instance.units[unitID].dying != 0) {
                     continue;
                 }
                 int const tileUnk = MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::findClosestTileToStartingTile,
@@ -56,11 +58,19 @@ namespace Map {
                     return 0;
                 }
                 int const occupantUnitID = (short)DAT_TileMapState::instance.UnitLayer[tileUnk];
-                if (occupantUnitID != 0 && unitID != occupantUnitID
-                    && DAT_UnitsState::instance.units[occupantUnitID].tribeID != tribeID
-                    && DAT_UnitsState::instance.units[occupantUnitID].tunnelerFinishedDigging != 2) {
-                    return 0;
+                if (occupantUnitID == 0) {
+                    continue;
                 }
+                if (unitID == occupantUnitID) {
+                    continue;
+                }
+                if (DAT_UnitsState::instance.units[occupantUnitID].tribeID == tribeID) {
+                    continue;
+                }
+                if (DAT_UnitsState::instance.units[occupantUnitID].tunnelerFinishedDigging == 2) {
+                    continue;
+                }
+                return 0;
             }
         }
     }

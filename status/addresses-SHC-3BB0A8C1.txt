@@ -46907,7 +46907,7 @@ SHC_3BB0A8C1_0x00524B30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524BF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524CA0 | 66.1% | registers now match; dop2_PreLowerGlobalOpts rotates our unit loop to a bottom test in every loop form tried (for(;;), while, do-while, size pointer) where the original keeps it top-tested, and tail merging puts the shared FALSE epilogue last where the original has it inline after the first guard; no TU-symbol-count dependence
+SHC_3BB0A8C1_0x00524CA0 | 82.6% | the unit loop is top-tested now; the original keeps the first guard's FALSE epilogue inline (jne over it) where ours shares the one after the loop, which tail merging keeps in every guard spelling tried (split ifs, one combined ||, an else-if chain with empty arms)
 
 SHC_3BB0A8C1_0x00524D80 | 0.0% | Pending
 
