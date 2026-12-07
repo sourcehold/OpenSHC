@@ -269,7 +269,7 @@ namespace Map {
 
             void recountUnitsUsingClimbData(int climbDataID);
 
-            undefined4 registerUnitOnClimbData(int param_1, int param_2);
+            int registerUnitOnClimbData(int climbDataID, int unitID);
 
             void clearActiveClimbDataOfType6And7();
 
