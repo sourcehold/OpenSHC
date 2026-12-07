@@ -1,6 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map/Enums/AIInfoFlag.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
@@ -39,7 +40,8 @@ namespace Map {
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                DAT_TileMapState::instance.AIInfoLayer[_tile] = DAT_TileMapState::instance.AIInfoLayer[_tile] | 0x20;
+                DAT_TileMapState::instance.AIInfoLayer[_tile]
+                    = DAT_TileMapState::instance.AIInfoLayer[_tile] | Map::Enums::AIF_FLOOD_FILL_0x20Unk;
                 int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
