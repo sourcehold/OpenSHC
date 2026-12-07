@@ -23,15 +23,16 @@ namespace Map {
                         sizeof(DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]), 0,
                         &DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]);
                 } else {
-                    if (DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeID != 0
-                        && MACRO_CALL_MEMBER(TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
-                               DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeID,
-                               DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeUID)
+                    if (DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeID != 0) {
+                        int const tribeUID = DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeUID;
+                        if (MACRO_CALL_MEMBER(TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
+                                DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeID, tribeUID)
                             == FALSE) {
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                            sizeof(DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]), 0,
-                            &DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]);
+                            MACRO_CALL_MEMBER(
+                                OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                                sizeof(DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]), 0,
+                                &DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]);
+                        }
                     }
                     if (DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].three > 0) {
                         DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].three--;
