@@ -36,7 +36,7 @@ namespace UI {
             case -1:
                 // how often the event repeats, 0 to 60, for the events that can repeat
                 switch (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.ScenarioEventType) {
+                        .data.scenario.scenarioEventType) {
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_TRAVELING_FAIR:
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_PLAGUE:
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_WHEAT_DISEASE:
@@ -92,7 +92,7 @@ namespace UI {
             case -2:
                 // the months between two repeats, 1 to 10
                 switch (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.ScenarioEventType) {
+                        .data.scenario.scenarioEventType) {
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_TRAVELING_FAIR:
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_PLAGUE:
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_WHEAT_DISEASE:
@@ -152,7 +152,7 @@ namespace UI {
             case OpenSHC::Game::ScenarioEvents::Enums::SET_ARCHERS + 1:
                 // the amount of the event that this slider belongs to
                 if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.ScenarioEventType
+                        .data.scenario.scenarioEventType
                     == slider - 1) {
                     switch (scrollbarEvent) {
                     case 1:
