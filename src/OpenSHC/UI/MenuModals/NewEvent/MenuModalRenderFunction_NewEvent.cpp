@@ -107,7 +107,7 @@ namespace UI {
             // Event action names are texts 128-155, then 177 on
             int eventText
                 = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                      .data.scenario.ScenarioEventType
+                      .data.scenario.scenarioEventType
                 + 128;
             if (eventText > 155) {
                 eventText += 21;
