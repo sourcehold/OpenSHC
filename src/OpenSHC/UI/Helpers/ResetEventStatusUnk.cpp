@@ -1,6 +1,7 @@
 #include "../Helpers.func.hpp"
 
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
+#include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
 #include "OpenSHC/Game/ScenarioEvents/InGameEventUnionVersion.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -16,6 +17,10 @@ namespace OpenSHC {
 namespace UI {
 
     using Game::ScenarioEvents::InGameEventUnionVersion;
+    using Game::ScenarioEvents::Enums::SET_LOSE;
+    using Game::ScenarioEvents::Enums::SET_LOSE_AND_MESSAGE;
+    using Game::ScenarioEvents::Enums::SET_WIN;
+    using Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004D7200
     void Helpers::ResetEventStatusUnk()
@@ -35,8 +40,8 @@ namespace UI {
         for (int event = 0; event < DAT_MapPropertiesState::instance.eventsCount; ++event) {
             InGameEventUnionVersion const& scenarioEvent = DAT_MapPropertiesState::instance.scenarioEvents[event];
             if (scenarioEvent.header.tl_type == 3
-                && (scenarioEvent.data.scenario.ScenarioEventType == 1
-                    || scenarioEvent.data.scenario.ScenarioEventType == 27)
+                && (scenarioEvent.data.scenario.scenarioEventType == SET_LOSE
+                    || scenarioEvent.data.scenario.scenarioEventType == SET_LOSE_AND_MESSAGE)
                 && scenarioEvent.data.scenario.conditions[0].enabled) {
                 INT_00ec02e8::instance = 1;
             }
@@ -45,14 +50,14 @@ namespace UI {
         for (int event = 0; event < DAT_MapPropertiesState::instance.eventsCount; ++event) {
             InGameEventUnionVersion const& scenarioEvent = DAT_MapPropertiesState::instance.scenarioEvents[event];
             if (scenarioEvent.header.tl_type == 3
-                && (scenarioEvent.data.scenario.ScenarioEventType == 1
-                    || scenarioEvent.data.scenario.ScenarioEventType == 27)
+                && (scenarioEvent.data.scenario.scenarioEventType == SET_LOSE
+                    || scenarioEvent.data.scenario.scenarioEventType == SET_LOSE_AND_MESSAGE)
                 && scenarioEvent.data.scenario.conditions[0].enabled) {
                 INT_00ec02e8::instance = 1;
             }
             if (scenarioEvent.header.tl_type != 3
-                || (scenarioEvent.data.scenario.ScenarioEventType != 0
-                    && scenarioEvent.data.scenario.ScenarioEventType != 26)) {
+                || (scenarioEvent.data.scenario.scenarioEventType != SET_WIN
+                    && scenarioEvent.data.scenario.scenarioEventType != SET_WIN_AND_MESSAGE)) {
                 continue;
             }
             // While the game is suspended, take the last such event that is not in the future.
@@ -62,8 +67,8 @@ namespace UI {
                 for (++event; event < DAT_MapPropertiesState::instance.eventsCount; ++event) {
                     InGameEventUnionVersion const& laterEvent = DAT_MapPropertiesState::instance.scenarioEvents[event];
                     if (laterEvent.header.tl_type == 3
-                        && (laterEvent.data.scenario.ScenarioEventType == 0
-                            || laterEvent.data.scenario.ScenarioEventType == 26)) {
+                        && (laterEvent.data.scenario.scenarioEventType == SET_WIN
+                            || laterEvent.data.scenario.scenarioEventType == SET_WIN_AND_MESSAGE)) {
                         if (laterEvent.header.year > DAT_GameState::instance.mapAndTime.year
                             || (laterEvent.header.year == DAT_GameState::instance.mapAndTime.year
                                 && laterEvent.header.month > DAT_GameState::instance.mapAndTime.month)) {

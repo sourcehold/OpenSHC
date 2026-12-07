@@ -1,46 +1,43 @@
 #include "../WildlifeState.func.hpp"
 
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 
 namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0052C570
-    void WildlifeState::floodFillField13FromCell(int cellX, int cellY, int strength)
+    void WildlifeState::floodFillField13FromCell(int seedX, int seedY, int seedValue)
     {
         this->candidateIndex2 = 1;
         this->casDisRelated = 1;
-        this->DAT_X10_Array_Section1034[0] = cellX;
-        this->DAT_Y10_Array_Section1034[0] = cellY;
+        this->DAT_X10_Array_Section1034[0] = seedX;
+        this->DAT_Y10_Array_Section1034[0] = seedY;
         this->candidateIndex = 0;
-        this->grid[cellX][cellY].field_0x34 = strength;
-        for (; this->candidateIndex != this->candidateIndex2;) {
-            cellX = this->DAT_X10_Array_Section1034[this->candidateIndex];
-            cellY = this->DAT_Y10_Array_Section1034[this->candidateIndex];
-            this->casDisRelated = this->grid[cellX][cellY].field_0x34;
+        this->grid[seedX][seedY].field_0x34 = seedValue;
+        while (this->candidateIndex != this->candidateIndex2) {
+            seedX = this->DAT_X10_Array_Section1034[this->candidateIndex];
+            seedY = this->DAT_Y10_Array_Section1034[this->candidateIndex];
+            this->casDisRelated = this->grid[seedX][seedY].field_0x34;
             if (this->casDisRelated <= 1) {
-                break;
+                return;
             }
-            int const level = this->casDisRelated - 1;
-            for (int direction = 0;
-                direction < countof(DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix); direction++) {
-                uint const neighbourX
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset
-                    + cellX;
-                uint const neighbourY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset
-                    + cellY;
-                if (neighbourX > countof(this->grid) - 1 || neighbourY > countof(this->grid[0]) - 1
-                    || this->grid[neighbourX][neighbourY].firstMember <= 0
-                    || this->grid[neighbourX][neighbourY].field_0x34 >= level) {
-                    continue;
-                }
-                this->grid[neighbourX][neighbourY].field_0x34 = level;
-                this->DAT_X10_Array_Section1034[this->candidateIndex2] = neighbourX;
-                this->DAT_Y10_Array_Section1034[this->candidateIndex2] = neighbourY;
-                this->candidateIndex2++;
-                if (this->candidateIndex2 >= countof(this->DAT_X10_Array_Section1034)) {
-                    this->candidateIndex2 = 0;
+            int const nextValue = this->casDisRelated - 1;
+            for (int dir = OpenSHC::Map::Enums::CD_NORTH; dir < OpenSHC::Map::Enums::CD_UPPER_LIMIT; dir++) {
+                uint const x
+                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[dir].int_.xOffset + seedX;
+                uint const y
+                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[dir].int_.yOffset + seedY;
+                if (x <= countof(this->grid) - 1 && y <= countof(this->grid[0]) - 1 && this->grid[x][y].firstMember > 0
+                    && this->grid[x][y].field_0x34 < nextValue) {
+                    this->grid[x][y].field_0x34 = nextValue;
+                    this->DAT_X10_Array_Section1034[this->candidateIndex2] = x;
+                    this->DAT_Y10_Array_Section1034[this->candidateIndex2] = y;
+                    this->candidateIndex2++;
+                    if (this->candidateIndex2 >= countof(this->DAT_X10_Array_Section1034)) {
+                        this->candidateIndex2 = 0;
+                    }
                 }
             }
             this->candidateIndex++;
@@ -50,5 +47,5 @@ namespace Map {
         }
     }
 
-} // namespace Map
-} // namespace OpenSHC
+}
+}
