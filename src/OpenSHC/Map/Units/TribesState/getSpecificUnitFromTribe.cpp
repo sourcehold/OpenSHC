@@ -8,17 +8,17 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00522410
-        int TribesState::getSpecificUnitFromTribe(int tribeID, int param_2)
+        int TribesState::getSpecificUnitFromTribe(int tribeID, int iterationIndex)
         {
             int wordIndex;
-            if (param_2 == 0) {
+            if (iterationIndex == 0) {
                 wordIndex = this->tribes[tribeID].highestID;
                 DAT_Tribe_HighestID::instance = wordIndex;
                 DAT_00ee0fb4::instance = 0;
             } else {
                 wordIndex = DAT_Tribe_HighestID::instance;
             }
-            for (; wordIndex < 200; wordIndex++) {
+            for (; wordIndex < countof(this->tribes[tribeID].unitSelectionBitMasked); wordIndex++) {
                 short const bits = this->tribes[tribeID].unitSelectionBitMasked[wordIndex];
                 if (bits != 0) {
                     for (int bitIndex = DAT_00ee0fb4::instance; bitIndex < 16; bitIndex++) {
