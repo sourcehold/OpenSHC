@@ -1,6 +1,6 @@
-#include "../../Map.func.hpp"
+#include "../WildlifeState.func.hpp"
 
-#include "OpenSHC/Map/WildlifeState.func.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 
@@ -19,13 +19,14 @@ namespace Map {
         if (this->grid[cellX][cellY].firstMember < 50) {
             return FALSE;
         }
-        // the four cardinal directions
-        for (int direction = 0; direction < 8; direction += 2) {
+        for (int direction = OpenSHC::Map::Enums::CD_NORTH; direction < OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+            direction += 2) {
             uint const x
                 = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + cellX;
             uint const y
                 = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + cellY;
-            if (x <= 39 && y <= 39 && this->grid[x][y].firstMember > 0 && this->grid[x][y].unknownNonZero01 != 0) {
+            if (x <= countof(this->grid) - 1 && y <= countof(this->grid[0]) - 1 && this->grid[x][y].firstMember > 0
+                && this->grid[x][y].unknownNonZero01 != 0) {
                 return TRUE;
             }
         }
