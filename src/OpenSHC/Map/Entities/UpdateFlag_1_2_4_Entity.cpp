@@ -42,34 +42,61 @@ namespace Map {
             }
         }
         DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkOne_1 = 3;
-        int frame;
         switch (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker) {
-        case 0:
-            frame = DAT_EntityDefinedData::instance
-                        .FlagAnimationFrames1[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
-                                .unknownAnimationFrameRelated];
+        case 0: {
+            int const frame
+                = DAT_EntityDefinedData::instance
+                      .FlagAnimationFrames1[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
+                              .unknownAnimationFrameRelated];
+            if (frame <= 0) {
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 0;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker = nextTracker;
+            } else {
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 += frame - 1;
+            }
             break;
-        case 1:
-            frame = DAT_EntityDefinedData::instance
-                        .FlagAnimationFrames2[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
-                                .unknownAnimationFrameRelated];
+        }
+        case 1: {
+            int const frame
+                = DAT_EntityDefinedData::instance
+                      .FlagAnimationFrames2[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
+                              .unknownAnimationFrameRelated];
+            if (frame <= 0) {
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 0;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker = nextTracker;
+            } else {
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 += frame - 1;
+            }
             break;
-        case 3:
+        }
+        case 2: {
+            int const frame
+                = DAT_EntityDefinedData::instance
+                      .FlagAnimationFrames3[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
+                              .unknownAnimationFrameRelated];
+            if (frame <= 0) {
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 0;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker = nextTracker;
+            } else {
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 += frame - 1;
+            }
+            break;
+        }
+        case 3: {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkOne_1 = 1;
-        case 2:
-            frame = DAT_EntityDefinedData::instance
-                        .FlagAnimationFrames3[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
-                                .unknownAnimationFrameRelated];
+            int const frame
+                = DAT_EntityDefinedData::instance
+                      .FlagAnimationFrames3[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
+                              .unknownAnimationFrameRelated];
+            if (frame <= 0) {
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 0;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker = nextTracker;
+            } else {
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 += frame - 1;
+            }
             break;
-        default:
-            return;
         }
-        if (frame <= 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 0;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker = nextTracker;
-            return;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 += frame - 1;
     }
 
 }
