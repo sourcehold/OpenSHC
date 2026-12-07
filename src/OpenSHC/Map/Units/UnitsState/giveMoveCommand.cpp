@@ -36,9 +36,8 @@ namespace Map {
             DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = matchUnitSpeeds;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                 OpenSHC::Commands::GCT_UNITS_MOVE);
-            UnitType _mostFrequentUnitType
-                = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getMajoritySelectedUnitType,
-                    DAT_TribesState::ptr)(tribeID, (int*)0);
+            UnitType _mostFrequentUnitType = MACRO_CALL_MEMBER(
+                OpenSHC::Map::Units::TribesState_Func::getMajoritySelectedUnitType, DAT_TribesState::ptr)(tribeID, 0);
             dword _areaAtDestination
                 = DAT_TileMapState::instance
                       .PathConnectionLayer[DAT_ViewportRenderState::instance.viewportState.cursorTile];
@@ -64,19 +63,19 @@ namespace Map {
                 _canReachDestination = TRUE;
             }
             if (MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::UnitsState_Func::selectionHasMobileAssaultUnits, DAT_UnitsState::ptr)()
-                != 0) {
+                    OpenSHC::Map::Units::UnitsState_Func::selectionHasMobileAssaultUnits, DAT_UnitsState::ptr)()) {
                 int _destinationY
                     = DAT_ViewportRenderState::instance
                           .tileTranslationMatrix_YComponent[DAT_ViewportRenderState::instance.viewportState.cursorTile];
                 int _destinationX = DAT_ViewportRenderState::instance.viewportState.cursorTile
                     - DAT_ViewportRenderState::instance.translationMatrix[_destinationY].addXgetTile;
-                if (_blockedAtDestination != 0
-                    || MACRO_CALL_MEMBER(
-                           OpenSHC::Map::Navigation::PathFindingState_Func::calculatePathKeepAndWallsGatesNotAllowed,
-                           DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[_combatUnitID].x,
-                           DAT_UnitsState::instance.units[_combatUnitID].y, _destinationX, _destinationY, 100000)
-                        == 0) {
+                // stored in both arms (one store behind an || loses the match)
+                if (_blockedAtDestination != 0) {
+                    _canReachDestination = FALSE;
+                } else if (!MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
+                                                  calculatePathKeepAndWallsGatesNotAllowed,
+                               DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[_combatUnitID].x,
+                               DAT_UnitsState::instance.units[_combatUnitID].y, _destinationX, _destinationY, 100000)) {
                     _canReachDestination = FALSE;
                 }
             }

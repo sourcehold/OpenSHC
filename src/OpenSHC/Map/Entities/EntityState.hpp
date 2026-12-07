@@ -95,7 +95,7 @@ namespace Map {
 
             void updateEntityMicroMovement(int param_1);
 
-            undefined4 angleToRotationFrameIndex(int param_1);
+            int angleToRotationFrameIndex(int param_1);
 
             int math_atan_1(int entityType, double param_3, int param_4, int heightDifference);
 
@@ -136,13 +136,12 @@ namespace Map {
 
             undefined4 processEntityHitBuildingOrUnit(int entityID);
 
-            void updateProjectileHeightAndCollision(uint entityID, undefined4 param_2, int param_3, int param_4);
+            void updateProjectileHeightAndCollision(int entityID, int heightOffset, int angle, BOOLEnum skipCollision);
 
-            uint spawnEntityEffect2(
-                undefined4 microX, undefined4 microY, undefined4 height, undefined4 entityType, int gmLookupValue);
+            int spawnEntityEffect2(int microX, int microY, int height, EntityType entityType, int gmLookupValue);
 
-            uint spawnEntityEffect1(
-                short x, short y, undefined4 height, undefined4 entityType, int graphicType1, int graphicType2);
+            int spawnEntityEffect1(
+                int microX, int microY, int height, EntityType entityType, int graphicType1, int graphicType2);
 
             BOOLEnum moveProjectileEntity(int entityID);
 

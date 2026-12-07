@@ -62,7 +62,7 @@ namespace UI {
                     if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .currentResources[Game::Resources::RT_GOLD]
                         < price) {
-                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(1,
+                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(Game::Player::Enums::SMFS_NOT_ENOUGH_GOLD,
                             (ResourceType)DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .marketSelectedResourceType);
@@ -77,14 +77,15 @@ namespace UI {
                             .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .marketSelectedResourceType);
                     if (space == -1) {
-                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(3,
+                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(
+                            Game::Player::Enums::SMFS_NO_STORAGE_BUILDING,
                             (ResourceType)DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .marketSelectedResourceType);
                         if (DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .storageMarketFailState
-                            == 6) {
+                            == Game::Player::Enums::SMFS_NO_STOCKPILE) {
                             // "space_warning2.wav": no stockpile built
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                 s_space_warning2_wav_005a5950);
@@ -92,7 +93,7 @@ namespace UI {
                         if (DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .storageMarketFailState
-                            == 5) {
+                            == Game::Player::Enums::SMFS_NO_GRANARY) {
                             // "space_warning1.wav": no granary built
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                 s_space_warning1_wav_005a593c);
@@ -100,7 +101,7 @@ namespace UI {
                         if (DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .storageMarketFailState
-                            == 7) {
+                            == Game::Player::Enums::SMFS_NO_ARMORY) {
                             // "space_warning3.wav": no armory built
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                 s_space_warning3_wav_005a5928);
@@ -108,14 +109,14 @@ namespace UI {
                         return;
                     }
                     if (space < 5) {
-                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(4,
+                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(Game::Player::Enums::SMFS_NO_STORAGE_SPACE,
                             (ResourceType)DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .marketSelectedResourceType);
                         if (DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .storageMarketFailState
-                            == 9) {
+                            == Game::Player::Enums::SMFS_NO_SPACE_IN_STOCKPILE) {
                             // "space_warning5.wav": no space in the stockpile
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                 s_space_warning5_wav_005a50b0);
@@ -123,7 +124,7 @@ namespace UI {
                         if (DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .storageMarketFailState
-                            == 8) {
+                            == Game::Player::Enums::SMFS_NO_SPACE_IN_GRANARY) {
                             // "space_warning4.wav": no space in the granary
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                 s_space_warning4_wav_005a5914);
@@ -131,7 +132,7 @@ namespace UI {
                         if (DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .storageMarketFailState
-                            == 10) {
+                            == Game::Player::Enums::SMFS_NO_SPACE_IN_ARMORY) {
                             // "space_warning6.wav": no space in the armory
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                                 s_space_warning6_wav_005a5900);
@@ -146,7 +147,8 @@ namespace UI {
                     if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .currentResources[resource]
                         <= 0) {
-                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(2, resource);
+                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(
+                            Game::Player::Enums::SMFS_NOT_ENOUGH_GOODS, resource);
                         // "space_warning7.wav": not enough goods
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                             s_space_warning7_wav_005a58ec);
@@ -157,7 +159,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
                         Audio::SFX::SEID_DRAWBRIDGE_CONTROL);
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .storageMarketFailState = 0;
+                        .storageMarketFailState = Game::Player::Enums::SMFS_NONE;
                 }
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = button;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1

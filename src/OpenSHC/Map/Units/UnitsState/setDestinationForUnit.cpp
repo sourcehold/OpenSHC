@@ -21,11 +21,13 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053D3D0
         BOOLEnum UnitsState::setDestinationForUnit(int unitID, uint x, uint y, int reusePathingInfo)
         {
-            /* check by unit type */
+            // check by unit type
             int _ableToClimbTowers
                 = DAT_UnitPropertiesDefinedData::instance.ABLE_TO_CLIMB_TOWERS[this->units[unitID].unitType];
-            if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE
-                || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            // a flag, not the whole test in the if (inline, the exit moves out of line and loses the match)
+            bool const _onMap = x <= MC_MAP_XY_LIMIT_INCLUSIVE && y <= MC_MAP_XY_LIMIT_INCLUSIVE
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            if (!_onMap) {
                 DAT_PathFindingState::instance.allAssassinsUnk = 0;
                 return FALSE;
             }
@@ -86,8 +88,8 @@ namespace Map {
                                 DAT_PathFindingState::ptr)(
                                 this->units[unitID].owner, _fromArea, _toArea, this->units[unitID].unitCanClimb);
                         if (this->units[unitID].field_0x2a8 == 0) {
-                            DAT_PathFindingState::instance.allAssassinsUnk = 0;
                             DAT_PathFindingState::instance.climbIsIllegal = 0;
+                            DAT_PathFindingState::instance.allAssassinsUnk = 0;
                             this->units[unitID].movementCooldown = 0;
                             MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::despawnUnreachableUnit, this)(
                                 unitID);
@@ -96,24 +98,26 @@ namespace Map {
                         this->units[unitID].climbDataID = MACRO_CALL_MEMBER(
                             OpenSHC::Map::Navigation::PathFindingState_Func::setClimbBasedOnClosestClimbData,
                             DAT_PathFindingState::ptr)(unitID, _fromArea, this->units[unitID].field_0x2a8);
-                        if (this->units[unitID].climbDataID == 0) {
-                            DAT_PathFindingState::instance.allAssassinsUnk = 0;
+                        // the no-climb exit as the else (written first, the shared despawn exit moves to the end)
+                        if (this->units[unitID].climbDataID != 0) {
+                            int const _registerResult = MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Navigation::PathFindingState_Func::registerUnitOnClimbData,
+                                DAT_PathFindingState::ptr)(this->units[unitID].climbDataID, unitID);
+                            if (_registerResult == 1) {
+                                // walk to the climb first
+                                x = DAT_PathFindingState::instance.climbX;
+                                y = DAT_PathFindingState::instance.climbY;
+                            } else if (_registerResult == -1) {
+                                DAT_PathFindingState::instance.climbIsIllegal = 0;
+                                DAT_PathFindingState::instance.allAssassinsUnk = 0;
+                                this->units[unitID].movementCooldown = 0;
+                                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::despawnUnreachableUnit, this)(
+                                    unitID);
+                                return FALSE;
+                            }
+                        } else {
                             DAT_PathFindingState::instance.climbIsIllegal = 0;
-                            this->units[unitID].movementCooldown = 0;
-                            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::despawnUnreachableUnit, this)(
-                                unitID);
-                            return FALSE;
-                        }
-                        int const _registerResult = MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Navigation::PathFindingState_Func::registerUnitOnClimbData,
-                            DAT_PathFindingState::ptr)(this->units[unitID].climbDataID, unitID);
-                        if (_registerResult == 1) {
-                            /* walk to the climb first */
-                            x = DAT_PathFindingState::instance.climbX;
-                            y = DAT_PathFindingState::instance.climbY;
-                        } else if (_registerResult == -1) {
                             DAT_PathFindingState::instance.allAssassinsUnk = 0;
-                            DAT_PathFindingState::instance.climbIsIllegal = 0;
                             this->units[unitID].movementCooldown = 0;
                             MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::despawnUnreachableUnit, this)(
                                 unitID);
@@ -126,8 +130,8 @@ namespace Map {
                         DAT_PathFindingState::ptr)(
                         this->units[unitID].owner, _fromArea, _toArea, this->units[unitID].unitCanClimb);
                     if (this->units[unitID].field_0x2a8 == 0) {
-                        DAT_PathFindingState::instance.allAssassinsUnk = 0;
                         DAT_PathFindingState::instance.climbIsIllegal = 0;
+                        DAT_PathFindingState::instance.allAssassinsUnk = 0;
                         this->units[unitID].movementCooldown = 0;
                         MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::despawnUnreachableUnit, this)(unitID);
                         return FALSE;
@@ -135,23 +139,26 @@ namespace Map {
                     this->units[unitID].climbDataID = MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::setClimbBasedOnClosestClimbData,
                         DAT_PathFindingState::ptr)(unitID, _fromArea, this->units[unitID].field_0x2a8);
-                    if (this->units[unitID].climbDataID == 0) {
-                        DAT_PathFindingState::instance.allAssassinsUnk = 0;
-                        DAT_PathFindingState::instance.climbIsIllegal = 0;
-                        this->units[unitID].movementCooldown = 0;
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::despawnUnreachableUnit, this)(unitID);
-                        return FALSE;
-                    }
-                    int const _registerResult
-                        = MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::registerUnitOnClimbData,
+                    // the no-climb exit as the else (written first, the shared despawn exit moves to the end)
+                    if (this->units[unitID].climbDataID != 0) {
+                        int const _registerResult = MACRO_CALL_MEMBER(
+                            OpenSHC::Map::Navigation::PathFindingState_Func::registerUnitOnClimbData,
                             DAT_PathFindingState::ptr)(this->units[unitID].climbDataID, unitID);
-                    if (_registerResult == 1) {
-                        /* walk to the climb first */
-                        x = DAT_PathFindingState::instance.climbX;
-                        y = DAT_PathFindingState::instance.climbY;
-                    } else if (_registerResult == -1) {
-                        DAT_PathFindingState::instance.allAssassinsUnk = 0;
+                        if (_registerResult == 1) {
+                            // walk to the climb first
+                            x = DAT_PathFindingState::instance.climbX;
+                            y = DAT_PathFindingState::instance.climbY;
+                        } else if (_registerResult == -1) {
+                            DAT_PathFindingState::instance.climbIsIllegal = 0;
+                            DAT_PathFindingState::instance.allAssassinsUnk = 0;
+                            this->units[unitID].movementCooldown = 0;
+                            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::despawnUnreachableUnit, this)(
+                                unitID);
+                            return FALSE;
+                        }
+                    } else {
                         DAT_PathFindingState::instance.climbIsIllegal = 0;
+                        DAT_PathFindingState::instance.allAssassinsUnk = 0;
                         this->units[unitID].movementCooldown = 0;
                         MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::despawnUnreachableUnit, this)(unitID);
                         return FALSE;
@@ -184,28 +191,29 @@ namespace Map {
                     DAT_PathFindingState::ptr)(this->units[unitID].owner, _ableToClimbTowers);
             }
             DAT_PathFindingState::instance.notAllAssassinsUnk = 0;
-            if (_pathPlanSize <= 0) {
-                DAT_PathFindingState::instance.allAssassinsUnk = 0;
+            // the success path first (with the early exit first, its despawn exit is a copy, not the shared one)
+            if (_pathPlanSize > 0) {
+                this->units[unitID].totalSizeOfPathPlan = _pathPlanSize;
+                this->units[unitID].tunnelerFinishedDigging = 2;
+                this->units[unitID].currentIndexInPathPlan = 0;
+                this->units[unitID].destinationXPosition = x;
+                this->units[unitID].destinationYPosition = y;
+                this->units[unitID].destinationTilePosition
+                    = (short)x + DAT_ViewportRenderState::instance.translationMatrix[(short)y].addXgetTile;
+                this->units[unitID].ladderExitXPosition = this->units[unitID].x;
+                this->units[unitID].ladderExitYPosition = this->units[unitID].y;
+                this->units[unitID].previousTilePosition = this->units[unitID].x
+                    + DAT_ViewportRenderState::instance.translationMatrix[this->units[unitID].y].addXgetTile;
+                this->units[unitID].cannotClimb = DAT_PathFindingState::instance.climbIsIllegal != 0;
                 DAT_PathFindingState::instance.climbIsIllegal = 0;
-                this->units[unitID].movementCooldown = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::despawnUnreachableUnit, this)(unitID);
-                return FALSE;
+                DAT_PathFindingState::instance.allAssassinsUnk = 0;
+                return TRUE;
             }
-            this->units[unitID].totalSizeOfPathPlan = _pathPlanSize;
-            this->units[unitID].tunnelerFinishedDigging = 2;
-            this->units[unitID].currentIndexInPathPlan = 0;
-            this->units[unitID].destinationXPosition = x;
-            this->units[unitID].destinationYPosition = y;
-            this->units[unitID].ladderExitYPosition = this->units[unitID].y;
-            this->units[unitID].destinationTilePosition
-                = (short)x + DAT_ViewportRenderState::instance.translationMatrix[(short)y].addXgetTile;
-            this->units[unitID].ladderExitXPosition = this->units[unitID].x;
-            this->units[unitID].previousTilePosition = this->units[unitID].x
-                + DAT_ViewportRenderState::instance.translationMatrix[this->units[unitID].y].addXgetTile;
-            this->units[unitID].cannotClimb = DAT_PathFindingState::instance.climbIsIllegal != 0;
             DAT_PathFindingState::instance.climbIsIllegal = 0;
             DAT_PathFindingState::instance.allAssassinsUnk = 0;
-            return TRUE;
+            this->units[unitID].movementCooldown = 0;
+            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::despawnUnreachableUnit, this)(unitID);
+            return FALSE;
         }
 
     }
