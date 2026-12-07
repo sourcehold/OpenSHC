@@ -23,7 +23,7 @@ namespace UI {
                 DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 103, x, y, width, height);
             // the actions that repeat label their two fields
             switch (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                    .data.scenario.ScenarioEventType) {
+                    .data.scenario.scenarioEventType) {
             case OpenSHC::Game::ScenarioEvents::Enums::SET_TRAVELING_FAIR:
             case OpenSHC::Game::ScenarioEvents::Enums::SET_PLAGUE:
             case OpenSHC::Game::ScenarioEvents::Enums::SET_WHEAT_DISEASE:
