@@ -8,11 +8,11 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00522590
-        void TribesState::addUnitToTribe(uint unitID, int tribeID)
+        void TribesState::addUnitToTribe(int unitID, int tribeID)
         {
             this->tribes[tribeID].size = this->tribes[tribeID].size + 1;
-            int const bitFlagsIndex = (int)unitID / 16;
-            int const bitMaskIndex = (int)unitID % 16;
+            int const bitFlagsIndex = unitID / 16;
+            int const bitMaskIndex = unitID % 16;
             this->tribes[tribeID].unitSelectionBitMasked[bitFlagsIndex]
                 |= DAT_UnitSelectionDefinedData::instance.BitMaskHelper[bitMaskIndex];
             if (this->tribes[tribeID].selectionTargetUnitID == 0) {
