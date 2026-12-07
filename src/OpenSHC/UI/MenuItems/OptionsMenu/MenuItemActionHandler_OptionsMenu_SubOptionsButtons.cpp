@@ -43,7 +43,7 @@ namespace UI {
             case 5:
                 DAT_MenuTextInputState::instance.DAT_GenieVoiceActiveMenuVar = DAT_GameCore::instance.genieVoiceActive;
                 DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar
-                    = DAT_SoundSystemState::instance.soundActiveUnk_0x0;
+                    = (BOOLEnum)DAT_SoundSystemState::instance.soundActiveUnk_0x0;
                 DAT_MenuTextInputState::instance.pendingStreamVolume0 = DAT_SoundSystemState::instance.streamVolume[0];
                 DAT_MenuTextInputState::instance.pendingStreamVolume1 = DAT_SoundSystemState::instance.streamVolume[1];
                 DAT_MenuTextInputState::instance.pendingStreamVolume3 = DAT_SoundSystemState::instance.streamVolume[3];

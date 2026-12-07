@@ -20,13 +20,13 @@ namespace UI {
         {
             switch (clickType) {
             case OpenSHC::UI::Enums::SMCT_TOGGLE_SOUND_ACTIVEUnk:
-                if (DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar != 0) {
-                    DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar = 0;
+                if (DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar) {
+                    DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar = FALSE;
                     MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::deactivateSoundFromMenuFuncUnk,
                         DAT_SoundSystemState::ptr)();
                     return;
                 }
-                DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar = 1;
+                DAT_MenuTextInputState::instance.DAT_SoundActiveMenuVar = TRUE;
                 MACRO_CALL_MEMBER(
                     OpenSHC::Audio::MSS::SoundSystem_Func::activateSoundFromMenuFuncUnk, DAT_SoundSystemState::ptr)();
                 return;
