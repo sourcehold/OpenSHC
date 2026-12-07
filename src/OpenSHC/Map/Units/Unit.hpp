@@ -283,7 +283,7 @@ namespace Map {
             char firstNameIndex; // 0x000003EC length: 1
             char rng1_to_70; // 0x000003ED length: 1
             char nextAttackHurtsWall; // 0x000003EE length: 1
-            undefined1 poleturner_spearOrPike; // 0x000003EF length: 1
+            char poleturner_spearOrPike; // 0x000003EF length: 1
             short killedFlagUnk; // 0x000003F0 length: 2
             short field_0x3f2; // 0x000003F2 length: 2
             short field_0x3f4; // 0x000003F4 length: 2
@@ -305,7 +305,7 @@ namespace Map {
             bool field_0x40d; // 0x0000040D length: 1
             bool field_0x40e; // 0x0000040E length: 1
             char attackFacingDirection; // 0x0000040F length: 1
-            byte field_0x410; // 0x00000410 length: 1
+            char field_0x410; // 0x00000410 length: 1
             byte lordDeathProcessedStatus; // 0x00000411 length: 1
             byte ownerOfAssassinScaledObject; // 0x00000412 length: 1
             byte field_0x413; // 0x00000413 length: 1

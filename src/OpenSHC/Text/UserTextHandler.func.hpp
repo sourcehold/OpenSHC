@@ -2,10 +2,13 @@
   path: 'OpenSHC/Text/UserTextHandler.func.hpp'
 */
 
+#include "OpenSHC/Text/Enums/TextInputCapacity.hpp"
 #include "OpenSHC/Text/UserTextHandler.hpp"
 namespace OpenSHC {
 namespace Text {
     namespace UserTextHandler_Func {
+
+        using OpenSHC::Text::Enums::TextInputCapacity;
 
         // Constructor
 
@@ -89,7 +92,7 @@ namespace Text {
             &UserTextHandler::copyIntoTextArray)
         copyIntoTextArray;
 
-        MACRO_FUNCTION_RESOLVER(int (UserTextHandler::*)(), false, Address::SHC_3BB0A8C1_0x00472CB0,
+        MACRO_FUNCTION_RESOLVER(TextInputCapacity (UserTextHandler::*)(), false, Address::SHC_3BB0A8C1_0x00472CB0,
             &UserTextHandler::isTextInputAtCapacity)
         isTextInputAtCapacity;
 

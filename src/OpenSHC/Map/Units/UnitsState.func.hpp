@@ -677,7 +677,7 @@ namespace Map {
                 &UnitsState::getEnemyUnitIDNearby)
             getEnemyUnitIDNearby;
 
-            MACRO_FUNCTION_RESOLVER(int (UnitsState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x0053CBD0,
+            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x0053CBD0,
                 &UnitsState::prepareProjectileTarget)
             prepareProjectileTarget;
 

@@ -199,7 +199,7 @@ namespace Map {
 
             void updateUnitDeathHeatmapIn3SpacesAroundTile(uint x, uint y);
 
-            void recomputeALGPathFindingTileMapUnk(int someMax, uint x, uint y, undefined4 param_4);
+            void recomputeALGPathFindingTileMapUnk(int someMax, uint x, uint y, undefined4 aiInfoFlag);
 
             void updateAIZoneWithFloodFill0x20(int max, uint x, uint y);
 

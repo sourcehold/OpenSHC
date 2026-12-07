@@ -11,6 +11,7 @@
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTargetInt.hpp"
+#include "OpenSHC/Text/Enums/SlantedFontSetInt.hpp"
 #include "OpenSHC/Text/FontSizeClass.hpp"
 #include "OpenSHC/Text/GameLanguageInt.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -28,6 +29,7 @@ namespace Text {
     using OpenSHC::Text::FontSizeClass;
     using OpenSHC::Text::GameLanguageInt;
     using OpenSHC::Text::TextAlignment;
+    using OpenSHC::Text::Enums::SlantedFontSetInt;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
     using OpenSHC::WindowsHelper::Enums::CodePageInt;
 
@@ -47,8 +49,8 @@ namespace Text {
         BOOLEnum renderPlusSignForNumbers; // 0x00000020 length: 4
         int field_0x24; // 0x00000024 length: 4
         int field_0x28; // 0x00000028 length: 4
-        dword drawingTextShadow; // 0x0000002C length: 4
-        dword field_0x30; // 0x00000030 length: 4
+        BOOLEnum drawingTextShadow; // 0x0000002C length: 4
+        BOOLEnum field_0x30; // 0x00000030 length: 4
         dword field_0x34; // 0x00000034 length: 4
         dword textColor; // 0x00000038 length: 4
         int sizeOfOneFontSet_0x3c; // 0x0000003C length: 4
@@ -72,10 +74,10 @@ namespace Text {
         TextManager() {};
         ~TextManager() {};
 
-        void renderInGameText(char* textAddress, int xParam, int yParam, TextAlignment alignment, uint color1,
+        void renderInGameText(char const* textAddress, int xParam, int yParam, TextAlignment alignment, uint color1,
             uint color2, int fontSize, BOOLEnum keepOffsetX);
 
-        void renderTextToScreen2(char* textAddress, int xParam, int yParam, TextAlignment alignment, BGR24 color,
+        void renderTextToScreen2(char const* textAddress, int xParam, int yParam, TextAlignment alignment, BGR24 color,
             int fontSize, BOOLEnum keepOffsetX);
 
         void renderText(eTextSections textGroupIndex, int textNumInGroup, int xPosition, int yPosition,
@@ -123,20 +125,20 @@ namespace Text {
 
         void trimText(char* text, int allowedWidth, int fontSize);
 
-        int getTextWidthTillCursorUnk(char* text, int cursorIndex, int fontSize);
+        int getTextWidthTillCursorUnk(char const* text, int cursorIndex, int fontSize);
 
         void fillIntegerTextBuffer(int numberInt);
 
         char* getTextStringInGroupAtOffset(eTextSections offsetIndex, int numInGroup);
 
         void renderPartOfNumberUnk(int numberToRenderUnk, int xPosUnk, int yPosUnk, int integerPartToRenderUnk,
-            int bgr24, int digitSet, BOOL useCurrentXOffsetUnk);
+            int bgr24, SlantedFontSetInt digitSet, BOOL useCurrentXOffsetUnk);
 
-        int calcRenderedNumberWidth(int number, int fontSet);
+        int calcRenderedNumberWidth(int number, SlantedFontSetInt fontSet);
 
         int getCharWidth(char character, int fontSize);
 
-        int computeTextWidth(char* text, int fontSize);
+        int computeTextWidth(char const* text, int fontSize);
 
         int computeNumberTextWidth(int param_1, int param_2);
 
@@ -154,8 +156,8 @@ namespace Text {
         void renderSomeSpecificTextUnk(
             int lengthUnk, int otherBlendValueUnk, int xPos, int yPos, uint color, int fontSize);
 
-        void renderTextToScreen(char const* textAddress, int xParam, int yParam, TextAlignment alignment, BGR24 color,
-            int fontSize, BOOLEnum keepOffsetX, int blendStrength);
+        void renderTextToScreen(char const* textAddress, int xParam, int yParam, int alignmentOrCenterWidth,
+            BGR24 color, int fontSize, BOOLEnum keepOffsetX, int blendStrength);
 
         void renderWideText(LPWSTR wideText, int xPos, int yPos, TextAlignment alignment, uint color, int fontSize,
             BOOL keepXOffset, int blendStrength);
