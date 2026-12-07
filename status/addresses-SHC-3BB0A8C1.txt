@@ -46971,7 +46971,7 @@ SHC_3BB0A8C1_0x00526F00 | 90.3% | Register allocation: this and index swap edi/e
 
 SHC_3BB0A8C1_0x005270F0 | 58.6% | 58.9 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; this held in a register where the original spills it and keeps the loop index in ebp
 
-SHC_3BB0A8C1_0x00527330 | 78.8% | written `<= 0` the unit-state chain matches instruction for instruction, but the changed branch weights rank _tribeUnitIndex (key 94) above _tribeID (92) and swap edi/ebx; the original keeps its repeated `time != 0` test, which dop2_Codegen value numbering folds in every form tried (local, re-read, int/ushort casts, nested, expire-then-test); no TU-symbol-count dependence
+SHC_3BB0A8C1_0x00527330 | 88.0% | written `<= 0` the unit-state chain matches instruction for instruction, but the changed branch weights rank _tribeUnitIndex (key 94) above _tribeID (92) and swap edi/ebx, so `< 1` stays (`cmp edx, 1; jl` for `test edx, edx; jle`); the time check's int copy is coloured eax where the original keeps the short in eax and the int in ecx
 
 SHC_3BB0A8C1_0x00527440 | 61.5% | the original lays out the game-mode checks after the first call inline; ours moves them and loads the arguments in another order (round-5 search: 150 variants, best quick_diff 0.7299)
 

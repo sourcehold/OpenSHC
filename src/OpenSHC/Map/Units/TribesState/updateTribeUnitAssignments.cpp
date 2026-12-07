@@ -88,9 +88,11 @@ namespace Map {
                             }
                         } else {
                             short const _tribeTime = this->tribes[DAT_CurrentTribeID::instance].time;
-                            if (_tribeTime && (int)DAT_GameCore::instance.mapTimeInTicks <= (int)_tribeTime
-                                && _tribeTime)
-                                continue;
+                            if (_tribeTime) {
+                                int const _time = _tribeTime;
+                                if (_time >= (int)DAT_GameCore::instance.mapTimeInTicks && (short)_time != 0)
+                                    continue;
+                            }
                         }
                     }
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::clearTribe, this)(_tribeID);
