@@ -327,7 +327,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x004A3B20, &PathFindingState::certainDamageToUnitsUnk)
             certainDamageToUnitsUnk;
 
-            MACRO_FUNCTION_RESOLVER(bool (PathFindingState::*)(undefined4, int, uint, uint, byte*, int*, int*), false,
+            MACRO_FUNCTION_RESOLVER(bool (PathFindingState::*)(int, int, uint, uint, byte*, int*, int*), false,
                 Address::SHC_3BB0A8C1_0x004A4140, &PathFindingState::pathFindingToAttackCastleIncludingMoat)
             pathFindingToAttackCastleIncludingMoat;
 
