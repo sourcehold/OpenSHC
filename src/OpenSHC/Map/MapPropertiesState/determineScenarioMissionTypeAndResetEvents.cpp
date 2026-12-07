@@ -1,10 +1,16 @@
 #include "../MapPropertiesState.func.hpp"
 
+#include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
+
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 
 namespace OpenSHC {
 namespace Map {
+
+    using Game::ScenarioEvents::Enums::SET_LOSE;
+    using Game::ScenarioEvents::Enums::SET_WIN;
+    using Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7980
     void MapPropertiesState::determineScenarioMissionTypeAndResetEvents()
@@ -17,8 +23,9 @@ namespace Map {
                 hasAttackers = TRUE;
                 break;
             case 3: {
-                int const scenarioEventType = this->scenarioEvents[i].data.scenario.ScenarioEventType;
-                if (scenarioEventType >= 0 && (scenarioEventType <= 1 || scenarioEventType == 26)) {
+                int const scenarioEventType = this->scenarioEvents[i].data.scenario.scenarioEventType;
+                if (scenarioEventType >= SET_WIN
+                    && (scenarioEventType <= SET_LOSE || scenarioEventType == SET_WIN_AND_MESSAGE)) {
                     hasScenarioGoal = TRUE;
                 }
                 break;

@@ -16,7 +16,7 @@ namespace Map {
             if (0 < DAT_TroopValueState::instance.attackInfo.lord3) {
                 do {
                     if (DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].unitID == 0) {
-                        this->y = (int)DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent
+                        this->y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent
                                       [DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].tile2];
                         this->x = DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].tile2
                             - DAT_ViewportRenderState::instance.translationMatrix[this->y].addXgetTile;
@@ -26,7 +26,7 @@ namespace Map {
                     }
                     i++;
                 } while (i < DAT_TroopValueState::instance.attackInfo.lord3);
-                this->y = (int)DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent
+                this->y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent
                               [DAT_TroopValueState::instance.attackInfo.lordValuesArray[0].tile2];
                 this->x = DAT_TroopValueState::instance.attackInfo.lordValuesArray[0].tile2
                     - DAT_ViewportRenderState::instance.translationMatrix[this->y].addXgetTile;
