@@ -8,16 +8,14 @@
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2DataArray.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2Data_Count.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2Data_Version.hpp"
+#include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
 
 namespace OpenSHC {
 
 // FUNCTION: STRONGHOLDCRUSADER 0x004D5180
 void IO::WriteSkMasters2()
 {
-    if (DAT_SkMasters2Data_Count::instance < 1) {
+    if (DAT_SkMasters2Data::instance.count < 1) {
         return;
     }
 
@@ -32,11 +30,11 @@ void IO::WriteSkMasters2()
     }
 
     MACRO_CALL(OpenSHC::OS_Func::_fwrite)(
-        DAT_SkMasters2Data_Version::ptr, sizeof(DAT_SkMasters2Data_Version::instance), 1, _File);
+        &DAT_SkMasters2Data::instance.version, sizeof(DAT_SkMasters2Data::instance.version), 1, _File);
     MACRO_CALL(OpenSHC::OS_Func::_fwrite)(
-        DAT_SkMasters2Data_Count::ptr, sizeof(DAT_SkMasters2Data_Count::instance), 1, _File);
-    MACRO_CALL(OpenSHC::OS_Func::_fwrite)(DAT_SkMasters2DataArray::instance,
-        sizeof(DAT_SkMasters2DataArray::instance[0]), DAT_SkMasters2Data_Count::instance, _File);
+        &DAT_SkMasters2Data::instance.count, sizeof(DAT_SkMasters2Data::instance.count), 1, _File);
+    MACRO_CALL(OpenSHC::OS_Func::_fwrite)(DAT_SkMasters2Data::instance.entries,
+        sizeof(DAT_SkMasters2Data::instance.entries[0]), DAT_SkMasters2Data::instance.count, _File);
     MACRO_CALL(OpenSHC::OS_Func::_fclose)(_File);
 }
 

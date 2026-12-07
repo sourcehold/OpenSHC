@@ -13,7 +13,7 @@ namespace Map {
         {
             int result = FALSE;
             if (this->selectionUnitType[Selection::USE_E_ENGINEERS] != 0) {
-                for (int index = 0; index <= 26; index++) {
+                for (int index = 0; index <= countof(this->selectionUnitType) - 1; ++index) {
                     if ((index != Selection::USE_E_ENGINEERS) && (this->selectionUnitType[index] != 0)) {
                         return FALSE;
                     }
