@@ -12,9 +12,9 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_PLAIN2_AND_PITCH;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005116E0
-    int TileMapState::placePitchDitch(int playerID, uint x, uint y)
+    int TileMapState::placePitchDitch(int playerID, int x, int y)
     {
-        if (x > 399 || y > 399) {
+        if ((uint)x > 399 || (uint)y > 399) {
             return 0;
         }
         if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {

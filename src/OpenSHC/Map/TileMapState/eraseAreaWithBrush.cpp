@@ -28,12 +28,12 @@ namespace Map {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00508EC0
-    void TileMapState::eraseAreaWithBrush(uint x, int y, uint brush)
+    void TileMapState::eraseAreaWithBrush(int x, int y, uint brush)
     {
-        if (x > 399) {
+        if (x < 0 || x > 399) {
             return;
         }
-        if (y > 399) {
+        if (y < 0 || y > 399) {
             return;
         }
         if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {

@@ -417,7 +417,7 @@ namespace Map {
             || command == OpenSHC::Commands::M_MAPPER_KEEP3) {
             int const keepIndex = _commandBuildingType - OpenSHC::Commands::M_MAPPER_KEEP1;
             for (int part = 0; part < 3; part++) {
-                XYPair const& offset = DAT_TerrainDefinedData::instance.field_0x264[keepIndex][part];
+                XYPair const& offset = DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][part];
                 uint const partY = offset.y + _y;
                 if (MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                         DAT_ViewportRenderState::ptr)(offset.x + _x, partY)

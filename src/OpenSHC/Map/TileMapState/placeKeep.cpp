@@ -95,11 +95,11 @@ namespace Map {
         /* the three keep doors and the two outbuildings are laid out per keep type and orientation */
         int group = orientation / 2 + keepType * 4 - 0xa0;
         {
-            uint doorY = DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 0].y + y;
+            uint doorY = DAT_TerrainDefinedData::instance.keepDoorOffsets[0][group][0].y + y;
             int doorTile = DAT_ViewportRenderState::instance.translationMatrix[doorY].addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 0].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][group][0].x + x;
             int doorID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
-                DAT_BuildingsState::ptr)(playerID, DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 0].x + x,
+                DAT_BuildingsState::ptr)(playerID, DAT_TerrainDefinedData::instance.keepDoorOffsets[0][group][0].x + x,
                 doorY, xyValue, OpenSHC::Map::Buildings::BT_KEEPDOOR_LEFT, 1, playerID, 0xf);
             DAT_BuildingsState::instance.buildings[doorID].uidWhenPlaced = uid;
             DAT_BuildingsState::instance.buildings[doorID].unknownManorHouseOrStoneKeepRelated = keepKind;
@@ -113,11 +113,11 @@ namespace Map {
         }
 
         {
-            uint doorY = DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 1].y + y;
+            uint doorY = DAT_TerrainDefinedData::instance.keepDoorOffsets[0][group][1].y + y;
             int doorTile = DAT_ViewportRenderState::instance.translationMatrix[doorY].addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 1].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][group][1].x + x;
             int doorID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
-                DAT_BuildingsState::ptr)(playerID, DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 1].x + x,
+                DAT_BuildingsState::ptr)(playerID, DAT_TerrainDefinedData::instance.keepDoorOffsets[0][group][1].x + x,
                 doorY, xyValue, OpenSHC::Map::Buildings::BT_KEEPDOOR, 1, playerID, 0xf);
             DAT_BuildingsState::instance.buildings[doorID].uidWhenPlaced = uid;
             DAT_BuildingsState::instance.buildings[doorID].unknownManorHouseOrStoneKeepRelated = keepKind / 2;
@@ -131,11 +131,11 @@ namespace Map {
         }
 
         {
-            uint doorY = DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 2].y + y;
+            uint doorY = DAT_TerrainDefinedData::instance.keepDoorOffsets[0][group][2].y + y;
             int doorTile = DAT_ViewportRenderState::instance.translationMatrix[doorY].addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 2].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][group][2].x + x;
             int doorID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
-                DAT_BuildingsState::ptr)(playerID, DAT_TerrainDefinedData::instance.field_0x264[0][group * 3 + 2].x + x,
+                DAT_BuildingsState::ptr)(playerID, DAT_TerrainDefinedData::instance.keepDoorOffsets[0][group][2].x + x,
                 doorY, xyValue, OpenSHC::Map::Buildings::BT_KEEPDOOR_RIGHT, 1, playerID, 0xf);
             DAT_BuildingsState::instance.buildings[doorID].uidWhenPlaced = uid;
             DAT_BuildingsState::instance.buildings[doorID].unknownManorHouseOrStoneKeepRelated = keepKind;

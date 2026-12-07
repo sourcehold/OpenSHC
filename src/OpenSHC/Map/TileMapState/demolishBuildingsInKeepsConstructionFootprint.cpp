@@ -35,9 +35,9 @@ namespace Map {
         int variant = (short)buildingType - 0x28;
         {
             int tileUnk = DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[variant][0].y + y]
+                              .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[variant][0][0].y + y]
                               .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[variant][0].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[variant][0][0].x + x;
             if (this->BuildingLayer[tileUnk] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
@@ -47,9 +47,9 @@ namespace Map {
 
         {
             int tileUnk = DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[variant][1].y + y]
+                              .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[variant][0][1].y + y]
                               .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[variant][1].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[variant][0][1].x + x;
             if (this->BuildingLayer[tileUnk] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
@@ -59,9 +59,9 @@ namespace Map {
 
         {
             int tileUnk = DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[variant][2].y + y]
+                              .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[variant][0][2].y + y]
                               .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[variant][2].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[variant][0][2].x + x;
             if (this->BuildingLayer[tileUnk] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,

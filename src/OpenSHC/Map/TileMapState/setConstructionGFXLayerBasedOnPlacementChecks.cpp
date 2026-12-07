@@ -64,7 +64,7 @@ namespace Map {
                     || command == OpenSHC::Commands::M_MAPPER_KEEP3) {
                     int const keepIndex = command - OpenSHC::Commands::M_MAPPER_KEEP1;
                     for (int part = 0; part != 3; part++) {
-                        XYPair const& offset = DAT_TerrainDefinedData::instance.field_0x264[keepIndex][part];
+                        XYPair const& offset = DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][part];
                         int const tile = DAT_ViewportRenderState::instance.translationMatrix[offset.y + y].addXgetTile
                             + offset.x + x;
                         if ((this->LogicLayer[tile] & 0x10000500U) == 0) {
@@ -575,25 +575,25 @@ namespace Map {
                 keepSpriteVariant = 1;
             }
             int const tile1 = DAT_ViewportRenderState::instance
-                                  .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[0][0].y + y]
+                                  .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][0].y + y]
                                   .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[0][0].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][0].x + x;
             this->ConstructionGFXLayer[tile1] = GMFirstPictureIndex::instance[0x34] + keepSpriteVariant + 0x523;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile1] = this->MiscDisplayLayer[tile1] | 0x8000;
             }
             int const tile2 = DAT_ViewportRenderState::instance
-                                  .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[0][1].y + y]
+                                  .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][1].y + y]
                                   .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[0][1].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][1].x + x;
             this->ConstructionGFXLayer[tile2] = GMFirstPictureIndex::instance[0x34] + keepSpriteVariant + 0x52e;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile2] = this->MiscDisplayLayer[tile2] | 0x8000;
             }
             int const tile3 = DAT_ViewportRenderState::instance
-                                  .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[0][2].y + y]
+                                  .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][2].y + y]
                                   .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[0][2].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0][2].x + x;
             this->ConstructionGFXLayer[tile3] = GMFirstPictureIndex::instance[0x34] + keepSpriteVariant + 0x527;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] = this->MiscDisplayLayer[tile3] | 0x8000;
@@ -633,26 +633,29 @@ namespace Map {
                 keepSpriteVariant = 1;
             }
             int const keepIndex = buildingCommand - OpenSHC::Commands::M_MAPPER_KEEP1;
-            int const tile1 = DAT_ViewportRenderState::instance
-                                  .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[keepIndex][0].y + y]
-                                  .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[keepIndex][0].x + x;
+            int const tile1
+                = DAT_ViewportRenderState::instance
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][0].y + y]
+                      .addXgetTile
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][0].x + x;
             this->ConstructionGFXLayer[tile1] = GMFirstPictureIndex::instance[0x34] + keepSpriteVariant + 0x521;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile1] = this->MiscDisplayLayer[tile1] | 0x8000;
             }
-            int const tile2 = DAT_ViewportRenderState::instance
-                                  .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[keepIndex][1].y + y]
-                                  .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[keepIndex][1].x + x;
+            int const tile2
+                = DAT_ViewportRenderState::instance
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][1].y + y]
+                      .addXgetTile
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][1].x + x;
             this->ConstructionGFXLayer[tile2] = GMFirstPictureIndex::instance[0x34] + keepSpriteVariant + 0x529;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile2] = this->MiscDisplayLayer[tile2] | 0x8000;
             }
-            int const tile3 = DAT_ViewportRenderState::instance
-                                  .translationMatrix[DAT_TerrainDefinedData::instance.field_0x264[keepIndex][2].y + y]
-                                  .addXgetTile
-                + DAT_TerrainDefinedData::instance.field_0x264[keepIndex][2].x + x;
+            int const tile3
+                = DAT_ViewportRenderState::instance
+                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][2].y + y]
+                      .addXgetTile
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][2].x + x;
             this->ConstructionGFXLayer[tile3] = GMFirstPictureIndex::instance[0x34] + keepSpriteVariant + 0x525;
             if (skipPlacementFailChecks != 0) {
                 this->MiscDisplayLayer[tile3] = this->MiscDisplayLayer[tile3] | 0x8000;

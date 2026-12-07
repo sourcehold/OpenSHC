@@ -172,10 +172,8 @@ namespace Map {
                     = DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[playerID] + 1;
                 DAT_GameSynchronyState::instance.finalResults.finalBuidingsDestroyed[owner]
                     = DAT_GameSynchronyState::instance.finalResults.finalBuidingsDestroyed[owner] + 1;
-                /* a per-attacker tally inside the owner's player data, 0x20 apart */
                 int* tally
-                    = (int*)((char*)&DAT_GameState::instance.playerDataArray[owner].attackedByPlayerArrayUnk[0][1]
-                        + playerID * 0x20);
+                    = &DAT_GameState::instance.playerDataArray[owner].attackedByPlayer[playerID].buildingsDestroyed;
                 *tally = *tally + 1;
             }
             switch (buildingType) {

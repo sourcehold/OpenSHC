@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/LandscapeState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/Rocks/Enums/RockType.hpp"
 
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -25,11 +26,29 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_ROCKY;
     using OpenSHC::Map::LogicHelpers::L_SEA;
     using OpenSHC::Map::LogicHelpers::L_UNNAMED_0x40;
+    using OpenSHC::Map::Rocks::Enums::RockType;
+    using OpenSHC::Map::Rocks::Enums::RT_1X1_A;
+    using OpenSHC::Map::Rocks::Enums::RT_1X1_B;
+    using OpenSHC::Map::Rocks::Enums::RT_1X1_C;
+    using OpenSHC::Map::Rocks::Enums::RT_1X1_D;
+    using OpenSHC::Map::Rocks::Enums::RT_2X2_A;
+    using OpenSHC::Map::Rocks::Enums::RT_2X2_B;
+    using OpenSHC::Map::Rocks::Enums::RT_2X2_C;
+    using OpenSHC::Map::Rocks::Enums::RT_2X2_D;
+    using OpenSHC::Map::Rocks::Enums::RT_3X3_A;
+    using OpenSHC::Map::Rocks::Enums::RT_3X3_B;
+    using OpenSHC::Map::Rocks::Enums::RT_3X3_C;
+    using OpenSHC::Map::Rocks::Enums::RT_3X3_D;
+    using OpenSHC::Map::Rocks::Enums::RT_4X4_A;
+    using OpenSHC::Map::Rocks::Enums::RT_4X4_B;
+    using OpenSHC::Map::Rocks::Enums::RT_4X4_C;
+    using OpenSHC::Map::Rocks::Enums::RT_4X4_D;
+    using OpenSHC::Map::Rocks::Enums::RT_NONE;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB4D0
     void TileMapState::placeRock(uint x, uint y, int kind)
     {
-        int rockType = 0;
+        RockType rockType = RT_NONE;
         int size = 1;
         if (x > 399) {
             return;
@@ -42,48 +61,48 @@ namespace Map {
         }
         /* every rock kind has its own footprint size and rock type */
         if ((short)kind == 0) {
-            rockType = 1;
+            rockType = RT_1X1_A;
         } else if ((short)kind == 1) {
-            rockType = 2;
+            rockType = RT_1X1_B;
         } else if ((short)kind == 2) {
-            rockType = 3;
+            rockType = RT_1X1_C;
         } else if ((short)kind == 3) {
-            rockType = 4;
+            rockType = RT_1X1_D;
         } else if ((short)kind == 4) {
             size = 2;
-            rockType = 5;
+            rockType = RT_2X2_A;
         } else if ((short)kind == 5) {
             size = 2;
-            rockType = 6;
+            rockType = RT_2X2_B;
         } else if ((short)kind == 6) {
             size = 2;
-            rockType = 7;
+            rockType = RT_2X2_C;
         } else if ((short)kind == 7) {
             size = 2;
-            rockType = 8;
+            rockType = RT_2X2_D;
         } else if ((short)kind == 8) {
             size = 3;
-            rockType = 9;
+            rockType = RT_3X3_A;
         } else if ((short)kind == 9) {
             size = 3;
-            rockType = 0xa;
+            rockType = RT_3X3_B;
         } else if ((short)kind == 0xa) {
             size = 3;
-            rockType = 0xb;
+            rockType = RT_3X3_C;
         } else if ((short)kind == 0xb) {
             size = 3;
-            rockType = 0xc;
+            rockType = RT_3X3_D;
         } else if ((short)kind == 0xc) {
-            rockType = 0xd;
+            rockType = RT_4X4_A;
             size = 4;
         } else if ((short)kind == 0xd) {
-            rockType = 0xe;
+            rockType = RT_4X4_B;
             size = 4;
         } else if ((short)kind == 0xe) {
-            rockType = 0xf;
+            rockType = RT_4X4_C;
             size = 4;
         } else if ((short)kind == 0xf) {
-            rockType = 0x10;
+            rockType = RT_4X4_D;
             size = 4;
         }
 
