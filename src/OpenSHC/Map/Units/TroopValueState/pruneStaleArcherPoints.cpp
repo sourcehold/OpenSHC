@@ -21,14 +21,15 @@ namespace Map {
                         sizeof(DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]), 0,
                         &DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]);
                 } else {
-                    if (DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeID
-                        && !MACRO_CALL_MEMBER(
-                            Map::Units::TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
-                            DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeID,
-                            DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeUID)) {
-                        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                            sizeof(DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]), 0,
-                            &DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]);
+                    if (DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeID) {
+                        int const tribeUID = DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeUID;
+                        if (!MACRO_CALL_MEMBER(
+                                Map::Units::TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
+                                DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].tribeID, tribeUID)) {
+                            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                                sizeof(DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]), 0,
+                                &DAT_TroopValueState::instance.attackInfo.archerPointArray[slot]);
+                        }
                     }
                     if (DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].claimCooldown > 0) {
                         DAT_TroopValueState::instance.attackInfo.archerPointArray[slot].claimCooldown--;
