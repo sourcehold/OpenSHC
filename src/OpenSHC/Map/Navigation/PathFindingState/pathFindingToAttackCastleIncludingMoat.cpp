@@ -39,7 +39,7 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4140
         bool PathFindingState::pathFindingToAttackCastleIncludingMoat(
-            undefined4 playerID, int wallOwnerPlayerID, uint x, uint y, byte* out_successUnk, int* out_x, int* out_y)
+            int playerID, int wallOwnerPlayerID, uint x, uint y, byte* out_successUnk, int* out_x, int* out_y)
         {
             this->calculations++;
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(

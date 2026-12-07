@@ -19,7 +19,7 @@ namespace Map {
           climbDataRelated to the unit (zeroed for climb types 3, 4, and 5).      renamed by: Claude Sonnet 4.6
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4C70
-        undefined4 PathFindingState::registerUnitOnClimbData(int climbDataID, int unitID)
+        int PathFindingState::registerUnitOnClimbData(int climbDataID, int unitID)
         {
             if (this->field_0xc0 == 0) {
                 return 0;
