@@ -1,7 +1,7 @@
-#include "../../../Map.func.hpp"
+#include "../TribesState.func.hpp"
 
-#include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/WildlifeState.func.hpp"
+#include "OpenSHC/Map/Units/Enums/TribeInitialMoveState.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -16,57 +16,46 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using Map::Units::SomeTribeBehaviorType;
-        using Map::Units::UnitType;
-        using Map::Units::Instructions::UnitMatchSpeedEnum;
-        using UI::Enums::MenuViewType;
-        using WindowsHelper::Enums::BOOLEnum;
-
-        /*
-          The same shape as updateCamelTribeBehavior: every branch above the behaviour
-          dispatch ends in its own `ret 4` in the original, and the countdown, move order
-          and update counter are ushorts compared sixteen bits wide.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x0052B110
         void TribesState::updateLionWolfTribeBehavior(int tribeID)
         {
             BOOLEnum const noTunnelers = MACRO_CALL_MEMBER(
                 Map::Units::TribesState_Func::isTribeFreeOfTunnelingUnits, this)(tribeID, this->tribes[tribeID].uid);
-            this->tribes[tribeID].unknownCounter01 = this->tribes[tribeID].unknownCounter01 + 1;
-            this->tribes[tribeID].unkIsAnimalTribe = 1;
+            ++this->tribes[tribeID].unknownCounter01;
+            this->tribes[tribeID].unkIsAnimalTribe = TRUE;
             if (this->tribes[tribeID].unknownCounter01 >= 8000) {
                 this->tribes[tribeID].unknownCounter01 = 4000;
             }
             ushort const countdown = this->tribes[tribeID].countdown;
             if (countdown != 0) {
                 if (countdown == 100) {
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::setStateForAllTribeUnits, this)(tribeID, 0xd0);
-                    this->tribes[tribeID].unknownBool01 = 1;
+                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::setStateForAllTribeUnits, this)(
+                        tribeID, Map::Units::States::US_UNKNOWN_208);
+                    this->tribes[tribeID].unknownBool01 = TRUE;
                 }
                 return;
             }
-            if (noTunnelers != FALSE
+            if (noTunnelers
                 && MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnDeerLionOrRabbit, this)(
-                       tribeID, 500, Map::Units::UT_LIONSHWOLF)
-                    != FALSE) {
-                this->tribes[tribeID].initialMoveOrderGiven = 1;
+                    tribeID, 500, Map::Units::UT_LIONSHWOLF)) {
+                this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_GIVEN;
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                 return;
             }
             ushort const moveOrder = this->tribes[tribeID].initialMoveOrderGiven;
-            if (moveOrder == 0) {
+            if (moveOrder == Map::Units::Enums::TIMS_NOT_GIVEN) {
                 int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                this->tribes[tribeID].initialMoveOrderGiven = 2;
+                this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_ROAMING;
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(tribeID,
                     DAT_UnitsState::instance.units[targetUnitID].x, DAT_UnitsState::instance.units[targetUnitID].y, 0,
                     0, Map::Units::Instructions::UMSE_0);
                 this->tribes[tribeID].tribeBehaviorType = Map::Units::STBT_1;
                 return;
             }
-            if (moveOrder == 1) {
+            if (moveOrder == Map::Units::Enums::TIMS_GIVEN) {
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                this->tribes[tribeID].initialMoveOrderGiven = 2;
+                this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_ROAMING;
                 MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
                     DAT_WildlifeState::ptr)(tribeID, 2, 0);
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::standUpAllTribeUnits, this)(tribeID);
@@ -74,7 +63,7 @@ namespace Map {
                     this->tribes[tribeID].rallyPointArray[this->tribes[tribeID].currentRallyPointIndex][0],
                     this->tribes[tribeID].rallyPointArray[this->tribes[tribeID].currentRallyPointIndex][1], 0, 0,
                     Map::Units::Instructions::UMSE_0);
-                this->tribes[tribeID].currentRallyPointIndex = this->tribes[tribeID].currentRallyPointIndex + 1;
+                ++this->tribes[tribeID].currentRallyPointIndex;
                 if (this->tribes[tribeID].currentRallyPointIndex >= this->tribes[tribeID].rallyPointCount) {
                     this->tribes[tribeID].rallyPointCount = 0;
                     this->tribes[tribeID].tribeBehaviorType = Map::Units::STBT_1;
@@ -86,7 +75,7 @@ namespace Map {
                 this->tribes[tribeID].unknownCounter01 = 0;
                 return;
             }
-            if (this->tribes[tribeID].tribeBehaviorType == (SomeTribeBehaviorType)0) {
+            if (this->tribes[tribeID].tribeBehaviorType == 0) {
                 if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter++ == 0) {
                     MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
                         DAT_WildlifeState::ptr)(tribeID, 2, 0);
@@ -105,15 +94,14 @@ namespace Map {
                                 this->tribes[tribeID].rallyPointArray[lastRallyPoint - 1][1], 0, 0);
                         }
                     }
-                } else if (noTunnelers != FALSE) {
+                } else if (noTunnelers) {
                     this->tribes[tribeID].tribeBehaviorType = Map::Units::STBT_1;
                     this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                 }
             } else if (this->tribes[tribeID].tribeBehaviorType == Map::Units::STBT_1) {
-                this->tribes[tribeID].unknownAttackRelatedUpdateCounter
-                    = this->tribes[tribeID].unknownAttackRelatedUpdateCounter + 1;
+                ++this->tribes[tribeID].unknownAttackRelatedUpdateCounter;
                 if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 300) {
-                    this->tribes[tribeID].tribeBehaviorType = (SomeTribeBehaviorType)0;
+                    this->tribes[tribeID].tribeBehaviorType = 0;
                     this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                 }
             }
