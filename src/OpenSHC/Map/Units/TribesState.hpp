@@ -115,7 +115,7 @@ namespace Map {
 
             int getUnitIDForIndexInTribe(int tribeID, int unitSelectionIndex);
 
-            int getSpecificUnitFromTribe(int tribeID, int param_2);
+            int getSpecificUnitFromTribe(int tribeID, int iterationIndex);
 
             int setWhetherTribeContainsAnyUnits(int tribeID);
 
