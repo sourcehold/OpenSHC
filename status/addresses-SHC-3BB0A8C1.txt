@@ -491,7 +491,7 @@ SHC_3BB0A8C1_0x00402730 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00402820 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00402900 | 68.2% | original keeps 0 in edi, ours uses immediates
+SHC_3BB0A8C1_0x00402900 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00402A0C | 0.0% | Pending
 
