@@ -11,6 +11,7 @@ About the OpenSHC Project
 - :doc:`Approach <wiki/approach>`
 - :doc:`How reimplementation works <wiki/workings>`
 - :doc:`Technical information <wiki/technical-information>`
+- :doc:`Matching tricks and why they should go <wiki/matching-tricks>`
 
 Tutorials
 -------------
