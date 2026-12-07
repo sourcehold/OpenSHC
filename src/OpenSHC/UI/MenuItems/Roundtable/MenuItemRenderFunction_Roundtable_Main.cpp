@@ -6,6 +6,7 @@
 #include "OpenSHC/UI/Rendering.func.hpp"
 #include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -37,7 +38,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AEF70
         void Roundtable::MenuItemRenderFunction_Roundtable_Main(int itemIndex, ...)
         {
-            int aiType = 0;
+            int aiType = OpenSHC::AI::AIT_NULL;
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             if (itemIndex <= 8) {
                 int const playerID = DAT_GameSynchronyState::instance.DAT_RoundTableOrderArray[itemIndex];
@@ -59,7 +60,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, playerID + 546,
                         DAT_ButtonX::instance, DAT_ButtonY::instance);
-                    if (aiType == 0) {
+                    if (aiType == OpenSHC::AI::AIT_NULL) {
                         if (DAT_GameCore::instance.lordIcons[playerID] == 0) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 539,
@@ -167,7 +168,7 @@ namespace UI {
                     }
                 }
                 if (itemIndex == 200) {
-                    aiType = 0;
+                    aiType = OpenSHC::AI::AIT_NULL;
                     if (DAT_00df423c::instance != 0 && DAT_GameSynchronyState::instance.isHost) {
                         if (DAT_GameSynchronyState::instance.DAT_RoundTableOrderArray[DAT_00df423c::instance] == 0) {
                             DAT_00df423c::instance = 0;
@@ -199,7 +200,7 @@ namespace UI {
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                                 playerID + 546, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + x,
                                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + y);
-                            if (aiType == 0) {
+                            if (aiType == OpenSHC::AI::AIT_NULL) {
                                 if (DAT_GameCore::instance.lordIcons[playerID] == 0) {
                                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 539,
