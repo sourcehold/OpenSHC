@@ -46949,7 +46949,7 @@ SHC_3BB0A8C1_0x00525A70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00525B70 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00525BA0 | 96.1% | TU symbol count: 96.5 before main added the EntityLogicalStateShort typedef to Entity.hpp, which shifts the translation unit's symbol numbering and swaps the x/y reloads at the spawn loop; a symbol-count sweep peaks at 96.5, never 100, and the source is unchanged
+SHC_3BB0A8C1_0x00525BA0 | 96.5% | 96.5 at best TU symbol count (shift_sweep), 96.1 as built: main's EntityLogicalStateShort typedef in Entity.hpp shifts the symbol numbering and swaps the x/y reloads at the spawn loop; no shift reaches 100
 
 SHC_3BB0A8C1_0x00525F20 | 100.0% | Reimplemented
 
