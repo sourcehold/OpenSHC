@@ -351,7 +351,7 @@ namespace Map {
                 &PathFindingState::recountUnitsUsingClimbData)
             recountUnitsUsingClimbData;
 
-            MACRO_FUNCTION_RESOLVER(undefined4 (PathFindingState::*)(int, int), false, Address::SHC_3BB0A8C1_0x004A4C70,
+            MACRO_FUNCTION_RESOLVER(int (PathFindingState::*)(int, int), false, Address::SHC_3BB0A8C1_0x004A4C70,
                 &PathFindingState::registerUnitOnClimbData)
             registerUnitOnClimbData;
 
