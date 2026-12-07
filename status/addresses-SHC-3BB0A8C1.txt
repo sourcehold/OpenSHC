@@ -45875,7 +45875,7 @@ SHC_3BB0A8C1_0x0051B2A0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051B310 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051B420 | 97.9% | the original computes y with the constant-1 register (sub ecx, esi)
+SHC_3BB0A8C1_0x0051B420 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051B570 | 100.0% | Reimplemented
 

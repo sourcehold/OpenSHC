@@ -41,9 +41,9 @@ namespace Map {
                     return FALSE;
                 }
             }
-            int const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[targetTile];
-            x = (targetTile - DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile) - 1;
-            y = tileY - 1;
+            y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[targetTile];
+            x = (targetTile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile) - 1;
+            --y;
             if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
             } else if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
