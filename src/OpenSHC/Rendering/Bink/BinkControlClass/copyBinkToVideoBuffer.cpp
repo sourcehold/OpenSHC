@@ -22,7 +22,7 @@ namespace Rendering {
         // FUNCTION: STRONGHOLDCRUSADER 0x00408FC0
         void BinkControlClass::copyBinkToVideoBuffer(dword videoTarget)
         {
-            for (int binkObjIndex = 0; binkObjIndex < 2; ++binkObjIndex) {
+            for (int binkObjIndex = 0; binkObjIndex < countof(this->soundStreamIndex); ++binkObjIndex) {
                 if (this->soundStreamIndex[binkObjIndex] != OpenSHC::Audio::MSS::enums::SND_STR_MUSIC) {
                     if (!MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying,
                             DAT_SoundSystemState::ptr)((SHC_SoundStream)this->soundStreamIndex[binkObjIndex])
