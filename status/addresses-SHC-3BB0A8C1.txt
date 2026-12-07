@@ -36401,7 +36401,7 @@ SHC_3BB0A8C1_0x004E25A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E2600 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2630 | 53.5% | Register allocation differs: the ten compares give facingDirection the top benefit (25 against 6 and 5), so it takes ecx, while the original serves it last (esi); reading it after the imageID check orders the code like the original but scores lower
+SHC_3BB0A8C1_0x004E2630 | 53.5% | Register allocation differs: every ChoosePhysReg cost is 0, so the serve order (key +0x0c) alone decides; ours serves the unit base (63), facingDirection (25, ten compares), assassinHeightDifference (6), imageID (5), the original serves imageID, height, facingDirection last (ecx, edx, esi); reading facingDirection after the imageID check gives the original instruction order but keys 28/4/1; switch, helper, flag, ternary, reference and local-for-argument forms are byte-identical or worse; shift_sweep flat over 0-63
 
 SHC_3BB0A8C1_0x004E26D0 | 100.0% | Reimplemented
 
