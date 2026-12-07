@@ -108,8 +108,8 @@ namespace UI {
                         DAT_MapPropertiesState::instance.SEC_EventsExtra[event].conditionIsTrue[condition] = 0;
                     }
                 }
-                DAT_GameState::instance.mapAndTime.field43_0xf0 = 0;
-                DAT_GameState::instance.mapAndTime.field44_0xf4 = 0;
+                memset(DAT_GameState::instance.mapAndTime.field_0xf0, 0,
+                    sizeof(DAT_GameState::instance.mapAndTime.field_0xf0));
             }
             if (DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION
                 && !DAT_GameCore::instance.gameSuspended) {
