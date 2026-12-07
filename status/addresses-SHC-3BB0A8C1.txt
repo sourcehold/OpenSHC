@@ -46907,13 +46907,13 @@ SHC_3BB0A8C1_0x00524B30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524BF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524CA0 | 66.1% | the original keeps the unit index in a stack slot and tribeID in ebp, and inlines the FALSE epilogue after the first guard
+SHC_3BB0A8C1_0x00524CA0 | 66.1% | registers now match; dop2_PreLowerGlobalOpts rotates our unit loop to a bottom test in every loop form tried (for(;;), while, do-while, size pointer) where the original keeps it top-tested, and tail merging puts the shared FALSE epilogue last where the original has it inline after the first guard; no TU-symbol-count dependence
 
 SHC_3BB0A8C1_0x00524D80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00524E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524EF0 | 72.6% | Register allocation: the bubble-sort counter takes ebx; the original keeps it in the tribeID parameter slot
+SHC_3BB0A8C1_0x00524EF0 | 72.6% | dop2_Codegen sinks the next pair's unitID load into the swap arm as a 16-bit copy, so it never becomes a register candidate and the bubble-sort counter takes ebx; the original loads all four pair values before the test and keeps the counter in the tribeID parameter slot (pointer, short-typed and reused-variable forms tried); no TU-symbol-count dependence
 
 SHC_3BB0A8C1_0x00525060 | 0.0% | Pending
 
@@ -46971,7 +46971,7 @@ SHC_3BB0A8C1_0x00526F00 | 90.3% | Register allocation: this and index swap edi/e
 
 SHC_3BB0A8C1_0x005270F0 | 58.6% | 58.9 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; this held in a register where the original spills it and keeps the loop index in ebp
 
-SHC_3BB0A8C1_0x00527330 | 78.8% | the original compares the 16-bit fields against the zero held in bx and keeps the repeated time test unfolded (round-4 search: 37 variants, best quick_diff 0.9259)
+SHC_3BB0A8C1_0x00527330 | 78.8% | written `<= 0` the unit-state chain matches instruction for instruction, but the changed branch weights rank _tribeUnitIndex (key 94) above _tribeID (92) and swap edi/ebx; the original keeps its repeated `time != 0` test, which dop2_Codegen value numbering folds in every form tried (local, re-read, int/ushort casts, nested, expire-then-test); no TU-symbol-count dependence
 
 SHC_3BB0A8C1_0x00527440 | 61.5% | the original lays out the game-mode checks after the first call inline; ours moves them and loads the arguments in another order (round-5 search: 150 variants, best quick_diff 0.7299)
 
