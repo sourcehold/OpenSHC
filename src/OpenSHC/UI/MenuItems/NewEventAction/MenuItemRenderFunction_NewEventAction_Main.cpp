@@ -44,7 +44,7 @@ namespace UI {
                 return;
             case 38:
                 if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.ScenarioEventType
+                        .data.scenario.scenarioEventType
                     == OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE_AND_MESSAGE) {
                     MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderScenarioButtonWithText)(button + 2);
                     return;
@@ -53,7 +53,7 @@ namespace UI {
                 return;
             case 39:
                 if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.ScenarioEventType
+                        .data.scenario.scenarioEventType
                     == OpenSHC::Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE) {
                     MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderScenarioButtonWithText)(button + 1);
                     return;
@@ -62,7 +62,7 @@ namespace UI {
                 return;
             case 40:
                 if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.ScenarioEventType
+                        .data.scenario.scenarioEventType
                     == OpenSHC::Game::ScenarioEvents::Enums::SET_MESSAGE) {
                     MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderScenarioButtonWithText)(button);
                     return;
@@ -119,7 +119,7 @@ namespace UI {
                 }
                 if (button - 128
                     == DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.ScenarioEventType) {
+                        .data.scenario.scenarioEventType) {
                     DAT_ButtonCurrentlyInteracting::instance = TRUE;
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);

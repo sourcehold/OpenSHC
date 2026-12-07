@@ -48,7 +48,7 @@ namespace AI {
                 MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setCurrentAttackRaidParameter, this)(playerID);
                 // read into a local first: without it the scratch registers of this increment come out swapped
                 int attackedPlayerID = DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID;
-                ++DAT_GameState::instance.playerDataArray[attackedPlayerID].attackedByPlayerArrayUnk[playerID][0];
+                ++DAT_GameState::instance.playerDataArray[attackedPlayerID].attackedByPlayer[playerID].attacks;
             } else {
                 // send own units back to keep or campfire
                 MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::aiRetreatUnits, this)(playerID);
