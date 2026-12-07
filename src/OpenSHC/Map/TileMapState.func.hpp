@@ -48,7 +48,7 @@ namespace Map {
             Address::SHC_3BB0A8C1_0x00401060, &TileMapState::processEntityDamageToBuildingCollateralThunk)
         processEntityDamageToBuildingCollateralThunk;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int, uint, uint, int, int, int, BOOLEnum), true,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int, uint, uint, int, int, int, BOOLEnum), false,
             Address::SHC_3BB0A8C1_0x00409300, &TileMapState::processDamageToBuildingThunk)
         processDamageToBuildingThunk;
 
@@ -112,7 +112,7 @@ namespace Map {
             &TileMapState::resetTileToDefaultState)
         resetTileToDefaultState;
 
-        MACRO_FUNCTION_RESOLVER(HitSoundMaterialInt (TileMapState::*)(int), true, Address::SHC_3BB0A8C1_0x004F8210,
+        MACRO_FUNCTION_RESOLVER(HitSoundMaterialInt (TileMapState::*)(int), false, Address::SHC_3BB0A8C1_0x004F8210,
             &TileMapState::getBuildingHurtSFXID)
         getBuildingHurtSFXID;
 
@@ -393,7 +393,7 @@ namespace Map {
         getUnownedMoatCount;
 
         MACRO_FUNCTION_RESOLVER(
-            int (TileMapState::*)(int), true, Address::SHC_3BB0A8C1_0x00500250, &TileMapState::returnOwnedMoatAtTile)
+            int (TileMapState::*)(int), false, Address::SHC_3BB0A8C1_0x00500250, &TileMapState::returnOwnedMoatAtTile)
         returnOwnedMoatAtTile;
 
         MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00500290,
@@ -412,11 +412,11 @@ namespace Map {
             &TileMapState::findTileInSameAreaAndNoTooHeightDifference)
         findTileInSameAreaAndNoTooHeightDifference;
 
-        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, int, uint, uint), true, Address::SHC_3BB0A8C1_0x005003D0,
+        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, int, uint, uint), false, Address::SHC_3BB0A8C1_0x005003D0,
             &TileMapState::setXYBasedOnMoatID)
         setXYBasedOnMoatID;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int), true, Address::SHC_3BB0A8C1_0x00500500,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum (TileMapState::*)(int), false, Address::SHC_3BB0A8C1_0x00500500,
             &TileMapState::advanceMoatDigProgress)
         advanceMoatDigProgress;
 
@@ -676,12 +676,12 @@ namespace Map {
             Address::SHC_3BB0A8C1_0x005110B0, &TileMapState::createMoatData)
         createMoatData;
 
-        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, int, MoatStageInt), true, Address::SHC_3BB0A8C1_0x005111D0,
+        MACRO_FUNCTION_RESOLVER(int (TileMapState::*)(int, int, MoatStageInt), false, Address::SHC_3BB0A8C1_0x005111D0,
             &TileMapState::findNearestFriendlyMoatTileForDigging)
         findNearestFriendlyMoatTileForDigging;
 
         MACRO_FUNCTION_RESOLVER(
-            BOOLEnum (TileMapState::*)(uint, int), true, Address::SHC_3BB0A8C1_0x005113F0, &TileMapState::removeMoat)
+            BOOLEnum (TileMapState::*)(uint, int), false, Address::SHC_3BB0A8C1_0x005113F0, &TileMapState::removeMoat)
         removeMoat;
 
         MACRO_FUNCTION_RESOLVER(
@@ -772,7 +772,7 @@ namespace Map {
             Address::SHC_3BB0A8C1_0x005160C0, &TileMapState::prepareAreaForBuildingPlacement)
         prepareAreaForBuildingPlacement;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int, MappersEnum, int, int), true,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int, MappersEnum, int, int), false,
             Address::SHC_3BB0A8C1_0x005162D0, &TileMapState::placeBuilding)
         placeBuilding;
 

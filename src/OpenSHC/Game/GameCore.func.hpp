@@ -31,7 +31,7 @@ namespace Game {
         swapBuildMenuTab;
 
         MACRO_FUNCTION_RESOLVER(
-            void (GameCore::*)(MenuViewType, int), true, Address::SHC_3BB0A8C1_0x0046B340, &GameCore::switchToMenuView)
+            void (GameCore::*)(MenuViewType, int), false, Address::SHC_3BB0A8C1_0x0046B340, &GameCore::switchToMenuView)
         switchToMenuView;
 
         MACRO_FUNCTION_RESOLVER(

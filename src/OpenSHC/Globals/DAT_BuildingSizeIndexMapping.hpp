@@ -17,7 +17,7 @@ namespace OpenSHC {
 
 using OpenSHC::Map::Buildings::BuildingSizeIndexMapping;
 
-MACRO_STRUCT_RESOLVER(BuildingSizeIndexMapping[14][169], true, Address::SHC_3BB0A8C1_0x00ED31E0)
+MACRO_STRUCT_RESOLVER(BuildingSizeIndexMapping[14][169], false, Address::SHC_3BB0A8C1_0x00ED31E0)
 DAT_BuildingSizeIndexMapping;
 } // namespace OpenSHC
 

@@ -17,7 +17,7 @@ namespace OpenSHC {
 
 using OpenSHC::UI::Enums::ScenarioDescriptionPageInt;
 
-MACRO_STRUCT_RESOLVER(ScenarioDescriptionPageInt, true, Address::SHC_3BB0A8C1_0x00ED2798) DAT_00ed2798;
+MACRO_STRUCT_RESOLVER(ScenarioDescriptionPageInt, false, Address::SHC_3BB0A8C1_0x00ED2798) DAT_00ed2798;
 } // namespace OpenSHC
 
 MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00ED2798);

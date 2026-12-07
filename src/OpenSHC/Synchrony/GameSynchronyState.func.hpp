@@ -27,7 +27,7 @@ namespace Synchrony {
             &GameSynchronyState::Constructor_GameSynchronyState)
         Constructor_GameSynchronyState;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum (GameSynchronyState::*)(int), true, Address::SHC_3BB0A8C1_0x004010B0,
+        MACRO_FUNCTION_RESOLVER(BOOLEnum (GameSynchronyState::*)(int), false, Address::SHC_3BB0A8C1_0x004010B0,
             &GameSynchronyState::isAIPlayer)
         isAIPlayer;
 
@@ -131,7 +131,7 @@ namespace Synchrony {
             Address::SHC_3BB0A8C1_0x0047EED0, &GameSynchronyState::renderDebugDataSplitInfo)
         renderDebugDataSplitInfo;
 
-        MACRO_FUNCTION_RESOLVER(void (GameSynchronyState::*)(int, int), true, Address::SHC_3BB0A8C1_0x0047F6A0,
+        MACRO_FUNCTION_RESOLVER(void (GameSynchronyState::*)(int, int), false, Address::SHC_3BB0A8C1_0x0047F6A0,
             &GameSynchronyState::addChatMessageToDisplayList)
         addChatMessageToDisplayList;
 

@@ -12,7 +12,7 @@ namespace Map {
                 &DirectionAlgorithmState::computeHealthPercentage)
             computeHealthPercentage;
 
-            MACRO_FUNCTION_RESOLVER(void (DirectionAlgorithmState::*)(int, int, int, int), true,
+            MACRO_FUNCTION_RESOLVER(void (DirectionAlgorithmState::*)(int, int, int, int), false,
                 Address::SHC_3BB0A8C1_0x0046C920, &DirectionAlgorithmState::calculateOrientation)
             calculateOrientation;
 
@@ -28,7 +28,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x0046CAA0, &DirectionAlgorithmState::somethingWithProjectileDistance)
             somethingWithProjectileDistance;
 
-            MACRO_FUNCTION_RESOLVER(int (DirectionAlgorithmState::*)(int, int, int, int), true,
+            MACRO_FUNCTION_RESOLVER(int (DirectionAlgorithmState::*)(int, int, int, int), false,
                 Address::SHC_3BB0A8C1_0x0046CC80, &DirectionAlgorithmState::setAxisBasedDistanceResult)
             setAxisBasedDistanceResult;
 

@@ -45,11 +45,11 @@ namespace Audio {
                 void (SFXState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00449D50, &SFXState::scheduleSFXVariation)
             scheduleSFXVariation;
 
-            MACRO_FUNCTION_RESOLVER(void (SFXState::*)(int, int, eSFX), true, Address::SHC_3BB0A8C1_0x00449DC0,
+            MACRO_FUNCTION_RESOLVER(void (SFXState::*)(int, int, eSFX), false, Address::SHC_3BB0A8C1_0x00449DC0,
                 &SFXState::playSFXAtLocation)
             playSFXAtLocation;
 
-            MACRO_FUNCTION_RESOLVER(void (SFXState::*)(int, int, int), true, Address::SHC_3BB0A8C1_0x00449F10,
+            MACRO_FUNCTION_RESOLVER(void (SFXState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x00449F10,
                 &SFXState::playSFXAtLocationFullVolume)
             playSFXAtLocationFullVolume;
 
@@ -86,7 +86,7 @@ namespace Audio {
             playSpeechSFX;
 
             MACRO_FUNCTION_RESOLVER(
-                void (SFXState::*)(char const*), true, Address::SHC_3BB0A8C1_0x0044A460, &SFXState::playWAVSFX)
+                void (SFXState::*)(char const*), false, Address::SHC_3BB0A8C1_0x0044A460, &SFXState::playWAVSFX)
             playWAVSFX;
 
             MACRO_FUNCTION_RESOLVER(

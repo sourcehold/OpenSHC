@@ -17,7 +17,7 @@ namespace OpenSHC {
 
 using OpenSHC::UI::Position;
 
-MACRO_STRUCT_RESOLVER(Position[8], true, Address::SHC_3BB0A8C1_0x00617F10) DAT_StockpileIconsPositionNudges;
+MACRO_STRUCT_RESOLVER(Position[8], false, Address::SHC_3BB0A8C1_0x00617F10) DAT_StockpileIconsPositionNudges;
 } // namespace OpenSHC
 
 MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00617F10);

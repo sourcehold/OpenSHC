@@ -61,7 +61,7 @@ namespace Map {
                 &UnitsState::removeUnitFromItsTribe)
             removeUnitFromItsTribe;
 
-            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x0052F070,
+            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x0052F070,
                 &UnitsState::makeUnitStopWalkingByClearingPathProgressState)
             makeUnitStopWalkingByClearingPathProgressState;
 
@@ -110,7 +110,7 @@ namespace Map {
             standUpIfSeated;
 
             MACRO_FUNCTION_RESOLVER(
-                BOOLEnum (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x0052FBF0, &UnitsState::sitDownIfStanding)
+                BOOLEnum (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x0052FBF0, &UnitsState::sitDownIfStanding)
             sitDownIfStanding;
 
             MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int, int), false, Address::SHC_3BB0A8C1_0x0052FC30,
@@ -121,7 +121,7 @@ namespace Map {
                 &UnitsState::setFacingDirectionTowardCoords)
             setFacingDirectionTowardCoords;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, int), true, Address::SHC_3BB0A8C1_0x0052FD00,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, int), false, Address::SHC_3BB0A8C1_0x0052FD00,
                 &UnitsState::setUnitFacingDirectionTowardsTarget)
             setUnitFacingDirectionTowardsTarget;
 
@@ -129,11 +129,11 @@ namespace Map {
                 &UnitsState::setFacingDirectionTowardUnitMicro)
             setFacingDirectionTowardUnitMicro;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, int, int), true, Address::SHC_3BB0A8C1_0x0052FE90,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x0052FE90,
                 &UnitsState::setUnitFacingDirectionForTargetXandY)
             setUnitFacingDirectionForTargetXandY;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, int), true, Address::SHC_3BB0A8C1_0x0052FF80,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, int), false, Address::SHC_3BB0A8C1_0x0052FF80,
                 &UnitsState::setUnitFacingDirectionBasedOnBuilding)
             setUnitFacingDirectionBasedOnBuilding;
 
@@ -142,7 +142,7 @@ namespace Map {
             isComputerManagedNonPeasant;
 
             MACRO_FUNCTION_RESOLVER(
-                void (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x005300B0, &UnitsState::playHurtSFXForUnit)
+                void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x005300B0, &UnitsState::playHurtSFXForUnit)
             playHurtSFXForUnit;
 
             MACRO_FUNCTION_RESOLVER(int (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x005301F0,
@@ -185,7 +185,7 @@ namespace Map {
                 &UnitsState::setMissionNumberSpecificLord)
             setMissionNumberSpecificLord;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x00530FD0,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x00530FD0,
                 &UnitsState::checkIfCitizenUnitIsAliveBasedOnState)
             checkIfCitizenUnitIsAliveBasedOnState;
 
@@ -253,23 +253,23 @@ namespace Map {
                 &UnitsState::getDestination2EqualsGivenCoordinates)
             getDestination2EqualsGivenCoordinates;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x00533960,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x00533960,
                 &UnitsState::isAtSecondaryDestination)
             isAtSecondaryDestination;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x005339A0,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x005339A0,
                 &UnitsState::hasUnitReachedDestination)
             hasUnitReachedDestination;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x005339F0,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x005339F0,
                 &UnitsState::hasTunnelerNotFinishedDigging)
             hasTunnelerNotFinishedDigging;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, uint, int, int), true,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, uint, int, int), false,
                 Address::SHC_3BB0A8C1_0x00533A10, &UnitsState::computeLadderClimbPath)
             computeLadderClimbPath;
 
-            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int, int), true, Address::SHC_3BB0A8C1_0x00533B30,
+            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00533B30,
                 &UnitsState::changeDestinationByAmount)
             changeDestinationByAmount;
 
@@ -294,7 +294,7 @@ namespace Map {
             despawnUnreachableUnit;
 
             MACRO_FUNCTION_RESOLVER(
-                void (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x00534030, &UnitsState::updateMicroPosition)
+                void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x00534030, &UnitsState::updateMicroPosition)
             updateMicroPosition;
 
             MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x005340F0,
@@ -313,7 +313,7 @@ namespace Map {
                 &UnitsState::isWorkplaceBuildingOnAdjacentTile)
             isWorkplaceBuildingOnAdjacentTile;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, int), true, Address::SHC_3BB0A8C1_0x005343F0,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, int), false, Address::SHC_3BB0A8C1_0x005343F0,
                 &UnitsState::setWorkplaceBuildingEntryAsTarget)
             setWorkplaceBuildingEntryAsTarget;
 
@@ -329,7 +329,7 @@ namespace Map {
                 &UnitsState::writeSixToTileMap1104InAllDirections)
             writeSixToTileMap1104InAllDirections;
 
-            MACRO_FUNCTION_RESOLVER(int (UnitsState::*)(int, int, int, int, int, int), true,
+            MACRO_FUNCTION_RESOLVER(int (UnitsState::*)(int, int, int, int, int, int), false,
                 Address::SHC_3BB0A8C1_0x005345A0, &UnitsState::findEligibleUnitByTimeAndLocation)
             findEligibleUnitByTimeAndLocation;
 
@@ -358,7 +358,7 @@ namespace Map {
             deselectAllUnitsOneByOne;
 
             MACRO_FUNCTION_RESOLVER(
-                void (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x00535190, &UnitsState::deselectUnit)
+                void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x00535190, &UnitsState::deselectUnit)
             deselectUnit;
 
             MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x005351C0,
@@ -541,7 +541,7 @@ namespace Map {
                 &UnitsState::queueClickNavigateMenuOrEscape)
             queueClickNavigateMenuOrEscape;
 
-            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int, int, int), true, Address::SHC_3BB0A8C1_0x00536CF0,
+            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x00536CF0,
                 &UnitsState::clearOrDeselectUnitFromSelection)
             clearOrDeselectUnitFromSelection;
 
@@ -581,7 +581,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x005371E0, &UnitsState::relayTribeInstruction)
             relayTribeInstruction;
 
-            MACRO_FUNCTION_RESOLVER(uint (UnitsState::*)(uint, uint), true, Address::SHC_3BB0A8C1_0x005371F0,
+            MACRO_FUNCTION_RESOLVER(uint (UnitsState::*)(uint, uint), false, Address::SHC_3BB0A8C1_0x005371F0,
                 &UnitsState::findFreeTileNearby)
             findFreeTileNearby;
 
@@ -685,7 +685,7 @@ namespace Map {
                 &UnitsState::harassBuildingsWithSiegeAI)
             harassBuildingsWithSiegeAI;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, uint, uint, int), true,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, uint, uint, int), false,
                 Address::SHC_3BB0A8C1_0x0053D3D0, &UnitsState::setDestinationForUnit)
             setDestinationForUnit;
 
@@ -701,7 +701,7 @@ namespace Map {
                 &UnitsState::getUnitInHitBox)
             getUnitInHitBox;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, int), true, Address::SHC_3BB0A8C1_0x0053DCC0,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int, int), false, Address::SHC_3BB0A8C1_0x0053DCC0,
                 &UnitsState::setDestinationNearTargetedBuilding)
             setDestinationNearTargetedBuilding;
 
@@ -726,18 +726,18 @@ namespace Map {
             deleteUnit;
 
             MACRO_FUNCTION_RESOLVER(
-                void (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x0053E820, &UnitsState::commitUnitLocation)
+                void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x0053E820, &UnitsState::commitUnitLocation)
             commitUnitLocation;
 
             MACRO_FUNCTION_RESOLVER(
-                void (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x0053E870, &UnitsState::resetUnitMovementState)
+                void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x0053E870, &UnitsState::resetUnitMovementState)
             resetUnitMovementState;
 
             MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x0053E8D0,
                 &UnitsState::clearHiddenFlagAndUpdatePosition)
             clearHiddenFlagAndUpdatePosition;
 
-            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int, int, int, undefined4), true,
+            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int, int, int, undefined4), false,
                 Address::SHC_3BB0A8C1_0x0053E900, &UnitsState::setPositionOfUnit)
             setPositionOfUnit;
 
@@ -753,7 +753,7 @@ namespace Map {
                 void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x00549C70, &UnitsState::processMeleeInitiation)
             processMeleeInitiation;
 
-            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x0054A770,
+            MACRO_FUNCTION_RESOLVER(void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x0054A770,
                 &UnitsState::resumeMovementIfNoAttackTarget)
             resumeMovementIfNoAttackTarget;
 
@@ -773,11 +773,11 @@ namespace Map {
                 void (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x0054C1C0, &UnitsState::unitClimbing)
             unitClimbing;
 
-            MACRO_FUNCTION_RESOLVER(int (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x0054C4F0,
+            MACRO_FUNCTION_RESOLVER(int (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x0054C4F0,
                 &UnitsState::handleUnitMovementWhenTargetingBuildings)
             handleUnitMovementWhenTargetingBuildings;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int), true, Address::SHC_3BB0A8C1_0x0054C610,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (UnitsState::*)(int), false, Address::SHC_3BB0A8C1_0x0054C610,
                 &UnitsState::moveToFreeTileNearby)
             moveToFreeTileNearby;
 
