@@ -1,6 +1,5 @@
 #include "../Rendering.func.hpp"
 
-#include "OpenSHC/Globals/DAT_00ed3154.hpp"
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
 #include "OpenSHC/Globals/DAT_GMImageOffsets.hpp"
 #include "OpenSHC/Globals/DAT_GmImageAddressToBeRendered.hpp"
@@ -12,6 +11,7 @@
 #include "OpenSHC/Globals/DAT_RenderMap_YOffset.hpp"
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
+#include "OpenSHC/Globals/INT_00ed3154.hpp"
 
 namespace OpenSHC {
 
@@ -29,7 +29,7 @@ void Rendering::BlitMapImageWithVerticalClipAndYOffset()
     (void)sizeof(DAT_RenderMap_WhatToDraw::instance);
     char* image = (char*)DAT_TextureRenderCoreObject::instance.gmProcessedImageData;
     char* nextImage = (char*)DAT_TextureRenderCoreObject::instance.gmProcessedImageData;
-    int drawY = DAT_RenderMap_DrawSomeY::instance + (DAT_00ed3154::instance - DAT_RenderMap_YOffset::instance) + 9;
+    int drawY = DAT_RenderMap_DrawSomeY::instance + (INT_00ed3154::instance - DAT_RenderMap_YOffset::instance) + 9;
     int height = DAT_GMImageHeaders::instance.imh[DAT_GmImageAddressToBeRendered::instance].height - 7;
     int skip = 0;
     int nextSkip = 160 - DAT_RenderMap_YOffset::instance;

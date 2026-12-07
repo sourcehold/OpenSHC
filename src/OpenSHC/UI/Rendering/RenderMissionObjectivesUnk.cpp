@@ -384,9 +384,10 @@ namespace UI {
                         && DAT_MapPropertiesState::instance.scenarioEvents[i]
                             .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_AUTO_STOP]
                             .enabled
-                        && (DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.ScenarioEventType == 1
-                            || DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.ScenarioEventType
-                                == 27)) {
+                        && (DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.scenarioEventType
+                                == OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE
+                            || DAT_MapPropertiesState::instance.scenarioEvents[i].data.scenario.scenarioEventType
+                                == OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE_AND_MESSAGE)) {
                         if (eventIndex == -1) {
                             eventIndex = i;
                             timerText = 17;
