@@ -21,14 +21,15 @@ namespace Map {
                         sizeof(DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]), 0,
                         &DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]);
                 } else {
-                    if (DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeID
-                        && !MACRO_CALL_MEMBER(TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
-                            DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeID,
-                            DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeUID)) {
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                            sizeof(DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]), 0,
-                            &DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]);
+                    if (DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeID) {
+                        int const tribeUID = DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeUID;
+                        if (!MACRO_CALL_MEMBER(TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
+                                DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].tribeID, tribeUID)) {
+                            MACRO_CALL_MEMBER(
+                                OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                                sizeof(DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]), 0,
+                                &DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot]);
+                        }
                     }
                     if (DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].three > 0) {
                         DAT_TroopValueState::instance.attackInfo.tentPointsValues[slot].three--;
