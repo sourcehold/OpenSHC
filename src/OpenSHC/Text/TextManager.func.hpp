@@ -4,6 +4,7 @@
 
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
+#include "OpenSHC/Text/Enums/SlantedFontSetInt.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/Text/TextManager.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -16,14 +17,15 @@ namespace Text {
         using OpenSHC::DE::SHCDE::eTextSections;
         using OpenSHC::Rendering::Colors::BGR24;
         using OpenSHC::Text::TextAlignment;
+        using OpenSHC::Text::Enums::SlantedFontSetInt;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        MACRO_FUNCTION_RESOLVER(void (TextManager::*)(char*, int, int, TextAlignment, uint, uint, int, BOOLEnum), false,
-            Address::SHC_3BB0A8C1_0x00424320, &TextManager::renderInGameText)
+        MACRO_FUNCTION_RESOLVER(void (TextManager::*)(char const*, int, int, TextAlignment, uint, uint, int, BOOLEnum),
+            false, Address::SHC_3BB0A8C1_0x00424320, &TextManager::renderInGameText)
         renderInGameText;
 
-        MACRO_FUNCTION_RESOLVER(void (TextManager::*)(char*, int, int, TextAlignment, BGR24, int, BOOLEnum), false,
-            Address::SHC_3BB0A8C1_0x00424360, &TextManager::renderTextToScreen2)
+        MACRO_FUNCTION_RESOLVER(void (TextManager::*)(char const*, int, int, TextAlignment, BGR24, int, BOOLEnum),
+            false, Address::SHC_3BB0A8C1_0x00424360, &TextManager::renderTextToScreen2)
         renderTextToScreen2;
 
         MACRO_FUNCTION_RESOLVER(
@@ -97,7 +99,7 @@ namespace Text {
             void (TextManager::*)(char*, int, int), false, Address::SHC_3BB0A8C1_0x00469F50, &TextManager::trimText)
         trimText;
 
-        MACRO_FUNCTION_RESOLVER(int (TextManager::*)(char*, int, int), false, Address::SHC_3BB0A8C1_0x00469F70,
+        MACRO_FUNCTION_RESOLVER(int (TextManager::*)(char const*, int, int), false, Address::SHC_3BB0A8C1_0x00469F70,
             &TextManager::getTextWidthTillCursorUnk)
         getTextWidthTillCursorUnk;
 
@@ -109,11 +111,11 @@ namespace Text {
             &TextManager::getTextStringInGroupAtOffset)
         getTextStringInGroupAtOffset;
 
-        MACRO_FUNCTION_RESOLVER(void (TextManager::*)(int, int, int, int, int, int, BOOL), false,
+        MACRO_FUNCTION_RESOLVER(void (TextManager::*)(int, int, int, int, int, SlantedFontSetInt, BOOL), false,
             Address::SHC_3BB0A8C1_0x0046A2C0, &TextManager::renderPartOfNumberUnk)
         renderPartOfNumberUnk;
 
-        MACRO_FUNCTION_RESOLVER(int (TextManager::*)(int, int), false, Address::SHC_3BB0A8C1_0x0046A4D0,
+        MACRO_FUNCTION_RESOLVER(int (TextManager::*)(int, SlantedFontSetInt), false, Address::SHC_3BB0A8C1_0x0046A4D0,
             &TextManager::calcRenderedNumberWidth)
         calcRenderedNumberWidth;
 
@@ -121,8 +123,8 @@ namespace Text {
             int (TextManager::*)(char, int), false, Address::SHC_3BB0A8C1_0x0046A720, &TextManager::getCharWidth)
         getCharWidth;
 
-        MACRO_FUNCTION_RESOLVER(
-            int (TextManager::*)(char*, int), false, Address::SHC_3BB0A8C1_0x00471690, &TextManager::computeTextWidth)
+        MACRO_FUNCTION_RESOLVER(int (TextManager::*)(char const*, int), false, Address::SHC_3BB0A8C1_0x00471690,
+            &TextManager::computeTextWidth)
         computeTextWidth;
 
         MACRO_FUNCTION_RESOLVER(int (TextManager::*)(int, int), false, Address::SHC_3BB0A8C1_0x004716D0,
@@ -149,8 +151,8 @@ namespace Text {
             Address::SHC_3BB0A8C1_0x00473BE0, &TextManager::renderSomeSpecificTextUnk)
         renderSomeSpecificTextUnk;
 
-        MACRO_FUNCTION_RESOLVER(void (TextManager::*)(char const*, int, int, TextAlignment, BGR24, int, BOOLEnum, int),
-            false, Address::SHC_3BB0A8C1_0x00474250, &TextManager::renderTextToScreen)
+        MACRO_FUNCTION_RESOLVER(void (TextManager::*)(char const*, int, int, int, BGR24, int, BOOLEnum, int), false,
+            Address::SHC_3BB0A8C1_0x00474250, &TextManager::renderTextToScreen)
         renderTextToScreen;
 
         MACRO_FUNCTION_RESOLVER(void (TextManager::*)(LPWSTR, int, int, TextAlignment, uint, int, BOOL, int), false,
