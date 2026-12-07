@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Util/Timing/Stopwatch.func.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -79,7 +80,8 @@ namespace Map {
                     DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID);
                 DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle = 1;
             }
-            DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle++;
+            DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle
+                = DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle + 1;
             if (1 < DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle) {
                 DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle = 0;
             }

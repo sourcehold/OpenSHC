@@ -1,5 +1,6 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Enums/SiegeSpotScore.hpp"
 
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"

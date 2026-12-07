@@ -1,7 +1,7 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
-#include "OpenSHC/Map/Enums/TribeState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -22,7 +22,7 @@ namespace Map {
             }
             int owner = 0;
             for (int tribeID = 1; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
-                if (DAT_TribesState::instance.tribes[tribeID].tribeState == Map::Enums::TS_ACTIVE
+                if (DAT_TribesState::instance.tribes[tribeID].tribeState == 2
                     && DAT_TribesState::instance.tribes[tribeID].owner
                     && DAT_TribesState::instance.tribes[tribeID].owner
                         != DAT_GameSynchronyState::instance.currentPlayerSlotID) {

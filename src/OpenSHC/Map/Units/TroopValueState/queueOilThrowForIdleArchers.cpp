@@ -1,5 +1,6 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
@@ -28,7 +29,7 @@ namespace Map {
                     = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
                         DAT_UnitsState::instance.units[unitID].owner);
                 if (!isAIPlayerWithKeep || DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_E_ENGINEER
-                    || DAT_UnitsState::instance.units[unitID].dying
+                    || DAT_UnitsState::instance.units[unitID].dying != 0
                     || DAT_UnitsState::instance.units[unitID].state.generic != Map::Units::States::US_SIT_DOWNUnk) {
                     continue;
                 }

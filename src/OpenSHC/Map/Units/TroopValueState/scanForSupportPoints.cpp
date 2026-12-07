@@ -1,5 +1,6 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Enums/AIInfoFlag.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -60,8 +61,7 @@ namespace Map {
                             = DAT_TroopValueState::instance.attackInfo.someCounter1;
                     }
                     ++DAT_TroopValueState::instance.attackInfo.supportPoints;
-                    if (countof(DAT_TroopValueState::instance.attackInfo.supportPointsArray) - 1
-                        <= DAT_TroopValueState::instance.attackInfo.supportPoints) {
+                    if (200 <= DAT_TroopValueState::instance.attackInfo.supportPoints) {
                         return;
                     }
                     break;

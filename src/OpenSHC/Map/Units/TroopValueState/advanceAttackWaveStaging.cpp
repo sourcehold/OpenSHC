@@ -1,6 +1,7 @@
 #include "../TroopValueState.func.hpp"
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 

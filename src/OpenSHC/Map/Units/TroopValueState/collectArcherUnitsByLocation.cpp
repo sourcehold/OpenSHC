@@ -1,10 +1,12 @@
 #include "../TroopValueState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -18,6 +20,9 @@ namespace Map {
 
         using Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
         using Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
+        using Map::Units::UnitLogicState;
+        using Map::Units::UnitType;
+        using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051CA50
         void TroopValueState::collectArcherUnitsByLocation()
@@ -57,7 +62,8 @@ namespace Map {
                                 DAT_TroopValueState::instance.attackInfo
                                     .unitIDArray_0x2c070[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520]
                                     = _unitID;
-                                DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520++;
+                                DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520
+                                    = DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520 + 1;
                             }
                         }
                     } else {
@@ -68,7 +74,8 @@ namespace Map {
                             DAT_TroopValueState::instance.attackInfo
                                 .unitIDArray_0x2b57c[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c]
                                 = _unitID;
-                            DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c++;
+                            DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c
+                                = DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c + 1;
                         }
                     }
                 }

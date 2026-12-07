@@ -1,5 +1,6 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
@@ -10,6 +11,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        using Map::Units::UnitLogicState;
         using Map::Units::UnitType;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051F9C0
@@ -28,7 +30,8 @@ namespace Map {
                     && DAT_UnitsState::instance.units[_unitID].unitType != Map::Units::UT_E_LADDER) {
                     int const _playerID = DAT_UnitsState::instance.units[_unitID].owner;
                     DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[_playerID]
-                        += MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType, this)(
+                        = DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[_playerID]
+                        + MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType, this)(
                             (Map::Units::UnitType)DAT_UnitsState::instance.units[_unitID].unitType);
                 }
             }
