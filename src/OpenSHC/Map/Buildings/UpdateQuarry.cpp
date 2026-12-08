@@ -21,6 +21,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041D510
     void Buildings::UpdateQuarry()
     {
+        int workerCount = 0;
         int const variant = SEC_RNG::instance.currentNumber2 & 3;
         int const stockpileID
             = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].quarryStockpileID;
@@ -41,7 +42,6 @@ namespace Map {
             && DAT_GameSynchronyState::instance.currentGameMode == 0) {
             return;
         }
-        int workerCount = 0;
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workers[0] != 0) {
             workerCount = 1;
         }
@@ -272,6 +272,7 @@ namespace Map {
             }
         }
 
+        done = 0;
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workers[0] == 0) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
@@ -281,7 +282,6 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3 = 123;
         } else {
-            int done = 0;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 += 1;
                 char const f
@@ -518,6 +518,7 @@ namespace Map {
             }
         }
 
+        done = 0;
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workers[2] == 0) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
@@ -527,7 +528,6 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4 = 193;
         } else {
-            int done = 0;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4 = 193;
