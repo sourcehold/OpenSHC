@@ -204,14 +204,15 @@ namespace Map {
                             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].fireIntensity);
                     }
                 } else if (direction == 2) {
+                    int const neighbourTile
+                        = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].xPosition
+                        + DAT_ViewportRenderState::instance
+                              .translationMatrix
+                                  [DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].yPosition + 1]
+                              .addXgetTile;
                     if (abs(height
                             - MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(
-                                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].xPosition
-                                + DAT_ViewportRenderState::instance
-                                    .translationMatrix
-                                        [DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].yPosition
-                                            + 1]
-                                    .addXgetTile))
+                                neighbourTile))
                         < 25) {
                         MACRO_CALL(Map::Entities_Func::IgniteFireAtMiniTile)(
                             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].owner,
@@ -222,14 +223,15 @@ namespace Map {
                             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].fireIntensity);
                     }
                 } else if (direction == 3) {
+                    int const neighbourTile
+                        = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].xPosition
+                        + DAT_ViewportRenderState::instance
+                              .translationMatrix
+                                  [DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].yPosition - 1]
+                              .addXgetTile;
                     if (abs(height
                             - MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(
-                                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].xPosition
-                                + DAT_ViewportRenderState::instance
-                                    .translationMatrix
-                                        [DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].yPosition
-                                            - 1]
-                                    .addXgetTile))
+                                neighbourTile))
                         < 25) {
                         MACRO_CALL(Map::Entities_Func::IgniteFireAtMiniTile)(
                             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].owner,
