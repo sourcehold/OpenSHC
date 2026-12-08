@@ -255,39 +255,39 @@ namespace Synchrony {
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x13].componentArray[iVar39] = uVar28;
             uVar29 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105 + iVar39 * 0x9d0));
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[0] + iVar39 * 0x9d0));
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x14].componentArray[iVar39] = uVar29;
             uVar30 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105 + 0x13a10 + iVar39 * 0x9d0));
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[1] + iVar39 * 0x9d0));
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x15].componentArray[iVar39] = uVar30;
             uVar31 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105 + 0x27420 + iVar39 * 0x9d0));
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[2] + iVar39 * 0x9d0));
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x16].componentArray[iVar39] = uVar31;
             uVar32 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105 + 0x3ae30 + iVar39 * 0x9d0));
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[3] + iVar39 * 0x9d0));
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x17].componentArray[iVar39] = uVar32;
             uVar33 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105 + 0x4e840 + iVar39 * 0x9d0));
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[4] + iVar39 * 0x9d0));
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x18].componentArray[iVar39] = uVar33;
             uVar34 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105 + 0x62250 + iVar39 * 0x9d0));
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[5] + iVar39 * 0x9d0));
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x19].componentArray[iVar39] = uVar34;
             uVar35 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105 + 0x75c60 + iVar39 * 0x9d0));
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[6] + iVar39 * 0x9d0));
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x1a].componentArray[iVar39] = uVar35;
             uVar36 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105 + 0x89670 + iVar39 * 0x9d0));
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[7] + iVar39 * 0x9d0));
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x1b].componentArray[iVar39] = uVar36;
             uVar37 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105 + 0x9d080 + iVar39 * 0x9d0));
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[8] + iVar39 * 0x9d0));
             iVar45 = iVar45 + uVar19 + uVar21 + uVar22 + uVar23 + uVar24 + uVar25 + uVar26 + uVar27 + uVar28 + uVar29
                 + uVar30 + uVar31 + uVar32 + uVar33 + uVar34 + uVar35 + uVar36 + uVar37;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x1c].componentArray[iVar39] = uVar37;
