@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 71.7% | fixed: the farmer animation chose blended/plain on field_0x11a, the original tests renderBlendStrength itself (0xBE); stable blend values int except the three the original tests as 16-bit; image-header lookups index through a local (original's lea of GMFirstPictureIndex + frame - 1); granary slot loop bounded < 16; remaining: GlobalRegAlloc (update phase) enregisters the constant 189 (sprite-id store + GM_ANIM_FLAG_SMALL push) in ~26 case blocks where the original keeps the dispatch zero in edx for each case's first frame test (cmp vs test), 189 is still an immediate at postlower; body still decompiler-shaped
+SHC_3BB0A8C1_0x004E3980 | 85.6% | remaining: the original keeps the constant 0 in edx through the type switch (cmp reg, edx where we emit test, 38 sites); the health-bar type checks reload buildingType for every compare where we keep it in a register, and the health image /10 is computed before the offset switch; armory goods offsets are added after the image-header terms (operand association)
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 
