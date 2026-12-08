@@ -36391,7 +36391,7 @@ SHC_3BB0A8C1_0x004E1F50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E1FA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2050 | 42.4% | round-3 search (275 permutations, best quick_diff 0.5574): walking pointers and reg alloc; the original spills the destination pointer of the orientation loops and materialises row 400 for the final translationMatrix entry
+SHC_3BB0A8C1_0x004E2050 | 44.9% | orientation 6 inner2 counter merged into x by us (original keeps it as its own spilled counter), orientation 4 tail lacks the jmp-entered loop with lea -1 and add -1, reg alloc (this in ebp, destination pointer spilled)
 
 SHC_3BB0A8C1_0x004E21E0 | 0.0% | Pending
 

@@ -15,28 +15,24 @@ namespace Rendering {
         // the map is a diamond: rows grow by two tiles down to the middle, then shrink again
         int rowFirstColumn = 199;
         int rowWidth = 2;
-        int rowSpan = 398;
         int row;
         for (row = 0; row < 200; row++) {
-            this->translationMatrix[row].distanceToCenter = rowSpan / 2;
+            this->translationMatrix[row].distanceToCenter = (400 - rowWidth) / 2;
             this->translationMatrix[row].firstTileOfRow = tileNumber;
-            this->translationMatrix[row].addXgetTile = tileNumber - rowSpan / 2;
+            this->translationMatrix[row].addXgetTile = tileNumber - (400 - rowWidth) / 2;
             for (int column = 0; column < rowWidth; column++) {
                 tileGrid[rowFirstColumn + row * 400 + column] = tileNumber;
                 tileNumber++;
             }
-            rowSpan -= 2;
-            rowFirstColumn--;
             rowWidth += 2;
+            rowFirstColumn--;
         }
-        rowSpan = 400 - rowWidth;
         for (; row < 400; row++) {
             rowFirstColumn++;
-            rowSpan += 2;
             rowWidth -= 2;
-            this->translationMatrix[row].distanceToCenter = rowSpan / 2;
+            this->translationMatrix[row].distanceToCenter = (400 - rowWidth) / 2;
             this->translationMatrix[row].firstTileOfRow = tileNumber;
-            this->translationMatrix[row].addXgetTile = tileNumber - rowSpan / 2;
+            this->translationMatrix[row].addXgetTile = tileNumber - (400 - rowWidth) / 2;
             for (int column = 0; column < rowWidth; column++) {
                 tileGrid[row * 400 + rowFirstColumn + column] = tileNumber;
                 tileNumber++;
@@ -53,29 +49,32 @@ namespace Rendering {
 
         // orientation 0
         int startX = 0;
-        int startY = 199 * 400;
-        for (int r = 200; r >= 1; r--) {
+        int startY = 199;
+        for (int r = 200; r > 0; r--) {
             int x = startX;
             int y = startY;
             for (int n = 200; n > 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
                 x++;
-                y -= 400;
+                y--;
             }
-            startY += 400;
+            startY++;
             x = startX;
             y = startY;
             for (int n = 200; n >= 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
-                y -= 400;
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
                 x++;
+                y--;
             }
             startX++;
         }
-        for (int y = 399 * 400, n = 200; n > 0; n--) {
-            this->screenPointToTileNumber[screenIndex++] = tileGrid[y + startX];
-            startX++;
-            y -= 400;
+        {
+            int y = 399;
+            for (int n = 200; n > 0; n--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + startX];
+                startX++;
+                y--;
+            }
         }
 
         // orientation 6
