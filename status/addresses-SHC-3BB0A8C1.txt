@@ -2351,7 +2351,7 @@ SHC_3BB0A8C1_0x00407130 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00407190 | 90.8% | brazier height arms in the opposite order (the original tests damage != 0 first but keeps the plain arm out of the flag arm's tail via cx/dx; ours merges it then); mov eax, edi / mov edi, ebx shuffle in the two debris loops; register rotation in the gate-house loop
+SHC_3BB0A8C1_0x00407190 | 90.9% | brazier building load: the original keeps building short (movzx ecx; test cx, cx; movsx ecx, cx), ours as int loads with movsx and swaps tile/building registers, but the short form costs the round-robin pick that keeps the brazier height arms apart; mov eax, edi / mov edi, ebx shuffle in the two debris loops; register rotation in the gate-house loop
 
 SHC_3BB0A8C1_0x00407570 | 0.0% | Pending
 

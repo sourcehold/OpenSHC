@@ -106,7 +106,7 @@ namespace Map {
                     }
                 } else {
                     int const brazierTile = this->entityArray[entityID].tile;
-                    short const building = DAT_TileMapState::instance.BuildingLayer[brazierTile];
+                    int const building = DAT_TileMapState::instance.BuildingLayer[brazierTile];
                     if (building != 0) {
                         switch (DAT_BuildingsState::instance.buildings[building].buildingType) {
                         case Map::Buildings::BT_STONEKEEP:
@@ -125,11 +125,11 @@ namespace Map {
                             goto linkEntity;
                         }
                     } else if (DAT_TileMapState::instance.LogicLayer[brazierTile] & 0x100) {
-                        if (DAT_TileMapState::instance.DamageLayer[brazierTile] == 0) {
-                            this->entityArray[entityID].height = DAT_TileMapState::instance.HeightLayer[brazierTile];
-                        } else {
+                        if (DAT_TileMapState::instance.DamageLayer[brazierTile] != 0) {
                             this->entityArray[entityID].height
                                 = DAT_TileMapState::instance.HeightLayer[brazierTile] + 15;
+                        } else {
+                            this->entityArray[entityID].height = DAT_TileMapState::instance.HeightLayer[brazierTile];
                         }
                         goto linkEntity;
                     }
