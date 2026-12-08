@@ -30,8 +30,7 @@ namespace UI {
             DAT_MenuHandlerState::instance.x + 25, DAT_MenuHandlerState::instance.y + 467, OpenSHC::Text::TTA_LEFT, 0,
             17, FALSE, 0);
         if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-            // "Clicking on a food toggles consumption". Its x is a local: written inline in the call, the
-            // load takes one of the scratch registers in turn and the loop below starts one register on.
+            // "Clicking on a food toggles consumption"; its x is a local to keep the original's register order
             int const hintX = DAT_MenuHandlerState::instance.x + 316;
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
