@@ -1,11 +1,11 @@
-#include "../../../Map.func.hpp"
+#include "../EntityState.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -56,11 +56,11 @@ namespace Map {
                             && (DAT_TileMapState::instance.LogicLayer
                                     [DAT_ViewportRenderState::instance.translationMatrix[newMicroY / 8].addXgetTile
                                         + newMicroX / 8]
-                                & 1)
+                                & LogicHelpers::L_SEA)
                             && (DAT_TileMapState::instance
                                     .LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[oldY].addXgetTile
                                         + oldX]
-                                & 1)) {
+                                & LogicHelpers::L_SEA)) {
                             this->seagullArray[seagullID].someCountDown = 160;
                             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::setProjectileTargetPosition, this)(
                                 entityID, this->entityArray[entityID].microX, this->entityArray[entityID].microY, 250,
