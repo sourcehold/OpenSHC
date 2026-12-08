@@ -85,13 +85,16 @@ namespace Map {
                     OpenSHC::Map::Units::UT_QUARRYOX);
                 buildingID = DAT_CurrentBuildingID::instance;
                 if (unitID != 0) {
-                    OpenSHC::Map::Units::Unit& unit = DAT_UnitsState::instance.units[unitID];
-                    unit.workplaceBuildingUID = DAT_BuildingsState::instance.buildings[buildingID].uid;
-                    unit.targetX_2 = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
-                    unit.targetY_2 = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY;
-                    unit.workplaceBuildingID_1 = buildingID;
+                    DAT_UnitsState::instance.units[unitID].workplaceBuildingID_1 = buildingID;
+                    DAT_UnitsState::instance.units[unitID].workplaceBuildingUID
+                        = DAT_BuildingsState::instance.buildings[buildingID].uid;
+                    DAT_UnitsState::instance.units[unitID].targetX_2
+                        = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
+                    DAT_UnitsState::instance.units[unitID].targetY_2
+                        = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY;
                     DAT_BuildingsState::instance.buildings[buildingID].oxTetherRelatedUnitID = unitID;
-                    DAT_BuildingsState::instance.buildings[buildingID].oxTetherRelatedUnitUID = unit.uid;
+                    DAT_BuildingsState::instance.buildings[buildingID].oxTetherRelatedUnitUID
+                        = DAT_UnitsState::instance.units[unitID].uid;
                 }
             }
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setBuildingInitialEntryTileTry,
