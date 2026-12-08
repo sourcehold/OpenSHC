@@ -11,7 +11,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00530400
         void UnitsState::transferNonCourtUnitsToPlayer(int fromPlayer, int toPlayer)
         {
-            for (int unitID = 1; unitID < 2500; ++unitID) {
+            for (int unitID = 1; unitID < countof(this->units); ++unitID) {
                 if (this->units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }
@@ -43,7 +43,7 @@ namespace Map {
                 } else if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_JESTER) {
                     this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
                 } else {
-                    this->units[unitID].owner = (short)toPlayer;
+                    this->units[unitID].owner = toPlayer;
                     if (this->units[unitID].isStalked == 0 || this->units[unitID].calculatedOwnerPlayerIndex != 0) {
                         this->units[unitID].calculatedOwnerPlayerIndex = toPlayer;
                     }

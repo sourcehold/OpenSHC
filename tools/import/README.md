@@ -4,19 +4,19 @@ The tools listed in this directory are for importing a Ghidra program into src/O
 
 ## Usage
 
-0. Install `ghidra-skink` and pyghidra, and set `GHIDRA_INSTALL_DIR` to your Ghidra installation (needed by pyghidra):
+0. Install the dependencies and set `GHIDRA_INSTALL_DIR` to your Ghidra installation (needed by pyghidra):
 
-```py
-python -m pip install -r requirements.txt
-python -m pip install pyghidra
-```
+    ```py
+    python -m pip install -r requirements.txt
+    ```
+
 
 1. Export the program from Ghidra as a .gzf (File > Export Program..., format "Ghidra Zip File") to `Stronghold Crusader.exe.gzf`.
 2. Execute the following from PowerShell to cleanly convert the .gzf file into header files:
 
-```pwsh
- & .\tools\import\reimport-ghidra.ps1 -OverwriteAll $true
-```
+    ```pwsh
+    & .\tools\import\reimport-ghidra.ps1 -OverwriteAll $true
+    ```
 
 Use `-Gzf "path/to/gzf/file.gzf"` to read a different .gzf file.
 
@@ -36,3 +36,17 @@ about half a minute) but gives the same header files.
 ```
 
 > When the .sarif file has not changed between calls of this script, use `-ClearCache $false` to speed up the conversion.
+
+## Porting header changes from pull requests into Ghidra
+
+PRs edit the generated headers by hand, and those edits are lost on the next export unless they are made in Ghidra
+too. `github-ghidra-diffs.ps1` lists them per PR (ready PRs first, then drafts), skipping what the working tree
+already has:
+
+```pwsh
+& .\tools\import\github-ghidra-diffs.ps1              # all open PRs into main
+& .\tools\import\github-ghidra-diffs.ps1 -Pr 528      # one PR (add -NoColor when saving to a file)
+```
+
+Make the listed changes in Ghidra, export the headers, re-run the script until the PR shows no todo, then
+`git add src/OpenSHC` and `git commit -m "upstream ghidra changes for pr #528"`.

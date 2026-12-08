@@ -13,8 +13,9 @@ What it prints, and why each part matters (msvc-backend.md, "The slot tiebreak, 
   later one adds 1 to its weight and moves it ahead of same-size elements with strictly lower
   weight. So the list ends up size ascending, weight descending, and among equal weights in the
   order the elements reached their final weight. An __asm block is a single tuple whose operand
-  sets are: its def-set (locals it writes, iterated in name-hash order), its use-list (locals it
-  reads, reverse order of first mention), and the def-set again - each symbol counts once per set.
+  sets are: its def-set (every local that any __asm block of the function writes, if declared in a
+  block that contains this one; iterated in name-hash order), its use-list (locals it reads, in
+  reverse order of first mention), and the def-set again - each symbol counts once per set.
 * the `symStackElements` list at `ColorStackElements` (0x10beaef0) entry, head to tail. Without
   the sort (below) this IS the slot order: head at the highest address.
 * whether `QSortColors` ran. It runs only for frames over 0x80 bytes or functions with a /GS
@@ -49,7 +50,7 @@ ELEM_HEAD = '0x10d0fab0'
 ADD_STACK_ELEMENT = '0x10be9190'
 COLOR_ENTRY = '0x10beaef0'
 
-out = (common.ROOT / common.TMP / 'slotprobe').resolve()
+out = (common.ROOT / common.TMP / ('slotprobe' + ('_' + os.environ['QD_OUT'] if os.environ.get('QD_OUT') else ''))).resolve()
 out.mkdir(parents=True, exist_ok=True)
 BS = chr(92)
 Q = chr(34)
@@ -65,6 +66,9 @@ def compile_command(src, tag='r'):
         sys.exit('configure the build first')
     o = str(out).replace('\\', '/')
     cmd = re.sub(r'/Fo\S+', lambda _m: '/Fo%s/%s.obj' % (o, tag), ours[0]['command'])   # one .obj per run, so runs can overlap
+    # c2 only runs at compile time without /GL; with it, code generation moves to the link and no
+    # breakpoint is ever reached. The first compile_commands entry may be a /GL file.
+    cmd = cmd.replace(' /GL ', ' ')
     cmd = re.sub(r'-c \S+$', lambda _m: '-c ' + os.path.abspath(src), cmd)
     return cmd, ours[0]['directory']
 

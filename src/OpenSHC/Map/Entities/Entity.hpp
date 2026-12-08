@@ -9,12 +9,14 @@
 #pragma once
 
 #include "OpenSHC/Map/Entities/EntityTypeShort.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityLogicalStateShort.hpp"
 
 namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
         using OpenSHC::Map::Entities::EntityTypeShort;
+        using OpenSHC::Map::Entities::Enums::EntityLogicalStateShort;
 
 #pragma pack(push, 1)
         // SIZE: 0x000000E8
@@ -36,7 +38,7 @@ namespace Map {
             short nextEntityOnThisTileByID; // 0x0000001E length: 2
             short imageID; // 0x00000020 length: 2
             byte unused_0x22[6]; // 0x00000022 length: 6
-            short logicalState; // 0x00000028 length: 2
+            EntityLogicalStateShort logicalState; // 0x00000028 length: 2
             EntityTypeShort entityType; // 0x0000002A length: 2
             short owner; // 0x0000002C length: 2
             byte unused_0x2e[2]; // 0x0000002E length: 2
@@ -72,7 +74,7 @@ namespace Map {
             short pathError; // 0x00000072 length: 2
             short pathAxisCase; // 0x00000074 length: 2
             byte unused_0x76[2]; // 0x00000076 length: 2
-            int speedUnk; // 0x00000078 length: 4
+            float speedUnk; // 0x00000078 length: 4
             float vCos; // 0x0000007C length: 4
             float vSin; // 0x00000080 length: 4
             short travelledDistance; // 0x00000084 length: 2
@@ -85,7 +87,7 @@ namespace Map {
             short velocityUnk; // 0x00000096 length: 2
             float _elapsedTimeOrGravityAccumulator; // 0x00000098 length: 4
             short startingAngle; // 0x0000009C length: 2
-            word graphicRotationUnk; // 0x0000009E length: 2
+            short graphicRotationUnk; // 0x0000009E length: 2
             short unitID; // 0x000000A0 length: 2
             short unitID_OR_seaGullID; // 0x000000A2 length: 2
             undefined1 padding_0xa4[2]; // 0x000000A4 length: 2
@@ -93,21 +95,21 @@ namespace Map {
             short field_0xa8; // 0x000000A8 length: 2
             EntityTypeShort entityType2; // 0x000000AA length: 2
             int rng_1; // 0x000000AC length: 4
-            short unkMinusOne; // 0x000000B0 length: 2
+            short blendStrength; // 0x000000B0 length: 2
             short hasDoneEffectUnk; // 0x000000B2 length: 2
             short someTracker; // 0x000000B4 length: 2
             short fireParameter_0xb6; // 0x000000B6 length: 2
             short field_0xb8; // 0x000000B8 length: 2
             short clearanceStepsRemaining; // 0x000000BA length: 2
             short rng_2; // 0x000000BC length: 2
-            short field_0xbe; // 0x000000BE length: 2
-            short field_0xc0; // 0x000000C0 length: 2
+            short overlayGmID; // 0x000000BE length: 2
+            short overlayGmPictureIndex; // 0x000000C0 length: 2
             byte unused_0xc2[2]; // 0x000000C2 length: 2
             int displayValue; // 0x000000C4 length: 4
-            short field_0xc8; // 0x000000C8 length: 2
-            short field_0xca; // 0x000000CA length: 2
-            short field_0xcc; // 0x000000CC length: 2
-            short field_0xce; // 0x000000CE length: 2
+            short overlayOffsetX; // 0x000000C8 length: 2
+            short overlayOffsetY; // 0x000000CA length: 2
+            short displayValueOffsetX; // 0x000000CC length: 2
+            short displayValueOffsetY; // 0x000000CE length: 2
             short field_0xd0; // 0x000000D0 length: 2
             short unitID_healer; // 0x000000D2 length: 2
             int unitUID; // 0x000000D4 length: 4
