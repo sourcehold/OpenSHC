@@ -19,24 +19,26 @@ namespace UI {
             int const height = DAT_ButtonH::instance;
             int const y = DAT_ButtonY::instance;
             int const x = DAT_ButtonX::instance;
-            int const top = y - 22;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawScrollbar, DAT_PencilRenderCore::ptr)(
-                x, y, height, thumbYPos, isDragged, thumbHeight, 0);
+                DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonH::instance, thumbYPos, isDragged, thumbHeight,
+                0);
+            int const above = y - 1;
             int const right = x + 20;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x, y - 1, right - 1, y - 1, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x, above, right - 1, above, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+            int const top = y - 22;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                 x, top, right - 1, top, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
-            int bottom = y + height;
+            int const bottom = y + height;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                 x, bottom, right - 1, bottom, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
-            bottom = bottom + 21;
+            int const lower = bottom + 21;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x, bottom, right - 1, bottom, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x, lower, right - 1, lower, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x - 1, top, x - 1, bottom, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x - 1, top, x - 1, lower, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                right, top, right, bottom, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                right, top, right, lower, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
         }
 
     }
