@@ -34,7 +34,7 @@ namespace UI {
             case -1:
                 // these two sliders belong to the events that have a duration
                 switch (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.ScenarioEventType) {
+                        .data.scenario.scenarioEventType) {
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_TRAVELING_FAIR:
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_PLAGUE:
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_WHEAT_DISEASE:
@@ -60,7 +60,7 @@ namespace UI {
             case 21:
                 // the other sliders belong to the event one below their number
                 if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data.scenario.ScenarioEventType
+                        .data.scenario.scenarioEventType
                     != slider - 1) {
                     return;
                 }
