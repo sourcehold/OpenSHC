@@ -461,14 +461,13 @@ namespace Map {
                                                 _tribeType = AI::Tribes::AITT_FIRE_BALLISTA;
                                                 _unitType = Map::Units::UT_S_FBALLISTA;
                                             }
-                                            iVar6 = *(int*)(DAT_GameState::instance.mapAndTime.unused_0x3ff00
+                                            iVar5 = *(int*)(DAT_GameState::instance.mapAndTime.unused_0x3ff00
                                                 + (_unitType1Count + iVar3) * 4);
-                                            iVar5 = iVar6;
-                                            if (9 < iVar6) {
+                                            if (9 < iVar5) {
                                                 iVar5 = 9;
                                             }
                                             *(int*)(DAT_GameState::instance.mapAndTime.unused_0x3ff00
-                                                + (_unitType1Count + iVar3) * 4) = iVar6 - iVar5;
+                                                + (_unitType1Count + iVar3) * 4) -= iVar5;
                                             dVar4 = MACRO_CALL_MEMBER(
                                                 Map::Units::TribesState_Func::spawnUnitsIntoNewTribe,
                                                 &DAT_TribesState::instance)(_destinationIndexTracker++, _tribeType,
