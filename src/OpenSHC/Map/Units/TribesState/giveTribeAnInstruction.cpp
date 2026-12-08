@@ -1864,10 +1864,10 @@ namespace Map {
                     unitInstructionType = ((UnitInstructionType)0);
                     if (0 < DAT_UnitsState::instance.units[iVar11]
                             .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300) {
-                        tribeID = iVar11 * 0x490 + 0x1388860;
+                        short* _crew = DAT_UnitsState::instance.units[iVar11].manningEngineerRef;
                         do {
-                            _unitID_0x11 = (int)*(short*)tribeID;
-                            *(undefined2*)tribeID = 0;
+                            _unitID_0x11 = (int)*_crew;
+                            *_crew = 0;
                             DAT_UnitsState::instance.units[_unitID_0x11].field_0x3c0 = 0;
                             DAT_UnitsState::instance.units[_unitID_0x11].field_0x3bc = 0;
                             DAT_UnitsState::instance.units[_unitID_0x11].animationCycleNumber = 0;
@@ -1944,7 +1944,7 @@ namespace Map {
                                 _unitID_0x11);
                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::resetUnitMovementState, DAT_UnitsState::ptr)(
                                 _unitID_0x11);
-                            tribeID = tribeID + 2;
+                            _crew = _crew + 1;
                             DAT_UnitsState::instance.units[_unitID_0x11].animationSheetFrameOffset = 1;
                             DAT_UnitsState::instance.units[_unitID_0x11].field_0x30_animRelated = 0x10;
                             unitInstructionType = (UnitInstructionType)(unitInstructionType + 1);
@@ -1959,7 +1959,6 @@ namespace Map {
                 }
                 break;
             case Map::Units::UIT_DISBAND:
-                int _disbandPrice;
                 /*
                   disband?
                  */
@@ -2009,6 +2008,7 @@ namespace Map {
                                 DAT_UnitsState::instance.units[_unitID_0x1e].state.generic
                                     = Map::Units::States::US_DISAPPEAR;
                                 if (_gamemodeSiegeThat) {
+                                    int _disbandPrice;
                                     MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getPriceForDisbandedUnitType,
                                         DAT_BuildingsState::ptr)(
                                         (Map::Units::UnitType)(DAT_UnitsState::instance.units[_unitID_0x1e].unitType),
