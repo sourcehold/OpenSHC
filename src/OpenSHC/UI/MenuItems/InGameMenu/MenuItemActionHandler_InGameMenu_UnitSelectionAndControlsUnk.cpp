@@ -1336,7 +1336,6 @@ namespace UI {
                                                         DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                                         cursorState = 2;
                                                         DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                                                        goto checkLordCursor;
                                                     }
                                                 }
                                             } else {
@@ -1355,33 +1354,32 @@ namespace UI {
                                                         != DAT_GameSynchronyState::instance.currentPlayerSlotID)
                                                     goto wallAttackRange;
                                             }
-                                            goto moveToTile;
+                                        } else {
+                                            targetUnitID
+                                                = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::findFreeTileNearby,
+                                                    DAT_UnitsState::ptr)(combatUnitID,
+                                                    (uint)(DAT_ViewportRenderState::instance.viewportState
+                                                            .mouseAtomRefFloorTile));
+                                            if (targetUnitID) {
+                                                DAT_TileMapState::instance.pendingUnitCommand = 6;
+                                                DAT_TileMapState::instance.cursorOverlayImageBase = 32;
+                                                DAT_TileMapState::instance.DAT_SelectionIconType = 9;
+                                                cursorState = 2;
+                                                DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                                goto checkLordCursor;
+                                            }
+                                            goto noEntryCursor;
                                         }
-                                        targetUnitID
-                                            = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::findFreeTileNearby,
-                                                DAT_UnitsState::ptr)(combatUnitID,
-                                                (uint)(DAT_ViewportRenderState::instance.viewportState
-                                                        .mouseAtomRefFloorTile));
-                                        if (targetUnitID) {
-                                            DAT_TileMapState::instance.pendingUnitCommand = 6;
-                                            DAT_TileMapState::instance.cursorOverlayImageBase = 32;
-                                            DAT_TileMapState::instance.DAT_SelectionIconType = 9;
-                                            cursorState = 2;
-                                            DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                                            goto checkLordCursor;
-                                        }
-                                        goto noEntryCursor;
-                                    }
-                                    if ((DAT_TileMapState::instance.WallOwnerLayer[DAT_ViewportRenderState::instance
-                                                 .viewportState.mouseAtomRefFloorTile]
-                                            & 7)
+                                    } else if ((DAT_TileMapState::instance
+                                                       .WallOwnerLayer[DAT_ViewportRenderState::instance.viewportState
+                                                               .mouseAtomRefFloorTile]
+                                                   & 7)
                                             + 1
                                         != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
                                         DAT_TileMapState::instance.pendingUnitCommand = 5;
                                         DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                                         cursorState = 2;
                                         DAT_TileMapState::instance.DAT_SelectionIconType = 9;
-                                        goto checkLordCursor;
                                     }
                                 }
                             }
