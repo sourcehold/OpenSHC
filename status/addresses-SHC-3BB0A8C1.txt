@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 63.9% | 64.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; round-3 search (250 permutations, best quick_diff 0.7187): register naming spread over the Ghidra-shaped body, no single structural defect found
+SHC_3BB0A8C1_0x004E3980 | 71.7% | fixed: the farmer animation chose blended/plain on field_0x11a, the original tests renderBlendStrength itself (0xBE); stable blend values int except the three the original tests as 16-bit; image-header lookups index through a local (original's lea of GMFirstPictureIndex + frame - 1); granary slot loop bounded < 16; remaining: GlobalRegAlloc (update phase) enregisters the constant 189 (sprite-id store + GM_ANIM_FLAG_SMALL push) in ~26 case blocks where the original keeps the dispatch zero in edx for each case's first frame test (cmp vs test), 189 is still an immediate at postlower; body still decompiler-shaped
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 
@@ -36887,7 +36887,7 @@ SHC_3BB0A8C1_0x004E5DD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E5E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E5ED0 | 86.0% | The original keeps isZoomedOutUnk in ecx across the loop's back edge (read after the call, reused at the loop head), so it does not copy the block after the orientation chain into each arm; a local copy spills instead (round-3 search: 60 permutations, best quick_diff 0.8604)
+SHC_3BB0A8C1_0x004E5ED0 | 96.1% | isZoomedOutUnk is read into a local at the top and re-read after the height call (the original carries it in ecx across the probe loop's back edge); remaining: the original re-reads the field before the loop where our top local is spilled to the stack (a second read is merged by CSE, and the alias/fresh-local forms that avoid the merge move the zero register from edx to edi), plus an eax/ecx swap in the neighbour-direction index (local, operand-order and row-local forms compile identically)
 
 SHC_3BB0A8C1_0x004E6308 | 0.0% | Pending
 
@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 46.7% | frame 0x68 vs 0x64: one local too many remains after splitting the Ghidra-merged locals (sVar30, _yOffset_01, iVar26) per use in the unit-drawing block; the entity loop's latch follows the batch call in the original but the render calls in ours (skipEntity flag), and the unit block's draw-position code differs in structure
+SHC_3BB0A8C1_0x004E8CF0 | 49.0% | frame now 0x64 like the original (sVar20 and the saved pixel colour widened to int, the separate viewportWidth copy dropped: the original tests local_1c < width + 42 - 42); healthRating/bVar19/overlayPicture widened; decompiler bit tricks restored as conditionals (? 90 : 0, ? 0 : player, signed % 64 and >> 16, (viewportY + offset) / 16); siege overlay as the original's switch on field_0x6c; remaining: the original keeps a zero in edi for the whole function and compares against it, the 1/0 flag at the dairy/hunter images and the centre-tile order differ; body still decompiler-shaped (gotos, merged temporaries); the COL_MAGENTA tests keep the (ushort) cast, as the original compares 16-bit (50.5 without it, but a magenta with bit 15 set would then never match)
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 

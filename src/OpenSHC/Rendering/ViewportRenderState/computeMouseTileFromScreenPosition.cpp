@@ -28,9 +28,9 @@ namespace Rendering {
             return;
         }
 
-        int const& isZoomedOut = this->viewportState.isZoomedOutUnk;
+        int zoomedOut = this->viewportState.isZoomedOutUnk;
         int quadrantX;
-        if (isZoomedOut == 0) {
+        if (zoomedOut == 0) {
             quadrantX = ((this->viewportState.viewportX % 32 - this->windowX) + screenX) >> 1 & 0xf;
         } else {
             quadrantX = ((this->viewportState.viewportX % 32 + screenX * 2) - this->windowX) >> 1 & 0xf;
@@ -58,7 +58,7 @@ namespace Rendering {
 
             int lookupIndex;
             int tileRowY;
-            if (this->viewportState.isZoomedOutUnk == 0) {
+            if (zoomedOut == 0) {
                 int unclampedY = (this->viewportState.viewportY - this->windowY) + 8 + probeScreenY;
                 tileRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeScreenY - 8) & 0xf;
                 int unclampedX = (screenX - this->windowX) + this->viewportState.viewportX;
@@ -93,7 +93,8 @@ namespace Rendering {
                     + MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                         DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[tile]);
             }
-            if (this->viewportState.isZoomedOutUnk != 0) {
+            zoomedOut = this->viewportState.isZoomedOutUnk;
+            if (zoomedOut != 0) {
                 tileHeightOffset = tileHeightOffset / 2;
             }
 
@@ -162,41 +163,42 @@ namespace Rendering {
         }
         this->viewportState.cursorTile = foundTile;
         this->viewportState.somePitchDitchID = 0;
-        if (foundTile == 0) {
+        if (foundTile != 0) {
+            this->viewportState.mouseY = this->tileTranslationMatrix_YComponent[foundTile];
+            this->viewportState.mouseX = foundTile - this->translationMatrix[this->viewportState.mouseY].addXgetTile;
+            if (DAT_TileMapState::instance.flatViewToggleValue1 != 0) {
+                foundTile = this->viewportState.mouseFlatTile;
+            }
+            this->viewportState.field_0x38
+                = DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT;
+            this->viewportState.field_0x40
+                = DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
+            int moatID = MACRO_CALL_MEMBER(
+                OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile, DAT_TileMapState::ptr)(foundTile);
+            if (moatID == 0) {
+                this->viewportState.field_0x38 = 0;
+                this->viewportState.field_0x40 = 0;
+            }
+            this->viewportState.field_0x3c = this->viewportState.field_0x38;
+            if (DAT_GameState::instance.mapAndTime.playerTeams[DAT_TileMapState::instance.moats[moatID].owner]
+                == DAT_GameState::instance.mapAndTime
+                    .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]) {
+                this->viewportState.field_0x38 = 0;
+            } else {
+                this->viewportState.field_0x40 = 0;
+                this->viewportState.field_0x3c = 0;
+            }
+            if ((DAT_TileMapState::instance.LogicLayer[foundTile] & 8) != 0) {
+                this->viewportState.somePitchDitchID = MACRO_CALL_MEMBER(
+                    OpenSHC::Map::TileMapState_Func::getPitchDitchIDForTile, DAT_TileMapState::ptr)(foundTile);
+            }
+        } else {
             this->viewportState.mouseY = 0;
             this->viewportState.mouseX = 0;
             this->viewportState.field_0x6c = 0;
             this->viewportState.field_0x38 = 0;
             this->viewportState.field_0x40 = 0;
             this->viewportState.field_0x3c = 0;
-            return;
-        }
-
-        this->viewportState.mouseY = this->tileTranslationMatrix_YComponent[foundTile];
-        this->viewportState.mouseX = foundTile - this->translationMatrix[this->viewportState.mouseY].addXgetTile;
-        if (DAT_TileMapState::instance.flatViewToggleValue1 != 0) {
-            foundTile = this->viewportState.mouseFlatTile;
-        }
-        this->viewportState.field_0x38 = DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT;
-        this->viewportState.field_0x40
-            = DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_MOAT_DUG_OR_PLANNED;
-        int moatID = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile, DAT_TileMapState::ptr)(
-            foundTile);
-        if (moatID == 0) {
-            this->viewportState.field_0x38 = 0;
-            this->viewportState.field_0x40 = 0;
-        }
-        this->viewportState.field_0x3c = this->viewportState.field_0x38;
-        if (DAT_GameState::instance.mapAndTime.playerTeams[DAT_TileMapState::instance.moats[moatID].owner]
-            == DAT_GameState::instance.mapAndTime.playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]) {
-            this->viewportState.field_0x38 = 0;
-        } else {
-            this->viewportState.field_0x40 = 0;
-            this->viewportState.field_0x3c = 0;
-        }
-        if ((DAT_TileMapState::instance.LogicLayer[foundTile] & 8) != 0) {
-            this->viewportState.somePitchDitchID = MACRO_CALL_MEMBER(
-                OpenSHC::Map::TileMapState_Func::getPitchDitchIDForTile, DAT_TileMapState::ptr)(foundTile);
         }
     }
 

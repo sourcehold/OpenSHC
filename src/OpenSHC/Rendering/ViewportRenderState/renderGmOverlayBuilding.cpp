@@ -255,11 +255,11 @@ namespace Rendering {
                     DAT_RenderedUnitOwner::instance = 0;
                     DAT_CurrentlyRenderedSpriteID::instance = OpenSHC::IO::Graphics::GID_ANIM_IRON_MINER;
                     if (frame != 0) {
-                        short const minerPose = DAT_BuildingsState::instance.buildings[tileIndex].field_0x11a;
-                        if (minerPose == 0) {
+                        if (DAT_BuildingsState::instance.buildings[tileIndex].field_0x11a == 0) {
                             local_18 = -31;
                             local_14 = -88;
-                        } else if (minerPose == 1 || minerPose == 2) {
+                        } else if (DAT_BuildingsState::instance.buildings[tileIndex].field_0x11a == 1
+                            || DAT_BuildingsState::instance.buildings[tileIndex].field_0x11a == 2) {
                             local_14 = -157;
                             local_18 = -26;
                         }
@@ -636,7 +636,7 @@ namespace Rendering {
                     }
                     frame = DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite1;
                     if (frame != 0) {
-                        short const blend = DAT_BuildingsState::instance.buildings[tileIndex].renderBlendStrength;
+                        int const blend = DAT_BuildingsState::instance.buildings[tileIndex].renderBlendStrength;
                         if (frame < 38) {
                             if (blend != 0) {
                                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
@@ -648,7 +648,7 @@ namespace Rendering {
                                     OpenSHC::DE::SHCDE::GM_STABLE_ANIMS, frame, xUnk - 14, yUnk - 74);
                             }
                             // the second image of the pair
-                            short const blend2 = DAT_BuildingsState::instance.buildings[tileIndex].renderBlendStrength;
+                            int const blend2 = DAT_BuildingsState::instance.buildings[tileIndex].renderBlendStrength;
                             if (blend2 != 0) {
                                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                                     DAT_TextureRenderCoreObject::ptr)(
@@ -672,249 +672,153 @@ namespace Rendering {
                     }
                     break;
                 case OpenSHC::Map::Buildings::BT_GRANARY:
-                    for (slot = 0; slot <= 15; slot++) {
+                    for (slot = 0; slot < 16; slot++) {
                         if (DAT_BuildingsState::instance.buildings[tileIndex].tileRefs[slot] == param_4) {
                             break;
                         }
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite1;
                     if ((iVar9 != 0) && (slot == 0)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite1,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite3;
                     if ((iVar9 != 0) && (slot == 1)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite3,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage2;
                     if ((iVar9 != 0) && (slot == 2)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage2,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage6;
                     if ((iVar9 != 0) && (slot == 3)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage6,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite2;
                     if ((iVar9 != 0) && (slot == 4)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite2,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite4;
                     if ((iVar9 != 0) && (slot == 5)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite4,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage4;
                     if ((iVar9 != 0) && (slot == 6)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage4,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage9;
                     if ((iVar9 != 0) && (slot == 7)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage9,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage1;
                     if ((iVar9 != 0) && (slot == 8)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage1,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage3;
                     if ((iVar9 != 0) && (slot == 9)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage3,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage7;
                     if ((iVar9 != 0) && (slot == 10)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage7,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].overlayImageID;
                     if ((iVar9 != 0) && (slot == 11)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].overlayImageID,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage5;
                     if ((iVar9 != 0) && (slot == 12)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage5,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage8;
                     if ((iVar9 != 0) && (slot == 13)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage8,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].flagSlot.overlayImage;
                     if ((iVar9 != 0) && (slot == 14)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS,
                             DAT_BuildingsState::instance.buildings[tileIndex].flagSlot.overlayImage,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage10;
                     if ((iVar9 != 0) && (slot == 15)) {
+                        int const imageIndex = GMFirstPictureIndex::instance[28] + iVar9 - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_ANIM_GOODS, iVar9,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1].width
-                                    / 2)
-                                + 15,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance.imh[GMFirstPictureIndex::instance[28] + iVar9 - 1]
-                                    .height)
-                                - 5,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 5, frame);
                     }
                     break;
                 case OpenSHC::Map::Buildings::BT_ARMORY: {
@@ -980,74 +884,38 @@ namespace Rendering {
                     DAT_RenderedUnitOwner::instance = 0;
                     DAT_CurrentlyRenderedSpriteID::instance = overlayGmID;
                     if ((blendFrame != 0) && (slot == iVar9)) {
+                        int const imageIndex = blendFrame + GMFirstPictureIndex::instance[overlayGmID] - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(overlayGmID,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage1,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance
-                                        .imh[blendFrame + GMFirstPictureIndex::instance[overlayGmID] - 1]
-                                        .width
-                                    / 2)
-                                + 15 + local_8,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance
-                                    .imh[blendFrame + GMFirstPictureIndex::instance[overlayGmID] - 1]
-                                    .height)
-                                - 15 + iVar10,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15 + local_8,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 15 + iVar10, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage3;
                     if ((iVar9 != 0) && (slot == local_10)) {
+                        int const imageIndex = iVar9 + GMFirstPictureIndex::instance[overlayGmID] - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(overlayGmID,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage3,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance
-                                        .imh[iVar9 + GMFirstPictureIndex::instance[overlayGmID] - 1]
-                                        .width
-                                    / 2)
-                                + 15 + local_8,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance
-                                    .imh[iVar9 + GMFirstPictureIndex::instance[overlayGmID] - 1]
-                                    .height)
-                                - 15 + iVar10,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15 + local_8,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 15 + iVar10, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage9;
                     if ((iVar9 != 0) && (slot == local_18)) {
+                        int const imageIndex = iVar9 + GMFirstPictureIndex::instance[overlayGmID] - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(overlayGmID,
                             DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage9,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance
-                                        .imh[iVar9 + GMFirstPictureIndex::instance[overlayGmID] - 1]
-                                        .width
-                                    / 2)
-                                + 15 + local_8,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance
-                                    .imh[iVar9 + GMFirstPictureIndex::instance[overlayGmID] - 1]
-                                    .height)
-                                - 15 + iVar10,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15 + local_8,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 15 + iVar10, frame);
                     }
                     iVar9 = DAT_BuildingsState::instance.buildings[tileIndex].overlayImageID;
                     if ((iVar9 != 0) && (slot == local_14)) {
+                        int const imageIndex = iVar9 + GMFirstPictureIndex::instance[overlayGmID] - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(overlayGmID, iVar9,
-                            (xUnk
-                                - DAT_GMImageHeaders::instance
-                                        .imh[iVar9 + GMFirstPictureIndex::instance[overlayGmID] - 1]
-                                        .width
-                                    / 2)
-                                + 15 + local_8,
-                            (yUnk
-                                - DAT_GMImageHeaders::instance
-                                    .imh[iVar9 + GMFirstPictureIndex::instance[overlayGmID] - 1]
-                                    .height)
-                                - 15 + iVar10,
-                            frame);
+                            (xUnk - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2) + 15 + local_8,
+                            (yUnk - DAT_GMImageHeaders::instance.imh[imageIndex].height) - 15 + iVar10, frame);
                     }
                     if (param_4 == DAT_BuildingsState::instance.buildings[tileIndex].tileRefs[local_4]) {
                         DAT_RenderedUnitOwner::instance
