@@ -40,19 +40,18 @@ namespace AI {
         if (DAT_TribesState::instance.tribes[tribeID].counter
             == DAT_TribesState::instance.tribes[tribeID].randomNumber % 6 + 7) {
             DAT_TribesState::instance.tribes[tribeID].counter = 0;
-            byte moatWasHit = 0;
+            byte reachedWall = 0;
             int x = 0;
             int y = 0;
             int unitID = MACRO_CALL_MEMBER(
                 OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, DAT_TribesState::ptr)(tribeID, 0);
-            // the original tests only al after this call
             if (unitID != 0
-                && (byte)MACRO_CALL_MEMBER(
+                && MACRO_CALL_MEMBER(
                     OpenSHC::Map::Navigation::PathFindingState_Func::pathFindingToAttackCastleIncludingMoat,
                     DAT_PathFindingState::ptr)(DAT_TribesState::instance.tribes[tribeID].owner, targetPlayer,
-                    DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, &moatWasHit, &x,
-                    &y)) {
-                if (moatWasHit != 0) {
+                    DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, &reachedWall,
+                    &x, &y)) {
+                if (reachedWall != 0) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::relayTribeInstruction, DAT_UnitsState::ptr)(
                         tribeID, (UnitInstructionType)35,
                         DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x, 0, 0);
