@@ -36267,7 +36267,7 @@ SHC_3BB0A8C1_0x004DD100 | 96.3% | Stores after rep stosd use the zeroed eax
 
 SHC_3BB0A8C1_0x004DD300 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DD350 | 90.7% | the original loads ecx = TextManager in both arms of the hint-revealed branch, ours hoists it (shifts registers in the click arm); objectives offset is built as -0x1e - borderHeight + bottom in the original, ours folds it (4 bytes, shifts the tail)
+SHC_3BB0A8C1_0x004DD350 | 87.2% | same instructions; the objectives offset temp takes edx where the original takes ecx, the eax/ecx/edx cycle shifts one step through the hint block, and the final render builds its y in ecx (original eax), so its border-width load moves above the pushes
 
 SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 

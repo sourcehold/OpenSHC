@@ -87,8 +87,8 @@ namespace UI {
                 textOffset = 0x28;
             } else {
                 if (DAT_00ed2798::instance == UI::Enums::SDP_BRIEFING) {
-                    int const objectivesBottom = MACRO_CALL(UI::Rendering_Func::RenderMissionObjectivesUnk)();
-                    textOffset = objectivesBottom - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - 0x1e;
+                    textOffset = MACRO_CALL(UI::Rendering_Func::RenderMissionObjectivesUnk)()
+                        - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - 0x1e;
                 }
                 if (DAT_00ed2798::instance == UI::Enums::SDP_OBJECTIVES) {
                     MACRO_CALL(UI::Rendering_Func::RenderMissionObjectivesUnk)();
