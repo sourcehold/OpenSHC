@@ -204,13 +204,14 @@ namespace UI {
                     lordTeam = -1;
                 }
                 int i;
+                int player;
                 for (i = 2; i <= entry.activePlayerCount; i++) {
                     if (entry.array1[i] == lordTeam) {
                         break;
                     }
                 }
                 if (i <= entry.activePlayerCount) {
-                    for (int player = 2; player <= entry.activePlayerCount; player++) {
+                    for (player = 2; player <= entry.activePlayerCount; player++) {
                         if (entry.array1[player] == lordTeam) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
@@ -252,7 +253,7 @@ namespace UI {
                     if (j > entry.activePlayerCount) {
                         continue;
                     }
-                    for (int player = 2; player <= entry.activePlayerCount; player++) {
+                    for (player = 2; player <= entry.activePlayerCount; player++) {
                         if (entry.array1[player] == team) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
@@ -278,7 +279,7 @@ namespace UI {
                     x = x + separatorStep;
                 }
                 if (drawn < entry.activePlayerCount) {
-                    for (int player = 2; player <= entry.activePlayerCount; player++) {
+                    for (player = 2; player <= entry.activePlayerCount; player++) {
                         if (entry.array1[player] == 0) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
