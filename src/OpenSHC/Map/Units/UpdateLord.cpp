@@ -66,7 +66,6 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0056C560
     void Units::UpdateLord()
     {
-        int matchTime = DAT_GameCore::instance.mapTimeInTicks;
         int owner = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
         int building = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1;
         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
@@ -74,7 +73,7 @@ namespace Map {
         if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].isSelectable_OR_matchTime == 0
             && DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].isSelectable_OR_matchTime
-                = (short)matchTime;
+                = (short)DAT_GameCore::instance.mapTimeInTicks;
         } else {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].isSelectable_OR_matchTime = 1;
         }
@@ -87,7 +86,7 @@ namespace Map {
             = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].closestEnemyMicroDistance;
         if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
             && DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].dying == 0) {
-            DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[owner] = matchTime;
+            DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[owner] = DAT_GameCore::instance.mapTimeInTicks;
         }
         UnitStateShort state = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic;
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
