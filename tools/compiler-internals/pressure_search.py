@@ -1,6 +1,7 @@
 """Measure what source variants do to one function's register candidates.
 
 usage: pressure_search.py FILE.cpp --name FUNC [--variants V.json] [--target T] [--all]
+       pressure_search.py FILE.cpp --name FUNC --auto [--target T] [--rounds N] [--max K] [--kinds swap,hoist,...]
 
 When structure already matches and the registers still differ, the original's compiler saw a
 different set of register candidates, or ranked them differently: a value it kept in ebx we leave
@@ -21,6 +22,15 @@ T names the register each candidate should end in, as in the original:
 candidate is a named local, `G<num>` for an unnamed global field (kp3's sk=7 rows: read the
 num off the baseline table), or `#<hex>` for a constant. A split candidate counts as a hit if
 any of its pieces has that register. The variants are ranked by target hits, then structure.
+
+--auto generates the variants itself from source_variants.py's catalogue of behaviour-preserving
+rewrites (swap, hoist, cache, inline, commute, bound, widen - see that file), scores every one,
+keeps the best strict improvement and repeats from it for up to N rounds (default 5; K variants
+per round, default 200). The score is (target hits, kind, -delta, raw quick_diff ratio), so
+structure is never traded for a register. Without --target the probe is skipped and only
+structure and raw count, which is quicker. The result goes to FILE.auto.cpp beside the source,
+never into it: diff it, read every kept step (`cache?` and `widen?` steps need a check that the
+type change keeps the behaviour), and copy what you keep.
 
 Structure is structural_diff's kind/delta on a plain compile. For a file in
 cmake/compiler-flags-gl.txt the allocator trace runs inside the LTCG link (slot_probe), but kind
@@ -109,13 +119,86 @@ def table(serves, regs):
 
 
 def structure(path, name):
+    """(kind, delta, raw): structural_diff's mnemonic ratio and count delta, and quick_diff's full-line ratio."""
+    import collections
+    import difflib
+    import asm_streams
     import quick_diff
-    import structural_diff
     quick_diff.want = name
-    m = structural_diff.measure(path, name, None)
-    if m is None:
+    orig, ours = asm_streams.streams(path)
+    if ours is None:
         return None
-    return m['kind'], m['delta'], m['div']['skel']
+    mo, mu = asm_streams.mnemonics(orig), asm_streams.mnemonics(ours)
+    co, cu = collections.Counter(mo), collections.Counter(mu)
+    delta = sum(abs(co[k] - cu[k]) for k in set(co) | set(cu))
+    kind = difflib.SequenceMatcher(None, mo, mu, autojunk=False).ratio()
+    raw = difflib.SequenceMatcher(None, orig, ours, autojunk=False).ratio()
+    return kind, delta, raw
+
+
+def evaluate(src, name, text, tag, use_probe=True):
+    """(table or None, structure) for TEXT compiled in place of SRC; None if it does not compile."""
+    path = src[:-4] + '__%s.cpp' % tag
+    open(path, 'w', encoding='utf-8', newline='\n').write(text)
+    try:
+        st = structure(path, name)
+        if st is None:
+            return None
+        t = None
+        if use_probe:
+            got = probe(path, name, tag)
+            if got is None:
+                return None
+            t = table(*got)
+        return t, st
+    finally:
+        os.remove(path)
+
+
+def score(res, target):
+    t, st = res
+    return (hits(t, target) if (t is not None and target) else 0, round(st[0], 4), -st[1], round(st[2], 4))
+
+
+def auto(src, name, target, rounds, kinds, limit):
+    """Hill-climb over source_variants: keep the best strict improvement each round."""
+    import source_variants
+    text = open(src, encoding='utf-8').read()
+    use_probe = bool(target)
+    best = evaluate(src, name, text, 'auto0', use_probe)
+    if best is None:
+        sys.exit('the file itself does not compile')
+    best_s = score(best, target)
+    print('start   target %d/%d  kind %.4f  delta %d  raw %.4f' % (best_s[0], len(target), best_s[1], -best_s[2], best_s[3]))
+    applied = []
+    for r in range(rounds):
+        cands = source_variants.variants(text, name, kinds)[:limit]
+        print('round %d: %d variants' % (r + 1, len(cands)))
+        top = None
+        for i, (label, new) in enumerate(cands):
+            res = evaluate(src, name, new, 'auto%d' % (i + 1), use_probe)
+            if res is None:
+                print('  %-50s does not compile' % label[:50])
+                continue
+            s = score(res, target)
+            mark = ' +' if s > best_s else ''
+            print('  %-50s target %d  kind %.4f  delta %d  raw %.4f%s' % (label[:50], s[0], s[1], -s[2], s[3], mark))
+            if s > best_s and (top is None or s > top[0]):
+                top = (s, label, new, res)
+        if top is None:
+            print('no improving variant; stopping')
+            break
+        best_s, label, text, best = top
+        applied.append(label)
+        print('-> keep: %s' % label)
+    out = src[:-4] + '.auto.cpp'
+    open(out, 'w', encoding='utf-8', newline='\n').write(text)
+    print('\napplied: %s' % ('; '.join(applied) or 'nothing'))
+    print('final   target %d/%d  kind %.4f  delta %d  raw %.4f' % (best_s[0], len(target), best_s[1], -best_s[2], best_s[3]))
+    print('result written to %s (not compiled into the build; diff it against the source and copy what you keep)' % out)
+    if best[0] is not None:
+        for label in target:
+            print('  %-22s %s  <- want %s' % (label, fmt(best[0].get(label, [])), target[label]))
 
 
 def hits(t, target):
@@ -148,6 +231,12 @@ def main():
             target[k.strip()] = v.strip()
     show_all = '--all' in args
     os.environ.setdefault('OPENSHC_PROBE_GL', '1' if slot_probe.is_gl(src) else '0')
+    if '--auto' in args:
+        rounds = int(args[args.index('--rounds') + 1]) if '--rounds' in args else 5
+        limit = int(args[args.index('--max') + 1]) if '--max' in args else 200
+        kinds = args[args.index('--kinds') + 1].split(',') if '--kinds' in args else None
+        auto(src, name, target, rounds, kinds, limit)
+        return
 
     text = open(src, encoding='utf-8').read()
     base_t = None
@@ -178,7 +267,7 @@ def main():
         base_t = base_t or t
         results.append((v['label'], st, t))
 
-        print('=== %s   kind %s  delta %s  skel %s   target %d/%d' % (
+        print('=== %s   kind %s  delta %s  raw %s   target %d/%d' % (
             v['label'], *(('%.4f' % st[0], st[1], '%.4f' % st[2]) if st else ('?', '?', '?')),
             hits(t, target), len(target)))
         for label in t:
