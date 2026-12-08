@@ -78,11 +78,9 @@ namespace Map {
                 areaCounts[k][1] = 0;
             }
             for (int dy = 0; dy < 10; dy++) {
-                // the volatile read keeps the row from being strength-reduced across the dy loop, as in the original
-                int const row = *(int volatile*)&dy;
-                uint const tileY = row + tileY10;
                 for (int dx = 0; dx < 10; dx++) {
                     uint const tileX = dx + x;
+                    uint const tileY = dy + tileY10;
                     if (tileX > 399 || tileY > 399
                         || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * 400 + tileX] == '\0') {
                         continue;
@@ -165,25 +163,34 @@ namespace Map {
                             == Map::Buildings::BT_CAMPGROUND) {
                             this->grid[gridX][_y10].keeps = this->grid[gridX][_y10].keeps + 1;
                         } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                == Map::Buildings::BT_GATEHOUSELARGE
-                            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                == Map::Buildings::BT_GATEHOUSESMALL
-                            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                == Map::Buildings::BT_WOODGATE1
-                            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                == Map::Buildings::BT_WOODGATE2
-                            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                == Map::Buildings::BT_DRAWBRIDGE
-                            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                == Map::Buildings::BT_TOWER1
-                            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                == Map::Buildings::BT_TOWER2
-                            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                == Map::Buildings::BT_TOWER3
-                            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                == Map::Buildings::BT_TOWER4
-                            || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                == Map::Buildings::BT_TOWER5) {
+                            == Map::Buildings::BT_GATEHOUSELARGE) {
+                            this->grid[gridX][_y10].castlebuildings = this->grid[gridX][_y10].castlebuildings + 1;
+                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                            == Map::Buildings::BT_GATEHOUSESMALL) {
+                            this->grid[gridX][_y10].castlebuildings = this->grid[gridX][_y10].castlebuildings + 1;
+                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                            == Map::Buildings::BT_WOODGATE1) {
+                            this->grid[gridX][_y10].castlebuildings = this->grid[gridX][_y10].castlebuildings + 1;
+                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                            == Map::Buildings::BT_WOODGATE2) {
+                            this->grid[gridX][_y10].castlebuildings = this->grid[gridX][_y10].castlebuildings + 1;
+                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                            == Map::Buildings::BT_DRAWBRIDGE) {
+                            this->grid[gridX][_y10].castlebuildings = this->grid[gridX][_y10].castlebuildings + 1;
+                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                            == Map::Buildings::BT_TOWER1) {
+                            this->grid[gridX][_y10].castlebuildings = this->grid[gridX][_y10].castlebuildings + 1;
+                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                            == Map::Buildings::BT_TOWER2) {
+                            this->grid[gridX][_y10].castlebuildings = this->grid[gridX][_y10].castlebuildings + 1;
+                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                            == Map::Buildings::BT_TOWER3) {
+                            this->grid[gridX][_y10].castlebuildings = this->grid[gridX][_y10].castlebuildings + 1;
+                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                            == Map::Buildings::BT_TOWER4) {
+                            this->grid[gridX][_y10].castlebuildings = this->grid[gridX][_y10].castlebuildings + 1;
+                        } else if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                            == Map::Buildings::BT_TOWER5) {
                             this->grid[gridX][_y10].castlebuildings = this->grid[gridX][_y10].castlebuildings + 1;
                         }
                         if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
