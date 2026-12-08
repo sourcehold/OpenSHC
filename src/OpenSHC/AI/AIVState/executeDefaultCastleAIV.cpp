@@ -434,7 +434,8 @@ namespace AI {
                 buildingStep.buildStatus = AIVBSS_unbuilt;
             }
 
-            if (buildingStep.buildStatus != AIVBSS_disabled) {
+            AIVBuildingStepStatusByte const buildStatus = buildingStep.buildStatus;
+            if (buildStatus != AIVBSS_disabled) {
                 if (buildingStep.buildingType == Commands::M_MAPPER_HOVEL) {
                     --hovels;
                 } else if (buildingStep.buildingType == Commands::M_MAPPER_STORES) {
@@ -484,7 +485,7 @@ namespace AI {
             if (isPausing && mapper != Commands::M_MAPPER_HOVEL) {
                 continue;
             }
-            if (buildingStep.buildStatus == AIVBSS_built) {
+            if (buildStatus == AIVBSS_built) {
                 // only rebuild buildings that were destroyed
                 int const buildingID = (short)DAT_TileMapState::instance.BuildingLayer[buildingStep.location.tile.tile];
                 if (buildingID != 0
