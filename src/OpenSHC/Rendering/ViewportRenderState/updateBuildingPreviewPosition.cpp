@@ -190,11 +190,14 @@ namespace Rendering {
             }
         }
 
-        this->viewportState.field_0x4c = DAT_MapRenderDefinedData::instance.field_0x1024[quadrantY][quadrantX];
-        this->viewportState.field_0x50 = DAT_MapRenderDefinedData::instance.field_0x1424[quadrantY][quadrantX];
-        int const subTile = this->viewportState.field_0x4c + this->viewportState.field_0x50 * 8;
-        this->viewportState.field_0x58 = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[subTile][0];
-        this->viewportState.field_0x5c = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[subTile][1];
+        int subX = DAT_MapRenderDefinedData::instance.field_0x1024[quadrantY][quadrantX];
+        this->viewportState.field_0x4c = subX;
+        int subY = DAT_MapRenderDefinedData::instance.field_0x1424[quadrantY][quadrantX];
+        this->viewportState.field_0x50 = subY;
+        subX = subX * 2;
+        subY = subY * 16;
+        this->viewportState.field_0x58 = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[0][subX + subY];
+        this->viewportState.field_0x5c = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[0][subX + subY + 1];
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::setupMouseTileXY2, this)();
 
         int lastBuildingID = -1;
