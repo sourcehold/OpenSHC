@@ -36,10 +36,10 @@ namespace Map {
                 DAT_PathFindingState::instance.field_0x94 = 0;
                 if (tileUnk != start) {
                     do {
-                        uint logic = DAT_TileMapState::instance.LogicLayer[tileUnk];
-                        uint isWalkableArea = logic & 0x100;
+                        uint isWalkableArea = DAT_TileMapState::instance.LogicLayer[tileUnk];
+                        uint isClimbable = isWalkableArea & 0x40000000;
                         int best = 8;
-                        uint isClimbable = logic & 0x40000000;
+                        isWalkableArea = isWalkableArea & 0x100;
                         for (int dir = 0; dir < 8; dir++) {
                             if (param_5 == 1) {
                                 if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir]
