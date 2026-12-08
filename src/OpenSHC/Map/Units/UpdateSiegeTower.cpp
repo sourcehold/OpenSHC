@@ -238,7 +238,8 @@ namespace Map {
             // look for four engineers of the same player next to the tower
             int crewCount[9] = { 0 };
             int crew[9][4];
-            for (int i = 1; i < (int)DAT_UnitsState::instance.maxUnitCount; ++i) {
+            int i;
+            for (i = 1; i < (int)DAT_UnitsState::instance.maxUnitCount; ++i) {
                 if (DAT_UnitsState::instance.units[i].logicalState != OpenSHC::Map::Units::ULS_NORMAL
                     || DAT_UnitsState::instance.units[i].unitType != OpenSHC::Map::Units::UT_E_ENGINEER
                     || DAT_UnitsState::instance.units[i].targetingType != OpenSHC::Map::Units::UIT_MAN_SIEGE_EQUIPMENT
@@ -296,11 +297,11 @@ namespace Map {
                         = (short)crewOwner;
                 }
                 int tribe = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner, 0);
+                    DAT_UnitsState::instance.units[i].owner, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
                     tribe, DAT_CurrentUnitSlotID::instance);
             }
-            for (int i = 0; i < 4; ++i) {
+            for (i = 0; i < 4; ++i) {
                 int engineer = crew[crewOwner][i];
                 DAT_UnitsState::instance.units[engineer].animationCycleNumber = 0;
                 DAT_UnitsState::instance.units[engineer].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
