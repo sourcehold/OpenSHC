@@ -342,7 +342,8 @@ namespace UI {
                                   .xEntry;
                         int const keepDistance = keepDx * keepDx + keepDy * keepDy;
                         rangeChecked = true;
-                        // out of the power's range: cmp / jle at 0x00434E9E-0x00434EAA
+                        // out of the power's range: nested ifs, so the compiler shares the compare and the flag store,
+                        // as the original
                         if (DAT_TileMapState::instance.activeTacticalPower == 3) {
                             if (keepDistance > 12544) {
                                 outOfRange = true;
@@ -592,8 +593,8 @@ namespace UI {
                         dy = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::isBrazierNearby, DAT_EntityState::ptr)(
                             DAT_UnitsState::instance.units[attackRange].x,
                             DAT_UnitsState::instance.units[attackRange].y,
-                            (int)(DAT_UnitsState::instance.units[attackRange].buildingHeight
-                                + DAT_UnitsState::instance.units[attackRange].terrainOrClimbHeight));
+                            DAT_UnitsState::instance.units[attackRange].buildingHeight
+                                + DAT_UnitsState::instance.units[attackRange].terrainOrClimbHeight);
                         if ((dy)
                             && (dy = DAT_TileMapState::instance.pitchDitches[id].y
                                     - DAT_UnitsState::instance.units[attackRange].y,
@@ -688,7 +689,7 @@ namespace UI {
                             dy = DAT_UnitsState::instance.units[id].y - DAT_UnitsState::instance.units[targetUnitID].y;
                             int const dx
                                 = DAT_UnitsState::instance.units[id].x - DAT_UnitsState::instance.units[targetUnitID].x;
-                            // Check if unit under mouse is in range to be attacked
+                            // in range of the unit under the mouse
                             if (dx * dx + dy * dy <= attackRange) {
                                 if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getSelectedEngineerCarryingResource,
                                         DAT_UnitsState::ptr)()) {
@@ -1437,8 +1438,8 @@ namespace UI {
                                         toArea = MACRO_CALL_MEMBER(
                                             Map::Navigation::PathFindingState_Func::canNavigateFunctionReturnsArea,
                                             DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[id].owner,
-                                            (dword)targetArea, (uint)(DAT_UnitsState::instance.units[id].x),
-                                            (uint)(DAT_UnitsState::instance.units[id].y));
+                                            (dword)targetArea, DAT_UnitsState::instance.units[id].x,
+                                            DAT_UnitsState::instance.units[id].y);
                                     }
                                     attackRange = MACRO_CALL_MEMBER(
                                         Map::Units::UnitsState_Func::canAUnitClimb, DAT_UnitsState::ptr)();
