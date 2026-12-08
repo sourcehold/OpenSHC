@@ -25,7 +25,8 @@ namespace Synchrony {
         teamSizes[4] = 0;
         for (int slot = 1; slot < 9; slot++) {
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[slot] == -1
-                && DAT_GameSynchronyState::instance.currentAIArray[slot] == 0) {
+                && !(DAT_GameSynchronyState::instance.currentPlayerFullIDArray[slot] == -1
+                    && DAT_GameSynchronyState::instance.currentAIArray[slot] != 0)) {
                 this->DAT_PlayerGroupArray[slot] = -1;
             } else {
                 if (this->DAT_PlayerGroupArray[slot] < 0) {
