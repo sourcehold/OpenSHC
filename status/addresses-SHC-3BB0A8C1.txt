@@ -46895,7 +46895,7 @@ SHC_3BB0A8C1_0x005244D0 | 71.3% | Register allocation: the merged arm tail lands
 
 SHC_3BB0A8C1_0x00524890 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524930 | 64.4% | tile read without a local so tile*2 is shared; the original also shares the six argument pushes of the two non-horse path calls, which MSVC only hoists once findLinkageBasedPathOrWalkRadius takes x2/y2 as uint (70.1 with that header change); left is allocation: allAssassins in ecx and the sort index in ecx/its slot where ours uses eax and ebp
+SHC_3BB0A8C1_0x00524930 | 70.1% | tile read without a local so tile*2 is shared; one mov short of the original (kind 0.973); left is allocation: allAssassins in ecx and the sort index in ecx/its slot where ours uses eax and ebp
 
 SHC_3BB0A8C1_0x005249C0 | 0.0% | Pending
 
@@ -46961,7 +46961,7 @@ SHC_3BB0A8C1_0x005262A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00526370 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005263A0 | 52.6% | Stack slot and register assignment differ (this is kept in edi; the original spills it)
+SHC_3BB0A8C1_0x005263A0 | 53.7% | this stays in edi where the original spills it and reloads it per call; targetUnitID in a slot where the original keeps ebx; no zero register in the second unit loop (the original holds 0 in ebp, we materialise it per use); the constant 1 is loaded on more paths
 
 SHC_3BB0A8C1_0x005266F0 | 0.0% | Pending
 

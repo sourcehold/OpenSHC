@@ -61,7 +61,7 @@ namespace Map {
             int crossAreaResultTile = 0;
             int searchBudget = 500;
             int unitID;
-            UnitStateShort unitState;
+            int unitState;
             int delayIndex;
             if (x1 == 0) {
                 if (y1 == 0) {
@@ -341,8 +341,7 @@ namespace Map {
                         && DAT_UnitsState::instance.units[unitID].dying == 0
                         && DAT_UnitsState::instance.units[unitID].usingTeleport == 0
                         && DAT_UnitsState::instance.units[unitID].field_0x413 == 0
-                        && (unitState = DAT_UnitsState::instance.units[unitID].state.generic,
-                            unitState != (UnitStateShort)0xcf)
+                        && DAT_UnitsState::instance.units[unitID].state.generic != (UnitStateShort)0xcf
                         && DAT_UnitsState::instance.units[unitID].rallyRelatedFlag == 0
                         && DAT_UnitsState::instance.units[unitID].moveRelatedFlag != 1
                         && DAT_UnitsState::instance.units[unitID].moveableUnk != 0
@@ -369,10 +368,12 @@ namespace Map {
                             || DAT_UnitsState::instance.units[unitID]
                                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                                 == 1)) {
-                        if (unitState == Map::Units::States::US_MELEE_ATTACK) {
+                        if (DAT_UnitsState::instance.units[unitID].state.generic
+                            == Map::Units::States::US_MELEE_ATTACK) {
                             DAT_UnitsState::instance.units[unitID].movementCooldown
                                 = DAT_UnitsState::instance.units[unitID].movementSpeed * -4;
                         }
+                        unitState = DAT_UnitsState::instance.units[unitID].state.generic;
                         DAT_UnitsState::instance.units[unitID].state.generic
                             = Map::Units::States::US_MOVE_TO_DESTINATION;
                         DAT_UnitsState::instance.units[unitID].movementType_OR_targetUnitID = 0;
