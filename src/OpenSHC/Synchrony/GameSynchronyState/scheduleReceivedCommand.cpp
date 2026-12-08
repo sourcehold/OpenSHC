@@ -59,8 +59,9 @@ namespace Synchrony {
                 MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
                     this->DAT_CommandSize, address, (void*)this->DAT_GameCommandFixedParameterLocation);
                 Commands::GameCommand* command = &this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID];
-                this->protocolInvokerPlayerID = MACRO_CALL_MEMBER(
-                    Synchrony::GameSynchronyState_Func::translateMultiplayerIDsIntoPlayerIDs, this)(command->playerUnk);
+                this->protocolInvokerPlayerID
+                    = MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::translateMultiplayerIDsIntoPlayerIDs, this)(
+                        this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk);
                 this->DAT_GameCommandParam5 = 0;
                 this->DAT_GameCommandParam4 = 0;
                 this->DAT_GameCommandParam3 = 0;
