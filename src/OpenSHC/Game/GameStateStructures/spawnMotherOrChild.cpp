@@ -105,10 +105,10 @@ namespace Game {
                     if (DAT_BuildingsState::instance.buildings[buildingID].childSpawnCountdown <= 0
                         && DAT_BuildingsState::instance.buildings[buildingID].maxOccupants
                             != DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount) {
-                        short childEntryX = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
                         DAT_BuildingsState::instance.buildings[buildingID].childSpawnCountdown
                             = (char)((DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1 >> 10) % 3)
                             + 1;
+                        short childEntryX = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
                         if (childEntryX > 0) {
                             short childEntryY = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY;
                             if (childEntryY > 0) {

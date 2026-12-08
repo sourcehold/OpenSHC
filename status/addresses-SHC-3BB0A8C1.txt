@@ -17685,7 +17685,7 @@ SHC_3BB0A8C1_0x004580C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004580F0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00458280 | 54.6% | Register allocation differs: the original keeps spawnBudget in ebx and the player-row pointer in edx (stored, reloaded at the latches); in ours both key negative in the first round (-22, -159) while two byte-class constants with only ebx legal charge +600 on it, and in the re-split round spawnBudget's piece has spill benefit 0 (its test and decrements fold into memory) so it is spilled (frame 0x1c against 0x18) and the row pointer takes ebx; the zero then lives in edi from the player-loop head; decrement, compare, loop and declaration forms are byte-identical or worse; shift_sweep flat over 0-63
+SHC_3BB0A8C1_0x00458280 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458360 | 0.0% | Pending
 
