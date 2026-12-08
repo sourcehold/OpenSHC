@@ -63,26 +63,19 @@ namespace UI {
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004348D0
-        void InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk(int param_1, ...)
+        void InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk(int unused, ...)
         {
             int targetArea;
             int selectionArea;
-            int manningCount;
             UnitTypeShort unitType;
             BuildingTypeShort buildingType;
             BOOLEnum check;
-            uint clickedUnitID;
             uint targetUnitID;
-            uint carryingEngineerID;
-            short* manningEngineer;
             int id;
             int dy;
             int attackRange2;
             DWORD clickTime;
-            undefined4 commandType;
-            int dx2;
-            int dx;
-            dword toArea;
+            Map::Units::UnitInstructionType commandType;
             int attackRange;
             int moatCommand;
             int lordMayAct;
@@ -94,8 +87,6 @@ namespace UI {
             int cursorState;
             int combatUnitID;
             uint clickStarted;
-            undefined4 setRallying;
-            int moveFlags;
             DWORD now = timeGetTime();
             cursorState = -2;
             lordMayAct = 0;
@@ -546,7 +537,7 @@ namespace UI {
                     && DAT_MouseState::instance.leftClickStart) {
                     cursorState = 0;
                     MACRO_CALL_MEMBER(Input::MouseState_Func::setupHitBox, DAT_MouseState::ptr)(4, 4);
-                    clickedUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox,
+                    uint const clickedUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox,
                         DAT_UnitsState::ptr)(Map::Units::Selection::UHBF_OWN_SELECTABLE);
                     if (clickedUnitID) {
                         if (DAT_UnitsState::instance.units[clickedUnitID].isSelected != 0) {
@@ -702,10 +693,10 @@ namespace UI {
                             }
                             dy = (int)DAT_UnitsState::instance.units[id].y
                                 - (int)DAT_UnitsState::instance.units[targetUnitID].y;
-                            dx2 = (int)DAT_UnitsState::instance.units[id].x
+                            int const dx = (int)DAT_UnitsState::instance.units[id].x
                                 - (int)DAT_UnitsState::instance.units[targetUnitID].x;
                             // Check if unit under mouse is in range to be attacked
-                            if (dx2 * dx2 + dy * dy <= attackRange) {
+                            if (dx * dx + dy * dy <= attackRange) {
                                 if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getSelectedEngineerCarryingResource,
                                         DAT_UnitsState::ptr)()) {
                                     DAT_TileMapState::instance.pendingUnitCommand = 11;
@@ -751,7 +742,7 @@ namespace UI {
                                     cursorState = -1;
                                 }
                             } else {
-                                manningCount
+                                int const manningCount
                                     = DAT_UnitsState::instance.units[targetUnitID]
                                           .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
                                 if ((manningCount) && (DAT_UnitsState::instance.units[targetUnitID].isSelected != 0)) {
@@ -759,7 +750,7 @@ namespace UI {
                                     if (0 < manningCount) {
                                         id = (int)DAT_UnitsState::instance.units[targetUnitID]
                                                  .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
-                                        manningEngineer
+                                        short* manningEngineer
                                             = DAT_UnitsState::instance.units[targetUnitID].manningEngineerRef;
                                         do {
                                             if (DAT_UnitsState::instance.units[*manningEngineer].state.generic
@@ -1164,7 +1155,7 @@ namespace UI {
                                     }
                                     dy = (int)DAT_UnitsState::instance.units[id].y
                                         - (int)DAT_UnitsState::instance.units[targetUnitID].y;
-                                    dx = (int)DAT_UnitsState::instance.units[id].x
+                                    int const dx = (int)DAT_UnitsState::instance.units[id].x
                                         - (int)DAT_UnitsState::instance.units[targetUnitID].x;
                                     if (attackRange < dx * dx + dy * dy)
                                         break;
@@ -1449,7 +1440,8 @@ namespace UI {
                                     Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
                                 if (0 < id) {
                                     attackRange = DAT_UnitsState::instance.units[id].tile;
-                                    toArea = (dword)(short)DAT_TileMapState::instance.PathConnectionLayer[attackRange];
+                                    dword toArea
+                                        = (dword)(short)DAT_TileMapState::instance.PathConnectionLayer[attackRange];
                                     if ((DAT_TileMapState::instance.LogicLayer[attackRange] & 0x40000000U)) {
                                         toArea = MACRO_CALL_MEMBER(
                                             Map::Navigation::PathFindingState_Func::canNavigateFunctionReturnsArea,
@@ -1463,7 +1455,7 @@ namespace UI {
                                                               calculateCanPlayerUnitsNavigateToAreaFromArea,
                                             DAT_PathFindingState::ptr)(
                                             DAT_GameSynchronyState::instance.currentPlayerSlotID, (dword)targetArea,
-                                            (dword)((int)(toArea)), attackRange)) {
+                                            toArea, attackRange)) {
                                         canReach = 1;
                                     }
                                 }
@@ -1622,11 +1614,11 @@ namespace UI {
                         DAT_TileMapState::instance.cursorOverlayGmID = 172;
                         cursorState = 4;
                     } else {
-                        carryingEngineerID = (int)((DAT_DirectionAlgorithmState::instance.orientation
-                                                       - DAT_TileMapState::instance.mapOrientation)
-                                                 + 12)
+                        int const direction = (int)((DAT_DirectionAlgorithmState::instance.orientation
+                                                        - DAT_TileMapState::instance.mapOrientation)
+                                                  + 12)
                             % 8;
-                        DAT_UnitsState::instance.units[targetUnitID].field_0x6e = (short)carryingEngineerID + 1;
+                        DAT_UnitsState::instance.units[targetUnitID].field_0x6e = (short)direction + 1;
                     }
                 } else if (DAT_UnitsState::instance.unitControlsRelated != 5) {
                     if (DAT_UnitsState::instance.unitControlsRelated == 22) {
@@ -1956,7 +1948,7 @@ namespace UI {
                             MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
                         } else {
                         issueCommand:
-                            setRallying = 0;
+                            BOOLEnum setRallying = FALSE;
                             MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
                             switch (DAT_UnitsState::instance.unitControlsRelated) {
                             case 1:
@@ -2000,18 +1992,17 @@ namespace UI {
                                             Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
                                             DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
                                             Map::Units::UIT_LIGHT_PITCH,
-                                            (undefined4)((
-                                                int)(DAT_ViewportRenderState::instance.viewportState.somePitchDitchID)),
-                                            (undefined4)((int)(DAT_TileMapState::instance
-                                                    .pitchDitches[DAT_ViewportRenderState::instance.viewportState
-                                                            .somePitchDitchID]
-                                                    .uid)));
+                                            DAT_ViewportRenderState::instance.viewportState.somePitchDitchID,
+                                            DAT_TileMapState::instance
+                                                .pitchDitches[DAT_ViewportRenderState::instance.viewportState
+                                                        .somePitchDitchID]
+                                                .uid);
                                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playArcherCommandSpeech,
                                             DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
                                         break;
                                     }
                                     if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
-                                        commandType = 9;
+                                        commandType = Map::Units::UIT_ATTACK_BUILDING;
                                         // the original has this command once, for both unit controls
                                         goto buildingCommand;
                                     }
@@ -2044,9 +2035,9 @@ namespace UI {
                                             DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
                                             Map::Units::UIT_MAN_SIEGE_EQUIPMENT,
                                             DAT_TileMapState::instance.instructionTargetUnitID,
-                                            (undefined4)((int)(DAT_UnitsState::instance
-                                                    .units[DAT_TileMapState::instance.instructionTargetUnitID]
-                                                    .uid)));
+                                            DAT_UnitsState::instance
+                                                .units[DAT_TileMapState::instance.instructionTargetUnitID]
+                                                .uid);
                                         MACRO_CALL_MEMBER(
                                             Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(20);
                                     } else if (DAT_TileMapState::instance.pendingUnitCommand == 4) {
@@ -2055,9 +2046,9 @@ namespace UI {
                                             DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
                                             Map::Units::UIT_EXIT_SIEGE_EQUIPMENT,
                                             DAT_TileMapState::instance.instructionTargetUnitID,
-                                            (undefined4)((int)(DAT_UnitsState::instance
-                                                    .units[DAT_TileMapState::instance.instructionTargetUnitID]
-                                                    .uid)),
+                                            DAT_UnitsState::instance
+                                                .units[DAT_TileMapState::instance.instructionTargetUnitID]
+                                                .uid,
                                             0);
                                         MACRO_CALL_MEMBER(
                                             Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(22);
@@ -2067,14 +2058,13 @@ namespace UI {
                                                 Map::Units::UnitsState_Func::queueDisbandAndAttackCommand3Params,
                                                 DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
                                                 Map::Units::UIT_SET_LADDER,
-                                                (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState
-                                                        .mouseAtomRefFloorTile)));
+                                                DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile);
                                             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playWorkCommandSpeech,
                                                 DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
                                             break;
                                         }
                                         if (DAT_TileMapState::instance.pendingUnitCommand == 6) {
-                                            commandType = 23;
+                                            commandType = Map::Units::UIT_ATTACK_WALL;
                                             // the original has this command once, for both pending commands
                                             goto tileCommand;
                                         }
@@ -2087,11 +2077,8 @@ namespace UI {
                                                 Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
                                                 DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
                                                 Map::Units::UIT_FILL_MOAT,
-                                                (undefined4)((
-                                                    int)(DAT_ViewportRenderState::instance.viewportState.mouseX)),
-                                                (undefined4)((
-                                                    int)(DAT_ViewportRenderState::instance.viewportState.mouseY)),
-                                                1000);
+                                                DAT_ViewportRenderState::instance.viewportState.mouseX,
+                                                DAT_ViewportRenderState::instance.viewportState.mouseY, 1000);
                                             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitSelectSpeech,
                                                 DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
                                             break;
@@ -2105,11 +2092,8 @@ namespace UI {
                                                 Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
                                                 DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
                                                 Map::Units::UIT_DIG_MOAT,
-                                                (undefined4)((
-                                                    int)(DAT_ViewportRenderState::instance.viewportState.mouseX)),
-                                                (undefined4)((
-                                                    int)(DAT_ViewportRenderState::instance.viewportState.mouseY)),
-                                                1000);
+                                                DAT_ViewportRenderState::instance.viewportState.mouseX,
+                                                DAT_ViewportRenderState::instance.viewportState.mouseY, 1000);
                                             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitSelectSpeech,
                                                 DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
                                             break;
@@ -2117,7 +2101,7 @@ namespace UI {
                                         if (DAT_ModifierKeyState::instance.shift) {
                                             // rallying with the shift key
                                             if (DAT_TribesState::instance.patrolButtonPressed) {
-                                                setRallying = 1;
+                                                setRallying = TRUE;
                                                 if (DAT_TribesState::instance.rallyCount < 10) {
                                                     if (DAT_TribesState::instance.rallyCount == 1) {
                                                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::giveMoveCommand,
@@ -2154,7 +2138,7 @@ namespace UI {
                                             break;
                                         }
                                         now = timeGetTime();
-                                        moveFlags = 1;
+                                        int moveFlags = 1;
                                         if (DAT_00b98420::instance
                                                 == DAT_ViewportRenderState::instance.viewportState.mouseX
                                             && DAT_00b9841c::instance
@@ -2194,20 +2178,19 @@ namespace UI {
                             case 5:
                                 if (cursorState == 2) {
                                     if (DAT_TileMapState::instance.pendingUnitCommand == 6) {
-                                        commandType = 35;
+                                        commandType = (Map::Units::UnitInstructionType)35;
                                     tileCommand:
                                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitMoveSpeech,
                                             DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
                                         MACRO_CALL_MEMBER(
                                             Map::Units::UnitsState_Func::queueDisbandAndAttackCommand3Params,
                                             DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                            (Map::Units::UnitInstructionType)commandType,
-                                            (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState
-                                                    .mouseAtomRefFloorTile)));
+                                            commandType,
+                                            DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile);
                                         break;
                                     }
                                     if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
-                                        commandType = 36;
+                                        commandType = (Map::Units::UnitInstructionType)36;
                                     buildingCommand:
                                         {
                                             int const buildingID
@@ -2215,7 +2198,7 @@ namespace UI {
                                             MACRO_CALL_MEMBER(
                                                 Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
                                                 DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                                (Map::Units::UnitInstructionType)commandType, buildingID,
+                                                commandType, buildingID,
                                                 DAT_BuildingsState::instance.buildings[buildingID].uid);
                                             if (buildingID
                                                 && DAT_BuildingsState::instance.buildings[buildingID].buildingType
@@ -2284,8 +2267,8 @@ namespace UI {
                                     MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
                                         DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
                                         Map::Units::UIT_THROW_OIL,
-                                        (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseX)),
-                                        (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseY)));
+                                        DAT_ViewportRenderState::instance.viewportState.mouseX,
+                                        DAT_ViewportRenderState::instance.viewportState.mouseY);
                                     DAT_TileMapState::instance.cursorOverlayImageBase = 0;
                                     DAT_TileMapState::instance.cursorOverlayGmID = 107;
                                     MACRO_CALL_MEMBER(
