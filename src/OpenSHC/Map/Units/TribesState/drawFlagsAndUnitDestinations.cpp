@@ -68,6 +68,17 @@ namespace Map {
             int index = 0;
             if (0 < this->tribes[tribeID].size) {
                 do {
+                    /*
+                      Structurally closer form (commit rule: kept out because the raw score drops): the original
+                      makes this call through `this`, saved in its stack slot at entry (`mov [esp+0xc], ecx`) and
+                      reloaded before the call. Writing `MACRO_CALL_MEMBER(..., this)` gives that save and reload:
+                      kind 0.976 -> 0.980, delta 6 -> 2, but reccmp 89.7% -> 82.5%. What still differs then is
+                      allocation: the original keeps `index` in its stack slot (loaded into esi for the call,
+                      `add esi, edi`, stored back, latch `cmp [esp+0x14], eax`) and holds the constant 1 in edi
+                      for that add and the three `= 1` marker stores (`mov word ptr [..], di`), re-materialising
+                      it after the speed-cursor calls. Ours colours the `index` piece edi and leaves the constant
+                      1 an immediate (benefit -1 in Spillcosts round 1, never served).
+                     */
                     unitID = MACRO_CALL_MEMBER(
                         Map::Units::TribesState_Func::getSpecificUnitFromTribe, DAT_TribesState::ptr)(tribeID, index);
                     index++;
