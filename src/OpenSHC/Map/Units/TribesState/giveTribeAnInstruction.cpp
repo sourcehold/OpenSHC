@@ -2106,6 +2106,7 @@ namespace Map {
                 }
                 break;
             case Map::Units::UIT_DISBAND:
+                int _disbandPrice;
                 /*
                   disband?
                  */
@@ -2158,12 +2159,12 @@ namespace Map {
                                     MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getPriceForDisbandedUnitType,
                                         DAT_BuildingsState::ptr)(
                                         (Map::Units::UnitType)(DAT_UnitsState::instance.units[_unitID_0x1e].unitType),
-                                        &tribeID);
+                                        &_disbandPrice);
                                     piVar18 = DAT_GameState::instance
                                                   .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                                   .startResources
                                         + 0xf;
-                                    *piVar18 = *piVar18 + tribeID;
+                                    *piVar18 = *piVar18 + _disbandPrice;
                                 }
                             }
                         }

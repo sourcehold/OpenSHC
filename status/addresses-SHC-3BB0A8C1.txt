@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 61.4% | per-arm int locals for the tile-y and selection-target reads, _freeTileY and sVar8 widened (60.8 -> 61.4); left is register allocation and cold-block placement (UIT_MAN_SIEGE_EQUIPMENT emitted after our epilogue, inline in the original); caching the tribe base (Tribe& or a shifted pointer) costs about 5 points, see the notes in the source
+SHC_3BB0A8C1_0x00527C80 | 57.3% | DISBAND price now a local, so tribeID stays a register and the tribe base is cached as in the original (structural delta 219 -> 81); left: frame 0x24 vs 0x1c, SHOOT_TARGET tail merged into UNIT_ATTACK_UNIT, register allocation
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
