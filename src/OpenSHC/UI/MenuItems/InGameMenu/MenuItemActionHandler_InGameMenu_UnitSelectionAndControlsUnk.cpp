@@ -561,10 +561,12 @@ namespace UI {
                                 clickedUnitID);
                             MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
                         }
+                        // a shift-click on a unit only (de)selects it: the original goes straight to the cursor switch
                         goto setMouseCursorState;
                     }
                 }
                 DAT_TileMapState::instance.field_0x5549b8 = 1;
+                // unit control 4 skips the attack checks: the original has the move-to-tile block once, after them
                 if (DAT_UnitsState::instance.unitControlsRelated == 4)
                     goto moveToTile;
                 if (DAT_UnitsState::instance.unitControlsRelated == 1) {
@@ -618,6 +620,7 @@ namespace UI {
                             DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                             cursorState = 2;
                             DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                            // in range of a pitch ditch: the original leaves the attack checks here
                             goto checkLordCursor;
                         }
                     }
@@ -797,6 +800,7 @@ namespace UI {
                                     break;
                                 default:
                                     buildingTarget = true;
+                                    // any other building: the original enters the hit-box loop at its building test
                                     goto buildingUnderMouse;
                                 }
                             }
@@ -818,6 +822,7 @@ namespace UI {
                                             DAT_UnitsState::ptr)(targetUnitID))) {
                                     if ((!DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID)
                                         || (buildingTarget)) {
+                                        // the original has these two tests once, shared with the end of the loop
                                     hitBoxLoopDone:
                                         if (cursorState == -2)
                                             goto wallTarget;
@@ -872,6 +877,7 @@ namespace UI {
                                                         DAT_PathFindingState::ptr)(
                                                         DAT_ViewportRenderState::instance.viewportState.cursorTile,
                                                         DAT_UnitsState::instance.units[combatUnitID].tile);
+                                                    // a gate or tower the units can reach: the original moves there
                                                     if (check)
                                                         goto moveToTile;
                                                 }
@@ -935,6 +941,8 @@ namespace UI {
                                                     }
                                                     break;
                                                 default:
+                                                    // the original's jump table sends the gate and tower cases above
+                                                    // here after their test
                                                 buildingRangeDefault:
                                                     if (DAT_GameSynchronyState::instance.currentGameMode
                                                             == Game::GM_SOLITARY
@@ -1055,6 +1063,8 @@ namespace UI {
                                                 id = (int)(short)DAT_BuildingsState::instance.buildings[id].x
                                                     - (int)DAT_UnitsState::instance.units[combatUnitID].x;
                                                 if (attackRange < id * id + dy * dy) {
+                                                    // attack-ground out of range of the building: the original has the
+                                                    // ground range check once, below
                                                     if (attackGround)
                                                         goto groundAttackRange;
                                                 } else {
@@ -1092,6 +1102,7 @@ namespace UI {
                                         DAT_UnitsState::instance.units[targetUnitID].field_0x6c = 2;
                                         DAT_TileMapState::instance.instructionTargetUnitID = targetUnitID;
                                         cursorState = -1;
+                                        // a break would run the moat test after the loop, which the original skips here
                                         goto checkLordCursor;
                                     }
                                     attackRange = MACRO_CALL_MEMBER(
@@ -1178,6 +1189,7 @@ namespace UI {
                                     goto hitBoxLoopDone;
                             } while (cursorState == -2);
                             if (cursorState == -1 && moatCommand) {
+                                // also entered from the loop when it ends with the cursor unset, as in the original
                             wallTarget:
                                 if (DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile
                                     && (DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance
@@ -1248,6 +1260,8 @@ namespace UI {
                                                             goto wallRangeDefault;
                                                         break;
                                                     default:
+                                                        // the original's jump table sends the gate and tower cases
+                                                        // above here after their test
                                                     wallRangeDefault:
                                                         if (DAT_GameSynchronyState::instance.currentGameMode
                                                                 == Game::GM_SOLITARY
@@ -1346,8 +1360,11 @@ namespace UI {
                                                                        .viewportState.mouseAtomRefFloorTile]
                                                            & 7)
                                                             + 1
-                                                        != DAT_GameSynchronyState::instance.currentPlayerSlotID)
+                                                        != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                                                    // the original has the wall range check once, in the attack-ground
+                                                    // branch below
                                                     goto wallAttackRange;
+                                                }
                                             }
                                         } else {
                                             targetUnitID
@@ -1385,6 +1402,7 @@ namespace UI {
                             }
                         }
                     }
+                    // the attack checks above end here when they set no cursor
                 moveToTile:
                     if (cursorState == -2 && !DAT_MouseState::instance.selectionBoxMode) {
                         MACRO_CALL_MEMBER(Input::MouseState_Func::setupHitBox, DAT_MouseState::ptr)(4, 4);
@@ -1542,6 +1560,7 @@ namespace UI {
                                     (uint)(DAT_ViewportRenderState::instance.viewportState.mouseX),
                                     (uint)(DAT_ViewportRenderState::instance.viewportState.mouseY))) {
                                 cursorState = 2;
+                                // a bridge path: the original skips the lord check
                                 goto handleMouseButtons;
                             } else {
                                 DAT_TileMapState::instance.pendingUnitCommand = -10;
@@ -1650,9 +1669,11 @@ namespace UI {
                             - DAT_UnitsState::instance.units[id].x;
                         id = DAT_ViewportRenderState::instance.viewportState.mouseY
                             - DAT_UnitsState::instance.units[id].y;
+                        // out of range: the no-entry cursor stays
                         if (attackRange < id * id + dy * dy)
                             goto checkLordCursor;
                     }
+                    // the original has this block once; attack-ground in range jumps here
                 groundAttackCursor:
                     DAT_TileMapState::instance.pendingUnitCommand = 0;
                     DAT_TileMapState::instance.cursorOverlayGmID = 107;
@@ -1677,6 +1698,7 @@ namespace UI {
                                     && (!(DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance
                                                   .viewportState.mouseAtomRefFloorTile]
                                         & 2)))) {
+                            // the original has this block once; the unit attack checks above jump here for a wall
                         wallAttackRange:
                             unitType = DAT_UnitsState::instance.units[combatUnitID].unitType;
                             switch (unitType) {
@@ -1690,6 +1712,7 @@ namespace UI {
                                     goto groundWallRangeDefault;
                                 break;
                             default:
+                                // the original's jump table sends the gate and tower cases above here after their test
                             groundWallRangeDefault:
                                 if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY
                                     || !DAT_GameState::instance.mapAndTime.skirmishStrongWalls
@@ -1759,8 +1782,10 @@ namespace UI {
                                 DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                 cursorState = 2;
                                 DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                // in range: the original leaves the checks here, whichever branch jumped in
                                 goto checkLordCursor;
                             }
+                            // out of range, entered from the unit attack checks: back to the move-to-tile block
                             if (!attackGround)
                                 goto moveToTile;
                         }
@@ -1778,8 +1803,10 @@ namespace UI {
                                         || (attackRange = MACRO_CALL_MEMBER(
                                                 Map::Units::UnitsState_Func::selectionHasMixedAssaultAndInfantry,
                                                 DAT_UnitsState::ptr)(),
-                                            attackRange == 0)))
+                                            attackRange == 0))) {
+                                // not attackable: the original has the ground range check once, below
                                 goto groundAttackRange;
+                            }
                         }
                         if (DAT_BuildingsState::instance.buildings[id].buildingType != Map::Buildings::BT_KILLINGPIT
                             && (attackRange = MACRO_CALL_MEMBER(
@@ -1788,8 +1815,10 @@ namespace UI {
                                     && (check
                                         = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsEngineersOnly,
                                             DAT_UnitsState::ptr)(),
-                                        !check)))
+                                        !check))) {
+                            // the original has the building range check once, in the unit attack checks above
                             goto buildingAttackRange;
+                        }
                     }
                 groundAttackRange:
                     switch (DAT_UnitsState::instance.units[combatUnitID].unitType) {
@@ -1832,6 +1861,7 @@ namespace UI {
                     DAT_TileMapState::instance.DAT_SelectionIconType = 17;
                     cursorState = 4;
                 }
+                // every cursor check ends here; the exits from inside loops and switches above jump
             checkLordCursor:
                 targetUnitID = MACRO_CALL_MEMBER(
                     Map::Units::UnitsState_Func::getSelectedLordIDIfOwnedByCurrentPlayer, DAT_UnitsState::ptr)();
@@ -1941,6 +1971,7 @@ namespace UI {
                                     if (DAT_TileMapState::instance.pendingUnitCommand == 11) {
                                         DAT_UnitsState::instance.unitControlsRelated
                                             = DAT_UnitsState::instance.pendingUnitControlMode;
+                                        // the original has this command once, for both unit controls
                                         goto engineerTileCommand;
                                     }
                                     if (DAT_TileMapState::instance.pendingUnitCommand == 10) {
@@ -1981,6 +2012,7 @@ namespace UI {
                                     }
                                     if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
                                         commandType = 9;
+                                        // the original has this command once, for both unit controls
                                         goto buildingCommand;
                                     }
                                     if (DAT_TileMapState::instance.pendingUnitCommand == 2) {
@@ -2043,6 +2075,7 @@ namespace UI {
                                         }
                                         if (DAT_TileMapState::instance.pendingUnitCommand == 6) {
                                             commandType = 23;
+                                            // the original has this command once, for both pending commands
                                             goto tileCommand;
                                         }
                                         if ((DAT_ViewportRenderState::instance.viewportState.field_0x38)
