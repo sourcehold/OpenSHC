@@ -1844,7 +1844,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     && (DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage != 6)) {
                     MACRO_CALL_MEMBER(AI::AICState_Func::setTriggerForAITauntResponse, DAT_AICState::ptr)();
                 }
-            } else if (((wParam < VK_F2)
+            } else if (((wParam <= VK_F1)
                            && (((DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk
                                     && (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_JUST_BUILD))
                                && (_fkeyIngameMenuCheck
@@ -1862,10 +1862,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
               F11 or F12
              */
             wParam = VK_SPACE;
-            break;
-        default:
-            LVar1 = DefWindowProcA(_hwnd, message, wParam, lParam);
-            return LVar1;
         }
         break;
     case WM_SYSKEYUP:
