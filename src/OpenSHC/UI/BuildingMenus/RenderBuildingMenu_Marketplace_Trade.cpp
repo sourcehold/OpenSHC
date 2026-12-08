@@ -25,8 +25,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0043D280
     void BuildingMenus::RenderBuildingMenu_Marketplace_Trade()
     {
-        // the selected good is read into the icon and read again for the position: with one local for both the
-        // compiler tests the pitch case on the first copy instead of on the icon
+        // the selected good is read again for the position, as in the original, not shared with the icon
         ResourceType icon = (ResourceType)DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .marketSelectedResourceType;
