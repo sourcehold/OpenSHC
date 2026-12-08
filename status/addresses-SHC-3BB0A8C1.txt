@@ -46361,7 +46361,7 @@ SHC_3BB0A8C1_0x0051FA70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051FB80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051FB90 | 96.7% | const 1 range start (esi)
+SHC_3BB0A8C1_0x0051FB90 | 96.7% | const 1 range start (esi); kind-1.000 form in comment is an esi/edi swap at 81.1%
 
 SHC_3BB0A8C1_0x0051FE80 | 100.0% | Reimplemented
 
