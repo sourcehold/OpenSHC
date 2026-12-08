@@ -228,7 +228,7 @@ namespace Map {
             &TileMapState::getBuildingSizeForCommandBuildingType)
         getBuildingSizeForCommandBuildingType;
 
-        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int, BuildingType, int, int, int), false,
+        MACRO_FUNCTION_RESOLVER(void (TileMapState::*)(int, int, int, BuildingTypeShort, int, int, int), false,
             Address::SHC_3BB0A8C1_0x004FA760, &TileMapState::demolishBuildingsInKeepsConstructionFootprint)
         demolishBuildingsInKeepsConstructionFootprint;
 

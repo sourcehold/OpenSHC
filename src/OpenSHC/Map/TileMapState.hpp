@@ -368,7 +368,7 @@ namespace Map {
         int getBuildingSizeForCommandBuildingType(MappersEnum commandBuildingType);
 
         void demolishBuildingsInKeepsConstructionFootprint(
-            int playerID, int x, int y, BuildingType buildingType, int size, int orientation, int height);
+            int playerID, int x, int y, BuildingTypeShort buildingType, int size, int orientation, int height);
 
         void markBuildingFootprintFlag(int param_1, int param_2, int param_3);
 

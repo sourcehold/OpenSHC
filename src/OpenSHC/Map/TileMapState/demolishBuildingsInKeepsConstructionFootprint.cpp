@@ -15,7 +15,7 @@ namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA760
     void TileMapState::demolishBuildingsInKeepsConstructionFootprint(
-        int playerID, int x, int y, BuildingType buildingType, int size, int orientation, int height)
+        int playerID, int x, int y, BuildingTypeShort buildingType, int size, int orientation, int height)
     {
         int index = 0;
         int const keepX = x;
