@@ -39,9 +39,7 @@ namespace UI {
             this->drawingReady_0x0
                 = MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::initializeDirectDraw, this)();
             // If DirectDraw can't start in the chosen resolution, retry once in 800x600, else ask to close.
-            // A do-while behind the test, not a while loop: both compile to the same instructions, but only this
-            // form ranks the constant 1 ahead of pendingBltMode for edi (c2 InsertInList: the two tie on the
-            // colouring key in the while form, and the tie goes to the named local).
+            // a do-while behind the test, not a while loop: only this form gives the original's register choice
             if (this->drawingReady_0x0 == FALSE) {
                 do {
                     if (this->currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
