@@ -47,8 +47,7 @@ namespace Synchrony {
         int length = 0;
         int word = 0;
         while (!done) {
-            // Set when an option and its value are complete. The flag itself compiles away, but the option handling
-            // has to sit behind it, after the character branches: that is what gives the original's block order.
+            // set when an option and its value are complete; the handling behind it gives the original's block order
             bool pairComplete = false;
             char const character = arguments[index];
             if (character == '"') {
