@@ -1,7 +1,6 @@
-#include "../../Synchrony.func.hpp"
+#include "../GameSynchronyState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
-#include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/AI/AIV/AIVSpec.hpp"
 #include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Map/ClimbData.hpp"
@@ -33,16 +32,15 @@ namespace Synchrony {
             return;
         }
         if (this->DAT_HashCountdown) {
-            this->DAT_HashCountdown = this->DAT_HashCountdown + -1;
+            this->DAT_HashCountdown = this->DAT_HashCountdown - 1;
             return;
         }
         this->HASH_HashTotal[this->currentPlayerSlotID] = 0;
         this->DAT_PlayerMatchTimes[this->currentPlayerSlotID] = DAT_GameCore::instance.mapTimeInTicks;
-        // One hash variable for the whole function: with a variable per call MSVC sums the hashes of an
-        // iteration at its end instead of adding each one right after its call, as the original does.
+        // one hash variable for the whole function keeps each sum right after its call
         uint hash;
         int subTotal = 0;
-        for (int unit = 0; unit < 2500; unit = unit + 1) {
+        for (int unit = 0; unit < countof(DAT_UnitsState::instance.units); unit = unit + 1) {
             // two fields are left out of the hash
             int const saved41c = DAT_UnitsState::instance.units[unit].field_0x41c;
             int const saved420 = DAT_UnitsState::instance.units[unit].field_0x420;
@@ -61,7 +59,7 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[0] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         subTotal = 0;
-        for (int building = 0; building < 2000; building = building + 1) {
+        for (int building = 0; building < countof(DAT_BuildingsState::instance.buildings); building = building + 1) {
             int const wheatFieldIndexToGrow = DAT_BuildingsState::instance.buildings[building].wheatFieldIndexToGrow;
             DAT_BuildingsState::instance.buildings[building].wheatFieldIndexToGrow = 0;
             hash = MACRO_CALL_MEMBER(
@@ -80,7 +78,7 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[1] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         subTotal = 0;
-        for (int tree = 0; tree < 2000; tree = tree + 1) {
+        for (int tree = 0; tree < countof(DAT_LandscapeState::instance.trees); tree = tree + 1) {
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
                 DAT_DirectionAlgorithmState::ptr)(88, (int*)&DAT_LandscapeState::instance.trees[tree].state);
             subTotal = subTotal + hash;
@@ -89,7 +87,7 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[2] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         subTotal = 0;
-        for (int tribe = 0; tribe < 1250; tribe = tribe + 1) {
+        for (int tribe = 0; tribe < countof(DAT_TribesState::instance.tribes); tribe = tribe + 1) {
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
                 DAT_DirectionAlgorithmState::ptr)(816, &DAT_TribesState::instance.tribes[tribe].owner);
             subTotal = subTotal + hash;
@@ -145,8 +143,7 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[5] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         subTotal = 0;
-        // Every tile layer is hashed in blocks of 0x9d0 bytes: 128 blocks for the int layer, 64 for the 16-bit
-        // layers and 32 for the byte layers.
+        // every tile layer is hashed in blocks of 0x9d0 bytes
         for (int row = 0; row < 128; row = row + 1) {
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
                 DAT_DirectionAlgorithmState::ptr)(2512, DAT_TileMapState::instance.LogicLayer + row * 0x274);
@@ -275,10 +272,7 @@ namespace Synchrony {
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         subTotal = 0;
         for (int entity = 25; entity < 3000; entity = entity + 1) {
-            // The display state of an entity is left out of the hash. The 16-bit fields in front of overlayGmID are
-            // kept in an int because the original sign-extends them (movsx); the others are loaded with movzx.
-            // The order of the saves and of the restores is the original's: it decides which of eax/ecx/edx
-            // carries each value and which stack slot it gets.
+            // the display state is left out of the hash; save and restore order and widths are the original's
             int const screenDirection = DAT_EntityState::instance.entityArray[entity].screenDirection;
             int const x1 = DAT_EntityState::instance.entityArray[entity].x1;
             int const y1 = DAT_EntityState::instance.entityArray[entity].y1;
@@ -329,8 +323,8 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[7] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         subTotal = 0;
-        // the moats are hashed in blocks of 100: a signed index, and an unsigned division for the block number
-        for (int moat = 0; moat < (int)countof(DAT_TileMapState::instance.moats); moat += 100) {
+        // the moats are hashed in blocks of 100 (the block number is an unsigned division in the original)
+        for (int moat = 0; moat < countof(DAT_TileMapState::instance.moats); moat += 100) {
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
                 DAT_DirectionAlgorithmState::ptr)(1600, (int*)&DAT_TileMapState::instance.moats[moat]);
             subTotal = subTotal + hash;
@@ -339,7 +333,7 @@ namespace Synchrony {
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[8] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         subTotal = 0;
-        for (int climb = 0; climb < 200; climb = climb + 1) {
+        for (int climb = 0; climb < countof(DAT_PathFindingState::instance.climbData); climb = climb + 1) {
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
                 516, (int*)&DAT_PathFindingState::instance.climbData[climb].canBeUsed);
@@ -350,8 +344,7 @@ namespace Synchrony {
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         subTotal = 0;
         // the pitch ditches are hashed in blocks of 100
-        for (int pitchDitch = 0; pitchDitch < (int)countof(DAT_TileMapState::instance.pitchDitches);
-            pitchDitch += 100) {
+        for (int pitchDitch = 0; pitchDitch < countof(DAT_TileMapState::instance.pitchDitches); pitchDitch += 100) {
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
                 2000, (int*)&DAT_TileMapState::instance.pitchDitches[pitchDitch].tile);
