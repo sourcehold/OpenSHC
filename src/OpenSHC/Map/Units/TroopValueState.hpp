@@ -66,7 +66,7 @@ namespace Map {
                 SomeTribeBehaviorType tribeBehaviorType, SomeTribeBehaviorType tribeBehaviorType2, int off1, int off2);
 
             void assignBehaviorTypeToNearbyTribes(
-                SomeTribeBehaviorType param_1, undefined4 param_2, short param_3, short param_4);
+                SomeTribeBehaviorType tribeBehaviorType, undefined4 param_2, int upperLimitBase, int upperLimitStep);
 
             void assignBehaviorTypeAndLinkSupportTribe(
                 int param_1, int param_2, SomeTribeBehaviorType param_3, undefined4 param_4, undefined4 param_5);

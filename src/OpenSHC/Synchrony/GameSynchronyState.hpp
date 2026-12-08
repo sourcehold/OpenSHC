@@ -331,8 +331,8 @@ namespace Synchrony {
         int mapTimeInTicksSinglePlayer; // 0x00109E9C length: 4
         undefined4 localPlayerMapTime; // 0x00109EA0 length: 4
         undefined4 playerMapTimeSpread; // 0x00109EA4 length: 4
-        undefined4 ticksAheadOfSlowestPlayer; // 0x00109EA8 length: 4
-        undefined4 ticksBehindFastestPlayer; // 0x00109EAC length: 4
+        int ticksAheadOfSlowestPlayer; // 0x00109EA8 length: 4
+        int ticksBehindFastestPlayer; // 0x00109EAC length: 4
         undefined4 field_0x109eb0; // 0x00109EB0 length: 4
         undefined4 field_0x109eb4; // 0x00109EB4 length: 4
         undefined4 field_0x109eb8; // 0x00109EB8 length: 4
