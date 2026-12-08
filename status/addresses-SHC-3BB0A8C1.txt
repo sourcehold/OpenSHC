@@ -46891,7 +46891,7 @@ SHC_3BB0A8C1_0x005242B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524340 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005244D0 | 71.3% | Register allocation: the merged arm tail lands after 0x3f7, not after 0x3f2 (round-4 search: 71 variants, best quick_diff 0.8400)
+SHC_3BB0A8C1_0x005244D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524890 | 100.0% | Reimplemented
 

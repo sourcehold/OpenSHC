@@ -27,20 +27,6 @@ namespace Map {
         using Map::Units::States::UnitState;
         using WindowsHelper::Enums::BOOLEnum;
 
-        /*
-          Every target arm loads tile, y and x itself. The compiler merges the identical
-          arm tails into one copy, which is the shape the original shows. The repeated
-          loads are what give x, y and tile their registers (ebx, ebp, esi) ahead of
-          unitID, which the original keeps on the stack. With one shared `found` flag
-          and the loads written once, unitID took ebx and the function measured 44.6%.
-          Two differences remain. The merged copy lands after the last arm (0x3f7),
-          where the original keeps the one after the 0x3f2 call. x and y have
-          swapped registers. No declaration order of x, y and tile changes that.
-          Loading tile, x, y instead fixes the swap (71.3%) but costs normalized
-          match (66.2% -> 63.9%), so the order stays. Putting the shared code
-          inside the 0x3f2 arm, with the other arms jumping to it, still leaves
-          the last copy.
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x005244D0
         BOOLEnum TribesState::assignAttackTargetsForTribe(int tribeID, SomeTribeBehaviorType targetType)
         {
@@ -108,10 +94,6 @@ namespace Map {
                             DAT_TroopValueState::ptr)(unitID)) {
                         continue;
                     }
-                    x = DAT_TroopValueState::instance.x;
-                    y = DAT_TroopValueState::instance.y;
-                    tile = DAT_TroopValueState::instance.tile;
-                    DAT_UnitsState::instance.units[unitID].state.generic = (UnitState)0x67;
                 } else if (targetType == Map::Units::STBT_0x3f3) {
                     if (!MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::findNearestAvailableScalePoint,
                             DAT_TroopValueState::ptr)(unitID)) {
@@ -179,7 +161,12 @@ namespace Map {
                 } else {
                     continue;
                 }
-                if (targetType != Map::Units::STBT_0x3f4) {
+                if (targetType == Map::Units::STBT_0x3f4) {
+                    x = DAT_TroopValueState::instance.x;
+                    y = DAT_TroopValueState::instance.y;
+                    tile = DAT_TroopValueState::instance.tile;
+                    DAT_UnitsState::instance.units[unitID].state.generic = (UnitState)0x67;
+                } else {
                     DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
                     if (targetType == Map::Units::STBT_0x414) {
                         uint const freeTile = MACRO_CALL_MEMBER(
