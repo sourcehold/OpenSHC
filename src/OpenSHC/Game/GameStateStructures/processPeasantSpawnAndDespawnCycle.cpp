@@ -48,24 +48,23 @@ namespace Game {
                 && DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY) {
                 continue;
             }
+            int clockIncrement;
             if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY) {
-                this->playerDataArray[playerID].vclockIncrement
+                clockIncrement
                     = DAT_TroopDefinedData::instance
                           .PeasantSpawnClockIncrementSkirmish[this->playerDataArray[playerID].popularity / 500];
             } else {
                 int popularityIndex = this->playerDataArray[playerID].popularity / 500;
                 if (this->playerDataArray[playerID].currentPopulation > 100) {
-                    this->playerDataArray[playerID].vclockIncrement
-                        = DAT_TroopDefinedData::instance
-                              .PeasantSpawnClockIncrementSolitaryPopMoreThan100[popularityIndex];
+                    clockIncrement = DAT_TroopDefinedData::instance
+                                         .PeasantSpawnClockIncrementSolitaryPopMoreThan100[popularityIndex];
                 } else {
-                    this->playerDataArray[playerID].vclockIncrement
-                        = DAT_TroopDefinedData::instance
-                              .PeasantSpawnClockIncrementSolitaryPopLessThan101[popularityIndex];
+                    clockIncrement = DAT_TroopDefinedData::instance
+                                         .PeasantSpawnClockIncrementSolitaryPopLessThan101[popularityIndex];
                 }
             }
-            this->playerDataArray[playerID].vclock
-                = this->playerDataArray[playerID].vclockIncrement + this->playerDataArray[playerID].vclock;
+            this->playerDataArray[playerID].vclockIncrement = clockIncrement;
+            this->playerDataArray[playerID].vclock = clockIncrement + this->playerDataArray[playerID].vclock;
             if (this->playerDataArray[playerID].vclock >= 4000) {
                 this->playerDataArray[playerID].vclock = 4000;
             } else if (this->playerDataArray[playerID].vclock < 0) {
