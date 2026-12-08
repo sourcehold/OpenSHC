@@ -25935,7 +25935,7 @@ SHC_3BB0A8C1_0x004AFDA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AFE10 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B0390 | 85.1% | the original updates posX right after the text render, before the currentPlayerFullIDArray test, with halfWidth still computed before the render; ours updates it after the test (written right after the render, halfWidth is sunk past the render call). Arm 1 pushes 0 as immediates where the original pushes ebx; blendStrength in esi instead of edi
+SHC_3BB0A8C1_0x004B0390 | 92.2% | the original zeroes blendStrength (push edi; xor edi, edi) after the modal-dialog return, ours at entry (declared there, its benefit drops below posX and it gets edi as in the original; declared late it is served first and takes esi); the original updates posX right after the text render, before the currentPlayerFullIDArray test, ours after it (written right after the render, halfWidth is sunk past the render call)
 
 SHC_3BB0A8C1_0x004B07C0 | 100.0% | Reimplemented
 

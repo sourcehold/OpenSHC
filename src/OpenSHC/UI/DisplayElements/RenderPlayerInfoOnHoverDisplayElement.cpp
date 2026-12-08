@@ -47,6 +47,7 @@ namespace UI {
     void DisplayElements::RenderPlayerInfoOnHoverDisplayElement(int posX, int posY, DWORD elementState)
     {
         int aiIndex = 0;
+        uint blendStrength = 0;
         if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
             if (DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILD_MENU)
                 return;
@@ -101,7 +102,6 @@ namespace UI {
             DAT_00df5530::instance = 0;
             return;
         }
-        uint blendStrength = 0;
         if (hoveredOwner != 0) {
             DAT_00df5530::instance = hoveredOwner;
             INT_00df552c::instance = timeGetTime();
