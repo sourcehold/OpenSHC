@@ -49251,7 +49251,7 @@ SHC_3BB0A8C1_0x0052C810 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052C870 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052CAB0 | 96.7% | areaID/always2or3or5 eax/edx swap at the flood-fill start, ebx/ecx reload order after it, tileY lea scheduled late (grid offset in eax, not ecx)
+SHC_3BB0A8C1_0x0052CAB0 | 97.9% | y/start-cell pointer reload order at the flood-fill exit, tileY lea scheduled after the field_0x3c store
 
 SHC_3BB0A8C1_0x0052CBB0 | 0.0% | Pending
 
