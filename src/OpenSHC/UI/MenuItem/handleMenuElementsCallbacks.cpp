@@ -131,7 +131,7 @@ namespace UI {
                 if ((int)(now - this->secondItemTypeData.buttonState.someTimestamp_1_0x0) < 0x28) {
                     return 0;
                 }
-                this->secondItemTypeData.buttonState.countTo100 = this->secondItemTypeData.buttonState.countTo100 + 1;
+                this->secondItemTypeData.buttonState.countTo100++;
                 this->secondItemTypeData.buttonState.someTimestamp_1_0x0
                     = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
                 if (this->secondItemTypeData.buttonState.countTo100 >= 100) {
@@ -189,21 +189,21 @@ namespace UI {
             return DAT_StopHandlingMenuItems::instance;
         }
         if (this->menuPointer->one) {
-            int* const min = &this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
-            int* const max = &this->secondItemTypeData.buttonState.clickTimestamp_0x4;
-            int* const value = &this->secondItemTypeData.buttonState.countTo100;
-            (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 1, min, max, value);
-            int const lowest = *min;
+            (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 1,
+                &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
+                &this->secondItemTypeData.buttonState.clickTimestamp_0x4,
+                &this->secondItemTypeData.buttonState.countTo100);
+            int const lowest = this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
             this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc = -1000;
-            if (*max < lowest) {
-                *max = lowest;
+            if (this->secondItemTypeData.buttonState.clickTimestamp_0x4 < lowest) {
+                this->secondItemTypeData.buttonState.clickTimestamp_0x4 = lowest;
             }
-            if (*value < lowest) {
-                *value = lowest;
+            if (this->secondItemTypeData.buttonState.countTo100 < lowest) {
+                this->secondItemTypeData.buttonState.countTo100 = lowest;
             }
-            int const highest = *max;
-            if (*value > highest) {
-                *value = highest;
+            int const highest = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
+            if (this->secondItemTypeData.buttonState.countTo100 > highest) {
+                this->secondItemTypeData.buttonState.countTo100 = highest;
             }
             return 0;
         }
@@ -214,40 +214,45 @@ namespace UI {
         if (this->secondItemTypeData.buttonState.countTo100 > this->secondItemTypeData.buttonState.clickTimestamp_0x4) {
             this->secondItemTypeData.buttonState.countTo100 = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
         }
-        int* const min = &this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
-        int* const max = &this->secondItemTypeData.buttonState.clickTimestamp_0x4;
-        int* const value = &this->secondItemTypeData.buttonState.countTo100;
-        (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 4, min, max, value);
+        (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 4,
+            &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
+            &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &this->secondItemTypeData.buttonState.countTo100);
         if (DAT_MouseState::instance.scrollEventData == 7) {
-            (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 6, min, max, value);
+            (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 6,
+                &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
+                &this->secondItemTypeData.buttonState.clickTimestamp_0x4,
+                &this->secondItemTypeData.buttonState.countTo100);
         } else if (DAT_MouseState::instance.scrollEventData == 8) {
-            (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 5, min, max, value);
+            (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 5,
+                &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
+                &this->secondItemTypeData.buttonState.clickTimestamp_0x4,
+                &this->secondItemTypeData.buttonState.countTo100);
         }
-        int const lowest = *min;
-        if (*max < lowest) {
-            *max = lowest;
+        int const lowest = this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
+        if (this->secondItemTypeData.buttonState.clickTimestamp_0x4 < lowest) {
+            this->secondItemTypeData.buttonState.clickTimestamp_0x4 = lowest;
         }
-        if (*value < lowest) {
-            *value = lowest;
+        if (this->secondItemTypeData.buttonState.countTo100 < lowest) {
+            this->secondItemTypeData.buttonState.countTo100 = lowest;
         }
-        int const highest = *max;
-        if (*value > highest) {
-            *value = highest;
+        int const highest = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
+        if (this->secondItemTypeData.buttonState.countTo100 > highest) {
+            this->secondItemTypeData.buttonState.countTo100 = highest;
         }
-        int offset = 0;
-        int insideThumb = 0;
         if (!DAT_MouseState::instance.leftClickStart && !DAT_MouseState::instance.leftClickState) {
             this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc = -1000;
             return 0;
         }
-        int size = this->itemWidth;
+        int offset = 0;
+        int insideThumb = 0;
         int mouse = DAT_MouseState::instance.screenSpaceX;
+        int size = this->itemWidth;
         int left = this->menuPointer->xPosition + this->position.position.x;
         int start = left;
         if (type == OpenSHC::UI::Enums::MIT_SCROLLBARUnk) {
             start = this->menuPointer->yPosition + this->position.position.y;
-            size = this->itemHeight;
             mouse = DAT_MouseState::instance.screenSpaceY;
+            size = this->itemHeight;
         }
         int const range = highest - lowest;
         int thumb = size;
@@ -256,24 +261,24 @@ namespace UI {
             if (thumb <= this->firstItemTypeData.itemsToSkip) {
                 thumb = this->firstItemTypeData.itemsToSkip;
             }
-            offset = ((*value - lowest) * (size - thumb)) / range;
+            offset = ((this->secondItemTypeData.buttonState.countTo100 - lowest) * (size - thumb)) / range;
         }
         if (MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
                 left, this->menuPointer->yPosition + this->position.position.y, this->itemWidth, this->itemHeight)) {
             this->hovering = 1;
         }
-        BOOLEnum insideBox;
         if (type == OpenSHC::UI::Enums::MIT_SLIDERUnk) {
-            insideBox = MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
-                this->menuPointer->xPosition + this->position.position.x + offset,
-                this->menuPointer->yPosition + this->position.position.y, thumb, this->itemHeight);
+            if (MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
+                    this->menuPointer->xPosition + this->position.position.x + offset,
+                    this->menuPointer->yPosition + this->position.position.y, thumb, this->itemHeight)) {
+                insideThumb = 1;
+            }
         } else {
-            insideBox = MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
-                this->menuPointer->xPosition + this->position.position.x,
-                this->menuPointer->yPosition + this->position.position.y + offset, this->itemWidth, thumb);
-        }
-        if (insideBox) {
-            insideThumb = 1;
+            if (MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
+                    this->menuPointer->xPosition + this->position.position.x,
+                    this->menuPointer->yPosition + this->position.position.y + offset, this->itemWidth, thumb)) {
+                insideThumb = 1;
+            }
         }
         if (DAT_MouseState::instance.leftClickStart) {
             if (!this->hovering) {
@@ -281,45 +286,76 @@ namespace UI {
             }
             if (insideThumb) {
                 this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc = mouse - start - offset;
-                if (*value < *min) {
-                    *value = *min;
+                if (this->secondItemTypeData.buttonState.countTo100
+                    < this->secondItemTypeData.buttonState.someTimestamp_1_0x0) {
+                    this->secondItemTypeData.buttonState.countTo100
+                        = this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
                 }
-                if (*value > *max) {
-                    *value = *max;
+                if (this->secondItemTypeData.buttonState.countTo100
+                    > this->secondItemTypeData.buttonState.clickTimestamp_0x4) {
+                    this->secondItemTypeData.buttonState.countTo100
+                        = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
                 }
-                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 3, min, max, value);
+                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 3,
+                    &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
+                    &this->secondItemTypeData.buttonState.clickTimestamp_0x4,
+                    &this->secondItemTypeData.buttonState.countTo100);
             } else if (mouse < start + offset) {
-                insideThumb = ((*max - *min) * thumb) / (size - thumb);
+                insideThumb = ((this->secondItemTypeData.buttonState.clickTimestamp_0x4
+                                   - this->secondItemTypeData.buttonState.someTimestamp_1_0x0)
+                                  * thumb)
+                    / (size - thumb);
                 if (!insideThumb) {
                     insideThumb = 1;
                 }
-                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7, min, max, &insideThumb);
-                *value = *value - insideThumb;
-                if (*value < *min) {
-                    *value = *min;
+                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7,
+                    &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
+                    &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &insideThumb);
+                this->secondItemTypeData.buttonState.countTo100
+                    = this->secondItemTypeData.buttonState.countTo100 - insideThumb;
+                if (this->secondItemTypeData.buttonState.countTo100
+                    < this->secondItemTypeData.buttonState.someTimestamp_1_0x0) {
+                    this->secondItemTypeData.buttonState.countTo100
+                        = this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
                 }
-                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 2, min, max, value);
+                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 2,
+                    &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
+                    &this->secondItemTypeData.buttonState.clickTimestamp_0x4,
+                    &this->secondItemTypeData.buttonState.countTo100);
             } else {
-                insideThumb = ((*max - *min) * thumb) / (size - thumb);
+                insideThumb = ((this->secondItemTypeData.buttonState.clickTimestamp_0x4
+                                   - this->secondItemTypeData.buttonState.someTimestamp_1_0x0)
+                                  * thumb)
+                    / (size - thumb);
                 if (!insideThumb) {
                     insideThumb = 1;
                 }
-                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7, min, max, &insideThumb);
-                *value = *value + insideThumb;
-                if (*value > *max) {
-                    *value = *max;
+                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7,
+                    &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
+                    &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &insideThumb);
+                this->secondItemTypeData.buttonState.countTo100
+                    = this->secondItemTypeData.buttonState.countTo100 + insideThumb;
+                if (this->secondItemTypeData.buttonState.countTo100
+                    > this->secondItemTypeData.buttonState.clickTimestamp_0x4) {
+                    this->secondItemTypeData.buttonState.countTo100
+                        = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
                 }
-                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 2, min, max, value);
+                (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 2,
+                    &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
+                    &this->secondItemTypeData.buttonState.clickTimestamp_0x4,
+                    &this->secondItemTypeData.buttonState.countTo100);
             }
-            int const lowest2 = *min;
-            if (*max < lowest2) {
-                *max = lowest2;
+            int const lowest2 = this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
+            if (this->secondItemTypeData.buttonState.clickTimestamp_0x4 < lowest2) {
+                this->secondItemTypeData.buttonState.clickTimestamp_0x4 = lowest2;
             }
-            if (*value < lowest2) {
-                *value = lowest2;
+            if (this->secondItemTypeData.buttonState.countTo100 < lowest2) {
+                this->secondItemTypeData.buttonState.countTo100 = lowest2;
             }
-            if (*value > *max) {
-                *value = *max;
+            if (this->secondItemTypeData.buttonState.countTo100
+                > this->secondItemTypeData.buttonState.clickTimestamp_0x4) {
+                this->secondItemTypeData.buttonState.countTo100
+                    = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
             }
             return 0;
         }
@@ -329,35 +365,43 @@ namespace UI {
         if (this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc <= -1000) {
             return 0;
         }
-        int const lowest3 = *min;
-        int const steps = *max - lowest3;
+        int const steps = this->secondItemTypeData.buttonState.clickTimestamp_0x4
+            - this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
         if (steps <= 0) {
             return 0;
         }
-        *value = (((size - thumb) / steps / 2 - this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc
-                      - start + mouse)
-                     * steps)
+        this->secondItemTypeData.buttonState.countTo100
+            = (((size - thumb) / steps / 2 - this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc - start
+                   + mouse)
+                  * steps)
                 / (size - thumb)
-            + lowest3;
-        if (*max < lowest3) {
-            *max = lowest3;
+            + this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
+        if (this->secondItemTypeData.buttonState.clickTimestamp_0x4
+            < this->secondItemTypeData.buttonState.someTimestamp_1_0x0) {
+            this->secondItemTypeData.buttonState.clickTimestamp_0x4
+                = this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
         }
-        if (*value < lowest3) {
-            *value = lowest3;
+        if (this->secondItemTypeData.buttonState.countTo100
+            < this->secondItemTypeData.buttonState.someTimestamp_1_0x0) {
+            this->secondItemTypeData.buttonState.countTo100 = this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
         }
-        if (*value > *max) {
-            *value = *max;
+        if (this->secondItemTypeData.buttonState.countTo100 > this->secondItemTypeData.buttonState.clickTimestamp_0x4) {
+            this->secondItemTypeData.buttonState.countTo100 = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
         }
-        (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 3, min, max, value);
-        int const lowest4 = *min;
-        if (*max < lowest4) {
-            *max = lowest4;
+        (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 3,
+            &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
+            &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &this->secondItemTypeData.buttonState.countTo100);
+        if (this->secondItemTypeData.buttonState.clickTimestamp_0x4
+            < this->secondItemTypeData.buttonState.someTimestamp_1_0x0) {
+            this->secondItemTypeData.buttonState.clickTimestamp_0x4
+                = this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
         }
-        if (*value < lowest4) {
-            *value = lowest4;
+        if (this->secondItemTypeData.buttonState.countTo100
+            < this->secondItemTypeData.buttonState.someTimestamp_1_0x0) {
+            this->secondItemTypeData.buttonState.countTo100 = this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
         }
-        if (*value > *max) {
-            *value = *max;
+        if (this->secondItemTypeData.buttonState.countTo100 > this->secondItemTypeData.buttonState.clickTimestamp_0x4) {
+            this->secondItemTypeData.buttonState.countTo100 = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
         }
         return 0;
     }
