@@ -93,6 +93,7 @@ namespace UI {
             int canMove;
             int cursorState;
             int combatUnitID;
+            uint clickStarted;
             undefined4 setRallying;
             int moveFlags;
             DWORD now = timeGetTime();
@@ -1553,6 +1554,7 @@ namespace UI {
                             != DAT_GameSynchronyState::instance.currentPlayerSlotID
                         || (lordMayAct = true, !DAT_MouseState::instance.leftClickStart))
                         goto checkLordCursor;
+                    goto issueCommand;
                 } else {
                     if (DAT_UnitsState::instance.unitControlsRelated == 20) {
                         targetUnitID = MACRO_CALL_MEMBER(
@@ -1855,346 +1857,405 @@ namespace UI {
                             = DAT_ViewportRenderState::instance.viewportState.mouseY;
                         DAT_TileMapState::instance.instructionTargetY
                             = DAT_ViewportRenderState::instance.viewportState.mouseY;
-                        goto setMouseCursorState;
-                    }
-                    if ((DAT_MouseState::instance.leftClickState) && (DAT_00b98424::instance)) {
+                    } else if ((DAT_MouseState::instance.leftClickState) && (DAT_00b98424::instance)) {
                         MACRO_CALL_MEMBER(
                             Map::Units::UnitsState_Func::getUnitTypeOfFirstSelectedUnit, DAT_UnitsState::ptr)();
-                        if ((!DAT_MouseState::instance.selectionBoxMode)
-                            || (MACRO_CALL_MEMBER(
-                                    Input::MouseState_Func::extendSelectionBoxToMouse, DAT_MouseState::ptr)(),
-                                DAT_MouseState::instance.selectionBoxState == 0))
-                            goto setMouseCursorState;
-                        if (!DAT_ModifierKeyState::instance.shift) {
-                            MACRO_CALL_MEMBER(
-                                Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
-                            MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueEscapeCommand, DAT_UnitsState::ptr)();
-                        }
-                        DAT_TileMapState::instance.shiftRelated0or3 = DAT_ModifierKeyState::instance.shift ? 3 : 0;
-                        DAT_UnitsState::instance.pendingUnitControlMode = 1;
-                        DAT_UnitsState::instance.unitControlsRelated = 1;
-                        DAT_TileMapState::instance.pendingUnitCommand = 0;
-                        DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                        DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                        DAT_GameCore::instance.menuSwitchDelay = -1;
-                        if (0 < DAT_UnitsState::instance.totalUnitsInSelection
-                            && DAT_MouseState::instance.leftClickStartMoment != -1
-                            && (int)(now - DAT_MouseState::instance.leftClickStartMoment) <= 200)
-                            goto setMouseCursorState;
-                        if (DAT_TileMapState::instance.shiftRelated0or3 != 3) {
-                            MACRO_CALL_MEMBER(
-                                Map::Units::UnitsState_Func::applyDragBoxSelectionByPriority, DAT_UnitsState::ptr)();
-                            goto setMouseCursorState;
-                        }
-                        MACRO_CALL_MEMBER(
-                            Map::Units::UnitsState_Func::selectUnitsInDragBoxForCurrentPlayer, DAT_UnitsState::ptr)();
-                        goto setMouseCursorState;
-                    }
-                    if ((!DAT_MouseState::instance.draggingStopped)
-                        || (attackGround = DAT_00b98424::instance == 0, DAT_00b98424::instance = 0, attackGround))
-                        goto setMouseCursorState;
-                    targetUnitID = MACRO_CALL_MEMBER(
-                        Map::Units::UnitsState_Func::getSelectedLordIDIfOwnedByCurrentPlayer, DAT_UnitsState::ptr)();
-                    if ((targetUnitID) && (!lordMayAct)) {
-                        MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
-                        goto setMouseCursorState;
-                    }
-                }
-                setRallying = 0;
-                MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
-                switch (DAT_UnitsState::instance.unitControlsRelated) {
-                case 1:
-                    if (DAT_TileMapState::instance.pendingUnitCommand == -10) {
-                        if (siegeUnitSelectedUnk) {
-                            MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                                DAT_BottomLeftTextDisplayState::ptr)(1, 257, 0, 0, 105, 2000);
-                            break;
-                        }
-                    } else {
-                        if (DAT_TileMapState::instance.pendingUnitCommand == 11) {
-                            DAT_UnitsState::instance.unitControlsRelated
-                                = DAT_UnitsState::instance.pendingUnitControlMode;
-                            goto engineerTileCommand;
-                        }
-                        if (DAT_TileMapState::instance.pendingUnitCommand == 10) {
-                            if ((DAT_TileMapState::instance.uiSelectedUnitIDUnk)
-                                && (DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated
-                                    == DAT_UnitsState::instance.units[DAT_TileMapState::instance.uiSelectedUnitIDUnk]
-                                        .uid)) {
-                                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
-                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                    Map::Units::UIT_UNIT_ATTACK_UNIT, DAT_TileMapState::instance.uiSelectedUnitIDUnk,
-                                    DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated, 0);
-                                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitCombatSpeechForTarget,
-                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                    (int)(DAT_TileMapState::instance.uiSelectedUnitIDUnk));
+                        if (DAT_MouseState::instance.selectionBoxMode) {
+                            MACRO_CALL_MEMBER(Input::MouseState_Func::extendSelectionBoxToMouse, DAT_MouseState::ptr)();
+                            if (DAT_MouseState::instance.selectionBoxState != 0) {
+                                if (!DAT_ModifierKeyState::instance.shift) {
+                                    MACRO_CALL_MEMBER(
+                                        Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
+                                    MACRO_CALL_MEMBER(
+                                        Map::Units::UnitsState_Func::queueEscapeCommand, DAT_UnitsState::ptr)();
+                                }
+                                DAT_TileMapState::instance.shiftRelated0or3
+                                    = DAT_ModifierKeyState::instance.shift ? 3 : 0;
+                                DAT_UnitsState::instance.pendingUnitControlMode = 1;
+                                DAT_UnitsState::instance.unitControlsRelated = 1;
+                                DAT_TileMapState::instance.pendingUnitCommand = 0;
+                                DAT_TileMapState::instance.cursorOverlayImageBase = 0;
+                                DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                DAT_GameCore::instance.menuSwitchDelay = -1;
+                                if (DAT_UnitsState::instance.totalUnitsInSelection <= 0
+                                    || DAT_MouseState::instance.leftClickStartMoment == -1
+                                    || (int)(now - DAT_MouseState::instance.leftClickStartMoment) > 200) {
+                                    if (DAT_TileMapState::instance.shiftRelated0or3 != 3) {
+                                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::applyDragBoxSelectionByPriority,
+                                            DAT_UnitsState::ptr)();
+                                    } else {
+                                        MACRO_CALL_MEMBER(
+                                            Map::Units::UnitsState_Func::selectUnitsInDragBoxForCurrentPlayer,
+                                            DAT_UnitsState::ptr)();
+                                    }
+                                }
                             }
-                            DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                            DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                            break;
                         }
-                        if (DAT_TileMapState::instance.pendingUnitCommand == 12) {
-                            MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
-                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                Map::Units::UIT_LIGHT_PITCH,
-                                (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.somePitchDitchID)),
-                                (undefined4)((int)(DAT_TileMapState::instance
-                                        .pitchDitches[DAT_ViewportRenderState::instance.viewportState.somePitchDitchID]
-                                        .uid)));
-                            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playArcherCommandSpeech,
-                                DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
-                            break;
-                        }
-                        if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
-                            commandType = 9;
-                            goto buildingCommand;
-                        }
-                        if (DAT_TileMapState::instance.pendingUnitCommand == 2) {
-                            int const buildingID = DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID;
-                            MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
-                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED, buildingID,
-                                DAT_BuildingsState::instance.buildings[buildingID].uid);
-                            if ((DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                    != Map::Buildings::BT_OILSMELTER)
-                                || (targetUnitID
-                                    = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::returnFirstSelectedEngineer,
-                                        DAT_UnitsState::ptr)(),
-                                    targetUnitID == 0))
-                                break;
-                            if (DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount == 0) {
-                                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(
-                                    28);
+                    } else if (DAT_MouseState::instance.draggingStopped) {
+                        clickStarted = DAT_00b98424::instance;
+                        DAT_00b98424::instance = 0;
+                        if (clickStarted) {
+                            targetUnitID = MACRO_CALL_MEMBER(
+                                Map::Units::UnitsState_Func::getSelectedLordIDIfOwnedByCurrentPlayer,
+                                DAT_UnitsState::ptr)();
+                            if ((targetUnitID) && (!lordMayAct)) {
+                                MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
                             } else {
-                                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(
-                                    29);
-                            }
-                        } else if (DAT_TileMapState::instance.pendingUnitCommand == 3) {
-                            MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
-                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                Map::Units::UIT_MAN_SIEGE_EQUIPMENT, DAT_TileMapState::instance.instructionTargetUnitID,
-                                (undefined4)((int)(DAT_UnitsState::instance
-                                        .units[DAT_TileMapState::instance.instructionTargetUnitID]
-                                        .uid)));
-                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(20);
-                        } else if (DAT_TileMapState::instance.pendingUnitCommand == 4) {
-                            MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
-                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                Map::Units::UIT_EXIT_SIEGE_EQUIPMENT,
-                                DAT_TileMapState::instance.instructionTargetUnitID,
-                                (undefined4)((int)(DAT_UnitsState::instance
-                                        .units[DAT_TileMapState::instance.instructionTargetUnitID]
-                                        .uid)),
-                                0);
-                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(22);
-                        } else {
-                            if (DAT_TileMapState::instance.pendingUnitCommand == 5) {
-                                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand3Params,
-                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                    Map::Units::UIT_SET_LADDER,
-                                    (undefined4)((
-                                        int)(DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile)));
-                                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playWorkCommandSpeech,
-                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
-                                break;
-                            }
-                            if (DAT_TileMapState::instance.pendingUnitCommand == 6) {
-                                commandType = 23;
-                                goto tileCommand;
-                            }
-                            if ((DAT_ViewportRenderState::instance.viewportState.field_0x38)
-                                && (id = MACRO_CALL_MEMBER(
-                                        Map::Units::UnitsState_Func::selectionHasFootSoldiers, DAT_UnitsState::ptr)(),
-                                    id != 0)) {
-                                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
-                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                    Map::Units::UIT_FILL_MOAT,
-                                    (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseX)),
-                                    (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseY)), 1000);
-                                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitSelectSpeech,
-                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
-                                break;
-                            }
-                            if ((DAT_ViewportRenderState::instance.viewportState.field_0x40)
-                                && (id = MACRO_CALL_MEMBER(
-                                        Map::Units::UnitsState_Func::selectionHasFootSoldiers, DAT_UnitsState::ptr)(),
-                                    id != 0)) {
-                                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
-                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                    Map::Units::UIT_DIG_MOAT,
-                                    (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseX)),
-                                    (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseY)), 1000);
-                                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitSelectSpeech,
-                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
-                                break;
-                            }
-                            if (DAT_ModifierKeyState::instance.shift) {
-                                // rallying with the shift key
-                                if (DAT_TribesState::instance.patrolButtonPressed) {
-                                    setRallying = 1;
-                                    if (DAT_TribesState::instance.rallyCount < 10) {
-                                        if (DAT_TribesState::instance.rallyCount == 1) {
+                            issueCommand:
+                                setRallying = 0;
+                                MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
+                                switch (DAT_UnitsState::instance.unitControlsRelated) {
+                                case 1:
+                                    if (DAT_TileMapState::instance.pendingUnitCommand == -10) {
+                                        if (siegeUnitSelectedUnk) {
+                                            MACRO_CALL_MEMBER(
+                                                UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
+                                                DAT_BottomLeftTextDisplayState::ptr)(1, 257, 0, 0, 105, 2000);
+                                            break;
+                                        }
+                                    } else {
+                                        if (DAT_TileMapState::instance.pendingUnitCommand == 11) {
+                                            DAT_UnitsState::instance.unitControlsRelated
+                                                = DAT_UnitsState::instance.pendingUnitControlMode;
+                                            goto engineerTileCommand;
+                                        }
+                                        if (DAT_TileMapState::instance.pendingUnitCommand == 10) {
+                                            if ((DAT_TileMapState::instance.uiSelectedUnitIDUnk)
+                                                && (DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated
+                                                    == DAT_UnitsState::instance
+                                                        .units[DAT_TileMapState::instance.uiSelectedUnitIDUnk]
+                                                        .uid)) {
+                                                MACRO_CALL_MEMBER(
+                                                    Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
+                                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                    Map::Units::UIT_UNIT_ATTACK_UNIT,
+                                                    DAT_TileMapState::instance.uiSelectedUnitIDUnk,
+                                                    DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated, 0);
+                                                MACRO_CALL_MEMBER(
+                                                    Map::Units::TribesState_Func::playUnitCombatSpeechForTarget,
+                                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                    (int)(DAT_TileMapState::instance.uiSelectedUnitIDUnk));
+                                            }
+                                            DAT_TileMapState::instance.cursorOverlayImageBase = 0;
+                                            DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                            break;
+                                        }
+                                        if (DAT_TileMapState::instance.pendingUnitCommand == 12) {
+                                            MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
+                                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                Map::Units::UIT_LIGHT_PITCH,
+                                                (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState
+                                                        .somePitchDitchID)),
+                                                (undefined4)((int)(DAT_TileMapState::instance
+                                                        .pitchDitches[DAT_ViewportRenderState::instance.viewportState
+                                                                .somePitchDitchID]
+                                                        .uid)));
+                                            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playArcherCommandSpeech,
+                                                DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
+                                            break;
+                                        }
+                                        if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
+                                            commandType = 9;
+                                            goto buildingCommand;
+                                        }
+                                        if (DAT_TileMapState::instance.pendingUnitCommand == 2) {
+                                            int const buildingID
+                                                = DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID;
+                                            MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
+                                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED,
+                                                buildingID, DAT_BuildingsState::instance.buildings[buildingID].uid);
+                                            if ((DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                                                    != Map::Buildings::BT_OILSMELTER)
+                                                || (targetUnitID = MACRO_CALL_MEMBER(
+                                                        Map::Units::UnitsState_Func::returnFirstSelectedEngineer,
+                                                        DAT_UnitsState::ptr)(),
+                                                    targetUnitID == 0))
+                                                break;
+                                            if (DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount
+                                                == 0) {
+                                                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect,
+                                                    DAT_SFXState::ptr)(28);
+                                            } else {
+                                                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect,
+                                                    DAT_SFXState::ptr)(29);
+                                            }
+                                        } else if (DAT_TileMapState::instance.pendingUnitCommand == 3) {
+                                            MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
+                                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                Map::Units::UIT_MAN_SIEGE_EQUIPMENT,
+                                                DAT_TileMapState::instance.instructionTargetUnitID,
+                                                (undefined4)((int)(DAT_UnitsState::instance
+                                                        .units[DAT_TileMapState::instance.instructionTargetUnitID]
+                                                        .uid)));
+                                            MACRO_CALL_MEMBER(
+                                                Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(20);
+                                        } else if (DAT_TileMapState::instance.pendingUnitCommand == 4) {
+                                            MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
+                                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                Map::Units::UIT_EXIT_SIEGE_EQUIPMENT,
+                                                DAT_TileMapState::instance.instructionTargetUnitID,
+                                                (undefined4)((int)(DAT_UnitsState::instance
+                                                        .units[DAT_TileMapState::instance.instructionTargetUnitID]
+                                                        .uid)),
+                                                0);
+                                            MACRO_CALL_MEMBER(
+                                                Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(22);
+                                        } else {
+                                            if (DAT_TileMapState::instance.pendingUnitCommand == 5) {
+                                                MACRO_CALL_MEMBER(
+                                                    Map::Units::UnitsState_Func::queueDisbandAndAttackCommand3Params,
+                                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                    Map::Units::UIT_SET_LADDER,
+                                                    (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState
+                                                            .mouseAtomRefFloorTile)));
+                                                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playWorkCommandSpeech,
+                                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
+                                                break;
+                                            }
+                                            if (DAT_TileMapState::instance.pendingUnitCommand == 6) {
+                                                commandType = 23;
+                                                goto tileCommand;
+                                            }
+                                            if ((DAT_ViewportRenderState::instance.viewportState.field_0x38)
+                                                && (id = MACRO_CALL_MEMBER(
+                                                        Map::Units::UnitsState_Func::selectionHasFootSoldiers,
+                                                        DAT_UnitsState::ptr)(),
+                                                    id != 0)) {
+                                                MACRO_CALL_MEMBER(
+                                                    Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
+                                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                    Map::Units::UIT_FILL_MOAT,
+                                                    (undefined4)((
+                                                        int)(DAT_ViewportRenderState::instance.viewportState.mouseX)),
+                                                    (undefined4)((
+                                                        int)(DAT_ViewportRenderState::instance.viewportState.mouseY)),
+                                                    1000);
+                                                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitSelectSpeech,
+                                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
+                                                break;
+                                            }
+                                            if ((DAT_ViewportRenderState::instance.viewportState.field_0x40)
+                                                && (id = MACRO_CALL_MEMBER(
+                                                        Map::Units::UnitsState_Func::selectionHasFootSoldiers,
+                                                        DAT_UnitsState::ptr)(),
+                                                    id != 0)) {
+                                                MACRO_CALL_MEMBER(
+                                                    Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
+                                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                    Map::Units::UIT_DIG_MOAT,
+                                                    (undefined4)((
+                                                        int)(DAT_ViewportRenderState::instance.viewportState.mouseX)),
+                                                    (undefined4)((
+                                                        int)(DAT_ViewportRenderState::instance.viewportState.mouseY)),
+                                                    1000);
+                                                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitSelectSpeech,
+                                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
+                                                break;
+                                            }
+                                            if (DAT_ModifierKeyState::instance.shift) {
+                                                // rallying with the shift key
+                                                if (DAT_TribesState::instance.patrolButtonPressed) {
+                                                    setRallying = 1;
+                                                    if (DAT_TribesState::instance.rallyCount < 10) {
+                                                        if (DAT_TribesState::instance.rallyCount == 1) {
+                                                            MACRO_CALL_MEMBER(
+                                                                Map::Units::UnitsState_Func::giveMoveCommand,
+                                                                DAT_UnitsState::ptr)(
+                                                                DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                                DAT_ViewportRenderState::instance.viewportState.mouseX,
+                                                                DAT_ViewportRenderState::instance.viewportState.mouseY,
+                                                                (int)(DAT_TribesState::instance.patrolButtonPressed),
+                                                                1);
+                                                            ++DAT_TribesState::instance.rallyCount;
+                                                            break;
+                                                        }
+                                                    } else {
+                                                    rallyCountCapped:
+                                                        DAT_TribesState::instance.rallyCount = 9;
+                                                    }
+                                                } else {
+                                                    if (9 < DAT_TribesState::instance.rallyCount)
+                                                        goto rallyCountCapped;
+                                                    if (DAT_TribesState::instance.rallyCount == 1) {
+                                                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::giveMoveCommand,
+                                                            DAT_UnitsState::ptr)(
+                                                            DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                            DAT_ViewportRenderState::instance.viewportState.mouseX,
+                                                            DAT_ViewportRenderState::instance.viewportState.mouseY, -1,
+                                                            1);
+                                                        ++DAT_TribesState::instance.rallyCount;
+                                                        break;
+                                                    }
+                                                }
+                                                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::extendRallyPoint,
+                                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                    DAT_ViewportRenderState::instance.viewportState.mouseX,
+                                                    DAT_ViewportRenderState::instance.viewportState.mouseY,
+                                                    (int)(DAT_TribesState::instance.rallyCount));
+                                                ++DAT_TribesState::instance.rallyCount;
+                                                break;
+                                            }
+                                            now = timeGetTime();
+                                            moveFlags = 1;
+                                            if (DAT_00b98420::instance
+                                                    == DAT_ViewportRenderState::instance.viewportState.mouseX
+                                                && DAT_00b9841c::instance
+                                                    == DAT_ViewportRenderState::instance.viewportState.mouseY
+                                                && (moveFlags = 1, (int)(now - TIME_PreviousClick::instance) < 500)) {
+                                                moveFlags = 129;
+                                            }
+                                            DAT_00b98420::instance
+                                                = DAT_ViewportRenderState::instance.viewportState.mouseX;
+                                            DAT_00b9841c::instance
+                                                = DAT_ViewportRenderState::instance.viewportState.mouseY;
+                                            TIME_PreviousClick::instance = now;
                                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::giveMoveCommand,
                                                 DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
                                                 DAT_ViewportRenderState::instance.viewportState.mouseX,
                                                 DAT_ViewportRenderState::instance.viewportState.mouseY,
-                                                (int)(DAT_TribesState::instance.patrolButtonPressed), 1);
-                                            ++DAT_TribesState::instance.rallyCount;
+                                                (int)(DAT_TribesState::instance.patrolButtonPressed), moveFlags);
+                                            DAT_TribesState::instance.rallyCount = 2;
                                             break;
                                         }
-                                    } else {
-                                    rallyCountCapped:
-                                        DAT_TribesState::instance.rallyCount = 9;
                                     }
-                                } else {
-                                    if (9 < DAT_TribesState::instance.rallyCount)
-                                        goto rallyCountCapped;
-                                    if (DAT_TribesState::instance.rallyCount == 1) {
+                                    break;
+                                case 4:
+                                    if (DAT_TileMapState::instance.uiSelectedUnitIDUnk) {
+                                        MACRO_CALL_MEMBER(
+                                            Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
+                                            DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                            Map::Units::UIT_UNIT_ATTACK_UNIT,
+                                            DAT_TileMapState::instance.uiSelectedUnitIDUnk,
+                                            DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated, 0);
+                                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitCombatSpeechForTarget,
+                                            DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                            (int)(DAT_TileMapState::instance.uiSelectedUnitIDUnk));
+                                    }
+                                    DAT_UnitsState::instance.pendingUnitControlMode = 1;
+                                    DAT_UnitsState::instance.unitControlsRelated = 1;
+                                    DAT_TileMapState::instance.cursorOverlayImageBase = 0;
+                                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                    break;
+                                case 5:
+                                    if (cursorState == 2) {
+                                        if (DAT_TileMapState::instance.pendingUnitCommand == 6) {
+                                            commandType = 35;
+                                        tileCommand:
+                                            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitMoveSpeech,
+                                                DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
+                                            MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::queueDisbandAndAttackCommand3Params,
+                                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                (Map::Units::UnitInstructionType)commandType,
+                                                (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState
+                                                        .mouseAtomRefFloorTile)));
+                                            break;
+                                        }
+                                        if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
+                                            commandType = 36;
+                                        buildingCommand:
+                                            {
+                                                int const buildingID = DAT_ViewportRenderState::instance.viewportState
+                                                                           .mouseRayBuildingID;
+                                                MACRO_CALL_MEMBER(
+                                                    Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
+                                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                    (Map::Units::UnitInstructionType)commandType, buildingID,
+                                                    DAT_BuildingsState::instance.buildings[buildingID].uid);
+                                                if (buildingID
+                                                    && DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                                                        == Map::Buildings::BT_PITCHDITCH) {
+                                                    MACRO_CALL_MEMBER(
+                                                        Map::Units::TribesState_Func::playArcherCommandSpeech,
+                                                        DAT_TribesState::ptr)(
+                                                        DAT_TribesState::instance.DAT_CurrentTribeID);
+                                                } else {
+                                                    MACRO_CALL_MEMBER(
+                                                        Map::Units::TribesState_Func::playAttackCommandFeedback,
+                                                        DAT_TribesState::ptr)(
+                                                        DAT_TribesState::instance.DAT_CurrentTribeID);
+                                                }
+                                                break;
+                                            }
+                                        }
+                                        DAT_UnitsState::instance.unitControlsRelated
+                                            = DAT_UnitsState::instance.pendingUnitControlMode;
                                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::giveMoveCommand,
                                             DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
                                             DAT_ViewportRenderState::instance.viewportState.mouseX,
-                                            DAT_ViewportRenderState::instance.viewportState.mouseY, -1, 1);
-                                        ++DAT_TribesState::instance.rallyCount;
+                                            DAT_ViewportRenderState::instance.viewportState.mouseY, 0, 0);
+                                        MACRO_CALL_MEMBER(
+                                            Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
+                                            DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                            Map::Units::UIT_ATTACK_LAND, DAT_TileMapState::instance.instructionTargetX,
+                                            DAT_TileMapState::instance.instructionTargetY,
+                                            DAT_TileMapState::instance.field_0x554a08);
+                                        DAT_UnitsState::instance.pendingUnitControlMode = 1;
+                                        DAT_UnitsState::instance.unitControlsRelated = 1;
+                                        DAT_TileMapState::instance.cursorOverlayImageBase = 0;
+                                        DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitMoveSpeech,
+                                            DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
                                         break;
                                     }
+                                    break;
+                                case 22:
+                                    if (DAT_TileMapState::instance.pendingUnitCommand != -1) {
+                                        DAT_UnitsState::instance.unitControlsRelated
+                                            = DAT_UnitsState::instance.pendingUnitControlMode;
+                                        MACRO_CALL_MEMBER(
+                                            Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
+                                            DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                            Map::Units::UIT_THROW_COW, DAT_TileMapState::instance.instructionTargetX,
+                                            DAT_TileMapState::instance.instructionTargetY,
+                                            DAT_TileMapState::instance.field_0x554a08);
+                                        DAT_UnitsState::instance.pendingUnitControlMode = 1;
+                                        DAT_UnitsState::instance.unitControlsRelated = 1;
+                                        DAT_TileMapState::instance.cursorOverlayImageBase = 0;
+                                        DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                        id = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit,
+                                            DAT_UnitsState::ptr)(1);
+                                        if ((id)
+                                            && (DAT_UnitsState::instance.units[id]
+                                                    .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                                                != 0)) {
+                                            MACRO_CALL_MEMBER(
+                                                Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(30);
+                                            break;
+                                        }
+                                    }
+                                    break;
+                                case 20:
+                                    if (cursorState != 3) {
+                                        DAT_UnitsState::instance.pendingUnitControlMode = 20;
+                                        DAT_UnitsState::instance.unitControlsRelated
+                                            = DAT_UnitsState::instance.pendingUnitControlMode;
+                                    engineerTileCommand:
+                                        MACRO_CALL_MEMBER(
+                                            Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
+                                            DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                            Map::Units::UIT_THROW_OIL,
+                                            (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseX)),
+                                            (undefined4)((
+                                                int)(DAT_ViewportRenderState::instance.viewportState.mouseY)));
+                                        DAT_TileMapState::instance.cursorOverlayImageBase = 0;
+                                        DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                        MACRO_CALL_MEMBER(
+                                            Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(23);
+                                        break;
+                                    }
+                                    break;
                                 }
-                                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::extendRallyPoint, DAT_UnitsState::ptr)(
-                                    DAT_TribesState::instance.DAT_CurrentTribeID,
-                                    DAT_ViewportRenderState::instance.viewportState.mouseX,
-                                    DAT_ViewportRenderState::instance.viewportState.mouseY,
-                                    (int)(DAT_TribesState::instance.rallyCount));
-                                ++DAT_TribesState::instance.rallyCount;
-                                break;
-                            }
-                            now = timeGetTime();
-                            moveFlags = 1;
-                            if (DAT_00b98420::instance == DAT_ViewportRenderState::instance.viewportState.mouseX
-                                && DAT_00b9841c::instance == DAT_ViewportRenderState::instance.viewportState.mouseY
-                                && (moveFlags = 1, (int)(now - TIME_PreviousClick::instance) < 500)) {
-                                moveFlags = 129;
-                            }
-                            DAT_00b98420::instance = DAT_ViewportRenderState::instance.viewportState.mouseX;
-                            DAT_00b9841c::instance = DAT_ViewportRenderState::instance.viewportState.mouseY;
-                            TIME_PreviousClick::instance = now;
-                            MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::giveMoveCommand, DAT_UnitsState::ptr)(
-                                DAT_TribesState::instance.DAT_CurrentTribeID,
-                                DAT_ViewportRenderState::instance.viewportState.mouseX,
-                                DAT_ViewportRenderState::instance.viewportState.mouseY,
-                                (int)(DAT_TribesState::instance.patrolButtonPressed), moveFlags);
-                            DAT_TribesState::instance.rallyCount = 2;
-                            break;
-                        }
-                    }
-                    break;
-                case 4:
-                    if (DAT_TileMapState::instance.uiSelectedUnitIDUnk) {
-                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
-                            DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                            Map::Units::UIT_UNIT_ATTACK_UNIT, DAT_TileMapState::instance.uiSelectedUnitIDUnk,
-                            DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated, 0);
-                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitCombatSpeechForTarget,
-                            DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                            (int)(DAT_TileMapState::instance.uiSelectedUnitIDUnk));
-                    }
-                    DAT_UnitsState::instance.pendingUnitControlMode = 1;
-                    DAT_UnitsState::instance.unitControlsRelated = 1;
-                    DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                    break;
-                case 5:
-                    if (cursorState == 2) {
-                        if (DAT_TileMapState::instance.pendingUnitCommand == 6) {
-                            commandType = 35;
-                        tileCommand:
-                            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitMoveSpeech, DAT_TribesState::ptr)(
-                                DAT_TribesState::instance.DAT_CurrentTribeID);
-                            MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand3Params,
-                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                (Map::Units::UnitInstructionType)commandType,
-                                (undefined4)((
-                                    int)(DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile)));
-                            break;
-                        }
-                        if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
-                            commandType = 36;
-                        buildingCommand:
-                            {
-                                int const buildingID
-                                    = DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID;
-                                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
-                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                    (Map::Units::UnitInstructionType)commandType, buildingID,
-                                    DAT_BuildingsState::instance.buildings[buildingID].uid);
-                                if (buildingID
-                                    && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                        == Map::Buildings::BT_PITCHDITCH) {
-                                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playArcherCommandSpeech,
-                                        DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
-                                } else {
-                                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playAttackCommandFeedback,
-                                        DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
-                                }
-                                break;
+                                MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
                             }
                         }
-                        DAT_UnitsState::instance.unitControlsRelated = DAT_UnitsState::instance.pendingUnitControlMode;
-                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::giveMoveCommand, DAT_UnitsState::ptr)(
-                            DAT_TribesState::instance.DAT_CurrentTribeID,
-                            DAT_ViewportRenderState::instance.viewportState.mouseX,
-                            DAT_ViewportRenderState::instance.viewportState.mouseY, 0, 0);
-                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
-                            DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                            Map::Units::UIT_ATTACK_LAND, DAT_TileMapState::instance.instructionTargetX,
-                            DAT_TileMapState::instance.instructionTargetY, DAT_TileMapState::instance.field_0x554a08);
-                        DAT_UnitsState::instance.pendingUnitControlMode = 1;
-                        DAT_UnitsState::instance.unitControlsRelated = 1;
-                        DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                        DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitMoveSpeech, DAT_TribesState::ptr)(
-                            DAT_TribesState::instance.DAT_CurrentTribeID);
-                        break;
                     }
-                    break;
-                case 22:
-                    if (DAT_TileMapState::instance.pendingUnitCommand != -1) {
-                        DAT_UnitsState::instance.unitControlsRelated = DAT_UnitsState::instance.pendingUnitControlMode;
-                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
-                            DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                            Map::Units::UIT_THROW_COW, DAT_TileMapState::instance.instructionTargetX,
-                            DAT_TileMapState::instance.instructionTargetY, DAT_TileMapState::instance.field_0x554a08);
-                        DAT_UnitsState::instance.pendingUnitControlMode = 1;
-                        DAT_UnitsState::instance.unitControlsRelated = 1;
-                        DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                        DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                        id = MACRO_CALL_MEMBER(
-                            Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
-                        if ((id)
-                            && (DAT_UnitsState::instance.units[id]
-                                    .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                                != 0)) {
-                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(30);
-                            break;
-                        }
-                    }
-                    break;
-                case 20:
-                    if (cursorState != 3) {
-                        DAT_UnitsState::instance.pendingUnitControlMode = 20;
-                        DAT_UnitsState::instance.unitControlsRelated = DAT_UnitsState::instance.pendingUnitControlMode;
-                    engineerTileCommand:
-                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
-                            DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                            Map::Units::UIT_THROW_OIL,
-                            (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseX)),
-                            (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseY)));
-                        DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                        DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                        MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(23);
-                        break;
-                    }
-                    break;
                 }
-                MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
             }
         setMouseCursorState:
             switch (cursorState) {
