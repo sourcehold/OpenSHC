@@ -10,85 +10,26 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00499DC0
         void PathFindingState::updatePathLinkageLayerAtTileForSomeLogicalReason(int tile, int y)
         {
-            int* _ptrY;
-            int iVar3;
-            int uVar4;
-            int uVar5;
-            int iVar2 = tile;
-            uVar5 = 4;
-            int bVar1 = (char)DAT_TileMapState::instance.PathLinkageLayer[tile];
-            _ptrY = DAT_TileMapState::instance.directionTranslationMatrix[y] + 1;
-            tile = 2;
-            do {
-                iVar3 = (*(int (*)[8])(_ptrY - 1))[0] + iVar2;
-                if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
-                    && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 4])
-                        == 0) {
-                        uVar4 = uVar5 % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            & ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
+            int linkage = (char)DAT_TileMapState::instance.PathLinkageLayer[tile];
+            int opposite = 4;
+            int* offset = DAT_TileMapState::instance.directionTranslationMatrix[y];
+            unsigned char* flag = DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage;
+            for (int dir = 0; dir < 8; dir++) {
+                int neighbour = *offset + tile;
+                if ((DAT_TileMapState::instance.LogicLayer[neighbour] & 0x30) == 0
+                    && (DAT_TileMapState::instance.LogicLayer[neighbour] & 0x4a5014b1) == 0) {
+                    if ((linkage & (char)*flag) == 0) {
+                        DAT_TileMapState::instance.PathLinkageLayer[neighbour]
+                            &= ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[opposite % 8];
                     } else {
-                        uVar4 = uVar5 % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            | DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
+                        DAT_TileMapState::instance.PathLinkageLayer[neighbour]
+                            |= DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[opposite % 8];
                     }
                 }
-                iVar3 = *_ptrY + iVar2;
-                if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
-                    && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 3])
-                        == 0) {
-                        uVar4 = (uVar5 + 1) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            & ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
-                    } else {
-                        uVar4 = (uVar5 + 1) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            | DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
-                    }
-                }
-                iVar3 = _ptrY[1] + iVar2;
-                if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
-                    && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 2])
-                        == 0) {
-                        uVar4 = (uVar5 + 2) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            & ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
-                    } else {
-                        uVar4 = (uVar5 + 2) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            | DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
-                    }
-                }
-                iVar3 = _ptrY[2] + iVar2;
-                if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
-                    && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 1])
-                        == 0) {
-                        uVar4 = (uVar5 + 3) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            & ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
-                    } else {
-                        uVar4 = (uVar5 + 3) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            | DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
-                    }
-                }
-                _ptrY = _ptrY + 4;
-                tile = tile - 1;
-                uVar5 = uVar5 + 4;
-            } while (tile != 0);
-            return;
+                opposite++;
+                offset++;
+                flag++;
+            }
         }
 
     }
