@@ -77,22 +77,16 @@ namespace UI {
             DWORD clickTime;
             Map::Units::UnitInstructionType commandType;
             int attackRange;
-            int moatCommand;
-            int lordMayAct;
-            int buildingTarget;
-            int attackGround;
-            int secondPass;
             int canReach;
             int canMove;
-            int cursorState;
             int combatUnitID;
             uint clickStarted;
             DWORD now = timeGetTime();
-            cursorState = -2;
-            lordMayAct = 0;
-            buildingTarget = 0;
-            attackGround = 0;
-            moatCommand = 0;
+            int cursorState = -2;
+            int lordMayAct = 0;
+            int buildingTarget = 0;
+            int attackGround = 0;
+            int moatCommand = 0;
             BOOLEnum siegeUnitSelectedUnk = FALSE;
             if (DAT_GameCore::instance.gamePausedLogical) {
                 return;
@@ -1421,7 +1415,7 @@ namespace UI {
                             DAT_TileMapState::instance.DAT_SelectionIconType = 17;
                             cursorState = 4;
                         } else {
-                            secondPass = 0;
+                            int secondPass = 0;
                             // at most two passes: the second moves the cursor to the campground, when a lord is
                             // selected, nothing can reach the cursor tile and that tile is a manor house
                             while (true) {
