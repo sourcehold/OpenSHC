@@ -38629,7 +38629,7 @@ SHC_3BB0A8C1_0x004F4180 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004F4270 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004F4290 | 82.5% | the thumb hit-test calls: MSVC hoists the x/y sums above the slider/scrollbar branch where the original only shares the menuPointer load; register allocation follows (lowest kept in ebx, not spilled)
+SHC_3BB0A8C1_0x004F4290 | 83.7% | the thumb hit-test calls: MSVC hoists the x/y sums above the slider/scrollbar branch where the original only shares the menuPointer load; register allocation follows (lowest kept in ebx, not spilled)
 
 SHC_3BB0A8C1_0x004F49D0 | 100.0% | Reimplemented
 

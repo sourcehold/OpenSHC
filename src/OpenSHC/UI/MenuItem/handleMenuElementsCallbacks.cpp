@@ -126,14 +126,15 @@ namespace UI {
             if (DAT_MouseState::instance.leftClickState && type == ((MenuItemType)2)) {
                 DWORD const now = timeGetTime();
                 this->secondItemTypeData.buttonState.clickTimestamp_0x4 = now;
+                int const elapsed = now - this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
                 this->clicked = 1;
                 BOOL_CurrentMenuClickState::instance = TRUE;
-                if ((int)(now - this->secondItemTypeData.buttonState.someTimestamp_1_0x0) < 0x28) {
+                if (elapsed < 0x28) {
                     return 0;
                 }
-                this->secondItemTypeData.buttonState.countTo100++;
                 this->secondItemTypeData.buttonState.someTimestamp_1_0x0
                     = this->secondItemTypeData.buttonState.clickTimestamp_0x4;
+                this->secondItemTypeData.buttonState.countTo100++;
                 if (this->secondItemTypeData.buttonState.countTo100 >= 100) {
                     this->secondItemTypeData.buttonState.countTo100 = 99;
                 }
