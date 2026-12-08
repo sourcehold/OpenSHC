@@ -41,8 +41,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00567640
     void Units::UpdateMonk()
     {
-        // declared here and zeroed, as in UpdateMaceman: the original holds it in ebx from the top of the function and
-        // uses that register as its zero until the wall state assigns the building
+        // zeroed at the top, as in UpdateMaceman: the original uses it as its zero until the wall state sets it
         int building = 0;
         int owner = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
         DAT_GameState::instance.playerDataArray[owner].armySize += 1;
