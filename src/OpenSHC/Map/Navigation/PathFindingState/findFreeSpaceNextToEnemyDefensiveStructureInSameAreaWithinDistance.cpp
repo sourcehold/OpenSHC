@@ -1,7 +1,6 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeInt.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
@@ -9,6 +8,7 @@
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Navigation/Algorithms/XYPair.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
@@ -48,10 +48,10 @@ namespace Map {
                 _maxDistance = 3;
             }
             this->searchGeneration++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             maxDestinations *= 2;
             if (maxDestinations > 500) {
@@ -137,8 +137,7 @@ namespace Map {
                             || (DAT_TileMapState::instance.LogicLayer[_candidate2] & L_STOCKPILEUnk) != 0) {
                             continue;
                         }
-                        // the original writes the team test out in both arms (it is merged after the stack
-                        // slots are laid out, which is what gives _target its slot)
+                        // the team test is written in both arms as in the original: that gives _target its slot
                         if (DAT_TileMapState::instance.BuildingLayer[_candidate2] == 0) {
                             if (DAT_GameState::instance.mapAndTime.playerTeams
                                     [(DAT_TileMapState::instance.WallOwnerLayer[_candidate2] & WO_OWNER_MASK) + 1]
