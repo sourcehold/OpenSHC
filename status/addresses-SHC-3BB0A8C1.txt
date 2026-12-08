@@ -23185,7 +23185,7 @@ SHC_3BB0A8C1_0x0048C7B0 | 91.8% | Restructured, zero constant held in eax instea
 
 SHC_3BB0A8C1_0x0048CB00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0048CC90 | 0.0% | Pending
+SHC_3BB0A8C1_0x0048CC90 | 61.0% | still mostly decompiler output: frame 8 bytes larger, unit loop keeps the saved fields in other registers
 
 SHC_3BB0A8C1_0x0048CCF0 | 0.0% | Pending
 
