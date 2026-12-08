@@ -41,6 +41,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00567640
     void Units::UpdateMonk()
     {
+        int building = 0;
         int owner = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
         DAT_GameState::instance.playerDataArray[owner].armySize += 1;
         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].isSelectable_OR_matchTime = 1;
@@ -62,9 +63,8 @@ namespace Map {
             }
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].goToRallyPoint != 0) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].goToRallyPoint = 0;
-                int const cathedral
-                    = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1;
-                if (DAT_BuildingsState::instance.buildings[cathedral].buildingType
+                building = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1;
+                if (DAT_BuildingsState::instance.buildings[building].buildingType
                     != OpenSHC::Map::Buildings::BT_CATHEDRAL) {
                     return;
                 }
@@ -80,8 +80,8 @@ namespace Map {
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
                         DAT_CurrentUnitSlotID::instance,
-                        DAT_BuildingsState::instance.buildings[cathedral].buildingEntryX,
-                        DAT_BuildingsState::instance.buildings[cathedral].buildingEntryY, 0);
+                        DAT_BuildingsState::instance.buildings[building].buildingEntryX,
+                        DAT_BuildingsState::instance.buildings[building].buildingEntryY, 0);
                 }
                 DAT_GameState::instance.playerDataArray[owner].someCount30 += 1;
                 return;
@@ -258,7 +258,6 @@ namespace Map {
             }
             int tile = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile;
             int isWall = DAT_TileMapState::instance.LogicLayer[tile] & 0x100;
-            int building;
             int damage;
             if (isWall != 0) {
                 damage = 4;
@@ -399,9 +398,9 @@ namespace Map {
             if (DAT_UnitHasBecomeIdle::instance == 0) {
                 return;
             }
+            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                 = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::moveToFreeTileNearby, DAT_UnitsState::ptr)(
                 DAT_CurrentUnitSlotID::instance);
             break;
@@ -519,14 +518,15 @@ namespace Map {
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x,
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y, OpenSHC::DE::SHCDE::FX_SWISH);
             }
+            short const substate = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate;
             int const cycle = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber;
             int frame;
             if ((DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].fixedRng & 1) != 0) {
-                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 0) {
+                if (substate == 0) {
                     frame
                         = (char)
                               DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x172c[cycle];
-                } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 1) {
+                } else if (substate == 1) {
                     frame
                         = (char)
                               DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x1748[cycle];
@@ -536,15 +536,15 @@ namespace Map {
                               DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x172c[cycle];
                 }
             } else {
-                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 0) {
+                if (substate == 0) {
                     frame
                         = (char)
                               DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x172c[cycle];
-                } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 1) {
+                } else if (substate == 1) {
                     frame
                         = (char)
                               DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x1748[cycle];
-                } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 2) {
+                } else if (substate == 2) {
                     frame
                         = (char)
                               DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x172c[cycle];

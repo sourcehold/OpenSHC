@@ -65161,7 +65161,7 @@ SHC_3BB0A8C1_0x00566750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00567320 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00567640 | 72.2% | register allocation differs: ours keeps the slot ID in ebp across the arms and owner in ebx with a stack spill (push ecx frame), the original keeps owner in ebp and zero in ebx and reloads the slot ID per arm
+SHC_3BB0A8C1_0x00567640 | 96.0% | register allocation in the melee attack arm: ours keeps the slot ID read after the swish SFX call in esi for resumeMovementIfNoAttackTarget, the original reloads it
 
 SHC_3BB0A8C1_0x00568264 | 0.0% | Pending
 
