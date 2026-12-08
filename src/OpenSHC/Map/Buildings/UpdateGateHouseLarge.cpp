@@ -66,14 +66,14 @@ namespace Map {
             cracks = 4;
         }
         if (cracks != 0) {
-            if (cracks > 0) {
-                int seed = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1;
-                int slot = seed >> 8;
-                for (int i = cracks; i != 0; --i) {
-                    damage[slot & 3] = (seed & 0xf) + 1;
-                    ++seed;
-                    ++slot;
-                }
+            // The compiler turns this into a countdown with two running values (seed and seed >> 8)
+            for (int i = 0; i < cracks; ++i) {
+                damage[((DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 >> 8)
+                           + i)
+                    & 3]
+                    = ((DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 + i)
+                          & 0xf)
+                    + 1;
             }
             if (variation == 80) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage5 = damage[0];
