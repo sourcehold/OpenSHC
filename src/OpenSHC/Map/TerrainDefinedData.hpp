@@ -46,7 +46,7 @@ namespace Map {
         XYPair Stockpile_BuildingPartsOffsets[4]; // 0x000001BC length: 32
         XYPair StockpilePathableOffsets[9]; // 0x000001DC length: 72
         undefined1 padding_0x224[64]; // 0x00000224 length: 64
-        XYPair field_0x264[3][12]; // 0x00000264 length: 288
+        XYPair keepDoorOffsets[3][4][3]; // 0x00000264 length: 288
         Point8IntXY keepOutbuildingOffsets_0x384[3][4]; // 0x00000384 length: 96
         Point8IntXY keepOutbuildingOffsets_0x3e4[3][4]; // 0x000003E4 length: 96
         XYPair field_0x444[24]; // 0x00000444 length: 192
@@ -55,7 +55,7 @@ namespace Map {
         GateTowerPlacement gateTowerChecks[4]; // 0x0000056C length: 96
         XYPair gateHouseTiles[4][6]; // 0x000005CC length: 192
         XYPair gateTowerTileOffsets[8][5]; // 0x0000068C length: 320
-        int constructionSpriteRotationTable[8][4]; // 0x000007CC length: 128
+        int ConstructionSpriteRotationTable[8][4]; // 0x000007CC length: 128
         int field_0x84c[25]; // 0x0000084C length: 100
         undefined1 padding_0x8b0[4]; // 0x000008B0 length: 4
         int field_0x8b4[25]; // 0x000008B4 length: 100
@@ -65,28 +65,26 @@ namespace Map {
         XYPair AppleFarmOffsets[8]; // 0x00000F1C length: 64
         WheatFarmFieldSpec field_0xf5c[4][27]; // 0x00000F5C length: 1296
         undefined1 padding_0x146c[1280]; // 0x0000146C length: 1280
-        XYPair field_0x196c[4]; // 0x0000196C length: 32
-        XYPair field_0x198c[9]; // 0x0000198C length: 72
-        XYPair MacroLayerScanOffsets[16]; // 0x000019D4 length: 128
-        int field_0x1a54[4][16]; // 0x00001A54 length: 256
-        int field_0x1b54[4][16]; // 0x00001B54 length: 256
-        int field_0x1c54[4][16]; // 0x00001C54 length: 256
-        byte field_0x1d54[4][2]; // 0x00001D54 length: 8
-        byte field_0x1d5c[4][2]; // 0x00001D5C length: 8
+        XYPair MacroLayerScanOffsets2x2[4]; // 0x0000196C length: 32
+        XYPair MacroLayerScanOffsets3x3[9]; // 0x0000198C length: 72
+        XYPair MacroLayerScanOffsets4x4[16]; // 0x000019D4 length: 128
+        int MacroLayerPartFrameOffsets[3][4][16]; // 0x00001A54 length: 768
+        UnkBytePair TerrainEdgeGraphicLookup[8]; // 0x00001D54 length: 16
         UnkBytePair TerrainFlagGraphicLookup[8]; // 0x00001D64 length: 16
         int MapSizes[5]; // 0x00001D74 length: 20
         undefined1 padding_0x1d88[164]; // 0x00001D88 length: 164
         CardinalDirection SomeOrientationOrderArray[8]; // 0x00001E2C length: 32
-        int field_0x1e4c[32]; // 0x00001E4C length: 128
+        XYPair footprintSideOffsets[4][4]; // 0x00001E4C length: 128
         XYPair drawBridgeOffsets[4][9]; // 0x00001ECC length: 288
         int field_0x1fec[4][25]; // 0x00001FEC length: 400
         int TowerTileOffsetsBySize[7][4]; // 0x0000217C length: 112
         int field_0x21ec[4][25]; // 0x000021EC length: 400
         int DrawbridgeOrientationMapping[4][25]; // 0x0000237C length: 400
         int DrawbridgeTileMoatProperty[26]; // 0x0000250C length: 104
-        int orientationRelativeBuildingTileOffset2[60]; // 0x00002574 length: 240
-        int orientationRelativeBuildingTileOffset1[64]; // 0x00002664 length: 256
-        XYPair field_0x2764[501]; // 0x00002764 length: 4008
+        int orientationRelativeBuildingTileOffset2[15][4]; // 0x00002574 length: 240
+        int orientationRelativeBuildingTileOffset1[16][4]; // 0x00002664 length: 256
+        XYPair field_0x2764[8][60]; // 0x00002764 length: 3840
+        XYPair field_0x3664[21]; // 0x00003664 length: 168
         int field_0x370c[8]; // 0x0000370C length: 32
         XYPair field_0x372c[8]; // 0x0000372C length: 64
         XYPair field_0x376c[4]; // 0x0000376C length: 32

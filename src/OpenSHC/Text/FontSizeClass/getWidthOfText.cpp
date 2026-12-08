@@ -9,7 +9,7 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00469A70
-    int FontSizeClass::getWidthOfText(char* text, int length)
+    int FontSizeClass::getWidthOfText(char const* text, int length)
     {
         int _currentLineWidthUnk = 0;
         int _maxSingleLineWidth = -1;

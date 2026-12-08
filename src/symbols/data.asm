@@ -77,6 +77,10 @@ PUBLIC ?instance@?$Extern@UUserHelpDefinedData@UI@OpenSHC@@$0KLJBGM@@StructResol
 
 PUBLIC ?instance@?$Extern@UUIButtonDefinedData@UI@OpenSHC@@$0LDDDKM@@StructResolver@@2UUIButtonDefinedData@UI@OpenSHC@@A
 
+PUBLIC ?instance@?$Extern@$$BY16CA@D$0LDHKPI@@StructResolver@@2PAY0CA@DA
+
+PUBLIC ?instance@?$Extern@$$BY16CA@D$0LDHLNI@@StructResolver@@2PAY0CA@DA
+
 PUBLIC ?instance@?$Extern@UTextInputDefinedData@UI@OpenSHC@@$0LDHMLM@@StructResolver@@2UTextInputDefinedData@UI@OpenSHC@@A
 
 PUBLIC ?instance@?$Extern@USFXDefinedData@SFX@Audio@OpenSHC@@$0LDIGIM@@StructResolver@@2USFXDefinedData@SFX@Audio@OpenSHC@@A
@@ -119,7 +123,7 @@ PUBLIC ?instance@?$Extern@I$0LJECCA@@StructResolver@@2IA
 
 PUBLIC ?instance@?$Extern@I$0LJECCE@@StructResolver@@2IA
 
-PUBLIC ?instance@?$Extern@I$0LJFHIA@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0LJFHIA@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@H$0LJFHII@@StructResolver@@2HA
 
@@ -557,7 +561,7 @@ PUBLIC ?instance@?$Extern@I$0NPCJFI@@StructResolver@@2IA
 
 PUBLIC ?instance@?$Extern@I$0NPCJFM@@StructResolver@@2IA
 
-PUBLIC ?instance@?$Extern@I$0NPCJGA@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0NPCJGA@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@$$BY0BAA@_W$0NPCJHI@@StructResolver@@2PA_WA
 
@@ -663,7 +667,7 @@ PUBLIC ?instance@?$Extern@H$0NPECGI@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@$$BY05H$0NPECGM@@StructResolver@@2PAHA
 
-PUBLIC ?instance@?$Extern@I$0NPECIM@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0NPECIM@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@H$0NPECJE@@StructResolver@@2HA
 
@@ -907,11 +911,7 @@ PUBLIC ?instance@?$Extern@I$0NPFGDI@@StructResolver@@2IA
 
 PUBLIC ?instance@?$Extern@USkMasterDataEntry@IO@OpenSHC@@$0NPFGFI@@StructResolver@@2USkMasterDataEntry@IO@OpenSHC@@A
 
-PUBLIC ?instance@?$Extern@M$0NPGCEI@@StructResolver@@2MA
-
-PUBLIC ?instance@?$Extern@H$0NPGCEM@@StructResolver@@2HA
-
-PUBLIC ?instance@?$Extern@$$BY0PK@USkMasterDataEntry@IO@OpenSHC@@$0NPGCFA@@StructResolver@@2PAUSkMasterDataEntry@IO@OpenSHC@@A
+PUBLIC ?instance@?$Extern@USkMasters2Data@IO@OpenSHC@@$0NPGCEI@@StructResolver@@2USkMasters2Data@IO@OpenSHC@@A
 
 PUBLIC ?instance@?$Extern@$$BY0EA@D$0OLAKLA@@StructResolver@@2PADA
 
@@ -939,6 +939,8 @@ PUBLIC ?instance@?$Extern@H$0OMAIDA@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@H$0ONCHIE@@StructResolver@@2HA
 
+PUBLIC ?instance@?$Extern@H$0ONCHJI@@StructResolver@@2HA
+
 PUBLIC ?instance@?$Extern@H$0ONCHMA@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@$$BY09H$0ONCHMI@@StructResolver@@2PAHA
@@ -949,27 +951,27 @@ PUBLIC ?instance@?$Extern@_N$0ONDBCI@@StructResolver@@2_NA
 
 PUBLIC ?instance@?$Extern@H$0ONDBFI@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBGA@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0ONDBGA@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBGE@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0ONDBGE@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBGI@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0ONDBGI@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@I$0ONDBGM@@StructResolver@@2IA
 
 PUBLIC ?instance@?$Extern@H$0ONDBHA@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBHE@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0ONDBHE@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBHI@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0ONDBHI@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@I$0ONDBHM@@StructResolver@@2IA
 
 PUBLIC ?instance@?$Extern@H$0ONDBIA@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBJI@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0ONDBJI@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBJM@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0ONDBJM@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@H$0ONDBKE@@StructResolver@@2HA
 
@@ -1187,6 +1189,8 @@ PUBLIC ?instance@?$Extern@PAX$0LEIPFA@@StructResolver@@2PAXA
 
 PUBLIC ?instance@?$Extern@PAX$0LEMHAA@@StructResolver@@2PAXA
 
+PUBLIC ?instance@?$Extern@$$BY08H$0LENAPA@@StructResolver@@2PAHA
+
 PUBLIC ?instance@?$Extern@PAX$0LENBDI@@StructResolver@@2PAXA
 
 PUBLIC ?instance@?$Extern@PAX$0LENPEA@@StructResolver@@2PAXA
@@ -1194,6 +1198,8 @@ PUBLIC ?instance@?$Extern@PAX$0LENPEA@@StructResolver@@2PAXA
 PUBLIC ?instance@?$Extern@PAX$0LENPEI@@StructResolver@@2PAXA
 
 PUBLIC ?instance@?$Extern@PAX$0LGABLI@@StructResolver@@2PAXA
+
+PUBLIC ?instance@?$Extern@N$0LJEBMA@@StructResolver@@2NA
 
 PUBLIC ?instance@?$Extern@H$0LJFJFA@@StructResolver@@2HA
 
@@ -1209,7 +1215,7 @@ PUBLIC ?instance@?$Extern@H$0LJFKLM@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@K$0LJFLBM@@StructResolver@@2KA
 
-PUBLIC ?instance@?$Extern@I$0LJFLCM@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0LJFLCM@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@H$0LJFLDE@@StructResolver@@2HA
 
@@ -1255,7 +1261,7 @@ PUBLIC ?instance@?$Extern@I$0LJGAPI@@StructResolver@@2IA
 
 PUBLIC ?instance@?$Extern@H$0LJGAPM@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0LJGBAA@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0LJGBAA@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@I$0LJGBAI@@StructResolver@@2IA
 
@@ -1535,8 +1541,6 @@ PUBLIC ?instance@?$Extern@H$0ONCHJA@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@I$0ONCHJE@@StructResolver@@2IA
 
-PUBLIC ?instance@?$Extern@I$0ONCHJI@@StructResolver@@2IA
-
 PUBLIC ?instance@?$Extern@H$0ONCHJM@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@I$0ONCHKA@@StructResolver@@2IA
@@ -1597,9 +1601,9 @@ PUBLIC ?instance@?$Extern@H$0ONDBEE@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@I$0ONDBEI@@StructResolver@@2IA
 
-PUBLIC ?instance@?$Extern@I$0ONDBEM@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0ONDBEM@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0ONDBFE@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0ONDBFE@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@H$0ONDBFM@@StructResolver@@2HA
 
@@ -1764,6 +1768,10 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@UUIButtonDefinedData@UI@OpenSHC@@$0LDDDKM@@StructResolver@@2UUIButtonDefinedData@UI@OpenSHC@@A EQU 00B333ACh
 
+?instance@?$Extern@$$BY16CA@D$0LDHKPI@@StructResolver@@2PAY0CA@DA EQU 00B37AF8h
+
+?instance@?$Extern@$$BY16CA@D$0LDHLNI@@StructResolver@@2PAY0CA@DA EQU 00B37BD8h
+
 ?instance@?$Extern@UTextInputDefinedData@UI@OpenSHC@@$0LDHMLM@@StructResolver@@2UTextInputDefinedData@UI@OpenSHC@@A EQU 00B37CBCh
 
 ?instance@?$Extern@USFXDefinedData@SFX@Audio@OpenSHC@@$0LDIGIM@@StructResolver@@2USFXDefinedData@SFX@Audio@OpenSHC@@A EQU 00B3868Ch
@@ -1806,7 +1814,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@I$0LJECCE@@StructResolver@@2IA EQU 00B94224h
 
-?instance@?$Extern@I$0LJFHIA@@StructResolver@@2IA EQU 00B95780h
+?instance@?$Extern@H$0LJFHIA@@StructResolver@@2HA EQU 00B95780h
 
 ?instance@?$Extern@H$0LJFHII@@StructResolver@@2HA EQU 00B95788h
 
@@ -2244,7 +2252,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@I$0NPCJFM@@StructResolver@@2IA EQU 00DF295Ch
 
-?instance@?$Extern@I$0NPCJGA@@StructResolver@@2IA EQU 00DF2960h
+?instance@?$Extern@H$0NPCJGA@@StructResolver@@2HA EQU 00DF2960h
 
 ?instance@?$Extern@$$BY0BAA@_W$0NPCJHI@@StructResolver@@2PA_WA EQU 00DF2978h
 
@@ -2350,7 +2358,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@$$BY05H$0NPECGM@@StructResolver@@2PAHA EQU 00DF426Ch
 
-?instance@?$Extern@I$0NPECIM@@StructResolver@@2IA EQU 00DF428Ch
+?instance@?$Extern@H$0NPECIM@@StructResolver@@2HA EQU 00DF428Ch
 
 ?instance@?$Extern@H$0NPECJE@@StructResolver@@2HA EQU 00DF4294h
 
@@ -2594,11 +2602,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@USkMasterDataEntry@IO@OpenSHC@@$0NPFGFI@@StructResolver@@2USkMasterDataEntry@IO@OpenSHC@@A EQU 00DF5658h
 
-?instance@?$Extern@M$0NPGCEI@@StructResolver@@2MA EQU 00DF6248h
-
-?instance@?$Extern@H$0NPGCEM@@StructResolver@@2HA EQU 00DF624Ch
-
-?instance@?$Extern@$$BY0PK@USkMasterDataEntry@IO@OpenSHC@@$0NPGCFA@@StructResolver@@2PAUSkMasterDataEntry@IO@OpenSHC@@A EQU 00DF6250h
+?instance@?$Extern@USkMasters2Data@IO@OpenSHC@@$0NPGCEI@@StructResolver@@2USkMasters2Data@IO@OpenSHC@@A EQU 00DF6248h
 
 ?instance@?$Extern@$$BY0EA@D$0OLAKLA@@StructResolver@@2PADA EQU 00EB0AB0h
 
@@ -2626,6 +2630,8 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@H$0ONCHIE@@StructResolver@@2HA EQU 00ED2784h
 
+?instance@?$Extern@H$0ONCHJI@@StructResolver@@2HA EQU 00ED2798h
+
 ?instance@?$Extern@H$0ONCHMA@@StructResolver@@2HA EQU 00ED27C0h
 
 ?instance@?$Extern@$$BY09H$0ONCHMI@@StructResolver@@2PAHA EQU 00ED27C8h
@@ -2636,27 +2642,27 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@H$0ONDBFI@@StructResolver@@2HA EQU 00ED3158h
 
-?instance@?$Extern@I$0ONDBGA@@StructResolver@@2IA EQU 00ED3160h
+?instance@?$Extern@H$0ONDBGA@@StructResolver@@2HA EQU 00ED3160h
 
-?instance@?$Extern@I$0ONDBGE@@StructResolver@@2IA EQU 00ED3164h
+?instance@?$Extern@H$0ONDBGE@@StructResolver@@2HA EQU 00ED3164h
 
-?instance@?$Extern@I$0ONDBGI@@StructResolver@@2IA EQU 00ED3168h
+?instance@?$Extern@H$0ONDBGI@@StructResolver@@2HA EQU 00ED3168h
 
 ?instance@?$Extern@I$0ONDBGM@@StructResolver@@2IA EQU 00ED316Ch
 
 ?instance@?$Extern@H$0ONDBHA@@StructResolver@@2HA EQU 00ED3170h
 
-?instance@?$Extern@I$0ONDBHE@@StructResolver@@2IA EQU 00ED3174h
+?instance@?$Extern@H$0ONDBHE@@StructResolver@@2HA EQU 00ED3174h
 
-?instance@?$Extern@I$0ONDBHI@@StructResolver@@2IA EQU 00ED3178h
+?instance@?$Extern@H$0ONDBHI@@StructResolver@@2HA EQU 00ED3178h
 
 ?instance@?$Extern@I$0ONDBHM@@StructResolver@@2IA EQU 00ED317Ch
 
 ?instance@?$Extern@H$0ONDBIA@@StructResolver@@2HA EQU 00ED3180h
 
-?instance@?$Extern@I$0ONDBJI@@StructResolver@@2IA EQU 00ED3198h
+?instance@?$Extern@H$0ONDBJI@@StructResolver@@2HA EQU 00ED3198h
 
-?instance@?$Extern@I$0ONDBJM@@StructResolver@@2IA EQU 00ED319Ch
+?instance@?$Extern@H$0ONDBJM@@StructResolver@@2HA EQU 00ED319Ch
 
 ?instance@?$Extern@H$0ONDBKE@@StructResolver@@2HA EQU 00ED31A4h
 
@@ -2874,6 +2880,8 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@PAX$0LEMHAA@@StructResolver@@2PAXA EQU 00B4C700h
 
+?instance@?$Extern@$$BY08H$0LENAPA@@StructResolver@@2PAHA EQU 00B4D0F0h
+
 ?instance@?$Extern@PAX$0LENBDI@@StructResolver@@2PAXA EQU 00B4D138h
 
 ?instance@?$Extern@PAX$0LENPEA@@StructResolver@@2PAXA EQU 00B4DF40h
@@ -2881,6 +2889,8 @@ _TEXT SEGMENT
 ?instance@?$Extern@PAX$0LENPEI@@StructResolver@@2PAXA EQU 00B4DF48h
 
 ?instance@?$Extern@PAX$0LGABLI@@StructResolver@@2PAXA EQU 00B601B8h
+
+?instance@?$Extern@N$0LJEBMA@@StructResolver@@2NA EQU 00B941C0h
 
 ?instance@?$Extern@H$0LJFJFA@@StructResolver@@2HA EQU 00B95950h
 
@@ -2896,7 +2906,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@K$0LJFLBM@@StructResolver@@2KA EQU 00B95B1Ch
 
-?instance@?$Extern@I$0LJFLCM@@StructResolver@@2IA EQU 00B95B2Ch
+?instance@?$Extern@H$0LJFLCM@@StructResolver@@2HA EQU 00B95B2Ch
 
 ?instance@?$Extern@H$0LJFLDE@@StructResolver@@2HA EQU 00B95B34h
 
@@ -2942,7 +2952,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@H$0LJGAPM@@StructResolver@@2HA EQU 00B960FCh
 
-?instance@?$Extern@I$0LJGBAA@@StructResolver@@2IA EQU 00B96100h
+?instance@?$Extern@H$0LJGBAA@@StructResolver@@2HA EQU 00B96100h
 
 ?instance@?$Extern@I$0LJGBAI@@StructResolver@@2IA EQU 00B96108h
 
@@ -3222,8 +3232,6 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@I$0ONCHJE@@StructResolver@@2IA EQU 00ED2794h
 
-?instance@?$Extern@I$0ONCHJI@@StructResolver@@2IA EQU 00ED2798h
-
 ?instance@?$Extern@H$0ONCHJM@@StructResolver@@2HA EQU 00ED279Ch
 
 ?instance@?$Extern@I$0ONCHKA@@StructResolver@@2IA EQU 00ED27A0h
@@ -3284,9 +3292,9 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@I$0ONDBEI@@StructResolver@@2IA EQU 00ED3148h
 
-?instance@?$Extern@I$0ONDBEM@@StructResolver@@2IA EQU 00ED314Ch
+?instance@?$Extern@H$0ONDBEM@@StructResolver@@2HA EQU 00ED314Ch
 
-?instance@?$Extern@I$0ONDBFE@@StructResolver@@2IA EQU 00ED3154h
+?instance@?$Extern@H$0ONDBFE@@StructResolver@@2HA EQU 00ED3154h
 
 ?instance@?$Extern@H$0ONDBFM@@StructResolver@@2HA EQU 00ED315Ch
 

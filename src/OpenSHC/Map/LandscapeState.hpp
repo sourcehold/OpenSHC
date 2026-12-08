@@ -8,7 +8,9 @@
 
 #pragma once
 
+#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
+#include "OpenSHC/Map/Rocks/Enums/RockType.hpp"
 #include "OpenSHC/Map/Rocks/Rock.hpp"
 #include "OpenSHC/Map/Trees/Tree.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
@@ -20,9 +22,11 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Commands::MappersEnum;
     using OpenSHC::IO::PackagedFileMagicNum;
     using OpenSHC::Map::WindState;
     using OpenSHC::Map::Rocks::Rock;
+    using OpenSHC::Map::Rocks::Enums::RockType;
     using OpenSHC::Map::Trees::Tree;
     using OpenSHC::Map::Trees::TreeType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
@@ -56,7 +60,7 @@ namespace Map {
         // Constructor
         LandscapeState* Construct_LandscapeState();
 
-        undefined4 mapUITreeTypeToLogicalTreeType(undefined4 param_1);
+        TreeType mapUITreeTypeToLogicalTreeType(MappersEnum mapperType);
 
         undefined4 getValueFrom0UpTo3ForTreeTypeAndTreeStage(undefined4 treeType, int treeStage);
 
@@ -71,19 +75,19 @@ namespace Map {
 
         void setCurrentTimeOnSomeTrees();
 
-        int createRock(undefined4 x, undefined4 y, int rockType, undefined4 size, undefined4 orientation);
+        int createRock(int x, int y, RockType rockType, int size, int orientation);
 
-        void removeRock(int param_1);
+        void removeRock(int rockID);
 
         BOOLEnum lightUpTree(int tile, int playerID);
 
         int getRandomRockImageOffset(int param_1);
 
-        undefined4 getTreeGrowthTargetStage(int param_1);
+        int getTreeGrowthTargetStage(int treeID);
 
         void setTreeSpreadInterval();
 
-        void killEveryFifthTree();
+        void ageFourFifthsOfGrowingTrees();
 
         BOOLEnum setupBabyTreeLocation(uint treeID, int treeType, uint x, uint y);
 
@@ -107,7 +111,7 @@ namespace Map {
 
         void updateWind();
 
-        void updateTreeStage(uint treeID, uint rng);
+        void updateTreeStage(uint treeID, uint stageSlot);
 
         int findTree(int playerID, uint unitXPosition, uint unitYPosition);
 

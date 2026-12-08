@@ -52,6 +52,7 @@ confirm with a two-variant difference before spending time on the arms.
 """
 
 import c2base
+import slot_probe
 import json
 import os
 import re
@@ -79,7 +80,7 @@ EVENTS = [
     ('epilog_attempt',  '0x10b321e0'),  # @FgTryEpilogMerge@20 entry
 ]
 
-out = (common.ROOT / common.TMP / 'mergeprobe').resolve()
+out = (common.ROOT / common.TMP / ('mergeprobe' + ('_' + os.environ['QD_OUT'] if os.environ.get('QD_OUT') else ''))).resolve()
 out.mkdir(parents=True, exist_ok=True)
 BS = chr(92)
 Q = chr(34)
@@ -88,15 +89,8 @@ NL = BS + BS + 'n'
 
 
 def compile_command(src):
-    cc = json.loads(common.read_text(common.BUILD_DIR / 'compile_commands.json'))
-    ours = [e for e in cc if 'OpenSHC.dll.dir' in e['command']
-            and '/src/OpenSHC/' in e['file'].replace('\\', '/')]
-    if not ours:
-        sys.exit('configure the build first: no OpenSHC.dll entry in compile_commands.json')
-    o = str(out).replace('\\', '/')
-    cmd = re.sub(r'/Fo\S+', lambda _m: '/Fo%s/r.obj' % o, ours[0]['command'])
-    cmd = re.sub(r'-c \S+$', lambda _m: '-c ' + os.path.abspath(src), cmd)
-    return cmd, ours[0]['directory']
+    # the plain compile, or for a /GL file the LTCG link (see slot_probe.compile_command)
+    return slot_probe.compile_command(src, 'merge')
 
 
 def run(lines, src, tag):

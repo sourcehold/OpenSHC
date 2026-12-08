@@ -194,7 +194,7 @@ namespace Map {
             int manningEngineerUIDRef[4]; // 0x0000031C length: 16
             byte isStalked; // 0x0000032C length: 1
             char field_0x32d; // 0x0000032D length: 1
-            byte disappearFadeAlphaCountdown; // 0x0000032E length: 1
+            char disappearFadeAlphaCountdown; // 0x0000032E length: 1
             byte engineerManningSiegeStateRef_checkType; // 0x0000032F length: 1
             int someMatchTimeVariable; // 0x00000330 length: 4
             undefined1 padding_0x334[2]; // 0x00000334 length: 2
@@ -283,7 +283,7 @@ namespace Map {
             char firstNameIndex; // 0x000003EC length: 1
             char rng1_to_70; // 0x000003ED length: 1
             char nextAttackHurtsWall; // 0x000003EE length: 1
-            undefined1 poleturner_spearOrPike; // 0x000003EF length: 1
+            char poleturner_spearOrPike; // 0x000003EF length: 1
             short killedFlagUnk; // 0x000003F0 length: 2
             short field_0x3f2; // 0x000003F2 length: 2
             short field_0x3f4; // 0x000003F4 length: 2
@@ -297,7 +297,7 @@ namespace Map {
             byte field_0x3ff; // 0x000003FF length: 1
             short lastEncounteredEnemyPlayerID; // 0x00000400 length: 2
             byte unknownCountdown_0x402; // 0x00000402 length: 1
-            byte wasOnStoneGate; // 0x00000403 length: 1
+            char wasOnStoneGate; // 0x00000403 length: 1
             int currentTilePosition_2Unk; // 0x00000404 length: 4
             short counter; // 0x00000408 length: 2
             short field_0x40a; // 0x0000040A length: 2
@@ -305,14 +305,14 @@ namespace Map {
             bool field_0x40d; // 0x0000040D length: 1
             bool field_0x40e; // 0x0000040E length: 1
             char attackFacingDirection; // 0x0000040F length: 1
-            byte field_0x410; // 0x00000410 length: 1
+            char field_0x410; // 0x00000410 length: 1
             byte lordDeathProcessedStatus; // 0x00000411 length: 1
             byte ownerOfAssassinScaledObject; // 0x00000412 length: 1
             byte field_0x413; // 0x00000413 length: 1
             short assassinHeightDifference; // 0x00000414 length: 2
             short assassinClimbingUpUnk_OR_previousFacingDirection; // 0x00000416 length: 2
             short field_0x418; // 0x00000418 length: 2
-            undefined2 field_0x41a; // 0x0000041A length: 2
+            short field_0x41a; // 0x0000041A length: 2
             int field_0x41c; // 0x0000041C length: 4
             int field_0x420; // 0x00000420 length: 4
             short horseArcherShootingVariation; // 0x00000424 length: 2

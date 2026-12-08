@@ -2,12 +2,17 @@
   path: 'OpenSHC/Text/UserTextHandler.func.hpp'
 */
 
+#include "OpenSHC/Text/Enums/TextInputCapacity.hpp"
 #include "OpenSHC/Text/UserTextHandler.hpp"
 namespace OpenSHC {
 namespace Text {
     namespace UserTextHandler_Func {
 
-        MACRO_FUNCTION_RESOLVER(void (UserTextHandler::*)(), false, Address::SHC_3BB0A8C1_0x004694A0,
+        using OpenSHC::Text::Enums::TextInputCapacity;
+
+        // Constructor
+
+        MACRO_FUNCTION_RESOLVER(UserTextHandler* (UserTextHandler::*)(), false, Address::SHC_3BB0A8C1_0x004694A0,
             &UserTextHandler::Constructor_UserTextHandler)
         Constructor_UserTextHandler;
 
@@ -87,7 +92,7 @@ namespace Text {
             &UserTextHandler::copyIntoTextArray)
         copyIntoTextArray;
 
-        MACRO_FUNCTION_RESOLVER(int (UserTextHandler::*)(), false, Address::SHC_3BB0A8C1_0x00472CB0,
+        MACRO_FUNCTION_RESOLVER(TextInputCapacity (UserTextHandler::*)(), false, Address::SHC_3BB0A8C1_0x00472CB0,
             &UserTextHandler::isTextInputAtCapacity)
         isTextInputAtCapacity;
 
@@ -95,7 +100,7 @@ namespace Text {
             void (UserTextHandler::*)(), false, Address::SHC_3BB0A8C1_0x00472D00, &UserTextHandler::handleDeleteKey)
         handleDeleteKey;
 
-        MACRO_FUNCTION_RESOLVER(void (UserTextHandler::*)(byte), false, Address::SHC_3BB0A8C1_0x00474110,
+        MACRO_FUNCTION_RESOLVER(void (UserTextHandler::*)(ushort), false, Address::SHC_3BB0A8C1_0x00474110,
             &UserTextHandler::handleCharacterCode)
         handleCharacterCode;
 

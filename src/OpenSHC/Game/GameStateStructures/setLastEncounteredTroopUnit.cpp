@@ -36,9 +36,11 @@ namespace Game {
                 = DAT_UnitsState::instance.units[enemyUnitID].uid;
         }
         DAT_GameState::instance.playerDataArray[playerID]
-            .attackedByPlayerArrayUnk[DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID][3]
+            .attackedByPlayer[DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID]
+            .troopEncounters
             = DAT_GameState::instance.playerDataArray[playerID]
-                  .attackedByPlayerArrayUnk[DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID][3]
+                  .attackedByPlayer[DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID]
+                  .troopEncounters
             + 1;
     }
 

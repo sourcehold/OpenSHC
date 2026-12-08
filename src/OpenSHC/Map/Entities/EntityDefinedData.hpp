@@ -9,6 +9,8 @@
 #pragma once
 
 #include "OpenSHC/IO/Graphics/GmIDInt.hpp"
+#include "OpenSHC/Map/Entities/EntityUpdateCallback.hpp"
+#include "OpenSHC/Map/Entities/Enums/ProjectileCurveTypeInt.hpp"
 #include "OpenSHC/Map/Location/Point4ShortXY.hpp"
 #include "OpenSHC/Map/Location/Point8IntXY.hpp"
 
@@ -17,6 +19,8 @@ namespace Map {
     namespace Entities {
 
         using OpenSHC::IO::Graphics::GmIDInt;
+        using OpenSHC::Map::Entities::EntityUpdateCallback;
+        using OpenSHC::Map::Entities::Enums::ProjectileCurveTypeInt;
         using OpenSHC::Map::Location::Point4ShortXY;
         using OpenSHC::Map::Location::Point8IntXY;
 
@@ -25,7 +29,7 @@ namespace Map {
         typedef struct EntityDefinedData {
 
             int field_0x0[9]; // 0x00000000 length: 36
-            pointer EntityCallbacks[44]; // 0x00000024 length: 176
+            EntityUpdateCallback* EntityCallbacks[44]; // 0x00000024 length: 176
             GmIDInt EntityPropertyArray_1[45]; // 0x000000D4 length: 180
             char FireAnimationFrames1[36]; // 0x00000188 length: 36
             int EntityPropertyArray_2[45]; // 0x000001AC length: 180
@@ -36,7 +40,7 @@ namespace Map {
             uint EntityTypeArrayForProjectileRange[38]; // 0x00000354 length: 152
             undefined1 padding_0x3ec[28]; // 0x000003EC length: 28
             char FireAnimationFrames4[28]; // 0x00000408 length: 28
-            int EntityArrayCurveTypeForProjectileType[45]; // 0x00000424 length: 180
+            ProjectileCurveTypeInt EntityArrayCurveTypeForProjectileType[45]; // 0x00000424 length: 180
             byte FireAnimationFrames5[28]; // 0x000004D8 length: 28
             int EntityArrayProjectileVelocityForProjectileType[45]; // 0x000004F4 length: 180
             char FireAnimationFrames6[28]; // 0x000005A8 length: 28

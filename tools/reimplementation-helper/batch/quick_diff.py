@@ -1,12 +1,14 @@
 """Compile ONE source file and diff its code against the original function, in seconds.
 
-usage: quick_diff.py FILE.cpp... [-q] [-s] [--name FUNCTION]
+usage: quick_diff.py FILE.cpp... [-q] [-s] [-d] [--name FUNCTION]
 
 Compiles each file with a DLL compile command plus /FA (no link, no reccmp), disassembles the original function
 at the file's `// FUNCTION:` address straight from `_original/` with capstone, normalizes both streams (globals,
 call/jump targets and esp slots become tokens) and prints a difflib ratio and a unified diff (- original, + ours).
 `-q` prints the ratio only; `-s` keeps `[esp + N]` offsets instead of collapsing them to one token, for chasing
-stack-slot assignment (declaration order) once everything else matches.
+stack-slot assignment (declaration order) once everything else matches. `-d` writes a branch target as `Lf` or `Lb`
+(forward/backward) instead of `L`: a layout where the same block copy exists on both sides but the jumps reach a
+different one scores 1.0000 without it and ~97% in reccmp.
 
 This is a triage loop, not the score: it is stricter than reccmp about register names and looser about stack
 offsets and constants, so confirm a 1.0000 with `reccmp_report.py --run`. Unlike reccmp it shows the *whole*
@@ -28,9 +30,10 @@ import common
 
 quiet = '-q' in sys.argv
 keep_slots = '-s' in sys.argv
+keep_direction = '-d' in sys.argv
 # --name NAME: diff that function of a file holding several `// FUNCTION:` markers (default: the first)
 want = sys.argv[sys.argv.index('--name') + 1] if '--name' in sys.argv else None
-_skip = {'-q', '-s', '--name'} | ({want} if want else set())
+_skip = {'-q', '-s', '-d', '--name'} | ({want} if want else set())
 files = [os.path.abspath(f) for f in sys.argv[1:] if f not in _skip]
 if not files and __name__ == "__main__":
     sys.exit(__doc__)
@@ -39,7 +42,10 @@ os.chdir(ROOT)
 ENV = common.build_env()
 ENV['PATH'] = os.path.join(ROOT, 'MSVC1400-SP1', 'Common7', 'IDE') + os.pathsep + ENV['PATH']
 cc = json.load(open('build-RelWithDebInfo/compile_commands.json'))
-base = [e for e in cc if 'OpenSHC.dll.dir' in e['command'] and '/src/OpenSHC/' in e['file'].replace(chr(92), '/')][0]
+cands = [e for e in cc if 'OpenSHC.dll.dir' in e['command'] and '/src/OpenSHC/' in e['file'].replace(chr(92), '/')]
+# a /GL object writes no /FA listing, so take the command of a file outside cmake/compiler-flags-gl.txt
+base = ([e for e in cands if ' /GL' not in e['command']] or cands)[0]
+base = dict(base, command=base['command'].replace(' /GL', ''))
 # QD_OUT picks the output folder, so concurrent runs (quick_reorder.py) do not share x.asm
 out = ROOT + '/build-RelWithDebInfo/batch/' + os.environ.get('QD_OUT', 'quick')
 os.makedirs(out, exist_ok=True)
@@ -67,6 +73,25 @@ def num(m):
     return 'G' if v >= 0x400000 else hex(v)
 
 
+def pads_to(jmp):
+    """True if `jmp` only skips padding: a direct forward jump over nothing but nop-equivalents."""
+    try:
+        t = int(jmp.op_str, 16)
+    except ValueError:
+        return False
+    start = jmp.address + jmp.size
+    if not start < t <= start + 15:
+        return False
+    o = off(start)
+    a = start
+    for p in md.disasm(d[o:o + (t - start)], start):
+        if not (p.mnemonic in ('nop', 'int3') or p.mnemonic == 'lea' and re.match(r'(\w+), \[\1\]$', p.op_str)
+                or p.mnemonic == 'mov' and p.op_str == 'edi, edi'):
+            return False
+        a = p.address + p.size
+    return a == t
+
+
 def orig(va):
     o = off(va)
     res = []
@@ -85,7 +110,7 @@ def orig(va):
                 t = int(i.op_str, 16)
                 if i.mnemonic != 'call' and va <= t < va + 20000:
                     maxtarget = max(maxtarget, t)
-                    s = i.mnemonic + ' L'
+                    s = i.mnemonic + (' L' if not keep_direction else ' Lf' if t > i.address else ' Lb')
                 else:
                     s = i.mnemonic + ' F'
             except ValueError:
@@ -98,6 +123,10 @@ def orig(va):
             s = re.sub(r'(\w+) [+] G\b', r'\1 + G', s)
         if i.mnemonic == 'nop' or s.startswith('lea ') and re.match(r'lea (\w+), \[\1\]$', s) or s in ('mov edi, edi',):
             prev = prev
+            continue
+        if i.mnemonic == 'jmp' and pads_to(i):
+            # MSVC aligns a loop head by jumping over its padding (`eb 03` + `lea ecx, [ecx]`); our
+            # listing writes that whole run as `npad N`, which is dropped on our side
             continue
         res.append(s.strip())
         prev = i.mnemonic
