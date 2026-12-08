@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
+#include "OpenSHC/Globals/DAT_TribesState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 
 namespace OpenSHC {
@@ -50,7 +51,8 @@ namespace Map {
                 if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::isComputerManagedNonPeasant, DAT_UnitsState::ptr)(
                         unitID)
                     != FALSE) {
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe, this)(unitID, tribeID);
+                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
+                        unitID, tribeID);
                     continue;
                 }
                 if (DAT_UnitsState::instance.units[unitID].dying != 0) {
