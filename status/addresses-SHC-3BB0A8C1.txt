@@ -65461,7 +65461,7 @@ SHC_3BB0A8C1_0x0056B0E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0056B970 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0056C560 | 76.7% | register allocation differs (slot ID/zero constant placement); the original reads currentGameMode twice at the top where ours loads it once, keeps 1 in edi in the wall attack, and tail-merges the two hurt-SFX calls and the sit-down arm's idle return into the cached-state arm
+SHC_3BB0A8C1_0x0056C560 | 76.3% | register allocation differs: the original keeps owner in edx and building in ebx at the top and never enregisters currentGameMode (ours holds it in edx); the campfire arm places cachedState = 12 after its test; 0 and 1 held in ebp/edi in the wall-attack arm with the tails merged on them; the two hurt-SFX calls share one tail
 
 SHC_3BB0A8C1_0x0056DAC0 | 0.0% | Pending
 
