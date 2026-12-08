@@ -24,9 +24,9 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004C13F0
     void MapPropertiesState::spawnInvasionEventAttackWave()
     {
-        DAT_TroopValueState::instance.attackInfo.inv_count = DAT_TroopValueState::instance.attackInfo.inv_count + 1;
         int tribe = 0;
         int edge = 0;
+        DAT_TroopValueState::instance.attackInfo.inv_count = DAT_TroopValueState::instance.attackInfo.inv_count + 1;
         if (DAT_TroopValueState::instance.attackInfo.inv_count >= 50) {
             DAT_TroopValueState::instance.attackInfo.inv_count = 1;
         }
@@ -166,38 +166,32 @@ namespace Map {
                 divisor = 10;
                 break;
             }
+            int remaining = count;
             // siege engines are only counted
-            switch (troopType) {
-            case 0x16:
+            if (troopType == 0x16) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][0] += count;
-                break;
-            case 0x17:
+            } else if (troopType == 0x17) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][1] += count;
-                break;
-            case 0x13:
+            } else if (troopType == 0x13) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][2] += count;
-                break;
-            case 0x14:
+            } else if (troopType == 0x14) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][3] += count;
-                break;
-            case 0x15:
+            } else if (troopType == 0x15) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][4] += count;
-                break;
-            case 0x18:
+            } else if (troopType == 0x18) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][8] += count;
-                break;
-            default:
+            } else {
                 // split the troops into groups of about a tenth, one per map edge signpost in turn
-                int perTribe = count / (count / divisor + 1);
-                while (count > 0) {
-                    if (perTribe > count) {
-                        perTribe = count;
+                int perTribe = remaining / (remaining / divisor + 1);
+                while (remaining > 0) {
+                    if (perTribe > remaining) {
+                        perTribe = remaining;
                     }
                     int const signpost
                         = DAT_TroopValueState::instance.attackInfo
@@ -208,12 +202,11 @@ namespace Map {
                         this->invasionEventContent.crusaderArabian + 2, (UnitType)unitType, (UnitType)0, perTribe, 0);
                     tribe = tribe + 1;
                     edge = edge + 1;
-                    count = count - perTribe;
+                    remaining = remaining - perTribe;
                     if (edge >= DAT_GameState::instance.mapAndTime.signpostsMapEdgeDataCounter) {
                         edge = 0;
                     }
                 }
-                break;
             }
         }
         switch (this->invasionEventContent.crusaderArabian) {
