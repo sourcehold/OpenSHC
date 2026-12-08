@@ -17,22 +17,20 @@
 namespace OpenSHC {
 namespace Map {
 
-// The original does not use ebp as a general register here, although its neighbour UpdateFireEater does:
-// frame-pointer omission (/Oy) was off for this one function. With it on, the constant 1 takes ebp for the whole
-// function, where the original keeps it in ecx up to the first call and writes it as an immediate afterwards.
+// frame-pointer omission off for this function only: the original never uses the frame pointer as a register here
 #pragma optimize("y", off)
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00549090
     void Units::UpdateJuggler()
     {
-        // one owner read for both PlayerData uses (the original computes the offset once)
+        // one owner read for both PlayerData uses
         int const owner = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
         DAT_GameState::instance.playerDataArray[owner].nonInteractiveCitizenCountUnk++;
         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].jugglerCount++;
         UnitStateShort const state = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic;
         DAT_GameState::instance.playerDataArray[owner].areCarnivalUnitsPresent = TRUE;
-        // one chain whose arms fall out of it: with a block per state that returns, the match is lost
+        // one if/else chain: a returning block per state does not match
         if (state == OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
@@ -164,7 +162,7 @@ namespace Map {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame
                 = DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x7d9c
                       [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber];
-            // falls out of the chain instead of returning: states 2, 3 and 4 share the fire state's copy of this tail
+            // no return: states 2, 3 and 4 share the fire state's copy of this tail
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame <= 0) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
