@@ -1,6 +1,5 @@
-#include "../../Audio.func.hpp"
+#include "../SFX.func.hpp"
 
-#include "OpenSHC/Audio/SFX.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -37,8 +36,8 @@ namespace Audio {
             }
             count = count + 1;
         }
-        int highestPoints;
         for (int rank = 0; rank < count; rank++) {
+            int highestPoints;
             int highestIndex = -1;
             for (int i = 0; i < count; i++) {
                 if (playerPoints[i][0] != 0 && (highestIndex == -1 || playerPoints[i][1] > highestPoints)) {
@@ -51,9 +50,7 @@ namespace Audio {
             }
             int const id = playerPoints[highestIndex][0];
             if (id == playerID) {
-                // The original loads the entry into a register before comparing it, which needs a second use of
-                // id. deadPlayers is never read, so the compiler drops this store before the return, but only
-                // after it kept the load (deadPlayers[rank] = id matches as well).
+                // dead store kept from the original: it is what keeps id in a register for the comparison
                 deadPlayers[id] = 0;
                 return rank + 1;
             }
