@@ -24,21 +24,21 @@ namespace Map {
 
         void __cdecl UpdateCrossbowArrowEntity();
 
-        void __cdecl UpdateEntity_20_37();
+        void __cdecl UpdateBallistaBoltEntity();
 
-        void __cdecl UpdateEntity_21();
+        void __cdecl UpdateDustCloudEntity();
 
         void __cdecl UpdateEntity_PoisonCloud();
 
         void __cdecl UpdateEntity_CowFlying();
 
-        void __cdecl UpdateEntity_26();
+        void __cdecl UpdateExplosionEntity();
 
         void __cdecl UpdateEntity_27();
 
-        void __cdecl UpdateEntity_28();
+        void __cdecl UpdateCrowEntity();
 
-        void __cdecl UpdateEntity_29();
+        void __cdecl UpdateSeagullEntity();
 
         void __cdecl UpdateEntity_30();
 
