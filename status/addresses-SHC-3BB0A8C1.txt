@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 43.6% | frame 0x68 vs 0x64: one local too many remains after splitting the Ghidra-merged locals (sVar30, _yOffset_01, iVar26) per use in the unit-drawing block; the entity block still shares them and the unit block's draw-position code differs in structure
+SHC_3BB0A8C1_0x004E8CF0 | 45.8% | frame 0x68 vs 0x64: one local too many remains after splitting the Ghidra-merged locals (sVar30, _yOffset_01, iVar26) per use in the unit-drawing block; the entity loop's latch follows the batch call in the original but the render calls in ours (skipEntity flag), and the unit block's draw-position code differs in structure
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 

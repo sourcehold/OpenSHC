@@ -134,7 +134,6 @@ namespace Rendering {
         int offI;
         int flagYB;
         int floatY;
-        int floatSprite;
         int iVar27;
         int iVar28;
         uint uVar29;
@@ -151,7 +150,6 @@ namespace Rendering {
         short drawYOffsetD;
         short healthRating;
         short field6e;
-        short field6c;
         short blendA;
         short blendB;
         short overlayPicture;
@@ -193,7 +191,6 @@ namespace Rendering {
         int imageF;
         int flagXB;
         int selectX;
-        int floatX;
         int _flatView;
         int _viewportHeight;
         int viewportWidth;
@@ -818,11 +815,11 @@ namespace Rendering {
                                 + 7);
                     }
                     if (local_54 != 0) {
-                        if (*this->viewportState.ptrColor == COL_MAGENTA::instance.shortValue) {
-                            *this->viewportState.ptrColor = uVar9;
-                        } else {
-                            this->viewportState.mouseRayUnitID = 0;
+                        if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA::instance.shortValue) {
                             this->viewportState.mouseRayBuildingID = local_54;
+                            this->viewportState.mouseRayUnitID = 0;
+                        } else {
+                            *this->viewportState.ptrColor = uVar9;
                         }
                     }
                     if ((DAT_00ed3148::instance & 0x201) == 0 && local_54 == 0) {
@@ -1410,11 +1407,12 @@ namespace Rendering {
                                                 }
                                             }
                                         LAB_004ea966:
-                                            if (*this->viewportState.ptrColor == COL_MAGENTA::instance.shortValue) {
-                                                *this->viewportState.ptrColor = uVar9;
-                                            } else {
+                                            if (*this->viewportState.ptrColor
+                                                != (ushort)COL_MAGENTA::instance.shortValue) {
                                                 this->viewportState.mouseRayUnitID = unitID;
                                                 this->viewportState.mouseRayBuildingID = 0;
+                                            } else {
+                                                *this->viewportState.ptrColor = uVar9;
                                             }
                                         }
                                     } else {
@@ -1477,11 +1475,12 @@ namespace Rendering {
                                                     + (int)
                                                         DAT_TextureRenderCoreObject::instance.gmProcessedImageData))),
                                                 (int)((char)bVar15));
-                                            if (*this->viewportState.ptrColor == COL_MAGENTA::instance.shortValue) {
-                                                *this->viewportState.ptrColor = uVar9;
-                                            } else {
+                                            if (*this->viewportState.ptrColor
+                                                != (ushort)COL_MAGENTA::instance.shortValue) {
                                                 this->viewportState.mouseRayUnitID = unitID;
                                                 this->viewportState.mouseRayBuildingID = 0;
+                                            } else {
+                                                *this->viewportState.ptrColor = uVar9;
                                             }
                                         } else {
                                             if (DAT_UnitsState::instance.units[unitID].graphicSize == 4) {
@@ -1652,11 +1651,12 @@ namespace Rendering {
                                                 }
                                             }
                                         LAB_004eadfa:
-                                            if (*this->viewportState.ptrColor == COL_MAGENTA::instance.shortValue) {
-                                                *this->viewportState.ptrColor = uVar9;
-                                            } else {
+                                            if (*this->viewportState.ptrColor
+                                                != (ushort)COL_MAGENTA::instance.shortValue) {
                                                 this->viewportState.mouseRayUnitID = unitID;
                                                 this->viewportState.mouseRayBuildingID = 0;
+                                            } else {
+                                                *this->viewportState.ptrColor = uVar9;
                                             }
                                         }
                                         if (DAT_UnitsState::instance.units[unitID].isSelected != 0
@@ -1741,99 +1741,110 @@ namespace Rendering {
                                                 OpenSHC::IO::Graphics::GID_FLOATS_NEW, field6e + 220, 0);
                                             DAT_UnitsState::instance.units[unitID].field_0x6e = 0;
                                         }
-                                        field6c = DAT_UnitsState::instance.units[unitID].field_0x6c;
-                                        if (field6c == 1) {
-                                            floatSprite = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 48;
-                                            iVar18 = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 70
-                                                + DAT_UnitsState::instance.units[unitID].drawY;
-                                            floatX = DAT_UnitsState::instance.units[unitID].field_0x2a - 53
-                                                + DAT_UnitsState::instance.units[unitID].drawX;
-                                            iVar27 = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 32;
-                                        } else if (field6c == 2) {
-                                            floatX = 0;
-                                            iVar18 = 0;
+                                        switch (DAT_UnitsState::instance.units[unitID].field_0x6c) {
+                                        case 1:
+                                            MACRO_CALL_MEMBER(
+                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                                DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                                                DAT_TileMapState::instance.cursorOverlayAnimationFrame + 32,
+                                                DAT_UnitsState::instance.units[unitID].field_0x2a - 53
+                                                    + DAT_UnitsState::instance.units[unitID].drawX,
+                                                DAT_UnitsState::instance.units[unitID].someDrawYOffset - 70
+                                                    + DAT_UnitsState::instance.units[unitID].drawY,
+                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                                                DAT_TileMapState::instance.cursorOverlayAnimationFrame + 48, 0);
+                                            DAT_UnitsState::instance.units[unitID].field_0x6c = 0;
+                                            break;
+                                        case 2: {
+                                            int offsetX = 0;
+                                            int offsetY = 0;
                                             switch (DAT_UnitsState::instance.units[unitID].unitType) {
                                             case OpenSHC::Map::Units::UT_S_CATAPULT:
-                                                floatX = 41;
-                                                iVar18 = 58;
+                                                offsetX = 41;
+                                                offsetY = 58;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_TREBUCHET:
                                             case OpenSHC::Map::Units::UT_S_TOWER:
-                                                floatX = 79;
-                                                iVar18 = 56;
+                                                offsetX = 79;
+                                                offsetY = 56;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
-                                                floatX = 36;
-                                                iVar18 = 61;
+                                                offsetX = 36;
+                                                offsetY = 61;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_SHIELD:
-                                                floatX = -3;
-                                                iVar18 = 60;
+                                                offsetX = -3;
+                                                offsetY = 60;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_MANGONEL:
-                                                floatX = 43;
-                                                iVar18 = 35;
+                                                offsetX = 43;
+                                                offsetY = 35;
                                                 break;
                                             case OpenSHC::Map::Units::UT_S_BALLISTA:
                                             case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                                                iVar18 = 36;
-                                                floatX = 19;
+                                                offsetX = 19;
+                                                offsetY = 36;
                                                 break;
                                             }
-                                            floatSprite = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 132;
-                                            iVar18 = (DAT_UnitsState::instance.units[unitID].someDrawYOffset - iVar18)
-                                                + DAT_UnitsState::instance.units[unitID].drawY;
-                                            floatX = DAT_UnitsState::instance.units[unitID].drawX + floatX;
-                                            iVar27 = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 116;
-                                        } else {
-                                            if (field6c != 3)
-                                                goto LAB_004eb1be;
-                                            iVar18 = 0;
-                                            floatX = 0;
-                                            switch (DAT_UnitsState::instance.units[unitID].unitType) {
-                                            case OpenSHC::Map::Units::UT_S_CATAPULT:
-                                                floatX = 41;
-                                                iVar18 = 58;
-                                                break;
-                                            case OpenSHC::Map::Units::UT_S_TREBUCHET:
-                                            case OpenSHC::Map::Units::UT_S_TOWER:
-                                                floatX = 79;
-                                                iVar18 = 56;
-                                                break;
-                                            case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
-                                                floatX = 36;
-                                                iVar18 = 61;
-                                                break;
-                                            case OpenSHC::Map::Units::UT_S_SHIELD:
-                                                floatX = -3;
-                                                iVar18 = 60;
-                                                break;
-                                            case OpenSHC::Map::Units::UT_S_MANGONEL:
-                                                floatX = 43;
-                                                iVar18 = 35;
-                                                break;
-                                            case OpenSHC::Map::Units::UT_S_BALLISTA:
-                                            case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                                                iVar18 = 36;
-                                                floatX = 19;
-                                                break;
-                                            }
-                                            floatSprite = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 164;
-                                            iVar18 = (DAT_UnitsState::instance.units[unitID].someDrawYOffset - iVar18)
-                                                + DAT_UnitsState::instance.units[unitID].drawY;
-                                            floatX = DAT_UnitsState::instance.units[unitID].drawX + floatX;
-                                            iVar27 = DAT_TileMapState::instance.cursorOverlayAnimationFrame + 148;
+                                            MACRO_CALL_MEMBER(
+                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                                DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                                                DAT_TileMapState::instance.cursorOverlayAnimationFrame + 116,
+                                                DAT_UnitsState::instance.units[unitID].drawX + offsetX,
+                                                (DAT_UnitsState::instance.units[unitID].someDrawYOffset - offsetY)
+                                                    + DAT_UnitsState::instance.units[unitID].drawY,
+                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                                                DAT_TileMapState::instance.cursorOverlayAnimationFrame + 132, 0);
+                                            DAT_UnitsState::instance.units[unitID].field_0x6c = 0;
+                                            break;
                                         }
-                                        MACRO_CALL_MEMBER(
-                                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
-                                            DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                                            iVar27, floatX, iVar18, OpenSHC::IO::Graphics::GID_FLOATS_NEW, floatSprite,
-                                            0);
-                                        DAT_UnitsState::instance.units[unitID].field_0x6c = 0;
+                                        case 3: {
+                                            int offsetX = 0;
+                                            int offsetY = 0;
+                                            switch (DAT_UnitsState::instance.units[unitID].unitType) {
+                                            case OpenSHC::Map::Units::UT_S_CATAPULT:
+                                                offsetX = 41;
+                                                offsetY = 58;
+                                                break;
+                                            case OpenSHC::Map::Units::UT_S_TREBUCHET:
+                                            case OpenSHC::Map::Units::UT_S_TOWER:
+                                                offsetX = 79;
+                                                offsetY = 56;
+                                                break;
+                                            case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
+                                                offsetX = 36;
+                                                offsetY = 61;
+                                                break;
+                                            case OpenSHC::Map::Units::UT_S_SHIELD:
+                                                offsetX = -3;
+                                                offsetY = 60;
+                                                break;
+                                            case OpenSHC::Map::Units::UT_S_MANGONEL:
+                                                offsetX = 43;
+                                                offsetY = 35;
+                                                break;
+                                            case OpenSHC::Map::Units::UT_S_BALLISTA:
+                                            case OpenSHC::Map::Units::UT_S_FBALLISTA:
+                                                offsetX = 19;
+                                                offsetY = 36;
+                                                break;
+                                            }
+                                            MACRO_CALL_MEMBER(
+                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                                DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                                                DAT_TileMapState::instance.cursorOverlayAnimationFrame + 148,
+                                                DAT_UnitsState::instance.units[unitID].drawX + offsetX,
+                                                (DAT_UnitsState::instance.units[unitID].someDrawYOffset - offsetY)
+                                                    + DAT_UnitsState::instance.units[unitID].drawY,
+                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                                                DAT_TileMapState::instance.cursorOverlayAnimationFrame + 164, 0);
+                                            DAT_UnitsState::instance.units[unitID].field_0x6c = 0;
+                                            break;
+                                        }
+                                        }
                                     }
                                 }
                             }
-                        LAB_004eb1be:
                             unitID = (int)(short)DAT_UnitsState::instance.units[unitID].nextUnitOnTheSameTile;
                             if ((DAT_GameSynchronyState::instance.syncStatus != 0) || (unitID < 1))
                                 break;
@@ -2427,11 +2438,11 @@ namespace Rendering {
                                 }
                             }
                         }
-                        if (*this->viewportState.ptrColor == COL_MAGENTA::instance.shortValue) {
-                            *this->viewportState.ptrColor = uVar9;
-                        } else {
+                        if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA::instance.shortValue) {
                             this->viewportState.mouseRayUnitID = 0;
                             this->viewportState.mouseRayBuildingID = uVar29;
+                        } else {
+                            *this->viewportState.ptrColor = uVar9;
                         }
                     }
                     if ((DAT_00ed3148::instance & 8) != 0 && (*puVar1 & 0x4000) != 0) {
