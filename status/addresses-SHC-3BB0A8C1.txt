@@ -61371,7 +61371,7 @@ SHC_3BB0A8C1_0x00549082 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00549083 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00549090 | 76.4% | 76.4 with or without OPENSHC_FUNCTION_VISIBILITY_UNITS, with its reimplemented callees from main in the build; the constant 1 takes ebp (callee-saved) as in UpdateFireEater, while the original keeps it in ecx and writes later uses as immediates
+SHC_3BB0A8C1_0x00549090 | 73.1% | the constant 1 takes ebp (callee-saved) for the whole function, while the original keeps it in ecx up to the first call on each path and writes later uses as immediates; because of that the fire state's idle return merges into state 2's copy (the original keeps both, ecx against an immediate)
 
 SHC_3BB0A8C1_0x00549620 | 0.0% | Pending
 

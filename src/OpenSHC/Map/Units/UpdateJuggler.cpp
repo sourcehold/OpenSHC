@@ -159,20 +159,19 @@ namespace Map {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame
                 = DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x7d9c
                       [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber];
-            // falls out of the chain instead of returning: states 2, 3 and 4 share the fire state's copy of this tail
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame <= 0) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                     = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
                 DAT_UnitHasBecomeIdle::instance = 1;
-            } else {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
-                    = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame + 144;
-                if (DAT_UnitHasBecomeIdle::instance != 0) {
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
-                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                        = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-                }
+                return;
+            }
+            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
+                = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame + 144;
+            if (DAT_UnitHasBecomeIdle::instance != 0) {
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
+                    = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
             }
         } else if (state == OpenSHC::Map::Units::States::US_STATE_3Unk) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
@@ -245,7 +244,6 @@ namespace Map {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                     = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
                 DAT_UnitHasBecomeIdle::instance = 1;
-                // the tail states 2, 3 and 4 share: this copy keeps its return
                 return;
             }
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
