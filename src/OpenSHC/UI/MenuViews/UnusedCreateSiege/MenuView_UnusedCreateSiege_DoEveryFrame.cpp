@@ -59,7 +59,7 @@ namespace UI {
                 if (!DAT_BottomLeftTextDisplayState::instance.currentlyDisplayedTextIsDisplayedUnk) {
                     // "Use the pre-built map and fixed amounts of stone and gold to build the strongest castle ..."
                     DAT_TextManagerObject::instance.field_0x24 = 1;
-                    // every position in front of a text lookup is named, y first (inline rotates eax/ecx/edx)
+                    // the text positions are named locals, y first: that gives the original's register order
                     int const textY = DAT_MenuHandlerState::instance.y + 118;
                     int const textX = DAT_MenuHandlerState::instance.x + 18;
                     MACRO_CALL_MEMBER(
@@ -115,7 +115,7 @@ namespace UI {
                     // x and y move to the preview's top left corner
                     int previewSize;
                     switch (mapSize) {
-                    case 100:
+                    case OpenSHC::Map::MC_MAP_SIZE_100:
                         x -= 50;
                         y -= 50;
                         MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::renderMinimapEditor,
@@ -191,7 +191,7 @@ namespace UI {
                         break;
                     }
 
-                    // the size label at the top right (x += previewSize: quick_diff 0.9760 -> 0.8617)
+                    // the size label at the top right; a local for its x, not x += previewSize, as in the original
                     int const labelX = x + previewSize;
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
                         labelX
