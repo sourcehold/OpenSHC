@@ -244,7 +244,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             MACRO_CALL_MEMBER(UI::Rendering::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(
                 1);
         }
-    LAB_004b2cfd:
         DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
         DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
         break;
@@ -1327,10 +1326,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk) {
                 MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(
                     0);
-                goto LAB_004b2cfd;
+            } else {
+                MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(
+                    1);
             }
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::resetupViewport, DAT_ViewportRenderState::ptr)(1);
-            goto LAB_004b2cfd;
+            DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
+            DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
+            break;
         case 'Q':
             /*
               Q
@@ -1812,7 +1814,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         + DAT_ViewportRenderState::instance.viewportState.mbr_0xac + _screenOffset);
             } else {
                 _tile = DAT_GameState::instance.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6];
-                if (-1 < *(int*)&_tile) {
+                if (*(int*)&_tile >= 0) {
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnTile, DAT_ViewportRenderState::ptr)(
                         *(int*)&_tile);
                 }
