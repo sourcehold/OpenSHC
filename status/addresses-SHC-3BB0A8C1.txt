@@ -519,7 +519,7 @@ SHC_3BB0A8C1_0x00402BCC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00402BD0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402C50 | 0.0% | Pending
+SHC_3BB0A8C1_0x00402C50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00402DA0 | 100.0% | Reimplemented
 
@@ -1699,7 +1699,7 @@ SHC_3BB0A8C1_0x004054D5 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004054E0 | 100.0% | Pending
 
-SHC_3BB0A8C1_0x00405680 | 0.0% | Pending
+SHC_3BB0A8C1_0x00405680 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00405B70 | 100.0% | Reimplemented
 
@@ -13589,7 +13589,7 @@ SHC_3BB0A8C1_0x0043E4E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043E540 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0043E5A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0043E5A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043E5F0 | 100.0% | Reimplemented
 
@@ -16371,7 +16371,7 @@ SHC_3BB0A8C1_0x00447CF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00447D30 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00447DC0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00447DC0 | 100.0% | Reimplemented (counted: only the 30.0 float constant name differs)
 
 SHC_3BB0A8C1_0x00447FA0 | 0.0% | Pending
 
@@ -17685,7 +17685,7 @@ SHC_3BB0A8C1_0x004580C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004580F0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00458280 | 0.0% | Pending
+SHC_3BB0A8C1_0x00458280 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458360 | 0.0% | Pending
 
@@ -17733,7 +17733,7 @@ SHC_3BB0A8C1_0x00458A70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458A80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00458AD0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00458AD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458D38 | 0.0% | Pending
 
@@ -17749,7 +17749,7 @@ SHC_3BB0A8C1_0x00458D50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00458E60 | 0.0% | Pending
+SHC_3BB0A8C1_0x00458E60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458EC0 | 100.0% | Reimplemented
 
@@ -18707,7 +18707,7 @@ SHC_3BB0A8C1_0x0045EF80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0045EF84 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0045EF90 | 0.0% | Pending
+SHC_3BB0A8C1_0x0045EF90 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F080 | 100.0% | Reimplemented
 
@@ -24359,7 +24359,7 @@ SHC_3BB0A8C1_0x00497080 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00497180 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00497280 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497280 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004974D0 | 0.0% | Pending
 
@@ -24395,7 +24395,7 @@ SHC_3BB0A8C1_0x00499DC0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00499FA0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049A1C0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049A1C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049A2E0 | 0.0% | Pending
 
@@ -24655,7 +24655,7 @@ SHC_3BB0A8C1_0x0049C360 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049C361 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049C370 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049C370 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049C4A0 | 0.0% | Pending
 
@@ -24687,9 +24687,9 @@ SHC_3BB0A8C1_0x0049D470 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049D520 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049D640 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049D640 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0049D880 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049D880 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049D970 | 0.0% | Pending
 
@@ -24697,7 +24697,7 @@ SHC_3BB0A8C1_0x0049DB30 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049DDC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049E0D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049E0D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049E510 | 100.0% | Reimplemented
 
@@ -24725,7 +24725,7 @@ SHC_3BB0A8C1_0x0049FD10 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049FD70 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049FF20 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049FF20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A0050 | 0.0% | Pending
 
@@ -25171,7 +25171,7 @@ SHC_3BB0A8C1_0x004A1C40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A1CC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A1D30 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A1D30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A1E10 | 0.0% | Pending
 
@@ -25185,7 +25185,7 @@ SHC_3BB0A8C1_0x004A2740 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A27D0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A2A90 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A2A90 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A2B70 | 0.0% | Pending
 
@@ -25207,7 +25207,7 @@ SHC_3BB0A8C1_0x004A2F00 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A31D0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A3220 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A3220 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A36B0 | 100.0% | Reimplemented
 
@@ -25229,13 +25229,13 @@ SHC_3BB0A8C1_0x004A4550 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A46C0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A4930 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A4930 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A4B30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A4B80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A4BB0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A4BB0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A4C70 | 100.0% | Reimplemented
 
@@ -25257,7 +25257,7 @@ SHC_3BB0A8C1_0x004A5420 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A5770 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A58A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A58A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A5980 | 0.0% | Pending
 
@@ -25277,11 +25277,11 @@ SHC_3BB0A8C1_0x004A6120 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A6520 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A65E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A65E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A66D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A67D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A67D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A6940 | 100.0% | Reimplemented
 
@@ -29881,7 +29881,7 @@ SHC_3BB0A8C1_0x004BC100 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BC104 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BC110 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BC110 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004BC1C0 | 100.0% | Pending
 
@@ -30243,7 +30243,7 @@ SHC_3BB0A8C1_0x004BD7F0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BD7F4 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BD800 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BD800 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004BD970 | 0.0% | Pending
 
@@ -34143,13 +34143,13 @@ SHC_3BB0A8C1_0x004C62A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004C62C0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C6820 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C6820 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C6880 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C6880 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004C68D0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C6B20 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C6B20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004C6B90 | 0.0% | Pending
 
@@ -35565,9 +35565,9 @@ SHC_3BB0A8C1_0x004D5010 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D5180 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D52A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004D52A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D5370 | 0.0% | Pending
+SHC_3BB0A8C1_0x004D5370 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D53A0 | 0.0% | Pending
 
@@ -36023,7 +36023,7 @@ SHC_3BB0A8C1_0x004D9270 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D9290 | 100.0% | Reimplemented (counted: only the instance[i - 1] address label differs)
 
-SHC_3BB0A8C1_0x004D9400 | 0.0% | Pending
+SHC_3BB0A8C1_0x004D9400 | 100.0% | Reimplemented (counted: only the labels of two array[-1] addresses differ)
 
 SHC_3BB0A8C1_0x004D9520 | 0.0% | Pending
 
@@ -36207,7 +36207,7 @@ SHC_3BB0A8C1_0x004DB600 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DB7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DB8B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DB8B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DBAF0 | 100.0% | Reimplemented
 
@@ -38317,7 +38317,7 @@ SHC_3BB0A8C1_0x004F1C50 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004F1C60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F1CE0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F1CE0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F1FDC | 0.0% | Pending
 
@@ -49235,7 +49235,7 @@ SHC_3BB0A8C1_0x0052B9E8 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052B9F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052BA10 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052BA10 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052BB40 | 0.0% | Pending
 
@@ -49297,7 +49297,7 @@ SHC_3BB0A8C1_0x0052DF50 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052DF60 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052E020 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052E020 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052E120 | 0.0% | Pending
 
