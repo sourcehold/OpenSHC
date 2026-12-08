@@ -26919,7 +26919,7 @@ SHC_3BB0A8C1_0x004B6640 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B6680 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B66C0 | 98.3% | The siege engines' colour index and two loads differ
+SHC_3BB0A8C1_0x004B66C0 | 98.3% | The siege engines' colour index folds the original's -8 into the table base, and two reloads at the first unit loop's back edge are swapped (a tie that moves with the declaration count)
 
 SHC_3BB0A8C1_0x004B6C20 | 0.0% | Pending
 
