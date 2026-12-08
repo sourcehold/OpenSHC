@@ -1256,10 +1256,25 @@ namespace UI {
                                                                 == Game::GM_SOLITARY
                                                             || DAT_GameState::instance.mapAndTime.skirmishStrongWalls
                                                                 == 0
-                                                            || unitType == Map::Units::UT_S_BATTERINGRAM)
-                                                            goto wallRangeReach;
-                                                        id = -1;
-                                                        siegeUnitSelectedUnk = TRUE;
+                                                            || unitType == Map::Units::UT_S_BATTERINGRAM) {
+                                                            id = 100000000;
+                                                            attackRange = MACRO_CALL_MEMBER(
+                                                                Map::Buildings::BuildingsState_Func::
+                                                                    canUnitReachAdjacentTile,
+                                                                DAT_BuildingsState::ptr)(
+                                                                DAT_ViewportRenderState::instance.viewportState
+                                                                    .mouseAtomRefFloorTile,
+                                                                combatUnitID);
+                                                            if (!attackRange) {
+                                                                id = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::
+                                                                                           selectionHasNoRangedUnits,
+                                                                    DAT_UnitsState::ptr)();
+                                                                id = (-(uint)(id) & 0xfffff49b) + 2916;
+                                                            }
+                                                        } else {
+                                                            id = -1;
+                                                            siegeUnitSelectedUnk = TRUE;
+                                                        }
                                                         break;
                                                     case Map::Units::UT_S_CATAPULT:
                                                         id = 5625;
@@ -1271,7 +1286,6 @@ namespace UI {
                                                         id = 4900;
                                                         break;
                                                     case Map::Units::UT_S_TOWER:
-                                                    wallRangeReach:
                                                         id = 100000000;
                                                         attackRange
                                                             = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::
@@ -1673,10 +1687,22 @@ namespace UI {
                             groundWallRangeDefault:
                                 if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY
                                     || !DAT_GameState::instance.mapAndTime.skirmishStrongWalls
-                                    || unitType == Map::Units::UT_S_BATTERINGRAM)
-                                    goto groundWallRangeReach;
-                                id = -1;
-                                siegeUnitSelectedUnk = TRUE;
+                                    || unitType == Map::Units::UT_S_BATTERINGRAM) {
+                                    id = 100000000;
+                                    attackRange = MACRO_CALL_MEMBER(
+                                        Map::Buildings::BuildingsState_Func::canUnitReachAdjacentTile,
+                                        DAT_BuildingsState::ptr)(
+                                        DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile,
+                                        combatUnitID);
+                                    if (!attackRange) {
+                                        id = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
+                                            DAT_UnitsState::ptr)();
+                                        id = (-(uint)(id) & 0xfffff49b) + 2916;
+                                    }
+                                } else {
+                                    id = -1;
+                                    siegeUnitSelectedUnk = TRUE;
+                                }
                                 break;
                             case Map::Units::UT_S_CATAPULT:
                                 id = 5625;
@@ -1688,7 +1714,6 @@ namespace UI {
                                 id = 4900;
                                 break;
                             case Map::Units::UT_S_TOWER:
-                            groundWallRangeReach:
                                 id = 100000000;
                                 attackRange
                                     = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::canUnitReachAdjacentTile,
