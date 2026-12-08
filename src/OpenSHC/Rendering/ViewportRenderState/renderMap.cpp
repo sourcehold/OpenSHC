@@ -1757,6 +1757,7 @@ namespace Rendering {
                                             DAT_UnitsState::instance.units[unitID].field_0x6c = 0;
                                             break;
                                         case 2: {
+                                            int const frame = DAT_TileMapState::instance.cursorOverlayAnimationFrame;
                                             int offsetX = 0;
                                             int offsetY = 0;
                                             switch (DAT_UnitsState::instance.units[unitID].unitType) {
@@ -1790,16 +1791,15 @@ namespace Rendering {
                                             MACRO_CALL_MEMBER(
                                                 OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                                                DAT_TileMapState::instance.cursorOverlayAnimationFrame + 116,
-                                                DAT_UnitsState::instance.units[unitID].drawX + offsetX,
+                                                frame + 116, DAT_UnitsState::instance.units[unitID].drawX + offsetX,
                                                 (DAT_UnitsState::instance.units[unitID].someDrawYOffset - offsetY)
                                                     + DAT_UnitsState::instance.units[unitID].drawY,
-                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                                                DAT_TileMapState::instance.cursorOverlayAnimationFrame + 132, 0);
+                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW, frame + 132, 0);
                                             DAT_UnitsState::instance.units[unitID].field_0x6c = 0;
                                             break;
                                         }
                                         case 3: {
+                                            int const frame = DAT_TileMapState::instance.cursorOverlayAnimationFrame;
                                             int offsetX = 0;
                                             int offsetY = 0;
                                             switch (DAT_UnitsState::instance.units[unitID].unitType) {
@@ -1833,12 +1833,10 @@ namespace Rendering {
                                             MACRO_CALL_MEMBER(
                                                 OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                                                DAT_TileMapState::instance.cursorOverlayAnimationFrame + 148,
-                                                DAT_UnitsState::instance.units[unitID].drawX + offsetX,
+                                                frame + 148, DAT_UnitsState::instance.units[unitID].drawX + offsetX,
                                                 (DAT_UnitsState::instance.units[unitID].someDrawYOffset - offsetY)
                                                     + DAT_UnitsState::instance.units[unitID].drawY,
-                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                                                DAT_TileMapState::instance.cursorOverlayAnimationFrame + 164, 0);
+                                                OpenSHC::IO::Graphics::GID_FLOATS_NEW, frame + 164, 0);
                                             DAT_UnitsState::instance.units[unitID].field_0x6c = 0;
                                             break;
                                         }
