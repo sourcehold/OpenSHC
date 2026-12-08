@@ -1876,7 +1876,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         /*
          **** Note that keydown events are translated in char events if not swalloed   ****      WM_CHAR
          */
-        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleCharacterCode, DAT_UserTextHandlerState::ptr)((byte)wParam);
+        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleCharacterCode, DAT_UserTextHandlerState::ptr)(wParam);
         MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(
             wParam);
         break;
