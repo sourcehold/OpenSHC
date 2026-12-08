@@ -28,6 +28,26 @@ namespace Rendering {
             return;
         }
 
+        // Structurally closer (kind 0.995 -> 0.997, delta 1 -> 0, 306 instructions as the original) but only 95.6%
+        // instead of 96.1%: no zoomedOut local, every test reads this->viewportState.isZoomedOutUnk directly:
+        //
+        //   if (this->viewportState.isZoomedOutUnk == 0) { quadrantX = ...; } else { quadrantX = ...; }
+        //   ...
+        //   do {
+        //       ...
+        //       if (this->viewportState.isZoomedOutUnk == 0) { ... } else { ... }
+        //       ...
+        //       if (this->viewportState.isZoomedOutUnk != 0) {
+        //           tileHeightOffset = tileHeightOffset / 2;
+        //       }
+        //       ...
+        //   } while (probeOffset < 255);
+        //
+        // The field is then reloaded into ecx right before the loop (mov ecx, [esi+0x90]) as in the original, instead
+        // of the first read being spilled to the stack, and the extra mov goes away. What still differs there is
+        // register naming from the first loop block on, and in the zoomed-out arm `(probeDoubledY - windowY) +
+        // viewportY` starts from viewportY in edi instead of from the probeDoubledY stack slot (every spelling of that
+        // sum compiles the same).
         int zoomedOut = this->viewportState.isZoomedOutUnk;
         int quadrantX;
         if (zoomedOut == 0) {
