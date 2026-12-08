@@ -5511,7 +5511,7 @@ SHC_3BB0A8C1_0x00415BF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00415C90 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00415E80 | 99.7% | Only a backward branch offset differs (3 bytes of alignment padding)
+SHC_3BB0A8C1_0x00415E80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00416540 | 100.0% | Reimplemented
 
