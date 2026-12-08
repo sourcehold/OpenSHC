@@ -187,7 +187,6 @@ namespace Map {
             int _unitID_0x1e;
             BOOLEnum BVar16;
             uint _freeTileX;
-            uint uVar17;
             uint x;
             int _unitID_0x11;
             int _unitSelectionIndex;
@@ -623,7 +622,7 @@ namespace Map {
                           blocks, and the jump lengths those blocks are reached by are
                           worth more than the instructions themselves.
                          */
-                        if (iVar11 < 9) {
+                        if (iVar11 <= 8) {
                             iVar11 = 8;
                         }
                         this->tribes[tribeID].field_0x2be = (short)iVar11;
@@ -867,7 +866,7 @@ namespace Map {
                             } while (iVar12 < this->tribes[tribeID].size);
                         }
                         iVar11 = unitInstructionType * 8;
-                        if (iVar11 < 9) {
+                        if (iVar11 <= 8) {
                             iVar11 = 8;
                         }
                         this->tribes[tribeID].field_0x2be = (short)iVar11;
@@ -1935,8 +1934,7 @@ namespace Map {
                                     uVar19 = ((int)DAT_UnitsState::instance.units[iVar11].buildingHeight
                                                  + (int)DAT_UnitsState::instance.units[iVar11].terrainOrClimbHeight)
                                         - uVar19;
-                                    uVar17 = (int)uVar19 >> 0x1f;
-                                    if ((int)((uVar19 ^ uVar17) - uVar17) < 0x11
+                                    if (((int)uVar19 < 0 ? -(int)uVar19 : (int)uVar19) <= 0x10
                                         && (_siegeCrewIndex
                                             = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                                     calculateCanPlayerUnitsNavigateToAreaFromArea,
