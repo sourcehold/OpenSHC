@@ -47,48 +47,6 @@ namespace Map {
           21:57:43.216000
          */
         /*
-          The subscript stays, and this is the measurement that says why nothing else here
-          is worth trying from the instruction counts.
-
-          The original has exactly one `imul .., 0x334` in the whole function; we have 63,
-          because every `this->tribes[tribeID].` recomputes the stride. Caching the base as
-          a shifted `TribesState*` - which keeps the field displacements identical to the
-          subscript's, unlike a `Tribe&` - fixes that completely and brings three separate
-          measures of closeness almost exactly into line:
-
-            imul 0x334        63   -> 1    (original: 1)
-            instructions    2628   -> 2514 (original: 2501)
-            quick_diff     0.4296 -> 0.4622
-
-          reccmp scores it 60.4% -> 55.6%. And it is not register naming: the
-          register-blind ratio diff_regalloc.py computes goes 66.6% -> 66.4%, flat. So the
-          instruction sequence is no closer at all, even with the counts and the mnemonic
-          histogram matching. Three independent "looks closer" signals can all improve
-          while the actual alignment does not; only reccmp decides, and the 21-site pointer
-          hoist on _unitID_0x04 that was tried alongside this did not even change the imul
-          count - MSVC was already common-subexpressioning those.
-
-          All thirteen switch dispatches in this function have been checked against their
-          tables, so this does not need redoing. They are at 0x52a1e8, 0x52a258, 0x52a2b8,
-          0x52a308, 0x52a368, 0x52a3b8, 0x52a3fc, 0x52a464, 0x52a490, 0x52a4e4, 0x52a550,
-          0x52a5a8 and 0x52a5e4 - found by searching the function for the indirect
-          `jmp dword ptr [reg*4 + disp]` rather than hunting them one at a time.
-
-          Corrected: the outer switch's arm order (worth 23.9 earlier), then the second,
-          fourth, seventh, ninth and tenth, and one wrong label on the eleventh
-          (UT_TUNNELER, a behaviour bug). Already correct and left alone: the third,
-          fifth, eighth and twelfth have a single real arm each; the sixth and thirteenth
-          match in both order and labels.
-
-          Every label set matched the import except the eleventh's, so the
-          catapult-for-mangonel class of mistake found in playUnitSelectionSound is not
-          widespread here.
-
-          What is left in this function is cold-block placement and register allocation -
-          UIT_MAN_SIEGE_EQUIPMENT is emitted after our epilogue where the original has it
-          inline at 0x529a8b - which no arrangement of the source reaches.
-         */
-        /*
           The arms were not out-of-line helpers, and this is settled rather than assumed.
           Ghidra has no unnamed function anywhere in 0x521180 - 0x52b860: every address in
           that span is a named TribesState method and the gap between consecutive ones is
@@ -214,80 +172,6 @@ namespace Map {
             short _x;
             ushort _targetArea;
             iVar11 = id;
-            /*
-              Two things here make our frame exactly the original's 0x1c, down from 0x28,
-              and diff_slots.py reports the same sixteen slots on both sides with nothing
-              left over: the tribeID copy is gone, the subscripts having been its only real
-              users, and the two unitUID copies are one, because `_param_4_unitUID_Y` was
-              read only in the ATTACK_LAND arm and `_param_4_unitUID_Y_copy` only in the
-              siege arms, so their live ranges never overlap.
-
-              What must NOT be done is bind the subscripts to a `Tribe&`. The original does
-              take the tribe's address once (`lea ebp, [eax + ecx]` at 0x527c93, spilled to
-              [esp + 0x18]), which makes a reference look right, and it is not needed for
-              the frame anyway - these two changes get there on their own. But its base is
-              `this + tribeID * 0x334` with the 0x28 `tribes` offset folded into every
-              displacement, so the size is `[ebp + 0x5c]`. A reference rebases onto
-              `&tribes[tribeID]` and the same field becomes `[eax + 0x34]` - the same
-              address, a different encoding, on all 74 tribe field accesses. That is worth
-              4.8 points (56.8% against 52.0%), and it is what the plain subscript emits.
-
-              This also explains two earlier measurements that had been put down to the
-              frame: the reference costing 2.8 points on its own, and the frame fix netting
-              only 0.1 when it was bundled with the reference - it got the frame exactly
-              right and broke every displacement at the same time, so the two cancelled.
-
-              Caching the base while keeping the displacement does not work either, though
-              the slot census makes it look inviting: the original touches its tribeID
-              argument 36 times where the plain subscript touches it 90, because it holds
-              `this + tribeID * 0x334` in EBP. Shifting a TribesState pointer by whole Tribe
-              strides and subscripting at zero gives the right address with the right
-              encoding and one base to cache - and it loses. Measured twice, because the
-              first run was on the build where _tribeSize had lost its initialisation: on
-              corrected code it is 52.0% against the subscript's 56.8%, which is also what
-              the `Tribe&` scored. Caching the base costs 4.8 points whichever way the
-              displacement is written.
-
-              The instructive part is that every cheap signal said the opposite. Caching
-              takes the function from 2312 instructions to 2187 against the original's 2157,
-              and lifts quick_diff from 0.4296 to 0.4622 - fewer instructions, closer
-              length, better ratio, worse score. The plain subscript re-derives
-              `tribeID * 0x334` at all 74 accesses and is still the better match, so do not
-              trust instruction count or quick_diff here without confirming on reccmp.
-
-              The paradox resolves into register selection, which no source form reaches.
-              The UNIT_ATTACK_UNIT arm shows the original reading the size as
-              `movsx eax, word ptr [ebp + 0x5c]` - base cached in EBP, no imul - so it
-              really does cache. It also materialises zero in EAX (`xor eax, eax`) where we
-              use EDI and EDX. Asking for a cached base gets us one, but MSVC puts it in a
-              register of its own choosing and that cascades through everything else; the
-              re-derived form happens to leave the other registers where the original has
-              them. That is the whole of the remaining gap in this arm, together with cold
-              blocks: MAN_SIEGE_EQUIPMENT is emitted after the epilogue here and inline at
-              0x529a8b in the original, with the arm order already matching the table.
-             */
-            /*
-              Declaration order is a dead end here, and this can be shown rather than
-              measured, so do not run perm_decls.py over this run. The frame matches, so
-              diff_slots.py reports the same seven local slots on both sides - but the
-              access counts per slot are
-
-                original   6, 9, 10, 14, 24, 25, 53   (total 141)
-                ours       6, 14, 19, 21, 25, 29, 32  (total 146)
-
-              and reordering declarations only permutes which slot carries which count. The
-              two multisets are not equal, so no order can make them agree. What differs is
-              the distribution: the original's hottest local takes 53 accesses - from the
-              prologue that slot is its `id` copy, `mov edi, [esp + 0x38]` at 0x527ca6 then
-              `mov [esp + 0x10], edi` at 0x527cb0 - where ours tops out at 32, and its three
-              zeroed counters take 9, 10 and 14 against our 19, 21 and 29. The original
-              holds those values in registers across stretches where we spill them, which is
-              register allocation and not something declaration order reaches.
-
-              The obvious-looking repair does not exist either: our `iVar11` and `uVar13` are
-              not further copies of `id` that could be merged into one hot local, they are
-              the decompiler's general scratch, reassigned at fifteen and twelve sites.
-             */
             _tribeSize = this->tribes[tribeID].size;
             _param_4_unitUID_Y_copy = unitUID;
             _ramOrHorse = 0;
