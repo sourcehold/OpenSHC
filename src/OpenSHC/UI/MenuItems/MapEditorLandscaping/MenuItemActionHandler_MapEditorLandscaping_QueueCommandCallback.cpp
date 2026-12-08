@@ -419,36 +419,36 @@ namespace UI {
                     Commands::GCT_SET_TERRAIN);
                 return;
             // a tree's, a shrub's and an animal's kind is its mapper value
-            case Commands::M_MAPPER_CHESTNUT:
+            case Commands::M_MAPPER_TREE_OLIVE:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_CHESTNUT;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_TREE_OLIVE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                     Commands::GCT_PLACE_TREE_OR_ROCKUnk);
                 return;
-            case Commands::M_MAPPER_OAK:
+            case Commands::M_MAPPER_TREE_DATE:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_OAK;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_TREE_DATE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                     Commands::GCT_PLACE_TREE_OR_ROCKUnk);
                 return;
-            case Commands::M_MAPPER_SHRUB1A:
-            case Commands::M_MAPPER_SHRUB1B:
-            case Commands::M_MAPPER_SHRUB1C:
-            case Commands::M_MAPPER_SHRUB1D:
-            case Commands::M_MAPPER_SHRUB1E:
-            case Commands::M_MAPPER_SHRUB2A:
-            case Commands::M_MAPPER_SHRUB2B:
-            case Commands::M_MAPPER_SHRUB2C:
-            case Commands::M_MAPPER_SHRUB2D:
-            case Commands::M_MAPPER_SHRUB2E:
-            case Commands::M_MAPPER_SHRUB3A:
-            case Commands::M_MAPPER_SHRUB3B:
-            case Commands::M_MAPPER_SHRUB3C:
-            case Commands::M_MAPPER_SHRUB3D:
+            case Commands::M_MAPPER_SHRUB_NEEDLE_PALM_A:
+            case Commands::M_MAPPER_SHRUB_NEEDLE_PALM_B:
+            case Commands::M_MAPPER_SHRUB_NEEDLE_PALM_C:
+            case Commands::M_MAPPER_SHRUB_NEEDLE_PALM_D:
+            case Commands::M_MAPPER_SHRUB_NEEDLE_PALM_E:
+            case Commands::M_MAPPER_SHRUB_PYGMY_A:
+            case Commands::M_MAPPER_SHRUB_PYGMY_B:
+            case Commands::M_MAPPER_SHRUB_PYGMY_C:
+            case Commands::M_MAPPER_SHRUB_PYGMY_D:
+            case Commands::M_MAPPER_SHRUB_PYGMY_E:
+            case Commands::M_MAPPER_SHRUB_PIPE_CACTUS:
+            case Commands::M_MAPPER_SHRUB_SUCCULENT:
+            case Commands::M_MAPPER_SHRUB_CYCAD:
+            case Commands::M_MAPPER_SHRUB_PRICKLYPEAR:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2
@@ -457,18 +457,18 @@ namespace UI {
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                     Commands::GCT_PLACE_TREE_OR_ROCKUnk);
                 return;
-            case Commands::M_MAPPER_PINE:
+            case Commands::M_MAPPER_TREE_COCONUT:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_PINE;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_TREE_COCONUT;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                     Commands::GCT_PLACE_TREE_OR_ROCKUnk);
                 return;
-            case Commands::M_MAPPER_BIRCH:
+            case Commands::M_MAPPER_TREE_CHERRY:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_BIRCH;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_TREE_CHERRY;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                     Commands::GCT_PLACE_TREE_OR_ROCKUnk);
