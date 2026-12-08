@@ -4,13 +4,13 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -56,14 +56,14 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8AB0
-        void PathFindingState::pathfindingUpdate_0x4a8ab0(int param_1)
+        void PathFindingState::pathfindingUpdate_0x4a8ab0(int maxDistance)
         {
             this->searchGeneration++;
             this->calculations++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, DAT_TileMapState::instance.WalkLayer);
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             this->searchQueue.currentDistance = 1;
             this->searchQueue.readIndex = 0;
@@ -97,7 +97,7 @@ namespace Map {
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT
-                    || this->searchQueue.currentDistance > param_1) {
+                    || this->searchQueue.currentDistance > maxDistance) {
                     break;
                 }
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
