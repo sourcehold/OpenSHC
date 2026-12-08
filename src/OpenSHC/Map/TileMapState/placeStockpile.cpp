@@ -57,7 +57,9 @@ namespace Map {
         }
 
         this->placedBuildingID = buildingID;
-        for (int slot = 0; slot != countof(DAT_TerrainDefinedData::instance.StockpilePathableOffsets); slot++) {
+        // The bound is written count > slot on purpose: slot < count gets unrolled three times, slot != count ends
+        // the loop on jne where the original has jl.
+        for (int slot = 0; countof(DAT_TerrainDefinedData::instance.StockpilePathableOffsets) > slot; slot++) {
             Navigation::Algorithms::XYPair const& offset
                 = DAT_TerrainDefinedData::instance.StockpilePathableOffsets[slot];
             int const tile

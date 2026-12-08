@@ -42155,7 +42155,7 @@ SHC_3BB0A8C1_0x00508030 | 98.0% | Register allocation differs
 
 SHC_3BB0A8C1_0x00508250 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00508540 | 99.3% | Asm differs: one loop ends on jne instead of jl
+SHC_3BB0A8C1_0x00508540 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00508590 | 0.0% | Pending
 
