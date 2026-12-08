@@ -575,10 +575,9 @@ namespace Map {
                             }
                         }
                     } else {
-                        int _buildingTypeInt
-                            = (int)(short)DAT_BuildingsState::instance.buildings[(short)_buildingID].buildingType;
                         _totalHeight = (uint)DAT_TileMapState::instance.DefaultHeightLayer[_tile];
-                        if (DAT_BuildingDefinedData::instance.IsGateOrTowerArray[_buildingTypeInt]) {
+                        if (DAT_BuildingDefinedData::instance.IsGateOrTowerArray
+                                [DAT_BuildingsState::instance.buildings[(short)_buildingID].buildingType]) {
                             if (0
                                 < DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]) {
                                 _pValueCount = &DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].gate1;
@@ -656,7 +655,9 @@ namespace Map {
                                 }
                             }
                         } else {
-                            if (DAT_BuildingDefinedData::instance.BuildingTypeHasHealth[_buildingTypeInt] != 0) {
+                            if (DAT_BuildingDefinedData::instance.BuildingTypeHasHealth
+                                    [DAT_BuildingsState::instance.buildings[(short)_buildingID].buildingType]
+                                != 0) {
                                 if (!(DAT_TileMapState::instance.LogicLayer[_tile] & 0xf000000U)) {
                                     DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                     DAT_TileMapState::instance.DAT_SomeY
