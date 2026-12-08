@@ -512,28 +512,28 @@ namespace Rendering {
                     DAT_RenderedUnitOwner::instance = 0;
                     DAT_CurrentlyRenderedSpriteID::instance = OpenSHC::IO::Graphics::GID_ANIM_FARMER;
                     if (frame != 0) {
-                        sVar1 = DAT_BuildingsState::instance.buildings[tileIndex].renderBlendStrength;
-                        if (DAT_BuildingsState::instance.buildings[tileIndex].field_0x11a == 0) {
+                        short const blend = DAT_BuildingsState::instance.buildings[tileIndex].renderBlendStrength;
+                        if (blend != 0) {
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                                DAT_TextureRenderCoreObject::ptr)(
+                                OpenSHC::IO::Graphics::GID_ANIM_FARMER, frame, xUnk - 35, yUnk - 81, blend);
+                        } else {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 OpenSHC::DE::SHCDE::GM_FARMER_ANIMS, frame, xUnk - 35, yUnk - 81);
-                        } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
-                                DAT_TextureRenderCoreObject::ptr)(
-                                OpenSHC::IO::Graphics::GID_ANIM_FARMER, frame, xUnk - 35, yUnk - 81, sVar1);
                         }
                     }
                     frame = DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite2;
                     if (frame != 0) {
-                        sVar1 = DAT_BuildingsState::instance.buildings[tileIndex].renderBlendStrength;
-                        if (DAT_BuildingsState::instance.buildings[tileIndex].field_0x11a == 0) {
+                        short const blend = DAT_BuildingsState::instance.buildings[tileIndex].renderBlendStrength;
+                        if (blend != 0) {
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                                DAT_TextureRenderCoreObject::ptr)(
+                                OpenSHC::IO::Graphics::GID_ANIM_FARMER, frame, xUnk - 35, yUnk - 81, blend);
+                        } else {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 OpenSHC::DE::SHCDE::GM_FARMER_ANIMS, frame, xUnk - 35, yUnk - 81);
-                        } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
-                                DAT_TextureRenderCoreObject::ptr)(
-                                OpenSHC::IO::Graphics::GID_ANIM_FARMER, frame, xUnk - 35, yUnk - 81, sVar1);
                         }
                     }
                     frame = DAT_BuildingsState::instance.buildings[tileIndex].extraAnimationSprite3;

@@ -946,7 +946,7 @@ namespace Rendering {
                                                 this->floatersArray[uVar32].originX + DAT_RenderMap_DrawSomeX::instance,
                                                 (int)((this->floatersArray[uVar32].originY - _yOffset_01)
                                                     + DAT_RenderMap_DrawSomeY::instance),
-                                                (int)(uVar29 >> 0x10));
+                                                (int)uVar29 >> 0x10);
                                         } else {
                                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                 DAT_TextureRenderCoreObject::ptr)((eGM)this->floatersArray[uVar32].gmID,
@@ -1393,16 +1393,14 @@ namespace Rendering {
                                                         = (uint)DAT_UnitsState::instance.units[unitID].owner;
                                                     DAT_CurrentlyRenderedSpriteID::instance
                                                         = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
-                                                    uVar32 = DAT_UnitsState::instance.units[unitID].fixedRng
-                                                            + DAT_GameState::instance.mapAndTime.totalGameTicksUnk
-                                                        & 0x8000003f;
-                                                    if ((int)uVar32 < 0) {
-                                                        uVar32 = (uVar32 - 1 | 0xffffffc0) + 1;
-                                                    }
+                                                    int const animationTick
+                                                        = (DAT_UnitsState::instance.units[unitID].fixedRng
+                                                              + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
+                                                        % 64;
                                                     MACRO_CALL_MEMBER(
                                                         OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(
-                                                        OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, (int)(uVar32 / 2 + 1),
+                                                        OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1,
                                                         flagX, flagY);
                                                 }
                                             }
@@ -1637,16 +1635,14 @@ namespace Rendering {
                                                         = (uint)DAT_UnitsState::instance.units[unitID].owner;
                                                     DAT_CurrentlyRenderedSpriteID::instance
                                                         = OpenSHC::IO::Graphics::GID_ANIM_FLAG_SMALL;
-                                                    uVar32 = DAT_UnitsState::instance.units[unitID].fixedRng
-                                                            + DAT_GameState::instance.mapAndTime.totalGameTicksUnk
-                                                        & 0x8000003f;
-                                                    if ((int)uVar32 < 0) {
-                                                        uVar32 = (uVar32 - 1 | 0xffffffc0) + 1;
-                                                    }
+                                                    int const animationTick
+                                                        = (DAT_UnitsState::instance.units[unitID].fixedRng
+                                                              + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
+                                                        % 64;
                                                     MACRO_CALL_MEMBER(
                                                         OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(
-                                                        OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, (int)(uVar32 / 2 + 1),
+                                                        OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1,
                                                         flagXB, flagYB);
                                                 }
                                             }
@@ -2532,7 +2528,7 @@ namespace Rendering {
                                                 this->floatersArray[uVar32].originX + DAT_RenderMap_DrawSomeX::instance,
                                                 (int)((this->floatersArray[uVar32].originY - iVar26)
                                                     + DAT_RenderMap_DrawSomeY::instance),
-                                                (int)(uVar29 >> 0x10));
+                                                (int)uVar29 >> 0x10);
                                         } else {
                                             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                                                 DAT_TextureRenderCoreObject::ptr)((eGM)this->floatersArray[uVar32].gmID,

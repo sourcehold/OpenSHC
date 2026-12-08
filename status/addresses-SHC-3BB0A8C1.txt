@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 63.8% | 64.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; round-3 search (250 permutations, best quick_diff 0.7187): register naming spread over the Ghidra-shaped body, no single structural defect found
+SHC_3BB0A8C1_0x004E3980 | 63.9% | 64.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; round-3 search (250 permutations, best quick_diff 0.7187): register naming spread over the Ghidra-shaped body, no single structural defect found
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 
@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 45.8% | frame 0x68 vs 0x64: one local too many remains after splitting the Ghidra-merged locals (sVar30, _yOffset_01, iVar26) per use in the unit-drawing block; the entity loop's latch follows the batch call in the original but the render calls in ours (skipEntity flag), and the unit block's draw-position code differs in structure
+SHC_3BB0A8C1_0x004E8CF0 | 46.7% | frame 0x68 vs 0x64: one local too many remains after splitting the Ghidra-merged locals (sVar30, _yOffset_01, iVar26) per use in the unit-drawing block; the entity loop's latch follows the batch call in the original but the render calls in ours (skipEntity flag), and the unit block's draw-position code differs in structure
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 
