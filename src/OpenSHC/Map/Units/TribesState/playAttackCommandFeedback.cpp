@@ -16,8 +16,7 @@ namespace Map {
         void TribesState::playAttackCommandFeedback(int tribeID)
         {
             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
-            // The volatile read keeps the copy a load of its own, made after the first call: a plain copy is
-            // loaded before the call (quick_diff 0.98) or routed through eax (0.89).
+            // volatile: a plain copy is read before the first call or costs an extra move
             int const selectionTribeID = *(int volatile*)&tribeID;
             UnitType unitType = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getMajoritySelectedUnitType, this)(
                 selectionTribeID, &tribeID);
