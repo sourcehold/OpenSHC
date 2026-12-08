@@ -68,7 +68,7 @@ namespace Map {
                     _result = TRUE;
                 }
             }
-            // the four flags are zeroed before _kind: the original then holds that zero in edx from the top
+            // the four flags are zeroed before _kind, the order the original sets them in
             int _onKeep = 0;
             int _onStairs = 0;
             int _onWall = 0;
@@ -174,6 +174,8 @@ namespace Map {
                 }
                 _linkageResult |= DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction];
             }
+            // linkage bits: 0x01 N, 0x02 NE, 0x04 E, 0x08 SE, 0x10 S, 0x20 SW, 0x40 W, 0x80 NW; a diagonal is
+            // unlinked when both cardinal neighbours beside it are blocked
             if (_onOpenGround) {
                 if ((_linkageResult & 1) == 0 && (_blocked & 1) != 0) {
                     if ((_linkageResult & 4) == 0 && (_blocked & 4) != 0) {
