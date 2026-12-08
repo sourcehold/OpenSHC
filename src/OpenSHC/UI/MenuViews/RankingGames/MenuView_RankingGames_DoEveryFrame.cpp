@@ -416,8 +416,8 @@ namespace UI {
             }
             if (DAT_00ed27a0::instance != 0) {
                 if (DAT_00ed27a0::instance == 0x1e) {
-                    int const textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
-                    int const textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa;
+                    int textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                    int textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa;
                     if (DAT_00ed3124::instance == 1) {
                         /*
                           added by script: "Turn off"
@@ -427,6 +427,8 @@ namespace UI {
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 0xc),
                             textX, textY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
+                        textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                        textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfe;
                         /*
                           added by script: "Crusader Trail Only"
                          */
@@ -434,9 +436,7 @@ namespace UI {
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 8),
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfe,
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
-                            0xccfaff, 0x11, TRUE, 0);
+                            textX, textY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, TRUE, 0);
                     } else {
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
@@ -446,8 +446,17 @@ namespace UI {
                     }
                 }
                 if (DAT_00ed27a0::instance == 0x1f) {
-                    if (DAT_00ed3124::instance == 2) {
-                        int textX;
+                    int textX;
+                    if (DAT_00ed3124::instance != 2) {
+                        textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa;
+                        MACRO_CALL_MEMBER(
+                            OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
+                            textX, DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100,
+                            OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
+                    } else {
+                        int const textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
                         if (DAT_TextManagerObject::instance.gameLanguage == OpenSHC::Text::GL_FRENCH) {
                             /*
                               added by script: "Turn off"
@@ -456,9 +465,8 @@ namespace UI {
                                 OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 0xc),
-                                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 200,
-                                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
-                                0xccfaff, 0x11, FALSE, 0);
+                                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 200, textY,
+                                OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                             textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xcc;
                         } else {
                             /*
@@ -468,9 +476,8 @@ namespace UI {
                                 OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 0xc),
-                                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa,
-                                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
-                                0xccfaff, 0x11, FALSE, 0);
+                                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa, textY,
+                                OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                             textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfe;
                         }
                         /*
@@ -482,14 +489,6 @@ namespace UI {
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
                             textX, DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100,
                             OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, TRUE, 0);
-                    } else {
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa,
-                            DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
-                            0xccfaff, 0x11, FALSE, 0);
                     }
                 }
                 if ((int)DAT_00ed27a0::instance < 0x1e) {

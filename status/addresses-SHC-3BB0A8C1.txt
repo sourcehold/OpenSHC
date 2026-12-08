@@ -36277,7 +36277,7 @@ SHC_3BB0A8C1_0x004DE300 | 76.1% | warchest and extreme loops keep the furthest-m
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DFB90 | 80.4% | stack-slot order in the row loop: the original frame has a 20-byte and an 8-byte block where we have the three hardcodedMapGroup ints, and one local fewer (slot_map.py)
+SHC_3BB0A8C1_0x004DFB90 | 81.4% | eax/edx/ecx rotation from the row-loop month render on; stack-slot order (three hardcodedMapGroup ints vs a 20+8-byte block); in the 0x1f block the original loads mainMenuBorderWidth once before the ==2 test
 
 SHC_3BB0A8C1_0x004E0A50 | 0.0% | Pending
 
