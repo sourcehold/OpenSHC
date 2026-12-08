@@ -24401,7 +24401,7 @@ SHC_3BB0A8C1_0x0049A2E0 | 96.3% | or-assign, store order alloc
 
 SHC_3BB0A8C1_0x0049A370 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0049A5E0 | 96.4% | Loop entry jump and two nibble shifts (shl dl vs shl edx) differ
+SHC_3BB0A8C1_0x0049A5E0 | 98.8% | Only the swap-count set-up differs: the original subtracts 2 with add eax, -2 (the trip count of an index/endIndex loop the compiler counted), ours with sub; every spelling of the count and a two-index for loop measured; plus the loop-entry alignment jmp
 
 SHC_3BB0A8C1_0x0049A610 | 0.0% | Pending
 
@@ -25185,7 +25185,7 @@ SHC_3BB0A8C1_0x004A2740 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A27D0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A2A90 | 99.5% | entity-loop test scheduling
+SHC_3BB0A8C1_0x004A2A90 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A2B70 | 0.0% | Pending
 
@@ -25281,7 +25281,7 @@ SHC_3BB0A8C1_0x004A65E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A66D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A67D0 | 73.8% | Style pass, asm differs
+SHC_3BB0A8C1_0x004A67D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A6940 | 100.0% | Reimplemented
 
@@ -25313,7 +25313,7 @@ SHC_3BB0A8C1_0x004A8340 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A83B0 | 95.0% | lea register in the second pass
 
-SHC_3BB0A8C1_0x004A8780 | 81.5% | Register allocation differs
+SHC_3BB0A8C1_0x004A8780 | 98.5% | Only the order in which offset.x and x are added into the candidate tile differs; every source order and operand type compiles to the same lowered add order
 
 SHC_3BB0A8C1_0x004A8860 | 61.1% | global-instance call, frame fi
 
@@ -25465,7 +25465,7 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 47.7% | decl order, alloc
+SHC_3BB0A8C1_0x004A97D0 | 47.9% | Register allocation: the original spills curY to the first parameter's slot and keeps isClimbable in ebp, which frees edi for the constant 0x100/1; ours enregisters curY and spills isClimbable (GlobalRegAlloc), so every immediate +1 and the 0x100 tests differ
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 

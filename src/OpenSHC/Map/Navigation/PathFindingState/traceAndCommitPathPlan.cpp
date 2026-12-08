@@ -42,13 +42,13 @@ namespace Map {
                         uint isClimbable = logic & 0x40000000;
                         for (int dir = 0; dir < 8; dir++) {
                             if (param_5 == 1) {
-                                if ((DAT_TileMapState::instance.PathLinkageLayer[tileUnk]
-                                        & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir])
+                                if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir]
+                                        & DAT_TileMapState::instance.PathLinkageLayer[tileUnk])
                                     == 0)
                                     continue;
                             } else if (param_5 == 2) {
-                                if ((DAT_TileMapState::instance.PathLinkageLayer[tileUnk]
-                                        & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir])
+                                if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir]
+                                        & DAT_TileMapState::instance.PathLinkageLayer[tileUnk])
                                     == 0) {
                                     int n = DAT_TileMapState::instance.directionTranslationMatrix[curY][dir] + tileUnk;
                                     if (isClimbable != 0) {
@@ -65,15 +65,16 @@ namespace Map {
                                     }
                                 }
                             } else if (param_5 == 3) {
-                                if ((DAT_TileMapState::instance.PathLinkageLayer[tileUnk]
-                                        & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir])
+                                if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir]
+                                        & DAT_TileMapState::instance.PathLinkageLayer[tileUnk])
                                     == 0) {
                                     if ((dir & 1) != 0)
                                         continue;
                                     int n = DAT_TileMapState::instance.directionTranslationMatrix[curY][dir] + tileUnk;
-                                    if (DAT_TileMapState::instance.BuildingLayer[tileUnk] != 0)
+                                    int const building = DAT_TileMapState::instance.BuildingLayer[tileUnk];
+                                    if (building != 0)
                                         continue;
-                                    if (DAT_TileMapState::instance.BuildingLayer[n] != 0)
+                                    if (DAT_TileMapState::instance.BuildingLayer[n] != building)
                                         continue;
                                     if (isWalkableArea == 0) {
                                         if ((DAT_TileMapState::instance.LogicLayer[n] & 0x100) == 0)
@@ -115,13 +116,12 @@ namespace Map {
                         tileUnk = next;
                         curY = curY
                             + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
+                        int const building = DAT_TileMapState::instance.BuildingLayer[tileUnk];
                         if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & 0x10000100) != 0
                             && (DAT_TileMapState::instance.LogicLayer[tileUnk] & 2) == 0
-                            && (DAT_TileMapState::instance.BuildingLayer[tileUnk] == 0
-                                || DAT_BuildingDefinedData::instance
-                                        .BuildingIsGateHouseArray[(short)DAT_BuildingsState::instance
-                                                .buildings[DAT_TileMapState::instance.BuildingLayer[tileUnk]]
-                                                .buildingType]
+                            && (building == 0
+                                || DAT_BuildingDefinedData::instance.BuildingIsGateHouseArray
+                                        [(short)DAT_BuildingsState::instance.buildings[building].buildingType]
                                     == 0)) {
                             DAT_PathFindingState::instance.field_0x94 = DAT_PathFindingState::instance.field_0x94 + 1;
                         }

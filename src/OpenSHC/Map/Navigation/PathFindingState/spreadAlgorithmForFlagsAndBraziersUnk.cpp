@@ -114,11 +114,10 @@ namespace Map {
                                 DAT_EntityState::ptr)(tile);
                         }
                     }
-                    int const nextEntityID = DAT_EntityState::instance.entityArray[entityID].nextEntityOnThisTileByID;
-                    if (entityID == nextEntityID) {
+                    if (entityID == DAT_EntityState::instance.entityArray[entityID].nextEntityOnThisTileByID) {
                         break;
                     }
-                    entityID = nextEntityID;
+                    entityID = DAT_EntityState::instance.entityArray[entityID].nextEntityOnThisTileByID;
                 }
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction += 2) {
                     int const neighbour

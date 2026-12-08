@@ -32,18 +32,18 @@ namespace Map {
                     }
                     if ((index & 1) == 0) {
                         this->searchQueue.ptrPathPlan[(int)index / 2] &= 0xf0;
+                        this->searchQueue.ptrPathPlan[(int)index / 2] += endDirection;
                     } else {
                         this->searchQueue.ptrPathPlan[(int)index / 2] &= 0xf;
-                        endDirection <<= 4;
+                        this->searchQueue.ptrPathPlan[(int)index / 2] += endDirection << 4;
                     }
-                    this->searchQueue.ptrPathPlan[(int)index / 2] += endDirection;
                     if ((endIndex & 1) == 0) {
                         this->searchQueue.ptrPathPlan[(int)endIndex / 2] &= 0xf0;
+                        this->searchQueue.ptrPathPlan[(int)endIndex / 2] += startDirection;
                     } else {
                         this->searchQueue.ptrPathPlan[(int)endIndex / 2] &= 0xf;
-                        startDirection <<= 4;
+                        this->searchQueue.ptrPathPlan[(int)endIndex / 2] += startDirection << 4;
                     }
-                    this->searchQueue.ptrPathPlan[(int)endIndex / 2] += startDirection;
                     endIndex--;
                     index++;
                     swapCount--;

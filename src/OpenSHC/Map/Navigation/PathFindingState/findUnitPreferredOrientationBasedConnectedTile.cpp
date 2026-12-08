@@ -14,31 +14,34 @@
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
+
         using OpenSHC::Map::Navigation::Algorithms::XYPair;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8780
         int PathFindingState::findUnitPreferredOrientationBasedConnectedTile(int unitID, int tile)
         {
-            int _y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-            int _x = tile - DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile;
+            int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
+            int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
             MACRO_CALL_MEMBER(
                 OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::calculatePreferredRelativeOrientation,
                 DAT_DirectionAlgorithmState::ptr)(
-                _x, _y, DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y);
-            int _area = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
-            XYPair* _offset
-                = DAT_ClimbLogicDefinedData::instance
-                      .OrderedOrientationBasedCardinalDirectionList[DAT_DirectionAlgorithmState::instance.orientation];
-            for (int _i = 0; _i < 4; ++_i, ++_offset) {
-                int _candidate = DAT_ViewportRenderState::instance.translationMatrix[_offset->y + _y].addXgetTile
-                    + _offset->x + _x;
-                int _toArea = DAT_TileMapState::instance.PathConnectionLayer[_candidate];
-                if (_area == _toArea
+                x, y, DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y);
+            int const orientation = DAT_DirectionAlgorithmState::instance.orientation;
+            int const area
+                = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
+            for (int i = 0; i < 4; ++i) {
+                XYPair const& offset
+                    = DAT_ClimbLogicDefinedData::instance.OrderedOrientationBasedCardinalDirectionList[orientation][i];
+                int const candidate
+                    = DAT_ViewportRenderState::instance.translationMatrix[offset.y + y].addXgetTile + offset.x + x;
+                int const candidateArea = DAT_TileMapState::instance.PathConnectionLayer[candidate];
+                if (area == candidateArea
                     || MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                              calculateCanPlayerUnitsNavigateToAreaFromArea,
-                           DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[unitID].owner, _area, _toArea, 0)
+                           DAT_PathFindingState::ptr)(
+                           DAT_UnitsState::instance.units[unitID].owner, area, candidateArea, 0)
                         != 0) {
-                    return _candidate;
+                    return candidate;
                 }
             }
             return 0;
