@@ -23,7 +23,8 @@ namespace Map {
             if (DAT_BuildingsState::instance.buildings[buildingID].buildingVariation == 80) {
                 int const row = DAT_BuildingsState::instance.buildings[buildingID].y + half;
                 int const xEnd = size + x;
-                int blocked = DAT_BuildingsState::instance.buildings[buildingID].gatePhase == GP_CLOSED;
+                GatePhaseByte const phase = DAT_BuildingsState::instance.buildings[buildingID].gatePhase;
+                int blocked = phase == GP_CLOSED;
                 int tile = DAT_ViewportRenderState::instance.translationMatrix[row].addXgetTile + x - 1;
                 int height = DAT_TileMapState::instance.HeightLayer[tile];
                 int otherHeight = DAT_TileMapState::instance.DefaultHeightLayer[tile + 1];
@@ -38,7 +39,7 @@ namespace Map {
                     DAT_TileMapState::instance.PathLinkageLayer[tile] |= 4;
                     DAT_TileMapState::instance.PathLinkageLayer[tile + 1] |= 0x40;
                 }
-                blocked = DAT_BuildingsState::instance.buildings[buildingID].gatePhase == GP_CLOSED;
+                blocked = phase == GP_CLOSED;
                 tile = DAT_ViewportRenderState::instance.translationMatrix[row].addXgetTile + xEnd;
                 height = DAT_TileMapState::instance.HeightLayer[tile];
                 otherHeight = DAT_TileMapState::instance.DefaultHeightLayer[tile - 1];
@@ -57,7 +58,8 @@ namespace Map {
                 int const column = x + half;
                 int const y = DAT_BuildingsState::instance.buildings[buildingID].y;
                 int const yEnd = size + y;
-                int blocked = DAT_BuildingsState::instance.buildings[buildingID].gatePhase == GP_CLOSED;
+                GatePhaseByte const phase = DAT_BuildingsState::instance.buildings[buildingID].gatePhase;
+                int blocked = phase == GP_CLOSED;
                 int height
                     = DAT_TileMapState::instance
                           .DefaultHeightLayer[DAT_ViewportRenderState::instance.translationMatrix[y - 1].addXgetTile
@@ -79,7 +81,7 @@ namespace Map {
                     DAT_TileMapState::instance.PathLinkageLayer[tile] |= 0x10;
                     DAT_TileMapState::instance.PathLinkageLayer[otherTile] |= 1;
                 }
-                blocked = DAT_BuildingsState::instance.buildings[buildingID].gatePhase == GP_CLOSED;
+                blocked = phase == GP_CLOSED;
                 height = DAT_TileMapState::instance
                              .DefaultHeightLayer[DAT_ViewportRenderState::instance.translationMatrix[yEnd].addXgetTile
                                  + column];
