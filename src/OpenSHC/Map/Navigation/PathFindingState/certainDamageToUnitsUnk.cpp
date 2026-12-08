@@ -10,6 +10,7 @@
 #include "OpenSHC/Map/Location/Point8ShortXY.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -43,14 +44,14 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A3B20
         BOOLEnum PathFindingState::certainDamageToUnitsUnk(
-            int tile, int param_2, int param_3, int param_4, undefined4 param_5)
+            int tile, int maxDistance, int playerID, int damage, undefined4 isArrowVolley)
         {
             this->searchGeneration++;
             this->calculations++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             uint const _startY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
             int const _startX = tile - DAT_ViewportRenderState::instance.translationMatrix[_startY].addXgetTile;
@@ -71,12 +72,12 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[tile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             EntityType _projectileType = ET_ARROW_AND_DEFAULT;
-            if ((char)param_5 == 0) {
+            // isArrowVolley is a bool in the original: callers push 1 or 0 and only its low byte is read
+            if ((char)isArrowVolley == 0) {
                 _projectileType = ET_CATAPULT;
             }
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                // the original reuses the start tile parameter for the tile being visited (it lives in the parameter's
-                // stack slot)
+                // the visited tile reuses the parameter: the original keeps it in that stack slot
                 tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if ((uint)tile > MC_MAP_TILES_COUNT_MIN_1) {
                     return FALSE;
@@ -87,22 +88,22 @@ namespace Map {
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
                     return FALSE;
                 }
-                if (this->searchQueue.currentDistance > param_2) {
+                if (this->searchQueue.currentDistance > maxDistance) {
                     return FALSE;
                 }
                 int _unitID = DAT_TileMapState::instance.UnitLayer[tile];
                 while (_unitID != 0) {
-                    if (param_3 != 0
+                    if (playerID != 0
                         && DAT_GameState::instance.mapAndTime.playerTeams[DAT_UnitsState::instance.units[_unitID].owner]
-                            != DAT_GameState::instance.mapAndTime.playerTeams[param_3]
+                            != DAT_GameState::instance.mapAndTime.playerTeams[playerID]
                         && DAT_UnitsState::instance.units[_unitID].unitType != UT_LORD) {
-                        DAT_UnitsState::instance.units[_unitID].health -= param_4;
+                        DAT_UnitsState::instance.units[_unitID].health -= damage;
                         if (DAT_UnitsState::instance.units[_unitID].health <= 0
                             && DAT_UnitsState::instance.units[_unitID].dying == 0) {
                             DAT_UnitsState::instance.units[_unitID].health = 0;
                             DAT_UnitsState::instance.units[_unitID].dying = 1;
                             DAT_UnitsState::instance.units[_unitID].animationCycleNumber = 0;
-                            if ((char)param_5 != 0) {
+                            if ((char)isArrowVolley != 0) {
                                 DAT_UnitsState::instance.units[_unitID].state.generic = US_DEATH_01;
                                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
                                     DAT_SFXState::ptr)(DAT_UnitsState::instance.units[_unitID].x,
@@ -136,7 +137,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0,
-                        param_3, 0, ((_random >> 4) % 50 + 50) * _side + _x * 8, _y * 8 + _randomY % 50 - 25,
+                        playerID, 0, ((_random >> 4) % 50 + 50) * _side + _x * 8, _y * 8 + _randomY % 50 - 25,
                         DAT_TileMapState::instance.HeightLayer[tile] + _random % 1000 + 500, _x * 8 + 4, _y * 8 + 4,
                         DAT_TileMapState::instance.HeightLayer[tile], _projectileType, 0);
                 }
