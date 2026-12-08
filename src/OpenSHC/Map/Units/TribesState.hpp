@@ -160,7 +160,7 @@ namespace Map {
                 UnitType unitType, UnitType unitType2, int unitType1Count, int unitType2Count);
 
             int createTribeWithSpawnedUnit(
-                short someIndex, AITribeType tribeType, int x, int y, int playerID, UnitType unitType, int count);
+                int someIndex, AITribeType tribeType, int x, int y, int playerID, UnitType unitType, int count);
 
             int spawnUnitsAroundLocation(
                 AITribeType tribeType, int aroundX, int aroundY, int playerID, UnitType unitType, int count);
