@@ -46895,7 +46895,7 @@ SHC_3BB0A8C1_0x005244D0 | 71.3% | Register allocation: the merged arm tail lands
 
 SHC_3BB0A8C1_0x00524890 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524930 | 58.7% | the original shares the argument pushes of the two non-horse path calls and keeps the sort index in ecx; ours pushes per call
+SHC_3BB0A8C1_0x00524930 | 64.4% | tile read without a local so tile*2 is shared; the original also shares the six argument pushes of the two non-horse path calls, which MSVC only hoists once findLinkageBasedPathOrWalkRadius takes x2/y2 as uint (70.1 with that header change); left is allocation: allAssassins in ecx and the sort index in ecx/its slot where ours uses eax and ebp
 
 SHC_3BB0A8C1_0x005249C0 | 0.0% | Pending
 
@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 60.8% | register allocation; caching the tribe base (Tribe& or a shifted pointer) costs about 5 points, see the notes in the source
+SHC_3BB0A8C1_0x00527C80 | 61.4% | per-arm int locals for the tile-y and selection-target reads, _freeTileY and sVar8 widened (60.8 -> 61.4); left is register allocation and cold-block placement (UIT_MAN_SIEGE_EQUIPMENT emitted after our epilogue, inline in the original); caching the tribe base (Tribe& or a shifted pointer) costs about 5 points, see the notes in the source
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 

@@ -146,7 +146,7 @@ namespace Map {
             BOOLEnum bVar5;
             Unit* pUVar6;
             char cVar7;
-            short sVar8;
+            int sVar8;
             int _unitID_0x03;
             int _unitID_0x04;
             int _targetUnitID;
@@ -166,6 +166,20 @@ namespace Map {
               the gains.
              */
             short sVar9;
+            int _selTargetUnitID1;
+            int _selTargetUnitID2;
+            int _selTargetUnitID3;
+            int _tileY5;
+            int _tileY6;
+            int _tileY7;
+            int _tileY8;
+            int _tileY9;
+            int _tileY10;
+            int _pathTileY;
+            int _destY1;
+            int _destY2;
+            int _destY3;
+            int _destY4;
             uint uVar13;
             int iVar15;
             int _laddermanID;
@@ -187,7 +201,7 @@ namespace Map {
             uint local_8;
             dword _param_4_unitUID_Y_copy;
             int _tile1_528565;
-            short _y_528565;
+            int _y_528565;
             /*
               An `int`: the original reads the size with `movsx esi, word ptr [ebp + 0x5c]`
               at 0x527c99 and compares it 32 bits wide (`cmp esi, edx`), where a `short`
@@ -197,7 +211,7 @@ namespace Map {
             int _tribeSize;
             int _freeTile;
             uint _defensiveTile1;
-            short _freeTileY;
+            int _freeTileY;
             short _y;
             short _x;
             ushort _targetArea;
@@ -529,10 +543,10 @@ namespace Map {
                                                 || (DAT_UnitsState::instance.units[iVar11].state.generic
                                                     != Map::Units::States::US_MELEE_ATTACK))
                                             && (_pathTile = *(int*)id, _pathTile != 0)) {
-                                            sVar9 = DAT_ViewportRenderState::instance
-                                                        .tileTranslationMatrix_YComponent[_pathTile];
+                                            _pathTileY = DAT_ViewportRenderState::instance
+                                                             .tileTranslationMatrix_YComponent[_pathTile];
                                             uVar13 = _pathTile
-                                                - DAT_ViewportRenderState::instance.translationMatrix[sVar9]
+                                                - DAT_ViewportRenderState::instance.translationMatrix[_pathTileY]
                                                       .addXgetTile;
                                             if (*(int*)(id + 4) == 0) {
                                                 DAT_UnitsState::instance.units[iVar11].targetingType
@@ -551,7 +565,7 @@ namespace Map {
                                             }
                                             UVar3 = DAT_UnitsState::instance.units[iVar11].state.generic;
                                             DAT_UnitsState::instance.units[iVar11].plannedDestinationX = (short)uVar13;
-                                            DAT_UnitsState::instance.units[iVar11].plannedDestinationY = sVar9;
+                                            DAT_UnitsState::instance.units[iVar11].plannedDestinationY = _pathTileY;
                                             DAT_UnitsState::instance.units[iVar11].targetedBuildingTile = 0;
                                             DAT_UnitsState::instance.units[iVar11].movementType_OR_targetUnitID = 0;
                                             if (UVar3 == Map::Units::States::US_MELEE_ATTACK) {
@@ -577,7 +591,7 @@ namespace Map {
                                                 DAT_PathFindingState::instance.notAllAssassinsUnk = 1;
                                             }
                                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit,
-                                                DAT_UnitsState::ptr)(iVar11, uVar13, (uint)(sVar9), 0);
+                                                DAT_UnitsState::ptr)(iVar11, uVar13, (uint)(_pathTileY), 0);
                                             UVar10 = (UnitInstructionType)((int)DAT_UnitsState::instance.units[iVar11]
                                                                                .totalSizeOfPathPlan
                                                 / 2);
@@ -1180,17 +1194,17 @@ namespace Map {
                       as `id | x | id != 0`.
                      */
                     && (id != 0)) {
-                    sVar9 = this->tribes[tribeID].selectionTargetUnitID;
+                    _selTargetUnitID1 = this->tribes[tribeID].selectionTargetUnitID;
                     if (unitInstructionType == Map::Units::UIT_ATTACK_BUILDING
                         || unitInstructionType == (UnitInstructionType)0x26) {
-                        iVar12 = (int)DAT_UnitsState::instance.units[sVar9].owner;
+                        iVar12 = (int)DAT_UnitsState::instance.units[_selTargetUnitID1].owner;
                     } else {
                         iVar12 = 0;
                     }
                     MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::pathfindingForAttacksUnk,
                         DAT_PathFindingState::ptr)(tribeID, iVar11, id,
                         (dword)((int)((short)DAT_TileMapState::instance
-                                .PathConnectionLayer[DAT_UnitsState::instance.units[sVar9].tile])),
+                                .PathConnectionLayer[DAT_UnitsState::instance.units[_selTargetUnitID1].tile])),
                         iVar12);
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::sortTribePathDestinationsByCost, this)(
                         tribeID, _ramOrHorse);
@@ -1248,14 +1262,14 @@ namespace Map {
                                         iVar12 = *(int*)(id + -4);
                                         if (iVar12 == 0)
                                             break;
-                                        sVar9 = DAT_ViewportRenderState::instance
-                                                    .tileTranslationMatrix_YComponent[iVar12];
+                                        _destY1 = DAT_ViewportRenderState::instance
+                                                      .tileTranslationMatrix_YComponent[iVar12];
                                         unitUID = iVar12
-                                            - DAT_ViewportRenderState::instance.translationMatrix[sVar9].addXgetTile;
+                                            - DAT_ViewportRenderState::instance.translationMatrix[_destY1].addXgetTile;
                                         DAT_UnitsState::instance.units[_unitID].targetingType
                                             = ((UnitInstructionType)0);
                                         DAT_UnitsState::instance.units[_unitID].plannedDestinationX = (short)unitUID;
-                                        DAT_UnitsState::instance.units[_unitID].plannedDestinationY = sVar9;
+                                        DAT_UnitsState::instance.units[_unitID].plannedDestinationY = _destY1;
                                         if (DAT_UnitsState::instance.units[_unitID].state.generic
                                             == Map::Units::States::US_MELEE_ATTACK) {
                                             DAT_UnitsState::instance.units[_unitID].movementCooldown
@@ -1271,16 +1285,16 @@ namespace Map {
                                             DAT_PathFindingState::instance.allAssassinsUnk = 1;
                                         }
                                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit,
-                                            DAT_UnitsState::ptr)(_unitID, (uint)(unitUID), (uint)(sVar9), 0);
+                                            DAT_UnitsState::ptr)(_unitID, (uint)(unitUID), (uint)(_destY1), 0);
                                         DAT_UnitsState::instance.units[_unitID].movementType_OR_targetUnitID = 0;
                                         DAT_PathFindingState::instance.notAllAssassinsUnk = 0;
                                         uVar13 = *(uint*)id;
                                         DAT_UnitsState::instance.units[_unitID].targetedBuildingTile = uVar13;
-                                        sVar9 = DAT_ViewportRenderState::instance
-                                                    .tileTranslationMatrix_YComponent[uVar13];
-                                        DAT_UnitsState::instance.units[_unitID].attackAtTileY = sVar9;
+                                        _tileY5 = DAT_ViewportRenderState::instance
+                                                      .tileTranslationMatrix_YComponent[uVar13];
+                                        DAT_UnitsState::instance.units[_unitID].attackAtTileY = _tileY5;
                                         sVar9 = *(short*)id
-                                            - (short)DAT_ViewportRenderState::instance.translationMatrix[sVar9]
+                                            - (short)DAT_ViewportRenderState::instance.translationMatrix[_tileY5]
                                                   .addXgetTile;
                                         id = id + 0xc;
                                     } else {
@@ -1290,18 +1304,18 @@ namespace Map {
                                         bVar5 = TRUE;
                                         if (iVar12 == 0)
                                             goto LAB_00528f32;
-                                        sVar9 = DAT_ViewportRenderState::instance
-                                                    .tileTranslationMatrix_YComponent[iVar12];
+                                        _destY2 = DAT_ViewportRenderState::instance
+                                                      .tileTranslationMatrix_YComponent[iVar12];
                                         unitUID = iVar12
-                                            - DAT_ViewportRenderState::instance.translationMatrix[sVar9].addXgetTile;
+                                            - DAT_ViewportRenderState::instance.translationMatrix[_destY2].addXgetTile;
                                         BVar16 = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit,
-                                            DAT_UnitsState::ptr)(_unitID, (uint)(unitUID), (uint)(sVar9), 0);
+                                            DAT_UnitsState::ptr)(_unitID, (uint)(unitUID), (uint)(_destY2), 0);
                                         if (!BVar16)
                                             goto LAB_00528f32;
                                         DAT_UnitsState::instance.units[_unitID].targetingType
                                             = ((UnitInstructionType)0);
                                         DAT_UnitsState::instance.units[_unitID].plannedDestinationX = (short)unitUID;
-                                        DAT_UnitsState::instance.units[_unitID].plannedDestinationY = sVar9;
+                                        DAT_UnitsState::instance.units[_unitID].plannedDestinationY = _destY2;
                                         if (DAT_UnitsState::instance.units[_unitID].state.generic
                                             == Map::Units::States::US_MELEE_ATTACK) {
                                             DAT_UnitsState::instance.units[_unitID].movementCooldown
@@ -1311,12 +1325,12 @@ namespace Map {
                                             = Map::Units::States::US_MOVE_TO_DESTINATION;
                                         DAT_UnitsState::instance.units[_unitID].movementType_OR_targetUnitID = 0;
                                         DAT_PathFindingState::instance.notAllAssassinsUnk = 0;
-                                        sVar9 = DAT_ViewportRenderState::instance
-                                                    .tileTranslationMatrix_YComponent[param_5];
+                                        _tileY6 = DAT_ViewportRenderState::instance
+                                                      .tileTranslationMatrix_YComponent[param_5];
                                         DAT_UnitsState::instance.units[_unitID].targetedBuildingTile = param_5;
-                                        DAT_UnitsState::instance.units[_unitID].attackAtTileY = sVar9;
+                                        DAT_UnitsState::instance.units[_unitID].attackAtTileY = _tileY6;
                                         sVar9 = (short)param_5
-                                            - (short)DAT_ViewportRenderState::instance.translationMatrix[sVar9]
+                                            - (short)DAT_ViewportRenderState::instance.translationMatrix[_tileY6]
                                                   .addXgetTile;
                                     }
                                     DAT_UnitsState::instance.units[_unitID].attackAtTileX = sVar9;
@@ -1385,16 +1399,16 @@ namespace Map {
                         case Map::Units::UT_S_BALLISTA:
                         case Map::Units::UT_S_FBALLISTA:
                             if (unitInstructionType != (UnitInstructionType)0x25) {
-                                sVar9 = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[iVar11];
+                                _tileY7 = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[iVar11];
                                 DAT_UnitsState::instance.units[uVar13].targetID_OR_targetBuildingID
                                     = _param_3_id_x_tile_buildingID_copy;
                                 DAT_UnitsState::instance.units[uVar13]
                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                                     = unitUID;
-                                DAT_UnitsState::instance.units[uVar13].attackAtTileY = sVar9;
+                                DAT_UnitsState::instance.units[uVar13].attackAtTileY = _tileY7;
                                 DAT_UnitsState::instance.units[uVar13].attackAtTileX
                                     = _param_3_id_x_tile_buildingID_copy
-                                    - (short)DAT_ViewportRenderState::instance.translationMatrix[sVar9].addXgetTile;
+                                    - (short)DAT_ViewportRenderState::instance.translationMatrix[_tileY7].addXgetTile;
                                 DAT_UnitsState::instance.units[uVar13].field_0x3c5 = 0x17;
                                 DAT_UnitsState::instance.units[uVar13].targetingType = Map::Units::UIT_ATTACK_WALL;
                                 MACRO_CALL_MEMBER(
@@ -1416,7 +1430,7 @@ namespace Map {
                                             .addXgetTile),
                                     (uint)(DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[uVar19]),
                                     0);
-                                sVar9 = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[iVar11];
+                                _tileY8 = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[iVar11];
                                 DAT_UnitsState::instance.units[uVar13].targetingType = Map::Units::UIT_ATTACK_WALL;
                                 DAT_UnitsState::instance.units[uVar13].state.generic
                                     = Map::Units::States::US_MOVE_TO_DESTINATION;
@@ -1424,10 +1438,10 @@ namespace Map {
                                     = _param_3_id_x_tile_buildingID_copy;
                                 DAT_UnitsState::instance.units[uVar13].targetedBuildingTile = iVar11;
                                 DAT_UnitsState::instance.units[uVar13].digTileTarget = uVar19;
-                                DAT_UnitsState::instance.units[uVar13].attackAtTileY = sVar9;
+                                DAT_UnitsState::instance.units[uVar13].attackAtTileY = _tileY8;
                                 DAT_UnitsState::instance.units[uVar13].attackAtTileX
                                     = _param_3_id_x_tile_buildingID_copy
-                                    - (short)DAT_ViewportRenderState::instance.translationMatrix[sVar9].addXgetTile;
+                                    - (short)DAT_ViewportRenderState::instance.translationMatrix[_tileY8].addXgetTile;
                             }
                             break;
                         case Map::Units::UT_S_BATTERINGRAM:
@@ -1465,20 +1479,20 @@ namespace Map {
                   The melee counter against zero again, as at the two sites above.
                  */
                 if (id != 0) {
-                    sVar9 = this->tribes[tribeID].selectionTargetUnitID;
+                    _selTargetUnitID2 = this->tribes[tribeID].selectionTargetUnitID;
                     if (unitInstructionType == Map::Units::UIT_ATTACK_WALL
                         || unitInstructionType == (UnitInstructionType)0x25) {
-                        sVar8 = DAT_UnitsState::instance.units[sVar9].facingDirection;
-                        iVar12 = (int)DAT_UnitsState::instance.units[sVar9].owner;
+                        sVar8 = DAT_UnitsState::instance.units[_selTargetUnitID2].facingDirection;
+                        iVar12 = (int)DAT_UnitsState::instance.units[_selTargetUnitID2].owner;
                     } else {
-                        sVar8 = DAT_UnitsState::instance.units[sVar9].facingDirection;
+                        sVar8 = DAT_UnitsState::instance.units[_selTargetUnitID2].facingDirection;
                         iVar12 = 0;
                     }
                     MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                           findFreeSpaceNextToEnemyDefensiveStructureInSameAreaWithinDistance,
                         DAT_PathFindingState::ptr)(iVar11, id,
                         (int)((short)DAT_TileMapState::instance
-                                .PathConnectionLayer[DAT_UnitsState::instance.units[sVar9].tile]),
+                                .PathConnectionLayer[DAT_UnitsState::instance.units[_selTargetUnitID2].tile]),
                         iVar12, 0, (int)(sVar8));
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::sortTribePathDestinationsByCost, this)(
                         tribeID, _ramOrHorse);
@@ -1551,22 +1565,22 @@ namespace Map {
                                                                         findUnitPreferredOrientationBasedConnectedTile,
                                                     DAT_PathFindingState::ptr)(_unitID_attackWall, iVar11);
                                             if (iVar15 != 0) {
-                                                sVar9 = DAT_ViewportRenderState::instance
-                                                            .tileTranslationMatrix_YComponent[iVar15];
+                                                _destY3 = DAT_ViewportRenderState::instance
+                                                              .tileTranslationMatrix_YComponent[iVar15];
                                                 unitUID = iVar15
-                                                    - DAT_ViewportRenderState::instance.translationMatrix[sVar9]
+                                                    - DAT_ViewportRenderState::instance.translationMatrix[_destY3]
                                                           .addXgetTile;
                                                 BVar16 = MACRO_CALL_MEMBER(
                                                     Map::Units::UnitsState_Func::setDestinationForUnit,
                                                     DAT_UnitsState::ptr)(
-                                                    _unitID_attackWall, (uint)(unitUID), (uint)(sVar9), 0);
+                                                    _unitID_attackWall, (uint)(unitUID), (uint)(_destY3), 0);
                                                 if (BVar16) {
                                                     DAT_UnitsState::instance.units[_unitID_attackWall].targetingType
                                                         = ((UnitInstructionType)0);
                                                     DAT_UnitsState::instance.units[_unitID_attackWall]
                                                         .plannedDestinationX = (short)unitUID;
                                                     DAT_UnitsState::instance.units[_unitID_attackWall]
-                                                        .plannedDestinationY = sVar9;
+                                                        .plannedDestinationY = _destY3;
                                                     if (DAT_UnitsState::instance.units[_unitID_attackWall].state.generic
                                                         == Map::Units::States::US_MELEE_ATTACK) {
                                                         DAT_UnitsState::instance.units[_unitID_attackWall]
@@ -1580,16 +1594,16 @@ namespace Map {
                                                     DAT_UnitsState::instance.units[_unitID_attackWall]
                                                         .movementType_OR_targetUnitID = 0;
                                                     DAT_PathFindingState::instance.notAllAssassinsUnk = 0;
-                                                    sVar9 = DAT_ViewportRenderState::instance
-                                                                .tileTranslationMatrix_YComponent[iVar11];
+                                                    _tileY9 = DAT_ViewportRenderState::instance
+                                                                  .tileTranslationMatrix_YComponent[iVar11];
                                                     DAT_UnitsState::instance.units[_unitID_attackWall]
                                                         .targetedBuildingTile = iVar11;
                                                     DAT_UnitsState::instance.units[_unitID_attackWall].attackAtTileY
-                                                        = sVar9;
+                                                        = _tileY9;
                                                     DAT_UnitsState::instance.units[_unitID_attackWall].attackAtTileX
                                                         = _param_3_id_x_tile_buildingID_copy
                                                         - (short)DAT_ViewportRenderState::instance
-                                                              .translationMatrix[sVar9]
+                                                              .translationMatrix[_tileY9]
                                                               .addXgetTile;
                                                     break;
                                                 }
@@ -1598,15 +1612,16 @@ namespace Map {
                                     }
                                     iVar15 = *(int*)(id + -4);
                                     if (iVar15 != 0) {
-                                        sVar9 = DAT_ViewportRenderState::instance
-                                                    .tileTranslationMatrix_YComponent[iVar15];
+                                        _destY4 = DAT_ViewportRenderState::instance
+                                                      .tileTranslationMatrix_YComponent[iVar15];
                                         uVar13 = iVar15
-                                            - DAT_ViewportRenderState::instance.translationMatrix[sVar9].addXgetTile;
+                                            - DAT_ViewportRenderState::instance.translationMatrix[_destY4].addXgetTile;
                                         DAT_UnitsState::instance.units[_unitID_attackWall].targetingType
                                             = ((UnitInstructionType)0);
                                         DAT_UnitsState::instance.units[_unitID_attackWall].plannedDestinationX
                                             = (short)uVar13;
-                                        DAT_UnitsState::instance.units[_unitID_attackWall].plannedDestinationY = sVar9;
+                                        DAT_UnitsState::instance.units[_unitID_attackWall].plannedDestinationY
+                                            = _destY4;
                                         DAT_PathFindingState::instance.notAllAssassinsUnk = 1;
                                         if (DAT_UnitsState::instance.units[_unitID_attackWall].state.generic
                                             == Map::Units::States::US_MELEE_ATTACK) {
@@ -1616,7 +1631,7 @@ namespace Map {
                                         DAT_UnitsState::instance.units[_unitID_attackWall].state.generic
                                             = Map::Units::States::US_MOVE_TO_DESTINATION;
                                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit,
-                                            DAT_UnitsState::ptr)(_unitID_attackWall, uVar13, (uint)(sVar9), 0);
+                                            DAT_UnitsState::ptr)(_unitID_attackWall, uVar13, (uint)(_destY4), 0);
                                         DAT_PathFindingState::instance.notAllAssassinsUnk = 0;
                                         uVar13 = *(uint*)id;
                                         sVar9 = *(short*)id;
@@ -1663,13 +1678,13 @@ namespace Map {
                       The melee counter against zero, as at the first site.
                      */
                     if (id != 0) {
-                        sVar9 = this->tribes[tribeID].selectionTargetUnitID;
+                        _selTargetUnitID3 = this->tribes[tribeID].selectionTargetUnitID;
                         MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                               populateDestinationsArrayWithWallTileAndFreeTilePairInSameArea,
                             DAT_PathFindingState::ptr)(iVar11, id,
                             (dword)((int)((short)DAT_TileMapState::instance
-                                    .PathConnectionLayer[DAT_UnitsState::instance.units[sVar9].tile])),
-                            (int)(DAT_UnitsState::instance.units[sVar9].owner));
+                                    .PathConnectionLayer[DAT_UnitsState::instance.units[_selTargetUnitID3].tile])),
+                            (int)(DAT_UnitsState::instance.units[_selTargetUnitID3].owner));
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::sortTribePathDestinationsByCost, this)(
                             tribeID, 0);
                         if ((DAT_PathFindingState::instance.searchQueue.destinationsArray[0].tile2OrAHelper != 0)
@@ -1715,12 +1730,13 @@ namespace Map {
                                       set ladder man ladder target id
                                      */
                                     DAT_UnitsState::instance.units[_laddermanID].targetedBuildingTile = _defensiveTile1;
-                                    sVar9 = DAT_ViewportRenderState::instance
-                                                .tileTranslationMatrix_YComponent[_defensiveTile1];
-                                    DAT_UnitsState::instance.units[_laddermanID].attackAtTileY = sVar9;
+                                    _tileY10 = DAT_ViewportRenderState::instance
+                                                   .tileTranslationMatrix_YComponent[_defensiveTile1];
+                                    DAT_UnitsState::instance.units[_laddermanID].attackAtTileY = _tileY10;
                                     piVar18 = piVar18 + 3;
                                     DAT_UnitsState::instance.units[_laddermanID].attackAtTileX = (short)_defensiveTile1
-                                        - (short)DAT_ViewportRenderState::instance.translationMatrix[sVar9].addXgetTile;
+                                        - (short)DAT_ViewportRenderState::instance.translationMatrix[_tileY10]
+                                              .addXgetTile;
                                 }
                             } while (iVar11 < this->tribes[tribeID].size);
                             return TRUE;

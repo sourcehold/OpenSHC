@@ -26,17 +26,19 @@ namespace Map {
                 int const y = DAT_UnitsState::instance.units[selectionTargetUnitID].y;
                 if (allAssassins != FALSE) {
                     MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::pathFindingWithBuildingsIncluded,
-                        DAT_PathFindingState::ptr)(x, y, 0xffffffff, 0xffffffff, 100000, 0);
+                        DAT_PathFindingState::ptr)(x, y, -1, -1, 100000, 0);
                 } else {
                     MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::findLinkageBasedPathOrWalkRadius,
                         DAT_PathFindingState::ptr)(x, y, -1, -1, 100000, FALSE);
                 }
             }
             for (int i = 0; DAT_PathFindingState::instance.searchQueue.destinationsArray[i].tile1 != 0; ++i) {
-                int const tileUnk = DAT_PathFindingState::instance.searchQueue.destinationsArray[i].tile1;
-                if (DAT_TileMapState::instance.WalkLayer[tileUnk] == DAT_PathFindingState::instance.searchGeneration) {
+                if (DAT_TileMapState::instance
+                        .WalkLayer[DAT_PathFindingState::instance.searchQueue.destinationsArray[i].tile1]
+                    == DAT_PathFindingState::instance.searchGeneration) {
                     DAT_PathFindingState::instance.searchQueue.destinationsArray[i].tile3OrAnotherHelper
-                        = DAT_TileMapState::instance.CertainPathLayer[tileUnk];
+                        = DAT_TileMapState::instance
+                              .CertainPathLayer[DAT_PathFindingState::instance.searchQueue.destinationsArray[i].tile1];
                 } else {
                     DAT_PathFindingState::instance.searchQueue.destinationsArray[i].tile3OrAnotherHelper = 10000000;
                 }
