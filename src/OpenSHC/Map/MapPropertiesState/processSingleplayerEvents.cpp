@@ -456,9 +456,10 @@ namespace Map {
                                                 != 0) {
                                                 *_pConditionIsMet = 1;
                                                 local_a0 = local_a0 + 1;
-                                                break;
+                                            } else {
+                                                *_pConditionIsMet = 0;
                                             }
-                                            goto LAB_004c37cd;
+                                            break;
                                         case 4:
                                             iVar22 = MACRO_CALL_MEMBER(
                                                 Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
@@ -709,10 +710,12 @@ namespace Map {
                                             BVar11 = MACRO_CALL_MEMBER(
                                                 Game::GameStateStructures_Func::checkKeepEnclosed, DAT_GameState::ptr)(
                                                 DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                                            if (!BVar11)
-                                                goto LAB_004c37cd;
-                                            *_pConditionIsMet = 1;
-                                            local_a0 = local_a0 + 1;
+                                            if (BVar11) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            } else {
+                                                *_pConditionIsMet = 0;
+                                            }
                                             break;
                                         case 10:
                                             iVar18 = 0;
@@ -738,10 +741,12 @@ namespace Map {
                                                     .playerDataArray[DAT_GameSynchronyState::instance
                                                             .currentPlayerSlotID]
                                                     .totalEnemyUnitsCount
-                                                == 0)
-                                                goto LAB_004c37cd;
-                                            *_pConditionIsMet = 1;
-                                            local_a0 = local_a0 + 1;
+                                                != 0) {
+                                                *_pConditionIsMet = 1;
+                                                local_a0 = local_a0 + 1;
+                                            } else {
+                                                *_pConditionIsMet = 0;
+                                            }
                                             break;
                                         case 0xc:
                                             iVar18 = 0;

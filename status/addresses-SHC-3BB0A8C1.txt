@@ -33901,7 +33901,7 @@ SHC_3BB0A8C1_0x004C2280 | 100.0% | Reimplemented (counted: only the resetMouseCu
 
 SHC_3BB0A8C1_0x004C3110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C31A0 | 70.2% | condition switch: MSVC cross-jumps the met blocks of cases 3/8/9/0xb/0xf into one where the original keeps a copy per case; the shared SET_*_AND_MESSAGE month block lands after case 27 instead of in case 26; the event pointer (ebp) is not spilled to the stack as in the original
+SHC_3BB0A8C1_0x004C31A0 | 70.4% | condition switch: case 3's not-met store takes the zero register and flips polarity, case 8's met block is cross-jumped; resource sums of conditions 5/6/7 use imul 0x39f4 where the original uses imul 0xe7d with [r*4]; the shared SET_*_AND_MESSAGE month block lands in the SET_LOSE_AND_MESSAGE arm instead of SET_WIN_AND_MESSAGE; this stays in ebx across the event switch where the original reloads it before each call
 
 SHC_3BB0A8C1_0x004C35B0 | 0.0% | Pending
 
