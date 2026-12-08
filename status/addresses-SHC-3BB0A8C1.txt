@@ -25935,7 +25935,7 @@ SHC_3BB0A8C1_0x004AFDA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AFE10 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B0390 | 69.9% | the original computes textWidth / 2 before the text render call (cdq/sub before the branch, sar in each arm) and keeps posX in esi and posY in ebp from before the branch; ours computes it after the call, loads posX/posY in each arm and hoists the DAT_PlayerNames address out of the arms
+SHC_3BB0A8C1_0x004B0390 | 61.3% | the original keeps aiIndex in ebx from entry as the zero register and posY in ebp; it computes textWidth / 2 per arm before the text render (cdq/sub shared before the branch, sar in each arm), ours computes halfWidth once before the branch
 
 SHC_3BB0A8C1_0x004B07C0 | 100.0% | Reimplemented
 
