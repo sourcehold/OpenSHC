@@ -10,6 +10,7 @@
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
+#include "OpenSHC/Globals/DAT_TribesState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 
@@ -67,8 +68,8 @@ namespace Map {
             int index = 0;
             if (0 < this->tribes[tribeID].size) {
                 do {
-                    unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe, this)(
-                        tribeID, index);
+                    unitID = MACRO_CALL_MEMBER(
+                        Map::Units::TribesState_Func::getSpecificUnitFromTribe, DAT_TribesState::ptr)(tribeID, index);
                     index++;
                     if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
                         && DAT_UnitsState::instance.units[unitID].dying == 0
