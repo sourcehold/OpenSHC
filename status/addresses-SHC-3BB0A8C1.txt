@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 49.0% | frame now 0x64 like the original (sVar20 and the saved pixel colour widened to int, the separate viewportWidth copy dropped: the original tests local_1c < width + 42 - 42); healthRating/bVar19/overlayPicture widened; decompiler bit tricks restored as conditionals (? 90 : 0, ? 0 : player, signed % 64 and >> 16, (viewportY + offset) / 16); siege overlay as the original's switch on field_0x6c; remaining: the original keeps a zero in edi for the whole function and compares against it, the 1/0 flag at the dairy/hunter images and the centre-tile order differ; body still decompiler-shaped (gotos, merged temporaries); the COL_MAGENTA tests keep the (ushort) cast, as the original compares 16-bit (50.5 without it, but a magenta with bit 15 set would then never match)
+SHC_3BB0A8C1_0x004E8CF0 | 51.8% | kind 0.878/delta 80: health bar drawn with one renderGM per arm (MSVC merges the calls), rotated linkage value tested >= 256, BuildingRenderSomeTypeArray tested >= 0, tree/rock and gate-height arms and the first magenta test in the original order; remaining: the entity draw/latch block order (the original places the loop latch and the LT25 loop right after the default batching arm), the original keeps mapOrientation in esi across the column body and merges the three rotateByteLeft calls, a zero held in edi for the whole function, the dairy/hunter 1/0 flag; the other four magenta tests and the refreshRelatedOne / local_2c arms stay as they are (flipping them grows delta); the COL_MAGENTA tests keep the (ushort) cast (a magenta with bit 15 set would otherwise never match)
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 

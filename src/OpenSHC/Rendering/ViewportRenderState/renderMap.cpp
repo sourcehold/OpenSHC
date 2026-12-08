@@ -133,7 +133,6 @@ namespace Rendering {
         int offH;
         int offI;
         int flagYB;
-        int floatY;
         int iVar27;
         int iVar28;
         uint uVar29;
@@ -148,7 +147,6 @@ namespace Rendering {
         short graphicSizeB;
         short field88B;
         short drawYOffsetD;
-        int healthRating;
         short field6e;
         short blendA;
         short blendB;
@@ -395,7 +393,7 @@ namespace Rendering {
                                         OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::rotateByteLeft,
                                         DAT_DirectionAlgorithmState::ptr)((byte)_displayLayerLogicalValue, 2);
                                 }
-                                if (255 < (int)_displayLayerLogicalValue) {
+                                if ((int)_displayLayerLogicalValue >= 256) {
                                     _displayLayerLogicalValue = _displayLayerLogicalValue - 256;
                                 }
                                 DAT_GmImageAddressToBeRendered::instance
@@ -672,13 +670,7 @@ namespace Rendering {
                                 } else {
                                     if ((DAT_00ed3148::instance & 0x80) != 0) {
                                         _yOffset_01 = DAT_TileMapState::instance.OrganismLayer[layerTileIndex];
-                                        if (_yOffset_01 < 2000) {
-                                            _yOffset_01 = MACRO_CALL_MEMBER(
-                                                OpenSHC::Map::LandscapeState_Func::getRandomRockImageOffset,
-                                                DAT_LandscapeState::ptr)((uVar32 & 3) + 1);
-                                            DAT_GmImageAddressToBeRendered::instance
-                                                = _yOffset_01 - 1 + GMFirstPictureIndex::instance[56];
-                                        } else {
+                                        if (_yOffset_01 >= 2000) {
                                             _yOffset_01 = _yOffset_01 * 32;
                                             if (1 < *(short*)((int)&DAT_LandscapeState::instance.trees[1590]
                                                                   .appleTreeColorVariation
@@ -692,6 +684,12 @@ namespace Rendering {
                                                                     .animationFrameUnk
                                                         + _yOffset_01 + 2)];
                                             }
+                                        } else {
+                                            _yOffset_01 = MACRO_CALL_MEMBER(
+                                                OpenSHC::Map::LandscapeState_Func::getRandomRockImageOffset,
+                                                DAT_LandscapeState::ptr)((uVar32 & 3) + 1);
+                                            DAT_GmImageAddressToBeRendered::instance
+                                                = _yOffset_01 - 1 + GMFirstPictureIndex::instance[56];
                                         }
                                     }
                                 }
@@ -712,7 +710,7 @@ namespace Rendering {
                                     } else {
                                         DAT_GmImageAddressToBeRendered::instance = _yOffset_01 + 30 + uVar32;
                                     }
-                                } else if (-1 < iVar26) {
+                                } else if (iVar26 >= 0) {
                                     DAT_GmImageAddressToBeRendered::instance
                                         = (uVar32 & 3) + _yOffset_01 + ((local_54 & 1) + iVar26 * 2) * 4;
                                 }
@@ -814,11 +812,11 @@ namespace Rendering {
                                 + 7);
                     }
                     if (local_54 != 0) {
-                        if (*this->viewportState.ptrColor == (ushort)COL_MAGENTA::instance.shortValue) {
-                            *this->viewportState.ptrColor = uVar9;
-                        } else {
+                        if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA::instance.shortValue) {
                             this->viewportState.mouseRayUnitID = 0;
                             this->viewportState.mouseRayBuildingID = local_54;
+                        } else {
+                            *this->viewportState.ptrColor = uVar9;
                         }
                     }
                     if ((DAT_00ed3148::instance & 0x201) == 0 && local_54 == 0) {
@@ -895,13 +893,15 @@ namespace Rendering {
                                         & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
                                     != 0) {
                                     local_54 = (uint)DAT_TileMapState::instance.BuildingLayer[layerTileIndex];
-                                    if (local_54 == 0) {
-                                        _yOffset_01 = DAT_RenderMap_YOffset::instance + 4;
-                                    } else if (DAT_BuildingsState::instance.buildings[local_54].buildingType
-                                        == OpenSHC::Map::Buildings::BT_WOODGATE1) {
-                                        _yOffset_01 = DAT_RenderMap_YOffset::instance + 6;
+                                    if (local_54 != 0) {
+                                        if (DAT_BuildingsState::instance.buildings[local_54].buildingType
+                                            == OpenSHC::Map::Buildings::BT_WOODGATE1) {
+                                            _yOffset_01 = DAT_RenderMap_YOffset::instance + 6;
+                                        } else {
+                                            _yOffset_01 = DAT_RenderMap_YOffset::instance + 20;
+                                        }
                                     } else {
-                                        _yOffset_01 = DAT_RenderMap_YOffset::instance + 20;
+                                        _yOffset_01 = DAT_RenderMap_YOffset::instance + 4;
                                     }
                                 }
                             }
@@ -988,10 +988,10 @@ namespace Rendering {
                                             & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
                                         != 0) {
                                         local_54 = (uint)DAT_TileMapState::instance.BuildingLayer[layerTileIndex];
-                                        if (local_54 == 0) {
-                                            iVar26 = DAT_RenderMap_YOffset::instance + 4;
-                                        } else {
+                                        if (local_54 != 0) {
                                             iVar26 = DAT_RenderMap_YOffset::instance + 20;
+                                        } else {
+                                            iVar26 = DAT_RenderMap_YOffset::instance + 4;
                                         }
                                     }
                                 }
@@ -1662,45 +1662,54 @@ namespace Rendering {
                                             selectX = (DAT_UnitsState::instance.units[unitID].drawWidth - 22) / 2;
                                             if (DAT_UnitsState::instance.units[unitID].unitType
                                                 == OpenSHC::Map::Units::UT_LORD) {
-                                                healthRating
-                                                    = DAT_UnitsState::instance.units[unitID].maxHealthRatingLord;
-                                                if (healthRating != 0) {
-                                                    floatY = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 8
-                                                        + DAT_UnitsState::instance.units[unitID].drawY;
-                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + selectX;
-                                                    iVar18 = DAT_UnitsState::instance.units[unitID].healthbar + 228
-                                                        + healthRating * 11;
+                                                if (DAT_UnitsState::instance.units[unitID].maxHealthRatingLord == 0) {
+                                                    MACRO_CALL_MEMBER(
+                                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
+                                                        DAT_UnitsState::instance.units[unitID].healthbar + 17,
+                                                        DAT_UnitsState::instance.units[unitID].drawX + selectX,
+                                                        DAT_UnitsState::instance.units[unitID].someDrawYOffset - 6
+                                                            + DAT_UnitsState::instance.units[unitID].drawY);
                                                 } else {
-                                                    floatY = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 6
-                                                        + DAT_UnitsState::instance.units[unitID].drawY;
-                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + selectX;
-                                                    iVar18 = DAT_UnitsState::instance.units[unitID].healthbar + 17;
+                                                    MACRO_CALL_MEMBER(
+                                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
+                                                        DAT_UnitsState::instance.units[unitID].healthbar + 228
+                                                            + DAT_UnitsState::instance.units[unitID].maxHealthRatingLord
+                                                                * 11,
+                                                        DAT_UnitsState::instance.units[unitID].drawX + selectX,
+                                                        DAT_UnitsState::instance.units[unitID].someDrawYOffset - 8
+                                                            + DAT_UnitsState::instance.units[unitID].drawY);
                                                 }
                                             } else {
-                                                floatY
+                                                int const fear
                                                     = DAT_GameState::instance
                                                           .playerDataArray[DAT_UnitsState::instance.units[unitID].owner]
                                                           .fearFactorLevel;
-                                                if (floatY != 0) {
-                                                    if (floatY < 1) {
-                                                        iVar18 = floatY * -11 + 173;
+                                                if (fear != 0) {
+                                                    int fearImage;
+                                                    if (fear > 0) {
+                                                        fearImage = fear * 11 + 118;
                                                     } else {
-                                                        iVar18 = floatY * 11 + 118;
+                                                        fearImage = 173 - fear * 11;
                                                     }
-                                                    floatY = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 8
-                                                        + DAT_UnitsState::instance.units[unitID].drawY;
-                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + selectX;
-                                                    iVar18 = DAT_UnitsState::instance.units[unitID].healthbar + iVar18;
+                                                    MACRO_CALL_MEMBER(
+                                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
+                                                        DAT_UnitsState::instance.units[unitID].healthbar + fearImage,
+                                                        DAT_UnitsState::instance.units[unitID].drawX + selectX,
+                                                        DAT_UnitsState::instance.units[unitID].someDrawYOffset - 8
+                                                            + DAT_UnitsState::instance.units[unitID].drawY);
                                                 } else {
-                                                    floatY = DAT_UnitsState::instance.units[unitID].someDrawYOffset - 6
-                                                        + DAT_UnitsState::instance.units[unitID].drawY;
-                                                    iVar27 = DAT_UnitsState::instance.units[unitID].drawX + selectX;
-                                                    iVar18 = DAT_UnitsState::instance.units[unitID].healthbar + 17;
+                                                    MACRO_CALL_MEMBER(
+                                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
+                                                        DAT_UnitsState::instance.units[unitID].healthbar + 17,
+                                                        DAT_UnitsState::instance.units[unitID].drawX + selectX,
+                                                        DAT_UnitsState::instance.units[unitID].someDrawYOffset - 6
+                                                            + DAT_UnitsState::instance.units[unitID].drawY);
                                                 }
                                             }
-                                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                                                DAT_TextureRenderCoreObject::ptr)(
-                                                OpenSHC::DE::SHCDE::GM_FLOATS, iVar18, iVar27, floatY);
                                             if (DAT_UnitsState::instance.units[unitID].unitType
                                                     == OpenSHC::Map::Units::UT_A_ASSASSIN
                                                 && DAT_GameState::instance.mapAndTime
