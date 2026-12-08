@@ -880,9 +880,9 @@ namespace Rendering {
                         overlayGmID = OpenSHC::IO::Graphics::GID_ANIM_GOODS;
                         offsetX = 0;
                     }
+                    DAT_CurrentlyRenderedSpriteID::instance = overlayGmID;
                     int blendFrame = DAT_BuildingsState::instance.buildings[tileIndex].extraOverlayImage1;
                     DAT_RenderedUnitOwner::instance = 0;
-                    DAT_CurrentlyRenderedSpriteID::instance = overlayGmID;
                     if ((blendFrame != 0) && (slot == iVar9)) {
                         int const imageIndex = blendFrame + GMFirstPictureIndex::instance[overlayGmID] - 1;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
@@ -1280,9 +1280,9 @@ namespace Rendering {
                 }
             }
         }
+        int barXOffset = 0;
         frame = DAT_BuildingDefinedData::instance
                     .BuildingHeights[DAT_BuildingsState::instance.buildings[tileIndex].buildingType];
-        int barXOffset = 0;
         int barYOffset = 0;
         if (frame == 0) {
             uVar8 = DAT_BuildingsState::instance.buildings[tileIndex].widthOrHeight;
