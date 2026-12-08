@@ -129,17 +129,6 @@ namespace Map {
                                 _tribeType = AI::Tribes::AITT_KNIGHTS;
                                 _unitType = Map::Units::UT_E_KNIGHT;
                                 break;
-                            /*
-                              This switch is the one whose table is 0x527c34, where entry 7
-                              is the laddermen arm at 0x527a43 - the arm that sets 4 and
-                              0x1d. The other 18-entry table, 0x527bec, sends entry 7
-                              straight to the merge point, which is why the fourth switch
-                              below has no case 7. Which switch is which is settled by the
-                              call each one feeds: 0x527c34's reaches
-                              createTribeWithSpawnedUnit (0x523190) and 0x527bec's reaches
-                              spawnUnitsIntoNewTribe (0x523030). Moving the arm the other
-                              way costs 17.1 points (59.6% -> 42.5%).
-                             */
                             case 7:
                                 _tribeType = AI::Tribes::AITT_LADDERMEN;
                                 _unitType = Map::Units::UT_E_LADDER;
@@ -234,161 +223,144 @@ namespace Map {
                         if (200 < DAT_GameState::instance.mapAndTime.countUpTo201) {
                             DAT_GameState::instance.mapAndTime.countUpTo201 = 0;
                             iVar3 = 0;
-                            while (true) {
+                            do {
                                 if (iVar3 == 7) {
                                     iVar3 = 8;
                                 }
-                                if (DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19] != 0)
+                                if (DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19] != 0) {
+                                    switch (iVar3) {
+                                    case 0:
+                                        _tribeType = AI::Tribes::AITT_ARCHERS;
+                                        _unitType = Map::Units::UT_E_ARCHER;
+                                        break;
+                                    case 1:
+                                        _tribeType = AI::Tribes::AITT_CROSSBOWMEN;
+                                        _unitType = Map::Units::UT_E_XBOW;
+                                        break;
+                                    case 2:
+                                        _tribeType = AI::Tribes::AITT_SPEARMEN;
+                                        _unitType = Map::Units::UT_E_SPEAR;
+                                        break;
+                                    case 3:
+                                        _tribeType = AI::Tribes::AITT_PIKEMEN;
+                                        _unitType = Map::Units::UT_E_PIKE;
+                                        break;
+                                    case 4:
+                                        _tribeType = AI::Tribes::AITT_MACEMEN;
+                                        _unitType = Map::Units::UT_E_MACE;
+                                        break;
+                                    case 5:
+                                        _tribeType = AI::Tribes::AITT_SWORDSMEN;
+                                        _unitType = Map::Units::UT_E_SWORD;
+                                        break;
+                                    case 6:
+                                        _tribeType = AI::Tribes::AITT_KNIGHTS;
+                                        _unitType = Map::Units::UT_E_KNIGHT;
+                                        break;
+                                    case 8:
+                                        _tribeType = AI::Tribes::AITT_ENGINEERS;
+                                        _unitType = Map::Units::UT_E_ENGINEER;
+                                        break;
+                                    case 9:
+                                        _tribeType = AI::Tribes::AITT_HOPS_FARMER_UNK;
+                                        _unitType = Map::Units::UT_E_MONK;
+                                    }
+                                    iVar6 = DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19];
+                                    _unitType1Count = iVar6;
+                                    if (9 < iVar6) {
+                                        _unitType1Count = 9;
+                                    }
+                                    _playerID = 1;
+                                    DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19]
+                                        = iVar6 - _unitType1Count;
+                                    piVar7 = &DAT_GameState::instance.playerDataArray[1]
+                                                  .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
+                                                  .xEntry;
+                                    do {
+                                        if ((DAT_GameSynchronyState::instance.currentPlayerFullIDArray[_playerID] != -1)
+                                            || (DAT_GameSynchronyState::instance.currentAIArray[_playerID] != 0)) {
+                                            dVar4 = MACRO_CALL_MEMBER(
+                                                Map::Units::TribesState_Func::spawnUnitsIntoNewTribe,
+                                                &DAT_TribesState::instance)(_destinationIndexTracker++, _tribeType,
+                                                (int)(*piVar7), (int)(piVar7[1]), _playerID,
+                                                (UnitType)((int)(_unitType)), ((UnitType)0), _unitType1Count, 0);
+                                            DAT_TribesState::instance.tribes[dVar4].unknownAttackRelatedUpdateCounter
+                                                = 0x32;
+                                            bVar2 = TRUE;
+                                        }
+                                        _playerID = _playerID + 1;
+                                        piVar7 = piVar7 + 0xe7d;
+                                    } while (_playerID < 9);
                                     break;
-                                iVar3 = iVar3 + 1;
-                                if (iVar3 < 10)
-                                    continue;
-                                goto LAB_005276b5;
-                            }
-                            switch (iVar3) {
-                            case 0:
-                                _tribeType = AI::Tribes::AITT_ARCHERS;
-                                _unitType = Map::Units::UT_E_ARCHER;
-                                break;
-                            case 1:
-                                _tribeType = AI::Tribes::AITT_CROSSBOWMEN;
-                                _unitType = Map::Units::UT_E_XBOW;
-                                break;
-                            case 2:
-                                _tribeType = AI::Tribes::AITT_SPEARMEN;
-                                _unitType = Map::Units::UT_E_SPEAR;
-                                break;
-                            case 3:
-                                _tribeType = AI::Tribes::AITT_PIKEMEN;
-                                _unitType = Map::Units::UT_E_PIKE;
-                                break;
-                            case 4:
-                                _tribeType = AI::Tribes::AITT_MACEMEN;
-                                _unitType = Map::Units::UT_E_MACE;
-                                break;
-                            case 5:
-                                _tribeType = AI::Tribes::AITT_SWORDSMEN;
-                                _unitType = Map::Units::UT_E_SWORD;
-                                break;
-                            case 6:
-                                _tribeType = AI::Tribes::AITT_KNIGHTS;
-                                _unitType = Map::Units::UT_E_KNIGHT;
-                                break;
-                            case 8:
-                                _tribeType = AI::Tribes::AITT_ENGINEERS;
-                                _unitType = Map::Units::UT_E_ENGINEER;
-                                break;
-                            case 9:
-                                _tribeType = AI::Tribes::AITT_HOPS_FARMER_UNK;
-                                _unitType = Map::Units::UT_E_MONK;
-                            }
-                            iVar6 = DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19];
-                            _unitType1Count = iVar6;
-                            if (9 < iVar6) {
-                                _unitType1Count = 9;
-                            }
-                            _playerID = 1;
-                            DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19] = iVar6 - _unitType1Count;
-                            piVar7 = &DAT_GameState::instance.playerDataArray[1]
-                                          .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
-                                          .xEntry;
-                            do {
-                                if ((DAT_GameSynchronyState::instance.currentPlayerFullIDArray[_playerID] != -1)
-                                    || (DAT_GameSynchronyState::instance.currentAIArray[_playerID] != 0)) {
-                                    dVar4 = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnUnitsIntoNewTribe,
-                                        &DAT_TribesState::instance)(_destinationIndexTracker++, _tribeType,
-                                        (int)(*piVar7), (int)(piVar7[1]), _playerID, (UnitType)((int)(_unitType)),
-                                        ((UnitType)0), _unitType1Count, 0);
-                                    DAT_TribesState::instance.tribes[dVar4].unknownAttackRelatedUpdateCounter = 0x32;
-                                    bVar2 = TRUE;
                                 }
-                                _playerID = _playerID + 1;
-                                piVar7 = piVar7 + 0xe7d;
-                            } while (_playerID < 9);
-                        LAB_005276b5:
+                                iVar3 = iVar3 + 1;
+                            } while (iVar3 < 10);
                             iVar3 = 10;
-                            /*
-                              Top-tested, with the back-edge returning to the test, and the
-                              bound written as `< 0x14` because that is the constant the
-                              original compares against. Its loop at 0x005276c0 is
-
-                                L:cmp dword ptr [ecx*4 + 0x117ce50], 0
-                                  jnz <found>
-                                  add ecx, 1
-                                  cmp ecx, 0x14
-                                  jl  L
-                                  jmp <exhausted>
-
-                              so the index stays scaled into the addressing rather than being
-                              walked as a pointer, and the test is at the top. A `while` gets
-                              rotated: MSVC peels the first test and bottom-tests the rest.
-                              Same change as createTribeForPlayer, worth +11.0 there.
-                             */
-                        LAB_005276c0:
-                            if (DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19] == 0) {
-                                iVar3 = iVar3 + 1;
-                                if (iVar3 < 0x14) {
-                                    goto LAB_005276c0;
-                                }
-                                goto LAB_005277c5;
-                            }
-                            switch (iVar3) {
-                            case 10:
-                                _tribeType = AI::Tribes::AITT_ARAB_ARCHER;
-                                _unitType = Map::Units::UT_A_ARCHER;
-                                break;
-                            case 0xb:
-                                _tribeType = AI::Tribes::AITT_ARAB_SLAVE;
-                                _unitType = Map::Units::UT_A_SLAVE;
-                                break;
-                            case 0xc:
-                                _tribeType = AI::Tribes::AITT_ARAB_SLINGER;
-                                _unitType = Map::Units::UT_A_SLINGER;
-                                break;
-                            case 0xd:
-                                _tribeType = AI::Tribes::AITT_ARAB_ASSASSIN;
-                                _unitType = Map::Units::UT_A_ASSASSIN;
-                                break;
-                            case 0xe:
-                                _tribeType = AI::Tribes::AITT_ARAB_HORSE_ARCHER;
-                                _unitType = Map::Units::UT_A_HARCHER;
-                                break;
-                            case 0xf:
-                                _tribeType = AI::Tribes::AITT_ARAB_SWORDSMAN;
-                                _unitType = Map::Units::UT_A_SWORDSMAN;
-                                break;
-                            case 0x10:
-                                _tribeType = AI::Tribes::AITT_ARAB_FIRETHROWER;
-                                _unitType = Map::Units::UT_A_FIRETHROWER;
-                                break;
-                            case 0x11:
-                                _tribeType = AI::Tribes::AITT_FIRE_BALLISTA;
-                                _unitType = Map::Units::UT_S_FBALLISTA;
-                            }
-                            iVar6 = DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19];
-                            _unitType1Count = iVar6;
-                            if (9 < iVar6) {
-                                _unitType1Count = 9;
-                            }
-                            iVar5 = 1;
-                            DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19] = iVar6 - _unitType1Count;
-                            piVar7 = &DAT_GameState::instance.playerDataArray[1]
-                                          .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
-                                          .xEntry;
                             do {
-                                if ((DAT_GameSynchronyState::instance.currentPlayerFullIDArray[iVar5] != -1)
-                                    || (DAT_GameSynchronyState::instance.currentAIArray[iVar5] != 0)) {
-                                    dVar4 = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnUnitsIntoNewTribe,
-                                        &DAT_TribesState::instance)(_destinationIndexTracker++, _tribeType,
-                                        (int)(*piVar7), (int)(piVar7[1]), iVar5, (UnitType)((int)(_unitType)),
-                                        ((UnitType)0), _unitType1Count, 0);
-                                    DAT_TribesState::instance.tribes[dVar4].unknownAttackRelatedUpdateCounter = 0x32;
-                                    bVar2 = TRUE;
+                                if (DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19] != 0) {
+                                    switch (iVar3) {
+                                    case 10:
+                                        _tribeType = AI::Tribes::AITT_ARAB_ARCHER;
+                                        _unitType = Map::Units::UT_A_ARCHER;
+                                        break;
+                                    case 0xb:
+                                        _tribeType = AI::Tribes::AITT_ARAB_SLAVE;
+                                        _unitType = Map::Units::UT_A_SLAVE;
+                                        break;
+                                    case 0xc:
+                                        _tribeType = AI::Tribes::AITT_ARAB_SLINGER;
+                                        _unitType = Map::Units::UT_A_SLINGER;
+                                        break;
+                                    case 0xd:
+                                        _tribeType = AI::Tribes::AITT_ARAB_ASSASSIN;
+                                        _unitType = Map::Units::UT_A_ASSASSIN;
+                                        break;
+                                    case 0xe:
+                                        _tribeType = AI::Tribes::AITT_ARAB_HORSE_ARCHER;
+                                        _unitType = Map::Units::UT_A_HARCHER;
+                                        break;
+                                    case 0xf:
+                                        _tribeType = AI::Tribes::AITT_ARAB_SWORDSMAN;
+                                        _unitType = Map::Units::UT_A_SWORDSMAN;
+                                        break;
+                                    case 0x10:
+                                        _tribeType = AI::Tribes::AITT_ARAB_FIRETHROWER;
+                                        _unitType = Map::Units::UT_A_FIRETHROWER;
+                                        break;
+                                    case 0x11:
+                                        _tribeType = AI::Tribes::AITT_FIRE_BALLISTA;
+                                        _unitType = Map::Units::UT_S_FBALLISTA;
+                                    }
+                                    iVar6 = DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19];
+                                    _unitType1Count = iVar6;
+                                    if (9 < iVar6) {
+                                        _unitType1Count = 9;
+                                    }
+                                    iVar5 = 1;
+                                    DAT_GameState::instance.mapAndTime.startGoods[iVar3 + 0x19]
+                                        = iVar6 - _unitType1Count;
+                                    piVar7 = &DAT_GameState::instance.playerDataArray[1]
+                                                  .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
+                                                  .xEntry;
+                                    do {
+                                        if ((DAT_GameSynchronyState::instance.currentPlayerFullIDArray[iVar5] != -1)
+                                            || (DAT_GameSynchronyState::instance.currentAIArray[iVar5] != 0)) {
+                                            dVar4 = MACRO_CALL_MEMBER(
+                                                Map::Units::TribesState_Func::spawnUnitsIntoNewTribe,
+                                                &DAT_TribesState::instance)(_destinationIndexTracker++, _tribeType,
+                                                (int)(*piVar7), (int)(piVar7[1]), iVar5, (UnitType)((int)(_unitType)),
+                                                ((UnitType)0), _unitType1Count, 0);
+                                            DAT_TribesState::instance.tribes[dVar4].unknownAttackRelatedUpdateCounter
+                                                = 0x32;
+                                            bVar2 = TRUE;
+                                        }
+                                        iVar5 = iVar5 + 1;
+                                        piVar7 = piVar7 + 0xe7d;
+                                    } while (iVar5 < 9);
+                                    break;
                                 }
-                                iVar5 = iVar5 + 1;
-                                piVar7 = piVar7 + 0xe7d;
-                            } while (iVar5 < 9);
-                        LAB_005277c5:
+                                iVar3 = iVar3 + 1;
+                            } while (iVar3 < 0x14);
                             if (!bVar2) {
                                 DAT_GameState::instance.mapAndTime.countUpTo201 = -1;
                             }
@@ -449,12 +421,6 @@ namespace Map {
                                                 _tribeType = AI::Tribes::AITT_KNIGHTS;
                                                 _unitType = Map::Units::UT_E_KNIGHT;
                                                 break;
-                                            /*
-                                              No case 7: entry 7 of this switch's table,
-                                              0x527bec, is the merge point 0x5278a6, so a
-                                              laddermen wave here reuses whatever the previous
-                                              iteration left in the two variables.
-                                             */
                                             case 8:
                                                 _tribeType = AI::Tribes::AITT_ENGINEERS;
                                                 _unitType = Map::Units::UT_E_ENGINEER;
