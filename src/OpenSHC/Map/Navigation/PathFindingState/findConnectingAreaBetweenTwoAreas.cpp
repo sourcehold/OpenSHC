@@ -1,5 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
+#include "OpenSHC/Map/Enums/ClimbDataType.hpp"
+
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 
@@ -38,8 +40,8 @@ namespace Map {
             _candidateCount = 0;
             _readIndex = 0;
             for (_index = 1; _index < this->maxClimbDataCount; _index++) {
-                if (this->climbData[_index].canBeUsed != 1 || this->climbData[_index].isRecognizedByPathfinding == 0
-                    || this->climbData[_index].type == 1) {
+                if (this->climbData[_index].canBeUsed != TRUE || this->climbData[_index].isRecognizedByPathfinding == 0
+                    || this->climbData[_index].type == OpenSHC::Map::Enums::CDT_LADDER) {
                     continue;
                 }
                 if (playerID != 0

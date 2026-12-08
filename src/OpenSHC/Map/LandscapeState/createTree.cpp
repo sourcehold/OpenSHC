@@ -17,15 +17,11 @@ namespace Map {
     int LandscapeState::createTree(undefined4 x, undefined4 y, TreeType treeType, undefined4 size,
         int stageRelatedValue, undefined4 param_6, int stage)
     {
-        undefined2 uVar1;
-        undefined4 uVar3;
-        int uVar4;
-        uint _tile;
         /*
          ***   Find a free tree slot   ***
          */
-        int _treeID;
-        for (_treeID = 1; _treeID < 2000; _treeID++) {
+        int _treeID = 1;
+        for (; _treeID < 2000; _treeID++) {
             if (!this->trees[_treeID].state) {
                 break;
             }
@@ -43,15 +39,15 @@ namespace Map {
          ***   Assign uid to tree   ***
          */
         this->trees[_treeID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-        DAT_GameCore::instance.uniqueGameObjectTracker = DAT_GameCore::instance.uniqueGameObjectTracker + 1;
+        DAT_GameCore::instance.uniqueGameObjectTracker++;
         /*
          ***   Set initial state of tree   ***
          */
         switch (treeType) {
-        case (TreeType)16:
-        case (TreeType)17:
-        case (TreeType)18:
-        case (TreeType)19:
+        case Map::Trees::TT_SHRUB_PIPE_CACTUS:
+        case Map::Trees::TT_SHRUB_SUCCULENT:
+        case Map::Trees::TT_SHRUB_CYCAD:
+        case Map::Trees::TT_SHRUB_PRICKLYPEAR:
             this->trees[_treeID].state = 4;
             break;
         default:
@@ -68,18 +64,18 @@ namespace Map {
             = (int)(short)(ushort)x + DAT_ViewportRenderState::instance.translationMatrix[(short)(ushort)y].addXgetTile;
         this->trees[_treeID].microX = (ushort)x * 8 + 3;
         this->trees[_treeID].microY = (ushort)y * 8 + 3;
-        _tile = this->trees[_treeID].tile;
+        uint const _tile = this->trees[_treeID].tile;
         this->trees[_treeID].rng1 = DAT_TileMapState::instance.RandomLayer[_tile] & 0x7ff;
         this->trees[_treeID].param_6 = (short)param_6;
         this->trees[_treeID].appleTreeColorVariation = stageRelatedValue;
         this->trees[_treeID].treeTypeBasedValue1
             = (short)DAT_OrganismDefinedData::instance.TreeTypeBasedValueMapping[treeType];
-        uVar1 = (undefined2)DAT_OrganismDefinedData::instance.TreeRelated1[treeType][stage];
-        this->trees[_treeID].stageRelated4 = uVar1;
-        this->trees[_treeID].treeAdultHoodStageRelatedVisual3 = uVar1;
-        uVar1 = (undefined2)DAT_OrganismDefinedData::instance.TreeRelated2[treeType][stage];
-        this->trees[_treeID].stageRelated2 = uVar1;
-        this->trees[_treeID].stageRelated1 = uVar1;
+        undefined2 const stageVisual = (undefined2)DAT_OrganismDefinedData::instance.TreeRelated1[treeType][stage];
+        this->trees[_treeID].stageRelated4 = stageVisual;
+        this->trees[_treeID].treeAdultHoodStageRelatedVisual3 = stageVisual;
+        undefined2 const stageValue = (undefined2)DAT_OrganismDefinedData::instance.TreeRelated2[treeType][stage];
+        this->trees[_treeID].stageRelated2 = stageValue;
+        this->trees[_treeID].stageRelated1 = stageValue;
         this->trees[_treeID].gmOriginX = (short)DAT_TextureRenderCoreObject::instance
                                              .gmFileHeaderColorpaletteArray[this->trees[_treeID].treeTypeBasedValue1]
                                              .originX;
@@ -93,89 +89,91 @@ namespace Map {
         this->trees[_treeID].stage = stage;
         this->trees[_treeID].stageTracker = DAT_OrganismDefinedData::instance.TreeStageLevels[treeType][stage];
         DAT_CurrentTreeID::instance = _treeID;
+        int colourVariation;
         /*
          ***   Set tree type dependent values   ***
          */
         switch (treeType) {
-        case ((TreeType)1):
-            uVar4 = this->trees[_treeID].rng1 & 0xf;
-            this->trees[_treeID].appleTreeColorVariation = uVar4;
-            if (uVar4 >= 15) {
+        case Map::Trees::TT_TREE_OLIVE:
+            colourVariation = this->trees[_treeID].rng1 & 0xf;
+            this->trees[_treeID].appleTreeColorVariation = colourVariation;
+            if (colourVariation >= 15) {
                 this->trees[_treeID].appleTreeColorVariation = 4;
                 break;
             }
-            if (uVar4 >= 13) {
+            if (colourVariation >= 13) {
                 this->trees[_treeID].appleTreeColorVariation = 6;
                 break;
             }
-            if (uVar4 >= 11) {
+            if (colourVariation >= 11) {
                 this->trees[_treeID].appleTreeColorVariation = 1;
                 break;
             }
-            if (uVar4 <= 8) {
+            if (colourVariation <= 8) {
                 break;
             }
             goto noColourVariation;
-        case ((TreeType)2):
-            uVar4 = this->trees[_treeID].rng1 & 0xf;
-            this->trees[_treeID].appleTreeColorVariation = uVar4;
-            if (8 < uVar4) {
+        case Map::Trees::TT_TREE_DATE:
+            colourVariation = this->trees[_treeID].rng1 & 0xf;
+            this->trees[_treeID].appleTreeColorVariation = colourVariation;
+            if (colourVariation > 8) {
                 this->trees[_treeID].appleTreeColorVariation = 8;
             }
             break;
-        case ((TreeType)3):
+        case Map::Trees::TT_TREE_COCONUT:
             this->trees[_treeID].appleTreeColorVariation = _treeID % 9;
             break;
-        case ((TreeType)4):
-            uVar4 = this->trees[_treeID].rng1 & 0xf;
-            this->trees[_treeID].appleTreeColorVariation = uVar4;
-            if (uVar4 >= 15) {
+        case Map::Trees::TT_TREE_CHERRY:
+            colourVariation = this->trees[_treeID].rng1 & 0xf;
+            this->trees[_treeID].appleTreeColorVariation = colourVariation;
+            if (colourVariation >= 15) {
                 this->trees[_treeID].appleTreeColorVariation = 4;
-            } else if (uVar4 >= 13) {
+            } else if (colourVariation >= 13) {
                 this->trees[_treeID].appleTreeColorVariation = 6;
-            } else if (uVar4 >= 11) {
+            } else if (colourVariation >= 11) {
                 this->trees[_treeID].appleTreeColorVariation = 1;
-            } else if (uVar4 > 8) {
+            } else if (colourVariation > 8) {
                 this->trees[_treeID].appleTreeColorVariation = 0;
             }
             if (this->trees[_treeID].appleTreeColorVariation <= 8) {
                 break;
             }
             goto noColourVariation;
-        case ((TreeType)6):
+        case Map::Trees::TT_SHRUB_NEEDLE_PALM_B:
             this->trees[_treeID].appleTreeColorVariation = 3;
             this->trees[_treeID].stage = 4;
             break;
-        case ((TreeType)7):
+        case Map::Trees::TT_SHRUB_NEEDLE_PALM_C:
             this->trees[_treeID].appleTreeColorVariation = 4;
             this->trees[_treeID].stage = 4;
             break;
-        case ((TreeType)8):
+        case Map::Trees::TT_SHRUB_NEEDLE_PALM_D:
             this->trees[_treeID].appleTreeColorVariation = 7;
             this->trees[_treeID].stage = 4;
             break;
-        case ((TreeType)9):
+        case Map::Trees::TT_SHRUB_NEEDLE_PALM_E:
             this->trees[_treeID].appleTreeColorVariation = 8;
             this->trees[_treeID].stage = 4;
             break;
-        case ((TreeType)5):
-        case ((TreeType)10):
-        case ((TreeType)0x10):
-        case ((TreeType)0x11):
-        case ((TreeType)0x12):
-        case ((TreeType)0x13):
+        case Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
+        case Map::Trees::TT_SHRUB_PYGMY_A:
+        case Map::Trees::TT_SHRUB_PIPE_CACTUS:
+        case Map::Trees::TT_SHRUB_SUCCULENT:
+        case Map::Trees::TT_SHRUB_CYCAD:
+        case Map::Trees::TT_SHRUB_PRICKLYPEAR:
             this->trees[_treeID].stage = 4;
+        // the olive and cherry cases jump into this reset as in the original, where the two blocks are shared
         noColourVariation:
             this->trees[_treeID].appleTreeColorVariation = 0;
             break;
         }
-        uVar3 = this->field_0x0;
+        undefined4 const savedField0 = this->field_0x0;
         this->field_0x0 = 0;
         /*
          ***   Update the tree state   ***
          */
         (*DAT_OrganismDefinedData::instance.UpdateTree[(short)this->trees[_treeID].treeType])();
-        this->field_0x0 = uVar3;
+        this->field_0x0 = savedField0;
         return _treeID;
     }
 

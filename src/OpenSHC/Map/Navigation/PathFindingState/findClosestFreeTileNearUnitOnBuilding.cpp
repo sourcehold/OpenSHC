@@ -15,7 +15,6 @@ namespace Map {
     namespace Navigation {
 
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
-        using OpenSHC::Map::Location::Point8ShortXY;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0049D880
         BOOLEnum PathFindingState::findClosestFreeTileNearUnitOnBuilding(
@@ -27,7 +26,7 @@ namespace Map {
             if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             this->searchQueue.currentDistance = 1;
             this->searchQueue.readIndex = 0;

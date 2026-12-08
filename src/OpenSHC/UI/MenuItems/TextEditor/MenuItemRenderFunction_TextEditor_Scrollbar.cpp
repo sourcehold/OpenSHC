@@ -25,20 +25,20 @@ namespace UI {
             int const above = y - 1;
             int const right = x + 20;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x, above, right - 1, above, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x, above, right - 1, above, COL_VERY_SOFT_YELLOW::instance.shortValue);
             int const top = y - 22;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x, top, right - 1, top, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x, top, right - 1, top, COL_VERY_SOFT_YELLOW::instance.shortValue);
             int const bottom = y + height;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x, bottom, right - 1, bottom, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x, bottom, right - 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
             int const lower = bottom + 21;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x, lower, right - 1, lower, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x, lower, right - 1, lower, COL_VERY_SOFT_YELLOW::instance.shortValue);
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                x - 1, top, x - 1, lower, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                x - 1, top, x - 1, lower, COL_VERY_SOFT_YELLOW::instance.shortValue);
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                right, top, right, lower, (ushort)(COL_VERY_SOFT_YELLOW::instance.shortValue));
+                right, top, right, lower, COL_VERY_SOFT_YELLOW::instance.shortValue);
         }
 
     }

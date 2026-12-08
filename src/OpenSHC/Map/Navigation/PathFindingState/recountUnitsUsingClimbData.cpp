@@ -8,11 +8,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        using OpenSHC::Map::Units::UnitLogicState;
-
-        /*
-          decompilerscript: committed: 2025-01-30 21:57:43.216000
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4BB0
         void PathFindingState::recountUnitsUsingClimbData(int climbDataID)
         {
@@ -21,6 +16,7 @@ namespace Map {
                 return;
             }
             // drop the units that left the climb point, count the rest
+            // kept as do-while: the same loop written as a for compiles with an extra saved register
             int slot = 0;
             do {
                 int* const slotUnitID = &this->climbData[climbDataID].unitIDs[slot];

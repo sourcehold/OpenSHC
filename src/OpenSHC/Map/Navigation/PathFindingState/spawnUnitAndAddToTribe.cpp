@@ -1,8 +1,8 @@
 #include "../PathFindingState.func.hpp"
 
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -18,7 +18,7 @@ namespace Map {
         void PathFindingState::spawnUnitAndAddToTribe(
             int playerID, int displayColor, int count, UnitType unitType, undefined4 tribeID)
         {
-            this->calculations += 1;
+            this->calculations++;
             int lastTile = -1;
             int pairIndex = 0;
             this->searchQueue.readIndex = 0;
@@ -31,7 +31,7 @@ namespace Map {
                     int const unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::spawnUnit,
                         DAT_UnitsState::ptr)(playerID, displayColor, x * 8, y * 8, 8, unitType);
                     if (unitID != 0) {
-                        count -= 1;
+                        count--;
                         MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
                             unitID, tribeID);
                     }
@@ -43,13 +43,13 @@ namespace Map {
                         x, y, 10, 2);
                     DAT_GameState::instance.mapAndTime.somePairArray[pairIndex].x = x;
                     DAT_GameState::instance.mapAndTime.somePairArray[pairIndex].y = y;
-                    pairIndex += 1;
+                    pairIndex++;
                 }
-                if (pairIndex >= 40) {
+                if (pairIndex >= countof(DAT_GameState::instance.mapAndTime.somePairArray)) {
                     break;
                 }
-                this->searchQueue.readIndex += 1;
-                if ((int)this->searchQueue.readIndex >= 80400) {
+                this->searchQueue.readIndex++;
+                if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
                     this->searchQueue.readIndex = 0;
                 }
             }
@@ -63,7 +63,7 @@ namespace Map {
                         MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
                             unitID, tribeID);
                     }
-                    count -= 1;
+                    count--;
                 } while (count > 0);
             }
         }

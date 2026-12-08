@@ -8,10 +8,8 @@ namespace OpenSHC {
 namespace Game {
 
     /*
-      This removes the skirmish leaderboard entry at a given index by shifting all subsequent entries   down by one,
-      decrementing the count, and saving to disk. It's the delete operation for the   SkMasters2 high score / results
-      table — likely called when the player deletes a saved skirmish   result from the UI.      decompilerscript:
-      committed: 2025-01-30 21:57:43.216000
+      Removes the skirmish leaderboard entry at the given index by shifting all later entries down by one, decrementing
+      the count and saving to disk. Likely called when the player deletes a skirmish result from the UI.
      */
     // FUNCTION: STRONGHOLDCRUSADER 0x004D5370
     void Skirmish::SkirmishLeaderboard_DeleteEntry(int index)
@@ -21,7 +19,7 @@ namespace Game {
             for (int i = index; i < DAT_SkMasters2Data::instance.count - 1; i++) {
                 DAT_SkMasters2Data::instance.entries[i] = DAT_SkMasters2Data::instance.entries[i + 1];
             }
-            DAT_SkMasters2Data::instance.count = DAT_SkMasters2Data::instance.count - 1;
+            DAT_SkMasters2Data::instance.count--;
             MACRO_CALL(IO_Func::WriteSkMasters2)();
         }
     }

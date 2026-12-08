@@ -25,15 +25,11 @@
 namespace OpenSHC {
 namespace Game {
 
-    using Map::MapType2;
-    using Resources::ResourceType;
-    using WindowsHelper::Enums::BOOLEnum;
-
     // The original walks a pointer to foodClockSpeed and reaches every other PlayerData field by its distance from it.
     // A macro reproduces that and matches 100%:
     //
-    //   #define PLAYER_FIELD(type, field)     //       (*(type*)((char*)foodClockSpeed + offsetof(PlayerData, field) -
-    //   offsetof(PlayerData, foodClockSpeed)))
+    //   #define PLAYER_FIELD(type, field) \
+    //       (*(type*)((char*)foodClockSpeed + offsetof(PlayerData, field) - offsetof(PlayerData, foodClockSpeed)))
     //
     //   int* foodClockSpeed = &this->playerDataArray[1].foodClockSpeed;
     //   for (; playerID < 9; ++playerID, foodClockSpeed += sizeof(PlayerData) / sizeof(int)) { ... }

@@ -99,28 +99,26 @@ namespace Map {
                         return (_targetLogic & L_WALL_OR_GATEHOUSE) == 0;
                     }
                     return FALSE;
-                } else {
-                    // a unit does not walk into a fire from a tile that is not burning, unless it already waited
-                    if (DAT_EntityState::instance.fireCount != 0
-                        && DAT_UnitsState::instance.units[unitID].field_0x40a == 0) {
-                        int _entity
-                            = DAT_TileMapState::instance
-                                  .EntityLayer[DAT_TileMapState::instance.directionTranslationMatrix[y][direction]
-                                      + tileUnk];
-                        if (_entity == 0 || DAT_EntityState::instance.entityArray[_entity].entityType != ET_FIRE) {
-                            return TRUE;
-                        }
-                        _entity = DAT_TileMapState::instance.EntityLayer[tileUnk];
-                        if (_entity != 0 && DAT_EntityState::instance.entityArray[_entity].entityType == ET_FIRE) {
-                            return TRUE;
-                        }
-                        DAT_UnitsState::instance.units[unitID].counter++;
-                        DAT_UnitsState::instance.units[unitID].field_0x3f4 = 5;
-                        DAT_UnitsState::instance.units[unitID].field_0x40a = 1;
-                        return FALSE;
-                    }
-                    DAT_UnitsState::instance.units[unitID].counter = 0;
                 }
+                // a unit does not walk into a fire from a tile that is not burning, unless it already waited
+                if (DAT_EntityState::instance.fireCount != 0
+                    && DAT_UnitsState::instance.units[unitID].field_0x40a == 0) {
+                    int _entity = DAT_TileMapState::instance
+                                      .EntityLayer[DAT_TileMapState::instance.directionTranslationMatrix[y][direction]
+                                          + tileUnk];
+                    if (_entity == 0 || DAT_EntityState::instance.entityArray[_entity].entityType != ET_FIRE) {
+                        return TRUE;
+                    }
+                    _entity = DAT_TileMapState::instance.EntityLayer[tileUnk];
+                    if (_entity != 0 && DAT_EntityState::instance.entityArray[_entity].entityType == ET_FIRE) {
+                        return TRUE;
+                    }
+                    DAT_UnitsState::instance.units[unitID].counter++;
+                    DAT_UnitsState::instance.units[unitID].field_0x3f4 = 5;
+                    DAT_UnitsState::instance.units[unitID].field_0x40a = 1;
+                    return FALSE;
+                }
+                DAT_UnitsState::instance.units[unitID].counter = 0;
             } else if (param_5 == 1) {
                 int const _targetTile = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tileUnk;
                 if ((DAT_TileMapState::instance.LogicLayer[_targetTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {

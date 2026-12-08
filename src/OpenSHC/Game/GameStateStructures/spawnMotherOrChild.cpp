@@ -20,8 +20,6 @@ namespace OpenSHC {
 namespace Game {
 
     using Map::Buildings::BuildingLogicalState;
-    using Map::Buildings::BuildingType;
-    using Map::Units::UnitType;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00458280
     void GameStateStructures::spawnMotherOrChild()
@@ -59,7 +57,7 @@ namespace Game {
             int spawnBudget
                 = (75 - this->playerDataArray[playerID].someCount03) - this->playerDataArray[playerID].someCount02;
             for (int buildingID = 0; buildingID < DAT_BuildingsState::instance.maxBuildingsCount; ++buildingID) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == (BuildingLogicalState)0
+                if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == Map::Buildings::BLS_NONE
                     || DAT_BuildingsState::instance.buildings[buildingID].logicalState == Map::Buildings::BLS_REMOVE
                     || DAT_BuildingsState::instance.buildings[buildingID].owner != playerID
                     || DAT_BuildingsState::instance.buildings[buildingID].fireDuration != 0

@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
@@ -38,8 +39,7 @@ namespace Map {
         int frame = 0;
         if (tracker < 0) {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 32;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker
-                = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker + 1;
+            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker++;
             frame = 1;
         } else if (tracker == 0) {
             if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].fireParameter_0xb6 >= 3) {
@@ -129,14 +129,12 @@ namespace Map {
             if (state == 0) {
                 DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker = 1;
             } else if (state == 1) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround
-                    = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround + 1;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround++;
                 if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround == 6
                     && DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].fireParameter_0xb6 > 2) {
                     DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].fireParameter_0xb6 = 2;
                 }
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround
-                    = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround + 1;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround++;
                 if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround > 8) {
                     DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker = 2;
                 }
@@ -241,13 +239,17 @@ namespace Map {
                             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].fireIntensity);
                     }
                 }
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].field_0xb8
-                    = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].field_0xb8 + 1;
+                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].field_0xb8++;
             }
         }
         if (!(DAT_TileMapState::instance
                     .LogicLayer[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].tile]
-                & 0xba7001b1)) {
+                & (Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE
+                    | Map::LogicHelpers::L_ROCKY | Map::LogicHelpers::L_WALL_OR_GATEHOUSE | Map::LogicHelpers::L_RIVER
+                    | Map::LogicHelpers::L_FORD | Map::LogicHelpers::L_CRENEL_VARIATIONUnk
+                    | Map::LogicHelpers::L_FARM_FIELD_HOP | Map::LogicHelpers::L_FARM_FIELD_DAIRY
+                    | Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE | Map::LogicHelpers::L_MARSH
+                    | Map::LogicHelpers::L_OIL))) {
             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processFireDamageToUnitsAtTile, DAT_EntityState::ptr)(
                 DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].tile,
                 DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].owner,

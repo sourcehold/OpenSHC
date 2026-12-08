@@ -25,11 +25,8 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        using OpenSHC::Commands::MappersEnum;
-        using OpenSHC::Game::GameMode2;
         using OpenSHC::Game::Resources::RT_GOLD;
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
-        using OpenSHC::Map::Location::Point8ShortXY;
         using OpenSHC::Map::LogicHelpers::L_BORDER;
         using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
 
@@ -48,7 +45,7 @@ namespace Map {
             if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
@@ -102,6 +99,7 @@ namespace Map {
                                     .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                     .startResources[RT_GOLD] += goldCost;
                             }
+                            // fall through
                         case OpenSHC::Map::Entities::ET_FLAG_1:
                         case OpenSHC::Map::Entities::ET_FLAG_4:
                         case OpenSHC::Map::Entities::ET_FLAG_2:

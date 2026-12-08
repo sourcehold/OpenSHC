@@ -30,9 +30,11 @@ namespace Map {
         } else {
             return;
         }
+        // fixme: the original wraps month/year here, not the monthCopy/yearCopy it just advanced, so monthCopy can
+        // end up at 12 or more
         if (DAT_GameState::instance.mapAndTime.month >= 12) {
-            DAT_GameState::instance.mapAndTime.month = DAT_GameState::instance.mapAndTime.month - 12;
-            DAT_GameState::instance.mapAndTime.year = DAT_GameState::instance.mapAndTime.year + 1;
+            DAT_GameState::instance.mapAndTime.month -= 12;
+            DAT_GameState::instance.mapAndTime.year++;
         }
     }
 

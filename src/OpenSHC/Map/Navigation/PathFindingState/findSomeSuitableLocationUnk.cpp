@@ -29,7 +29,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::WO_OWNER_MASK;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A1D30
-        BOOLEnum PathFindingState::findSomeSuitableLocationUnk(int param_1, uint x, uint y, int param_4)
+        BOOLEnum PathFindingState::findSomeSuitableLocationUnk(int playerID, uint x, uint y, int maxDistance)
         {
             if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return FALSE;
@@ -42,7 +42,7 @@ namespace Map {
             if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
@@ -67,7 +67,7 @@ namespace Map {
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
                     return FALSE;
                 }
-                if (this->searchQueue.currentDistance > param_4) {
+                if (this->searchQueue.currentDistance > maxDistance) {
                     return FALSE;
                 }
                 // an enemy building other than a quarry or killing pit
@@ -77,7 +77,7 @@ namespace Map {
                     if (_buildingType != BT_QUARRY && _buildingType != BT_KILLINGPIT
                         && DAT_GameState::instance.mapAndTime
                                 .playerTeams[DAT_BuildingsState::instance.buildings[_buildingID].owner]
-                            != DAT_GameState::instance.mapAndTime.playerTeams[param_1]) {
+                            != DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
                         return TRUE;
                     }
                 }
@@ -86,7 +86,7 @@ namespace Map {
                     && (DAT_TileMapState::instance.LogicLayer[_tile] & L_STOCKPILEUnk) == 0
                     && DAT_GameState::instance.mapAndTime
                             .playerTeams[(DAT_TileMapState::instance.WallOwnerLayer[_tile] & WO_OWNER_MASK) + 1]
-                        != DAT_GameState::instance.mapAndTime.playerTeams[param_1]) {
+                        != DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
                     return TRUE;
                 }
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {

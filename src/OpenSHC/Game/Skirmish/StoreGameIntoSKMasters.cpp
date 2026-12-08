@@ -9,8 +9,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    using WindowsHelper::Enums::BOOLEnum;
-
     // FUNCTION: STRONGHOLDCRUSADER 0x004D52A0
     void Skirmish::StoreGameIntoSKMasters(int score)
     {
@@ -22,7 +20,7 @@ namespace Game {
         if (count <= 0) {
             insertIndex = 0;
         }
-        if (count < 250) {
+        if (count < countof(DAT_SkMasters2Data::instance.entries)) {
             insertIndex = count;
         }
         if (insertIndex != 0) {
@@ -38,13 +36,13 @@ namespace Game {
             }
         }
         for (; count > insertIndex; count--) {
-            if (count <= 249) {
+            if (count <= countof(DAT_SkMasters2Data::instance.entries) - 1) {
                 DAT_SkMasters2Data::instance.entries[count] = DAT_SkMasters2Data::instance.entries[count - 1];
             }
         }
         DAT_SkMasters2Data::instance.entries[insertIndex] = DAT_SkMasterDataEntry::instance;
-        if (DAT_SkMasters2Data::instance.count < 250) {
-            DAT_SkMasters2Data::instance.count = DAT_SkMasters2Data::instance.count + 1;
+        if (DAT_SkMasters2Data::instance.count < countof(DAT_SkMasters2Data::instance.entries)) {
+            DAT_SkMasters2Data::instance.count++;
         }
         MACRO_CALL(IO_Func::WriteSkMasters2)();
     }
