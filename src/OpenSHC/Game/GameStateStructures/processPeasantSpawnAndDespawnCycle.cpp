@@ -85,8 +85,8 @@ namespace Game {
                 if (this->playerDataArray[playerID].currentPopulation < this->playerDataArray[playerID].populationCap
                     && this->playerDataArray[playerID].availablePeasantsOrHousedPeasants < 24) {
                     // Havent reached peasant limit.
-                    int x = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].xEntry;
                     int y = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].yEntry;
+                    int x = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].xEntry;
                     this->playerDataArray[playerID].vclock = 2000;
                     int peasantUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
                         playerID, playerID, x * 8, y * 8,
