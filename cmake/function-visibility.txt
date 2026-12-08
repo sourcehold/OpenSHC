@@ -121,6 +121,18 @@ OpenSHC::UI::MenuItems::Roundtable::MenuItemActionHandler_Roundtable_Main
     OpenSHC::Synchrony::GameSynchronyState::isAIPlayer
 OpenSHC::Map::TileMapState::updateMoatCountdownTimers
     OpenSHC::Map::TileMapState::recountTotalOwnedMoats
+OpenSHC::Map::TileMapState::createPlateau
+    OpenSHC::Map::TileMapState::getTileForBrush
+OpenSHC::Map::TileMapState::isValidCastleSiteLocation
+    OpenSHC::Map::TileMapState::getTileForBrush
+OpenSHC::Map::TileMapState::setLand
+    OpenSHC::Map::TileMapState::getTileForBrush
+OpenSHC::Map::TileMapState::useEraserBrush
+    OpenSHC::Map::TileMapState::getTileForBrush
+OpenSHC::Map::TileMapState::useLevelBrush
+    OpenSHC::Map::TileMapState::getTileForBrush
+OpenSHC::Map::TileMapState::useTerrainHeightBrush
+    OpenSHC::Map::TileMapState::getTileForBrush
 OpenSHC::UI::HoveredState::Constructor_HoveredState
     OpenSHC::UI::HoveredState::clearHoveredState
 OpenSHC::Map::Units::UpdateBurningMan
@@ -468,3 +480,7 @@ OpenSHC::Map::Units::UpdateFireBallista
     OpenSHC::Map::Units::UnitsState::deselectUnit
 OpenSHC::Map::Units::UpdateHorseArcher
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::TroopValueState::collectArcherUnitsByLocation
+    OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
+OpenSHC::Map::Units::TroopValueState::recountTotalTroopValue
+    OpenSHC::Map::Units::TroopValueState::getValueOfTroopType
