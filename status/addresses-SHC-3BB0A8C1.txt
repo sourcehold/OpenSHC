@@ -5389,7 +5389,7 @@ SHC_3BB0A8C1_0x004113C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00411480 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00411540 | 84.6% | Register allocation differs
+SHC_3BB0A8C1_0x00411540 | 90.0% | interval/delay block: the original keeps index in ebx and reads outpostRelatedUnk2 before the field_0x308 increment, ours after; temps eax/edx swapped from there
 
 SHC_3BB0A8C1_0x004116B0 | 0.0% | Pending
 
