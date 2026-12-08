@@ -112,7 +112,8 @@ namespace Rendering {
 
         // orientation 4
         int column = 199;
-        for (int rowBase = 80000; rowBase > 0;) {
+        int rowBase;
+        for (rowBase = 80000; rowBase > 0;) {
             int y = rowBase;
             for (int dx = 200; dx > 0; dx--) {
                 this->screenPointToTileNumber[screenIndex++] = tileGrid[column + y + dx];
@@ -126,9 +127,12 @@ namespace Rendering {
             }
             column--;
         }
-        for (int y = 0, dx = 200; dx > 0; dx--) {
-            this->screenPointToTileNumber[screenIndex++] = tileGrid[y + dx - 1];
-            y += 400;
+        {
+            int y = rowBase;
+            for (int dx = 200; dx > 0; dx--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[column + y + dx];
+                y += 400;
+            }
         }
 
         // orientation 2
