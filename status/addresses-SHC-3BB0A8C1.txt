@@ -7457,7 +7457,7 @@ SHC_3BB0A8C1_0x0042C060 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0042C090 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0042C190 | 0.0% | Pending
+SHC_3BB0A8C1_0x0042C190 | 100.0% | Reimplemented (only the loop's end address symbolises differently)
 
 SHC_3BB0A8C1_0x0042C1E0 | 0.0% | Pending
 
