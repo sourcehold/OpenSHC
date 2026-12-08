@@ -70,7 +70,7 @@ namespace UI {
                 // the original takes the field's address once and reads and writes through it
                 int* const eventType
                     = &DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                           .data.scenario.ScenarioEventType;
+                           .data.scenario.scenarioEventType;
                 if (*eventType != param_1 - 128) {
                     *eventType = param_1 - 128;
                     DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
@@ -81,7 +81,7 @@ namespace UI {
                         .data.scenario.repeatMonths = 10;
                     int const newType = DAT_MapPropertiesState::instance
                                             .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                                            .data.scenario.ScenarioEventType;
+                                            .data.scenario.scenarioEventType;
                     if (newType == OpenSHC::Game::ScenarioEvents::Enums::SET_MESSAGE
                         || newType == OpenSHC::Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE
                         || newType == OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE_AND_MESSAGE) {

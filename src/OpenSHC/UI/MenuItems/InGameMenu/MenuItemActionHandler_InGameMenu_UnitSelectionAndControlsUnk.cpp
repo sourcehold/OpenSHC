@@ -508,7 +508,8 @@ namespace UI {
                         MACRO_CALL_MEMBER(
                             Map::Units::UnitsState_Func::selectFirstUnitInDragBoxAnyPlayer, DAT_UnitsState::ptr)();
                         DAT_UnitsState::instance.lastSelectedUnitID
-                            = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(0);
+                            = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(
+                                Map::Units::Selection::UHBF_ANY);
                         if (0 < DAT_UnitsState::instance.totalUnitsInSelection) {
                             DAT_UnitsState::instance.someSelectedUnitID = 0;
                             DAT_MouseState::instance.selectionBoxState = 1;
@@ -540,8 +541,8 @@ namespace UI {
                 if (!DAT_MouseState::instance.draggingStopped) {
                     DAT_UnitsState::instance.totalUnitsInSelection = 0;
                     MACRO_CALL_MEMBER(Input::MouseState_Func::setupHitBox, DAT_MouseState::ptr)(4, 4);
-                    targetUnitID
-                        = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(4);
+                    targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(
+                        Map::Units::Selection::UHBF_ANY_PLAYER_SELECTABLE);
                     if ((targetUnitID) && (DAT_UnitsState::instance.units[targetUnitID].isSelected == 0)) {
                         cursorState = 0;
                     }
@@ -554,7 +555,8 @@ namespace UI {
                 && DAT_MouseState::instance.leftClickStart) {
                 cursorState = 0;
                 MACRO_CALL_MEMBER(Input::MouseState_Func::setupHitBox, DAT_MouseState::ptr)(4, 4);
-                clickedUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(5);
+                clickedUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(
+                    Map::Units::Selection::UHBF_OWN_SELECTABLE);
                 if (clickedUnitID) {
                     if (DAT_UnitsState::instance.units[clickedUnitID].isSelected != 0) {
                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectUnit, DAT_UnitsState::ptr)(
@@ -628,7 +630,8 @@ namespace UI {
                     }
                 }
                 MACRO_CALL_MEMBER(Input::MouseState_Func::setupHitBox, DAT_MouseState::ptr)(4, 4);
-                targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(1);
+                targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(
+                    Map::Units::Selection::UHBF_ENEMY_TEAM);
                 if (targetUnitID && MACRO_CALL(UI::Helpers_Func::SomeUnitAndViewportCheck)(targetUnitID)
                     && (!MACRO_CALL_MEMBER(
                             Map::Units::UnitsState_Func::selectionContainsEngineersOnly, DAT_UnitsState::ptr)()
@@ -727,8 +730,8 @@ namespace UI {
                         }
                     }
                 } else {
-                    targetUnitID
-                        = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(2);
+                    targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(
+                        Map::Units::Selection::UHBF_OWN_SIEGE_ENGINE);
                     if (targetUnitID && !DAT_MinimapViewState::instance.minimapClickEnabled
                         && MACRO_CALL(UI::Helpers_Func::SomeUnitAndViewportCheck)(targetUnitID)) {
                         DAT_TileMapState::instance.instructionTargetUnitID = targetUnitID;
@@ -813,8 +816,8 @@ namespace UI {
                             } else {
                                 MACRO_CALL_MEMBER(Input::MouseState_Func::setupHitBox, DAT_MouseState::ptr)(30, 30);
                             }
-                            targetUnitID = MACRO_CALL_MEMBER(
-                                Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(1);
+                            targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox,
+                                DAT_UnitsState::ptr)(Map::Units::Selection::UHBF_ENEMY_TEAM);
                             if (!targetUnitID || !MACRO_CALL(UI::Helpers_Func::SomeUnitAndViewportCheck)(targetUnitID)
                                 || (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsEngineersOnly,
                                         DAT_UnitsState::ptr)()
@@ -1357,7 +1360,8 @@ namespace UI {
                 if ((cursorState != -2) || (DAT_MouseState::instance.selectionBoxMode))
                     goto checkLordCursor;
                 MACRO_CALL_MEMBER(Input::MouseState_Func::setupHitBox, DAT_MouseState::ptr)(4, 4);
-                targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(5);
+                targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(
+                    Map::Units::Selection::UHBF_OWN_SELECTABLE);
                 if (targetUnitID) {
                     if (DAT_UnitsState::instance.units[targetUnitID].isSelected == 0) {
                         cursorState = 0;
@@ -1787,8 +1791,8 @@ namespace UI {
                         && DAT_TileMapState::instance.pendingUnitCommand != 3
                         && DAT_TileMapState::instance.pendingUnitCommand != 4) {
                         MACRO_CALL_MEMBER(Input::MouseState_Func::beginPointSelectionBox, DAT_MouseState::ptr)();
-                        targetUnitID
-                            = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(5);
+                        targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox,
+                            DAT_UnitsState::ptr)(Map::Units::Selection::UHBF_OWN_SELECTABLE);
                         if (targetUnitID) {
                             MACRO_CALL_MEMBER(
                                 Map::Units::UnitsState_Func::selectFirstUnitInDragBoxAnyPlayer, DAT_UnitsState::ptr)();
@@ -1947,7 +1951,8 @@ namespace UI {
                     } else {
                         if (DAT_TileMapState::instance.pendingUnitCommand == 5) {
                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand3Params,
-                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID, 24,
+                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                Map::Units::UIT_SET_LADDER,
                                 (undefined4)((
                                     int)(DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile)));
                             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playWorkCommandSpeech,
@@ -2074,7 +2079,7 @@ namespace UI {
                             DAT_TribesState::instance.DAT_CurrentTribeID);
                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand3Params,
                             DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                            (undefined4)((int)(commandType)),
+                            (Map::Units::UnitInstructionType)commandType,
                             (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile)));
                         MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
                         goto setMouseCursorState;
