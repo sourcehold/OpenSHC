@@ -1177,9 +1177,7 @@ namespace UI {
                                 if (!buildingTarget)
                                     goto hitBoxLoopDone;
                             } while (cursorState == -2);
-                            if (cursorState == -1) {
-                                if (!moatCommand)
-                                    goto checkLordCursor;
+                            if (cursorState == -1 && moatCommand) {
                             wallTarget:
                                 if (DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile
                                     && (DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance
