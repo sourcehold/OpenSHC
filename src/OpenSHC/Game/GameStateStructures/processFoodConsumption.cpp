@@ -32,7 +32,8 @@ namespace Game {
     // The original walks a pointer to foodClockSpeed and reaches every other PlayerData field by its distance from it.
     // A macro reproduces that and matches 100%:
     //
-    //   #define PLAYER_FIELD(type, field)     //       (*(type*)((char*)foodClockSpeed + offsetof(PlayerData, field) - offsetof(PlayerData, foodClockSpeed)))
+    //   #define PLAYER_FIELD(type, field)     //       (*(type*)((char*)foodClockSpeed + offsetof(PlayerData, field) -
+    //   offsetof(PlayerData, foodClockSpeed)))
     //
     //   int* foodClockSpeed = &this->playerDataArray[1].foodClockSpeed;
     //   for (; playerID < 9; ++playerID, foodClockSpeed += sizeof(PlayerData) / sizeof(int)) { ... }
@@ -81,18 +82,22 @@ namespace Game {
                 this->playerDataArray[playerID].foodClockSpeed = this->playerDataArray[playerID].foodClockSpeed / 2;
                 break;
             case 3:
-                this->playerDataArray[playerID].foodClockSpeed = (this->playerDataArray[playerID].foodClockSpeed * 3) / 2;
+                this->playerDataArray[playerID].foodClockSpeed
+                    = (this->playerDataArray[playerID].foodClockSpeed * 3) / 2;
                 break;
             case 4:
                 this->playerDataArray[playerID].foodClockSpeed = this->playerDataArray[playerID].foodClockSpeed * 2;
             }
             if (this->playerDataArray[playerID].foodClockSpeed != 0) {
                 this->playerDataArray[playerID].foodStorageLevel
-                    = ((15000 / this->playerDataArray[playerID].foodClockSpeed) * this->playerDataArray[playerID].totalFood) / 800;
+                    = ((15000 / this->playerDataArray[playerID].foodClockSpeed)
+                          * this->playerDataArray[playerID].totalFood)
+                    / 800;
             }
             if (DAT_GameState::instance.mapAndTime.monthChanged != 0) {
                 short leftover = (short)this->playerDataArray[playerID].foodStorageLevel;
-                this->playerDataArray[playerID].foodStorageLevelLastLastMonth = this->playerDataArray[playerID].foodStorageLevelLastMonth;
+                this->playerDataArray[playerID].foodStorageLevelLastLastMonth
+                    = this->playerDataArray[playerID].foodStorageLevelLastMonth;
                 this->playerDataArray[playerID].foodStorageLevelLastMonth = leftover;
                 if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
                     && DAT_GameState::instance.mapAndTime.singlePlayerHasKeepAndGranary != FALSE) {
@@ -132,28 +137,33 @@ namespace Game {
             this->playerDataArray[playerID].foodClock += this->playerDataArray[playerID].foodClockSpeed;
             if (this->playerDataArray[playerID].foodClock > 15000) {
                 this->playerDataArray[playerID].foodClock = 0;
-                this->playerDataArray[playerID].foodTypesCurrentlyEaten = this->playerDataArray[playerID].foodTypesInStock;
+                this->playerDataArray[playerID].foodTypesCurrentlyEaten
+                    = this->playerDataArray[playerID].foodTypesInStock;
                 for (;;) {
                     ++this->playerDataArray[playerID].foodTypeToBeEatenNext;
                     if (this->playerDataArray[playerID].foodTypeToBeEatenNext > 3) {
                         this->playerDataArray[playerID].foodTypeToBeEatenNext = 0;
                     }
-                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 0 && this->playerDataArray[playerID].breadCount > 0) {
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 0
+                        && this->playerDataArray[playerID].breadCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_BREAD, 1, 0);
                         break;
                     }
-                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 1 && this->playerDataArray[playerID].cheeseCount > 0) {
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 1
+                        && this->playerDataArray[playerID].cheeseCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_CHEESE, 1, 0);
                         break;
                     }
-                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 2 && this->playerDataArray[playerID].meatCount > 0) {
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 2
+                        && this->playerDataArray[playerID].meatCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_MEAT, 1, 0);
                         break;
                     }
-                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 3 && this->playerDataArray[playerID].appleCount > 0) {
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 3
+                        && this->playerDataArray[playerID].appleCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_APPLE, 1, 0);
                         break;
