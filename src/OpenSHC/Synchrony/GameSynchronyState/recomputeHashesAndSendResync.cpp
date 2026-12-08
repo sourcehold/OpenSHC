@@ -189,7 +189,7 @@ namespace Synchrony {
             iVar45 = iVar45 + uVar19;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0].componentArray[iVar39] = uVar19;
         }
-        for (iVar39 = 0; iVar39 < 128; iVar39 = iVar39 + 1) {
+        for (iVar39 = 0; iVar39 < 64; iVar39 = iVar39 + 1) {
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[1].componentArray[iVar39] = 0;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[2].componentArray[iVar39] = 0;
             uVar19 = MACRO_CALL_MEMBER(
@@ -215,7 +215,7 @@ namespace Synchrony {
             iVar45 = iVar45 + uVar19 + uVar21 + uVar22 + uVar23 + uVar24;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[9].componentArray[iVar39] = 0;
         }
-        for (iVar39 = 0; iVar39 < 128; iVar39 = iVar39 + 1) {
+        for (iVar39 = 0; iVar39 < 32; iVar39 = iVar39 + 1) {
             uVar19 = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
                 0x9d0, (int*)(DAT_TileMapState::instance.DamageLayer + iVar39 * 0x9d0));
