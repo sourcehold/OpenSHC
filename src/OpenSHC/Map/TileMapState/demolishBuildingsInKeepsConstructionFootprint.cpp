@@ -11,6 +11,7 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Buildings::BT_MANORHOUSE;
     using OpenSHC::Map::Buildings::BuildingLogicalState;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FA760
@@ -32,13 +33,15 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
 
-        buildingType = (BuildingType)((short)buildingType - OpenSHC::Map::Buildings::BT_MANORHOUSE);
+        // The keep index is written out at every use: a local for it, or reusing the parameter, turns the
+        // original's lea into a sub.
         {
             int const tile
                 = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][0].y + y]
+                      .translationMatrix
+                          [DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][0].y + y]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][0].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][0].x + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
@@ -49,9 +52,10 @@ namespace Map {
         {
             int const tile
                 = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][1].y + y]
+                      .translationMatrix
+                          [DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][1].y + y]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][1].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][1].x + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
@@ -62,9 +66,10 @@ namespace Map {
         {
             int const tile
                 = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][2].y + y]
+                      .translationMatrix
+                          [DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][2].y + y]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType][0][2].x + x;
+                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][2].x + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
@@ -72,8 +77,8 @@ namespace Map {
             }
         }
 
-        x += DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[buildingType][0].xOffset;
-        y += DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[buildingType][0].yOffset;
+        x += DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[buildingType - BT_MANORHOUSE][0].xOffset;
+        y += DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[buildingType - BT_MANORHOUSE][0].yOffset;
         index = 0;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, 7);
@@ -87,8 +92,10 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
 
-        x = keepX + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[buildingType][0].xOffset;
-        y = keepY + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[buildingType][0].yOffset;
+        x = keepX
+            + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[buildingType - BT_MANORHOUSE][0].xOffset;
+        y = keepY
+            + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[buildingType - BT_MANORHOUSE][0].yOffset;
         index = 0;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, 5);
