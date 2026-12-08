@@ -36279,7 +36279,7 @@ SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DFB90 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004E0A50 | 83.3% | GL quick_diff 0.994: only case 4 differs (the original reloads esi before the test and jumps into case 2's jne/jmp pair, ours keeps its own, 9 bytes longer) and the case 22 'mov ebp, 2' restore block sits at the end instead of after the case; those byte shifts move most jump-table entries. Moving case 4 before/after case 2 or 3, moving case 22, and goto/for forms of the case 22 search all score lower. Needs the InsertElement* callees in the build list for LTCG
+SHC_3BB0A8C1_0x004E0A50 | 98.4% | instructions match; only the loop-end compares against the array end addresses (0xec0828, 0xec082c, 0xec0830) resolve to other data symbols
 
 SHC_3BB0A8C1_0x004E0A90 | 0.0% | Pending
 
