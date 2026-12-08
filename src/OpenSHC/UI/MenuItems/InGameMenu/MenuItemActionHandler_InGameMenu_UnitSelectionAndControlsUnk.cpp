@@ -2097,13 +2097,12 @@ namespace UI {
                                                         break;
                                                     }
                                                 } else {
-                                                rallyCountCapped:
                                                     DAT_TribesState::instance.rallyCount = 9;
                                                 }
                                             } else {
-                                                if (9 < DAT_TribesState::instance.rallyCount)
-                                                    goto rallyCountCapped;
-                                                if (DAT_TribesState::instance.rallyCount == 1) {
+                                                if (9 < DAT_TribesState::instance.rallyCount) {
+                                                    DAT_TribesState::instance.rallyCount = 9;
+                                                } else if (DAT_TribesState::instance.rallyCount == 1) {
                                                     MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::giveMoveCommand,
                                                         DAT_UnitsState::ptr)(
                                                         DAT_TribesState::instance.DAT_CurrentTribeID,
