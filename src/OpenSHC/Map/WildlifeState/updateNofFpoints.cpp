@@ -45,7 +45,7 @@ namespace Map {
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][1] = 0;
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][0] = 0;
         }
-        for (int gridY = 0, y = 5; y < 405; gridY++, y += 10) {
+        for (int y = 5, gridY = 0; y < 405; y += 10, gridY++) {
             for (int gridX = 0; gridX < 40; gridX++) {
                 int const x = gridX * 10 + 5;
                 if (!this->grid[gridX][gridY].field_0x6c || this->grid[gridX][gridY].firstMember <= 0) {
