@@ -96,7 +96,7 @@ namespace Map {
         }
         cellY = y;
         cellX = x;
-        uint const rng = (byte)SEC_RNG::instance.currentNumber2;
+        uint const rng = (byte)SEC_RNG::instance.currentNumber2 & 7;
         int threshold = always2or3or5;
         DAT_TribesState::instance.tribes[tribeID].currentRallyPointIndex = 0;
         DAT_TribesState::instance.tribes[tribeID].rallyPointCount = 0;
@@ -105,7 +105,7 @@ namespace Map {
         while (true) {
             int bestDirection = -1;
             for (int k = 0; k < 8; k++) {
-                int direction = (rng & 7) + k;
+                int direction = rng + k;
                 if (direction >= 8) {
                     direction = direction - 8;
                 }
