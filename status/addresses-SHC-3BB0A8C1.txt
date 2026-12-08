@@ -36981,7 +36981,7 @@ SHC_3BB0A8C1_0x004E6410 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E64D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E66F0 | 95.5% | the per-resolution stores are written in the order that lets the late tail merge pair the arms like the original (permutation search, 900 variants, best quick_gl 0.9926); a few arms still pair differently
+SHC_3BB0A8C1_0x004E66F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 

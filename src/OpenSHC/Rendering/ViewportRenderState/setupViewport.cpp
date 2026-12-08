@@ -72,8 +72,8 @@ namespace Rendering {
                     this->viewportState.someYOffset = 40;
                     this->viewportState.someXOffset = 12;
                 } else if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_640x480) {
-                    this->viewportState.viewportWidth = 64;
                     this->viewportState.viewportHeight = 25;
+                    this->viewportState.viewportWidth = 64;
                     this->viewportState.mbr_0xac = 10;
                     this->viewportState.mbr_0xb0 = 30;
                     DAT_ScrollingHandler::instance.scrollAccelerationInterval = 40;
@@ -128,10 +128,10 @@ namespace Rendering {
                 } else if (DAT_WindowAndDirectDraw::instance.currentGameResolution
                     == OpenSHC::Rendering::SRE_1920x1200) {
                     this->viewportState.viewportWidth = 154;
-                    this->viewportState.mbr_0xac = 29;
                     this->viewportState.viewportHeight = 65;
-                    DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
+                    this->viewportState.mbr_0xac = 29;
                     this->viewportState.mbr_0xb0 = 80;
+                    DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
                     DAT_ScrollingHandler::instance.scrollDistanceLimit = 60;
                     DAT_ScrollingHandler::instance.scrollDistanceMin = 1;
                     this->viewportState.someYOffset = 76;
@@ -419,8 +419,8 @@ namespace Rendering {
                 this->viewportState.viewportWidth = 48;
                 this->viewportState.viewportHeight = 25;
                 this->viewportState.mbr_0xac = 10;
-                DAT_ScrollingHandler::instance.scrollAccelerationInterval = 40;
                 this->viewportState.mbr_0xb0 = 30;
+                DAT_ScrollingHandler::instance.scrollAccelerationInterval = 40;
                 DAT_ScrollingHandler::instance.scrollDistanceLimit = 20;
                 DAT_ScrollingHandler::instance.scrollDistanceMin = 1;
                 this->viewportState.someYOffset = 30;
@@ -469,8 +469,8 @@ namespace Rendering {
                 this->viewportState.viewportWidth = 138;
                 this->viewportState.mbr_0xac = 39;
                 this->viewportState.viewportHeight = 65;
-                DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
                 this->viewportState.mbr_0xb0 = 80;
+                DAT_ScrollingHandler::instance.scrollAccelerationInterval = 15;
                 DAT_ScrollingHandler::instance.scrollDistanceLimit = 60;
                 DAT_ScrollingHandler::instance.scrollDistanceMin = 1;
                 this->viewportState.someYOffset = 76;
