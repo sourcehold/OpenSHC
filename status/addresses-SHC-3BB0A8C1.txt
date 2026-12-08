@@ -24393,7 +24393,7 @@ SHC_3BB0A8C1_0x004999C0 | 89.8% | zero kept in a register for the flag initialis
 
 SHC_3BB0A8C1_0x00499DC0 | 67.1% | Style pass, asm differs
 
-SHC_3BB0A8C1_0x00499FA0 | 37.5% | gate phase field fixed; closed flag folded into the branch instead of kept as an int
+SHC_3BB0A8C1_0x00499FA0 | 57.5% | Register allocation and layout: the closed flag is now kept as an int and set by the tile tests, as in the original; the two arms still lay out differently
 
 SHC_3BB0A8C1_0x0049A1C0 | 100.0% | Reimplemented
 
