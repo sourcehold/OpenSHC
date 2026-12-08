@@ -28,9 +28,7 @@ namespace Map {
             }
             int curX = x;
             int curY = y;
-            int const tileX = x / 8;
-            int const tileY = y / 8;
-            int const startTile = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + tileX;
+            int const startTile = DAT_ViewportRenderState::instance.translationMatrix[y / 8].addXgetTile + x / 8;
             if (DAT_TileMapState::instance.LogicLayer[startTile] & 0x10000000) {
                 height = height + 10;
             }
@@ -54,7 +52,6 @@ namespace Map {
             int twoD;
             int error;
             int diagStep;
-            // Set-up and stepping are two separate dispatches; mode picks the stepping loop.
             int mode;
             if (dX == 0) {
                 if (dY != 0) {
@@ -128,7 +125,7 @@ namespace Map {
                     curX += stepX;
                     if ((steps & 1) && param_7 == 0) {
                         int const tile
-                            = curX / 8 + DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
+                            = curX / 8 + DAT_ViewportRenderState::instance.translationMatrix[y / 8].addXgetTile;
                         if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
@@ -162,7 +159,7 @@ namespace Map {
                     curY += stepY;
                     if ((steps & 1) && param_7 == 0) {
                         int const tile
-                            = DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile + tileX;
+                            = DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile + x / 8;
                         if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
