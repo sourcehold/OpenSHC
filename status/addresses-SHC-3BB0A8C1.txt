@@ -34141,7 +34141,7 @@ SHC_3BB0A8C1_0x004C6298 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C62A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C62C0 | 89.4% | register choice in the lady/jester/player-slot restore and the start-date block
+SHC_3BB0A8C1_0x004C62C0 | 95.8% | player-slot restore: slot read into eax (orig ecx) and the jester store scheduled after it
 
 SHC_3BB0A8C1_0x004C6820 | 100.0% | Reimplemented
 

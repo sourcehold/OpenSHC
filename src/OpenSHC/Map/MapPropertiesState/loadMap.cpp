@@ -101,13 +101,13 @@ namespace Map {
                 }
             }
         }
+        DAT_GameState::instance.mapAndTime.unitJesterRelated = (short)jester;
         DAT_GameState::instance.mapAndTime.unitLadyRelated = (short)lady;
         for (int i = 0; i < 9; i++) {
             DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
         }
-        DAT_GameState::instance.mapAndTime.unitJesterRelated = (short)jester;
-        DAT_GameSynchronyState::instance.currentPlayerSlotID = playerSlotID;
         memcpy(&DAT_GameState::instance.mapAndTime.field43_0xf0, savedFields, sizeof(savedFields));
+        DAT_GameSynchronyState::instance.currentPlayerSlotID = playerSlotID;
         DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerSlotID] = 1;
         for (int i = 1; i < 9; i++) {
             DAT_GameState::instance.playerDataArray[i].tacticalPowersBarLevel = 0;
