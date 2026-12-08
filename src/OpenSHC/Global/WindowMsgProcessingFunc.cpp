@@ -1526,16 +1526,13 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
                         }
                     } else {
-                        int unitID = DAT_GameState::instance.hotkeyTribes[iVar4].units[0].id;
+                        int unitID;
                         int i = 0;
-                        if (unitID == -1) {
-                            do {
-                                i = i + 1;
-                                if (i >= 2500) {
-                                    break;
-                                }
-                                unitID = DAT_GameState::instance.hotkeyTribes[iVar4].units[i].id;
-                            } while (unitID == -1);
+                        while ((unitID = DAT_GameState::instance.hotkeyTribes[iVar4].units[i].id) == -1) {
+                            i = i + 1;
+                            if (i >= 2500) {
+                                break;
+                            }
                         }
                         if (0 < unitID) {
                             MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
