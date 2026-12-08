@@ -340,6 +340,7 @@ namespace Map {
                                 = (int)DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
                             MACRO_ASM_FILL_CARDINAL_PATH_CONNECTIONS();
                             MACRO_ASM_FILL_DIAGONAL_PATH_CONNECTIONS();
+                            bool wideHit = false;
                             for (_direction = 0; _direction < 8; _direction += 2) {
                                 dword _toArea = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                                       calculateCanPlayerUnitsNavigateToAreaFromArea,
@@ -419,9 +420,13 @@ namespace Map {
                                             Map::Navigation::PathFindingState_Func::updateAIZoneWithFloodFill0x20,
                                             DAT_PathFindingState::ptr)(
                                             4, (uint)(DAT_TileMapState::instance.DAT_SomeX), (uint)(_directionStep));
-                                        goto nextTile;
+                                        wideHit = true;
+                                        break;
                                     }
                                 }
+                            }
+                            if (wideHit) {
+                                continue;
                             }
                             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].stone1
                                 = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].stone1 + 1;
@@ -806,7 +811,6 @@ namespace Map {
                         }
                     }
                 }
-            nextTile:;
             }
         }
 
