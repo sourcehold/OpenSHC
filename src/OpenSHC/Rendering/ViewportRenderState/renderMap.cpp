@@ -671,18 +671,14 @@ namespace Rendering {
                                     if ((DAT_00ed3148::instance & 0x80) != 0) {
                                         _yOffset_01 = DAT_TileMapState::instance.OrganismLayer[layerTileIndex];
                                         if (_yOffset_01 >= 2000) {
-                                            _yOffset_01 = _yOffset_01 * 32;
-                                            if (1 < *(short*)((int)&DAT_LandscapeState::instance.trees[1590]
-                                                                  .appleTreeColorVariation
-                                                    + _yOffset_01 + 2)) {
+                                            _yOffset_01 = _yOffset_01 - 2000;
+                                            if (DAT_LandscapeState::instance.rocks[_yOffset_01].size > 1) {
                                                 iVar26 = MACRO_CALL_MEMBER(
                                                     OpenSHC::Map::LandscapeState_Func::getRandomRockImageOffset,
                                                     DAT_LandscapeState::ptr)((uVar32 & 3) + 1);
                                                 DAT_GmImageAddressToBeRendered::instance = iVar26 - 1
-                                                    + GMFirstPictureIndex::instance[*(
-                                                        short*)((int)&DAT_LandscapeState::instance.trees[1590]
-                                                                    .animationFrameUnk
-                                                        + _yOffset_01 + 2)];
+                                                    + GMFirstPictureIndex::instance
+                                                        [DAT_LandscapeState::instance.rocks[_yOffset_01].unknownGMID];
                                             }
                                         } else {
                                             _yOffset_01 = MACRO_CALL_MEMBER(
@@ -1909,9 +1905,6 @@ namespace Rendering {
                                     if (DAT_TileMapState::instance.refreshRelatedOne == 0 || _flatView != 0) {
                                         iVar26 = _yOffset_01;
                                     }
-                                    if (bVar12 == 0) {
-                                        goto scheduleEntityForBatching;
-                                    }
                                     break;
                                 case OpenSHC::IO::Graphics::GID_BODY_BRAZIER:
                                     iVar18 = iVar26 + 4
@@ -1929,6 +1922,7 @@ namespace Rendering {
                                             iVar26 = _yOffset_01 + 20;
                                         }
                                     }
+                                    bVar12 = 1;
                                     break;
                                 case OpenSHC::IO::Graphics::GID_ANIM_HEADS:
                                     iVar26 = iVar26 + 7
@@ -1949,91 +1943,91 @@ namespace Rendering {
                                     } else if (_flatView != 0) {
                                         skipEntity = 1;
                                     }
-
+                                    bVar12 = 1;
                                     break;
                                 case OpenSHC::IO::Graphics::GID_BODY_MISSILE_COW:
                                     if (DAT_EntityState::instance.entityArray[entityID].someCounter_OR_hitGround != 0
                                         && (DAT_TileMapState::instance.refreshRelatedOne == 0 || (_flatView != 0))) {
                                         iVar26 = _yOffset_01;
                                     }
-                                default:
-                                scheduleEntityForBatching:
-                                    MACRO_CALL_MEMBER(
-                                        OpenSHC::Rendering::ViewportRenderState_Func::scheduleUnitForBatchedRendering,
-                                        this)(4294967295,
-                                        (DAT_EntityState::instance.entityArray[entityID].x1
-                                            - DAT_EntityState::instance.entityArray[entityID].originX)
-                                            + DAT_RenderMap_DrawSomeX::instance,
-                                        ((DAT_EntityState::instance.entityArray[entityID].y1
-                                             - DAT_EntityState::instance.entityArray[entityID].originY)
-                                            - iVar26)
-                                            + DAT_RenderMap_DrawSomeY::instance,
-                                        (undefined4)(DAT_EntityState::instance.entityArray[entityID].graphicType2),
-                                        (undefined4)(DAT_EntityState::instance.entityArray[entityID].blendStrength),
-                                        (undefined4)(DAT_EntityState::instance.entityArray[entityID].imageID), 0);
-                                    _yOffset_01 = DAT_RenderMap_YOffset::instance;
-                                    skipEntity = 1;
+                                    break;
                                 }
                                 if (skipEntity == 0) {
-                                    if ((DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex != 0)
-                                        && (DAT_TextureRenderCoreObject::instance.isZoom2 != 0)) {
-                                        entityID
-                                            = DAT_EntityState::instance.entityArray[entityID].nextEntityOnThisTileByID;
-                                        continue;
-                                    }
-
-                                    blendA = DAT_EntityState::instance.entityArray[entityID].blendStrength;
-                                    if (blendA < 0) {
-                                        MACRO_CALL_MEMBER(
-                                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
-                                            DAT_TextureRenderCoreObject::ptr)(
-                                            (GmID)DAT_CurrentlyRenderedSpriteID::instance,
-                                            DAT_EntityState::instance.entityArray[entityID].graphicType2,
-                                            (DAT_EntityState::instance.entityArray[entityID].x1
-                                                - DAT_EntityState::instance.entityArray[entityID].originX)
-                                                + DAT_RenderMap_DrawSomeX::instance,
-                                            (int)(((DAT_EntityState::instance.entityArray[entityID].y1
-                                                       - DAT_EntityState::instance.entityArray[entityID].originY)
-                                                      - iVar26)
-                                                + DAT_RenderMap_DrawSomeY::instance),
-                                            (GmID)(DAT_CurrentlyRenderedSpriteID::instance),
-                                            DAT_EntityState::instance.entityArray[entityID].imageID, -1 - blendA);
-                                        _yOffset_01 = DAT_RenderMap_YOffset::instance;
-                                    } else {
-                                        _yOffset_01 = DAT_EntityState::instance.entityArray[entityID].originY;
-                                        if (blendA != 0) {
+                                    if (bVar12 != 0) {
+                                        if ((DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex != 0)
+                                            && (DAT_TextureRenderCoreObject::instance.isZoom2 != 0)) {
+                                            entityID = DAT_EntityState::instance.entityArray[entityID]
+                                                           .nextEntityOnThisTileByID;
+                                            continue;
+                                        }
+                                        blendA = DAT_EntityState::instance.entityArray[entityID].blendStrength;
+                                        if (blendA < 0) {
                                             MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                                                 DAT_TextureRenderCoreObject::ptr)(
                                                 (GmID)DAT_CurrentlyRenderedSpriteID::instance,
                                                 DAT_EntityState::instance.entityArray[entityID].graphicType2,
                                                 (DAT_EntityState::instance.entityArray[entityID].x1
                                                     - DAT_EntityState::instance.entityArray[entityID].originX)
                                                     + DAT_RenderMap_DrawSomeX::instance,
-                                                (int)((int)(((DAT_EntityState::instance.entityArray[entityID].y1
-                                                                 - _yOffset_01)
-                                                                - iVar26)
-                                                    + DAT_RenderMap_DrawSomeY::instance)),
-                                                blendA);
+                                                (int)(((DAT_EntityState::instance.entityArray[entityID].y1
+                                                           - DAT_EntityState::instance.entityArray[entityID].originY)
+                                                          - iVar26)
+                                                    + DAT_RenderMap_DrawSomeY::instance),
+                                                (GmID)(DAT_CurrentlyRenderedSpriteID::instance),
+                                                DAT_EntityState::instance.entityArray[entityID].imageID, -1 - blendA);
                                             _yOffset_01 = DAT_RenderMap_YOffset::instance;
                                         } else {
-                                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                                                DAT_TextureRenderCoreObject::ptr)(
-                                                (eGM)DAT_CurrentlyRenderedSpriteID::instance,
-                                                DAT_EntityState::instance.entityArray[entityID].graphicType2,
-                                                (DAT_EntityState::instance.entityArray[entityID].x1
-                                                    - DAT_EntityState::instance.entityArray[entityID].originX)
-                                                    + DAT_RenderMap_DrawSomeX::instance,
-                                                (int)((int)(((DAT_EntityState::instance.entityArray[entityID].y1
-                                                                 - _yOffset_01)
-                                                                - iVar26)
-                                                    + DAT_RenderMap_DrawSomeY::instance)));
-                                            _yOffset_01 = DAT_RenderMap_YOffset::instance;
+                                            _yOffset_01 = DAT_EntityState::instance.entityArray[entityID].originY;
+                                            if (blendA != 0) {
+                                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                                                      renderGMWithBlending,
+                                                    DAT_TextureRenderCoreObject::ptr)(
+                                                    (GmID)DAT_CurrentlyRenderedSpriteID::instance,
+                                                    DAT_EntityState::instance.entityArray[entityID].graphicType2,
+                                                    (DAT_EntityState::instance.entityArray[entityID].x1
+                                                        - DAT_EntityState::instance.entityArray[entityID].originX)
+                                                        + DAT_RenderMap_DrawSomeX::instance,
+                                                    (int)((int)(((DAT_EntityState::instance.entityArray[entityID].y1
+                                                                     - _yOffset_01)
+                                                                    - iVar26)
+                                                        + DAT_RenderMap_DrawSomeY::instance)),
+                                                    blendA);
+                                                _yOffset_01 = DAT_RenderMap_YOffset::instance;
+                                            } else {
+                                                MACRO_CALL_MEMBER(
+                                                    OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                    DAT_TextureRenderCoreObject::ptr)(
+                                                    (eGM)DAT_CurrentlyRenderedSpriteID::instance,
+                                                    DAT_EntityState::instance.entityArray[entityID].graphicType2,
+                                                    (DAT_EntityState::instance.entityArray[entityID].x1
+                                                        - DAT_EntityState::instance.entityArray[entityID].originX)
+                                                        + DAT_RenderMap_DrawSomeX::instance,
+                                                    (int)((int)(((DAT_EntityState::instance.entityArray[entityID].y1
+                                                                     - _yOffset_01)
+                                                                    - iVar26)
+                                                        + DAT_RenderMap_DrawSomeY::instance)));
+                                                _yOffset_01 = DAT_RenderMap_YOffset::instance;
+                                            }
                                         }
+                                    } else {
+                                        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::
+                                                              scheduleUnitForBatchedRendering,
+                                            this)(4294967295,
+                                            (DAT_EntityState::instance.entityArray[entityID].x1
+                                                - DAT_EntityState::instance.entityArray[entityID].originX)
+                                                + DAT_RenderMap_DrawSomeX::instance,
+                                            ((DAT_EntityState::instance.entityArray[entityID].y1
+                                                 - DAT_EntityState::instance.entityArray[entityID].originY)
+                                                - iVar26)
+                                                + DAT_RenderMap_DrawSomeY::instance,
+                                            (undefined4)(DAT_EntityState::instance.entityArray[entityID].graphicType2),
+                                            (undefined4)(DAT_EntityState::instance.entityArray[entityID].blendStrength),
+                                            (undefined4)(DAT_EntityState::instance.entityArray[entityID].imageID), 0);
+                                        _yOffset_01 = DAT_RenderMap_YOffset::instance;
                                     }
                                 }
                             }
-
                             iVar26 = DAT_EntityState::instance.entityArray[entityID].nextEntityOnThisTileByID;
                             if ((entityID == iVar26)
                                 || (entityID = iVar26, DAT_GameSynchronyState::instance.syncStatus != 0))
@@ -2044,7 +2038,10 @@ namespace Rendering {
                     entityID = (uint)(byte)DAT_TileMapState::instance.EntityLayerLT25[layerTileIndex];
                     _yOffset_01 = 0;
                     if (entityID != 0) {
-                        while (_yOffset_01 = _yOffset_01 + 1, _yOffset_01 < 10) {
+                        do {
+                            _yOffset_01 = _yOffset_01 + 1;
+                            if (_yOffset_01 >= 10)
+                                break;
                             if (DAT_EntityState::instance.entityArray[entityID].tile != layerTileIndex) {
                                 DAT_TileMapState::instance.EntityLayerLT25[layerTileIndex] = '\0';
                                 break;
@@ -2058,114 +2055,103 @@ namespace Rendering {
                                 DAT_RenderedUnitOwner::instance
                                     = DAT_EntityState::instance.entityArray[entityID].colorUnk;
                                 iVar18 = DAT_EntityState::instance.entityArray[entityID].height;
-                                if ((DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex == 0)
-                                    || (DAT_TextureRenderCoreObject::instance.isZoom2 == 0)) {
-                                    blendB = DAT_EntityState::instance.entityArray[entityID].blendStrength;
-                                    if (blendB < 0) {
-                                        MACRO_CALL_MEMBER(
-                                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
-                                            DAT_TextureRenderCoreObject::ptr)(
-                                            (GmID)DAT_CurrentlyRenderedSpriteID::instance, iVar26,
-                                            (DAT_EntityState::instance.entityArray[entityID].x1
-                                                - DAT_EntityState::instance.entityArray[entityID].originX)
-                                                + DAT_RenderMap_DrawSomeX::instance,
-                                            (int)(((DAT_EntityState::instance.entityArray[entityID].y1
-                                                       - DAT_EntityState::instance.entityArray[entityID].originY)
-                                                      - iVar18)
-                                                + DAT_RenderMap_DrawSomeY::instance),
-                                            (GmID)(DAT_CurrentlyRenderedSpriteID::instance),
-                                            DAT_EntityState::instance.entityArray[entityID].imageID, -1 - blendB);
-                                    } else {
-                                        iVar27 = DAT_EntityState::instance.entityArray[entityID].originY;
-                                        if (blendB != 0) {
-                                            MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
-                                                DAT_TextureRenderCoreObject::ptr)(
-                                                (GmID)DAT_CurrentlyRenderedSpriteID::instance, iVar26,
-                                                (int)((
-                                                    int)((DAT_EntityState::instance.entityArray[entityID].x1
-                                                             - DAT_EntityState::instance.entityArray[entityID].originX)
-                                                    + DAT_RenderMap_DrawSomeX::instance)),
-                                                (int)((
-                                                    int)(((DAT_EntityState::instance.entityArray[entityID].y1 - iVar27)
-                                                             - iVar18)
-                                                    + DAT_RenderMap_DrawSomeY::instance)),
-                                                blendB);
-                                        } else {
-                                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                                                DAT_TextureRenderCoreObject::ptr)(
-                                                (eGM)DAT_CurrentlyRenderedSpriteID::instance, iVar26,
-                                                (int)((
-                                                    int)((DAT_EntityState::instance.entityArray[entityID].x1
-                                                             - DAT_EntityState::instance.entityArray[entityID].originX)
-                                                    + DAT_RenderMap_DrawSomeX::instance)),
-                                                (int)((
-                                                    int)(((DAT_EntityState::instance.entityArray[entityID].y1 - iVar27)
-                                                             - iVar18)
-                                                    + DAT_RenderMap_DrawSomeY::instance)));
-                                        }
-                                    }
-                                    overlayPicture
-                                        = DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex;
-                                    if (overlayPicture != 0) {
-                                        sVar20 = DAT_EntityState::instance.entityArray[entityID].blendStrength;
-                                        EVar3 = DAT_EntityState::instance.entityArray[entityID].entityType;
-                                        iVar27 = (DAT_EntityState::instance.entityArray[entityID].x1
-                                                     - DAT_EntityState::instance.entityArray[entityID].originX)
-                                            + DAT_RenderMap_DrawSomeX::instance;
-                                        iVar18 = ((DAT_EntityState::instance.entityArray[entityID].y1
-                                                      - DAT_EntityState::instance.entityArray[entityID].originY)
-                                                     - iVar18)
-                                            + DAT_RenderMap_DrawSomeY::instance;
-                                        DAT_TextManagerObject::instance.textSurfaceTarget
-                                            = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                                        iVar26 = sVar20;
-                                        local_c = 0;
-                                        if ((EVar3 == (OpenSHC::Map::Entities::EntityType)42)
-                                            || (EVar3 == (OpenSHC::Map::Entities::EntityType)43)) {
-                                            DAT_EntityState::instance.entityArray[entityID].blendStrength = sVar20 - 2;
-                                            DAT_TextManagerObject::instance.renderPlusSignForNumbers = 1;
-                                            if (EVar3 == (OpenSHC::Map::Entities::EntityType)43) {
-                                                local_c = 255;
-                                            }
-                                        }
-                                        if (iVar26 < 0) {
-                                            iVar26 = 0;
-                                        }
-                                        DAT_CurrentlyRenderedSpriteID::instance
-                                            = (GmIDInt)DAT_EntityState::instance.entityArray[entityID].overlayGmID;
+                                if ((DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex != 0)
+                                    && (DAT_TextureRenderCoreObject::instance.isZoom2 != 0)) {
+                                    entityID = DAT_EntityState::instance.entityArray[entityID].nextEntityOnThisTileByID;
+                                    continue;
+                                }
+                                blendB = DAT_EntityState::instance.entityArray[entityID].blendStrength;
+                                if (blendB < 0) {
+                                    MACRO_CALL_MEMBER(
+                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                        DAT_TextureRenderCoreObject::ptr)((GmID)DAT_CurrentlyRenderedSpriteID::instance,
+                                        iVar26,
+                                        (DAT_EntityState::instance.entityArray[entityID].x1
+                                            - DAT_EntityState::instance.entityArray[entityID].originX)
+                                            + DAT_RenderMap_DrawSomeX::instance,
+                                        (int)(((DAT_EntityState::instance.entityArray[entityID].y1
+                                                   - DAT_EntityState::instance.entityArray[entityID].originY)
+                                                  - iVar18)
+                                            + DAT_RenderMap_DrawSomeY::instance),
+                                        (GmID)(DAT_CurrentlyRenderedSpriteID::instance),
+                                        DAT_EntityState::instance.entityArray[entityID].imageID, -1 - blendB);
+                                } else {
+                                    iVar27 = DAT_EntityState::instance.entityArray[entityID].originY;
+                                    if (blendB != 0) {
                                         MACRO_CALL_MEMBER(
                                             OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                                             DAT_TextureRenderCoreObject::ptr)(
-                                            (GmID)DAT_CurrentlyRenderedSpriteID::instance, overlayPicture,
-                                            DAT_EntityState::instance.entityArray[entityID].overlayOffsetX + iVar27,
-                                            DAT_EntityState::instance.entityArray[entityID].overlayOffsetY + iVar18,
-                                            iVar26);
-                                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                                            DAT_TextManagerObject::ptr)(
-                                            DAT_EntityState::instance.entityArray[entityID].displayValue,
-                                            DAT_EntityState::instance.entityArray[entityID].displayValueOffsetX
-                                                + iVar27,
-                                            DAT_EntityState::instance.entityArray[entityID].displayValueOffsetY
-                                                + iVar18,
-                                            OpenSHC::Text::TTA_LEFT, local_c, 18, FALSE, iVar26);
-                                        DAT_TextManagerObject::instance.textSurfaceTarget
-                                            = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                                        DAT_TextManagerObject::instance.renderPlusSignForNumbers = 0;
+                                            (GmID)DAT_CurrentlyRenderedSpriteID::instance, iVar26,
+                                            (int)((int)((DAT_EntityState::instance.entityArray[entityID].x1
+                                                            - DAT_EntityState::instance.entityArray[entityID].originX)
+                                                + DAT_RenderMap_DrawSomeX::instance)),
+                                            (int)((int)(((DAT_EntityState::instance.entityArray[entityID].y1 - iVar27)
+                                                            - iVar18)
+                                                + DAT_RenderMap_DrawSomeY::instance)),
+                                            blendB);
+                                    } else {
+                                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                            DAT_TextureRenderCoreObject::ptr)(
+                                            (eGM)DAT_CurrentlyRenderedSpriteID::instance, iVar26,
+                                            (int)((int)((DAT_EntityState::instance.entityArray[entityID].x1
+                                                            - DAT_EntityState::instance.entityArray[entityID].originX)
+                                                + DAT_RenderMap_DrawSomeX::instance)),
+                                            (int)((int)(((DAT_EntityState::instance.entityArray[entityID].y1 - iVar27)
+                                                            - iVar18)
+                                                + DAT_RenderMap_DrawSomeY::instance)));
                                     }
-                                    goto LAB_004eb7db;
                                 }
-                                uVar32 = (uint)DAT_EntityState::instance.entityArray[entityID].nextEntityOnThisTileByID;
-                            } else {
-                            LAB_004eb7db:
-                                uVar32 = (uint)DAT_EntityState::instance.entityArray[entityID].nextEntityOnThisTileByID;
-                                if ((entityID == uVar32) || (DAT_GameSynchronyState::instance.syncStatus != 0))
-                                    break;
+                                overlayPicture = DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex;
+                                if (overlayPicture != 0) {
+                                    sVar20 = DAT_EntityState::instance.entityArray[entityID].blendStrength;
+                                    EVar3 = DAT_EntityState::instance.entityArray[entityID].entityType;
+                                    iVar27 = (DAT_EntityState::instance.entityArray[entityID].x1
+                                                 - DAT_EntityState::instance.entityArray[entityID].originX)
+                                        + DAT_RenderMap_DrawSomeX::instance;
+                                    iVar18 = ((DAT_EntityState::instance.entityArray[entityID].y1
+                                                  - DAT_EntityState::instance.entityArray[entityID].originY)
+                                                 - iVar18)
+                                        + DAT_RenderMap_DrawSomeY::instance;
+                                    DAT_TextManagerObject::instance.textSurfaceTarget
+                                        = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                                    iVar26 = sVar20;
+                                    local_c = 0;
+                                    if ((EVar3 == (OpenSHC::Map::Entities::EntityType)42)
+                                        || (EVar3 == (OpenSHC::Map::Entities::EntityType)43)) {
+                                        DAT_EntityState::instance.entityArray[entityID].blendStrength = sVar20 - 2;
+                                        DAT_TextManagerObject::instance.renderPlusSignForNumbers = 1;
+                                        if (EVar3 == (OpenSHC::Map::Entities::EntityType)43) {
+                                            local_c = 255;
+                                        }
+                                    }
+                                    if (iVar26 < 0) {
+                                        iVar26 = 0;
+                                    }
+                                    DAT_CurrentlyRenderedSpriteID::instance
+                                        = (GmIDInt)DAT_EntityState::instance.entityArray[entityID].overlayGmID;
+                                    MACRO_CALL_MEMBER(
+                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                                        DAT_TextureRenderCoreObject::ptr)((GmID)DAT_CurrentlyRenderedSpriteID::instance,
+                                        overlayPicture,
+                                        DAT_EntityState::instance.entityArray[entityID].overlayOffsetX + iVar27,
+                                        DAT_EntityState::instance.entityArray[entityID].overlayOffsetY + iVar18,
+                                        iVar26);
+                                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
+                                        DAT_TextManagerObject::ptr)(
+                                        DAT_EntityState::instance.entityArray[entityID].displayValue,
+                                        DAT_EntityState::instance.entityArray[entityID].displayValueOffsetX + iVar27,
+                                        DAT_EntityState::instance.entityArray[entityID].displayValueOffsetY + iVar18,
+                                        OpenSHC::Text::TTA_LEFT, local_c, 18, FALSE, iVar26);
+                                    DAT_TextManagerObject::instance.textSurfaceTarget
+                                        = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                                    DAT_TextManagerObject::instance.renderPlusSignForNumbers = 0;
+                                }
                             }
-                            entityID = uVar32;
-                            if (uVar32 == 0)
+                            uVar32 = (uint)DAT_EntityState::instance.entityArray[entityID].nextEntityOnThisTileByID;
+                            if ((entityID == uVar32)
+                                || (entityID = uVar32, DAT_GameSynchronyState::instance.syncStatus != 0))
                                 break;
-                        }
+                        } while (entityID != 0);
                     }
                     if ((iVar23 != 0) && (iVar23 < 2000)) {
                         DAT_CurrentlyRenderedSpriteID::instance
@@ -2341,20 +2327,20 @@ namespace Rendering {
                                     }
                                 }
                             } else {
-                                if ((char)DAT_00ed3148::instance < '\0'
-                                    && 1999 < DAT_TileMapState::instance.OrganismLayer[_yOffset_01]
-                                    && (iVar23 = DAT_TileMapState::instance.OrganismLayer[_yOffset_01] * 32,
-                                        1 < *(short*)((int)&DAT_LandscapeState::instance.trees[1590]
-                                                          .appleTreeColorVariation
-                                            + iVar23 + 2))) {
-                                    iVar26
-                                        = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getRandomRockImageOffset,
-                                            DAT_LandscapeState::ptr)(
-                                            ((byte)DAT_TileMapState::instance.RandomLayer[_yOffset_01] & 3) + 1);
-                                    DAT_GmImageAddressToBeRendered::instance = iVar26 - 1
-                                        + GMFirstPictureIndex::instance[*(
-                                            short*)((int)&DAT_LandscapeState::instance.trees[1590].animationFrameUnk
-                                            + iVar23 + 2)];
+                                if ((char)DAT_00ed3148::instance < '\0') {
+                                    iVar23 = DAT_TileMapState::instance.OrganismLayer[_yOffset_01];
+                                    if (iVar23 >= 2000) {
+                                        iVar23 = iVar23 - 2000;
+                                        if (DAT_LandscapeState::instance.rocks[iVar23].size > 1) {
+                                            iVar26 = MACRO_CALL_MEMBER(
+                                                OpenSHC::Map::LandscapeState_Func::getRandomRockImageOffset,
+                                                DAT_LandscapeState::ptr)(
+                                                ((byte)DAT_TileMapState::instance.RandomLayer[_yOffset_01] & 3) + 1);
+                                            DAT_GmImageAddressToBeRendered::instance = iVar26 - 1
+                                                + GMFirstPictureIndex::instance
+                                                    [DAT_LandscapeState::instance.rocks[iVar23].unknownGMID];
+                                        }
+                                    }
                                 }
                             }
                         }
