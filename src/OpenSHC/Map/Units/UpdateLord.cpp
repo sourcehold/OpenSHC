@@ -562,7 +562,7 @@ namespace Map {
                 return;
             }
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].resourceToDeposit += 1;
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].resourceToDeposit > 1) {
+            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].resourceToDeposit >= 2) {
                 return;
             }
             // visit another tower
@@ -803,14 +803,17 @@ namespace Map {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame
                     = (char)DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x6124
                           [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber];
-            } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 1
-                || DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 3) {
+            } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 1) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame
                     = (char)DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x614c
                           [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber];
             } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 2) {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame
                     = (char)DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x6170
+                          [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber];
+            } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate == 3) {
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame
+                    = (char)DAT_UnitPropertiesDefinedData::instance.Frames_Shared_UnitClimbingUp.field_0x614c
                           [DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber];
             }
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame <= 0) {
@@ -1135,7 +1138,7 @@ namespace Map {
                     return;
                 }
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate += 1;
-                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate > 3) {
+                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate >= 4) {
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].substate = 0;
                 }
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
