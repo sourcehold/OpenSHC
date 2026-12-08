@@ -26,21 +26,16 @@ namespace Synchrony {
         this->chatMessageRenderIndex = this->DAT_ChatMessageArrayIndex;
         int const x = xPos;
         for (int message = 4; message != 0; --message) {
-            // xPos is the text cursor of one line and is put back at the start of every line. That keeps the saved x in
-            // a stack slot of its own, as in the original; a cursor local that is set from x where it is first used
-            // reads the parameter instead (83.7%).
+            // xPos is the line's text cursor, reset at every line: this keeps the saved x in its own stack slot
             xPos = x;
             if (this->DAT_ChatEventArray[this->chatMessageRenderIndex].flag == 1) {
-                // read through a reference: the original loads the index again after the flag test
-                int const& renderIndex = this->chatMessageRenderIndex;
-                int const index = renderIndex;
-                if ((int)(timeGetTime() - this->DAT_ChatEventArray[index].time) > 10000) {
-                    this->DAT_ChatEventArray[index].flag = 0;
+                if ((int)(timeGetTime() - this->DAT_ChatEventArray[this->chatMessageRenderIndex].time) > 10000) {
+                    this->DAT_ChatEventArray[this->chatMessageRenderIndex].flag = 0;
                 } else {
-                    int const sender = this->DAT_ChatEventArray[index].subjectPlayer;
+                    int const sender = this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer;
                     int const lordID = DAT_GameState::instance.playerDataArray[sender].lordID;
                     int width = MACRO_CALL_MEMBER(Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
-                                    this->DAT_ChatMessageSubjectPlayerNameArray[index], 19)
+                                    this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], 19)
                         + 6;
                     width += MACRO_CALL_MEMBER(Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
                                  this->DAT_ChatMessageArray[this->chatMessageRenderIndex], 19)
