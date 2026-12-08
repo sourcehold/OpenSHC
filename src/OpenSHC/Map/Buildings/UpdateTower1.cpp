@@ -1,5 +1,6 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -45,7 +46,6 @@ namespace Map {
             cracks = 8;
         }
         if (cracks != 0) {
-            // The compiler turns this into a countdown with two running values (seed and seed >> 8)
             for (int i = 0; i < cracks; ++i) {
                 damage[((DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 >> 8)
                            + i)
