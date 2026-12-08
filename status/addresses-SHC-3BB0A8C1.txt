@@ -24393,7 +24393,7 @@ SHC_3BB0A8C1_0x004999C0 | 89.8% | zero kept in a register for the flag initialis
 
 SHC_3BB0A8C1_0x00499DC0 | 54.0% | 8-direction loop unrolled by 4 as in the original; per-copy flag bases folded into displacements
 
-SHC_3BB0A8C1_0x00499FA0 | 60.4% | the original recomputes the closed flag from the gate phase for the second tile pair and reloads the translation row after the first stores; ours reuses both
+SHC_3BB0A8C1_0x00499FA0 | 92.9% | the original reloads the translation row of the gate for the second tile pair in the horizontal-gate arm (row kept live); ours keeps the loaded row start
 
 SHC_3BB0A8C1_0x0049A1C0 | 100.0% | Reimplemented
 
