@@ -55,7 +55,7 @@ namespace UI {
 
         int __cdecl SomePopularityRelatedComputation();
 
-        undefined4 __cdecl SomeFearFactorComputation();
+        int __cdecl SomeFearFactorComputation();
 
         int __cdecl SomeGoldRelatedComputation();
 
@@ -108,6 +108,8 @@ namespace UI {
         void __cdecl SetTutorialBuildingActionState(int param_1, BuildingType buildingType);
 
         void __cdecl ResetTutorialActionTrackers();
+
+        void __cdecl InitTutorialState();
 
         void __cdecl SetTutorialHintActiveWithTimestamp();
 

@@ -12,7 +12,10 @@
 #include "OpenSHC/Map/Buildings/BuildingFlagSlot.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalStateShort.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingTargetMarkerShort.hpp"
 #include "OpenSHC/Map/Buildings/Enums/DefensiveTowerEngineTypeByte.hpp"
+#include "OpenSHC/Map/Buildings/Enums/GateCommandByte.hpp"
+#include "OpenSHC/Map/Buildings/Enums/GatePhaseByte.hpp"
 
 namespace OpenSHC {
 namespace Map {
@@ -22,7 +25,10 @@ namespace Map {
         using OpenSHC::Map::Buildings::BuildingFlagSlot;
         using OpenSHC::Map::Buildings::BuildingLogicalStateShort;
         using OpenSHC::Map::Buildings::BuildingTypeShort;
+        using OpenSHC::Map::Buildings::Enums::BuildingTargetMarkerShort;
         using OpenSHC::Map::Buildings::Enums::DefensiveTowerEngineTypeByte;
+        using OpenSHC::Map::Buildings::Enums::GateCommandByte;
+        using OpenSHC::Map::Buildings::Enums::GatePhaseByte;
 
 #pragma pack(push, 1)
         // SIZE: 0x0000032C
@@ -69,9 +75,7 @@ namespace Map {
             BuildingFlagSlot flagSlot; // 0x00000080 length: 4
             int overlayImageID; // 0x00000084 length: 4
             int extraOverlayImage10; // 0x00000088 length: 4
-            byte xPosition; // 0x0000008C length: 1
-            byte yPosition; // 0x0000008D length: 1
-            undefined1 padding_0x8e[2]; // 0x0000008E length: 2
+            int secondTileUnk; // 0x0000008C length: 4
             short surfaceAreaUnk; // 0x00000090 length: 2
             short orientation; // 0x00000092 length: 2
             undefined1 padding_0x94[6]; // 0x00000094 length: 6
@@ -89,7 +93,7 @@ namespace Map {
             short tickRelatedVisuallyActiveIndicator; // 0x000000BC length: 2
             short renderBlendStrength; // 0x000000BE length: 2
             short recruitTimer; // 0x000000C0 length: 2
-            short field_0xc2; // 0x000000C2 length: 2
+            BuildingTargetMarkerShort targetMarker; // 0x000000C2 length: 2
             short noRubble; // 0x000000C4 length: 2
             undefined1 padding_0xc6[2]; // 0x000000C6 length: 2
             int miscDisplayLayerTile; // 0x000000C8 length: 4
@@ -108,8 +112,8 @@ namespace Map {
             short y; // 0x000000F0 length: 2
             undefined1 padding_0xf2[2]; // 0x000000F2 length: 2
             uint currentTilePositionAdjusted; // 0x000000F4 length: 4
-            uint widthOrHeight; // 0x000000F8 length: 4
-            ushort entranceAttemptTileIndex; // 0x000000FC length: 2
+            int widthOrHeight; // 0x000000F8 length: 4
+            short entranceAttemptTileIndex; // 0x000000FC length: 2
             short buildingEntryX; // 0x000000FE length: 2
             short buildingEntryY; // 0x00000100 length: 2
             short buildingVariation; // 0x00000102 length: 2
@@ -176,13 +180,13 @@ namespace Map {
             DefensiveTowerEngineTypeByte defensiveTowerEngineType; // 0x00000295 length: 1
             bool sleeping; // 0x00000296 length: 1
             char numberOfAnimals; // 0x00000297 length: 1
-            byte dairyProductionStage; // 0x00000298 length: 1
+            char dairyProductionStage; // 0x00000298 length: 1
             byte workerRotationIndex; // 0x00000299 length: 1
             short outpostRelatedUnk4; // 0x0000029A length: 2
             int ffBuildingVariation; // 0x0000029C length: 4
             short engineerUnitID; // 0x000002A0 length: 2
-            byte pathLinkageRelated2; // 0x000002A2 length: 1
-            byte gateState; // 0x000002A3 length: 1
+            GatePhaseByte gatePhase; // 0x000002A2 length: 1
+            GateCommandByte gateCommand; // 0x000002A3 length: 1
             undefined1 unknownFlag4; // 0x000002A4 length: 1
             char maxOccupants; // 0x000002A5 length: 1
             char childSpawnCountdown; // 0x000002A6 length: 1
@@ -197,8 +201,8 @@ namespace Map {
             short buildMonthOrBuildOrder; // 0x000002BA length: 2
             short hasAccessToKeep; // 0x000002BC length: 2
             short fireDuration; // 0x000002BE length: 2
-            short gateState2; // 0x000002C0 length: 2
-            undefined1 padding_0x2c2[2]; // 0x000002C2 length: 2
+            short gateKeepClosedTimer; // 0x000002C0 length: 2
+            short flagEntityID; // 0x000002C2 length: 2
             short cooldownTimer; // 0x000002C4 length: 2
             short field_0x2c6; // 0x000002C6 length: 2
             short field_0x2c8; // 0x000002C8 length: 2
@@ -210,12 +214,12 @@ namespace Map {
             short unknownSiegeTentRelated01; // 0x000002D8 length: 2
             short field_0x2da; // 0x000002DA length: 2
             short unknownTickRelatedValue; // 0x000002DC length: 2
-            ushort ifFireThenResponsiblePlayer; // 0x000002DE length: 2
+            short ifFireThenResponsiblePlayer; // 0x000002DE length: 2
             short insideUnitID[4]; // 0x000002E0 length: 8
             int insideUnitUID[4]; // 0x000002E8 length: 16
             short hasUnitsOntop; // 0x000002F8 length: 2
             short tileScanCountdown; // 0x000002FA length: 2
-            undefined1 padding_0x2fc[2]; // 0x000002FC length: 2
+            short wheatFieldIndexToGrow; // 0x000002FC length: 2
             short statueCommemoratingPlayerID; // 0x000002FE length: 2
             short outpostRelatedUnk1; // 0x00000300 length: 2
             short tribeID; // 0x00000302 length: 2

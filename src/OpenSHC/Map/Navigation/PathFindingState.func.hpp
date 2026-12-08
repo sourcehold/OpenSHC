@@ -41,7 +41,7 @@ namespace Map {
                 &PathFindingState::findClosestTileToStartingTile)
             findClosestTileToStartingTile;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x00496F90,
+            MACRO_FUNCTION_RESOLVER(int (PathFindingState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x00496F90,
                 &PathFindingState::findNextTileInExistingSearchThatIsModuloDistanceAway)
             findNextTileInExistingSearchThatIsModuloDistanceAway;
 
@@ -90,7 +90,7 @@ namespace Map {
                 &PathFindingState::commitUnitPathPlanUsingWalkLayer)
             commitUnitPathPlanUsingWalkLayer;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(int), false, Address::SHC_3BB0A8C1_0x004995E0,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(BOOLEnum), false, Address::SHC_3BB0A8C1_0x004995E0,
                 &PathFindingState::updateSeparateAreaTileMap)
             updateSeparateAreaTileMap;
 
@@ -174,20 +174,20 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x0049C690, &PathFindingState::computeTotalUnitsWithinDistance)
             computeTotalUnitsWithinDistance;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x0049CB00,
-                &PathFindingState::computeNextRallyPointDestination)
+            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, uint, uint), false,
+                Address::SHC_3BB0A8C1_0x0049CB00, &PathFindingState::computeNextRallyPointDestination)
             computeNextRallyPointDestination;
 
             MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(uint, uint), false, Address::SHC_3BB0A8C1_0x0049CD60,
                 &PathFindingState::findDirectNeighbourWalkableTile)
             findDirectNeighbourWalkableTile;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x0049CE40,
-                &PathFindingState::findPathableTileWithoutUnitWithBuildingAtXY)
+            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, uint, uint), false,
+                Address::SHC_3BB0A8C1_0x0049CE40, &PathFindingState::findPathableTileWithoutUnitWithBuildingAtXY)
             findPathableTileWithoutUnitWithBuildingAtXY;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x0049D0E0,
-                &PathFindingState::findFreeTileOnDefensiveStructure)
+            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, uint, uint), false,
+                Address::SHC_3BB0A8C1_0x0049D0E0, &PathFindingState::findFreeTileOnDefensiveStructure)
             findFreeTileOnDefensiveStructure;
 
             MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, uint, uint, int), false,
@@ -247,11 +247,11 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x0049FC00, &PathFindingState::pathFindingRelated)
             pathFindingRelated;
 
-            MACRO_FUNCTION_RESOLVER(dword (PathFindingState::*)(uint, uint, int, uint, int), false,
+            MACRO_FUNCTION_RESOLVER(int (PathFindingState::*)(uint, uint, int, uint, int), false,
                 Address::SHC_3BB0A8C1_0x0049FF20, &PathFindingState::pathfindingRelated49ff20)
             pathfindingRelated49ff20;
 
-            MACRO_FUNCTION_RESOLVER(dword (PathFindingState::*)(uint, uint, int, uint), false,
+            MACRO_FUNCTION_RESOLVER(int (PathFindingState::*)(uint, uint, int, uint), false,
                 Address::SHC_3BB0A8C1_0x004A01D0, &PathFindingState::findBestAttackTileByPathCost)
             findBestAttackTileByPathCost;
 
@@ -327,8 +327,8 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x004A3B20, &PathFindingState::certainDamageToUnitsUnk)
             certainDamageToUnitsUnk;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(undefined4, int, uint, uint, byte*, int*, int*),
-                false, Address::SHC_3BB0A8C1_0x004A4140, &PathFindingState::pathFindingToAttackCastleIncludingMoat)
+            MACRO_FUNCTION_RESOLVER(bool (PathFindingState::*)(int, int, uint, uint, byte*, int*, int*), false,
+                Address::SHC_3BB0A8C1_0x004A4140, &PathFindingState::pathFindingToAttackCastleIncludingMoat)
             pathFindingToAttackCastleIncludingMoat;
 
             MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x004A4470,
@@ -351,7 +351,7 @@ namespace Map {
                 &PathFindingState::recountUnitsUsingClimbData)
             recountUnitsUsingClimbData;
 
-            MACRO_FUNCTION_RESOLVER(undefined4 (PathFindingState::*)(int, int), false, Address::SHC_3BB0A8C1_0x004A4C70,
+            MACRO_FUNCTION_RESOLVER(int (PathFindingState::*)(int, int), false, Address::SHC_3BB0A8C1_0x004A4C70,
                 &PathFindingState::registerUnitOnClimbData)
             registerUnitOnClimbData;
 
@@ -431,7 +431,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x004A79A0, &PathFindingState::pathPlanningForTribe)
             pathPlanningForTribe;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int*, int, int, int), false,
+            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int, int, int, int), false,
                 Address::SHC_3BB0A8C1_0x004A7F50,
                 &PathFindingState::findFreeSpaceNextToEnemyDefensiveStructureInSameAreaWithinDistance)
             findFreeSpaceNextToEnemyDefensiveStructureInSameAreaWithinDistance;

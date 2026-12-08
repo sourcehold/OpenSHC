@@ -113,7 +113,7 @@ namespace UI {
                 // the event names start at 128 in the scenario texts, with 21 other texts after the 28th
                 int textIndex = DAT_MapPropertiesState::instance
                                     .scenarioEvents[DAT_MapPropertiesState::instance.eventListScrollOffset + row]
-                                    .data.scenario.ScenarioEventType
+                                    .data.scenario.scenarioEventType
                     + 128;
                 if (textIndex > 155) {
                     textIndex += 21;
