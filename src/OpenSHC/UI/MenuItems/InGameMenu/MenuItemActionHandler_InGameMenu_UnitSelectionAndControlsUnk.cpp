@@ -1086,7 +1086,7 @@ namespace UI {
                                             DAT_GameSynchronyState::instance.currentPlayerSlotID, (dword)targetArea,
                                             (dword)selectionArea, 1);
                                         if (!id)
-                                            goto moveToTile;
+                                            break;
                                         DAT_TileMapState::instance.pendingUnitCommand = 3;
                                         DAT_TileMapState::instance.cursorOverlayImageBase = -3;
                                         DAT_UnitsState::instance.units[targetUnitID].field_0x6c = 2;
@@ -1098,7 +1098,7 @@ namespace UI {
                                         Map::Units::UnitsState_Func::selectionHasShieldOrSiegeMobileUnits,
                                         DAT_UnitsState::ptr)();
                                     if (attackRange)
-                                        goto moveToTile;
+                                        break;
                                     switch (DAT_UnitsState::instance.units[id].unitType) {
                                     case Map::Units::UT_E_ARCHER:
                                     case Map::Units::UT_E_XBOW:
@@ -1156,7 +1156,7 @@ namespace UI {
                                     dx = (int)DAT_UnitsState::instance.units[id].x
                                         - (int)DAT_UnitsState::instance.units[targetUnitID].x;
                                     if (attackRange < dx * dx + dy * dy)
-                                        goto moveToTile;
+                                        break;
                                     if (MACRO_CALL_MEMBER(
                                             Map::Units::UnitsState_Func::getSelectedEngineerCarryingResource,
                                             DAT_UnitsState::ptr)()) {
@@ -1172,7 +1172,7 @@ namespace UI {
                                     DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated
                                         = DAT_UnitsState::instance.units[targetUnitID].uid;
                                     cursorState = 2;
-                                    goto checkLordCursor;
+                                    break;
                                 }
                                 if (!buildingTarget)
                                     goto hitBoxLoopDone;
