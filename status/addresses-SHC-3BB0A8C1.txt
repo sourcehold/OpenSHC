@@ -2351,7 +2351,7 @@ SHC_3BB0A8C1_0x00407130 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00407190 | 88.1% | brazier arm: the original stores HeightLayer and HeightLayer + 15 in two arms without tail-merging the plain one into the flag arm; register rotation in the debris and gate-house loops
+SHC_3BB0A8C1_0x00407190 | 90.8% | brazier height arms in the opposite order (the original tests damage != 0 first but keeps the plain arm out of the flag arm's tail via cx/dx; ours merges it then); mov eax, edi / mov edi, ebx shuffle in the two debris loops; register rotation in the gate-house loop
 
 SHC_3BB0A8C1_0x00407570 | 0.0% | Pending
 
