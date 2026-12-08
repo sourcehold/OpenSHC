@@ -1,6 +1,7 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
@@ -66,7 +67,6 @@ namespace Map {
             cracks = 4;
         }
         if (cracks != 0) {
-            // The compiler turns this into a countdown with two running values (seed and seed >> 8)
             for (int i = 0; i < cracks; ++i) {
                 damage[((DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 >> 8)
                            + i)
