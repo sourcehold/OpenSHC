@@ -94,7 +94,7 @@ namespace Map {
                 return;
             }
             case Map::Units::UT_E_KNIGHT: {
-                // The volatile read loads the count straight into its register; a plain copy goes through eax.
+                // volatile: a plain copy costs an extra move
                 int const count = *(int volatile*)&selectedCount;
                 if (count == 1) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
@@ -141,7 +141,7 @@ namespace Map {
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
-                        20);
+                        DE::SHCDE::FX_ARMY_CHARGE);
                 }
                 return;
             case Map::Units::UT_E_SPEAR:
@@ -149,7 +149,7 @@ namespace Map {
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
-                        20);
+                        DE::SHCDE::FX_ARMY_CHARGE);
                 }
                 return;
             case Map::Units::UT_E_PIKE:
@@ -165,7 +165,7 @@ namespace Map {
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
-                        20);
+                        DE::SHCDE::FX_ARMY_CHARGE);
                 }
                 return;
             }
@@ -173,7 +173,7 @@ namespace Map {
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
-                        20);
+                        DE::SHCDE::FX_ARMY_CHARGE);
                 }
                 return;
             default: {
