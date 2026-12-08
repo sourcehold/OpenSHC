@@ -65461,7 +65461,7 @@ SHC_3BB0A8C1_0x0056B0E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0056B970 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0056C560 | 75.9% | register allocation differs (slot ID/zero constant placement decided in ChoosePhysReg), the two hurt-SFX calls are not tail-merged and the unrolled loot loop schedules differently
+SHC_3BB0A8C1_0x0056C560 | 76.3% | register allocation differs (slot ID/zero constant placement); the original reads currentGameMode twice at the top where ours loads it once, keeps 1 in edi in the wall attack, and tail-merges the two hurt-SFX calls and the sit-down arm's idle return into the cached-state arm
 
 SHC_3BB0A8C1_0x0056DAC0 | 0.0% | Pending
 

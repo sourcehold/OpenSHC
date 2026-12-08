@@ -68,6 +68,7 @@ namespace Map {
     {
         int matchTime = DAT_GameCore::instance.mapTimeInTicks;
         int owner = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
+        int building = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1;
         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 0;
         int spriteOffset = 0;
         if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].isSelectable_OR_matchTime == 0
@@ -834,9 +835,10 @@ namespace Map {
             }
             int tile = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile;
             int isWall = DAT_TileMapState::instance.LogicLayer[tile] & 0x100;
-            int building;
             int damage;
-            if (isWall == 0) {
+            if (isWall != 0) {
+                damage = 10;
+            } else {
                 building = (short)DAT_TileMapState::instance.BuildingLayer[tile];
                 if (building <= 0) {
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
@@ -850,8 +852,6 @@ namespace Map {
                         != FALSE
                     ? 6
                     : 70;
-            } else {
-                damage = 10;
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::processDamageToBuildingThunk, DAT_TileMapState::ptr)(
                     tile, DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].attackAtTileX,
@@ -985,10 +985,17 @@ namespace Map {
                     }
                     DAT_GameSynchronyState::instance.finalResults.finalGold[owner] += gold;
                     DAT_GameCore::instance.countdown = 1;
-                    if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_CAMPAIGN_MISSION
-                        || !(DAT_GameCore::instance.missionNumber1to20 == 19
-                                ? victim == 3
-                                : DAT_GameCore::instance.missionNumber1to20 == 17 && victim == 2)) {
+                    int announce = 1;
+                    if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
+                        if (DAT_GameCore::instance.missionNumber1to20 == 19) {
+                            if (victim == 3) {
+                                announce = 0;
+                            }
+                        } else if (DAT_GameCore::instance.missionNumber1to20 == 17 && victim == 2) {
+                            announce = 0;
+                        }
+                    }
+                    if (announce != 0) {
                         strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 40));
