@@ -25465,7 +25465,7 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 47.9% | Register allocation: the original spills curY to the first parameter's slot and keeps isClimbable in ebp, which frees edi for the constant 0x100/1; ours enregisters curY and spills isClimbable (GlobalRegAlloc), so every immediate +1 and the 0x100 tests differ
+SHC_3BB0A8C1_0x004A97D0 | 48.4% | Register allocation: the original keeps curY in the first parameter's slot and isClimbable in ebp, which frees edi for the constant 0x100/1; ours enregisters curY (ebp) and isWalkableArea (edi) and spills isClimbable, so the +1/0x100 immediates and the PathLinkage test operand order differ
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 

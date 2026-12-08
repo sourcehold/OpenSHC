@@ -30,9 +30,9 @@ namespace Map {
                 int curY = y2;
                 int next = 0;
                 int tileUnk = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
-                int generation = DAT_TileMapState::instance.WalkLayer[tileUnk];
-                int start = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
                 int distance = DAT_TileMapState::instance.CertainPathLayer[tileUnk];
+                int start = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
+                int generation = DAT_TileMapState::instance.WalkLayer[tileUnk];
                 DAT_PathFindingState::instance.field_0x94 = 0;
                 if (tileUnk != start) {
                     do {
@@ -116,14 +116,16 @@ namespace Map {
                         tileUnk = next;
                         curY = curY
                             + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
-                        int const building = DAT_TileMapState::instance.BuildingLayer[tileUnk];
-                        if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & 0x10000100) != 0
-                            && (DAT_TileMapState::instance.LogicLayer[tileUnk] & 2) == 0
-                            && (building == 0
-                                || DAT_BuildingDefinedData::instance.BuildingIsGateHouseArray
-                                        [(short)DAT_BuildingsState::instance.buildings[building].buildingType]
-                                    == 0)) {
-                            DAT_PathFindingState::instance.field_0x94 = DAT_PathFindingState::instance.field_0x94 + 1;
+                        if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & 0x10000100) != 0) {
+                            int building = DAT_TileMapState::instance.BuildingLayer[tileUnk];
+                            if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & 2) == 0
+                                && (building == 0
+                                    || DAT_BuildingDefinedData::instance.BuildingIsGateHouseArray
+                                            [(short)DAT_BuildingsState::instance.buildings[building].buildingType]
+                                        == 0)) {
+                                DAT_PathFindingState::instance.field_0x94
+                                    = DAT_PathFindingState::instance.field_0x94 + 1;
+                            }
                         }
                         best = best + 4;
                         if (best > 7) {
