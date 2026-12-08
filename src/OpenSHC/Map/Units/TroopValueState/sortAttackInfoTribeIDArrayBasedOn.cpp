@@ -86,8 +86,9 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.tribeIDArray[i] = 0;
                 DAT_TroopValueState::instance.attackInfo.tribeRelatedArrayValue0UpTo12[i] = 12;
             }
+            int tribeID = 1;
             DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = 0;
-            for (int tribeID = 1; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
+            while (tribeID < countof(DAT_TribesState::instance.tribes)) {
                 if (DAT_TribesState::instance.tribes[tribeID].tribeState
                     && DAT_TribesState::instance.tribes[tribeID].tribeState != 3
                     && DAT_GameSynchronyState::instance
@@ -102,6 +103,7 @@ namespace Map {
                         .tribeIDArray[DAT_TroopValueState::instance.attackInfo.tribeIDArraySize] = tribeID;
                     DAT_TroopValueState::instance.attackInfo.tribeIDArraySize++;
                 }
+                ++tribeID;
             }
             if (shrinkSize <= 0 || tribeSizeSumLimit <= 0) {
                 return;
