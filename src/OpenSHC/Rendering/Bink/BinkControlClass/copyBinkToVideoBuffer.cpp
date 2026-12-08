@@ -1,7 +1,6 @@
-#include "../../../Rendering.func.hpp"
+#include "../BinkControlClass.func.hpp"
 
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
-#include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Rendering/Bink/UnsortedBinkFlag.hpp"
@@ -21,108 +20,111 @@ namespace Rendering {
         using OpenSHC::Audio::MSS::enums::SHC_SoundStream;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        // The original inlined this per-video body into the loop: its early returns are the jumps to the loop
-        // increment. Plain `inline` is not expanded by MSVC here, so it has to be __forceinline (same code as a goto,
-        // no goto needed).
-        static __forceinline void copyBinkToVideoBuffer_copyFrame(
-            BinkControlClass* self, int binkObjIndex, dword param_1)
-        {
-            if (self->soundStreamIndex[binkObjIndex] != OpenSHC::Audio::MSS::enums::SND_STR_MUSIC) {
-                if (!MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying,
-                        DAT_SoundSystemState::ptr)((SHC_SoundStream)self->soundStreamIndex[binkObjIndex])
-                    || timeGetTime() - self->startTime[binkObjIndex] > 20000) {
-                    self->soundStreamIndex[binkObjIndex] = OpenSHC::Audio::MSS::enums::SND_STR_MUSIC;
-                }
-            }
-
-            if (self->unknownParam07[binkObjIndex] == param_1) {
-                self->unknown01_zero[binkObjIndex] = 0;
-                self->unknown02_zero[binkObjIndex] = 0;
-            }
-
-            if (self->binkObjPtrArray[binkObjIndex] == NULL || self->unknownParam07[binkObjIndex] != param_1)
-                return;
-
-            if (BinkWait(self->binkObjPtrArray[binkObjIndex]) == 0) {
-                BinkDoFrame(self->binkObjPtrArray[binkObjIndex]);
-
-                if ((self->binkObjPtrArray[binkObjIndex]->FrameNum == self->binkObjPtrArray[binkObjIndex]->Frames)
-                    && (self->unknownParam03[binkObjIndex] == 0)) {
-                    if (self->soundStreamIndex[binkObjIndex] == OpenSHC::Audio::MSS::enums::SND_STR_MUSIC
-                        && param_1 != 2) {
-                        self->unknown01_zero[binkObjIndex] = 1;
-                        MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, self)(
-                            binkObjIndex);
-                        return;
-                    }
-                    if (param_1 == 2) {
-                        self->unknown02_zero[binkObjIndex] = 1;
-                    }
-                } else {
-                    BinkNextFrame(self->binkObjPtrArray[binkObjIndex]);
-                }
-
-                self->frameReadyToDisplay[binkObjIndex] = TRUE;
-            }
-
-            if (param_1 == 2) {
-                int const menuBorderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-                int const menuBorderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-                OpenSHC::UI::Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
-                menu->xPosition = menuBorderWidth;
-                menu->yPosition = menuBorderHeight;
-                DAT_MenuHandlerState::instance.y = menuBorderHeight;
-                DAT_MenuHandlerState::instance.x = menuBorderWidth;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                    DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX,
-                    DAT_WindowAndDirectDraw::instance.resolutionY, COL_BLACK::instance.shortValue);
-            }
-
-            if (!self->frameReadyToDisplay[binkObjIndex])
-                return;
-
-            if (self->unknownParam04[binkObjIndex] != 0) {
-                HRESULT result = DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_mapGame->Lock(
-                    NULL, &DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfMapGame, DDLOCK_WAIT, NULL);
-                while (result == DDERR_SURFACELOST) {
-                    if (DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_mapGame->Restore() != DD_OK)
-                        return;
-                    result = DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_mapGame->Lock(
-                        NULL, &DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfMapGame, DDLOCK_WAIT, NULL);
-                }
-                BinkCopyToBuffer(self->binkObjPtrArray[binkObjIndex],
-                    DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfMapGame.lpSurface,
-                    DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfMapGame.lPitch,
-                    self->binkObjPtrArray[binkObjIndex]->Height, self->xPos[binkObjIndex], self->yPos[binkObjIndex],
-                    self->mapGameSurfaceType | OpenSHC::Rendering::Bink::UBF_BINKCOPYALL);
-                DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_mapGame->Unlock(NULL);
-            } else {
-                HRESULT result = DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_screenMenu->Lock(
-                    NULL, &DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfScreenMenu_0x104, DDLOCK_WAIT, NULL);
-                while (result == DDERR_SURFACELOST) {
-                    if (DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_screenMenu->Restore()
-                        != DD_OK)
-                        return;
-                    result = DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_screenMenu->Lock(NULL,
-                        &DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfScreenMenu_0x104, DDLOCK_WAIT, NULL);
-                }
-                BinkCopyToBuffer(self->binkObjPtrArray[binkObjIndex],
-                    DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfScreenMenu_0x104.lpSurface,
-                    DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfScreenMenu_0x104.lPitch,
-                    self->binkObjPtrArray[binkObjIndex]->Height, self->xPos[binkObjIndex], self->yPos[binkObjIndex],
-                    self->screenMenuSurfaceType_0x5c | OpenSHC::Rendering::Bink::UBF_BINKCOPYALL);
-                DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_screenMenu->Unlock(NULL);
-            }
-        }
-
         // FUNCTION: STRONGHOLDCRUSADER 0x00408FC0
         void BinkControlClass::copyBinkToVideoBuffer(dword param_1)
         {
             for (int binkObjIndex = 0; binkObjIndex < 2; binkObjIndex++) {
-                copyBinkToVideoBuffer_copyFrame(this, binkObjIndex, param_1);
+                if (this->soundStreamIndex[binkObjIndex] != OpenSHC::Audio::MSS::enums::SND_STR_MUSIC) {
+                    if (!MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying,
+                            DAT_SoundSystemState::ptr)((SHC_SoundStream)this->soundStreamIndex[binkObjIndex])
+                        || timeGetTime() - this->startTime[binkObjIndex] > 20000) {
+                        this->soundStreamIndex[binkObjIndex] = OpenSHC::Audio::MSS::enums::SND_STR_MUSIC;
+                    }
+                }
+
+                if (this->unknownParam07[binkObjIndex] == param_1) {
+                    this->unknown01_zero[binkObjIndex] = 0;
+                    this->unknown02_zero[binkObjIndex] = 0;
+                }
+
+                if (this->binkObjPtrArray[binkObjIndex] == NULL || this->unknownParam07[binkObjIndex] != param_1)
+                    continue;
+
+                if (BinkWait(this->binkObjPtrArray[binkObjIndex]) == 0) {
+                    BinkDoFrame(this->binkObjPtrArray[binkObjIndex]);
+
+                    if ((this->binkObjPtrArray[binkObjIndex]->FrameNum == this->binkObjPtrArray[binkObjIndex]->Frames)
+                        && (this->unknownParam03[binkObjIndex] == 0)) {
+                        if (this->soundStreamIndex[binkObjIndex] == OpenSHC::Audio::MSS::enums::SND_STR_MUSIC
+                            && param_1 != 2) {
+                            this->unknown01_zero[binkObjIndex] = 1;
+                            MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, this)(
+                                binkObjIndex);
+                            continue;
+                        }
+                        if (param_1 == 2) {
+                            this->unknown02_zero[binkObjIndex] = 1;
+                        }
+                    } else {
+                        BinkNextFrame(this->binkObjPtrArray[binkObjIndex]);
+                    }
+
+                    this->frameReadyToDisplay[binkObjIndex] = TRUE;
+                }
+
+                if (param_1 == 2) {
+                    int const menuBorderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
+                    int const menuBorderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
+                    OpenSHC::UI::Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+                    menu->xPosition = menuBorderWidth;
+                    menu->yPosition = menuBorderHeight;
+                    DAT_MenuHandlerState::instance.y = menuBorderHeight;
+                    DAT_MenuHandlerState::instance.x = menuBorderWidth;
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                        DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX,
+                        DAT_WindowAndDirectDraw::instance.resolutionY, COL_BLACK::instance.shortValue);
+                }
+
+                if (!this->frameReadyToDisplay[binkObjIndex])
+                    continue;
+
+                if (this->unknownParam04[binkObjIndex] != 0) {
+                    bool restored = true;
+                    HRESULT result = DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_mapGame->Lock(
+                        NULL, &DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfMapGame, DDLOCK_WAIT, NULL);
+                    while (result == DDERR_SURFACELOST) {
+                        if (DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_mapGame->Restore()
+                            != DD_OK) {
+                            restored = false;
+                            break;
+                        }
+                        result = DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_mapGame->Lock(
+                            NULL, &DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfMapGame, DDLOCK_WAIT, NULL);
+                    }
+                    if (!restored)
+                        continue;
+                    BinkCopyToBuffer(this->binkObjPtrArray[binkObjIndex],
+                        DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfMapGame.lpSurface,
+                        DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfMapGame.lPitch,
+                        this->binkObjPtrArray[binkObjIndex]->Height, this->xPos[binkObjIndex], this->yPos[binkObjIndex],
+                        this->mapGameSurfaceType | OpenSHC::Rendering::Bink::UBF_BINKCOPYALL);
+                    DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_mapGame->Unlock(NULL);
+                } else {
+                    bool restored = true;
+                    HRESULT result
+                        = DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_screenMenu->Lock(NULL,
+                            &DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfScreenMenu_0x104, DDLOCK_WAIT, NULL);
+                    while (result == DDERR_SURFACELOST) {
+                        if (DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_screenMenu->Restore()
+                            != DD_OK) {
+                            restored = false;
+                            break;
+                        }
+                        result = DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_screenMenu->Lock(
+                            NULL, &DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfScreenMenu_0x104, DDLOCK_WAIT,
+                            NULL);
+                    }
+                    if (!restored)
+                        continue;
+                    BinkCopyToBuffer(this->binkObjPtrArray[binkObjIndex],
+                        DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfScreenMenu_0x104.lpSurface,
+                        DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfScreenMenu_0x104.lPitch,
+                        this->binkObjPtrArray[binkObjIndex]->Height, this->xPos[binkObjIndex], this->yPos[binkObjIndex],
+                        this->screenMenuSurfaceType_0x5c | OpenSHC::Rendering::Bink::UBF_BINKCOPYALL);
+                    DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_screenMenu->Unlock(NULL);
+                }
             }
         }
-
     }
 }
 }
