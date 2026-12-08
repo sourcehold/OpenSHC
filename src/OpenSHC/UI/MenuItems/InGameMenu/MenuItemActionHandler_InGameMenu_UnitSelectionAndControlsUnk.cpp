@@ -1871,8 +1871,7 @@ namespace UI {
                     if (siegeUnitSelectedUnk) {
                         MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
                             DAT_BottomLeftTextDisplayState::ptr)(1, 257, 0, 0, 105, 2000);
-                        MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                        goto setMouseCursorState;
+                        break;
                     }
                 } else {
                     if (DAT_TileMapState::instance.pendingUnitCommand == 11) {
@@ -1894,8 +1893,7 @@ namespace UI {
                         }
                         DAT_TileMapState::instance.cursorOverlayImageBase = 0;
                         DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                        MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                        goto setMouseCursorState;
+                        break;
                     }
                     if (DAT_TileMapState::instance.pendingUnitCommand == 12) {
                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
@@ -1907,8 +1905,7 @@ namespace UI {
                                     .uid)));
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playArcherCommandSpeech, DAT_TribesState::ptr)(
                             DAT_TribesState::instance.DAT_CurrentTribeID);
-                        MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                        goto setMouseCursorState;
+                        break;
                     }
                     if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
                         commandType = 9;
@@ -1957,8 +1954,7 @@ namespace UI {
                                     int)(DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile)));
                             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playWorkCommandSpeech,
                                 DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
-                            MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                            goto setMouseCursorState;
+                            break;
                         }
                         if (DAT_TileMapState::instance.pendingUnitCommand == 6) {
                             commandType = 23;
@@ -1975,8 +1971,7 @@ namespace UI {
                                 (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseY)), 1000);
                             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitSelectSpeech, DAT_TribesState::ptr)(
                                 DAT_TribesState::instance.DAT_CurrentTribeID);
-                            MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                            goto setMouseCursorState;
+                            break;
                         }
                         if ((DAT_ViewportRenderState::instance.viewportState.field_0x40)
                             && (id = MACRO_CALL_MEMBER(
@@ -1989,8 +1984,7 @@ namespace UI {
                                 (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseY)), 1000);
                             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitSelectSpeech, DAT_TribesState::ptr)(
                                 DAT_TribesState::instance.DAT_CurrentTribeID);
-                            MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                            goto setMouseCursorState;
+                            break;
                         }
                         if (DAT_ModifierKeyState::instance.shift) {
                             // rallying with the shift key
@@ -2004,8 +1998,7 @@ namespace UI {
                                             DAT_ViewportRenderState::instance.viewportState.mouseY,
                                             (int)(DAT_TribesState::instance.patrolButtonPressed), 1);
                                         ++DAT_TribesState::instance.rallyCount;
-                                        MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                                        goto setMouseCursorState;
+                                        break;
                                     }
                                 } else {
                                 rallyCountCapped:
@@ -2020,8 +2013,7 @@ namespace UI {
                                         DAT_ViewportRenderState::instance.viewportState.mouseX,
                                         DAT_ViewportRenderState::instance.viewportState.mouseY, -1, 1);
                                     ++DAT_TribesState::instance.rallyCount;
-                                    MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                                    goto setMouseCursorState;
+                                    break;
                                 }
                             }
                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::extendRallyPoint, DAT_UnitsState::ptr)(
@@ -2030,8 +2022,7 @@ namespace UI {
                                 DAT_ViewportRenderState::instance.viewportState.mouseY,
                                 (int)(DAT_TribesState::instance.rallyCount));
                             ++DAT_TribesState::instance.rallyCount;
-                            MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                            goto setMouseCursorState;
+                            break;
                         }
                         now = timeGetTime();
                         moveFlags = 1;
@@ -2049,8 +2040,7 @@ namespace UI {
                             DAT_ViewportRenderState::instance.viewportState.mouseY,
                             (int)(DAT_TribesState::instance.patrolButtonPressed), moveFlags);
                         DAT_TribesState::instance.rallyCount = 2;
-                        MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                        goto setMouseCursorState;
+                        break;
                     }
                 }
                 break;
@@ -2068,8 +2058,7 @@ namespace UI {
                 DAT_UnitsState::instance.unitControlsRelated = 1;
                 DAT_TileMapState::instance.cursorOverlayImageBase = 0;
                 DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                goto setMouseCursorState;
+                break;
             case 5:
                 if (cursorState == 2) {
                     if (DAT_TileMapState::instance.pendingUnitCommand == 6) {
@@ -2081,8 +2070,7 @@ namespace UI {
                             DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
                             (Map::Units::UnitInstructionType)commandType,
                             (undefined4)((int)(DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile)));
-                        MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                        goto setMouseCursorState;
+                        break;
                     }
                     if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
                         commandType = 36;
@@ -2098,13 +2086,11 @@ namespace UI {
                                     == Map::Buildings::BT_PITCHDITCH) {
                                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playArcherCommandSpeech,
                                     DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
-                                MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
                             } else {
                                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playAttackCommandFeedback,
                                     DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
-                                MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
                             }
-                            goto setMouseCursorState;
+                            break;
                         }
                     }
                     DAT_UnitsState::instance.unitControlsRelated = DAT_UnitsState::instance.pendingUnitControlMode;
@@ -2122,8 +2108,7 @@ namespace UI {
                     DAT_TileMapState::instance.cursorOverlayGmID = 107;
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitMoveSpeech, DAT_TribesState::ptr)(
                         DAT_TribesState::instance.DAT_CurrentTribeID);
-                    MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
-                    goto setMouseCursorState;
+                    break;
                 }
                 break;
             case 22:
