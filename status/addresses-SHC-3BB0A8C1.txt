@@ -46943,7 +46943,7 @@ SHC_3BB0A8C1_0x00525790 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00525870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00525970 | 97.1% | Reimplemented, asm differs
+SHC_3BB0A8C1_0x00525970 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00525A70 | 0.0% | Pending
 
