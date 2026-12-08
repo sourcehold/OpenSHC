@@ -34,26 +34,7 @@ namespace Game {
         char* RandomEvent13VideoName; // 0x00000030 length: 4
         char* RandomEvent14VideoName; // 0x00000034 length: 4
         char* RandomEvent15VideoName; // 0x00000038 length: 4
-        char** field_0x3c; // 0x0000003C length: 4
-        char** field_0x40; // 0x00000040 length: 4
-        char** field_0x44; // 0x00000044 length: 4
-        char** field_0x48; // 0x00000048 length: 4
-        char** field_0x4c; // 0x0000004C length: 4
-        char** field_0x50; // 0x00000050 length: 4
-        char** field_0x54; // 0x00000054 length: 4
-        char** field_0x58; // 0x00000058 length: 4
-        char** field_0x5c; // 0x0000005C length: 4
-        char** field_0x60; // 0x00000060 length: 4
-        char** field_0x64; // 0x00000064 length: 4
-        char** field_0x68; // 0x00000068 length: 4
-        char** field_0x6c; // 0x0000006C length: 4
-        char** field_0x70; // 0x00000070 length: 4
-        char** field_0x74; // 0x00000074 length: 4
-        char** field_0x78; // 0x00000078 length: 4
-        char** field_0x7c; // 0x0000007C length: 4
-        char** field_0x80; // 0x00000080 length: 4
-        char** field_0x84; // 0x00000084 length: 4
-        char** field_0x88; // 0x00000088 length: 4
+        char* missionMapNames[4][5]; // 0x0000003C length: 80
         char** field_0x8c; // 0x0000008C length: 4
         char** field_0x90; // 0x00000090 length: 4
         char** field_0x94; // 0x00000094 length: 4
