@@ -1361,9 +1361,14 @@ namespace UI {
                                                 DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                                 cursorState = 2;
                                                 DAT_TileMapState::instance.cursorOverlayGmID = 107;
-                                                goto checkLordCursor;
+                                            } else {
+                                                DAT_TileMapState::instance.pendingUnitCommand = -1;
+                                                DAT_TileMapState::instance.cursorOverlayImageBase = 65;
+                                                DAT_TileMapState::instance.flagAnimationDivisor = 16;
+                                                DAT_TileMapState::instance.cursorOverlayGmID = 172;
+                                                DAT_TileMapState::instance.DAT_SelectionIconType = 17;
+                                                cursorState = 4;
                                             }
-                                            goto noEntryCursor;
                                         }
                                     } else if ((DAT_TileMapState::instance
                                                        .WallOwnerLayer[DAT_ViewportRenderState::instance.viewportState
@@ -1403,7 +1408,6 @@ namespace UI {
                             DAT_UnitsState::instance.someSelectedUnitID = 0;
                             return;
                         } else if (!DAT_ViewportRenderState::instance.viewportState.cursorTile) {
-                        noEntryCursor:
                             DAT_TileMapState::instance.pendingUnitCommand = -1;
                             DAT_TileMapState::instance.cursorOverlayImageBase = 65;
                             DAT_TileMapState::instance.flagAnimationDivisor = 16;
