@@ -646,7 +646,6 @@ namespace UI {
                                 DAT_UnitsState::instance.units[targetUnitID].field_0x6c = 2;
                                 DAT_TileMapState::instance.instructionTargetUnitID = targetUnitID;
                                 cursorState = -1;
-                                goto checkLordCursor;
                             }
                         } else if (!MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionHasShieldOrSiegeMobileUnits,
                                        DAT_UnitsState::ptr)()) {
@@ -718,7 +717,6 @@ namespace UI {
                                     = DAT_UnitsState::instance.units[targetUnitID].uid;
                                 DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                 cursorState = 2;
-                                goto checkLordCursor;
                             }
                         }
                     } else {
@@ -748,7 +746,6 @@ namespace UI {
                                     DAT_TileMapState::instance.cursorOverlayImageBase = -3;
                                     DAT_UnitsState::instance.units[targetUnitID].field_0x6c = 2;
                                     cursorState = -1;
-                                    goto checkLordCursor;
                                 }
                             } else {
                                 manningCount
@@ -769,14 +766,13 @@ namespace UI {
                                             ++manningEngineer;
                                             --id;
                                         } while (id);
-                                        if (!noneArriving)
-                                            goto moveToTile;
                                     }
-                                    DAT_TileMapState::instance.pendingUnitCommand = 4;
-                                    DAT_TileMapState::instance.cursorOverlayImageBase = -4;
-                                    DAT_UnitsState::instance.units[targetUnitID].field_0x6c = 3;
-                                    cursorState = -1;
-                                    goto checkLordCursor;
+                                    if (noneArriving) {
+                                        DAT_TileMapState::instance.pendingUnitCommand = 4;
+                                        DAT_TileMapState::instance.cursorOverlayImageBase = -4;
+                                        DAT_UnitsState::instance.units[targetUnitID].field_0x6c = 3;
+                                        cursorState = -1;
+                                    }
                                 }
                             }
                         } else {
