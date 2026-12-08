@@ -33195,7 +33195,7 @@ SHC_3BB0A8C1_0x004C1370 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1390 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C13F0 | 91.0% | siege switch is a jump table, the original compares (if-chain gets jump-threaded)
+SHC_3BB0A8C1_0x004C13F0 | 99.6% | the two reloads before the slider latch (slider, this) come out swapped by the final scheduler
 
 SHC_3BB0A8C1_0x004C1708 | 0.0% | Pending
 
