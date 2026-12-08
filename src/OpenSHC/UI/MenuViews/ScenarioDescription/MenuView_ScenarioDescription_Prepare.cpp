@@ -37,8 +37,6 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DD100
         void ScenarioDescription::MenuView_ScenarioDescription_Prepare()
         {
-            int iVar1;
-            int* pIVar3;
             DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
             DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
             MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
@@ -69,11 +67,13 @@ namespace UI {
                 "briefing_back11.tgx");
             MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                 "briefing_back12.tgx");
-            if (DAT_MenuView_TriggerPrepare::instance != 2
-                && (DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION
-                    || (DAT_00ed2798::instance = UI::Enums::SDP_OBJECTIVES,
-                        DAT_GameCore::instance.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1))) {
-                DAT_00ed2798::instance = UI::Enums::SDP_BRIEFING;
+            if (DAT_MenuView_TriggerPrepare::instance != 2) {
+                if (DAT_GameCore::instance.gameMode_2 == Game::GM_CAMPAIGN_MISSION
+                    || DAT_GameCore::instance.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
+                    DAT_00ed2798::instance = UI::Enums::SDP_BRIEFING;
+                } else {
+                    DAT_00ed2798::instance = UI::Enums::SDP_OBJECTIVES;
+                }
             }
             if (DAT_MenuModalComposition2::instance.activeModalDialogID == UI::Enums::MMT_DISPLAY_AI_LORD_MESSAGE) {
                 MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition2::ptr)(
@@ -89,10 +89,10 @@ namespace UI {
                     MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::loadMapSiegeHeaderForMissionIndex,
                         DAT_MapPropertiesState::ptr)(DAT_GameCore::instance.missionNumber1to20);
                 }
-                pIVar3 = DAT_MapPropertiesState::instance.SEC_EventsExtra[0].conditionIsTrue;
-                for (iVar1 = 8000; iVar1 != 0; iVar1 = iVar1 + -1) {
-                    *pIVar3 = 0;
-                    pIVar3 = pIVar3 + 1;
+                for (int i = 0; i < 200; i++) {
+                    for (int j = 0; j < 40; j++) {
+                        DAT_MapPropertiesState::instance.SEC_EventsExtra[i].conditionIsTrue[j] = 0;
+                    }
                 }
                 DAT_GameState::instance.mapAndTime.field43_0xf0 = 0;
                 DAT_GameState::instance.mapAndTime.field44_0xf4 = 0;
