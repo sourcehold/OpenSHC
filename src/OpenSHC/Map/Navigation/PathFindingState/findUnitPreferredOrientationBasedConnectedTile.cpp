@@ -1,7 +1,6 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Navigation/Algorithms/XYPair.hpp"
 
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
@@ -28,8 +27,7 @@ namespace Map {
             int const area
                 = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
             for (int i = 0; i < 4; ++i) {
-                // the candidate's x and y as two locals; written into one expression the sum is associated the other
-                // way
+                // x and y as two locals: in one expression the sum is associated the other way
                 int const candidateY
                     = DAT_ClimbLogicDefinedData::instance.OrderedOrientationBasedCardinalDirectionList[orientation][i].y
                     + y;
