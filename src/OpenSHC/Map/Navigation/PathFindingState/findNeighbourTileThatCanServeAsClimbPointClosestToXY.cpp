@@ -32,8 +32,7 @@ namespace Map {
             if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
                 return FALSE;
             }
-            // An else-if chain with empty arms keeps this early return inline behind the three tests like
-            // the original; a guard with its own return places it at the end of the function.
+            // empty arms: they keep the early return inline behind the three tests
             if (x2 > MC_MAP_XY_LIMIT_INCLUSIVE) {
             } else if (y2 > MC_MAP_XY_LIMIT_INCLUSIVE) {
             } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0) {
