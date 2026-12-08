@@ -23,8 +23,8 @@ namespace Map {
         {
             // Matching note: each branch makes its own pitch and gold calls, as the original only shares that tail
             // from the pitch call on (with one shared tail our compiler cross-jumps from the stone call). The
-            // building branch still differs: the original keeps the address of the building type in ecx and reads
-            // it again for the siege call, spilling the iron share instead, where we spill the type value.
+            // building branch still differs: the original keeps the building's address in ecx and spills the iron
+            // and pitch shares, where we spill the address and keep the iron share in ebp.
             // param_3 is the percentage of the costs that is given back
             if (param_3 == 0) {
                 return;
@@ -139,26 +139,24 @@ namespace Map {
                         DAT_GameState::ptr)(playerID);
                 }
             } else {
-                BuildingTypeShort const& buildingTypeField
-                    = this->buildings[buildingIDORIfNegResourceType].buildingType;
-                int const buildingType = buildingTypeField;
-                int const wood
-                    = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredWood * percentage / 100;
-                int const iron
-                    = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredIron_0x8 * percentage / 100;
-                int const pitch
-                    = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredPitch_0xc * percentage / 100;
-                int const stone
-                    = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredStone_0x4 * percentage / 100;
-                int const gold
-                    = DAT_BuildingsState::instance.buildingCosts[buildingType].requiredGold * percentage / 100;
+                Building* building = &this->buildings[buildingIDORIfNegResourceType];
+                int const wood = DAT_BuildingsState::instance.buildingCosts[building->buildingType].requiredWood
+                    * percentage / 100;
+                int const iron = DAT_BuildingsState::instance.buildingCosts[building->buildingType].requiredIron_0x8
+                    * percentage / 100;
+                int const pitch = DAT_BuildingsState::instance.buildingCosts[building->buildingType].requiredPitch_0xc
+                    * percentage / 100;
+                int const stone = DAT_BuildingsState::instance.buildingCosts[building->buildingType].requiredStone_0x4
+                    * percentage / 100;
+                int const gold = DAT_BuildingsState::instance.buildingCosts[building->buildingType].requiredGold
+                    * percentage / 100;
                 // The siege mode adjusts copies, which the original stores before testing the mode
                 int siegeStone = stone;
                 int siegeGold = gold;
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::resourceGainForKillingPitAndPitchDitch, this)(
-                        (BuildingType)buildingTypeField, &siegeStone, &siegeGold);
+                        (BuildingType)building->buildingType, &siegeStone, &siegeGold);
                     DAT_GameState::instance.playerDataArray[playerID].startResources[OpenSHC::Game::Resources::RT_STONE]
                         += siegeStone;
                     DAT_GameState::instance.playerDataArray[playerID].startResources[OpenSHC::Game::Resources::RT_GOLD]

@@ -6509,7 +6509,7 @@ SHC_3BB0A8C1_0x00421A40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00421BE0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00421D70 | 90.6% | building branch: the original re-reads the type through its kept address for the siege call, we spill the value
+SHC_3BB0A8C1_0x00421D70 | 91.1% | building branch: the original keeps the building address in ecx and spills iron and pitch, we spill the address
 
 SHC_3BB0A8C1_0x00422230 | 100.0% | Reimplemented
 
