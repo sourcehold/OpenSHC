@@ -1,6 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -12,31 +13,34 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+
         // FUNCTION: STRONGHOLDCRUSADER 0x00498FD0
-        uint PathFindingState::commitUnitPathPlanUsingWalkLayer(uint param_1, int param_2, int param_3)
+        uint PathFindingState::commitUnitPathPlanUsingWalkLayer(
+            uint searchBudgetLevel, int allowReturnPhase, int skipEqualDistance)
         {
             int const x = this->unitX;
             int const unitY = this->unitY;
-            // each bounds test in its own empty arm: that keeps the one inline return 0 behind the map test
-            if ((uint)x > 399) {
-            } else if ((uint)unitY > 399) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[unitY * 400 + x] == 0) {
+            // empty arms: they keep the inline return 0 behind the map test
+            if ((uint)x > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            } else if ((uint)unitY > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[unitY * MC_MAP_XY_LIMIT + x] == 0) {
             } else {
                 int tile = DAT_ViewportRenderState::instance.translationMatrix[unitY].addXgetTile + x;
                 int y = unitY;
                 if (DAT_TileMapState::instance.PathConnectionLayer[tile] == 0) {
                     return 0;
                 }
-                if (param_1 == 0) {
+                if (searchBudgetLevel == 0) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
                         DAT_PathFindingState::ptr)(x, unitY, -1, -1, 80, 0);
-                } else if (param_1 == 1) {
+                } else if (searchBudgetLevel == 1) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
                         DAT_PathFindingState::ptr)(x, unitY, -1, -1, 200, 0);
-                } else if (param_1 == 2) {
+                } else if (searchBudgetLevel == 2) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
                         DAT_PathFindingState::ptr)(x, unitY, -1, -1, 500, 0);
-                } else if (param_1 == 3) {
+                } else if (searchBudgetLevel == 3) {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
                         DAT_PathFindingState::ptr)(x, unitY, -1, -1, 1000, 0);
                 } else {
@@ -54,14 +58,14 @@ namespace Map {
                     int bestDirection = 8;
                     int const threshold = current;
                     int bestScore = current;
-                    for (int direction = 0; direction < 8; ++direction) {
+                    for (int direction = 0; direction < CD_UPPER_LIMIT; ++direction) {
                         int const candidate
                             = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tile;
                         if (DAT_TileMapState::instance.WalkLayer[candidate] != walk) {
                             continue;
                         }
-                        // the top two bits mark tiles already visited by each phase; one variable for the raw and the
-                        // masked value is what lets MSVC keep it in one register as the original does (0.34 -> 0.71)
+                        // 0x8000 marks a tile visited by phase 0, 0x4000 one visited by phase 1, 0x3fff is the
+                        // distance; one variable for the raw and the masked value keeps both in one register
                         int distance = DAT_TileMapState::instance.CertainPathLayer[candidate];
                         if (phase == 0) {
                             if ((distance & 0x8000) != 0) {
@@ -71,11 +75,10 @@ namespace Map {
                             if (distance < threshold) {
                                 continue;
                             }
-                            if (param_3 != 0 && distance == threshold) {
+                            if (skipEqualDistance != 0 && distance == threshold) {
                                 continue;
                             }
-                            // the sum is written out for the biased copy and again for the stored score: with a score
-                            // local the compiler derives the biased value from it (lea) instead of adding in place
+                            // the sum is written twice: a score local changes how the compiler forms it
                             int const random = (DAT_TileMapState::instance.RandomLayer[candidate] ^ rng) & 7;
                             int biasedScore = random + distance;
                             if (direction == lastDirection) {
@@ -95,7 +98,7 @@ namespace Map {
                             if (distance > threshold) {
                                 continue;
                             }
-                            if (param_3 != 0 && distance == threshold) {
+                            if (skipEqualDistance != 0 && distance == threshold) {
                                 continue;
                             }
                             int const random = (DAT_TileMapState::instance.RandomLayer[candidate] ^ rng) & 7;
@@ -117,7 +120,7 @@ namespace Map {
                         DAT_TileMapState::instance.CertainPathLayer[tile] |= 0x4000;
                     }
                     if (bestDirection == 8) {
-                        if (param_2 == 0 || phase != 0) {
+                        if (allowReturnPhase == 0 || phase != 0) {
                             break;
                         }
                         phase = 1;
