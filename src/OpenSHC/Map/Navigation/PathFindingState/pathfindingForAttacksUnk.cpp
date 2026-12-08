@@ -1,5 +1,6 @@
+#include "../PathFindingState.func.hpp"
+
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
@@ -28,7 +29,7 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A75B0
         void PathFindingState::pathfindingForAttacksUnk(
-            int tribeID, int buildingID, int param_3, dword param_4, int param_5)
+            int tribeID, int buildingID, int maxDestinations, dword area, int playerID)
         {
             int _destIndex = 0;
             int const _buildingY = DAT_BuildingsState::instance.buildings[buildingID].y;
@@ -40,11 +41,11 @@ namespace Map {
             int const _targetUnitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
             BOOLEnum const _assassinsTribe = MACRO_CALL_MEMBER(
                 OpenSHC::Map::Units::TribesState_Func::isTribeAllAssassins, DAT_TribesState::ptr)(tribeID);
-            param_3 *= 2;
-            if (param_3 > 500) {
-                param_3 = 500;
-            } else if (param_3 < 50) {
-                param_3 = 50;
+            maxDestinations *= 2;
+            if (maxDestinations > 500) {
+                maxDestinations = 500;
+            } else if (maxDestinations < 50) {
+                maxDestinations = 50;
             }
             // first the access tiles right around the building, each with the building tile it faces
             int _count = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[_size];
@@ -58,11 +59,11 @@ namespace Map {
                                       .addXgetTile
                     + DAT_BuildingsState::instance.DAT_TempXOffset + _buildingX;
                 if (abs(_foundationHeight - DAT_TileMapState::instance.HeightLayer[_tile]) < 0x20
-                    && (DAT_TileMapState::instance.PathConnectionLayer[_tile] == param_4
+                    && (DAT_TileMapState::instance.PathConnectionLayer[_tile] == area
                         || MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                  calculateCanPlayerUnitsNavigateToAreaFromArea,
                                DAT_PathFindingState::ptr)(
-                               param_5, param_4, DAT_TileMapState::instance.PathConnectionLayer[_tile], 0)
+                               playerID, area, DAT_TileMapState::instance.PathConnectionLayer[_tile], 0)
                             != 0
                         || (_assassinsTribe != FALSE
                             && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
@@ -93,7 +94,7 @@ namespace Map {
                         }
                     }
                     _destIndex++;
-                    if (_destIndex >= param_3) {
+                    if (_destIndex >= maxDestinations) {
                         return;
                     }
                 }
@@ -123,11 +124,11 @@ namespace Map {
                         int const _tile = DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile
                             + DAT_BuildingsState::instance.DAT_TempXOffset + _buildingX;
                         if (abs(_foundationHeight - DAT_TileMapState::instance.HeightLayer[_tile]) < 0x20
-                            && (DAT_TileMapState::instance.PathConnectionLayer[_tile] == param_4
+                            && (DAT_TileMapState::instance.PathConnectionLayer[_tile] == area
                                 || MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                          calculateCanPlayerUnitsNavigateToAreaFromArea,
                                        DAT_PathFindingState::ptr)(
-                                       param_5, param_4, DAT_TileMapState::instance.PathConnectionLayer[_tile], 0)
+                                       playerID, area, DAT_TileMapState::instance.PathConnectionLayer[_tile], 0)
                                     != 0
                                 || (_assassinsTribe != FALSE
                                     && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
@@ -141,7 +142,7 @@ namespace Map {
                             this->searchQueue.destinationsArray[_destIndex].tile1 = _tile;
                             this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 0;
                             _destIndex++;
-                            if (_destIndex >= param_3) {
+                            if (_destIndex >= maxDestinations) {
                                 return;
                             }
                         }
