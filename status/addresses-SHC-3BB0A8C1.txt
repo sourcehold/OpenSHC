@@ -6175,7 +6175,7 @@ SHC_3BB0A8C1_0x0041C9F3 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0041C9F4 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0041CA00 | 81.2% | Register allocation differs
+SHC_3BB0A8C1_0x0041CA00 | 88.4% | first block: the original holds DAT_CurrentBuildingID in edx and the frame temps in ecx, ours the other way round (register choice; no source form found that flips it); the rest matches
 
 SHC_3BB0A8C1_0x0041CC70 | 100.0% | Reimplemented
 
