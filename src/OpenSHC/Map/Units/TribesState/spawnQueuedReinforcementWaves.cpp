@@ -99,7 +99,7 @@ namespace Map {
                     } while ((int)pSVar8 < 0x117cea0);
                     _siegeInfoSubIndex = 0;
                     do {
-                        if (DAT_GameState::instance.mapAndTime.startGoods[_siegeInfoSubIndex + 0x19] != 0) {
+                        if ((&DAT_GameState::instance.mapAndTime.siegeInformation.archers)[_siegeInfoSubIndex] != 0) {
                             switch (_siegeInfoSubIndex) {
                             case 0:
                                 _tribeType = AI::Tribes::AITT_ARCHERS;

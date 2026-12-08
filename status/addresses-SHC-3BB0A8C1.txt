@@ -46973,7 +46973,7 @@ SHC_3BB0A8C1_0x005270F0 | 96.7% | Register allocation: the original makes the re
 
 SHC_3BB0A8C1_0x00527330 | 88.0% | written `<= 0` the unit-state chain matches instruction for instruction, but the changed branch weights rank _tribeUnitIndex (key 94) above _tribeID (92) and swap edi/ebx, so `< 1` stays (`cmp edx, 1; jl` for `test edx, edx; jle`); the time check's int copy is coloured eax where the original keeps the short in eax and the int in ecx
 
-SHC_3BB0A8C1_0x00527440 | 87.4% | builder wave: the siege-count test load is CSEd into the spawn body (mov+test vs cmp mem); the destination tracker passed as a short adds movzx (twice); solitary search loop entry not threaded past the ==7 check; prologue push order and ebx/esi naming
+SHC_3BB0A8C1_0x00527440 | 92.5% | the destination tracker passed as a short adds movzx (twice); solitary search loop entry not threaded past the ==7 check; skirmish count clamp order; prologue push order and ebx/esi naming
 
 SHC_3BB0A8C1_0x005275A0 | 0.0% | Pending
 
