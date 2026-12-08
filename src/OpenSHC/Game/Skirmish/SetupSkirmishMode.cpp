@@ -30,13 +30,11 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004C68D0
     void Skirmish::SetupSkirmishMode(int skirmishTrailMission)
     {
-        CampaignTrailMission* mission;
+        CampaignTrailMission* mission = &DAT_SkirmishDefinedData::instance.SkirmishTrailMissions[skirmishTrailMission];
         if (DAT_GameCore::instance.currentTrailType == Game::TT_EXTREME) {
             mission = &DAT_SkirmishDefinedData::instance.ExtremeTrailMissions[skirmishTrailMission];
         } else if (DAT_GameCore::instance.currentTrailType == Game::TT_WARCHEST) {
             mission = &DAT_SkirmishDefinedData::instance.WarchestTrailMissions[skirmishTrailMission];
-        } else {
-            mission = &DAT_SkirmishDefinedData::instance.SkirmishTrailMissions[skirmishTrailMission];
         }
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::setupSkirmishLobby, DAT_GameSynchronyState::ptr)();
         DAT_GameSynchronyState::instance.isHost = TRUE;

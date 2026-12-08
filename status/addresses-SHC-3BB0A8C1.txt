@@ -34147,7 +34147,7 @@ SHC_3BB0A8C1_0x004C6820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004C6880 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C68D0 | 83.2% | the original picks the mission in one register per arm (default first); written that way, mission and the constant 1 swap esi/edi; idiv divisor in esi
+SHC_3BB0A8C1_0x004C68D0 | 73.1% | structure matches except the tail: the original loads startDate into ecx per arm and copies it to eax at the join (mov eax,ecx), ours loads it into eax; mission gets edi instead of esi (i + 1 takes esi), idiv divisor in ecx instead of esi
 
 SHC_3BB0A8C1_0x004C6B20 | 100.0% | Reimplemented
 
