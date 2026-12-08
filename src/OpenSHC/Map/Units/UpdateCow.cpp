@@ -51,22 +51,22 @@ namespace Map {
         } else if (DAT_BuildingsState::instance.buildings[building].workerID[0] == 0) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState
                 = OpenSHC::Map::Units::ULS_REMOVE;
-        } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk
-            || DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk
-            || DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk
-            || DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                == OpenSHC::Map::Units::States::US_DISAPPEAR) {
-            if (DAT_BuildingsState::instance.buildings[building]
-                    .workerID[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workerIndex]
-                == DAT_CurrentUnitSlotID::instance) {
-                DAT_BuildingsState::instance.buildings[building]
-                    .workerID[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workerIndex] = 0;
-            }
         } else {
-            DAT_BuildingsState::instance.buildings[building].numberOfAnimals += 1;
+            switch (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic) {
+            case OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk:
+            case OpenSHC::Map::Units::States::US_AIM_WEAPONUnk:
+            case OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk:
+            case OpenSHC::Map::Units::States::US_DISAPPEAR:
+                if (DAT_BuildingsState::instance.buildings[building]
+                        .workerID[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workerIndex]
+                    == DAT_CurrentUnitSlotID::instance) {
+                    DAT_BuildingsState::instance.buildings[building]
+                        .workerID[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workerIndex] = 0;
+                }
+                break;
+            default:
+                DAT_BuildingsState::instance.buildings[building].numberOfAnimals += 1;
+            }
         }
         if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
