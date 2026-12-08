@@ -422,7 +422,7 @@ namespace Rendering {
                                     = (DAT_TileMapState::instance.MiscDisplayLayer[layerTileIndex] & 0x20) != 0 ? 90
                                                                                                                 : 0;
                                 INT_00ed314c::instance = this->animationFrame16 + INT_00ed314c::instance;
-                                if (15 < INT_00ed314c::instance) {
+                                if (INT_00ed314c::instance >= 16) {
                                     INT_00ed314c::instance = INT_00ed314c::instance - 16;
                                 }
                                 DAT_GmImageAddressToBeRendered::instance
@@ -559,14 +559,14 @@ namespace Rendering {
                             INT_00ed314c::instance = (uint)DAT_TileMapState::instance.WallGFXLayer[layerTileIndex];
                             if ((bVar15 & 7) != 0) {
                                 if (bVar19 == 1) {
-                                    if (510 < INT_00ed314c::instance) {
+                                    if (INT_00ed314c::instance >= 511) {
                                         DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] = 0;
                                         INT_00ed314c::instance = 0;
                                     }
                                     bVar15 = DAT_MapRenderDefinedData::instance.field_0x924[INT_00ed314c::instance];
                                 } else {
                                     if ((bVar19 != 4) && (bVar19 != 5)) {
-                                        if (126 < INT_00ed314c::instance) {
+                                        if (INT_00ed314c::instance >= 127) {
                                             DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] = 0;
                                             INT_00ed314c::instance = 0;
                                         }
@@ -576,7 +576,7 @@ namespace Rendering {
                                             + (uint)DAT_TileMapState::instance.GfxLayer[layerTileIndex];
                                         goto LAB_004e9845;
                                     }
-                                    if (254 < INT_00ed314c::instance) {
+                                    if (INT_00ed314c::instance >= 255) {
                                         DAT_TileMapState::instance.WallGFXLayer[layerTileIndex] = 0;
                                         INT_00ed314c::instance = 0;
                                     }
@@ -1051,7 +1051,7 @@ namespace Rendering {
                                     if (120 < assassinDistance
                                         && (DAT_GameSynchronyState::instance.currentGameMode
                                                 != OpenSHC::Game::GM_SOLITARY
-                                            || (DAT_UnitsState::instance.units[unitID].idleCounterUnk < 2401))) {
+                                            || (DAT_UnitsState::instance.units[unitID].idleCounterUnk <= 2400))) {
                                         local_2c = 16;
                                     }
                                     goto LAB_004ea2c6;
@@ -1718,7 +1718,7 @@ namespace Rendering {
                                                         [DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                                 && (DAT_UnitsState::instance.units[unitID]
                                                             .assassinsMicroDistanceToEnemyUnk
-                                                        < 161
+                                                        <= 160
                                                     || ((UVar4 = DAT_UnitsState::instance.units[unitID].state.generic,
                                                         UVar4 == OpenSHC::Map::Units::States::US_MELEE_ATTACK
                                                             || (UVar4
@@ -1851,7 +1851,7 @@ namespace Rendering {
                                 }
                             }
                             unitID = (int)(short)DAT_UnitsState::instance.units[unitID].nextUnitOnTheSameTile;
-                            if ((DAT_GameSynchronyState::instance.syncStatus != 0) || (unitID < 1))
+                            if ((DAT_GameSynchronyState::instance.syncStatus != 0) || (unitID <= 0))
                                 break;
                         }
                     }
@@ -1864,7 +1864,7 @@ namespace Rendering {
                     if (entityID != 0) {
                         do {
                             local_24 = local_24 + 1;
-                            if ((9 < local_24) || (DAT_EntityState::instance.entityArray[entityID].logicalState == 0))
+                            if ((local_24 >= 10) || (DAT_EntityState::instance.entityArray[entityID].logicalState == 0))
                                 break;
                             if (DAT_EntityState::instance.entityArray[entityID].graphicType2 != 0) {
                                 DAT_CurrentlyRenderedSpriteID::instance
@@ -1874,7 +1874,7 @@ namespace Rendering {
                                         == OpenSHC::IO::Graphics::GID_BODY_FIRE_2)) {
                                     local_8 = local_8 + 1;
                                     if ((DAT_EntityState::instance.entityArray[entityID].fireIntensity == 0)
-                                        && (79 < local_8)) {
+                                        && (local_8 >= 80)) {
                                         if (local_8 < 200) {
                                             bVar15 = (byte)DAT_EntityState::instance.entityArray[entityID].rng_1 & 1;
                                         } else {
@@ -2230,7 +2230,7 @@ namespace Rendering {
                                     DAT_GmImageAddressToBeRendered::instance = GMFirstPictureIndex::instance[9] + 31;
                                 } else {
                                     layerTileIndex = DAT_GmImageAddressToBeRendered::instance + this->animationFrame16;
-                                    if (50 < layerTileIndex) {
+                                    if (layerTileIndex >= 51) {
                                         layerTileIndex = layerTileIndex - 16;
                                     }
                                     DAT_GmImageAddressToBeRendered::instance
@@ -2315,7 +2315,7 @@ namespace Rendering {
                                     DAT_GmImageAddressToBeRendered::instance
                                         = uVar22 + 30 + GMFirstPictureIndex::instance[157];
                                 }
-                            } else if (-1 < iVar23) {
+                            } else if (iVar23 >= 0) {
                                 DAT_GmImageAddressToBeRendered::instance = (INT_00ed314c::instance & 3)
                                     + GMFirstPictureIndex::instance[157] + ((uVar29 & 1) + iVar23 * 2) * 4;
                             }
@@ -2574,7 +2574,7 @@ namespace Rendering {
                     DAT_GmImageAddressToBeRendered::instance = (uint)DAT_TileMapState::instance.AlphaGFXLayer[iVar31];
                     if (DAT_GmImageAddressToBeRendered::instance != 0
                         && (DAT_TileMapState::instance.MiscDisplayLayer[iVar31] & 0x3c0) == 0) {
-                        if ((local_48 < 2) || (_vpWidthPlus1_1 - 2 <= local_48)) {
+                        if ((local_48 < 2) || (local_48 >= _vpWidthPlus1_1 - 2)) {
                             bVar13 = 0;
                         } else {
                             bVar13 = 1;
