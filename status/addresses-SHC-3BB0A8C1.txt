@@ -36987,7 +36987,7 @@ SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E7800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E7810 | 65.3% | the two magenta-check tails get cross-jumped into one where the original keeps both (this in ecx vs eax), and imageID/loop index swap esi/ebx
+SHC_3BB0A8C1_0x004E7810 | 68.8% | the two magenta-check tails get cross-jumped into one where the original keeps both (this in ecx vs eax), and imageID/loop index swap esi/ebx
 
 SHC_3BB0A8C1_0x004E78D0 | 0.0% | Pending
 

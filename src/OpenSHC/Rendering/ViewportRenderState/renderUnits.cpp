@@ -235,10 +235,10 @@ namespace Rendering {
                         }
                         if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                             unitType = DAT_UnitsState::instance.units[_unitID].unitType;
-                            overlayX = _drawX;
-                            overlayY = _drawY;
                             if ((unitType == OpenSHC::Map::Units::UT_S_TOWER)
                                 && (DAT_UnitsState::instance.units[_unitID].dying == 0)) {
+                                overlayX = _drawX;
+                                overlayY = _drawY;
                                 switch (
                                     DAT_UnitsState::instance.units[_unitID].facingDirectionMapOrientationCorrected) {
                                 case 0:
@@ -272,8 +272,18 @@ namespace Rendering {
                                     overlayX = _drawX + 44;
                                     overlayY = _drawY + 23;
                                 }
+                                DAT_RenderedUnitOwner::instance = (uint)DAT_UnitsState::instance.units[_unitID].owner;
+                                DAT_CurrentlyRenderedSpriteID::instance = 189;
+                                int const animationTick = (DAT_UnitsState::instance.units[_unitID].fixedRng
+                                                              + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
+                                    % 64;
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                    DAT_TextureRenderCoreObject::ptr)(
+                                    OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1, overlayX, overlayY);
                             } else if ((unitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM)
                                 && (DAT_UnitsState::instance.units[_unitID].dying == 0)) {
+                                overlayX = _drawX;
+                                overlayY = _drawY;
                                 switch (
                                     DAT_UnitsState::instance.units[_unitID].facingDirectionMapOrientationCorrected) {
                                 case 0:
@@ -302,15 +312,15 @@ namespace Rendering {
                                     overlayX = _drawX + 40;
                                     overlayY = _drawY - 23;
                                 }
+                                DAT_RenderedUnitOwner::instance = (uint)DAT_UnitsState::instance.units[_unitID].owner;
+                                DAT_CurrentlyRenderedSpriteID::instance = 189;
+                                int const animationTick = (DAT_UnitsState::instance.units[_unitID].fixedRng
+                                                              + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
+                                    % 64;
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                    DAT_TextureRenderCoreObject::ptr)(
+                                    OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1, overlayX, overlayY);
                             }
-                            DAT_RenderedUnitOwner::instance = (uint)DAT_UnitsState::instance.units[_unitID].owner;
-                            DAT_CurrentlyRenderedSpriteID::instance = 189;
-                            int const animationTick = (DAT_UnitsState::instance.units[_unitID].fixedRng
-                                                          + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
-                                % 64;
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)(
-                                OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1, overlayX, overlayY);
                         }
                     }
                     if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA::instance.shortValue) {
