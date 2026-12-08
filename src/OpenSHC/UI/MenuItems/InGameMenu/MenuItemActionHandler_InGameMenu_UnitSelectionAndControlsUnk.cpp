@@ -932,7 +932,6 @@ namespace UI {
                                                     case Map::Buildings::BT_TOWER3:
                                                     case Map::Buildings::BT_TOWER4:
                                                     case Map::Buildings::BT_TOWER5:
-                                                    buildingRangeGateOrTower:
                                                         attackRange = -1;
                                                         if (DAT_UnitsState::instance.unitControlsRelated == 5)
                                                             goto buildingRangeDefault;
@@ -987,7 +986,6 @@ namespace UI {
                                                     case Map::Buildings::BT_TOWER3:
                                                     case Map::Buildings::BT_TOWER4:
                                                     case Map::Buildings::BT_TOWER5:
-                                                    buildingRangeGateOrTowerBallista:
                                                         attackRange = -1;
                                                     }
                                                     break;
@@ -1003,7 +1001,9 @@ namespace UI {
                                                     case Map::Buildings::BT_TOWER3:
                                                     case Map::Buildings::BT_TOWER4:
                                                     case Map::Buildings::BT_TOWER5:
-                                                        goto buildingRangeGateOrTower;
+                                                        attackRange = -1;
+                                                        if (DAT_UnitsState::instance.unitControlsRelated == 5)
+                                                            goto buildingRangeDefault;
                                                     }
                                                     break;
                                                 case Map::Units::UT_A_FIRETHROWER:
@@ -1018,7 +1018,9 @@ namespace UI {
                                                     case Map::Buildings::BT_TOWER3:
                                                     case Map::Buildings::BT_TOWER4:
                                                     case Map::Buildings::BT_TOWER5:
-                                                        goto buildingRangeGateOrTower;
+                                                        attackRange = -1;
+                                                        if (DAT_UnitsState::instance.unitControlsRelated == 5)
+                                                            goto buildingRangeDefault;
                                                     }
                                                     break;
                                                 case Map::Units::UT_S_FBALLISTA:
@@ -1033,7 +1035,7 @@ namespace UI {
                                                     case Map::Buildings::BT_TOWER3:
                                                     case Map::Buildings::BT_TOWER4:
                                                     case Map::Buildings::BT_TOWER5:
-                                                        goto buildingRangeGateOrTowerBallista;
+                                                        attackRange = -1;
                                                     }
                                                 }
                                                 if ((DAT_BuildingsState::instance.buildings[id].buildingType
