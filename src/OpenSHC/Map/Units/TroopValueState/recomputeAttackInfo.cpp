@@ -38,7 +38,6 @@ namespace Map {
         void TroopValueState::recomputeAttackInfo(int playerID, int attackedPlayerID)
         {
             int _tileDefaultHeight;
-            undefined2 _pathConnectionValue;
             BOOLEnum _teamsDifferent;
             uint _neighbourTotalHeight;
             int (*_pDirectionRow)[8];
@@ -53,13 +52,12 @@ namespace Map {
             uint _defaultHeight;
             int _directionMin1;
             BuildingTypeShort _buildingType;
-            int _y;
             ushort _unitID;
             uint _logic;
             ushort _buildingID;
             int _someY;
             int _someLimit;
-            ushort _area;
+            int _area;
             int _startCon;
             _isSolitary = DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY;
             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].hack1 = 0;
@@ -130,8 +128,7 @@ namespace Map {
                 sizeof(DAT_TroopValueState::instance.attackInfo.arch2ValuesArray), '\0',
                 (void*)((int)(DAT_TroopValueState::instance.attackInfo.arch2ValuesArray)));
             _startCon = DAT_TroopValueState::instance.attackInfo.startCon;
-            _tile = 0;
-            do {
+            for (_tile = 0; _tile < 0x13a10; _tile++) {
                 _unitID = DAT_TileMapState::instance.UnitLayer[_tile];
                 _logic = DAT_TileMapState::instance.LogicLayer[_tile];
                 if (_unitID || (_logic & 0x50000700)) {
@@ -183,7 +180,7 @@ namespace Map {
                                 _directionStep = 0;
                                 do {
                                     if (DAT_TileMapState::instance.specialAreasArray[_directionStep] == _startCon) {
-                                        if ((999 < DAT_TroopValueState::instance.attackInfo.people2)
+                                        if ((1000 <= DAT_TroopValueState::instance.attackInfo.people2)
                                             || (_teamsDifferent = MACRO_CALL_MEMBER(
                                                     Map::Units::TroopValueState_Func::getTileInTargetedBuildingTiles,
                                                     this)(_tile),
@@ -196,16 +193,17 @@ namespace Map {
                                                 .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
                                                                            [_directionStep]
                                             + _tile);
-                                        _y = DAT_TileMapState::instance.DAT_SomeY;
                                         if ((int)_defaultHeight <= (int)(_height1 + 0x10)
-                                            && (int)(_height1 - 0x10) <= (int)_defaultHeight) {
+                                            && (int)_defaultHeight >= (int)(_height1 - 0x10)) {
                                             DAT_TroopValueState::instance.attackInfo
                                                 .peopleValuesArray[DAT_TroopValueState::instance.attackInfo.people2]
                                                 .tile = _tile;
                                             DAT_TroopValueState::instance.attackInfo
                                                 .peopleValuesArray[DAT_TroopValueState::instance.attackInfo.people2]
-                                                .tile2 = DAT_TileMapState::instance
-                                                             .directionTranslationMatrix[_y][_directionStep]
+                                                .tile2
+                                                = DAT_TileMapState::instance
+                                                      .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
+                                                                                 [_directionStep]
                                                 + _tile;
                                             DAT_TroopValueState::instance.attackInfo.people2
                                                 = DAT_TroopValueState::instance.attackInfo.people2 + 1;
@@ -231,7 +229,7 @@ namespace Map {
                                     do {
                                         int _neighbourTile = (*_pDirectionRow)[0] + _tile;
                                         if (DAT_TileMapState::instance.PathConnectionLayer[_neighbourTile] != 0) {
-                                            if (999 < _directionStep) {
+                                            if (1000 <= _directionStep) {
                                                 break;
                                             }
                                             DAT_TroopValueState::instance.attackInfo.lordValuesArray[_directionStep]
@@ -276,7 +274,7 @@ namespace Map {
                                         (dword)((int)(DAT_TileMapState::instance.specialAreasArray[_directionStep])),
                                         0);
                                     if (_candidateTile) {
-                                        if (999 < DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
+                                        if (1000 <= DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                     .moat2
                                             || (_teamsDifferent = MACRO_CALL_MEMBER(
                                                     Map::Units::TroopValueState_Func::getTileInTargetedBuildingTiles,
@@ -295,7 +293,7 @@ namespace Map {
                                                     DAT_TileMapState::ptr)(_candidateTile),
                                                 _someY = DAT_TileMapState::instance.DAT_SomeY,
                                                 _tileDefaultHeight <= (int)(_totalHeight + 0x10)
-                                                    && ((int)(_totalHeight - 0x10) <= _tileDefaultHeight))) {
+                                                    && (_tileDefaultHeight >= (int)(_totalHeight - 0x10)))) {
                                             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                 .moatValuesArray[DAT_TroopValueState::instance.attackInfo
                                                         .playerInfo[playerID - 1]
@@ -372,7 +370,7 @@ namespace Map {
                                                 0),
                                             _directionStep != 0)
                                         && !(DAT_TileMapState::instance.AIInfoLayer[_tile] & 0x20)) {
-                                        if (999 < DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
+                                        if (1000 <= DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                     .wide2
                                             || (_teamsDifferent = MACRO_CALL_MEMBER(
                                                     Map::Units::TroopValueState_Func::getTileInTargetedBuildingTiles,
@@ -385,44 +383,43 @@ namespace Map {
                                                   .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
                                                                              [_direction]
                                             + _tile;
-                                        if (!(DAT_TileMapState::instance.LogicLayer[_directionStep] & 0x10000100U)
-                                            && (_neighbourTotalHeight
+                                        if ((DAT_TileMapState::instance.LogicLayer[_directionStep] & 0x10000100U)
+                                            || (_neighbourTotalHeight
                                                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                     DAT_TileMapState::ptr)(_directionStep),
-                                                (int)_totalHeight <= (int)(_neighbourTotalHeight + 0x10)
-                                                    && ((int)(_neighbourTotalHeight - 0x10) <= (int)_totalHeight))) {
-                                            DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
-                                                .wideValuesArray[DAT_TroopValueState::instance.attackInfo
-                                                        .playerInfo[playerID - 1]
-                                                        .wide2]
-                                                .tile = _tile;
-                                            _directionStep = DAT_TileMapState::instance.DAT_SomeY;
-                                            DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
-                                                .wideValuesArray[DAT_TroopValueState::instance.attackInfo
-                                                        .playerInfo[playerID - 1]
-                                                        .wide2]
-                                                .tile2
-                                                = DAT_TileMapState::instance
-                                                      .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
-                                                                                 [_direction]
-                                                + _tile;
-                                            DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide2
-                                                = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
-                                                      .wide2
-                                                + 1;
-                                            DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide1
-                                                = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
-                                                      .wide1
-                                                + 1;
-                                            DAT_TileMapState::instance.DAT_SomeX = _tile
-                                                - DAT_ViewportRenderState::instance.translationMatrix[_directionStep]
-                                                      .addXgetTile;
-                                            MACRO_CALL_MEMBER(
-                                                Map::Navigation::PathFindingState_Func::updateAIZoneWithFloodFill0x20,
-                                                DAT_PathFindingState::ptr)(4,
-                                                (uint)(DAT_TileMapState::instance.DAT_SomeX), (uint)(_directionStep));
+                                                (int)_totalHeight > (int)(_neighbourTotalHeight + 0x10)
+                                                    || ((int)_totalHeight < (int)(_neighbourTotalHeight - 0x10)))) {
                                             continue;
                                         }
+                                        DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
+                                            .wideValuesArray[DAT_TroopValueState::instance.attackInfo
+                                                    .playerInfo[playerID - 1]
+                                                    .wide2]
+                                            .tile = _tile;
+                                        _directionStep = DAT_TileMapState::instance.DAT_SomeY;
+                                        DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
+                                            .wideValuesArray[DAT_TroopValueState::instance.attackInfo
+                                                    .playerInfo[playerID - 1]
+                                                    .wide2]
+                                            .tile2
+                                            = DAT_TileMapState::instance
+                                                  .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
+                                                                             [_direction]
+                                            + _tile;
+                                        DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide2
+                                            = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide2
+                                            + 1;
+                                        DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide1
+                                            = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide1
+                                            + 1;
+                                        DAT_TileMapState::instance.DAT_SomeX = _tile
+                                            - DAT_ViewportRenderState::instance.translationMatrix[_directionStep]
+                                                  .addXgetTile;
+                                        MACRO_CALL_MEMBER(
+                                            Map::Navigation::PathFindingState_Func::updateAIZoneWithFloodFill0x20,
+                                            DAT_PathFindingState::ptr)(
+                                            4, (uint)(DAT_TileMapState::instance.DAT_SomeX), (uint)(_directionStep));
+                                        goto nextTile;
                                     }
                                 }
                             }
@@ -436,7 +433,7 @@ namespace Map {
                                     (dword)((int)(DAT_TroopValueState::instance.attackInfo.startCon)),
                                     (dword)((int)(DAT_TileMapState::instance.specialAreasArray[_directionStep])), 0);
                                 if (_candidateTile) {
-                                    if (999 < DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].hack2
+                                    if (1000 <= DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].hack2
                                         || (_teamsDifferent = MACRO_CALL_MEMBER(
                                                 Map::Units::TroopValueState_Func::getTileInTargetedBuildingTiles, this)(
                                                 _tile),
@@ -452,9 +449,8 @@ namespace Map {
                                         && (_neighbourTotalHeight
                                             = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                 DAT_TileMapState::ptr)(_candidateTile),
-                                            _candidateTile = DAT_TileMapState::instance.DAT_SomeY,
                                             (int)_totalHeight <= (int)(_neighbourTotalHeight + 0x10)
-                                                && ((int)(_neighbourTotalHeight - 0x10) <= (int)_totalHeight))) {
+                                                && ((int)_totalHeight >= (int)(_neighbourTotalHeight - 0x10)))) {
                                         DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                             .hackValuesArray[DAT_TroopValueState::instance.attackInfo
                                                     .playerInfo[playerID - 1]
@@ -464,8 +460,10 @@ namespace Map {
                                             .hackValuesArray[DAT_TroopValueState::instance.attackInfo
                                                     .playerInfo[playerID - 1]
                                                     .hack2]
-                                            .tile2 = DAT_TileMapState::instance
-                                                         .directionTranslationMatrix[_candidateTile][_directionStep]
+                                            .tile2
+                                            = DAT_TileMapState::instance
+                                                  .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
+                                                                             [_directionStep]
                                             + _tile;
                                         _directionStep
                                             = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].hack2;
@@ -513,7 +511,7 @@ namespace Map {
                                         (dword)((int)(DAT_TileMapState::instance.specialAreasArray[_directionStep])),
                                         0);
                                     if (_candidateTile) {
-                                        if (999 < DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
+                                        if (1000 <= DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                     .scale2
                                             || (_teamsDifferent = MACRO_CALL_MEMBER(
                                                     Map::Units::TroopValueState_Func::getTileInTargetedBuildingTiles,
@@ -531,7 +529,7 @@ namespace Map {
                                                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                     DAT_TileMapState::ptr)(_candidateTile),
                                                 (int)_totalHeight <= (int)(_neighbourTotalHeight + 0x10)
-                                                    && ((int)(_neighbourTotalHeight - 0x10) <= (int)_totalHeight))) {
+                                                    && ((int)_totalHeight >= (int)(_neighbourTotalHeight - 0x10)))) {
                                             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                 .scaleValuesArray[DAT_TroopValueState::instance.attackInfo
                                                         .playerInfo[playerID - 1]
@@ -614,7 +612,7 @@ namespace Map {
                                             || (_neighbourTotalHeight
                                                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                     DAT_TileMapState::ptr)(_candidateTile),
-                                                (int)(_neighbourTotalHeight + 0x10) < (int)_totalHeight
+                                                (int)_totalHeight > (int)(_neighbourTotalHeight + 0x10)
                                                     || ((int)_totalHeight < (int)(_neighbourTotalHeight - 0x10)))) {
                                             continue;
                                         }
@@ -671,7 +669,8 @@ namespace Map {
                                     do {
                                         if (DAT_TileMapState::instance.specialAreasArray[_directionStep]
                                             == DAT_TroopValueState::instance.attackInfo.startCon) {
-                                            if (999 < DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
+                                            if (1000
+                                                    <= DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                         .town2
                                                 || (_teamsDifferent
                                                     = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::
@@ -686,9 +685,8 @@ namespace Map {
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
                                                                                [_directionStep]
                                                 + _tile);
-                                            _candidateTile = DAT_TileMapState::instance.DAT_SomeY;
                                             if ((int)_totalHeight <= (int)(_heightTown + 0x10)
-                                                && (int)(_heightTown - 0x10) <= (int)_totalHeight) {
+                                                && (int)_totalHeight >= (int)(_heightTown - 0x10)) {
                                                 DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                     .townValuesArray[DAT_TroopValueState::instance.attackInfo
                                                             .playerInfo[playerID - 1]
@@ -698,9 +696,8 @@ namespace Map {
                                                     .townValuesArray[DAT_TroopValueState::instance.attackInfo
                                                             .playerInfo[playerID - 1]
                                                             .town2]
-                                                    .tile2
-                                                    = DAT_TileMapState::instance
-                                                          .directionTranslationMatrix[_candidateTile][_directionStep]
+                                                    .tile2 = DAT_TileMapState::instance.directionTranslationMatrix
+                                                                 [DAT_TileMapState::instance.DAT_SomeY][_directionStep]
                                                     + _tile;
                                                 DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].town2
                                                     = DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
@@ -714,7 +711,7 @@ namespace Map {
                                 }
                             } else {
                                 if ((_logic & 0x10000000)) {
-                                    _area = DAT_TileMapState::instance.PathConnectionLayer[_tile];
+                                    _area = (short)DAT_TileMapState::instance.PathConnectionLayer[_tile];
                                     if (0 < DAT_TileMapState::instance
                                             .SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]) {
                                         int _buildingID_3 = (int)DAT_TileMapState::instance.BuildingLayer[_tile];
@@ -725,31 +722,12 @@ namespace Map {
                                             && (_teamsDifferent = MACRO_CALL_MEMBER(
                                                     Map::Units::TroopValueState_Func::attackInfoHasArch2Building, this)(
                                                     _buildingID_3),
-                                                _pPathConnectionBase
-                                                = (undefined*)DAT_TileMapState::instance.ptr_SpecialAreasArray,
-                                                _pSpecialAreasBase
-                                                = (undefined*)DAT_TileMapState::instance.ptr_AIZoneLayer,
                                                 !_teamsDifferent)) {
                                             DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                             DAT_TileMapState::instance.DAT_SomeY
                                                 = (int)DAT_ViewportRenderState::instance
                                                       .tileTranslationMatrix_YComponent[_tile];
-                                            _pValueCount = (int*)((char*)DAT_TileMapState::instance
-                                                                      .ptr_MovementDirectionTranslationMatrix
-                                                + DAT_TileMapState::instance.DAT_SomeY * 0x10);
-                                            _pathConnectionValue
-                                                = *(undefined2*)(((char*)DAT_TileMapState::instance.ptr_AIZoneLayer)
-                                                    + _tile - 1);
-                                            *(undefined2*)(((char*)DAT_TileMapState::instance.ptr_SpecialAreasArray)
-                                                + 2)
-                                                = *(undefined2*)(((char*)DAT_TileMapState::instance.ptr_AIZoneLayer)
-                                                    + _tile + 1);
-                                            *(undefined2*)(_pPathConnectionBase + 6) = _pathConnectionValue;
-                                            _pathConnectionValue
-                                                = *(undefined2*)(_pSpecialAreasBase + _pValueCount[4] + _tile);
-                                            *(undefined2*)_pPathConnectionBase
-                                                = *(undefined2*)(_pSpecialAreasBase + *_pValueCount + _tile);
-                                            *(undefined2*)(_pPathConnectionBase + 4) = _pathConnectionValue;
+                                            MACRO_ASM_FILL_CARDINAL_AI_ZONES();
                                             _specialArea = 0;
                                             short* _pSpecialArea = DAT_TileMapState::instance.specialAreasArray;
                                             do {
@@ -775,7 +753,7 @@ namespace Map {
                                                                 DAT_PathFindingState::ptr)(playerID,
                                                                 (dword)((int)(DAT_TroopValueState::instance.attackInfo
                                                                         .startCon)),
-                                                                (dword)((int)((short)_area)), 0),
+                                                                (dword)_area, 0),
                                                             _directionStep != 0)) {
                                                         DAT_TroopValueState::instance.attackInfo
                                                             .high2ValuesArray[DAT_TroopValueState::instance.attackInfo
@@ -802,7 +780,7 @@ namespace Map {
                                                                 DAT_PathFindingState::ptr)(playerID,
                                                                 (dword)((int)(DAT_TroopValueState::instance.attackInfo
                                                                         .startCon)),
-                                                                (dword)((int)((short)_area)), 0),
+                                                                (dword)_area, 0),
                                                             _directionStep != 0)) {
                                                         DAT_TroopValueState::instance.attackInfo
                                                             .arch2ValuesArray[DAT_TroopValueState::instance.attackInfo
@@ -828,11 +806,8 @@ namespace Map {
                         }
                     }
                 }
-                _tile++;
-                if (0x13a0f < _tile) {
-                    return;
-                }
-            } while (true);
+            nextTile:;
+            }
         }
 
     }

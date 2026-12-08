@@ -40,6 +40,7 @@ namespace Map {
             = ASM_TileMapState + offsetof(TileMapState, ptr_MovementDirectionTranslationMatrix),
             ASM_TileMapState_ptr_PathConnectionLayer
             = ASM_TileMapState + offsetof(TileMapState, ptr_PathConnectionLayer),
+            ASM_TileMapState_ptr_AIZoneLayer = ASM_TileMapState + offsetof(TileMapState, ptr_AIZoneLayer),
             ASM_TileMapState_ptr_SpecialAreasArray
             = ASM_TileMapState + offsetof(TileMapState, ptr_SpecialAreasArray),
         };
@@ -136,3 +137,23 @@ namespace Map {
     __asm mov ax, word ptr [esi - 2]                                                                                   \
     __asm mov word ptr [edx + 6], bx                                                                                   \
     __asm mov word ptr [edx + 0xA], ax
+
+/**
+  Fill the first four slots of `specialAreasArray` with the AI zone values of
+  the four cardinal neighbours of `DAT_SomeTile`.
+
+  Same reload pattern as MACRO_ASM_LOAD_CARDINAL_BASES, but the AI zone layer
+  holds one byte per tile, so the tile index is not doubled, the direction row
+  is 16 bytes wide and each slot receives the two bytes starting at the
+  neighbour.
+
+  C++ equivalent:
+
+      pSpecialAreas[1] = *(ushort*)(pAIZone + 1);
+      pSpecialAreas[3] = *(ushort*)(pAIZone - 1);
+      pSpecialAreas[0] = *(ushort*)(pAIZone + pDirection[0]);
+      pSpecialAreas[2] = *(ushort*)(pAIZone + pDirection[4]);
+
+  Clobbers eax, ebx, ecx, edx, esi, edi.
+ */
+#define MACRO_ASM_FILL_CARDINAL_AI_ZONES()                                                                                 __asm mov edi, dword ptr ds:[ASM_TileMapState_ptr_MovementDirectionTranslationMatrix]                                  __asm mov esi, dword ptr ds:[ASM_TileMapState_ptr_AIZoneLayer]                                                         __asm mov edx, dword ptr ds:[ASM_TileMapState_ptr_SpecialAreasArray]                                                   __asm mov eax, dword ptr ds:[ASM_TileMapState_DAT_SomeTile]                                                            __asm add esi, eax                                                                                                     __asm push esi                                                                                                         __asm mov eax, dword ptr ds:[ASM_TileMapState_DAT_SomeY]                                                               __asm shl eax, 4                                                                                                       __asm add edi, eax                                                                                                     __asm mov bx, word ptr [esi + 1]                                                                                       __asm mov ax, word ptr [esi - 1]                                                                                       __asm mov word ptr [edx + 2], bx                                                                                       __asm mov word ptr [edx + 6], ax                                                                                       __asm mov ecx, dword ptr [edi]                                                                                         __asm add esi, ecx                                                                                                     __asm mov bx, word ptr [esi]                                                                                           __asm mov ecx, dword ptr [edi + 0x10]                                                                                  __asm pop esi                                                                                                          __asm add esi, ecx                                                                                                     __asm mov ax, word ptr [esi]                                                                                           __asm mov word ptr [edx], bx                                                                                           __asm mov word ptr [edx + 4], ax
