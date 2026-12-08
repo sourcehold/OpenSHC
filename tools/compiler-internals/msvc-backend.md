@@ -2028,6 +2028,32 @@ So the pairwise family rejected everything and the common-tail family did the wo
 polarity flip in this function is a merge artefact, as suspected from reading the streams, and
 the instrument now says so directly instead of by inference.
 
+### What `FgDoCommonTailMerge` compares (Ghidra reading, tentative)
+
+Read from the decompilation of `0x10b307e0` while chasing `setDestinationForUnit`
+(Map::Units::UnitsState), where the original has one `despawnUnreachableUnit` block that seven
+failure paths reach and we keep three copies:
+
+* It walks both predecessors **backwards** (`+0x10` is the previous tuple) and compares with
+  `FgMdInstrsMatch`, skipping label/pseudo tuples (kind `0x1b`, opcode `0x300`). The walk stops
+  at the first mismatch, and also - once at least one tuple has matched - at a kind `0x10`
+  tuple, a kind `0x14` tuple, or a kind `0x12` tuple with `+0x30 == 0` whose opcode is outside
+  `0x316..0x476` (bar `0x381`, `0x399`, `0x408`, `0x409`). Those look like block-boundary and
+  call tuples, so the common tail cannot be extended upwards past them.
+* The matched length is then sized with `decode` (bytes), capped at `_Speed ? 20 : 2`, plus the
+  larger of the two blocks' `+0x1c` words (tail length already merged into them). A total of
+  `<= 20` (for speed) declines the merge unless an earlier cut point was recorded.
+
+In `setDestinationForUnit`, `tuple_dump.py --at final` shows our seven copies tuple-identical
+from `mov ecx, this` to the end, and they differ only in the register that loads `unitID` for
+the `push`. After the merge three copies survive, one per push register (`ecx`, `edx`, `eax`).
+So the pass merged whole identical blocks and did not cut between the `push` and the call.
+The original cuts exactly there (`0x53d63a`, after `push ecx`), and two of its predecessors
+reach that point with the `push` hoisted into them by the head merge. A `goto`-shared block in
+the source is not the answer either: it lowers the zero constant's key from 128 to about 56
+(weight 34 -> 16), the constant loses `ebx`, and the function drops from 0.77 to 0.37 in
+quick_gl. Unresolved.
+
 ## Triage of every sub-100 function in AICState + FontSizeClass, and what it turned up
 
 The point of decoding the allocator was never to fix functions one at a time; it was to know
@@ -2732,6 +2758,42 @@ branch tuple) at `FgTryCommonTailMerge` entry for A, and look at what `FgWeightF
 (`FgTryEpilogMerge+0x55`) writes into the two copies' +0x1c words; then look for the source
 property that reorders them (candidates: the order the front end emits the `||` block versus
 the inline block, i.e. whether the `||` statement comes first or second in the pair).
+
+### The early-exit epilogue wall, third session: an else-if chain with empty arms gets past it
+
+Source shape, not predecessor order, turned out to be reachable. `findClosestEnemyByAreaAndRange`
+and `findClosestAnimalStoreResult` (Map::Units::UnitsState) have the textbook guard pair
+`if (x > 399 || y > 399) return 0; if (map[y * 400 + x] == 0) return 0;`. `blocks_probe.py` showed
+the documented layout at GlobalRegAlloc entry: the map test's `return 0` inline (BLK 4) and the
+`||` return as a labelled block after the body (BLK 21), with the end copy surviving the fold.
+Every guard spelling tried (`||` merged into one statement, `goto`, nested `if`s, negated
+conditions, `return _bestUnitID`) produced exactly that layout. What did not was moving the
+body into the last arm of an else-if chain whose guard arms are empty:
+
+```cpp
+if (x > 399) {
+} else if (y > 399) {
+} else if (map[y * 400 + x] == 0) {
+} else {
+    /* body */
+    return _bestUnitID;
+}
+return 0;
+```
+
+This gives the original's single inline `xor eax, eax` epilogue that both `ja`s and the map test
+reach: 85.9 -> 98.8 and 72.1 -> 82.0 in reccmp. `x > 399 || y > 399` as the first arm does not
+work (the `||` block goes to the end again); each test has to be its own arm.
+
+The same shape fixes the related case where the original places a value-returning fall-out block
+*last*: `if (A || B || C) { ... } return -1;` laid out with `return -1` in front of the body is
+`if (A) {} else if (B) {} else if (C) {} else { return -1; }` followed by the body
+(`handleUnitMovementWhenTargetingBuildings` 86.2 -> 100, `stopUnitIfNextToTarget` +1). Two
+arms ending in the same `return 0` may also need that return written out in *both* arms: the
+merge then keeps the copy the original keeps, rather than every path jumping back to the first
+`return 0` epilogue of the function. Check jump *direction* with `quick_diff.py -d` /
+`quick_gl.py -d`, which write `Lf`/`Lb` instead of `L`: a layout that differs only there scores
+1.000 without the flag and ~97% in reccmp.
 
 ### Applying the workflow to a 1300-instruction function: `processHelpRichTextTokens` (70.2%, not solved)
 

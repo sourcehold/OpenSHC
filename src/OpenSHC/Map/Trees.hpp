@@ -12,19 +12,19 @@ namespace OpenSHC {
 namespace Map {
     namespace Trees {
 
-        void __cdecl UpdateTree1();
+        void __cdecl UpdateFruitTree();
 
-        void __cdecl UpdateTree5();
+        void __cdecl UpdatePalmShrub();
 
         void __cdecl UpdateAppleTree();
 
-        void __cdecl UpdateTree16();
+        void __cdecl UpdatePipeCactus();
 
-        void __cdecl UpdateTree17();
+        void __cdecl UpdateSucculent();
 
-        void __cdecl UpdateTree18();
+        void __cdecl UpdateCycad();
 
-        void __cdecl UpdateTree19();
+        void __cdecl UpdatePricklyPear();
 
     } // namespace Trees
 } // namespace Map
