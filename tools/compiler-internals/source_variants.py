@@ -128,19 +128,48 @@ def stores_memory(s):
     return bool(re.search(r'[.\[\]>*]', lhs))
 
 
+INCDEC = re.compile(r'(?:\+\+|--)\s*(\w+)|(\w+)\s*(?:\+\+|--)')
+
+
+def stored_member(s):
+    """The member or array name a memory store writes, or None when it writes through a pointer."""
+    lhs = s[:ASSIGN.search(s).start()]
+    if lhs.strip().startswith('*') or '->' in lhs.replace('this->', ''):
+        return None
+    m = re.search(r'(\w+)\s*(?:\[[^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*\]\s*)*$', lhs.strip())
+    return m.group(1) if m else None
+
+
+def may_alias(store, other):
+    """A store to one member can only change a read of that same member name; a store through a
+    pointer is assumed to change any memory read."""
+    member = stored_member(store)
+    if member is None:
+        return bool(re.search(r'[.\[]|->|\*', other))
+    return bool(re.search(r'\b%s\b' % re.escape(member), other))
+
+
 def independent(a, b):
     if CALL.search(a) and CALL.search(b):
         return False
     if (CALL.search(a) and stores_memory(b)) or (CALL.search(b) and stores_memory(a)):
         return False
-    if stores_memory(a) and stores_memory(b):
+    if CALL.search(a) and re.search(r'[.\[]', b) or CALL.search(b) and re.search(r'[.\[]', a):
         return False
-    if (stores_memory(a) or CALL.search(a)) and re.search(r'[.\[]', b):
+    if stores_memory(a) and may_alias(a, b) or stores_memory(b) and may_alias(b, a):
         return False
-    if (stores_memory(b) or CALL.search(b)) and re.search(r'[.\[]', a):
-        return False
-    wa, wb = written(a), written(b)
+    wa, wb = written_locals(a), written_locals(b)
     return not (wa & (names(b) | wb)) and not (wb & names(a))
+
+
+def written_locals(s):
+    """written(s) without the names on the path of a memory store, which may_alias covers;
+    a local stepped with ++/-- inside the statement still counts."""
+    w = written(s)
+    if stores_memory(s):
+        stepped = {x for pair in INCDEC.findall(s) for x in pair if x}
+        w -= names(s[:ASSIGN.search(s).start()]) - stepped
+    return w
 
 
 def _swap(text, sts):
