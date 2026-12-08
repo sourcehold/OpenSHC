@@ -65,7 +65,15 @@ namespace Map {
                             _flatTileCount += 1;
                             break;
                         }
-                        if ((_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
+                        if (_logic & 0x20000000) {
+                            _flatTileCount += 1;
+                            break;
+                        }
+                        if (_logic & 0x80000000) {
+                            _flatTileCount += 1;
+                            break;
+                        }
+                        if (_logic & 0x400) {
                             _flatTileCount += 1;
                             break;
                         }
@@ -80,7 +88,15 @@ namespace Map {
                             _flatTileCount += 2;
                             break;
                         }
-                        if ((_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
+                        if (_logic & 0x20000000) {
+                            _flatTileCount += 2;
+                            break;
+                        }
+                        if (_logic & 0x80000000) {
+                            _flatTileCount += 2;
+                            break;
+                        }
+                        if (_logic & 0x400) {
                             _flatTileCount += 2;
                             break;
                         }
@@ -95,7 +111,15 @@ namespace Map {
                             _flatTileCount += 3;
                             break;
                         }
-                        if ((_logic & 0x20000000) || (int)_logic < 0 || (_logic & 0x400)) {
+                        if (_logic & 0x20000000) {
+                            _flatTileCount += 3;
+                            break;
+                        }
+                        if (_logic & 0x80000000) {
+                            _flatTileCount += 3;
+                            break;
+                        }
+                        if (_logic & 0x400) {
                             _flatTileCount += 3;
                             break;
                         }
