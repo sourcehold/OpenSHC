@@ -52,19 +52,19 @@ namespace Map {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState
                 = OpenSHC::Map::Units::ULS_REMOVE;
         } else {
-            switch (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic) {
-            case OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk:
-            case OpenSHC::Map::Units::States::US_AIM_WEAPONUnk:
-            case OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk:
-            case OpenSHC::Map::Units::States::US_DISAPPEAR:
+            UnitStateShort const workerState
+                = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic;
+            if (workerState == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk
+                || workerState == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk
+                || workerState == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk
+                || workerState == OpenSHC::Map::Units::States::US_DISAPPEAR) {
                 if (DAT_BuildingsState::instance.buildings[building]
                         .workerID[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workerIndex]
                     == DAT_CurrentUnitSlotID::instance) {
                     DAT_BuildingsState::instance.buildings[building]
                         .workerID[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workerIndex] = 0;
                 }
-                break;
-            default:
+            } else {
                 DAT_BuildingsState::instance.buildings[building].numberOfAnimals += 1;
             }
         }
