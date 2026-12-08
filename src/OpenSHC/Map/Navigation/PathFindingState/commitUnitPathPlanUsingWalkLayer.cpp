@@ -45,9 +45,9 @@ namespace Map {
             int const walk = DAT_TileMapState::instance.WalkLayer[tile];
             int rng = SEC_RNG::instance.currentNumber2;
             this->searchQueue.pathPlanIndex = 0;
+            int phase = 0;
             int current = 1;
             int lastDirection = 10;
-            int phase = 0;
             while (phase == 0 || current > 1) {
                 int bestDirection = 8;
                 int const threshold = current;
