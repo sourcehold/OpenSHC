@@ -236,7 +236,8 @@ namespace Map {
                 return;
             }
             // look for four engineers of the same player next to the tower
-            int crewCount[9] = { 0 };
+            int crewCount[9];
+            memset(crewCount, 0, sizeof(crewCount));
             int crew[9][4];
             int i;
             for (i = 1; i < (int)DAT_UnitsState::instance.maxUnitCount; ++i) {
@@ -274,12 +275,15 @@ namespace Map {
             int crewOwner = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner;
             if (crewCount[crewOwner] != 4) {
                 // the tower is captured by the engineers of another player
-                for (crewOwner = 1; crewOwner < 9; ++crewOwner) {
-                    if (crewCount[crewOwner] == 4) {
+                BOOLEnum found = FALSE;
+                int newOwner;
+                for (newOwner = 1; newOwner < 9; ++newOwner) {
+                    if (crewCount[newOwner] == 4) {
+                        found = TRUE;
                         break;
                     }
                 }
-                if (crewOwner >= 9) {
+                if (!found) {
                     return;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::deselectUnit, DAT_UnitsState::ptr)(
@@ -287,19 +291,20 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::clearOrDeselectUnitFromSelection,
                     DAT_UnitsState::ptr)(DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner,
                     DAT_CurrentUnitSlotID::instance, 0);
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner = (short)crewOwner;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner = (short)newOwner;
                 if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].calculatedOwnerPlayerIndex != 0) {
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].calculatedOwnerPlayerIndex
-                        = crewOwner;
+                        = newOwner;
                 }
                 if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].displayColorPlayerID != 0) {
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].displayColorPlayerID
-                        = (short)crewOwner;
+                        = (short)newOwner;
                 }
                 int tribe = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(
                     DAT_UnitsState::instance.units[i].owner, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
                     tribe, DAT_CurrentUnitSlotID::instance);
+                crewOwner = newOwner;
             }
             for (i = 0; i < 4; ++i) {
                 int engineer = crew[crewOwner][i];
@@ -375,26 +380,25 @@ namespace Map {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSheetFrameOffset = 9;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed = 1;
             }
-            int current = DAT_CurrentUnitSlotID::instance;
             if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::hasUnitReachedDestination, DAT_UnitsState::ptr)(
-                    current)
+                    DAT_CurrentUnitSlotID::instance)
                 != FALSE) {
                 if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetingType
                     == OpenSHC::Map::Units::UIT_ATTACK_WALL) {
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::isAtSecondaryDestination,
-                            DAT_UnitsState::ptr)(current)
+                            DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance)
                         != FALSE) {
-                        if (MACRO_CALL_MEMBER(
-                                OpenSHC::Map::Units::UnitsState_Func::findFreeTileNearby, DAT_UnitsState::ptr)(
-                                current, DAT_UnitsState::instance.units[current].targetedBuildingTile)
-                            == DAT_UnitsState::instance.units[current].digTileTarget) {
+                        if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::findFreeTileNearby,
+                                DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance,
+                                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile)
+                            == DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].digTileTarget) {
                             // arrived at the wall
-                            DAT_UnitsState::instance.units[current].state.generic
+                            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                                 = OpenSHC::Map::Units::States::US_STAND_UPUnk;
                             return;
                         }
                     } else if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit,
-                                   DAT_UnitsState::ptr)(current,
+                                   DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance,
                                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].destinationX_2Unk,
                                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].destinationY_2Unk, 0)
                         != FALSE) {
@@ -460,7 +464,7 @@ namespace Map {
                            & 7)
                         == 0
                     && MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::findFreeTileNearby, DAT_UnitsState::ptr)(
-                           current,
+                           DAT_CurrentUnitSlotID::instance,
                            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile)
                         != DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].digTileTarget) {
                     MACRO_CALL_MEMBER(
@@ -589,36 +593,35 @@ namespace Map {
                     int x;
                     int y;
                     while (tile == 0) {
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Navigation::PathFindingState_Func::findWalkableTileThatDoesNotContainUnit,
-                            DAT_PathFindingState::ptr)(DAT_CurrentUnitSlotID::instance,
-                            DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][0]
-                                + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x,
-                            DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][1]
-                                + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y,
-                            1);
+                        int tryX = DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][0]
+                            + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x;
+                        int tryY = DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][1]
+                            + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y;
                         offsetIndex = (offsetIndex + 1) % 16;
-                        tile = DAT_PathFindingState::instance.ALG_ResultTile;
-                        y = DAT_PathFindingState::instance.ALG_ResultY;
-                        x = DAT_PathFindingState::instance.ALG_ResultX;
-                        if (tile != 0) {
-                            break;
-                        }
                         MACRO_CALL_MEMBER(
                             OpenSHC::Map::Navigation::PathFindingState_Func::findWalkableTileThatDoesNotContainUnit,
-                            DAT_PathFindingState::ptr)(DAT_CurrentUnitSlotID::instance,
-                            DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY, 0);
-                        x = DAT_PathFindingState::instance.ALG_ResultX;
-                        y = DAT_PathFindingState::instance.ALG_ResultY;
+                            DAT_PathFindingState::ptr)(DAT_CurrentUnitSlotID::instance, tryX, tryY, 1);
                         tile = DAT_PathFindingState::instance.ALG_ResultTile;
-                        if (tile != 0) {
-                            break;
-                        }
-                        attempts += 1;
-                        if (attempts == 16) {
-                            tile = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].tile;
-                            y = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y;
-                            x = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x;
+                        y = DAT_PathFindingState::instance.ALG_ResultY;
+                        x = DAT_PathFindingState::instance.ALG_ResultX;
+                        if (tile == 0) {
+                            MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Navigation::PathFindingState_Func::findWalkableTileThatDoesNotContainUnit,
+                                DAT_PathFindingState::ptr)(DAT_CurrentUnitSlotID::instance,
+                                DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY,
+                                0);
+                            x = DAT_PathFindingState::instance.ALG_ResultX;
+                            y = DAT_PathFindingState::instance.ALG_ResultY;
+                            tile = DAT_PathFindingState::instance.ALG_ResultTile;
+                            if (tile != 0) {
+                                break;
+                            }
+                            attempts += 1;
+                            if (attempts == 16) {
+                                tile = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].tile;
+                                y = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y;
+                                x = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x;
+                            }
                         }
                     }
                     DAT_UnitsState::instance.units[engineer].terrainOrClimbHeight
@@ -730,16 +733,13 @@ namespace Map {
                 for (int i = 0; i < DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
                     ++i) {
-                    if (DAT_UnitsState::instance
-                            .units[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
-                                    .manningEngineerRef[i]]
-                            .uid
+                    int engineer
+                        = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].manningEngineerRef[i];
+                    if (DAT_UnitsState::instance.units[engineer].uid
                         != DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].manningEngineerUIDRef[i]) {
                         continue;
                     }
-                    DAT_UnitsState::instance
-                        .units[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].manningEngineerRef[i]]
-                        .logicalState = OpenSHC::Map::Units::ULS_REMOVE;
+                    DAT_UnitsState::instance.units[engineer].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
                     if (owner == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
                         DAT_GameState::instance.mapAndTime
                             .hitsDealtToPlayerArray[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]

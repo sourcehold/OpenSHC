@@ -61237,7 +61237,7 @@ SHC_3BB0A8C1_0x00543B80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00543DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00544750 | 80.0% | register allocation differs: the original loads the slot ID into edx and keeps the owner in ebp; ours keeps the slot ID in ebp
+SHC_3BB0A8C1_0x00544750 | 84.2% | register allocation differs: the original keeps the owner in ebp and reloads the slot ID from memory; ours keeps the slot ID in ebp
 
 SHC_3BB0A8C1_0x005451A0 | 0.0% | Pending
 
