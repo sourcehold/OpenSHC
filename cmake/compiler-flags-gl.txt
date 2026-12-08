@@ -120,11 +120,6 @@ src/OpenSHC/Map/Buildings/UpdateKillingPit.cpp
 src/OpenSHC/Map/Buildings/UpdateMarketplace.cpp
 src/OpenSHC/Map/Buildings/UpdateOilSmelter.cpp
 src/OpenSHC/Map/Buildings/UpdateOxTether.cpp
-src/OpenSHC/Map/Buildings/UpdateTower1.cpp
-src/OpenSHC/Map/Buildings/UpdateTower2.cpp
-src/OpenSHC/Map/Buildings/UpdateTower3.cpp
-src/OpenSHC/Map/Buildings/UpdateTower4.cpp
-src/OpenSHC/Map/Buildings/UpdateTower5.cpp
 src/OpenSHC/UI/MenuItems/BuildingAndStatusMenu/MenuItemRenderFunction_BuildingAndStatusMenu_MercenaryPostPortraits.cpp
 src/OpenSHC/UI/MenuItems/BuildingAndStatusMenu/MenuItemActionHandler_BuildingAndStatusMenu_BarrackUnitPortraits.cpp
 src/OpenSHC/UI/Rendering/ButtonGmData/getPictureNumberInGm.cpp
