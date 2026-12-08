@@ -46973,7 +46973,7 @@ SHC_3BB0A8C1_0x005270F0 | 96.7% | Register allocation: the original makes the re
 
 SHC_3BB0A8C1_0x00527330 | 88.0% | written `<= 0` the unit-state chain matches instruction for instruction, but the changed branch weights rank _tribeUnitIndex (key 94) above _tribeID (92) and swap edi/ebx, so `< 1` stays (`cmp edx, 1; jl` for `test edx, edx; jle`); the time check's int copy is coloured eax where the original keeps the short in eax and the int in ecx
 
-SHC_3BB0A8C1_0x00527440 | 92.7% | the destination tracker passed to createTribeWithSpawnedUnit adds movzx (twice): its someIndex is an int in the original, declared short; prologue push order and the solitary flag cleared from esi where the original uses ebx
+SHC_3BB0A8C1_0x00527440 | 95.7% | structure matches; prologue push order and the solitary flag cleared from esi where the original uses ebx (zero-constant register split)
 
 SHC_3BB0A8C1_0x005275A0 | 0.0% | Pending
 
