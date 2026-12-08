@@ -37,8 +37,7 @@ namespace UI {
                 (DAT_WindowAndDirectDraw::instance.resolutionY
                     - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
                     / 2);
-            // Each arm sets the menu position itself, as in MenuView_BuildingAndStatusMenu_DoInitial: with one set of
-            // stores behind the test the menu's y store comes out in front of the comparison instead of behind it.
+            // each arm sets the menu position itself, as in the original (and MenuView_BuildingAndStatusMenu_DoInitial)
             if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
                 int const y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
                 int const x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 24;
