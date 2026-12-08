@@ -162,20 +162,17 @@ namespace UI {
                                 + DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][1] + top);
                     }
                 }
-                // Both reads are volatile so that MSVC reloads them here instead of reusing the loop
-                // condition's load of furthestSkirmishTrailMission; the original reloads them too.
-                if (*(int volatile*)&DAT_GameCore::instance.skirmishTrailProgress
-                        == *(int volatile*)&DAT_GameCore::instance.furthestSkirmishTrailMission
-                    || DAT_GameCore::instance.skirmishTrailProgress == 0x31) {
-                    int* const position
-                        = DAT_MissionDefinedData::instance
-                              .SkirmishTrailMissionPositions[DAT_GameCore::instance.skirmishTrailProgress];
+                int const progress = DAT_GameCore::instance.skirmishTrailProgress;
+                if (progress == DAT_GameCore::instance.furthestSkirmishTrailMission || progress == 0x31) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                        lordFrame + 0x5e, position[0] + 10 + left, position[1] - 0x1a + top, 0x10);
+                        lordFrame + 0x5e,
+                        DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][0] + 10 + left,
+                        DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][1] - 0x1a + top, 0x10);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
-                        position[0] + 10 + left, position[1] - 0x1a + top);
+                        DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][0] + 10 + left,
+                        DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][1] - 0x1a + top);
                 }
                 // animated marker on the furthest mission reached
                 int next = DAT_GameCore::instance.furthestSkirmishTrailMission;
@@ -310,17 +307,17 @@ namespace UI {
                                 + DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][3] + top);
                     }
                 }
-                if (DAT_GameCore::instance.warchestTrailProgress == DAT_GameCore::instance.furthestWarchestTrailMission
-                    || DAT_GameCore::instance.warchestTrailProgress == 0x1d) {
-                    int* const position
-                        = DAT_MissionDefinedData::instance
-                              .WarchestTrailMissionPositions[DAT_GameCore::instance.warchestTrailProgress];
+                int const progress = DAT_GameCore::instance.warchestTrailProgress;
+                if (progress == DAT_GameCore::instance.furthestWarchestTrailMission || progress == 0x1d) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                        lordFrame + 0x5e, position[0] + 10 + left, position[1] - 0x1a + top, 0x10);
+                        lordFrame + 0x5e,
+                        DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][0] + 10 + left,
+                        DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][1] - 0x1a + top, 0x10);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
-                        position[0] + 10 + left, position[1] - 0x1a + top);
+                        DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][0] + 10 + left,
+                        DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][1] - 0x1a + top);
                 }
                 // animated marker on the furthest mission reached
                 int next = DAT_GameCore::instance.furthestWarchestTrailMission;
@@ -455,17 +452,17 @@ namespace UI {
                                 + DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][3] + top);
                     }
                 }
-                if (DAT_GameCore::instance.extremeTrailProgress == DAT_GameCore::instance.furthestExtremeTrailMission
-                    || DAT_GameCore::instance.extremeTrailProgress == 0x13) {
-                    int* const position
-                        = DAT_MissionDefinedData::instance
-                              .ExtremeTrailMissionPositions[DAT_GameCore::instance.extremeTrailProgress];
+                int const progress = DAT_GameCore::instance.extremeTrailProgress;
+                if (progress == DAT_GameCore::instance.furthestExtremeTrailMission || progress == 0x13) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                        lordFrame + 0x5e, position[0] + 10 + left, position[1] - 0x1a + top, 0x10);
+                        lordFrame + 0x5e,
+                        DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][0] + 10 + left,
+                        DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][1] - 0x1a + top, 0x10);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
-                        position[0] + 10 + left, position[1] - 0x1a + top);
+                        DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][0] + 10 + left,
+                        DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][1] - 0x1a + top);
                 }
                 // animated marker on the furthest mission reached
                 int next = DAT_GameCore::instance.furthestExtremeTrailMission;
