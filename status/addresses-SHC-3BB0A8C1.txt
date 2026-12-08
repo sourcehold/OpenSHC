@@ -25865,7 +25865,7 @@ SHC_3BB0A8C1_0x004AE010 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AE070 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004AE0F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004AE0F0 | 38.5% | Register allocation and loop strength reduction in the three collection loops: ours keeps 0 in a register and the player count in memory, the original keeps the count in ebx and one pointer per field
 
 SHC_3BB0A8C1_0x004AE4F0 | 0.0% | Pending
 
