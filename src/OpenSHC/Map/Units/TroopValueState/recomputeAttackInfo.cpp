@@ -718,16 +718,16 @@ namespace Map {
                             } else {
                                 if ((_logic & 0x10000000)) {
                                     _area = (short)DAT_TileMapState::instance.PathConnectionLayer[_tile];
+                                    _buildingID = DAT_TileMapState::instance.BuildingLayer[_tile];
                                     if (0 < DAT_TileMapState::instance
                                             .SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]) {
-                                        int _buildingID_3 = (int)DAT_TileMapState::instance.BuildingLayer[_tile];
                                         _teamsDifferent = MACRO_CALL_MEMBER(
                                             Map::Units::TroopValueState_Func::attackInfoHasHigh2Building, this)(
-                                            _buildingID_3);
+                                            (short)_buildingID);
                                         if ((!_teamsDifferent)
                                             && (_teamsDifferent = MACRO_CALL_MEMBER(
                                                     Map::Units::TroopValueState_Func::attackInfoHasArch2Building, this)(
-                                                    _buildingID_3),
+                                                    (short)_buildingID),
                                                 !_teamsDifferent)) {
                                             DAT_TileMapState::instance.DAT_SomeTile = _tile;
                                             DAT_TileMapState::instance.DAT_SomeY
@@ -744,11 +744,11 @@ namespace Map {
                                             } while ((int)_pSpecialArea
                                                 < (int)&DAT_TileMapState::instance.specialAreasArray[8]);
                                             if (0 < _specialArea) {
-                                                DAT_BuildingsState::instance.buildings[_buildingID_3]
+                                                DAT_BuildingsState::instance.buildings[(short)_buildingID]
                                                     .unknownCounterTo10000_0x2b4 = (short)_specialArea;
                                                 _teamsDifferent = MACRO_CALL_MEMBER(
                                                     Map::Buildings::BuildingsState_Func::hasHumanPlayerUnitsOnBuilding,
-                                                    DAT_BuildingsState::ptr)(_buildingID_3);
+                                                    DAT_BuildingsState::ptr)((short)_buildingID);
                                                 if (_teamsDifferent) {
                                                     DAT_TroopValueState::instance.attackInfo.high1
                                                         = DAT_TroopValueState::instance.attackInfo.high1 + 1;
@@ -764,7 +764,7 @@ namespace Map {
                                                         DAT_TroopValueState::instance.attackInfo
                                                             .high2ValuesArray[DAT_TroopValueState::instance.attackInfo
                                                                     .high2]
-                                                            .buildingID = _buildingID_3;
+                                                            .buildingID = (short)_buildingID;
                                                         DAT_TroopValueState::instance.attackInfo
                                                             .high2ValuesArray[DAT_TroopValueState::instance.attackInfo
                                                                     .high2]
@@ -791,7 +791,7 @@ namespace Map {
                                                         DAT_TroopValueState::instance.attackInfo
                                                             .arch2ValuesArray[DAT_TroopValueState::instance.attackInfo
                                                                     .arch2]
-                                                            .buildingID = _buildingID_3;
+                                                            .buildingID = (short)_buildingID;
                                                         DAT_TroopValueState::instance.attackInfo
                                                             .arch2ValuesArray[DAT_TroopValueState::instance.attackInfo
                                                                     .arch2]
