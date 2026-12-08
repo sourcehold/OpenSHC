@@ -831,25 +831,22 @@ namespace UI {
                                     targetUnitID
                                         = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getFirstSelectedSiegeEngineID,
                                             DAT_UnitsState::ptr)();
-                                    if (!targetUnitID) {
-                                        targetUnitID = MACRO_CALL_MEMBER(
-                                            Map::Buildings::BuildingsState_Func::isBuildingPathBlockerOrDamageable,
-                                            DAT_BuildingsState::ptr)(
-                                            id, DAT_UnitsState::instance.units[combatUnitID].tile);
-                                        if (targetUnitID
-                                            || (check = MACRO_CALL_MEMBER(
-                                                    Map::Buildings::BuildingsState_Func::getBuildingHasHealthProperty,
-                                                    DAT_BuildingsState::ptr)(
-                                                    id, DAT_UnitsState::instance.units[combatUnitID].tile),
-                                                check
-                                                    && (attackRange
-                                                        = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::
-                                                                                selectionHasMixedAssaultAndInfantry,
-                                                            DAT_UnitsState::ptr)(),
-                                                        attackRange != 0)))
-                                            goto attackableBuilding;
-                                    } else {
-                                    attackableBuilding:
+                                    if (targetUnitID
+                                        || (targetUnitID = MACRO_CALL_MEMBER(
+                                                Map::Buildings::BuildingsState_Func::isBuildingPathBlockerOrDamageable,
+                                                DAT_BuildingsState::ptr)(
+                                                id, DAT_UnitsState::instance.units[combatUnitID].tile),
+                                            targetUnitID)
+                                        || (check = MACRO_CALL_MEMBER(
+                                                Map::Buildings::BuildingsState_Func::getBuildingHasHealthProperty,
+                                                DAT_BuildingsState::ptr)(
+                                                id, DAT_UnitsState::instance.units[combatUnitID].tile),
+                                            check
+                                                && (attackRange
+                                                    = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::
+                                                                            selectionHasMixedAssaultAndInfantry,
+                                                        DAT_UnitsState::ptr)(),
+                                                    attackRange != 0))) {
                                         if ((DAT_BuildingsState::instance.buildings[id].buildingType
                                                 != Map::Buildings::BT_KILLINGPIT)
                                             && (attackRange = MACRO_CALL_MEMBER(
