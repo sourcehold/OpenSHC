@@ -23181,7 +23181,7 @@ SHC_3BB0A8C1_0x0048C660 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0048C750 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0048C7B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0048C7B0 | 91.8% | Restructured, zero constant held in eax instead of ebp
 
 SHC_3BB0A8C1_0x0048CB00 | 100.0% | Reimplemented
 
