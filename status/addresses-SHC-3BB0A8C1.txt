@@ -22249,7 +22249,7 @@ SHC_3BB0A8C1_0x0047BF20 | 97.5% | Reimplemented, but structural issue due to wro
 
 SHC_3BB0A8C1_0x0047C400 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0047C5D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0047C5D0 | 100.0% | Reimplemented; the SDK's inline IsEqualGUID (memcmp) compiled out of line
 
 SHC_3BB0A8C1_0x0047C670 | 100.0% | Reimplemented
 
