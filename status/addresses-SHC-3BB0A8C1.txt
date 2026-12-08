@@ -36273,7 +36273,7 @@ SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DE300 | 76.1% | warchest and extreme loops keep the furthest-mission count in a register past the loop (original re-reads memory), render-data pointer based one element later, register allocation
+SHC_3BB0A8C1_0x004DE300 | 75.3% | warchest and extreme else arms: strength-reduced render-data pointer based on [i][3] where the original uses [i][2], and the original hoists the Pos[i][1] load above the -1200 test; month-name blocks: the original loads border width/height into esi/edi before the % 12 multiply (ours computes the month first, then eax/edx); register allocation
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
