@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 57.3% | DISBAND price now a local, so tribeID stays a register and the tribe base is cached as in the original (structural delta 219 -> 81); left: frame 0x24 vs 0x1c, SHOOT_TARGET tail merged into UNIT_ATTACK_UNIT, register allocation
+SHC_3BB0A8C1_0x00527C80 | 57.8% | tribe base cached as in the original (structural delta 219 -> 75); left: frame 0x24 vs 0x1c (the disband price does not share tribeID's home), SHOOT_TARGET tail merged into UNIT_ATTACK_UNIT, register allocation
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
