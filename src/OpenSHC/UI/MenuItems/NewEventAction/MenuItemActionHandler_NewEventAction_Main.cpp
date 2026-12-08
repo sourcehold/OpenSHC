@@ -17,11 +17,11 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B9C00
-        void NewEventAction::MenuItemActionHandler_NewEventAction_Main(int param_1, ...)
+        void NewEventAction::MenuItemActionHandler_NewEventAction_Main(int button, ...)
         {
-            int const pressed = param_1;
+            int const pressed = button;
             DAT_StopHandlingMenuItems::instance = 0;
-            switch (param_1) {
+            switch (button) {
             case 37:
                 MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
                     UI::Enums::MMT_NEW_EVENT, FALSE);
@@ -38,7 +38,7 @@ namespace UI {
             case 186:
             case 187:
                 // the second column continues the first one's event types
-                param_1 -= 21;
+                button -= 21;
             case 128:
             case 129:
             case 130:
@@ -71,8 +71,8 @@ namespace UI {
                 int* const eventType
                     = &DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
                            .data.scenario.scenarioEventType;
-                if (*eventType != param_1 - 128) {
-                    *eventType = param_1 - 128;
+                if (*eventType != button - 128) {
+                    *eventType = button - 128;
                     DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
                         .data.scenario.actionData = 0;
                     DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
