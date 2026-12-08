@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -19,33 +20,32 @@ namespace Map {
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0049FC00
-        dword PathFindingState::pathFindingRelated(int param_1, uint param_2, uint param_3, int param_4)
+        dword PathFindingState::pathFindingRelated(int maxDistance, uint x, uint y, int costMapIndex)
         {
             int _bestCost = 1000;
             dword _bestTile = 0;
             int _bestDistance = 10000;
-            if (param_2 > MC_MAP_XY_LIMIT_INCLUSIVE || param_3 > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return 1000;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[param_3 * MC_MAP_XY_LIMIT + param_2] == 0) {
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
                 return 1000;
             }
             this->calculations++;
             this->searchGeneration++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            this->searchQueue.yQueue[0] = (short)param_3;
-            this->searchQueue.xQueue[0] = (short)param_2;
-            this->searchQueue.tilesQueue[0]
-                = DAT_ViewportRenderState::instance.translationMatrix[param_3].addXgetTile + param_2;
-            int const _startCost
-                = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[param_4][this->searchQueue.tilesQueue[0]];
+            this->searchQueue.yQueue[0] = (short)y;
+            this->searchQueue.xQueue[0] = (short)x;
+            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            int const _startCost = DAT_TileMapState::instance
+                                       .SEC_PathfindingCostTileMap1105[costMapIndex][this->searchQueue.tilesQueue[0]];
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
                 = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
@@ -58,7 +58,7 @@ namespace Map {
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT
-                    || this->searchQueue.currentDistance > param_1) {
+                    || this->searchQueue.currentDistance > maxDistance) {
                     break;
                 }
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
@@ -72,7 +72,7 @@ namespace Map {
                         continue;
                     }
                     // costs below 4 count as 0; take a cheaper cost, or the same cost when it is nearer
-                    int _cost = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[param_4][_next];
+                    int _cost = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[costMapIndex][_next];
                     if (_cost <= 3) {
                         _cost = 0;
                     }
@@ -80,7 +80,7 @@ namespace Map {
                         _bestCost = _cost;
                         _bestDistance = MACRO_CALL_MEMBER(
                             OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                            DAT_DirectionAlgorithmState::ptr)(param_2, param_3,
+                            DAT_DirectionAlgorithmState::ptr)(x, y,
                             DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset
                                 + _x,
                             DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset
@@ -89,7 +89,7 @@ namespace Map {
                     } else if (_cost == _bestCost) {
                         int const _distance = MACRO_CALL_MEMBER(
                             OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                            DAT_DirectionAlgorithmState::ptr)(param_2, param_3,
+                            DAT_DirectionAlgorithmState::ptr)(x, y,
                             DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset
                                 + _x,
                             DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset
