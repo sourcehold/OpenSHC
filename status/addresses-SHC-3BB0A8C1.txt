@@ -24441,7 +24441,7 @@ SHC_3BB0A8C1_0x0049BCD0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049BD40 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049BE60 | 54.5% | Style pass, asm differs
+SHC_3BB0A8C1_0x0049BE60 | 43.8% | structure kind 0.924 (was 0.915), delta 7; register allocation: the original keeps _tile_2 in ebx and _y in memory, constant 0 in ebp through the loop
 
 SHC_3BB0A8C1_0x0049C020 | 100.0% | Reimplemented
 
