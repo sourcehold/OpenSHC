@@ -80,6 +80,25 @@ namespace UI {
                     DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE);
                 return;
             }
+            // Structurally closer (kind 0.954 -> 0.977, delta 12 -> 4) but only 84.6% instead of 89.0%: one
+            // renderText2 call per arm, as the original has two calls here sharing only the four constant pushes:
+            //
+            //   if (needed != 0) {
+            //       if (employees == 0) {
+            //           renderText2(TEXT_IN_GENERAL_BUILDINGS, 3, ButtonX + 0x96, ButtonY, TTA_LEFT, 0, 0x12, FALSE);
+            //           return;
+            //       }
+            //       renderText2(TEXT_IN_GENERAL_BUILDINGS, needed + 4, <the same six arguments>);
+            //       return;
+            //   }
+            //
+            // There `needed` gets a higher colouring key than `employees` (18 vs 16, the needed + 4 arm counts four
+            // values), is served first and takes eax, so employees/needed swap eax/edx against the original. With
+            // equal registers in both arms the ButtonX/ButtonY loads are head-merged as well, which is the remaining
+            // structural delta. A second reference to employees in its own block (e.g. a redundant
+            // `if (employees == 0) return;` after this block) raises its key to 20 and gives the original's
+            // registers and head merge exactly (kind 0.996, only that extra test left), so the original's employees
+            // has more weight somewhere than ours.
             short needed = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
                                .currentlyNeededEmployeeCount;
             if (needed != 0) {

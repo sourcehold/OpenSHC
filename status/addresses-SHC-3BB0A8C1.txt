@@ -16275,7 +16275,7 @@ SHC_3BB0A8C1_0x004476AC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004476AD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004476B0 | 89.0% | the original emits two renderText2 calls for the needed branch (3 / needed+4); splitting the call in source swaps the employees/needed registers (84.6); epilogue placed mid-function in the original
+SHC_3BB0A8C1_0x004476B0 | 89.0% | the needed branch has one renderText2 call per arm in the original; that form (comment in the source) is kind .977 but 84.6% because needed outranks employees for eax
 
 SHC_3BB0A8C1_0x004479F8 | 0.0% | Pending
 
