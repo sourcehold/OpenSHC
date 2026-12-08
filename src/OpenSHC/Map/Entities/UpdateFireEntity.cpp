@@ -1,7 +1,6 @@
-#include "../../Map.func.hpp"
+#include "../Entities.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/Map/Entities.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"

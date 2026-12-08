@@ -1,4 +1,3 @@
-#include "../../Map.func.hpp"
 #include "../MapPropertiesState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"

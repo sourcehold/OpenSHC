@@ -1,4 +1,3 @@
-#include "../../Map.func.hpp"
 #include "../WildlifeState.func.hpp"
 
 #include "OpenSHC/Game/GameMode.hpp"

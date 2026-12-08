@@ -1,6 +1,5 @@
-#include "../../Map.func.hpp"
+#include "../MapPropertiesState.func.hpp"
 
-#include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_MissionAestheticsDefinedData.hpp"

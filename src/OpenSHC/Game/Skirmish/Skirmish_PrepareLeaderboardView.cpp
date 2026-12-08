@@ -1,6 +1,5 @@
-#include "../../Game.func.hpp"
+#include "../Skirmish.func.hpp"
 
-#include "OpenSHC/Game/Skirmish.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 

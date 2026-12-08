@@ -1,4 +1,3 @@
-#include "../../Game.func.hpp"
 #include "../Skirmish.func.hpp"
 
 #include "OpenSHC/IO.func.hpp"
