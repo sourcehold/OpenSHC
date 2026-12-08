@@ -380,10 +380,7 @@ namespace Map {
                                 }
                                 this->entityArray[entityID].someCounter_OR_hitGround = 1;
                                 result = 0;
-                            } else if (building == 0) {
-                                this->entityArray[entityID].someCounter_OR_hitGround = 40;
-                                result = 0;
-                            } else {
+                            } else if (building != 0) {
                                 int const unitID = this->entityArray[entityID].unitID_OR_seaGullID;
                                 int const buildingType = DAT_BuildingsState::instance.buildings[building].buildingType;
                                 if ((buildingType < Map::Buildings::BT_TOWER1
@@ -421,6 +418,9 @@ namespace Map {
                                     this->entityArray[entityID].someCounter_OR_hitGround = 1;
                                     result = 0;
                                 }
+                            } else {
+                                this->entityArray[entityID].someCounter_OR_hitGround = 40;
+                                result = 0;
                             }
                         } else if ((this->entityArray[entityID].rotationFrameIndex >= 3
                                        || this->entityArray[entityID].startingAngle >= 0)

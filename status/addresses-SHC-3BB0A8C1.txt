@@ -2351,7 +2351,7 @@ SHC_3BB0A8C1_0x00407130 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00407190 | 87.5% | unit-loop entry jumps (the original enters two unit loops through a jmp to the test); register rotation in the gate-house loop
+SHC_3BB0A8C1_0x00407190 | 88.1% | brazier arm: the original stores HeightLayer and HeightLayer + 15 in two arms without tail-merging the plain one into the flag arm; register rotation in the debris and gate-house loops
 
 SHC_3BB0A8C1_0x00407570 | 0.0% | Pending
 
