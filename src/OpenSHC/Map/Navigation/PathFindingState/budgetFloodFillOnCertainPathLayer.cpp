@@ -44,24 +44,8 @@ namespace Map {
                 if (writeIndex >= 999) {
                     return;
                 }
-                // Structurally closer (structural_diff kind 0.984 / delta 0 against 0.935 / 0 here) but lower in
-                // raw match (quick_diff 0.761 against 0.913 here): read y before x below, and in the enqueue arm
-                // store queue.tiles first, then queue.xs, then queue.ys:
-                //
-                //   y = queue.ys[readIndex];
-                //   x = queue.xs[readIndex];
-                //   ...
-                //   queue.tiles[writeIndex] = candidate;
-                //   queue.xs[writeIndex] = ... + x;
-                //   queue.ys[writeIndex] = ... + y;
-                //
-                // That keeps the original's instruction order (all three queue stores before `add eax, 1`), but
-                // the allocation differs: readIndex goes to edx instead of ecx, the tile to ecx instead of
-                // ebp and the direction-row pointer to esi instead of ecx. With x read first and queue.xs stored
-                // first the registers match, and what remains is the scheduler moving writeIndex++ above the
-                // queue.tiles and queue.xs stores, which it then addresses with displacements rebased by -4.
-                x = queue.xs[readIndex];
                 y = queue.ys[readIndex];
+                x = queue.xs[readIndex];
                 DAT_TileMapState::instance.CertainPathLayer[tile] = (short)marker;
                 for (int direction = 0; direction < CD_UPPER_LIMIT; direction++) {
                     uint const candidate = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tile;
@@ -74,11 +58,11 @@ namespace Map {
                         budget--;
                     } else if (certainPath > 0) {
                         DAT_TileMapState::instance.CertainPathLayer[candidate] = (short)marker;
+                        queue.tiles[writeIndex] = candidate;
                         queue.xs[writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction]
                                   .int_.xOffset
                             + x;
-                        queue.tiles[writeIndex] = candidate;
                         queue.ys[writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction]
                                   .int_.yOffset
