@@ -125,7 +125,7 @@ namespace UI {
                         DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected = 0;
                         if (strlen(DAT_GameCore::instance.standaloneFilename) != 0 && selected >= 0) {
                             // scrolled so that the selected map is in the table's 13 rows; the globals count, and
-                            // each arm calls the table (a local counter or one call behind the test measures lower)
+                            // each arm calls the table (a local counter, one shared call or a for loop measures lower)
                             DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected = selected;
                             while (DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected >= 13) {
                                 --DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected;
