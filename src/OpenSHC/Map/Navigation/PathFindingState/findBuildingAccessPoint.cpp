@@ -28,22 +28,22 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8860
         int PathFindingState::findBuildingAccessPoint(int unitID, int buildingID, int* pResultTile)
         {
-            int const buildingY = DAT_BuildingsState::instance.buildings[buildingID].y;
-            int const buildingX = DAT_BuildingsState::instance.buildings[buildingID].x;
+            OpenSHC::Map::Buildings::Building* const building = &DAT_BuildingsState::instance.buildings[buildingID];
+            int const buildingY = building->y;
+            int const buildingX = building->x;
             int const foundationHeight
-                = DAT_TileMapState::instance.DefaultHeightLayer[DAT_BuildingsState::instance.buildings[buildingID]
-                        .currentTilePositionAdjusted];
+                = DAT_TileMapState::instance.DefaultHeightLayer[building->currentTilePositionAdjusted];
             int const unitArea
                 = (short)DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
             int const unitOwner = DAT_UnitsState::instance.units[unitID].owner;
-            uint const buildingSize = DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight;
+            uint const buildingSize = building->widthOrHeight;
             int const accessibleTilesCount
                 = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[buildingSize];
             int validCount = 0;
             int accessibleIndex = 0;
             // pairs of access tile and the building tile next to it
             int accessPoints[200][2];
-            for (int remaining = accessibleTilesCount; remaining > 0; --remaining) {
+            for (int n = 0; n < accessibleTilesCount; ++n) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingEntrancesOffset,
                     DAT_BuildingsState::ptr)(buildingSize, 1, accessibleIndex, 0);
                 int const yOffset = DAT_BuildingsState::instance.DAT_TempYOffset;
@@ -58,18 +58,15 @@ namespace Map {
                                DAT_PathFindingState::ptr)(unitOwner, unitArea,
                                (short)DAT_TileMapState::instance.PathConnectionLayer[accessTile], 0)
                             != 0)
-                    && abs(DAT_BuildingsState::instance.buildings[buildingID].terrainHeightUnk - height) < 16) {
+                    && abs(building->terrainHeightUnk - height) < 16) {
                     accessPoints[validCount][0] = accessTile;
                     accessPoints[validCount][1] = 0;
                     for (int i = 0; i < 4; ++i) {
+                        XYPair* const dir = &DAT_ClimbLogicDefinedData::instance.CardinalHorizontalFirstSearchOrder[i];
                         int const buildingTile
-                            = DAT_ViewportRenderState::instance
-                                  .translationMatrix
-                                      [DAT_ClimbLogicDefinedData::instance.CardinalHorizontalFirstSearchOrder[i].y
-                                          + yOffset + buildingY]
+                            = DAT_ViewportRenderState::instance.translationMatrix[dir->y + yOffset + buildingY]
                                   .addXgetTile
-                            + DAT_ClimbLogicDefinedData::instance.CardinalHorizontalFirstSearchOrder[i].x
-                            + DAT_BuildingsState::instance.DAT_TempXOffset + buildingX;
+                            + dir->x + DAT_BuildingsState::instance.DAT_TempXOffset + buildingX;
                         if (DAT_TileMapState::instance.BuildingLayer[buildingTile] == buildingID) {
                             accessPoints[validCount][1] = buildingTile;
                             break;
