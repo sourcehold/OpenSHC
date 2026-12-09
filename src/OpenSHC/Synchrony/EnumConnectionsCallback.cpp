@@ -17,8 +17,7 @@ namespace Synchrony {
     BOOLEnum __stdcall EnumConnectionsCallback(LPCGUID lpguidSP, LPVOID lpConnection, DWORD dwConnectionSize,
         LPCDPNAME lpName, DWORD dwFlags, LPVOID lpContext)
     {
-        // 10 is the length of guids and providerNames.
-        if (DAT_GameSynchronyState::instance.scrollBarItemCount >= 10) {
+        if (DAT_GameSynchronyState::instance.scrollBarItemCount >= countof(DAT_GameSynchronyState::instance.guids)) {
             return FALSE;
         }
         // TCP/IP, IPX and modem keep the first three slots; any other provider is added after them.
