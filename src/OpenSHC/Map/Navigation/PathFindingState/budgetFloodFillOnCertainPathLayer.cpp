@@ -44,8 +44,8 @@ namespace Map {
                 if (writeIndex >= 999) {
                     return;
                 }
-                x = queue.xs[readIndex];
                 y = queue.ys[readIndex];
+                x = queue.xs[readIndex];
                 DAT_TileMapState::instance.CertainPathLayer[tile] = (short)marker;
                 for (int direction = 0; direction < CD_UPPER_LIMIT; direction++) {
                     uint const candidate = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tile;
@@ -57,6 +57,7 @@ namespace Map {
                     if (certainPath == marker) {
                         budget--;
                     } else if (certainPath > 0) {
+                        DAT_TileMapState::instance.CertainPathLayer[candidate] = (short)marker;
                         queue.tiles[writeIndex] = candidate;
                         queue.xs[writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction]
@@ -67,7 +68,6 @@ namespace Map {
                                   .int_.yOffset
                             + y;
                         writeIndex++;
-                        DAT_TileMapState::instance.CertainPathLayer[candidate] = (short)marker;
                         if (writeIndex >= 1000) {
                             writeIndex = 0;
                         }
