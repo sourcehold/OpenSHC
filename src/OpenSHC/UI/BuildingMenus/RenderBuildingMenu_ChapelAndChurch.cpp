@@ -162,36 +162,38 @@ namespace UI {
                     3, DAT_MenuHandlerState::instance.x + 145, DAT_MenuHandlerState::instance.y + 477);
                 // the names of the two
                 int const husbandID = DAT_HusbandID::instance;
-                char const husbandName = DAT_UnitsState::instance.units[husbandID].firstNameIndex;
+                char const husbandFirstNameIndex = DAT_UnitsState::instance.units[husbandID].firstNameIndex;
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                if (husbandName > 0) {
+                if (husbandFirstNameIndex > 0) {
                     int const nameY = DAT_MenuHandlerState::instance.y + 492;
                     int const nameX = DAT_MenuHandlerState::instance.x + 215;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PEASANT_NAMES, husbandName),
+                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PEASANT_NAMES, husbandFirstNameIndex),
                         nameX, nameY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                    char const surname = DAT_UnitsState::instance.units[husbandID].rng1_to_70;
-                    if (surname != 0) {
+                    char const surnameIndex = DAT_UnitsState::instance.units[husbandID].rng1_to_70;
+                    if (surnameIndex != 0) {
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                            OpenSHC::DE::SHCDE::TEXT_PEASANT_SURNAMES, surname, DAT_MenuHandlerState::instance.x + 220,
-                            DAT_MenuHandlerState::instance.y + 492, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
+                            OpenSHC::DE::SHCDE::TEXT_PEASANT_SURNAMES, surnameIndex,
+                            DAT_MenuHandlerState::instance.x + 220, DAT_MenuHandlerState::instance.y + 492,
+                            OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
                     }
                 }
                 int const wifeID = DAT_WifeID::instance;
-                char const wifeName = DAT_UnitsState::instance.units[wifeID].firstNameIndex;
-                if (wifeName > 0) {
+                char const wifeFirstNameIndex = DAT_UnitsState::instance.units[wifeID].firstNameIndex;
+                if (wifeFirstNameIndex > 0) {
                     int const nameY = DAT_MenuHandlerState::instance.y + 517;
                     int const nameX = DAT_MenuHandlerState::instance.x + 230;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PEASANT_NAMES, wifeName),
+                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PEASANT_NAMES, wifeFirstNameIndex),
                         nameX, nameY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                    char const surname = DAT_UnitsState::instance.units[wifeID].rng1_to_70;
-                    if (surname != 0) {
+                    char const surnameIndex = DAT_UnitsState::instance.units[wifeID].rng1_to_70;
+                    if (surnameIndex != 0) {
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                            OpenSHC::DE::SHCDE::TEXT_PEASANT_SURNAMES, surname, DAT_MenuHandlerState::instance.x + 235,
-                            DAT_MenuHandlerState::instance.y + 517, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
+                            OpenSHC::DE::SHCDE::TEXT_PEASANT_SURNAMES, surnameIndex,
+                            DAT_MenuHandlerState::instance.x + 235, DAT_MenuHandlerState::instance.y + 517,
+                            OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
                     }
                 }
                 // a wedding is on: no "No Wedding this month"
