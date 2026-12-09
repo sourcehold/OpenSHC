@@ -154,16 +154,16 @@ namespace UI {
                             DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_PIC);
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
-                            = L'\x01';
+                            = (WCHAR)OpenSHC::Text::Enums::HTT_PIC;
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1]
                             = (WCHAR)iVar6;
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
-                            = L'\0';
+                            = 0;
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 3]
-                            = L'\x01';
+                            = (WCHAR)OpenSHC::Text::Enums::HTT_PIC;
                         iVar6 = MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextEditorState_Func::helpToken_getHelpTokenAdvanceLength,
                             DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_PIC);
@@ -195,13 +195,13 @@ namespace UI {
                             DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_LINK);
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
-                            = L'\x04';
+                            = (WCHAR)OpenSHC::Text::Enums::HTT_LINK;
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1]
                             = (WCHAR)iVar6;
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
-                            = L'\x04';
+                            = (WCHAR)OpenSHC::Text::Enums::HTT_LINK;
                         iVar6 = MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextEditorState_Func::helpToken_getHelpTokenAdvanceLength,
                             DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_LINK);
@@ -223,7 +223,8 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
                     DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_ENDLINK);
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex] = L'\x05';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
+                    = (WCHAR)OpenSHC::Text::Enums::HTT_ENDLINK;
                 iVar6 = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_getHelpTokenAdvanceLength,
                     DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_ENDLINK);
                 DAT_TextEditorState::instance.activeHelpHotspotIndex += iVar6;
@@ -241,14 +242,14 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
                     DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_FONT);
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex] = L'\x02';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
+                    = (WCHAR)OpenSHC::Text::Enums::HTT_FONT;
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1]
-                    = L'\x11';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1] = 17;
                 DAT_TextEditorState::instance
                     .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
-                    = L'\x02';
-                DAT_TextEditorState::instance.pendingTokenTypeToSkip = 2;
+                    = (WCHAR)OpenSHC::Text::Enums::HTT_FONT;
+                DAT_TextEditorState::instance.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_FONT;
                 MACRO_CALL_MEMBER(
                     OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
                 return;
@@ -263,7 +264,8 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
                     DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_CENTRE);
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex] = L'\a';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
+                    = (WCHAR)OpenSHC::Text::Enums::HTT_CENTRE;
                 iVar6 = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_getHelpTokenAdvanceLength,
                     DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_CENTRE);
                 DAT_TextEditorState::instance.activeHelpHotspotIndex += iVar6;
@@ -281,7 +283,8 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
                     DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_ENDCENTRE);
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex] = L'\b';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
+                    = (WCHAR)OpenSHC::Text::Enums::HTT_ENDCENTRE;
                 iVar6 = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_getHelpTokenAdvanceLength,
                     DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_ENDCENTRE);
                 DAT_TextEditorState::instance.activeHelpHotspotIndex += iVar6;
@@ -299,10 +302,10 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
                     DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_COLOUR);
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex] = L'\x03';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
+                    = (WCHAR)OpenSHC::Text::Enums::HTT_COLOUR;
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1]
-                    = L'\x01';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1] = 1;
                 DAT_TextEditorState::instance
                     .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_COLOUR;
@@ -321,9 +324,10 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
                     DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_LINKCOLOUR);
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex] = L'\n';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
+                    = (WCHAR)OpenSHC::Text::Enums::HTT_LINKCOLOUR;
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1] = L'\v';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1] = 11;
                 DAT_TextEditorState::instance
                     .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_LINKCOLOUR;
@@ -351,13 +355,13 @@ namespace UI {
                             DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_SOUND);
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
-                            = L'\v';
+                            = (WCHAR)OpenSHC::Text::Enums::HTT_SOUND;
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1]
                             = (WCHAR)iVar6;
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
-                            = L'\v';
+                            = (WCHAR)OpenSHC::Text::Enums::HTT_SOUND;
                         iVar6 = MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextEditorState_Func::helpToken_getHelpTokenAdvanceLength,
                             DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_SOUND);
@@ -379,9 +383,10 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
                     DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_STRING);
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex] = L'\f';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
+                    = (WCHAR)OpenSHC::Text::Enums::HTT_STRING;
                 DAT_TextEditorState::instance
-                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1] = L'\0';
+                    .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1] = 0;
                 DAT_TextEditorState::instance
                     .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
                     = (WCHAR)OpenSHC::Text::Enums::HTT_STRING;
@@ -410,13 +415,13 @@ namespace UI {
                             DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_INCLUDE);
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
-                            = L'\x0e';
+                            = (WCHAR)OpenSHC::Text::Enums::HTT_INCLUDE;
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 1]
                             = (WCHAR)iVar6;
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
-                            = L'\x0e';
+                            = (WCHAR)OpenSHC::Text::Enums::HTT_INCLUDE;
                         iVar6 = MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextEditorState_Func::helpToken_getHelpTokenAdvanceLength,
                             DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_INCLUDE);
@@ -448,7 +453,7 @@ namespace UI {
                 return;
             case 32:
                 switch (DAT_TextEditorState::instance.field_0x23970) {
-                case 4:
+                case OpenSHC::Text::Enums::HTT_LINK:
                     DAT_ResourceManager::instance.strFileTitle[0] = '\0';
                     DAT_ResourceManager::instance.strFile[0] = '\0';
                     BVar7 = MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::showOpenHelpFileDialog,
@@ -464,7 +469,7 @@ namespace UI {
                         }
                     }
                     break;
-                case 14:
+                case OpenSHC::Text::Enums::HTT_INCLUDE:
                     DAT_ResourceManager::instance.strFileTitle[0] = '\0';
                     DAT_ResourceManager::instance.strFile[0] = '\0';
                     BVar7 = MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::showOpenHelpFileDialog,
@@ -480,7 +485,7 @@ namespace UI {
                         }
                     }
                     break;
-                case 1:
+                case OpenSHC::Text::Enums::HTT_PIC:
                     DAT_ResourceManager::instance.strFileTitle[0] = '\0';
                     DAT_ResourceManager::instance.strFile[0] = '\0';
                     BVar7 = MACRO_CALL_MEMBER(
@@ -499,7 +504,7 @@ namespace UI {
                         }
                     }
                     break;
-                case 11:
+                case OpenSHC::Text::Enums::HTT_SOUND:
                     DAT_ResourceManager::instance.strFileTitle[0] = '\0';
                     DAT_ResourceManager::instance.strFile[0] = '\0';
                     BVar7 = MACRO_CALL_MEMBER(
@@ -520,14 +525,13 @@ namespace UI {
                 break;
             case 33:
                 switch (DAT_TextEditorState::instance.field_0x23970) {
-                case 1:
+                case OpenSHC::Text::Enums::HTT_PIC:
                     DAT_TextEditorState::instance
-                        .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
-                        = L'\0';
+                        .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2] = 0;
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
                     return;
-                case 2:
+                case OpenSHC::Text::Enums::HTT_FONT:
                     pWVar2 = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
                     iVar6 = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     iVar9 = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::getPrevHelpSectionID,
@@ -536,8 +540,8 @@ namespace UI {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
                     return;
-                case 3:
-                case 10:
+                case OpenSHC::Text::Enums::HTT_COLOUR:
+                case OpenSHC::Text::Enums::HTT_LINKCOLOUR:
                     iVar6 = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     pWVar2 = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
                     iVar9 = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::getPrevHelpColorEntryIndex,
@@ -546,7 +550,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
                     return;
-                case 12:
+                case OpenSHC::Text::Enums::HTT_STRING:
                     pWVar2 = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
                     iVar6 = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     pWVar2[iVar6 + 1] = (WCHAR)((int)((ushort)pWVar2[iVar6 + 1] + 19) % 20);
@@ -571,14 +575,13 @@ namespace UI {
                 break;
             case 34:
                 switch (DAT_TextEditorState::instance.field_0x23970) {
-                case 1:
+                case OpenSHC::Text::Enums::HTT_PIC:
                     DAT_TextEditorState::instance
-                        .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
-                        = L'\x01';
+                        .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2] = 1;
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
                     return;
-                case 2:
+                case OpenSHC::Text::Enums::HTT_FONT:
                     pWVar2 = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
                     iVar6 = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     iVar9 = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::getNextHelpSectionID,
@@ -587,8 +590,8 @@ namespace UI {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
                     return;
-                case 3:
-                case 10:
+                case OpenSHC::Text::Enums::HTT_COLOUR:
+                case OpenSHC::Text::Enums::HTT_LINKCOLOUR:
                     pWVar2 = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
                     iVar6 = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     iVar9 = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::getNextHelpColorEntryIndex,
@@ -597,26 +600,24 @@ namespace UI {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
                     return;
-                case 12:
+                case OpenSHC::Text::Enums::HTT_STRING:
                     pWVar2 = DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory;
                     iVar6 = DAT_TextEditorState::instance.activeHelpHotspotIndex;
                     pWVar2[iVar6 + 1] = (WCHAR)((int)((ushort)pWVar2[iVar6 + 1] + 1) % 20);
                 }
                 break;
             case 35:
-                if (DAT_TextEditorState::instance.field_0x23970 == 1) {
+                if (DAT_TextEditorState::instance.field_0x23970 == OpenSHC::Text::Enums::HTT_PIC) {
                     DAT_TextEditorState::instance
-                        .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
-                        = L'\x02';
+                        .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2] = 2;
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
                 }
                 break;
             case 36:
-                if (DAT_TextEditorState::instance.field_0x23970 == 1) {
+                if (DAT_TextEditorState::instance.field_0x23970 == OpenSHC::Text::Enums::HTT_PIC) {
                     DAT_TextEditorState::instance
-                        .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2]
-                        = L'\x03';
+                        .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex + 2] = 3;
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
                 }
