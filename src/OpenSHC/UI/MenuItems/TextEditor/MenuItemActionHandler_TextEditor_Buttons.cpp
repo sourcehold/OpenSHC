@@ -311,7 +311,7 @@ namespace UI {
                     DAT_TextEditorState::instance.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_NONE;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
-                    DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_SOUND);
+                    DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_LINKCOLOUR);
                 DAT_TextEditorState::instance
                     .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex] = L'\n';
                 DAT_TextEditorState::instance
