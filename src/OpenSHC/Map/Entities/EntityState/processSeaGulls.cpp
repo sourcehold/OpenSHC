@@ -200,15 +200,17 @@ namespace Map {
                 return;
             }
             if (axisCase == 3) {
-                this->seagullArray[seagullID].y
-                    = this->seagullArray[seagullID].y + this->seagullArray[seagullID].pathStepY;
                 if (this->seagullArray[seagullID].pathError > 0) {
                     this->seagullArray[seagullID].x
                         = this->seagullArray[seagullID].pathStepX + this->seagullArray[seagullID].x;
+                    this->seagullArray[seagullID].y
+                        = this->seagullArray[seagullID].y + this->seagullArray[seagullID].pathStepY;
                     this->seagullArray[seagullID].pathError
                         = this->seagullArray[seagullID].pathErrorStepDiagonal + this->seagullArray[seagullID].pathError;
                     return;
                 }
+                this->seagullArray[seagullID].y
+                    = this->seagullArray[seagullID].y + this->seagullArray[seagullID].pathStepY;
                 this->seagullArray[seagullID].pathError
                     = this->seagullArray[seagullID].pathErrorStepStraight + this->seagullArray[seagullID].pathError;
             }

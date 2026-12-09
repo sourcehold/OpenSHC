@@ -2343,7 +2343,7 @@ SHC_3BB0A8C1_0x00406648 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00406650 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00406900 | 97.4% | only the axisCase 3 tail differs: the original reads pathError before adding pathStepY to y and reuses it for the error update; a pathError local, operand order and a stepY local all score the same or lower
+SHC_3BB0A8C1_0x00406900 | 99.1% | only stack slots differ: the two xyAreValid argument pairs (newMicro and old tile) swap frame slots
 
 SHC_3BB0A8C1_0x00406FD0 | 0.0% | Pending
 
