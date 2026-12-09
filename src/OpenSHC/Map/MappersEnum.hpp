@@ -3,13 +3,13 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Commands/MappersEnum.hpp'
+  path: 'OpenSHC/Map/MappersEnum.hpp'
 */
 
 #pragma once
 
 namespace OpenSHC {
-namespace Commands {
+namespace Map {
     typedef enum MappersEnum {
 
         M_MAPPER_NULL = 0, // 0x00000000
@@ -498,5 +498,5 @@ namespace Commands {
     } MappersEnum;
 
     static_assert_cpp98_obj(sizeof(MappersEnum) == 4, MappersEnum);
-} // namespace Commands
+} // namespace Map
 } // namespace OpenSHC

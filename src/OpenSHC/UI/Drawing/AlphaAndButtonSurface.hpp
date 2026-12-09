@@ -3,7 +3,7 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/UI/Rendering/AlphaAndButtonSurface.hpp'
+  path: 'OpenSHC/UI/Drawing/AlphaAndButtonSurface.hpp'
 */
 
 #pragma once
@@ -13,7 +13,7 @@
 
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
 
         using OpenSHC::Rendering::Enums::RenderTarget;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
@@ -60,6 +60,6 @@ namespace UI {
 
 #pragma pack(pop)
 
-    } // namespace Rendering
+    } // namespace Drawing
 } // namespace UI
 } // namespace OpenSHC

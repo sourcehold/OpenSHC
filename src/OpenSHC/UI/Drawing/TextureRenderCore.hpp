@@ -3,7 +3,7 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/UI/Rendering/TextureRenderCore.hpp'
+  path: 'OpenSHC/UI/Drawing/TextureRenderCore.hpp'
 */
 
 #pragma once
@@ -16,14 +16,14 @@
 #include "OpenSHC/Rendering/Colors/RGB15.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTargetInt.hpp"
 #include "OpenSHC/Text/FontRenderType.hpp"
-#include "OpenSHC/UI/Rendering/Range.hpp"
+#include "OpenSHC/UI/Drawing/Range.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "WinDef.h"
 
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
 
         using OpenSHC::DE::SHCDE::eGM;
         using OpenSHC::IO::Graphics::GfxRef;
@@ -33,7 +33,7 @@ namespace UI {
         using OpenSHC::Rendering::Colors::RGB15;
         using OpenSHC::Rendering::Enums::RenderTargetInt;
         using OpenSHC::Text::FontRenderType;
-        using OpenSHC::UI::Rendering::Range;
+        using OpenSHC::UI::Drawing::Range;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
 #pragma pack(push, 1)
@@ -213,6 +213,6 @@ namespace UI {
 
 #pragma pack(pop)
 
-    } // namespace Rendering
+    } // namespace Drawing
 } // namespace UI
 } // namespace OpenSHC

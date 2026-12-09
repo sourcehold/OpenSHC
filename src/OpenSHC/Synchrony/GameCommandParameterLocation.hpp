@@ -3,13 +3,13 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Commands/GameCommandParameterLocation.hpp'
+  path: 'OpenSHC/Synchrony/GameCommandParameterLocation.hpp'
 */
 
 #pragma once
 
 namespace OpenSHC {
-namespace Commands {
+namespace Synchrony {
     typedef enum GameCommandParameterLocation {
 
         GCPL_FIXED_COMMAND_DATA_ADDRESS = 0, // 0x00000000
@@ -18,5 +18,5 @@ namespace Commands {
     } GameCommandParameterLocation;
 
     static_assert_cpp98_obj(sizeof(GameCommandParameterLocation) == 4, GameCommandParameterLocation);
-} // namespace Commands
+} // namespace Synchrony
 } // namespace OpenSHC

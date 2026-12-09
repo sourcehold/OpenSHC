@@ -3,7 +3,7 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/UI/Rendering/WindowAndDirectDraw.hpp'
+  path: 'OpenSHC/UI/Drawing/WindowAndDirectDraw.hpp'
 */
 
 #pragma once
@@ -20,7 +20,7 @@
 
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
 
         using OpenSHC::Rendering::ColorModeInt;
         using OpenSHC::Rendering::ScreenResolutionEnum;
@@ -140,6 +140,6 @@ namespace UI {
 
 #pragma pack(pop)
 
-    } // namespace Rendering
+    } // namespace Drawing
 } // namespace UI
 } // namespace OpenSHC

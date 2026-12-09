@@ -3,13 +3,13 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Commands/GameCommandType.hpp'
+  path: 'OpenSHC/Synchrony/GameCommandType.hpp'
 */
 
 #pragma once
 
 namespace OpenSHC {
-namespace Commands {
+namespace Synchrony {
     typedef enum GameCommandType {
 
         GCT_MULTIPLAYER_INITIATE_ANNOUNCE_HOST = 2, // 0x00000002
@@ -120,5 +120,5 @@ namespace Commands {
     } GameCommandType;
 
     static_assert_cpp98_obj(sizeof(GameCommandType) == 4, GameCommandType);
-} // namespace Commands
+} // namespace Synchrony
 } // namespace OpenSHC

@@ -3,17 +3,17 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Commands/GameCommandTypeInt.hpp'
+  path: 'OpenSHC/Synchrony/GameCommandTypeInt.hpp'
 */
 
 #pragma once
 
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 namespace OpenSHC {
-namespace Commands {
+namespace Synchrony {
     typedef int GameCommandTypeInt;
 
     static_assert_cpp98_obj(sizeof(GameCommandTypeInt) == 4, GameCommandTypeInt);
-} // namespace Commands
+} // namespace Synchrony
 } // namespace OpenSHC

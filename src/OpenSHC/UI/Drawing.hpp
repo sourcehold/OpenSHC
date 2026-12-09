@@ -3,7 +3,7 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/UI/Rendering.hpp'
+  path: 'OpenSHC/UI/Drawing.hpp'
 */
 
 #pragma once
@@ -11,7 +11,7 @@
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -75,6 +75,6 @@ namespace UI {
 
         void __cdecl RenderCurrentMenuView();
 
-    } // namespace Rendering
+    } // namespace Drawing
 } // namespace UI
 } // namespace OpenSHC

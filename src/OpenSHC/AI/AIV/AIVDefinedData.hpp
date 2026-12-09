@@ -9,7 +9,7 @@
 #pragma once
 
 #include "OpenSHC/AI/AIV/AIVSectionAddress.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Navigation/Algorithms/XYPair.hpp"
 
 namespace OpenSHC {
@@ -17,7 +17,7 @@ namespace AI {
     namespace AIV {
 
         using OpenSHC::AI::AIV::AIVSectionAddress;
-        using OpenSHC::Commands::MappersEnum;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::Map::Navigation::Algorithms::XYPair;
 
 #pragma pack(push, 1)

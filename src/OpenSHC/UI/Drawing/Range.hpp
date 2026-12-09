@@ -3,14 +3,14 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/UI/Rendering/Range.hpp'
+  path: 'OpenSHC/UI/Drawing/Range.hpp'
 */
 
 #pragma once
 
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
 
 #pragma pack(push, 1)
         // SIZE: 0x00000008
@@ -23,6 +23,6 @@ namespace UI {
 #pragma pack(pop)
 
         static_assert_cpp98_obj(sizeof(Range) == 8, Range);
-    } // namespace Rendering
+    } // namespace Drawing
 } // namespace UI
 } // namespace OpenSHC

@@ -2,20 +2,20 @@
   path: 'OpenSHC/Game/GameStateStructures.func.hpp'
 */
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameStateStructures.hpp"
 #include "OpenSHC/Game/Player/PlayerDataBuildingCategoryEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace Game {
     namespace GameStateStructures_Func {
 
-        using OpenSHC::Commands::MappersEnum;
         using OpenSHC::Game::Player::PlayerDataBuildingCategoryEnum;
         using OpenSHC::Game::Resources::ResourceType;
         using OpenSHC::IO::PackagedFileMagicNum;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         MACRO_FUNCTION_RESOLVER(BOOLEnum (GameStateStructures::*)(int, int), false, Address::SHC_3BB0A8C1_0x00401090,

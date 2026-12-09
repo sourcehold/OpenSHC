@@ -1,16 +1,16 @@
 /**
-  path: 'OpenSHC/UI/Rendering/WindowAndDirectDraw.func.hpp'
+  path: 'OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp'
 */
 
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
-#include "OpenSHC/UI/Rendering/WindowAndDirectDraw.hpp"
+#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "WinDef.h"
 #include "winnt.h"
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
         namespace WindowAndDirectDraw_Func {
 
             using OpenSHC::Rendering::ScreenResolutionEnum;
@@ -103,6 +103,6 @@ namespace UI {
             takeScreenshot;
 
         } // namespace WindowAndDirectDraw_Func
-    } // namespace Rendering
+    } // namespace Drawing
 } // namespace UI
 } // namespace OpenSHC

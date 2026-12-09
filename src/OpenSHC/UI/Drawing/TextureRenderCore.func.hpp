@@ -1,5 +1,5 @@
 /**
-  path: 'OpenSHC/UI/Rendering/TextureRenderCore.func.hpp'
+  path: 'OpenSHC/UI/Drawing/TextureRenderCore.func.hpp'
 */
 
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
@@ -7,11 +7,11 @@
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
 #include "OpenSHC/Rendering/Colors/RGB15.hpp"
 #include "OpenSHC/Text/FontRenderType.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
         namespace TextureRenderCore_Func {
 
             using OpenSHC::DE::SHCDE::eGM;
@@ -240,6 +240,6 @@ namespace UI {
             loadGmFiles;
 
         } // namespace TextureRenderCore_Func
-    } // namespace Rendering
+    } // namespace Drawing
 } // namespace UI
 } // namespace OpenSHC

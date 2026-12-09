@@ -1,12 +1,12 @@
 /**
-  path: 'OpenSHC/UI/Rendering/ButtonGmData.func.hpp'
+  path: 'OpenSHC/UI/Drawing/ButtonGmData.func.hpp'
 */
 
-#include "OpenSHC/UI/Rendering/ButtonGmData.hpp"
+#include "OpenSHC/UI/Drawing/ButtonGmData.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
         namespace ButtonGmData_Func {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
@@ -16,6 +16,6 @@ namespace UI {
             getPictureNumberInGm;
 
         } // namespace ButtonGmData_Func
-    } // namespace Rendering
+    } // namespace Drawing
 } // namespace UI
 } // namespace OpenSHC

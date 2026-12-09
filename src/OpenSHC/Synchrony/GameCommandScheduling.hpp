@@ -3,13 +3,13 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Commands/GameCommandScheduling.hpp'
+  path: 'OpenSHC/Synchrony/GameCommandScheduling.hpp'
 */
 
 #pragma once
 
 namespace OpenSHC {
-namespace Commands {
+namespace Synchrony {
     typedef enum GameCommandScheduling {
 
         GCS_EXECUTE = 0, // 0x00000000
@@ -19,5 +19,5 @@ namespace Commands {
     } GameCommandScheduling;
 
     static_assert_cpp98_obj(sizeof(GameCommandScheduling) == 4, GameCommandScheduling);
-} // namespace Commands
+} // namespace Synchrony
 } // namespace OpenSHC

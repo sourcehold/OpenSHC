@@ -3,7 +3,7 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/UI/Rendering/PencilRenderCore.hpp'
+  path: 'OpenSHC/UI/Drawing/PencilRenderCore.hpp'
 */
 
 #pragma once
@@ -15,7 +15,7 @@
 
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
 
         using OpenSHC::DE::SHCDE::eTextSections;
         using OpenSHC::Rendering::Enums::RenderTargetInt;
@@ -112,6 +112,6 @@ namespace UI {
 
 #pragma pack(pop)
 
-    } // namespace Rendering
+    } // namespace Drawing
 } // namespace UI
 } // namespace OpenSHC

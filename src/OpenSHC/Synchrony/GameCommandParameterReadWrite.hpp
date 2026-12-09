@@ -3,13 +3,13 @@
   Communicate changes to the dev team (e.g. via a Pull Request).
   Changes get lost otherwise.
 
-  path: 'OpenSHC/Commands/GameCommandParameterReadWrite.hpp'
+  path: 'OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp'
 */
 
 #pragma once
 
 namespace OpenSHC {
-namespace Commands {
+namespace Synchrony {
     typedef enum GameCommandParameterReadWrite {
 
         GCPRW_SERIALIZE_INTO_PARAM_1 = 0, // 0x00000000
@@ -18,5 +18,5 @@ namespace Commands {
     } GameCommandParameterReadWrite;
 
     static_assert_cpp98_obj(sizeof(GameCommandParameterReadWrite) == 4, GameCommandParameterReadWrite);
-} // namespace Commands
+} // namespace Synchrony
 } // namespace OpenSHC
