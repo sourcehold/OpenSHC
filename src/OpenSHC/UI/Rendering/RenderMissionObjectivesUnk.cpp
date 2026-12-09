@@ -293,15 +293,13 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         s___005aaf74, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
-                    {
-                        int resource = INT_ARRAY_00eb1238::instance[objective];
-                        if (resource == Game::Resources::RT_PARTIALPITCH) {
-                            resource = Game::Resources::RT_PITCH;
-                        }
-                        value = DAT_GameState::instance
-                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                    .currentResources[resource];
+                    int resource = INT_ARRAY_00eb1238::instance[objective];
+                    if (resource == Game::Resources::RT_PARTIALPITCH) {
+                        resource = Game::Resources::RT_PITCH;
                     }
+                    value
+                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                              .currentResources[resource];
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(value,
                         DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y, OpenSHC::Text::TTA_LEFT,
