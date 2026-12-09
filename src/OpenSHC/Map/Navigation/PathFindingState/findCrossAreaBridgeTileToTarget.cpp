@@ -62,10 +62,7 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
                 = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            if (this->searchQueue.readIndex == this->searchQueue.writeIndex) {
-                return FALSE;
-            }
-            do {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
                     break;
@@ -130,7 +127,7 @@ namespace Map {
                 if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
                     this->searchQueue.readIndex = 0;
                 }
-            } while (this->searchQueue.readIndex != this->searchQueue.writeIndex);
+            }
             if (_bestDistance < 10000) {
                 this->ALG_TargetTile = _bestTile;
                 this->ALG_ResultTile = _bestBridgeTile;
