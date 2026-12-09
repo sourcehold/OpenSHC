@@ -157,7 +157,7 @@ namespace AI {
                 MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::destroyAnyBuildingInCategory, this)(
                     playerID, OpenSHC::AI::AINDBC_WORKSHOPS_AND_RELIGIOUS_BUILDINGS);
             } else if (DAT_GameState::instance.playerDataArray[playerID].aiNervousActionsTracker <= 5) {
-                // unreachable in the original as well: anything <= 5 is already handled by the <= 7 branch
+                // fixme: unreachable, as in the original: anything <= 5 is already handled by the <= 7 branch
                 MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::destroyAnyBuildingInCategory, this)(
                     playerID, OpenSHC::AI::AINDBC_RESOURCE_BUILDINGS);
             }
