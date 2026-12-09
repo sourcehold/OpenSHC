@@ -8,17 +8,15 @@
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2DataArray.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2Data_Count.hpp"
-#include "OpenSHC/Globals/DAT_SkMasters2Data_Version.hpp"
+#include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
 
 namespace OpenSHC {
 
 // FUNCTION: STRONGHOLDCRUSADER 0x004D5010
 void IO::ReadSkMasters2()
 {
-    DAT_SkMasters2Data_Version::instance = 3.0;
-    DAT_SkMasters2Data_Count::instance = 0;
+    DAT_SkMasters2Data::instance.version = 3.0;
+    DAT_SkMasters2Data::instance.count = 0;
 
     char path[1000];
     // NOTE: Direct use to support copy elision
@@ -44,9 +42,9 @@ void IO::ReadSkMasters2()
         return;
     }
 
-    DAT_SkMasters2Data_Count::instance = _count;
+    DAT_SkMasters2Data::instance.count = _count;
     MACRO_CALL(OpenSHC::OS_Func::_fread)(
-        DAT_SkMasters2DataArray::instance, sizeof(DAT_SkMasters2DataArray::instance[0]), _count, file);
+        DAT_SkMasters2Data::instance.entries, sizeof(DAT_SkMasters2Data::instance.entries[0]), _count, file);
     MACRO_CALL(OpenSHC::OS_Func::_fclose)(file);
 }
 

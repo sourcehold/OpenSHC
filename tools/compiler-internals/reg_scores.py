@@ -68,6 +68,7 @@ permutation in the reccmp diff.
 """
 
 import c2base
+import slot_probe
 import json
 import os
 import re
@@ -109,20 +110,13 @@ if not args or (not probe and not find and not advise and not rankdiff and not w
         and not whycost and not inv):
     sys.exit(__doc__)
 src = os.path.abspath(args[0])
-out = (common.ROOT / common.TMP / 'regscores').resolve()
+out = (common.ROOT / common.TMP / ('regscores' + ('_' + os.environ['QD_OUT'] if os.environ.get('QD_OUT') else ''))).resolve()
 out.mkdir(parents=True, exist_ok=True)
 
 
 def compile_command():
-    cc = json.loads(common.read_text(common.BUILD_DIR / 'compile_commands.json'))
-    ours = [e for e in cc if 'OpenSHC.dll.dir' in e['command']
-            and '/src/OpenSHC/' in e['file'].replace('\\', '/')]
-    if not ours:
-        sys.exit('configure the build first: no OpenSHC.dll entry in compile_commands.json')
-    o = str(out).replace('\\', '/')
-    cmd = re.sub(r'/Fo\S+', lambda _m: '/Fo%s/r.obj' % o, ours[0]['command'])
-    cmd = re.sub(r'-c \S+$', lambda _m: '-c ' + src, cmd)
-    return cmd, ours[0]['directory']
+    # the plain compile, or for a /GL file the LTCG link (see slot_probe.compile_command)
+    return slot_probe.compile_command(src, 'r')
 
 
 def run(script_lines, tag):
