@@ -196,7 +196,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x00523030, &TribesState::spawnUnitsIntoNewTribe)
             spawnUnitsIntoNewTribe;
 
-            MACRO_FUNCTION_RESOLVER(int (TribesState::*)(short, AITribeType, int, int, int, UnitType, int), false,
+            MACRO_FUNCTION_RESOLVER(int (TribesState::*)(int, AITribeType, int, int, int, UnitType, int), false,
                 Address::SHC_3BB0A8C1_0x00523190, &TribesState::createTribeWithSpawnedUnit)
             createTribeWithSpawnedUnit;
 
