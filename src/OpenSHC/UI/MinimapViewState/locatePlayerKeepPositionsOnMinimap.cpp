@@ -55,8 +55,8 @@ namespace UI {
                 rowX = 0;
                 rowLength = 201;
             }
-            if (0 <= row) {
-                if (400 <= row) {
+            if (row >= 0) {
+                if (row >= 400) {
                     return;
                 }
                 if (scale != 2 || (row * heightFactor & 1) == 0) {

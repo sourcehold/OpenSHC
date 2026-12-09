@@ -33,7 +33,7 @@ namespace UI {
         int const top = DAT_MenuHandlerState::instance.y + 447;
         ++DAT_00b9845c::instance;
         int nudge = 0;
-        if (40 < DAT_00b9845c::instance) {
+        if (DAT_00b9845c::instance > 40) {
             DAT_00b9845c::instance = 0;
             MACRO_CALL(OpenSHC::UI::Helpers_Func::CountPlayerUnitsByType)();
         }
@@ -57,7 +57,7 @@ namespace UI {
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                 DAT_UnitTypeRelatedCounter::instance[DAT_UnitTypeGroups::instance[0][firstGroupIcon + i]],
                 nudge + i * 46 + x + 111, top + 125, OpenSHC::Text::TTA_CENTER, 0, 17, FALSE, 0);
-            if (2 < i) {
+            if (i > 2) {
                 nudge = 0;
             }
         }
@@ -81,7 +81,7 @@ namespace UI {
                   .fearFactorLevel;
         uint color;
         int percentX;
-        if (0 < fearFactor) {
+        if (fearFactor > 0) {
             DAT_TextManagerObject::instance.renderPlusSignForNumbers = TRUE;
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 177, x + 116, top + 27);

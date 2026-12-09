@@ -37,7 +37,7 @@ namespace Synchrony {
             if (this->ticksBehindFastestPlayer < 0) {
                 DAT_GameSynchronyState::instance.relativeTickTime = this->ticksBehindFastestPlayer;
             } else {
-                if (0 < this->ticksAheadOfSlowestPlayer) {
+                if (this->ticksAheadOfSlowestPlayer > 0) {
                     DAT_GameSynchronyState::instance.relativeTickTime = this->ticksAheadOfSlowestPlayer;
                     if (this->ticksAheadOfSlowestPlayer > this->commandDelay + 75) {
                         if ((int)this->unknownIncrementBy40_01 < 1) {
@@ -47,7 +47,7 @@ namespace Synchrony {
                         if ((int)this->unknownIncrementBy40_01 > this->skirmishGameSpeedLevel) {
                             gameSpeed = this->skirmishGameSpeedLevel;
                         }
-                    } else if (5 < this->ticksAheadOfSlowestPlayer) {
+                    } else if (this->ticksAheadOfSlowestPlayer > 5) {
                         gameSpeed = ((5 - this->ticksAheadOfSlowestPlayer) * 2) / 3 + this->skirmishGameSpeedLevel;
                         if (gameSpeed < 15) {
                             gameSpeed = 15;
@@ -59,7 +59,7 @@ namespace Synchrony {
         int tickDuration;
         if (DAT_GameCore::instance.gameSpeedMultiplicator < 0) {
             tickDuration = -1000 / gameSpeed * DAT_GameCore::instance.gameSpeedMultiplicator;
-        } else if (1 < DAT_GameCore::instance.gameSpeedMultiplicator) {
+        } else if (DAT_GameCore::instance.gameSpeedMultiplicator > 1) {
             tickDuration = 1000 / gameSpeed / DAT_GameCore::instance.gameSpeedMultiplicator;
         } else {
             tickDuration = 1000 / gameSpeed;
