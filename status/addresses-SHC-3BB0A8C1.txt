@@ -36277,7 +36277,7 @@ SHC_3BB0A8C1_0x004DE300 | 91.4% | warchest and extreme loops: the original hoist
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DFB90 | 88.6% | year render loads localTimeYear into edx not ecx; hovered entry index loads hoveredRow before the row offset (eax/ecx/edx rotation through the hovered block); in the 0x1f block the original loads mainMenuBorderWidth once before the ==2 test
+SHC_3BB0A8C1_0x004DFB90 | 88.8% | year render loads localTimeYear into edx not ecx; hovered entry index loads hoveredRow before the row offset (eax/ecx/edx rotation through the hovered block); in the 0x1f block textX takes eax where the original has ecx, so the custom-only arm keeps its own mainMenuBorderWidth load instead of sharing the one above the ==2 test
 
 SHC_3BB0A8C1_0x004E0A50 | 0.0% | Pending
 

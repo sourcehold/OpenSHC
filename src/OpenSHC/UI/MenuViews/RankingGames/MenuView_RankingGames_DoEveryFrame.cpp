@@ -447,18 +447,19 @@ namespace UI {
                     }
                 }
                 if (DAT_00ed27a0::instance == 0x1f) {
-                    int textX;
                     if (DAT_00ed3124::instance != 2) {
-                        textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 9),
-                            textX, DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100,
-                            OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
+                            DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xfa,
+                            DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT,
+                            0xccfaff, 0x11, FALSE, 0);
                     } else {
                         int const textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
+                        int textX;
                         if (DAT_TextManagerObject::instance.gameLanguage == OpenSHC::Text::GL_FRENCH) {
+                            textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 200;
                             /*
                               added by script: "Turn off"
                              */
@@ -466,8 +467,7 @@ namespace UI {
                                 OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 0xc),
-                                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 200, textY,
-                                OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
+                                textX, textY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
                             textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xcc;
                         } else {
                             /*
