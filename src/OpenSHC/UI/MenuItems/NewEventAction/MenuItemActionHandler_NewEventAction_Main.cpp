@@ -119,7 +119,7 @@ namespace UI {
                         .data.scenario.actionData,
                     (undefined*)&DAT_MapPropertiesState::instance
                         .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                        .data,
+                        .data.scenario.actionData,
                     MACRO_CALL(UI::Helpers_Func::CaptureCurrentTimeToUnknownTime01));
                 DAT_MapPropertiesState::instance.sliderPopupDelay = 2;
                 DAT_MapPropertiesState::instance.sliderPopupX = DAT_ButtonX::instance + 58;
