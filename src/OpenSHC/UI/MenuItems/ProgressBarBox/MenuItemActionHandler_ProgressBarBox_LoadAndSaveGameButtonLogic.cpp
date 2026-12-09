@@ -139,7 +139,7 @@ namespace UI {
                 break;
             case 31: {
                 // load
-                int const index = DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionIndex
+                int const mapListIndex = DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionIndex
                     + DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset;
                 DAT_VideoBikQueue::instance.storedMessages_0x924 = 0;
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
@@ -147,7 +147,8 @@ namespace UI {
                 if (DAT_GameCore::instance.currentMenuViewType == OpenSHC::UI::Enums::MVT_UNUSED_CREATE_SIEGE) {
                     strcpy(fileName,
                         MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                            DAT_ResourceManager::ptr)(DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[index]));
+                            DAT_ResourceManager::ptr)(
+                            DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[mapListIndex]));
                     MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::setTextEntryAndUpdateCursor,
                         DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                     // ".tmp"
@@ -183,7 +184,7 @@ namespace UI {
                         strcpy(fileName,
                             MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
                                 DAT_ResourceManager::ptr)(
-                                DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[index]));
+                                DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[mapListIndex]));
                         MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::setTextEntryAndUpdateCursor,
                             DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                         // ".sav"
@@ -194,7 +195,8 @@ namespace UI {
                 } else {
                     strcpy(fileName,
                         MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                            DAT_ResourceManager::ptr)(DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[index]));
+                            DAT_ResourceManager::ptr)(
+                            DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[mapListIndex]));
                     MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::setTextEntryAndUpdateCursor,
                         DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
                     // ".map"
@@ -299,8 +301,9 @@ namespace UI {
                             .currentPlayerFullIDArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 1;
                         INT_00b960e4::instance = 1;
                         DAT_GameCore::instance.gameMode_2 = OpenSHC::Game::GM_EDITOR;
-                        for (int i = 1; i < countof(DAT_GameState::instance.playerDataArray); ++i) {
-                            DAT_GameState::instance.playerDataArray[i].playerDeathRelated = 0;
+                        for (int playerID = 1; playerID < countof(DAT_GameState::instance.playerDataArray);
+                            ++playerID) {
+                            DAT_GameState::instance.playerDataArray[playerID].playerDeathRelated = 0;
                         }
                     }
                 }
