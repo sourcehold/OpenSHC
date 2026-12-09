@@ -148,6 +148,7 @@ namespace UI {
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_CATHEDRAL:
                     MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Cathedral)();
+                    break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_TRADEPOST:
                     MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Marketplace)();
                     break;
