@@ -1,7 +1,7 @@
 #include "../NewEventCondition.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -19,7 +19,7 @@ namespace UI {
         void NewEventCondition::MenuModalRenderFunction_NewEventCondition(int x, int y, int width, int height)
         {
             // "Event Conditions"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
                 DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 102, x, y, width, height);
             if (DAT_MissionAestheticsDefinedData::instance
                     .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]

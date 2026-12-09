@@ -1,8 +1,8 @@
 #include "../AiLordSelect.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -24,10 +24,10 @@ namespace UI {
         {
             int yPos = y + 110;
             if (DAT_GameCore::instance.numOfAIsWithCastleUnk <= 8) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx,
                     DAT_TextureRenderCoreObject::ptr)(19, x, y);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx,
                     DAT_TextureRenderCoreObject::ptr)(20, x, y);
             }
             // tested again, as the original does

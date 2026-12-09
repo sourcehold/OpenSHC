@@ -8,13 +8,13 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
         namespace MapEditorLandscaping {
 
-            using OpenSHC::Commands::MappersEnum;
+            using OpenSHC::Map::MappersEnum;
 
             void __cdecl MenuItemActionHandler_MapEditorLandscaping_CategoryButtons(int param_1, ...);
 

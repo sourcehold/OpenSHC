@@ -8,13 +8,13 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/GameCommand.hpp"
-#include "OpenSHC/Commands/GameCommandParameterLocation.hpp"
-#include "OpenSHC/Commands/GameCommandParameterReadWrite.hpp"
-#include "OpenSHC/Commands/GameCommandSchedulingInt.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameModeInt.hpp"
 #include "OpenSHC/Game/Skirmish/SkirmishStatistics.hpp"
+#include "OpenSHC/Synchrony/GameCommand.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
+#include "OpenSHC/Synchrony/GameCommandSchedulingInt.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/Synchrony/HashContainer.hpp"
 #include "OpenSHC/Synchrony/HashDataContainer.hpp"
 #include "OpenSHC/Synchrony/Networking/ChatEvent.hpp"
@@ -37,13 +37,13 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    using OpenSHC::Commands::GameCommand;
-    using OpenSHC::Commands::GameCommandParameterLocation;
-    using OpenSHC::Commands::GameCommandParameterReadWrite;
-    using OpenSHC::Commands::GameCommandSchedulingInt;
-    using OpenSHC::Commands::GameCommandType;
     using OpenSHC::Game::GameModeInt;
     using OpenSHC::Game::Skirmish::SkirmishStatistics;
+    using OpenSHC::Synchrony::GameCommand;
+    using OpenSHC::Synchrony::GameCommandParameterLocation;
+    using OpenSHC::Synchrony::GameCommandParameterReadWrite;
+    using OpenSHC::Synchrony::GameCommandSchedulingInt;
+    using OpenSHC::Synchrony::GameCommandType;
     using OpenSHC::Synchrony::HashContainer;
     using OpenSHC::Synchrony::HashDataContainer;
     using OpenSHC::Synchrony::Networking::ChatEvent;
@@ -331,8 +331,8 @@ namespace Synchrony {
         int mapTimeInTicksSinglePlayer; // 0x00109E9C length: 4
         undefined4 localPlayerMapTime; // 0x00109EA0 length: 4
         undefined4 playerMapTimeSpread; // 0x00109EA4 length: 4
-        undefined4 ticksAheadOfSlowestPlayer; // 0x00109EA8 length: 4
-        undefined4 ticksBehindFastestPlayer; // 0x00109EAC length: 4
+        int ticksAheadOfSlowestPlayer; // 0x00109EA8 length: 4
+        int ticksBehindFastestPlayer; // 0x00109EAC length: 4
         undefined4 field_0x109eb0; // 0x00109EB0 length: 4
         undefined4 field_0x109eb4; // 0x00109EB4 length: 4
         undefined4 field_0x109eb8; // 0x00109EB8 length: 4

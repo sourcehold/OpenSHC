@@ -1,6 +1,6 @@
 #include "../GameSynchronyState.func.hpp"
 
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -8,7 +8,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    using Commands::GameCommandType;
+    using Synchrony::GameCommandType;
     using WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0048CB00
@@ -56,7 +56,7 @@ namespace Synchrony {
                         this->commandDelay = 30;
                     }
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Commands::GCT_GAME_DESYNCUnk);
+                        Synchrony::GCT_GAME_DESYNCUnk);
                     this->flag_0xbec = 1;
                     for (int _slot = 1; _slot < 9; ++_slot) {
                         this->receivedSyncStatusByPlayerUnk[_slot] = 0;

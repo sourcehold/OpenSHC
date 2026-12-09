@@ -33,13 +33,13 @@ namespace AI {
         // the original leaves mapper untouched when farmType is none of the four below
         MappersEnum mapper;
         if (farmType == Map::Buildings::BT_WHEATFARM) {
-            mapper = Commands::M_MAPPER_WHEATFARM;
+            mapper = Map::M_MAPPER_WHEATFARM;
         } else if (farmType == Map::Buildings::BT_HOPFARM) {
-            mapper = Commands::M_MAPPER_HOPSFARM;
+            mapper = Map::M_MAPPER_HOPSFARM;
         } else if (farmType == Map::Buildings::BT_APPLEFARM) {
-            mapper = Commands::M_MAPPER_APPLEFARM;
+            mapper = Map::M_MAPPER_APPLEFARM;
         } else if (farmType == Map::Buildings::BT_DAIRYFARM) {
-            mapper = Commands::M_MAPPER_CATTLEFARM;
+            mapper = Map::M_MAPPER_CATTLEFARM;
         }
         int const campX = DAT_GameState::instance.playerDataArray[playerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]

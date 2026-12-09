@@ -17,8 +17,8 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/HoveredState.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
@@ -81,19 +81,19 @@ namespace Game {
                 if (DAT_GameSynchronyState::instance.syncStatus == 10) {
                     DAT_GameSynchronyState::instance.syncStatus = 11;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Commands::GCT_SHARE_GAME_STATE_PARTIAL_HASHES);
+                        Synchrony::GCT_SHARE_GAME_STATE_PARTIAL_HASHES);
                     return;
                 }
                 if (DAT_GameSynchronyState::instance.syncStatus == 1) {
                     DAT_GameSynchronyState::instance.syncStatus = 2;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Commands::GCT_SHARE_DESYNC_HASHES);
+                        Synchrony::GCT_SHARE_DESYNC_HASHES);
                     return;
                 }
                 if (DAT_GameSynchronyState::instance.syncStatus == 3) {
                     DAT_GameSynchronyState::instance.syncStatus = 4;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Commands::GCT_SEND_KEEP_ALIVE);
+                        Synchrony::GCT_SEND_KEEP_ALIVE);
                     return;
                 }
             }
@@ -103,7 +103,7 @@ namespace Game {
             && timeGetTime() - DAT_GameSynchronyState::instance.quitGameVoteRequestTime > 11000) {
             DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 2;
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Commands::GCT_SEND_QUIT_GAME_VOTE);
+                Synchrony::GCT_SEND_QUIT_GAME_VOTE);
         }
         if (MACRO_CALL_MEMBER(GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()
             && (DAT_GameCore::instance.gamePausedLogical == 0

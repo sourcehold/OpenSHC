@@ -2,7 +2,7 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
 #include "OpenSHC/Text/Enums/HelpTextPicturePositionToken.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -79,8 +79,7 @@ namespace Text {
                                         DAT_WideCharMultiByteState::ptr)(resourceNameChars, resourceName);
 
                                     bool validPic = true;
-                                    if (!MACRO_CALL_MEMBER(
-                                            UI::Rendering::TextureRenderCore_Func::checkGfxResourceExists,
+                                    if (!MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::checkGfxResourceExists,
                                             DAT_TextureRenderCoreObject::ptr)(resourceNameChars)) {
                                         validPic = false;
                                     } else if (!MACRO_CALL(OS_Func::__stricmp)(
