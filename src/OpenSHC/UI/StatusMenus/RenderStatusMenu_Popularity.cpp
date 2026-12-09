@@ -147,6 +147,7 @@ namespace UI {
         int const foodTypesEaten
             = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                   .foodTypesCurrentlyEaten;
+        // 0 and 1 are tested on their own first, as in the original (without the test, it loses the match)
         if (foodTypesEaten != 0 && foodTypesEaten != 1) {
             if (foodTypesEaten == 2) {
                 foodValue += 25;

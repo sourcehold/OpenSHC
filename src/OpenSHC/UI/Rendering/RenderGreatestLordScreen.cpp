@@ -40,6 +40,8 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D5810
     void Rendering::RenderGreatestLordScreen()
     {
+        // one player counter for all the loops: the rows then take it over in the star loop's register, as in the
+        // original (a counter per loop gets a slot of its own and loses the match)
         int player;
         // the tables, one entry per player slot (index 0 unused), as separate arrays: as one struct, the date written
         // into the statistic orders takes the address of all of them (the star loop then reads its count each pass)

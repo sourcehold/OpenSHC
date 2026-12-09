@@ -32,11 +32,15 @@ namespace Rendering {
         void AIMessageQueue::playAiLordMessage(int x, int y)
         {
             DWORD const now = timeGetTime();
+            // set before the early return: the original zeroes it before the first call (after the return, it loses
+            // the match)
             int yOffset = 0;
             if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
                 return;
             }
             if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
+                // two arms with the same -40: the original tests the barracks tab first and the mercenary post
+                // after it (one || test loses the match)
                 if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
                     yOffset = -40;
                 } else if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_MERCENARYPOST) {
