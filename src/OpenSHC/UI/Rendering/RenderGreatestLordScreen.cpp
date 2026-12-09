@@ -41,7 +41,6 @@ namespace UI {
     void Rendering::RenderGreatestLordScreen()
     {
         int columnOffset;
-        int index;
         int x;
         int player;
         // the tables, one entry per player slot (index 0 unused), as separate arrays: as one struct, the date written
@@ -98,9 +97,9 @@ namespace UI {
                 }
             }
 
-            // bubble sort every order at once; index is the pass here and the rank further down
-            for (index = 8; index > 0; --index) {
-                for (int i = 1; i < index; ++i) {
+            // bubble sort every order at once
+            for (int pass = 8; pass > 0; --pass) {
+                for (int i = 1; i < pass; ++i) {
                     int const first = overallOrder[i];
                     int const firstScore = MACRO_CALL(OpenSHC::UI::GreatestLord_Func::ComputeSkMasterScore)(first);
                     int const second = overallOrder[i + 1];
@@ -316,55 +315,55 @@ namespace UI {
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             // the icons' y, set again after each shown row (one computed inside the loop loses the match)
             int iconY = y - 18;
-            for (index = 0; index < 8; ++index) {
+            for (int rank = 0; rank < 8; ++rank) {
                 switch (DAT_FinalResultsOrderByColumn::instance) {
                 case 0:
-                    player = overallOrder[index + 1];
+                    player = overallOrder[rank + 1];
                     break;
                 case 1:
-                    player = statOrder[0][index + 1];
+                    player = statOrder[0][rank + 1];
                     break;
                 case 2:
-                    player = statOrder[1][index + 1];
+                    player = statOrder[1][rank + 1];
                     break;
                 case 3:
-                    player = statOrder[10][index + 1];
+                    player = statOrder[10][rank + 1];
                     break;
                 case 4:
-                    player = statOrder[3][index + 1];
+                    player = statOrder[3][rank + 1];
                     break;
                 case 5:
-                    player = statOrder[2][index + 1];
+                    player = statOrder[2][rank + 1];
                     break;
                 case 6:
-                    player = statOrder[5][index + 1];
+                    player = statOrder[5][rank + 1];
                     break;
                 case 7:
-                    player = statOrder[6][index + 1];
+                    player = statOrder[6][rank + 1];
                     break;
                 case 8:
-                    player = statOrder[7][index + 1];
+                    player = statOrder[7][rank + 1];
                     break;
                 case 9:
-                    player = statOrder[8][index + 1];
+                    player = statOrder[8][rank + 1];
                     break;
                 case 10:
-                    player = statOrder[4][index + 1];
+                    player = statOrder[4][rank + 1];
                     break;
                 case 11:
-                    player = statOrder[11][index + 1];
+                    player = statOrder[11][rank + 1];
                     break;
                 case 12:
-                    player = statOrder[12][index + 1];
+                    player = statOrder[12][rank + 1];
                     break;
                 case 13:
-                    player = statOrder[13][index + 1];
+                    player = statOrder[13][rank + 1];
                     break;
                 case 14:
-                    player = statOrder[14][index + 1];
+                    player = statOrder[14][rank + 1];
                     break;
                 case 15:
-                    player = statOrder[15][index + 1];
+                    player = statOrder[15][rank + 1];
                     break;
                 }
                 if (!DAT_GameSynchronyState::instance.finalResults.active[player]) {
