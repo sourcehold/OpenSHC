@@ -61,7 +61,7 @@ namespace UI {
         }
         int y = DAT_MenuHandlerState::instance.y;
 
-        for (player = 1; player < 9; ++player) {
+        for (player = 1; player < countof(points); ++player) {
             points[player] = 0;
         }
         for (player = 1; player < countof(DAT_GameSynchronyState::instance.finalResults.finalKillMatrix); ++player) {
@@ -82,7 +82,7 @@ namespace UI {
             }
             losses[player] = lossCount;
         }
-        for (player = 1; player < 9; ++player) {
+        for (player = 1; player < countof(stars); ++player) {
             stars[player] = 0;
         }
         {
@@ -90,15 +90,15 @@ namespace UI {
             // 7 iron, 8 pitch, 9 unused, 10 losses, 11 weapons, 12 buildings lost, 13 troops, 14 received, 15 sent
             // (in a block of its own: the date text below then shares its slot, as in the original)
             int statOrder[16][9];
-            for (player = 1; player < 9; ++player) {
+            for (player = 1; player < countof(overallOrder); ++player) {
                 overallOrder[player] = player;
-                for (int stat = 0; stat < 16; ++stat) {
+                for (int stat = 0; stat < countof(statOrder); ++stat) {
                     statOrder[stat][player] = player;
                 }
             }
 
             // bubble sort every order at once
-            for (int pass = 8; pass > 0; --pass) {
+            for (int pass = countof(overallOrder) - 1; pass > 0; --pass) {
                 for (int i = 1; i < pass; ++i) {
                     int const first = overallOrder[i];
                     int const firstScore = MACRO_CALL(OpenSHC::UI::GreatestLord_Func::ComputeSkMasterScore)(first);
@@ -281,7 +281,7 @@ namespace UI {
             if (DAT_GameSynchronyState::instance.finalResults.active[1]) {
                 starLimitUnk = 8;
             }
-            for (player = 1; player < 9; ++player) {
+            for (player = 1; player < countof(stars); ++player) {
                 stars[player] = points[player] / 3;
                 if (stars[player] > 5) {
                     stars[player] = 5;
@@ -315,7 +315,7 @@ namespace UI {
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             // the icons' y, set again after each shown row (one computed inside the loop loses the match)
             int iconY = y - 18;
-            for (int rank = 0; rank < 8; ++rank) {
+            for (int rank = 0; rank < countof(overallOrder) - 1; ++rank) {
                 switch (DAT_FinalResultsOrderByColumn::instance) {
                 case 0:
                     player = overallOrder[rank + 1];
