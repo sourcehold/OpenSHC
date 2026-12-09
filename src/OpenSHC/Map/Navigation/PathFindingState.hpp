@@ -108,7 +108,7 @@ namespace Map {
 
             int findClosestTileToStartingTile(int param_1);
 
-            void findNextTileInExistingSearchThatIsModuloDistanceAway(int modulo, int x, int y);
+            int findNextTileInExistingSearchThatIsModuloDistanceAway(int modulo, int x, int y);
 
             dword pathFindingResultBased(int param_1, int x, int y, int extraDistance);
 
