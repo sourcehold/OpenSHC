@@ -2133,7 +2133,7 @@ namespace UI {
                                                 == DAT_ViewportRenderState::instance.viewportState.mouseX
                                             && DAT_00b9841c::instance
                                                 == DAT_ViewportRenderState::instance.viewportState.mouseY
-                                            && (moveFlags = 1, (int)(now - TIME_PreviousClick::instance) < 500)) {
+                                            && (int)(now - TIME_PreviousClick::instance) < 500) {
                                             moveFlags = 129;
                                         }
                                         DAT_00b98420::instance = DAT_ViewportRenderState::instance.viewportState.mouseX;
