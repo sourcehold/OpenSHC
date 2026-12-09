@@ -71,7 +71,8 @@ namespace UI {
             ushort const pixel
                 = surface[this->currentImageWidth * (DAT_MouseState::instance.screenSpaceY - DAT_ButtonY::instance)
                     + (DAT_MouseState::instance.screenSpaceX - DAT_ButtonX::instance)];
-            if (pixel != (ushort)COL_MAGENTA::instance.shortValue && (char)(pixel & 0x1f) >= 31) {
+            char const alpha = pixel & 0x1f;
+            if (pixel != (ushort)COL_MAGENTA::instance.shortValue && alpha >= 31) {
                 return TRUE;
             }
             return FALSE;
