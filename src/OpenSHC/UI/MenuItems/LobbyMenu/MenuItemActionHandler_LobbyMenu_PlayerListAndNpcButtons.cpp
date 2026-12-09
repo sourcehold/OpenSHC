@@ -145,7 +145,7 @@ namespace UI {
             // message 21: the lord's line when he is taken out of the lobby (22 is the one when he joins)
             MACRO_CALL(OpenSHC::UI::Helpers_Func::PlayAMessageFromAI)(
                 DAT_GameSynchronyState::instance.currentAIArray[playerID], 21);
-            DAT_GameSynchronyState::instance.currentAIArray[playerID] = 0;
+            DAT_GameSynchronyState::instance.currentAIArray[playerID] = OpenSHC::AI::AITA_NULL;
             MACRO_CALL(OpenSHC::Synchrony::Actions_Func::RemovePositionOfPlayer)(playerID);
             MACRO_CALL_MEMBER(
                 OpenSHC::Synchrony::GameSynchronyState_Func::reorderTeamsAndPositions, DAT_GameSynchronyState::ptr)();
