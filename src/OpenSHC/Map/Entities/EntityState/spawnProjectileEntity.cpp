@@ -181,20 +181,8 @@ namespace Map {
                 this->entityArray[entityID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
                 DAT_GameCore::instance.uniqueGameObjectTracker = DAT_GameCore::instance.uniqueGameObjectTracker + 1;
             }
-            /*
-              Reading mapTimeInTicks after the targetY store instead of before it
-              (`targetY = ...; dVar2 = mapTimeInTicks;`) is structurally closer:
-              structural_diff kind 0.9946 -> 0.9973 (delta 0 both), but reccmp drops
-              98.4% -> 98.2% (normalized 86.3% -> 85.1%), so the higher-raw order
-              stays. In that form the targetY store moves up to the start of the
-              block, but ahead of the unitID_OR_seaGullID store instead of after
-              it, the mapTimeInTicks load takes eax instead of ecx, the targetX
-              store still comes after heightDifference where the original makes
-              it right after unitID_OR_seaGullID, and the param_11 load
-              (ax) comes late instead of first.
-             */
-            dVar2 = DAT_GameCore::instance.mapTimeInTicks;
             this->entityArray[entityID].targetY = (short)targetY;
+            dVar2 = DAT_GameCore::instance.mapTimeInTicks;
             this->entityArray[entityID].unitID_OR_seaGullID = (short)unitID;
             this->entityArray[entityID].targetZ = (short)targetZUnk;
             this->entityArray[entityID].field_0x34 = dVar2;

@@ -1183,7 +1183,7 @@ SHC_3BB0A8C1_0x00404A10 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00404A70 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00404AE0 | 98.4% | entityID and the constant 1 swap edi/ebp; field-store scheduling (targetX before targetY measured worse)
+SHC_3BB0A8C1_0x00404AE0 | 98.2% | entityID and the constant 1 swap edi/ebp; field-store scheduling: targetY store ahead of unitID_OR_seaGullID, mapTimeInTicks in eax (orig ecx), targetX store after heightDifference (orig right after unitID_OR_seaGullID), param_11 load late
 
 SHC_3BB0A8C1_0x00404B70 | 0.0% | Pending
 
