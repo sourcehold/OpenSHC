@@ -340,7 +340,7 @@ namespace UI {
                         iVar6 = MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::findOrAddSoundName,
                             DAT_TextEditorState::ptr)(DAT_ResourceManager::instance.strFileTitle);
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::helpToken_insertSpaceForHelpTextToken,
-                            DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_STRING);
+                            DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_SOUND);
                         DAT_TextEditorState::instance
                             .DAT_PointerToTemporaryTextMemory[DAT_TextEditorState::instance.activeHelpHotspotIndex]
                             = L'\v';
@@ -352,7 +352,7 @@ namespace UI {
                             = L'\v';
                         iVar6 = MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextEditorState_Func::helpToken_getHelpTokenAdvanceLength,
-                            DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_STRING);
+                            DAT_TextEditorState::ptr)(OpenSHC::Text::Enums::HTT_SOUND);
                         DAT_TextEditorState::instance.activeHelpHotspotIndex += iVar6;
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText,
                             DAT_TextEditorState::ptr)();
