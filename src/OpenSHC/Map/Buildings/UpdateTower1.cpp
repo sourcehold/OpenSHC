@@ -1,5 +1,6 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -45,14 +46,13 @@ namespace Map {
             cracks = 8;
         }
         if (cracks != 0) {
-            int seed = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1;
-            if (cracks > 0) {
-                int slot = seed >> 8;
-                for (int i = cracks; i != 0; --i) {
-                    damage[slot & 7] = (seed & 0xf) + 1;
-                    ++seed;
-                    ++slot;
-                }
+            for (int i = 0; i < cracks; ++i) {
+                damage[((DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 >> 8)
+                           + i)
+                    & 7]
+                    = ((DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 + i)
+                          & 0xf)
+                    + 1;
             }
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage5 = damage[0];
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraOverlayImage6 = damage[1];
