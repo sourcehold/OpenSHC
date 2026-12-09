@@ -933,8 +933,12 @@ namespace UI {
                                                             == Game::GM_SOLITARY
                                                         || !DAT_GameState::instance.mapAndTime.skirmishStrongWalls
                                                         || unitType == Map::Units::UT_S_BATTERINGRAM
-                                                        || 4 < DAT_BuildingsState::instance.buildings[id].buildingType
-                                                                - 0x4aU) {
+                                                        // BT_TOWER1 to BT_TOWER5 as one unsigned compare: as two
+                                                        // compares the code differs
+                                                        || (uint)(DAT_BuildingsState::instance.buildings[id]
+                                                                      .buildingType
+                                                               - Map::Buildings::BT_TOWER1)
+                                                            > Map::Buildings::BT_TOWER5 - Map::Buildings::BT_TOWER1) {
                                                         if (attackRange != -1) {
                                                             attackRange = 100000000;
                                                             dy = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::
@@ -1556,8 +1560,8 @@ namespace UI {
                                          .BuildingLayer[DAT_ViewportRenderState::instance.viewportState.cursorTile];
                                 if (id != 0) {
                                     buildingType = DAT_BuildingsState::instance.buildings[id].buildingType;
-                                    if ((short)buildingType >= 40) {
-                                        if ((short)buildingType < 45) {
+                                    if (buildingType >= Map::Buildings::BT_MANORHOUSE) {
+                                        if (buildingType < Map::Buildings::BT_KEEPFIVE + 1) {
                                             if (DAT_BuildingsState::instance.buildings[id].owner
                                                 == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
                                                 lordMayAct = 1;
