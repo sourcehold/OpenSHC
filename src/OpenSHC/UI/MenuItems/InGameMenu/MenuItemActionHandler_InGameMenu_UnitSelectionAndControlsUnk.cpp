@@ -18,6 +18,7 @@
 #include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
+#include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Player/PlayerData.hpp"
@@ -1935,7 +1936,8 @@ namespace UI {
                                     if (siegeUnitSelectedUnk) {
                                         MACRO_CALL_MEMBER(
                                             UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                                            DAT_BottomLeftTextDisplayState::ptr)(1, 257, 0, 0, 105, 2000);
+                                            DAT_BottomLeftTextDisplayState::ptr)(
+                                            1, DE::SHCDE::TEXT_MISC2, 0, 0, 105, 2000);
                                         break;
                                     }
                                 } else {
