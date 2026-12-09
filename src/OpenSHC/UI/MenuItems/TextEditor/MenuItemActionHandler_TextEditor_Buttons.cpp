@@ -40,17 +40,25 @@ namespace UI {
                 DAT_TextEditorState::instance.helpContentScrollOffsetY = iVar4;
                 return;
             case -2:
-                iVar5 = DAT_TextEditorState::instance.topVisibleLineIndex
-                    - DAT_TextEditorState::instance.dialogContentHeight;
                 iVar4 = DAT_TextEditorState::instance.helpContentScrollOffsetY;
-                if (iVar4 < ((iVar5 <= 0) - 1 & iVar5) - 18) {
+                if (iVar4 < max(DAT_TextEditorState::instance.topVisibleLineIndex
+                                    - DAT_TextEditorState::instance.dialogContentHeight,
+                                0)
+                        - 18) {
                     iVar4 += 18;
-                    if (iVar4 <= ((iVar5 <= 0) - 1 & iVar5)) {
-                        DAT_TextEditorState::instance.helpContentScrollOffsetY = iVar4;
-                        return;
+                    if (iVar4 > max(DAT_TextEditorState::instance.topVisibleLineIndex
+                                - DAT_TextEditorState::instance.dialogContentHeight,
+                            0)) {
+                        iVar4 = max(DAT_TextEditorState::instance.topVisibleLineIndex
+                                - DAT_TextEditorState::instance.dialogContentHeight,
+                            0);
                     }
+                } else {
+                    iVar4 = max(DAT_TextEditorState::instance.topVisibleLineIndex
+                            - DAT_TextEditorState::instance.dialogContentHeight,
+                        0);
                 }
-                DAT_TextEditorState::instance.helpContentScrollOffsetY = (iVar5 <= 0) - 1 & iVar5;
+                DAT_TextEditorState::instance.helpContentScrollOffsetY = iVar4;
                 return;
             case -3:
                 if (DAT_TextEditorState::instance.useAlternateHelpTab != 0) {
