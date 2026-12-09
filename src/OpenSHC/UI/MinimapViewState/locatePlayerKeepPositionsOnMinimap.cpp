@@ -61,7 +61,7 @@ namespace UI {
                 if (row >= 400) {
                     return;
                 }
-                if (scale != 2 || (row * heightFactor & 1) == 0) {
+                if (scale != 2 || ((row * heightFactor) & 1) == 0) {
                     int const lastColumn = columns / divisor - firstColumn;
                     for (int column = firstColumn; column < lastColumn; ++column) {
                         int const x = (column - firstColumn) * widthFactor + rowX;
