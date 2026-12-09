@@ -225,13 +225,12 @@ namespace AI {
                 int tribeID = MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::assignRequiredIdleEngineersToNewTribe,
                     this)(playerID, remainingEngineers);
                 int unitArea
-                    = (short)
-                          DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
+                    = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
                 int targetUnitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
                 if (targetUnitID == 0)
                     continue;
-                int targetArea = (short)DAT_TileMapState::instance
-                                     .PathConnectionLayer[DAT_UnitsState::instance.units[targetUnitID].tile];
+                int targetArea
+                    = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[targetUnitID].tile];
                 if (MACRO_CALL_MEMBER(
                         OpenSHC::Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
                         DAT_PathFindingState::ptr)(playerID, unitArea, targetArea, 0)
