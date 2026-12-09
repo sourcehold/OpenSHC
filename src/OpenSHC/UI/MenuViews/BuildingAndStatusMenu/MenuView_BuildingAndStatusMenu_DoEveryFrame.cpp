@@ -68,10 +68,7 @@ namespace UI {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 switch (DAT_GameCore::instance.activeMenuTab.inBuildingTab) {
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BARRACKS:
-                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_RecruitingBuilding)();
-                    break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_MERCPOST:
-                    // the original keeps this arm apart from the barracks' one; MSVC merges the two here
                     MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_RecruitingBuilding)();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_KEEP:
