@@ -18,7 +18,7 @@ namespace UI {
             RECT destinationRect;
             RECT sourceRect;
             int menuBarHeight = 128;
-            BOOL mapBltPending = FALSE;
+            BOOLEnum mapBltPending = FALSE;
             if (request >= 100) {
                 request -= 100;
             }
