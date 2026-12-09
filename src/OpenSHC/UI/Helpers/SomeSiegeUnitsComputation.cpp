@@ -20,19 +20,21 @@ namespace UI {
         // pointer, read in both loops, gives the original's order of the products in each)
         int (*const baseUnits)[3] = DAT_SiegeInformationArray_2::instance[1];
         int total = INT_ARRAY_00b960b8::instance[1];
-        for (int unit = 0; unit < 7; ++unit) {
-            for (int value = 0; value < 3; ++value) {
+        for (int unit = 0; unit < countof(DAT_SiegeInformationArray::instance); ++unit) {
+            for (int value = 0; value < countof(DAT_SiegeInformationArray::instance[0]); ++value) {
                 total += baseUnits[unit][value] * unitValues[unit * 3 + value];
             }
         }
-        int budgets[4];
-        for (int budget = 0; budget < 4; ++budget) {
+        int budgets[countof(INT_ARRAY_00b960b8::instance)];
+        for (int budget = 0; budget < countof(budgets); ++budget) {
             budgets[budget] = slotPercentages[budget] * total / 100;
         }
-        for (int setup = 0; setup < 4; ++setup) {
+        for (int setup = 0; setup < countof(INT_ARRAY_00b960b8::instance); ++setup) {
             INT_ARRAY_00b960b8::instance[setup] = DAT_SiegeRemainingPoints::instance;
             // The 7 units by 3 values are copied as one run of 21 (nested loops compile to different code).
-            for (int value = 0; value < 21; ++value) {
+            for (int value = 0;
+                value < countof(DAT_SiegeInformationArray::instance) * countof(DAT_SiegeInformationArray::instance[0]);
+                ++value) {
                 DAT_SiegeInformationArray_2::instance[setup][value / 3][value % 3]
                     = DAT_SiegeInformationArray::instance[value / 3][value % 3];
             }
@@ -41,7 +43,7 @@ namespace UI {
             int const percentage = slotPercentages[slot];
             int cost = 0;
             // The three values are written out: a loop over them compiles to different code.
-            for (int unit = 0; unit < 7; ++unit) {
+            for (int unit = 0; unit < countof(DAT_SiegeInformationArray::instance); ++unit) {
                 DAT_SiegeInformationArray_2::instance[1][unit][0]
                     = DAT_SiegeInformationArray_2::instance[slot][unit][0] * 100 / percentage;
                 DAT_SiegeInformationArray_2::instance[1][unit][1]
@@ -58,14 +60,14 @@ namespace UI {
             }
         }
         // The other setups are scaled from setup 1.
-        for (int other = 0; other < 4; ++other) {
+        for (int other = 0; other < countof(INT_ARRAY_00b960b8::instance); ++other) {
             if (other == slot || other == 1) {
                 continue;
             }
             int const percentage = slotPercentages[other];
             int cost = 0;
-            for (int unit = 0; unit < 7; ++unit) {
-                for (int value = 0; value < 3; ++value) {
+            for (int unit = 0; unit < countof(DAT_SiegeInformationArray::instance); ++unit) {
+                for (int value = 0; value < countof(DAT_SiegeInformationArray::instance[0]); ++value) {
                     DAT_SiegeInformationArray_2::instance[other][unit][value]
                         = baseUnits[unit][value] * percentage / 100;
                     cost += DAT_SiegeInformationArray_2::instance[other][unit][value] * unitValues[unit * 3 + value];
