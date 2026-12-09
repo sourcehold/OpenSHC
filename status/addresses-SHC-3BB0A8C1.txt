@@ -25465,7 +25465,7 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 51.9% | Register allocation: the original keeps isClimbable in ebp and the constants 0x100/1 in edi; ours gives ebp to curY (round-1 key -69, isClimbable -72, both behind the re-split) and edi to isClimbable, so curY is not spilled, the 0x100/1 uses stay immediates and the PathLinkage test operand order differs
+SHC_3BB0A8C1_0x004A97D0 | 51.9% | kind 0.951/6 (a logic-word local reaches 0.961/4 at 37.9%, recorded in a comment); register allocation: the original keeps isClimbable in ebp and the constants 0x100/1 in edi; ours gives ebp to curY (round-1 key -69, isClimbable -72, both behind the re-split) and edi to isClimbable, so curY is not spilled, the 0x100/1 uses stay immediates and the PathLinkage test operand order differs
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 
