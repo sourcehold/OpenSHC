@@ -20,6 +20,8 @@ namespace OpenSHC {
 namespace Game {
 
     using Map::Buildings::BuildingLogicalState;
+    using Map::Buildings::BuildingType;
+    using Map::Units::UnitType;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00458280
     void GameStateStructures::spawnMotherOrChild()
@@ -31,21 +33,17 @@ namespace Game {
             return;
         }
         for (int playerID = 1; playerID < 9; ++playerID) {
-            // if has keep and campground
             if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id <= 0
                 || this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id <= 0) {
                 continue;
             }
-            // Only spawn in non-multiplayer
             if (DAT_GameSynchronyState::instance.currentGameMode == GM_SKIRMISH_SINGLE_PLAYER) {
                 if (DAT_GameState::instance.playerDataArray[playerID].someCount46 != 0) {
-                    // if total enemy troop value < 101
                     if (DAT_GameState::instance.playerDataArray[playerID].totalEnemyTroopValue > 100) {
                         DAT_GameState::instance.playerDataArray[playerID].someCount46 = 0;
                         continue;
                     }
                 } else {
-                    // if total enemy troop value < 41
                     if (DAT_GameState::instance.playerDataArray[playerID].totalEnemyTroopValue > 40) {
                         continue;
                     }
@@ -69,7 +67,6 @@ namespace Game {
                 if (spawnBudget <= 0) {
                     break;
                 }
-                // if building has no unit
                 if (DAT_BuildingsState::instance.buildings[buildingID].unitRefID == 0) {
                     short motherEntryX = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
                     if (motherEntryX > 0) {
@@ -82,7 +79,6 @@ namespace Game {
                                 DAT_UnitsState::ptr)(playerID, playerID, motherEntryX * 8, motherEntryY * 8,
                                 DAT_TileMapState::instance.HeightLayer[motherTile], Map::Units::UT_MOTHER);
                             if (motherUnitID != 0) {
-                                // store in unitRef
                                 DAT_BuildingsState::instance.buildings[buildingID].unitRefID = (short)motherUnitID;
                                 DAT_BuildingsState::instance.buildings[buildingID].unitRefUID
                                     = DAT_UnitsState::instance.units[motherUnitID].uid;
@@ -98,7 +94,6 @@ namespace Game {
                         }
                     }
                 } else if (DAT_GameState::instance.playerDataArray[playerID].popularity / 100 >= 50) {
-                    // if popularity is higher than 49
                     --DAT_BuildingsState::instance.buildings[buildingID].childSpawnCountdown;
                     if (DAT_BuildingsState::instance.buildings[buildingID].childSpawnCountdown <= 0
                         && DAT_BuildingsState::instance.buildings[buildingID].maxOccupants
@@ -125,7 +120,6 @@ namespace Game {
                                         [DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount]
                                         = DAT_UnitsState::instance.units[childUnitID].uid;
                                     int workplaceUID = DAT_BuildingsState::instance.buildings[buildingID].uid;
-                                    // increment currentEmployeeCount of building
                                     ++DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount;
                                     DAT_UnitsState::instance.units[childUnitID].workplaceBuildingID_1
                                         = (short)buildingID;
