@@ -62,6 +62,7 @@ namespace Map {
         {
             int _bestUnitID = 0;
             int _bestThreat = 0;
+            int _threat;
             this->calculations++;
             this->searchGeneration++;
             if (this->searchGeneration > 32000) {
@@ -73,9 +74,10 @@ namespace Map {
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            int const _startTile = DAT_ViewportRenderState::instance.translationMatrix[param_3].addXgetTile + param_2;
-            this->searchQueue.tilesQueue[0] = _startTile;
-            DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
+            this->searchQueue.tilesQueue[0]
+                = DAT_ViewportRenderState::instance.translationMatrix[param_3].addXgetTile + param_2;
+            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
+                = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
@@ -123,26 +125,26 @@ namespace Map {
                     switch (DAT_UnitsState::instance.units[_unitID].unitType) {
                     case UT_S_MANGONEL:
                     case UT_S_BALLISTA:
-                        param_3 = 40;
+                        _threat = 40;
                         break;
                     case UT_S_TREBUCHET:
-                        param_3 = 30;
+                        _threat = 30;
                         break;
                     case UT_E_ENGINEER:
                     case UT_S_CATAPULT:
                     case UT_A_FIRETHROWER:
-                        param_3 = 20;
+                        _threat = 20;
                         break;
                     case UT_E_ARCHER:
                     case UT_E_XBOW:
                     case UT_A_ARCHER:
                     case UT_A_HARCHER:
                     case UT_S_FBALLISTA:
-                        param_3 = 12;
+                        _threat = 12;
                         break;
                     case UT_LORD:
                     case UT_A_SLINGER:
-                        param_3 = 8;
+                        _threat = 8;
                         break;
                     case UT_E_SPEAR:
                     case UT_E_LADDER:
@@ -150,23 +152,23 @@ namespace Map {
                     case UT_S_BATTERINGRAM:
                     case UT_S_SHIELD:
                     case UT_A_SLAVE:
-                        param_3 = 4;
+                        _threat = 4;
                         break;
                     case UT_E_MACE:
                     case UT_E_MONK:
-                        param_3 = 2;
+                        _threat = 2;
                         break;
                     case UT_E_PIKE:
                     case UT_E_SWORD:
                     case UT_E_KNIGHT:
                     case UT_A_ASSASSIN:
                     case UT_A_SWORDSMAN:
-                        param_3 = 0;
+                        _threat = 0;
                         break;
                     }
-                    param_3 = param_3 + 1 + this->searchQueue.currentDistance;
-                    if (param_3 > _bestThreat) {
-                        _bestThreat = param_3;
+                    _threat = _threat + 1 + this->searchQueue.currentDistance;
+                    if (_threat > _bestThreat) {
+                        _bestThreat = _threat;
                         _bestUnitID = _unitID;
                     }
                 }
