@@ -66,17 +66,20 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
                 = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+            if (this->searchQueue.readIndex == this->searchQueue.writeIndex) {
+                return;
+            }
             PathFindingStatePartB* _queue = &this->searchQueue;
-            while (_queue->readIndex != _queue->writeIndex) {
-                int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+            for (;;) {
+                int _tile = _queue->tilesQueue[_queue->readIndex];
                 if (_tile < 0) {
                     return;
                 }
                 if (_tile >= MC_MAP_TILES_COUNT) {
                     return;
                 }
-                int _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
-                int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                int _x = _queue->xQueue[_queue->readIndex];
+                int _y = _queue->yQueue[_queue->readIndex];
                 // an enemy wall, tower or gatehouse of the target player (any enemy with
                 // targetPlayerID 0)
                 if ((DAT_TileMapState::instance.LogicLayer[_tile] & L_WALL_OR_GATEHOUSE) != 0
@@ -106,8 +109,8 @@ namespace Map {
                         return;
                     }
                 }
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
-                if (this->searchQueue.currentDistance > distance) {
+                _queue->currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                if (_queue->currentDistance > distance) {
                     return;
                 }
                 // tunnel through open ground, empty tiles and towers, but not water, rocks,
@@ -125,21 +128,20 @@ namespace Map {
                                     .buildingType,
                                 _type >= BT_TOWER1 && _type <= BT_TOWER3))
                         && (_logic & L_MOAT) == 0) {
-                        DAT_TileMapState::instance.CertainPathLayer[_next]
-                            = (short)this->searchQueue.currentDistance + 1;
+                        DAT_TileMapState::instance.CertainPathLayer[_next] = (short)_queue->currentDistance + 1;
                         DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
-                        this->searchQueue.xQueue[this->searchQueue.writeIndex]
+                        _queue->xQueue[_queue->writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                   .short_.xOffset
                             + _x;
-                        this->searchQueue.yQueue[this->searchQueue.writeIndex]
+                        _queue->yQueue[_queue->writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                   .short_.yOffset
                             + _y;
-                        this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
-                        this->searchQueue.writeIndex++;
-                        if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
-                            this->searchQueue.writeIndex = 0;
+                        _queue->tilesQueue[_queue->writeIndex] = _next;
+                        _queue->writeIndex++;
+                        if (_queue->writeIndex >= MC_MAP_TILES_COUNT) {
+                            _queue->writeIndex = 0;
                         }
                     }
                 }
