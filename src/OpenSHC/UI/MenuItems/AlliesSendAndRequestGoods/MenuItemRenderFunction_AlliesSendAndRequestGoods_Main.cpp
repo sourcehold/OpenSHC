@@ -56,7 +56,8 @@ namespace UI {
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                         actionParam * 2 + 618, DAT_ButtonX::instance + xOffset, DAT_ButtonY::instance);
                 }
-                if (actionParam + 1 == 8) {
+                // the partial pitch's slot shows the pitch count
+                if (actionParam + 1 == OpenSHC::Game::Resources::RT_PARTIALPITCH) {
                     --actionParam;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
