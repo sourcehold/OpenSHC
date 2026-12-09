@@ -248,8 +248,9 @@ namespace Rendering {
                 probeIndex = (probeX / 32) + (probeY / 16) * 401 + orientationBase;
             } else {
                 int probeX = ((mouseXScreenSpace * 2 + 160) - this->windowX) + this->viewportState.viewportX;
-                probeRowY = ((this->viewportState.viewportY % 16 - this->windowY) + probeDoubledY) & 0xf;
-                int probeY = (this->viewportState.viewportY - this->windowY) + probeDoubledY;
+                int const windowTop = this->windowY;
+                probeRowY = ((this->viewportState.viewportY % 16 - windowTop) + probeDoubledY) & 0xf;
+                int probeY = (this->viewportState.viewportY - windowTop) + probeDoubledY;
                 probeIndex = (probeY / 16) * 401 + (probeX / 32) + orientationBase;
             }
 

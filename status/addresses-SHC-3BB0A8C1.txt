@@ -37217,7 +37217,7 @@ SHC_3BB0A8C1_0x004E8429 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E842A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004E8430 | 77.8% | kind 0.951/delta 9 (sub-tile index as subX * 2 + subY * 16 like the original; raw 78.9 -> 77.8); round-3 search (140 permutations, best quick_diff 0.8107): the original spills windowY/windowX to the stack and keeps mouseY in ebp, and holds a zero in ecx across the minimap branch; register allocation
+SHC_3BB0A8C1_0x004E8430 | 78.9% | kind 0.955/delta 9 (sub-tile index as subX * 2 + subY * 16 like the original; windowY read once into a local in the zoomed-out probe arm); round-3 search (140 permutations, best quick_diff 0.8107): the original spills windowY/windowX to the stack and keeps mouseY in ebp, and holds a zero in ecx across the minimap branch; register allocation
 
 SHC_3BB0A8C1_0x004E8BFC | 0.0% | Pending
 
