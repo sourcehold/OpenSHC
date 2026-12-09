@@ -15,21 +15,21 @@ namespace UI {
         // The value table starts at ARCHER (7 entries of 3), the slot percentages at field_0x548dc.
         int* const unitValues = &DAT_RenderingDefinedData::instance.ARCHER;
         int* const slotPercentages = &DAT_RenderingDefinedData::instance.field_0x548dc;
+        // Setup 1's units: the total is summed from them, and the other setups are scaled from them below (the
+        // pointer, read in both loops, gives the original's order of the products in each)
+        int (*const baseUnits)[3] = DAT_SiegeInformationArray_2::instance[1];
         int total = INT_ARRAY_00b960b8::instance[1];
         for (int unit = 0; unit < 7; ++unit) {
             for (int value = 0; value < 3; ++value) {
-                total += DAT_SiegeInformationArray_2::instance[1][unit][value] * unitValues[unit * 3 + value];
+                total += baseUnits[unit][value] * unitValues[unit * 3 + value];
             }
         }
         int budgets[4];
         for (int budget = 0; budget < 4; ++budget) {
             budgets[budget] = slotPercentages[budget] * total / 100;
         }
-        INT_ARRAY_00b960b8::instance[0] = DAT_SiegeRemainingPoints::instance;
-        INT_ARRAY_00b960b8::instance[1] = DAT_SiegeRemainingPoints::instance;
-        INT_ARRAY_00b960b8::instance[2] = DAT_SiegeRemainingPoints::instance;
-        INT_ARRAY_00b960b8::instance[3] = DAT_SiegeRemainingPoints::instance;
         for (int setup = 0; setup < 4; ++setup) {
+            INT_ARRAY_00b960b8::instance[setup] = DAT_SiegeRemainingPoints::instance;
             // The 7 units by 3 values are copied as one run of 21.
             for (int value = 0; value < 21; ++value) {
                 DAT_SiegeInformationArray_2::instance[setup][value / 3][value % 3]
@@ -55,6 +55,7 @@ namespace UI {
                 INT_ARRAY_00b960b8::instance[1] = 0;
             }
         }
+        // The other setups are scaled from setup 1.
         for (int other = 0; other < 4; ++other) {
             if (other == slot || other == 1) {
                 continue;
@@ -64,7 +65,7 @@ namespace UI {
             for (int unit = 0; unit < 7; ++unit) {
                 for (int value = 0; value < 3; ++value) {
                     DAT_SiegeInformationArray_2::instance[other][unit][value]
-                        = DAT_SiegeInformationArray_2::instance[1][unit][value] * percentage / 100;
+                        = baseUnits[unit][value] * percentage / 100;
                     cost += DAT_SiegeInformationArray_2::instance[other][unit][value] * unitValues[unit * 3 + value];
                 }
             }
