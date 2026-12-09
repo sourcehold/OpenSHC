@@ -355,6 +355,7 @@ namespace Map {
                     }
                 }
                 if (this->units[DAT_CurrentUnitSlotID::instance].enemyNoticeFrequencyUnk != 0) {
+                    // the mask and the random value through a pointer (read like the test above, they lose the match)
                     Unit* const _unit = &this->units[DAT_CurrentUnitSlotID::instance];
                     int const _noticeFrequency = _unit->enemyNoticeFrequencyUnk;
                     if ((DAT_GameState::instance.mapAndTime.totalGameTicksUnk & _noticeFrequency)
@@ -576,7 +577,7 @@ namespace Map {
                             if (this->units[_slot].state.generic == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
                                 && this->units[_slot].disappearFadeAlphaCountdown != 0
                                 && this->units[_slot].fadeType == 0) {
-                                /* the global, not _slot: measured, MSVC then keeps the slot in ecx as the original */
+                                // the global here, not _slot (_slot here loses the match)
                                 this->units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown = 0;
                             }
                             ++this->units[_slot].field_0x37e;
