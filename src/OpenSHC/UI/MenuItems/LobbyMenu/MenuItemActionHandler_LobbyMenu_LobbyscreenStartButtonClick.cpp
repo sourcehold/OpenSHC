@@ -9,9 +9,9 @@
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -123,14 +123,14 @@ namespace UI {
                     DAT_GameSynchronyState::instance
                         .DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState::instance.currentPlayerSlotID] ^= 1;
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
                 }
                 if (DAT_GameSynchronyState::instance.isHost
                     && DAT_GameSynchronyState::instance
                             .DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                         != 0) {
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
                 }
                 break;
             case 4:
@@ -161,15 +161,15 @@ namespace UI {
                         OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(9);
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
                     if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                         DAT_GameCore::instance.isSkirmishTrail = FALSE;
                         MACRO_CALL(OpenSHC::UI::Actions_Func::LaunchSkirmishGame)(0);
                     } else {
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_START_MULTIPLAYER_GAME);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_START_MULTIPLAYER_GAME);
                     }
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -181,7 +181,7 @@ namespace UI {
                     --DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
                     if (DAT_GameSynchronyState::instance.isHost) {
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_CHANGE_MAP_SELECTION);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
                     }
                 }
                 break;
@@ -192,7 +192,7 @@ namespace UI {
                     ++DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
                     if (DAT_GameSynchronyState::instance.isHost) {
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_CHANGE_MAP_SELECTION);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
                     }
                 }
                 break;
@@ -264,7 +264,7 @@ namespace UI {
                             = DAT_GameSynchronyState::instance.playerPositionsArray[position];
                         DAT_GameSynchronyState::instance.playerPositionsArray[position] = dragged;
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
                         break;
                     }
                 }
@@ -276,7 +276,7 @@ namespace UI {
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0
                     = DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[mapIndex];
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UNKNOWN_103);
+                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_103);
                 break;
             case 413:
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(

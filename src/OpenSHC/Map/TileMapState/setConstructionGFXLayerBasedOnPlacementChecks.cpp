@@ -1,12 +1,12 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -78,9 +78,9 @@ namespace Map {
                     }
                     i++;
                 } while (i < this->constructionTileCount);
-                if (command == OpenSHC::Commands::M_MAPPER_KEEP1 || command == OpenSHC::Commands::M_MAPPER_KEEP2
-                    || command == OpenSHC::Commands::M_MAPPER_KEEP3) {
-                    int const keepIndex = command - OpenSHC::Commands::M_MAPPER_KEEP1;
+                if (command == OpenSHC::Map::M_MAPPER_KEEP1 || command == OpenSHC::Map::M_MAPPER_KEEP2
+                    || command == OpenSHC::Map::M_MAPPER_KEEP3) {
+                    int const keepIndex = command - OpenSHC::Map::M_MAPPER_KEEP1;
                     for (int part = 0; part != countof(DAT_TerrainDefinedData::instance.keepDoorOffsets[0][0]);
                         part++) {
                         XYPair const& offset = DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][part];
@@ -136,17 +136,15 @@ namespace Map {
                         j++;
                     } while (j < this->constructionTileCount);
                 }
-                if (command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1A
-                    || command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1B
-                    || command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1C
-                    || command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1D) {
+                if (command == OpenSHC::Map::M_MAPPER_GATE_WOOD1A || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1B
+                    || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1C || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1D) {
                     MappersEnum const gateCommand = (MappersEnum)command;
                     int const tower1X = DAT_TerrainDefinedData::instance
-                                            .gateTowerChecks[gateCommand - OpenSHC::Commands::M_MAPPER_GATE_WOOD1A]
+                                            .gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A]
                                             .x1
                         + originX;
                     int const tower1Y = DAT_TerrainDefinedData::instance
-                                            .gateTowerChecks[gateCommand - OpenSHC::Commands::M_MAPPER_GATE_WOOD1A]
+                                            .gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A]
                                             .y1
                         + originY;
                     int j = 0;
@@ -163,11 +161,11 @@ namespace Map {
                         j++;
                     } while (j < this->constructionTileCount);
                     int const tower2X = DAT_TerrainDefinedData::instance
-                                            .gateTowerChecks[gateCommand - OpenSHC::Commands::M_MAPPER_GATE_WOOD1A]
+                                            .gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A]
                                             .x2
                         + originX;
                     int const tower2Y = DAT_TerrainDefinedData::instance
-                                            .gateTowerChecks[gateCommand - OpenSHC::Commands::M_MAPPER_GATE_WOOD1A]
+                                            .gateTowerChecks[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A]
                                             .y2
                         + originY;
                     j = 0;
@@ -187,12 +185,12 @@ namespace Map {
                         int const tile = DAT_ViewportRenderState::instance
                                              .translationMatrix[DAT_TerrainDefinedData::instance
                                                                     .gateHouseTiles[gateCommand
-                                                                        - OpenSHC::Commands::M_MAPPER_GATE_WOOD1A][j]
+                                                                        - OpenSHC::Map::M_MAPPER_GATE_WOOD1A][j]
                                                                     .y
                                                  + originY]
                                              .addXgetTile
                             + DAT_TerrainDefinedData::instance
-                                  .gateHouseTiles[gateCommand - OpenSHC::Commands::M_MAPPER_GATE_WOOD1A][j]
+                                  .gateHouseTiles[gateCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A][j]
                                   .x
                             + originX;
                         this->ConstructionGFXLayer[tile]
@@ -201,8 +199,8 @@ namespace Map {
                             ? 55
                             : 62;
                     }
-                } else if (command == OpenSHC::Commands::M_MAPPER_BARRACKS_EURO
-                    || command == OpenSHC::Commands::M_MAPPER_BARRACKS_ARAB) {
+                } else if (command == OpenSHC::Map::M_MAPPER_BARRACKS_EURO
+                    || command == OpenSHC::Map::M_MAPPER_BARRACKS_ARAB) {
                     int const rightX = originX + 5;
                     int j = 0;
                     do {
@@ -256,8 +254,8 @@ namespace Map {
                         }
                         j++;
                     } while (j < this->constructionTileCount);
-                } else if (command == OpenSHC::Commands::M_MAPPER_ENGINEERS_GUILD
-                    || command == OpenSHC::Commands::M_MAPPER_TUNNELERS_GUILD) {
+                } else if (command == OpenSHC::Map::M_MAPPER_ENGINEERS_GUILD
+                    || command == OpenSHC::Map::M_MAPPER_TUNNELERS_GUILD) {
                     y = originY + 5;
                     int j = 0;
                     do {
@@ -276,7 +274,7 @@ namespace Map {
                         }
                         j++;
                     } while (j < this->constructionTileCount);
-                } else if (command == OpenSHC::Commands::M_MAPPER_OIL_SMELTER) {
+                } else if (command == OpenSHC::Map::M_MAPPER_OIL_SMELTER) {
                     y = originY + 4;
                     int j = 0;
                     do {
@@ -299,21 +297,19 @@ namespace Map {
                 return;
             }
         }
-        if (command == OpenSHC::Commands::M_MAPPER_WHEATFARM) {
+        if (command == OpenSHC::Map::M_MAPPER_WHEATFARM) {
             size = 3;
-        } else if (command == OpenSHC::Commands::M_MAPPER_HOPSFARM) {
+        } else if (command == OpenSHC::Map::M_MAPPER_HOPSFARM) {
             size = 3;
-        } else if (command == OpenSHC::Commands::M_MAPPER_APPLEFARM) {
+        } else if (command == OpenSHC::Map::M_MAPPER_APPLEFARM) {
             size = 3;
-        } else if (command == OpenSHC::Commands::M_MAPPER_CATTLEFARM) {
+        } else if (command == OpenSHC::Map::M_MAPPER_CATTLEFARM) {
             size = 3;
-        } else if (command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1A
-            || command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1C || command == OpenSHC::Commands::M_MAPPER_GATE_STONE1A
-            || command == OpenSHC::Commands::M_MAPPER_GATE_STONE2A) {
+        } else if (command == OpenSHC::Map::M_MAPPER_GATE_WOOD1A || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1C
+            || command == OpenSHC::Map::M_MAPPER_GATE_STONE1A || command == OpenSHC::Map::M_MAPPER_GATE_STONE2A) {
             this->gateOrientationVariant = 81;
-        } else if (command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1B
-            || command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1D || command == OpenSHC::Commands::M_MAPPER_GATE_STONE1B
-            || command == OpenSHC::Commands::M_MAPPER_GATE_STONE2B) {
+        } else if (command == OpenSHC::Map::M_MAPPER_GATE_WOOD1B || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1D
+            || command == OpenSHC::Map::M_MAPPER_GATE_STONE1B || command == OpenSHC::Map::M_MAPPER_GATE_STONE2B) {
             this->gateOrientationVariant = 80;
         }
         MappersEnum const buildingCommand = (MappersEnum)command;
@@ -338,7 +334,7 @@ namespace Map {
             } else {
                 sprite = this->buildingSpriteID1;
             }
-            if (command == OpenSHC::Commands::M_MAPPER_DRAWBRIDGE && rotation != CD_NORTH) {
+            if (command == OpenSHC::Map::M_MAPPER_DRAWBRIDGE && rotation != CD_NORTH) {
                 if (rotation == CD_EAST) {
                     rotation = 3;
                 } else if (rotation == CD_SOUTH) {
@@ -354,7 +350,7 @@ namespace Map {
                     DAT_BuildingsState::ptr)(buildingCommand)
                 == OpenSHC::Map::Buildings::BT_UNKNOWN1) {
                 sprite += DAT_BuildingDefinedData::instance
-                              .UnknownVariations[buildingCommand - OpenSHC::Commands::M_MAPPER_UNKNOWN_248];
+                              .UnknownVariations[buildingCommand - OpenSHC::Map::M_MAPPER_UNKNOWN_248];
             } else if (MACRO_CALL_MEMBER(
                            OpenSHC::Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
                            DAT_BuildingsState::ptr)(buildingCommand)
@@ -376,10 +372,9 @@ namespace Map {
             }
             i++;
         } while (i < this->constructionTileCount);
-        if (command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1A || command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1B
-            || command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1C
-            || command == OpenSHC::Commands::M_MAPPER_GATE_WOOD1D) {
-            int const gateIndex = buildingCommand - OpenSHC::Commands::M_MAPPER_GATE_WOOD1A;
+        if (command == OpenSHC::Map::M_MAPPER_GATE_WOOD1A || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1B
+            || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1C || command == OpenSHC::Map::M_MAPPER_GATE_WOOD1D) {
+            int const gateIndex = buildingCommand - OpenSHC::Map::M_MAPPER_GATE_WOOD1A;
             int const tower1X = DAT_TerrainDefinedData::instance.gateTowerPlacements[gateIndex].x1;
             int const tower1Y = DAT_TerrainDefinedData::instance.gateTowerPlacements[gateIndex].y1;
             int const tower1Rotation = DAT_TerrainDefinedData::instance.gateTowerPlacements[gateIndex].rotationIndex1;
@@ -466,7 +461,7 @@ namespace Map {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
             }
-        } else if (command == OpenSHC::Commands::M_MAPPER_WHEATFARM) {
+        } else if (command == OpenSHC::Map::M_MAPPER_WHEATFARM) {
             int j = 0;
             do {
                 int const tile
@@ -491,7 +486,7 @@ namespace Map {
                 }
                 j++;
             } while (j < countof(DAT_TerrainDefinedData::instance.WheatFarmTiles[0]));
-        } else if (command == OpenSHC::Commands::M_MAPPER_HOPSFARM) {
+        } else if (command == OpenSHC::Map::M_MAPPER_HOPSFARM) {
             int j = 0;
             do {
                 int const tile
@@ -517,7 +512,7 @@ namespace Map {
                 }
                 j++;
             } while (j < countof(DAT_TerrainDefinedData::instance.HopFarmProperty1[0]));
-        } else if (command == OpenSHC::Commands::M_MAPPER_CATTLEFARM) {
+        } else if (command == OpenSHC::Map::M_MAPPER_CATTLEFARM) {
             for (int j = 0; j < 23; j++) {
                 int const tile
                     = DAT_ViewportRenderState::instance
@@ -547,7 +542,7 @@ namespace Map {
                     this->MiscDisplayLayer[tile] |= MD_PREVIEW_IGNORES_PLACEMENT_FAIL;
                 }
             }
-        } else if (command == OpenSHC::Commands::M_MAPPER_APPLEFARM) {
+        } else if (command == OpenSHC::Map::M_MAPPER_APPLEFARM) {
             int j = 0;
             do {
                 XYPair const& offset = DAT_TerrainDefinedData::instance.AppleFarmOffsets[j];
@@ -559,8 +554,7 @@ namespace Map {
                 }
                 j++;
             } while (j < countof(DAT_TerrainDefinedData::instance.AppleFarmOffsets));
-        } else if (command == OpenSHC::Commands::M_MAPPER_BARRACKS_EURO
-            || command == OpenSHC::Commands::M_MAPPER_BARRACKS_ARAB) {
+        } else if (command == OpenSHC::Map::M_MAPPER_BARRACKS_EURO || command == OpenSHC::Map::M_MAPPER_BARRACKS_ARAB) {
             x = originX + 5;
             int j = 0;
             do {
@@ -600,7 +594,7 @@ namespace Map {
                 }
                 j++;
             } while (j < this->constructionTileCount);
-        } else if (command == OpenSHC::Commands::M_MAPPER_ENGINEERS_GUILD) {
+        } else if (command == OpenSHC::Map::M_MAPPER_ENGINEERS_GUILD) {
             y = originY + 5;
             int j = 0;
             do {
@@ -614,7 +608,7 @@ namespace Map {
                 }
                 j++;
             } while (j < this->constructionTileCount);
-        } else if (command == OpenSHC::Commands::M_MAPPER_TUNNELERS_GUILD) {
+        } else if (command == OpenSHC::Map::M_MAPPER_TUNNELERS_GUILD) {
             y = originY + 5;
             int j = 0;
             do {
@@ -628,7 +622,7 @@ namespace Map {
                 }
                 j++;
             } while (j < this->constructionTileCount);
-        } else if (command == OpenSHC::Commands::M_MAPPER_OIL_SMELTER) {
+        } else if (command == OpenSHC::Map::M_MAPPER_OIL_SMELTER) {
             y = originY + 4;
             int j = 0;
             do {
@@ -642,7 +636,7 @@ namespace Map {
                 }
                 j++;
             } while (j < this->constructionTileCount);
-        } else if (command == OpenSHC::Commands::M_MAPPER_KEEP1) {
+        } else if (command == OpenSHC::Map::M_MAPPER_KEEP1) {
             if (this->mapOrientation == MO_EAST) {
                 keepSpriteVariant = 1;
             }
@@ -707,11 +701,11 @@ namespace Map {
                 }
                 j++;
             } while (j < this->constructionTileCount);
-        } else if (command == OpenSHC::Commands::M_MAPPER_KEEP2 || command == OpenSHC::Commands::M_MAPPER_KEEP3) {
+        } else if (command == OpenSHC::Map::M_MAPPER_KEEP2 || command == OpenSHC::Map::M_MAPPER_KEEP3) {
             if (this->mapOrientation == MO_EAST) {
                 keepSpriteVariant = 1;
             }
-            int const keepIndex = buildingCommand - OpenSHC::Commands::M_MAPPER_KEEP1;
+            int const keepIndex = buildingCommand - OpenSHC::Map::M_MAPPER_KEEP1;
             int const tile1
                 = DAT_ViewportRenderState::instance
                       .translationMatrix[DAT_TerrainDefinedData::instance.keepDoorOffsets[keepIndex][0][0].y + originY]

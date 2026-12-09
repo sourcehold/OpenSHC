@@ -1,6 +1,6 @@
 #include "../TextManager.func.hpp"
 
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Text/Enums/SlantedFontSet.hpp"
 
@@ -21,9 +21,8 @@ namespace Text {
         int bgr24, SlantedFontSetInt digitSet, BOOL useCurrentXOffsetUnk)
     {
         int imageOffset = 0;
-        Rendering::Colors::RGB15 const fillColor
-            = MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::transformBGR24ToScreenColor,
-                DAT_TextureRenderCoreObject::ptr)(bgr24);
+        Rendering::Colors::RGB15 const fillColor = MACRO_CALL_MEMBER(
+            UI::Drawing::TextureRenderCore_Func::transformBGR24ToScreenColor, DAT_TextureRenderCoreObject::ptr)(bgr24);
         if (useCurrentXOffsetUnk == FALSE) {
             this->currentXOffset_0x0 = 0;
         }
@@ -84,7 +83,7 @@ namespace Text {
         RenderTargetInt const previousDrawBuffer = DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue;
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = DAT_TextManagerObject::instance.textSurfaceTarget;
         int const imageID = imageOffset + GMFirstPictureIndex::instance[IO::Graphics::GID_FONT_SLANTED];
-        MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderTextChar, DAT_TextureRenderCoreObject::ptr)(
+        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderTextChar, DAT_TextureRenderCoreObject::ptr)(
             this->currentXOffset_0x0 + xPosUnk, glyphHeight + yPosUnk, imageID, FRT_BLENDED_COLOR, glyphHeight,
             fillColor, 0);
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = previousDrawBuffer;

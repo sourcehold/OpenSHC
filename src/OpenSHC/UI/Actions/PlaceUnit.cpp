@@ -5,13 +5,13 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Map/Floaters/FloaterVariationFlags.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -64,37 +64,37 @@ namespace UI {
         GmID secondGmID;
         // the cases in the order of the original's code: the Arab units stand between 280 and 281
         switch (DAT_TileMapState::instance.currentMapperCommand) {
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ARCHERS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ARCHERS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_ARCHER;
             tribeType = OpenSHC::AI::Tribes::AITT_ARCHERS;
             unitType = OpenSHC::Map::Units::UT_E_ARCHER;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_SPEARMEN:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_SPEARMEN:
             gmID = OpenSHC::IO::Graphics::GID_BODY_SPEARMAN;
             tribeType = OpenSHC::AI::Tribes::AITT_SPEARMEN;
             unitType = OpenSHC::Map::Units::UT_E_SPEAR;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_PIKEMEN:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_PIKEMEN:
             gmID = OpenSHC::IO::Graphics::GID_BODY_PIKEMAN;
             tribeType = OpenSHC::AI::Tribes::AITT_PIKEMEN;
             unitType = OpenSHC::Map::Units::UT_E_PIKE;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_MACEMEN:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_MACEMEN:
             gmID = OpenSHC::IO::Graphics::GID_BODY_MACEMAN;
             tribeType = OpenSHC::AI::Tribes::AITT_MACEMEN;
             unitType = OpenSHC::Map::Units::UT_E_MACE;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_XBOWMEN:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_XBOWMEN:
             gmID = OpenSHC::IO::Graphics::GID_BODY_CROSSBOWMAN;
             tribeType = OpenSHC::AI::Tribes::AITT_CROSSBOWMEN;
             unitType = OpenSHC::Map::Units::UT_E_XBOW;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_SWORDSMEN:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_SWORDSMEN:
             gmID = OpenSHC::IO::Graphics::GID_BODY_SWORDSMAN;
             tribeType = OpenSHC::AI::Tribes::AITT_SWORDSMEN;
             unitType = OpenSHC::Map::Units::UT_E_SWORD;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_KNIGHTS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_KNIGHTS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_KNIGHT;
             secondGmID = OpenSHC::IO::Graphics::GID_BODY_KNIGHT_TOP;
             tribeType = OpenSHC::AI::Tribes::AITT_KNIGHTS;
@@ -103,65 +103,65 @@ namespace UI {
             blockingLogicMask
                 |= OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE | OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_LADDERMEN:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_LADDERMEN:
             gmID = OpenSHC::IO::Graphics::GID_BODY_LADDER_BEARER;
             tribeType = OpenSHC::AI::Tribes::AITT_LADDERMEN;
             unitType = OpenSHC::Map::Units::UT_E_LADDER;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ENGINEERS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ENGINEERS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_SIEGE_ENGINEER;
             tribeType = OpenSHC::AI::Tribes::AITT_ENGINEERS;
             unitType = OpenSHC::Map::Units::UT_E_ENGINEER;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ENGINEERS_POTS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ENGINEERS_POTS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_SIEGE_ENGINEER;
             tribeType = OpenSHC::AI::Tribes::AITT_ENGINEERS;
             unitType = OpenSHC::Map::Units::UT_E_ENGINEER;
             imageID = 629;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_MONKS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_MONKS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_FIGHTING_MONK;
             tribeType = OpenSHC::AI::Tribes::AITT_HOPS_FARMER_UNK;
             unitType = OpenSHC::Map::Units::UT_E_MONK;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ARAB_BOW:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ARAB_BOW:
             gmID = OpenSHC::IO::Graphics::GID_BODY_ARAB_SHORTBOW;
             tribeType = OpenSHC::AI::Tribes::AITT_ARAB_ARCHER;
             unitType = OpenSHC::Map::Units::UT_A_ARCHER;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ARAB_SLAVE:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ARAB_SLAVE:
             gmID = OpenSHC::IO::Graphics::GID_BODY_ARAB_SLAVE;
             tribeType = OpenSHC::AI::Tribes::AITT_ARAB_SLAVE;
             unitType = OpenSHC::Map::Units::UT_A_SLAVE;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ARAB_SLINGER:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ARAB_SLINGER:
             gmID = OpenSHC::IO::Graphics::GID_BODY_ARAB_SLINGER;
             tribeType = OpenSHC::AI::Tribes::AITT_ARAB_SLINGER;
             unitType = OpenSHC::Map::Units::UT_A_SLINGER;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ARAB_ASSASIN:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ARAB_ASSASIN:
             gmID = OpenSHC::IO::Graphics::GID_BODY_ARAB_ASSASIN;
             tribeType = OpenSHC::AI::Tribes::AITT_ARAB_ASSASSIN;
             unitType = OpenSHC::Map::Units::UT_A_ASSASSIN;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ARAB_HORSEMAN:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ARAB_HORSEMAN:
             gmID = OpenSHC::IO::Graphics::GID_BODY_HORSE_ARCHER;
             tribeType = OpenSHC::AI::Tribes::AITT_ARAB_HORSE_ARCHER;
             secondGmID = OpenSHC::IO::Graphics::GID_BODY_HORSE_ARCHER_TOP;
             unitType = OpenSHC::Map::Units::UT_A_HARCHER;
             secondImageID = 1;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ARAB_SWORDSMAN:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ARAB_SWORDSMAN:
             gmID = OpenSHC::IO::Graphics::GID_BODY_ARAB_SWORDSMAN;
             tribeType = OpenSHC::AI::Tribes::AITT_ARAB_SWORDSMAN;
             unitType = OpenSHC::Map::Units::UT_A_SWORDSMAN;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ARAB_GRENADIER:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ARAB_GRENADIER:
             gmID = OpenSHC::IO::Graphics::GID_BODY_ARAB_GRENADIER;
             tribeType = OpenSHC::AI::Tribes::AITT_ARAB_FIRETHROWER;
             unitType = OpenSHC::Map::Units::UT_A_FIRETHROWER;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_ARAB_BALLISTA:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_ARAB_BALLISTA:
             gmID = OpenSHC::IO::Graphics::GID_BODY_ARAB_BALLISTA;
             secondGmID = OpenSHC::IO::Graphics::GID_BODY_ARAB_BALLISTA;
             secondImageID = 169;
@@ -170,7 +170,7 @@ namespace UI {
             blockingLogicMask
                 |= OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE | OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_CATAPULTS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_CATAPULTS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_CATAPULT;
             secondGmID = OpenSHC::IO::Graphics::GID_BODY_CATAPULT;
             unitType = OpenSHC::Map::Units::UT_S_CATAPULT;
@@ -178,7 +178,7 @@ namespace UI {
             blockingLogicMask
                 |= OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE | OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_TREBUCHETS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_TREBUCHETS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_TREBUTCHET;
             secondGmID = OpenSHC::IO::Graphics::GID_BODY_TREBUTCHET;
             unitType = OpenSHC::Map::Units::UT_S_TREBUCHET;
@@ -186,7 +186,7 @@ namespace UI {
             blockingLogicMask
                 |= OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE | OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_SIEGE_TOWERS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_SIEGE_TOWERS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_SIEGE_TOWER;
             secondGmID = OpenSHC::IO::Graphics::GID_BODY_SIEGE_TOWER;
             secondImageID = 9;
@@ -194,7 +194,7 @@ namespace UI {
             blockingLogicMask
                 |= OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE | OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_BATTERING_RAMS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_BATTERING_RAMS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_BATTERING_RAM;
             secondGmID = OpenSHC::IO::Graphics::GID_BODY_BATTERING_RAM;
             secondImageID = 77;
@@ -202,13 +202,13 @@ namespace UI {
             blockingLogicMask
                 |= OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE | OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_PORTABLE_SHIELDS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_PORTABLE_SHIELDS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_SHIELD;
             unitType = OpenSHC::Map::Units::UT_S_SHIELD;
             blockingLogicMask
                 |= OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE | OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
             break;
-        case OpenSHC::Commands::M_MAPPER_PEOPLE_TUNNELERS:
+        case OpenSHC::Map::M_MAPPER_PEOPLE_TUNNELERS:
             gmID = OpenSHC::IO::Graphics::GID_BODY_TUNNELOR;
             tribeType = OpenSHC::AI::Tribes::AITT_TUNNELERS;
             unitType = OpenSHC::Map::Units::UT_TUNNELER;
@@ -302,8 +302,7 @@ namespace UI {
                     unitType, OpenSHC::Map::Units::UT_NONE, DAT_TileMapState::instance.unitPlacementCount, 0);
                 DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = OpenSHC::Map::Units::STBT_1;
                 DAT_TribesState::instance.tribes[tribeID].initialMoveOrderGiven = 1;
-                if (DAT_TileMapState::instance.currentMapperCommand
-                    == OpenSHC::Commands::M_MAPPER_PEOPLE_ENGINEERS_POTS) {
+                if (DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_PEOPLE_ENGINEERS_POTS) {
                     // the engineers with pots start with oil in them
                     for (int i = 0; i < DAT_TileMapState::instance.unitPlacementCount; ++i) {
                         DAT_UnitsState::instance

@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/Resources/ResourceTypeInt.hpp"
@@ -34,7 +34,7 @@ namespace UI {
             icon = OpenSHC::Game::Resources::RT_PARTIALPITCH;
         }
         // the selected good
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, icon + 98,
             DAT_ARRAY_00618070::instance[DAT_GameState::instance
                                              .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -55,7 +55,7 @@ namespace UI {
             DAT_MenuHandlerState::instance.x + 152, DAT_MenuHandlerState::instance.y + 510, OpenSHC::Text::TTA_LEFT, 0,
             17, FALSE, 0);
         // the gold coin and the player's gold
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 113, DAT_MenuHandlerState::instance.x + 420,
             DAT_MenuHandlerState::instance.y + 537);
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
@@ -68,14 +68,14 @@ namespace UI {
             // the neighbouring goods on the two arrow buttons
             int const previousGood = MACRO_CALL_MEMBER(
                 OpenSHC::Game::GameStateStructures_Func::getPreviousGoodsFilteringUnallowed, DAT_GameState::ptr)(icon);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, previousGood * 2 + 42,
-                DAT_MenuHandlerState::instance.x + 20, DAT_MenuHandlerState::instance.y + 468);
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, previousGood * 2 + 42, DAT_MenuHandlerState::instance.x + 20,
+                DAT_MenuHandlerState::instance.y + 468);
             int const nextGood = MACRO_CALL_MEMBER(
                 OpenSHC::Game::GameStateStructures_Func::getNextGoodFilteringUnallowed, DAT_GameState::ptr)(icon);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, nextGood * 2 + 42,
-                DAT_MenuHandlerState::instance.x + 144, DAT_MenuHandlerState::instance.y + 468);
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, nextGood * 2 + 42, DAT_MenuHandlerState::instance.x + 144,
+                DAT_MenuHandlerState::instance.y + 468);
         }
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }
