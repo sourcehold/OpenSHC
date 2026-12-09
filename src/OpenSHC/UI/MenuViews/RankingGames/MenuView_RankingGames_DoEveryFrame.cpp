@@ -158,9 +158,10 @@ namespace UI {
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     entry.localTimeDay, x, dateY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x13, FALSE, 0);
+                int const month = entry.localTimeMonth - 1;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, (int)(entry.localTimeMonth - 1)),
+                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
                     x + 4, dateY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x13, TRUE, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     entry.localTimeYear, x + 8, dateY, OpenSHC::Text::TTA_LEFT, 0xccfaff, 0x13, TRUE, 0);
