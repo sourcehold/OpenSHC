@@ -79,7 +79,7 @@ namespace UI {
             INT_0061824c::instance = DAT_GameState::instance.mapAndTime.month;
             DAT_00b9843c::instance = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::chooseHusbandAndWife,
                 DAT_UnitsState::ptr)((int*)DAT_HusbandID::ptr, (int*)DAT_WifeID::ptr);
-            if (DAT_00b9843c::instance == 0) {
+            if (!DAT_00b9843c::instance) {
                 int const noticeY = DAT_MenuHandlerState::instance.y + 517;
                 int const noticeX = DAT_MenuHandlerState::instance.x + 175;
                 // "No Wedding this month"
@@ -113,7 +113,7 @@ namespace UI {
                 }
             }
         }
-        if (DAT_00b9843c::instance != 0) {
+        if (DAT_00b9843c::instance) {
             // the wedding is off when one of the two changed trade
             if (DAT_UnitsState::instance.units[DAT_HusbandID::instance].unitType != DAT_HusbandUnitType::instance) {
                 DAT_00b9843c::instance = 0;
@@ -121,7 +121,7 @@ namespace UI {
             if (DAT_UnitsState::instance.units[DAT_WifeID::instance].unitType != DAT_WifeUnitType::instance) {
                 DAT_00b9843c::instance = 0;
             }
-            if (DAT_00b9843c::instance != 0) {
+            if (DAT_00b9843c::instance) {
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
                     1, DAT_MenuHandlerState::instance.x + 371, DAT_MenuHandlerState::instance.y + 480);
@@ -195,7 +195,7 @@ namespace UI {
                     }
                 }
                 // a wedding is on: no "No Wedding this month"
-                if (DAT_00b9843c::instance != 0) {
+                if (DAT_00b9843c::instance) {
                     return;
                 }
             }
