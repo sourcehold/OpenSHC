@@ -429,6 +429,7 @@ namespace UI {
                         (undefined4)((int)(DAT_TextEditorState::instance.dialogHeight - 45)));
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextEditorState_Func::initializeAndLayoutHelpText, DAT_TextEditorState::ptr)();
+                    return;
                 }
                 DAT_TextEditorState::instance.dialogContentX = DAT_TextEditorState::instance.dialogX + 10;
                 DAT_TextEditorState::instance.dialogContentY = DAT_TextEditorState::instance.dialogY + 10;
