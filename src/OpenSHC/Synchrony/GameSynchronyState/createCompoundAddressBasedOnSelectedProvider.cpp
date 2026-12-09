@@ -41,7 +41,8 @@ namespace Synchrony {
             elementCount = 1;
             strcpy(texts[0], this->stringPointerArray[this->modemScrollbarIndex + this->modemScrollBarOffset]);
             // The original measures the name again for the element's size.
-            if (strlen(texts[0]) != 0) {
+            int const modemNameLength = strlen(texts[0]);
+            if (modemNameLength > 0) {
                 elements[1].guidDataType = GUID_DPAID_Modem::instance;
                 elements[1].dwDataSize = strlen(texts[0]) + 1;
                 elements[1].lpData = texts[0];
