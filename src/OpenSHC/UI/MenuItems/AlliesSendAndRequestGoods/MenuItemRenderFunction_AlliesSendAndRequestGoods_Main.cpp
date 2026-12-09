@@ -86,11 +86,11 @@ namespace UI {
                 // the panel: a frame of 24-pixel pieces, a dark box in it, and what is being sent or asked for
                 int const x = DAT_ButtonX::instance;
                 int const y = DAT_ButtonY::instance;
-                for (int row = 0; row < (int)DAT_ButtonH::instance; row += 24) {
+                for (int row = 0; row < DAT_ButtonH::instance; row += 24) {
                     int picture;
                     if (row == 0) {
                         picture = 1;
-                    } else if (row == (int)DAT_ButtonH::instance - 24) {
+                    } else if (row == DAT_ButtonH::instance - 24) {
                         picture = 13;
                     } else {
                         picture = 7;
@@ -113,7 +113,7 @@ namespace UI {
                     }
                 }
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
-                    DAT_PencilRenderCore::ptr)(x + 24, y + 24, x + 527, (int)DAT_ButtonH::instance - 25 + y, 20);
+                    DAT_PencilRenderCore::ptr)(x + 24, y + 24, x + 527, DAT_ButtonH::instance - 25 + y, 20);
                 int goods = DAT_RequestedGoodsByWhoArray::instance[0];
                 if (goods == 6) {
                     goods = 7;
