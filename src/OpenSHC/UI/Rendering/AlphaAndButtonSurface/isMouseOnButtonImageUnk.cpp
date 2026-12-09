@@ -57,6 +57,8 @@ namespace UI {
                 + DAT_CurrentButtonPictureInGm::instance - 1;
             int const width = DAT_GMImageHeaders::instance.imh[imageIndex].width;
             this->currentImageWidth = width;
+            // this->surfacePtr again, though surface holds it: the original reads the field again for this fill
+            // (surface here loses the match)
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ShortValue, DAT_LowLevelMemory::ptr)(
                 DAT_GMImageHeaders::instance.imh[imageIndex].height * width * sizeof(ushort),
                 COL_MAGENTA::instance.shortValue, this->surfacePtr);

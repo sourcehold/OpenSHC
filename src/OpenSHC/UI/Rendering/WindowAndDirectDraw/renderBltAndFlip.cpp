@@ -77,6 +77,8 @@ namespace UI {
                 if (this->pendingBltMode == 2) {
                     menuBarHeight = 0;
                 }
+                // resolutionX, resolutionY and, in the menu bar blocks, pendingBltMode through the global, not this:
+                // the original reads them at their absolute addresses (0x00F98370, 0x00F98374, 0x00F98408)
                 sourceRect.left = DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX;
                 sourceRect.right = DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX
                     + DAT_WindowAndDirectDraw::instance.resolutionX;
