@@ -15,7 +15,10 @@ namespace Map {
             typedef enum PathFindingConstants {
 
                 PFC_DIRECTIONS = 8, // 0x00000008
-                PFC_SEARCH_GENERATION_LIMIT = 32000 // 0x00007D00
+                PFC_CERTAIN_PATH_FLAG_DISTANCE = 16383, // 0x00003FFF
+                PFC_CERTAIN_PATH_FLAG_PHASE_1 = 16384, // 0x00004000
+                PFC_SEARCH_GENERATION_LIMIT = 32000, // 0x00007D00
+                PFC_CERTAIN_PATH_FLAG_PHASE_0 = 32768 // 0x00008000
 
             } PathFindingConstants;
 
