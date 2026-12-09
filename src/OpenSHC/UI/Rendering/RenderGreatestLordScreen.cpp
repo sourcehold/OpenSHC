@@ -525,6 +525,7 @@ namespace UI {
                 && DAT_GameSynchronyState::instance.finalResults.tail.tail1.yearStart != 0) {
                 // the date text; 288 to 576 bytes put it in the statistic orders' slot, as in the original
                 char dateText[300];
+                // "%s %d - %s %d": the first month and year, then the last
                 MACRO_CALL(OpenSHC::OS_Func::_sprintf)(dateText, s__s__d____s__d_005aaf3c,
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS,
@@ -582,10 +583,12 @@ namespace UI {
 
         // Extreme: show the score and the save file to submit it with
         char scoreText[100];
+        // " : %d        "
         MACRO_CALL(OpenSHC::OS_Func::_sprintf)(scoreText, s____d_005aaf2c,
             MACRO_CALL(OpenSHC::UI::GreatestLord_Func::ComputeSkMasterScore)(
                 DAT_GameSynchronyState::instance.currentPlayerSlotID));
         char saveText[100];
+        // " :   -M%d-%d.sav": the trail's next mission and DAT_00ed3118
         MACRO_CALL(OpenSHC::OS_Func::_sprintf)(
             saveText, s____M_d_d_sav_005aaf18, DAT_GameCore::instance.extremeTrailProgress + 1, DAT_00ed3118::instance);
         int boxRight;
