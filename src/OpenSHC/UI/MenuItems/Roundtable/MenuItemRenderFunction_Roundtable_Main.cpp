@@ -120,6 +120,17 @@ namespace UI {
                             = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                         return;
                     }
+                    // Structurally closer (kind 0.992 -> 0.995, delta 0 both) but only 96.6% instead of 97.2%
+                    // (normalized 85.5% -> 64.9%): the AI variation read into a local just before this call,
+                    //
+                    //   int const variation = DAT_GameSynchronyState::instance.aiVariationArray[playerID];
+                    //   ... currentAIArray[playerID] * 9 + 0xe7 + variation ...
+                    //
+                    // That moves the currentAIArray/aiVariationArray loads above the pushes as in the original,
+                    // but loads them in the order colour, AI type, ButtonY, variation, ButtonX where the original
+                    // has colour, ButtonY, AI type, ButtonX, variation, so ButtonY/ButtonX land in ecx/edx instead
+                    // of edx/edi and the lea operands swap. Locals for both reads, a local for the whole index or
+                    // reordering the sum all score lower.
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
