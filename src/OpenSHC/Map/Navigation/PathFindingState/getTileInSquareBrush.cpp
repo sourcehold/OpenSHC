@@ -66,19 +66,19 @@ namespace Map {
                             if (DAT_TileMapState::instance.WalkLayer[_currentTile] != this->searchGeneration) {
                                 _tracker = _tracker + 1;
                                 if (_tracker >= brushTileIndex) {
-                                    this->resultTile = _currentTile;
                                     this->resultY = DAT_TerrainDefinedData::instance
                                                         .clockwiseCardinalTranslationMatrix[_direction]
                                                         .int_.yOffset
                                         + _y;
+                                    this->resultTile = _currentTile;
                                     return;
                                 }
                                 DAT_TileMapState::instance.WalkLayer[_currentTile] = (short)this->searchGeneration;
-                                _tileArray[_index_3] = _currentTile;
                                 _yArray[_index_3]
                                     = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                           .int_.yOffset
                                     + _y;
+                                _tileArray[_index_3] = _currentTile;
                                 _index_3 = _index_3 + 1;
                                 if (_index_3 >= 80400) {
                                     _index_3 = 0;
