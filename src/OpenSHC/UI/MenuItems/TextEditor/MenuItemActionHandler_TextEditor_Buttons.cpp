@@ -471,6 +471,7 @@ namespace UI {
                                     + 1] = (WCHAR)iVar6;
                         }
                     }
+                    break;
                 case 1:
                     DAT_ResourceManager::instance.strFileTitle[0] = '\0';
                     DAT_ResourceManager::instance.strFile[0] = '\0';
