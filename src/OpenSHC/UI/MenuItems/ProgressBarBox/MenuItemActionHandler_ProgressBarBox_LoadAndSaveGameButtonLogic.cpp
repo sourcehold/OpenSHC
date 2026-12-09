@@ -67,6 +67,7 @@ namespace UI {
             }
             // The original copies the name and appends the extension inline, so the macros are used here.
             char fileName[1008]; // the size of the original's buffer
+            // 32 and 46 save (set by ShowProgressBarSaveLoadDialog), 31 loads (set by ProgressBarRelated)
             switch (DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter) {
             case 32:
             case 46:
@@ -102,6 +103,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName,
                         DAT_ResourceManager::ptr)(OpenSHC::IO::FRT_UNKNOWN, fileName);
                 } else if (DAT_GameSynchronyState::instance.isHost) {
+                    // The host's and the other players' arms are the same: the original has both copies.
                     strcpy(fileName, DAT_GameSynchronyState::instance.shortMapName);
                     // ".msv"
                     strcat(fileName, S__MSV_005A7498);
@@ -160,6 +162,7 @@ namespace UI {
                         && DAT_GameSynchronyState::instance.currentGameMode
                             != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                         if (DAT_GameSynchronyState::instance.isHost) {
+                            // The host's and the other players' arms are the same: the original has both copies.
                             strcpy(fileName, DAT_GameSynchronyState::instance.shortMapName);
                             MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::setTextEntryAndUpdateCursor,
                                 DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_TWO__FILTER_A, fileName);
