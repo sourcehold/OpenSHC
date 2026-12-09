@@ -14,7 +14,7 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00523190
         int TribesState::createTribeWithSpawnedUnit(
-            short someIndex, AITribeType tribeType, int x, int y, int playerID, UnitType unitType, int count)
+            int someIndex, AITribeType tribeType, int x, int y, int playerID, UnitType unitType, int count)
         {
             if (x <= 0 && y <= 0) {
                 return 0;

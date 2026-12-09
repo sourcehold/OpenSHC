@@ -254,7 +254,7 @@ namespace Map {
 
             BOOLEnum healUnitsOfPlayerWithinRadius(int param_1, int param_2, int param_3, int param_4);
 
-            BOOLEnum certainDamageToUnitsUnk(int param_1, int param_2, int param_3, int param_4, undefined4 param_5);
+            BOOLEnum certainDamageToUnitsUnk(int tile, int maxDistance, int playerID, int damage, bool isArrowVolley);
 
             bool pathFindingToAttackCastleIncludingMoat(
                 int playerID, int wallOwnerPlayerID, uint x, uint y, byte* out_reachedWall, int* out_x, int* out_y);
