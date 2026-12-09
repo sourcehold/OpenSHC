@@ -354,22 +354,24 @@ namespace Map {
                         this->units[_targetID].field_0x39a = 1;
                     }
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].enemyNoticeFrequencyUnk != 0
-                    && (DAT_GameState::instance.mapAndTime.totalGameTicksUnk
-                           & this->units[DAT_CurrentUnitSlotID::instance].enemyNoticeFrequencyUnk)
-                        == (this->units[DAT_CurrentUnitSlotID::instance].fixedRng
-                            & this->units[DAT_CurrentUnitSlotID::instance].enemyNoticeFrequencyUnk)) {
-                    if (this->units[DAT_CurrentUnitSlotID::instance].owner == 0) {
-                        this->units[DAT_CurrentUnitSlotID::instance].closestEnemyMicroDistance = MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Units::UnitsState_Func::computeDistanceToNearestEnemyForLegacyMissions, this)(
-                            DAT_CurrentUnitSlotID::instance);
-                    } else {
-                        dword _closestEnemyDistance
-                            = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::findNearestEnemyAndHeadTowardsIt,
+                if (this->units[DAT_CurrentUnitSlotID::instance].enemyNoticeFrequencyUnk != 0) {
+                    Unit* const _unit = &this->units[DAT_CurrentUnitSlotID::instance];
+                    int const _noticeFrequency = _unit->enemyNoticeFrequencyUnk;
+                    if ((DAT_GameState::instance.mapAndTime.totalGameTicksUnk & _noticeFrequency)
+                        == (_unit->fixedRng & _noticeFrequency)) {
+                        if (this->units[DAT_CurrentUnitSlotID::instance].owner == 0) {
+                            this->units[DAT_CurrentUnitSlotID::instance].closestEnemyMicroDistance = MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Units::UnitsState_Func::computeDistanceToNearestEnemyForLegacyMissions,
                                 this)(DAT_CurrentUnitSlotID::instance);
-                        this->units[DAT_CurrentUnitSlotID::instance].closestEnemyMicroDistance = _closestEnemyDistance;
-                        this->units[DAT_CurrentUnitSlotID::instance].assassinsMicroDistanceToEnemyUnk
-                            = this->unitDistanceComputationResultUnk;
+                        } else {
+                            dword _closestEnemyDistance = MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Units::UnitsState_Func::findNearestEnemyAndHeadTowardsIt, this)(
+                                DAT_CurrentUnitSlotID::instance);
+                            this->units[DAT_CurrentUnitSlotID::instance].closestEnemyMicroDistance
+                                = _closestEnemyDistance;
+                            this->units[DAT_CurrentUnitSlotID::instance].assassinsMicroDistanceToEnemyUnk
+                                = this->unitDistanceComputationResultUnk;
+                        }
                     }
                 }
                 short* const _lookForEnemy = &this->units[DAT_CurrentUnitSlotID::instance].lookForEnemy;
@@ -570,13 +572,14 @@ namespace Map {
                             this)(DAT_CurrentUnitSlotID::instance,
                             this->units[DAT_CurrentUnitSlotID::instance].stateBasedSpeed);
                         if (_moved != 0) {
-                            if (this->units[DAT_CurrentUnitSlotID::instance].state.generic
-                                    == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
-                                && this->units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown != 0
-                                && this->units[DAT_CurrentUnitSlotID::instance].fadeType == 0) {
+                            int const _slot = DAT_CurrentUnitSlotID::instance;
+                            if (this->units[_slot].state.generic == OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION
+                                && this->units[_slot].disappearFadeAlphaCountdown != 0
+                                && this->units[_slot].fadeType == 0) {
+                                /* the global, not _slot: measured, MSVC then keeps the slot in ecx as the original */
                                 this->units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown = 0;
                             }
-                            ++this->units[DAT_CurrentUnitSlotID::instance].field_0x37e;
+                            ++this->units[_slot].field_0x37e;
                             if (this->units[DAT_CurrentUnitSlotID::instance].field_0x37e >= 16) {
                                 this->units[DAT_CurrentUnitSlotID::instance].field_0x37e = 0;
                             }
@@ -747,23 +750,23 @@ namespace Map {
                         this->units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown
                             = DAT_UnitPropertiesDefinedData::instance
                                   .FadeAlpha_Values_1_2[(char)this->units[DAT_CurrentUnitSlotID::instance].fadeCounter];
+                        ++this->units[DAT_CurrentUnitSlotID::instance].fadeCounter;
+                    } else if (_fadeType == 2) {
+                        this->units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown
+                            = DAT_UnitPropertiesDefinedData::instance
+                                  .FadeAlpha_Values_1_2[(char)this->units[DAT_CurrentUnitSlotID::instance].fadeCounter];
+                        ++this->units[DAT_CurrentUnitSlotID::instance].fadeCounter;
+                    } else if (_fadeType == 3) {
+                        this->units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown
+                            = DAT_UnitPropertiesDefinedData::instance
+                                  .FadeAlpha_Values_3[(char)this->units[DAT_CurrentUnitSlotID::instance].fadeCounter];
+                        ++this->units[DAT_CurrentUnitSlotID::instance].fadeCounter;
                     } else {
-                        byte _fadeAlpha;
-                        if (_fadeType == 2) {
-                            _fadeAlpha = DAT_UnitPropertiesDefinedData::instance.FadeAlpha_Values_1_2
-                                             [(char)this->units[DAT_CurrentUnitSlotID::instance].fadeCounter];
-                        } else {
-                            if (_fadeType == 3) {
-                                _fadeAlpha = DAT_UnitPropertiesDefinedData::instance.FadeAlpha_Values_3
-                                                 [(char)this->units[DAT_CurrentUnitSlotID::instance].fadeCounter];
-                            } else {
-                                _fadeAlpha = DAT_UnitPropertiesDefinedData::instance.FadeAlpha_Values_4
-                                                 [(char)this->units[DAT_CurrentUnitSlotID::instance].fadeCounter];
-                            }
-                        }
-                        this->units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown = _fadeAlpha;
+                        this->units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown
+                            = DAT_UnitPropertiesDefinedData::instance
+                                  .FadeAlpha_Values_4[(char)this->units[DAT_CurrentUnitSlotID::instance].fadeCounter];
+                        ++this->units[DAT_CurrentUnitSlotID::instance].fadeCounter;
                     }
-                    ++this->units[DAT_CurrentUnitSlotID::instance].fadeCounter;
                     if (this->units[DAT_CurrentUnitSlotID::instance].disappearFadeAlphaCountdown <= 0) {
                         this->units[DAT_CurrentUnitSlotID::instance].fadeType = 0;
                         this->units[DAT_CurrentUnitSlotID::instance].fadeCounter = 0;
