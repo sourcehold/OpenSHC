@@ -31,7 +31,7 @@ namespace UI {
         }
         for (int setup = 0; setup < 4; ++setup) {
             INT_ARRAY_00b960b8::instance[setup] = DAT_SiegeRemainingPoints::instance;
-            // The 7 units by 3 values are copied as one run of 21.
+            // The 7 units by 3 values are copied as one run of 21 (nested loops compile to different code).
             for (int value = 0; value < 21; ++value) {
                 DAT_SiegeInformationArray_2::instance[setup][value / 3][value % 3]
                     = DAT_SiegeInformationArray::instance[value / 3][value % 3];
@@ -40,6 +40,7 @@ namespace UI {
         if (slot != 1) {
             int const percentage = slotPercentages[slot];
             int cost = 0;
+            // The three values are written out: a loop over them compiles to different code.
             for (int unit = 0; unit < 7; ++unit) {
                 DAT_SiegeInformationArray_2::instance[1][unit][0]
                     = DAT_SiegeInformationArray_2::instance[slot][unit][0] * 100 / percentage;
