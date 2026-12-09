@@ -26,14 +26,14 @@ namespace UI {
         DAT_GameLoopDurationBuffer::instance[INT_GameLoopTimeDataIndex::instance] = lastGameLoopDuration;
         DAT_TickRateBuffer::instance[INT_GameLoopTimeDataIndex::instance] = lastGameTickRate;
         ++INT_GameLoopTimeDataIndex::instance;
-        if (INT_GameLoopTimeDataIndex::instance == 100) {
+        if (INT_GameLoopTimeDataIndex::instance == countof(DAT_GameLoopDurationBuffer::instance)) {
             INT_GameLoopTimeDataIndex::instance = 0;
         }
         for (int i = 0; i < countof(DAT_GameLoopDurationBuffer::instance); ++i) {
             durationSum += DAT_GameLoopDurationBuffer::instance[i];
             tickRateSum += DAT_TickRateBuffer::instance[i];
         }
-        int averageDuration = durationSum / 100;
+        int averageDuration = durationSum / countof(DAT_GameLoopDurationBuffer::instance);
         if ((int)elementState != -1000) {
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
                 lastGameLoopDuration, posX, posY + 5, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0080FF,
@@ -42,8 +42,8 @@ namespace UI {
         // The maximum is never used, but the original computes it. Hand-unrolled by five: a plain loop over the
         // entries gives the original's code for this loop, but the duration sum then takes ebp for the whole function.
         int maxDuration = -1;
-        for (int* entry = DAT_GameLoopDurationBuffer::instance; entry < DAT_GameLoopDurationBuffer::instance + 100;
-            entry += 5) {
+        for (int* entry = DAT_GameLoopDurationBuffer::instance;
+            entry < DAT_GameLoopDurationBuffer::instance + countof(DAT_GameLoopDurationBuffer::instance); entry += 5) {
             if (entry[0] > maxDuration) {
                 maxDuration = entry[0];
             }
