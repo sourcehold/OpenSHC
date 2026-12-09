@@ -16961,7 +16961,7 @@ SHC_3BB0A8C1_0x0044F6F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044F850 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044FBF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0044FBF0 | 100.0% | Reimplemented as naked inline assembly; only works if global data is instantiated somewhere
 
 SHC_3BB0A8C1_0x00451E00 | 100.0% | Reimplemented
 
@@ -17021,7 +17021,7 @@ SHC_3BB0A8C1_0x00455390 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004554A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00455540 | 0.0% | Pending
+SHC_3BB0A8C1_0x00455540 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004557B0 | 100.0% | Reimplemented
 
@@ -22581,7 +22581,7 @@ SHC_3BB0A8C1_0x004834B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00483570 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00483850 | 0.0% | Pending
+SHC_3BB0A8C1_0x00483850 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00483A00 | 100.0% | Reimplemented
 
