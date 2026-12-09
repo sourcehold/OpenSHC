@@ -737,19 +737,15 @@ namespace UI {
                                           .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
                                 if ((manningCount) && (DAT_UnitsState::instance.units[targetUnitID].isSelected != 0)) {
                                     int noneArriving = 1;
-                                    if (0 < manningCount) {
-                                        id = DAT_UnitsState::instance.units[targetUnitID]
-                                                 .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
-                                        short* manningEngineer
-                                            = DAT_UnitsState::instance.units[targetUnitID].manningEngineerRef;
-                                        do {
-                                            if (DAT_UnitsState::instance.units[*manningEngineer].state.generic
-                                                == Map::Units::States::US_JESTER_ROAM_TO) {
-                                                noneArriving = 0;
-                                            }
-                                            ++manningEngineer;
-                                            --id;
-                                        } while (id);
+                                    for (int i = 0; i < manningCount; ++i) {
+                                        // 109 for an engineer; UnitState names it only for the jester
+                                        if (DAT_UnitsState::instance
+                                                .units[DAT_UnitsState::instance.units[targetUnitID]
+                                                        .manningEngineerRef[i]]
+                                                .state.generic
+                                            == Map::Units::States::US_JESTER_ROAM_TO) {
+                                            noneArriving = 0;
+                                        }
                                     }
                                     if (noneArriving) {
                                         DAT_TileMapState::instance.pendingUnitCommand = 4;
