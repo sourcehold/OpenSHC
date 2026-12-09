@@ -30,16 +30,16 @@ namespace Map {
         {
             OpenSHC::Map::Buildings::Building* const building = &DAT_BuildingsState::instance.buildings[buildingID];
             int const buildingY = building->y;
-            int const buildingX = building->x;
             int const foundationHeight
                 = DAT_TileMapState::instance.DefaultHeightLayer[building->currentTilePositionAdjusted];
-            int const unitArea
-                = (short)DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
+            int const buildingX = building->x;
             int const unitOwner = DAT_UnitsState::instance.units[unitID].owner;
             uint const buildingSize = building->widthOrHeight;
+            int validCount = 0;
+            int const unitArea
+                = (short)DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
             int const accessibleTilesCount
                 = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[buildingSize];
-            int validCount = 0;
             int accessibleIndex = 0;
             // pairs of access tile and the building tile next to it
             int accessPoints[200][2];
