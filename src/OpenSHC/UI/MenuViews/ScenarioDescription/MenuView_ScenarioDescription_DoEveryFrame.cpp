@@ -153,7 +153,7 @@ namespace UI {
                             int const textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x41;
                             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                                 = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                            if (((char*)&DAT_GameState::instance.mapAndTime.field43_0xf0)[i] == 0) {
+                            if (DAT_GameState::instance.mapAndTime.hintRevealed[i] == 0) {
                                 // "Click to reveal a hint"
                                 MACRO_CALL_MEMBER(
                                     Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
@@ -164,7 +164,7 @@ namespace UI {
                                     && MACRO_CALL_MEMBER(Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
                                         DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x28, y - 2, 0x13,
                                         0x13)) {
-                                    ((char*)&DAT_GameState::instance.mapAndTime.field43_0xf0)[i] = 1;
+                                    DAT_GameState::instance.mapAndTime.hintRevealed[i] = 1;
                                 }
                                 break;
                             }
