@@ -19,13 +19,10 @@ namespace IO {
             if (_resourceName[basenameStart] != '\\') {
                 continue;
             }
-            ++basenameStart;
             int basenameLength = 0;
-            if (basenameStart < basenameEnd) {
-                basenameLength = basenameEnd - basenameStart;
-                for (int i = basenameStart; i < basenameEnd; ++i) {
-                    DAT_CurrentResourceCoreName::instance[i - basenameStart] = _resourceName[i];
-                }
+            for (int i = basenameStart + 1; i < basenameEnd; ++i) {
+                DAT_CurrentResourceCoreName::instance[basenameLength] = _resourceName[i];
+                ++basenameLength;
             }
             DAT_CurrentResourceCoreName::instance[basenameLength] = '\0';
             break;
