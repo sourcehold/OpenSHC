@@ -38,7 +38,7 @@ namespace UI {
             }
             if (this->windowMoveEventBlitCountdown != 0) {
                 DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
-                this->windowMoveEventBlitCountdown--;
+                --this->windowMoveEventBlitCountdown;
                 return;
             }
             DWORD const now = timeGetTime();
@@ -95,7 +95,7 @@ namespace UI {
                 // the menu bar (mode 2) or one of the two menu panels (modes 3 and 4) from the screen menu surface
                 // over the map; the original has this block twice, word for word: here and after the flip
                 if (this->unk_resetViewportRelated == 2 && DAT_WindowAndDirectDraw::instance.pendingBltMode != 2) {
-                    this->mbr_0xcc++;
+                    ++this->mbr_0xcc;
                     sourceRect.top = DAT_WindowAndDirectDraw::instance.resolutionY - 128;
                     sourceRect.bottom = DAT_WindowAndDirectDraw::instance.resolutionY;
                     destinationRect.left = this->clientOnScreenCoords.left;
@@ -145,7 +145,7 @@ namespace UI {
                 this->directDrawPrimarySurfacePointer->Flip(NULL, DDFLIP_WAIT);
                 // the menu bar or panel again, as after the map blit
                 if (this->unk_resetViewportRelated == 2 && DAT_WindowAndDirectDraw::instance.pendingBltMode != 2) {
-                    this->mbr_0xcc++;
+                    ++this->mbr_0xcc;
                     sourceRect.top = DAT_WindowAndDirectDraw::instance.resolutionY - 128;
                     sourceRect.bottom = DAT_WindowAndDirectDraw::instance.resolutionY;
                     destinationRect.left = this->clientOnScreenCoords.left;
