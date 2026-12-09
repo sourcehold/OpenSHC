@@ -30,6 +30,7 @@ namespace Synchrony {
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::getGUIDForSelectedProvider, this)(&provider);
         DPCOMPOUNDADDRESSELEMENT elements[3];
         char texts[3][200];
+        // At function scope: elements[2] points at it until CreateCompoundAddress has read it.
         DWORD port;
         DWORD elementCount;
         if (MACRO_CALL(OS_Func::isEqualGUID)(&provider, GUID_DPSPGUID_MODEM::ptr)) {
