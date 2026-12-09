@@ -112,8 +112,8 @@ namespace UI {
         }
         // a small map sits in the middle of the 400 by 400 picture
         if (DAT_TileMapState::instance.mapSize <= Map::MC_MAP_SIZE_200) {
-            sourceColumnBase = (Map::MC_MAP_XY_LIMIT - Map::MC_MAP_SIZE_200) / 2;
-            sourceRowBase = (Map::MC_MAP_XY_LIMIT - Map::MC_MAP_SIZE_200) / 2;
+            sourceColumnBase = (Map::MC_MAP_SIZE_400 - Map::MC_MAP_SIZE_200) / 2;
+            sourceRowBase = (Map::MC_MAP_SIZE_400 - Map::MC_MAP_SIZE_200) / 2;
         }
         this->width = width;
         this->height = height;
