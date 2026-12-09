@@ -1031,7 +1031,6 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].data.scenario.scenarioEventType = SET_WIN;
                                             this->scenarioEvents[_eventIndex].header.year
                                                 = DAT_GameState::instance.mapAndTime.year;
-                                        LAB_004c4072:
                                             iVar22 = DAT_GameState::instance.mapAndTime.month + 1;
                                             this->scenarioEvents[_eventIndex].header.month = iVar22;
                                             if (iVar22 >= 12) {
@@ -1147,21 +1146,15 @@ namespace Map {
                                                 = SET_LOSE;
                                             this->scenarioEvents[_eventIndex].header.year
                                                 = DAT_GameState::instance.mapAndTime.year;
-                                            /*
-                                              Structurally closer form, not used because it scores lower in reccmp:
-                                              drop the LAB_004c4072 label and write the month + 1 block out again
-                                              here instead of the goto (iVar22 = month + 1; header.month = iVar22;
-                                              if (iVar22 >= 12) { header.year++; header.month = iVar22 - 12;
-                                              sortEventsByDate(); break; }). The late tail merge then keeps the
-                                              copy in SET_WIN_AND_MESSAGE as in the original, and `this` is
-                                              reloaded from its stack slot before each call in the event cases as
-                                              in the original. Structure: kind 0.963 -> 0.964, delta 77 -> 47;
-                                              reccmp 74.7% -> 71.6% (normalized 72.2% -> 69.4%). What still differs
-                                              with it: in the condition loop local_a0 takes ebx and `this` moves
-                                              to edx, where the original keeps `this` in ebx and local_a0 on the
-                                              stack.
-                                             */
-                                            goto LAB_004c4072;
+                                            iVar22 = DAT_GameState::instance.mapAndTime.month + 1;
+                                            this->scenarioEvents[_eventIndex].header.month = iVar22;
+                                            if (iVar22 >= 12) {
+                                                this->scenarioEvents[_eventIndex].header.year++;
+                                                this->scenarioEvents[_eventIndex].header.month = iVar22 - 12;
+                                                MACRO_CALL_MEMBER(
+                                                    Map::MapPropertiesState_Func::sortEventsByDate, this)();
+                                                break;
+                                            }
                                         }
                                         goto switchD_004c382e_caseD_2;
                                     case SET_LOSE:
