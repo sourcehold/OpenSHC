@@ -37,7 +37,7 @@ namespace UI {
                         && DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .playerDeathRelated
                             != 0)
-                    // a ?: on the game mode: written as two tests the mode is read twice, which loses the match
+                    // a ?: on the game mode (two tests, one for each mode, lose the match)
                     || (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY
                             ? (button == 39
                                   && !(DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION
