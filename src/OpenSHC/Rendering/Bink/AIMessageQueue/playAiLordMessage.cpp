@@ -7,6 +7,7 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -83,7 +84,7 @@ namespace Rendering {
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
                     DAT_GameSynchronyState::instance.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4],
                     x - nameWidth, yOffset - nameHeight + y, 580, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 18, 0);
-                int aiCharacter = 0;
+                int aiCharacter = OpenSHC::AI::AITA_NULL;
                 if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[this->currentMessageUnknownValue2_0xd4]
                     == -1) {
                     aiCharacter
@@ -93,7 +94,7 @@ namespace Rendering {
                 int const faceY = y - nameHeight - 48;
                 MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     DE::SHCDE::GM_INTERFACE_ICONS2, this->currentMessageUnknownValue2_0xd4 + 546, faceX, faceY);
-                if (!aiCharacter) {
+                if (aiCharacter == OpenSHC::AI::AITA_NULL) {
                     MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(DE::SHCDE::GM_INTERFACE_ICONS2, 539, faceX, faceY);
                 } else {
