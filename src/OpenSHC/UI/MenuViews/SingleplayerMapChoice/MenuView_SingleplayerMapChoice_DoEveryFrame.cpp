@@ -148,8 +148,11 @@ namespace UI {
                 // the map table's box, narrower for sieges
                 int const x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
                 int const y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-                int left = x + 280;
-                if (DAT_MapMissionType::instance != 2) {
+                // set in each arm (a default that an if overwrites measures lower)
+                int left;
+                if (DAT_MapMissionType::instance == 2) {
+                    left = x + 280;
+                } else {
                     left = x + 140;
                 }
                 int const top = y + 253;
@@ -161,9 +164,9 @@ namespace UI {
                 if (DAT_00b960dc::instance != 0) {
                     return;
                 }
-                // its frame, the header line and the scroll bar's
-                int const frameLeft = left - 1;
+                // its frame, the header line and the scroll bar's; right before left (the other order measures lower)
                 int const frameRight = right + 1;
+                int const frameLeft = left - 1;
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                     frameLeft, top - 1, frameRight, top - 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
