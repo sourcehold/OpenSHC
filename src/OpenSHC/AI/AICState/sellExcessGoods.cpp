@@ -28,8 +28,7 @@ namespace AI {
                 = (ResourceType)DAT_SkirmishDefinedData::instance.AIResourceTradeAICMapping[i].game;
             int variance = this->aics[aicIndex].maxResourceVariance;
             // one flat offset from playerDataArray[0] for currentResources and resourcesToAcquireArray: the
-            // original computes (the player's ints + the resource) * 4 once and uses it for both arrays. The sell
-            // amount reads the same element through the struct: through resourceOffset it loses the match
+            // original computes (the player's ints + the resource) * 4 once and uses it for both arrays
             int resourceOffset = (playerID * (sizeof(PlayerData) / sizeof(int)) + resourceType) * sizeof(int);
 
             int amount;
@@ -95,6 +94,7 @@ namespace AI {
             }
 
             if (*(int*)((char*)DAT_GameState::instance.playerDataArray[0].currentResources + resourceOffset) > amount) {
+                // the same element as the test reads: through resourceOffset this read loses the match
                 MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sellGoods, this)(playerID, resourceType,
                     DAT_GameState::instance.playerDataArray[playerID].currentResources[resourceType] - amount
                         + variance);
