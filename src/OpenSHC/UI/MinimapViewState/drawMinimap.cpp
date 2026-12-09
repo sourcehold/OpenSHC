@@ -421,9 +421,9 @@ namespace UI {
             }
         } else {
             // with the wildlife hidden: own team and enemies in two colours
-            uint const ownColor = DAT_MiniMapDefinedData::instance.PlayerColorColors[DAT_BlendingDefinedData::instance
+            ushort const ownColor = DAT_MiniMapDefinedData::instance.PlayerColorColors[DAT_BlendingDefinedData::instance
                     .PlayerSlotUnitColor[DAT_GameSynchronyState::instance.currentPlayerSlotID]][0][isRGB565];
-            uint enemyColor = 0;
+            ushort enemyColor = 0;
             for (int player = 1; player < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++player) {
                 if (DAT_GameState::instance.mapAndTime.playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                     != DAT_GameState::instance.mapAndTime.playerTeams[player]) {
@@ -487,9 +487,9 @@ namespace UI {
                         if (DAT_GameState::instance.mapAndTime
                                 .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             == DAT_GameState::instance.mapAndTime.playerTeams[owner]) {
-                            color = (ushort)ownColor;
+                            color = ownColor;
                         } else {
-                            color = (ushort)enemyColor;
+                            color = enemyColor;
                         }
                         if (scale == 1) {
                             baseX = pixelX + xPos;
