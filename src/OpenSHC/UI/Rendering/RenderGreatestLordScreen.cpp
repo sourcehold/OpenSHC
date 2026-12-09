@@ -43,6 +43,7 @@ namespace UI {
         int columnOffset;
         int index;
         int x;
+        int player;
         // the tables, one entry per player slot (index 0 unused), as separate arrays: as one struct, the date written
         // into the statistic orders takes the address of all of them (the star loop then reads its count each pass)
         int points[9];
@@ -50,9 +51,6 @@ namespace UI {
         int overallOrder[9];
         int kills[9];
         int losses[9];
-        // player order per statistic, best first: 0 kills, 1 burned, 2 food, 3 gold, 4 population, 5 wood, 6 stone,
-        // 7 iron, 8 pitch, 9 unused, 10 losses, 11 weapons, 12 buildings lost, 13 troops, 14 received, 15 sent
-        int statOrder[16][9];
         char saveText[100];
         char scoreText[100];
         if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
@@ -64,11 +62,10 @@ namespace UI {
         }
         int y = DAT_MenuHandlerState::instance.y;
 
-        for (int player = 1; player < 9; ++player) {
+        for (player = 1; player < 9; ++player) {
             points[player] = 0;
         }
-        for (int player = 1; player < countof(DAT_GameSynchronyState::instance.finalResults.finalKillMatrix);
-            ++player) {
+        for (player = 1; player < countof(DAT_GameSynchronyState::instance.finalResults.finalKillMatrix); ++player) {
             int killCount = 0;
             for (int victim = 1; victim < countof(DAT_GameSynchronyState::instance.finalResults.finalKillMatrix[0]);
                 ++victim) {
@@ -86,402 +83,449 @@ namespace UI {
             }
             losses[player] = lossCount;
         }
-        for (int player = 1; player < 9; ++player) {
+        for (player = 1; player < 9; ++player) {
             stars[player] = 0;
         }
-        for (int player = 1; player < 9; ++player) {
-            overallOrder[player] = player;
-            for (int stat = 0; stat < 16; ++stat) {
-                statOrder[stat][player] = player;
+        {
+            // player order per statistic, best first: 0 kills, 1 burned, 2 food, 3 gold, 4 population, 5 wood, 6 stone,
+            // 7 iron, 8 pitch, 9 unused, 10 losses, 11 weapons, 12 buildings lost, 13 troops, 14 received, 15 sent
+            // (in a block of its own: the date text below then shares its slot, as in the original)
+            int statOrder[16][9];
+            for (player = 1; player < 9; ++player) {
+                overallOrder[player] = player;
+                for (int stat = 0; stat < 16; ++stat) {
+                    statOrder[stat][player] = player;
+                }
             }
-        }
 
-        // bubble sort every order at once; index is the pass here and the rank further down
-        for (index = 8; index > 0; --index) {
-            for (int i = 1; i < index; ++i) {
-                int const first = overallOrder[i];
-                int const firstScore = MACRO_CALL(OpenSHC::UI::GreatestLord_Func::ComputeSkMasterScore)(first);
-                int const second = overallOrder[i + 1];
-                int const secondScore = MACRO_CALL(OpenSHC::UI::GreatestLord_Func::ComputeSkMasterScore)(second);
-                if (firstScore < secondScore
-                    || firstScore == secondScore
-                        && (DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[first]
-                                < DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[second]
-                            || DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[first]
-                                    == DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[second]
-                                && DAT_GameState::instance.mapAndTime.playerIsAlive[first]
-                                    < DAT_GameState::instance.mapAndTime.playerIsAlive[second])) {
-                    overallOrder[i] = second;
-                    overallOrder[i + 1] = first;
-                }
+            // bubble sort every order at once; index is the pass here and the rank further down
+            for (index = 8; index > 0; --index) {
+                for (int i = 1; i < index; ++i) {
+                    int const first = overallOrder[i];
+                    int const firstScore = MACRO_CALL(OpenSHC::UI::GreatestLord_Func::ComputeSkMasterScore)(first);
+                    int const second = overallOrder[i + 1];
+                    int const secondScore = MACRO_CALL(OpenSHC::UI::GreatestLord_Func::ComputeSkMasterScore)(second);
+                    if (firstScore < secondScore
+                        || firstScore == secondScore
+                            && (DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[first]
+                                    < DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[second]
+                                || DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[first]
+                                        == DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[second]
+                                    && DAT_GameState::instance.mapAndTime.playerIsAlive[first]
+                                        < DAT_GameState::instance.mapAndTime.playerIsAlive[second])) {
+                        overallOrder[i] = second;
+                        overallOrder[i + 1] = first;
+                    }
 
-                int current = statOrder[0][i];
-                if (kills[current] < kills[statOrder[0][i + 1]]) {
-                    statOrder[0][i] = statOrder[0][i + 1];
-                    statOrder[0][i + 1] = current;
-                }
-                current = statOrder[10][i];
-                if (losses[current] > losses[statOrder[10][i + 1]]) {
-                    statOrder[10][i] = statOrder[10][i + 1];
-                    statOrder[10][i + 1] = current;
-                }
-                current = statOrder[1][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[statOrder[1][i + 1]]) {
-                    statOrder[1][i] = statOrder[1][i + 1];
-                    statOrder[1][i + 1] = current;
-                }
-                current = statOrder[2][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalFoodProduced[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalFoodProduced[statOrder[2][i + 1]]) {
-                    statOrder[2][i] = statOrder[2][i + 1];
-                    statOrder[2][i + 1] = current;
-                }
-                current = statOrder[3][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalGold[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalGold[statOrder[3][i + 1]]) {
-                    statOrder[3][i] = statOrder[3][i + 1];
-                    statOrder[3][i + 1] = current;
-                }
-                current = statOrder[4][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[statOrder[4][i + 1]]) {
-                    statOrder[4][i] = statOrder[4][i + 1];
-                    statOrder[4][i + 1] = current;
-                }
-                current = statOrder[5][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalWoodProduced[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalWoodProduced[statOrder[5][i + 1]]) {
-                    statOrder[5][i] = statOrder[5][i + 1];
-                    statOrder[5][i + 1] = current;
-                }
-                current = statOrder[6][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalStoneProduced[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalStoneProduced[statOrder[6][i + 1]]) {
-                    statOrder[6][i] = statOrder[6][i + 1];
-                    statOrder[6][i + 1] = current;
-                }
-                current = statOrder[7][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalIronProduced[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalIronProduced[statOrder[7][i + 1]]) {
-                    statOrder[7][i] = statOrder[7][i + 1];
-                    statOrder[7][i + 1] = current;
-                }
-                current = statOrder[8][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalPitchProduced[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalPitchProduced[statOrder[8][i + 1]]) {
-                    statOrder[8][i] = statOrder[8][i + 1];
-                    statOrder[8][i + 1] = current;
-                }
-                current = statOrder[11][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalWeaponsProduced[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalWeaponsProduced[statOrder[11][i + 1]]) {
-                    statOrder[11][i] = statOrder[11][i + 1];
-                    statOrder[11][i + 1] = current;
-                }
-                current = statOrder[12][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalBuidingsDestroyed[current]
-                    > DAT_GameSynchronyState::instance.finalResults.finalBuidingsDestroyed[statOrder[12][i + 1]]) {
-                    statOrder[12][i] = statOrder[12][i + 1];
-                    statOrder[12][i + 1] = current;
-                }
-                current = statOrder[13][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalTroopsProduced[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalTroopsProduced[statOrder[13][i + 1]]) {
-                    statOrder[13][i] = statOrder[13][i + 1];
-                    statOrder[13][i + 1] = current;
-                }
-                current = statOrder[14][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[statOrder[14][i + 1]]) {
-                    statOrder[14][i] = statOrder[14][i + 1];
-                    statOrder[14][i + 1] = current;
-                }
-                current = statOrder[15][i];
-                if (DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[current]
-                    < DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[statOrder[15][i + 1]]) {
-                    statOrder[15][i] = statOrder[15][i + 1];
-                    statOrder[15][i + 1] = current;
+                    // the next entry read first: the other way round, the two swap registers
+                    int next = statOrder[0][i + 1];
+                    int current = statOrder[0][i];
+                    if (kills[current] < kills[next]) {
+                        statOrder[0][i] = next;
+                        statOrder[0][i + 1] = current;
+                    }
+                    next = statOrder[10][i + 1];
+                    current = statOrder[10][i];
+                    if (losses[current] > losses[next]) {
+                        statOrder[10][i] = next;
+                        statOrder[10][i + 1] = current;
+                    }
+                    next = statOrder[1][i + 1];
+                    current = statOrder[1][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[next]) {
+                        statOrder[1][i] = next;
+                        statOrder[1][i + 1] = current;
+                    }
+                    next = statOrder[2][i + 1];
+                    current = statOrder[2][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalFoodProduced[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalFoodProduced[next]) {
+                        statOrder[2][i] = next;
+                        statOrder[2][i + 1] = current;
+                    }
+                    next = statOrder[3][i + 1];
+                    current = statOrder[3][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalGold[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalGold[next]) {
+                        statOrder[3][i] = next;
+                        statOrder[3][i + 1] = current;
+                    }
+                    next = statOrder[4][i + 1];
+                    current = statOrder[4][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[next]) {
+                        statOrder[4][i] = next;
+                        statOrder[4][i + 1] = current;
+                    }
+                    next = statOrder[5][i + 1];
+                    current = statOrder[5][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalWoodProduced[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalWoodProduced[next]) {
+                        statOrder[5][i] = next;
+                        statOrder[5][i + 1] = current;
+                    }
+                    next = statOrder[6][i + 1];
+                    current = statOrder[6][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalStoneProduced[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalStoneProduced[next]) {
+                        statOrder[6][i] = next;
+                        statOrder[6][i + 1] = current;
+                    }
+                    next = statOrder[7][i + 1];
+                    current = statOrder[7][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalIronProduced[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalIronProduced[next]) {
+                        statOrder[7][i] = next;
+                        statOrder[7][i + 1] = current;
+                    }
+                    next = statOrder[8][i + 1];
+                    current = statOrder[8][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalPitchProduced[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalPitchProduced[next]) {
+                        statOrder[8][i] = next;
+                        statOrder[8][i + 1] = current;
+                    }
+                    next = statOrder[11][i + 1];
+                    current = statOrder[11][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalWeaponsProduced[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalWeaponsProduced[next]) {
+                        statOrder[11][i] = next;
+                        statOrder[11][i + 1] = current;
+                    }
+                    next = statOrder[12][i + 1];
+                    current = statOrder[12][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalBuidingsDestroyed[current]
+                        > DAT_GameSynchronyState::instance.finalResults.finalBuidingsDestroyed[next]) {
+                        statOrder[12][i] = next;
+                        statOrder[12][i + 1] = current;
+                    }
+                    next = statOrder[13][i + 1];
+                    current = statOrder[13][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalTroopsProduced[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalTroopsProduced[next]) {
+                        statOrder[13][i] = next;
+                        statOrder[13][i + 1] = current;
+                    }
+                    next = statOrder[14][i + 1];
+                    current = statOrder[14][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[next]) {
+                        statOrder[14][i] = next;
+                        statOrder[14][i + 1] = current;
+                    }
+                    next = statOrder[15][i + 1];
+                    current = statOrder[15][i];
+                    if (DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[current]
+                        < DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[next]) {
+                        statOrder[15][i] = next;
+                        statOrder[15][i + 1] = current;
+                    }
                 }
             }
-        }
 
-        // bonus points for the winner and for a clear lead in a statistic
-        points[overallOrder[1]] += 3;
-        if (kills[statOrder[0][1]] > 10 && kills[statOrder[0][1]] > kills[statOrder[0][2]] * 2) {
-            points[statOrder[0][1]] += 3;
-        }
-        int value = DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[statOrder[1][1]];
-        if (value > 2
-            && value > DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[statOrder[1][2]] * 2) {
-            points[statOrder[1][1]] += 2;
-        }
-        value = DAT_GameSynchronyState::instance.finalResults.finalFoodProduced[statOrder[2][1]];
-        if (value > 50
-            && value > DAT_GameSynchronyState::instance.finalResults.finalFoodProduced[statOrder[2][2]] * 2) {
-            points[statOrder[2][1]] += 2;
-        }
-        value = DAT_GameSynchronyState::instance.finalResults.finalGold[statOrder[3][1]];
-        if (value > 100 && value > DAT_GameSynchronyState::instance.finalResults.finalGold[statOrder[3][2]] * 2) {
-            points[statOrder[3][1]] += 3;
-        }
-        short const maxPopulation = DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[statOrder[4][1]];
-        if (maxPopulation > 24
-            && maxPopulation > DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[statOrder[4][2]] * 2) {
-            // fixme: the original gives the population point to the player with the most kills
-            ++points[statOrder[0][1]];
-        }
-        value = DAT_GameSynchronyState::instance.finalResults.finalWoodProduced[statOrder[5][1]];
-        if (value > 100
-            && value > DAT_GameSynchronyState::instance.finalResults.finalWoodProduced[statOrder[5][2]] * 2) {
-            ++points[statOrder[5][1]];
-        }
-        value = DAT_GameSynchronyState::instance.finalResults.finalStoneProduced[statOrder[6][1]];
-        if (value > 50
-            && value > DAT_GameSynchronyState::instance.finalResults.finalStoneProduced[statOrder[6][2]] * 2) {
-            ++points[statOrder[6][1]];
-        }
-        value = DAT_GameSynchronyState::instance.finalResults.finalIronProduced[statOrder[7][1]];
-        if (value > 10
-            && value > DAT_GameSynchronyState::instance.finalResults.finalIronProduced[statOrder[7][2]] * 2) {
-            ++points[statOrder[7][1]];
-        }
-        value = DAT_GameSynchronyState::instance.finalResults.finalPitchProduced[statOrder[8][1]];
-        if (value > 20
-            && value > DAT_GameSynchronyState::instance.finalResults.finalPitchProduced[statOrder[8][2]] * 2) {
-            ++points[statOrder[8][1]];
-        }
-        value = DAT_GameSynchronyState::instance.finalResults.finalWeaponsProduced[statOrder[11][1]];
-        if (value > 20
-            && value > DAT_GameSynchronyState::instance.finalResults.finalWeaponsProduced[statOrder[11][2]] * 2) {
-            ++points[statOrder[11][1]];
-        }
+            // bonus points for the winner and for a clear lead in a statistic
+            points[overallOrder[1]] += 3;
+            if (kills[statOrder[0][1]] > 10 && kills[statOrder[0][1]] > kills[statOrder[0][2]] * 2) {
+                points[statOrder[0][1]] += 3;
+            }
+            int value = DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[statOrder[1][1]];
+            if (value > 2
+                && value > DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[statOrder[1][2]] * 2) {
+                points[statOrder[1][1]] += 2;
+            }
+            value = DAT_GameSynchronyState::instance.finalResults.finalFoodProduced[statOrder[2][1]];
+            if (value > 50
+                && value > DAT_GameSynchronyState::instance.finalResults.finalFoodProduced[statOrder[2][2]] * 2) {
+                points[statOrder[2][1]] += 2;
+            }
+            value = DAT_GameSynchronyState::instance.finalResults.finalGold[statOrder[3][1]];
+            if (value > 100 && value > DAT_GameSynchronyState::instance.finalResults.finalGold[statOrder[3][2]] * 2) {
+                points[statOrder[3][1]] += 3;
+            }
+            short const maxPopulation
+                = DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[statOrder[4][1]];
+            if (maxPopulation > 24
+                && maxPopulation
+                    > DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[statOrder[4][2]] * 2) {
+                // fixme: the original gives the population point to the player with the most kills
+                ++points[statOrder[0][1]];
+            }
+            value = DAT_GameSynchronyState::instance.finalResults.finalWoodProduced[statOrder[5][1]];
+            if (value > 100
+                && value > DAT_GameSynchronyState::instance.finalResults.finalWoodProduced[statOrder[5][2]] * 2) {
+                ++points[statOrder[5][1]];
+            }
+            value = DAT_GameSynchronyState::instance.finalResults.finalStoneProduced[statOrder[6][1]];
+            if (value > 50
+                && value > DAT_GameSynchronyState::instance.finalResults.finalStoneProduced[statOrder[6][2]] * 2) {
+                ++points[statOrder[6][1]];
+            }
+            value = DAT_GameSynchronyState::instance.finalResults.finalIronProduced[statOrder[7][1]];
+            if (value > 10
+                && value > DAT_GameSynchronyState::instance.finalResults.finalIronProduced[statOrder[7][2]] * 2) {
+                ++points[statOrder[7][1]];
+            }
+            value = DAT_GameSynchronyState::instance.finalResults.finalPitchProduced[statOrder[8][1]];
+            if (value > 20
+                && value > DAT_GameSynchronyState::instance.finalResults.finalPitchProduced[statOrder[8][2]] * 2) {
+                ++points[statOrder[8][1]];
+            }
+            value = DAT_GameSynchronyState::instance.finalResults.finalWeaponsProduced[statOrder[11][1]];
+            if (value > 20
+                && value > DAT_GameSynchronyState::instance.finalResults.finalWeaponsProduced[statOrder[11][2]] * 2) {
+                ++points[statOrder[11][1]];
+            }
 
-        // three points per star, at most five, and at most four unless player slot 1 took part
-        int starLimitUnk = 0;
-        if (DAT_GameSynchronyState::instance.finalResults.active[1]) {
-            starLimitUnk = 8;
-        }
-        for (int player = 1; player < 9; ++player) {
-            stars[player] = points[player] / 3;
-            if (points[player] / 3 > 5) {
-                stars[player] = 5;
+            // three points per star, at most five, and at most four unless player slot 1 took part
+            int starLimitUnk = 0;
+            if (DAT_GameSynchronyState::instance.finalResults.active[1]) {
+                starLimitUnk = 8;
             }
-            if (starLimitUnk < 4 && stars[player] == 5) {
-                stars[player] = 4;
+            for (player = 1; player < 9; ++player) {
+                stars[player] = points[player] / 3;
+                if (points[player] / 3 > 5) {
+                    stars[player] = 5;
+                }
+                if (starLimitUnk < 4 && stars[player] == 5) {
+                    stars[player] = 4;
+                }
             }
-        }
 
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-        if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
-                DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y,
-                DAT_MenuHandlerState::instance.x + 800, DAT_MenuHandlerState::instance.y + 600, 16);
-            // "Greatest Lord"
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_MP_RANK, 1, DAT_MenuHandlerState::instance.x + 40, y, 720, 720);
-        } else {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
-                DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x - 112,
-                DAT_MenuHandlerState::instance.y - 84, DAT_MenuHandlerState::instance.x + 912,
-                DAT_MenuHandlerState::instance.y + 684, 16);
-            // "Greatest Lord"
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_MP_RANK, 1, DAT_MenuHandlerState::instance.x - 104, y - 30, 1008, 0);
-            y += 20;
-        }
-        y += 190;
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-        int player;
-        for (index = 0; index < 8; ++index) {
-            switch (DAT_FinalResultsOrderByColumn::instance) {
-            case 0:
-                player = overallOrder[index + 1];
-                break;
-            case 1:
-                player = statOrder[0][index + 1];
-                break;
-            case 2:
-                player = statOrder[1][index + 1];
-                break;
-            case 3:
-                player = statOrder[10][index + 1];
-                break;
-            case 4:
-                player = statOrder[3][index + 1];
-                break;
-            case 5:
-                player = statOrder[2][index + 1];
-                break;
-            case 6:
-                player = statOrder[5][index + 1];
-                break;
-            case 7:
-                player = statOrder[6][index + 1];
-                break;
-            case 8:
-                player = statOrder[7][index + 1];
-                break;
-            case 9:
-                player = statOrder[8][index + 1];
-                break;
-            case 10:
-                player = statOrder[4][index + 1];
-                break;
-            case 11:
-                player = statOrder[11][index + 1];
-                break;
-            case 12:
-                player = statOrder[12][index + 1];
-                break;
-            case 13:
-                player = statOrder[13][index + 1];
-                break;
-            case 14:
-                player = statOrder[14][index + 1];
-                break;
-            case 15:
-                player = statOrder[15][index + 1];
-                break;
-            }
-            if (!DAT_GameSynchronyState::instance.finalResults.active[player]) {
-                continue;
-            }
-            // the icons' y, from the row's y (an icon y of its own, stepped by 45, loses the match)
-            int const iconY = y - 18;
-            char* const name = DAT_GameSynchronyState::instance.finalResults.names[player];
-            DAT_TextManagerObject::instance.field_0x30 = TRUE;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
-                name, x, y, 260,
-                DAT_RenderingDefinedData::instance
-                    .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[player]],
-                0, 18, 0);
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(name, 18);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            int iconX = x;
-            if (DAT_GameState::instance.mapAndTime.playerIsAlive[player] != 0) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 139, x, iconY - 2);
-                iconX = x + 22;
-            }
-            for (int star = 0; star < stars[player]; ++star) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 139, iconX, iconY - 2);
-                iconX += 22;
-            }
-            for (int lord = 0; lord < DAT_GameSynchronyState::instance.finalResults.finalKilledLords[player]; ++lord) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 138, iconX, iconY - 5);
-                iconX += 22;
-            }
-            if (DAT_GameSynchronyState::instance.finalResults.finalDateOfDeathInMonths[player] != 0) {
-                // "("
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    s_brace_close_005a2778, iconX + 8, iconY, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
+            if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
+                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+                    DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y,
+                    DAT_MenuHandlerState::instance.x + 800, DAT_MenuHandlerState::instance.y + 600, 16);
+                // "Greatest Lord"
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, iconX + 14, iconY - 5);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS,
-                        DAT_GameSynchronyState::instance.finalResults.finalDateOfDeathInMonths[player] % 12),
-                    iconX + 28, iconY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
-                iconX += 32;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalDateOfDeathInMonths[player] / 12, iconX, iconY,
-                    OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
-                // ")"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    s_brace_open_005a2774, iconX, iconY, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
+                    OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
+                    OpenSHC::DE::SHCDE::TEXT_MP_RANK, 1, DAT_MenuHandlerState::instance.x + 40, y, 720, 720);
+            } else {
+                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+                    DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x - 112,
+                    DAT_MenuHandlerState::instance.y - 84, DAT_MenuHandlerState::instance.x + 912,
+                    DAT_MenuHandlerState::instance.y + 684, 16);
+                // "Greatest Lord"
+                MACRO_CALL_MEMBER(
+                    OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
+                    OpenSHC::DE::SHCDE::TEXT_MP_RANK, 1, DAT_MenuHandlerState::instance.x - 104, y - 30, 1008, 0);
+                y += 20;
             }
+            y += 190;
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            if (INT_00ec082c::instance == 0 || INT_00ec082c::instance == 2) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    kills[player], x + 279, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18,
-                    FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    losses[player], x + 337, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18,
-                    FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalGold[player], x + 395, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalFoodProduced[player], x + 453, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalWoodProduced[player], x + 511, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalStoneProduced[player], x + 569, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalIronProduced[player], x + 627, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalPitchProduced[player], x + 685, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalWeaponsProduced[player], x + 743, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-            }
-            if (INT_00ec082c::instance == 1 || INT_00ec082c::instance == 2) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[player], columnOffset + 279 + x, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+            // the icons' y, set again after each shown row (one computed inside the loop loses the match)
+            int iconY = y - 18;
+            for (index = 0; index < 8; ++index) {
+                switch (DAT_FinalResultsOrderByColumn::instance) {
+                case 0:
+                    player = overallOrder[index + 1];
+                    break;
+                case 1:
+                    player = statOrder[0][index + 1];
+                    break;
+                case 2:
+                    player = statOrder[1][index + 1];
+                    break;
+                case 3:
+                    player = statOrder[10][index + 1];
+                    break;
+                case 4:
+                    player = statOrder[3][index + 1];
+                    break;
+                case 5:
+                    player = statOrder[2][index + 1];
+                    break;
+                case 6:
+                    player = statOrder[5][index + 1];
+                    break;
+                case 7:
+                    player = statOrder[6][index + 1];
+                    break;
+                case 8:
+                    player = statOrder[7][index + 1];
+                    break;
+                case 9:
+                    player = statOrder[8][index + 1];
+                    break;
+                case 10:
+                    player = statOrder[4][index + 1];
+                    break;
+                case 11:
+                    player = statOrder[11][index + 1];
+                    break;
+                case 12:
+                    player = statOrder[12][index + 1];
+                    break;
+                case 13:
+                    player = statOrder[13][index + 1];
+                    break;
+                case 14:
+                    player = statOrder[14][index + 1];
+                    break;
+                case 15:
+                    player = statOrder[15][index + 1];
+                    break;
+                }
+                if (!DAT_GameSynchronyState::instance.finalResults.active[player]) {
+                    continue;
+                }
+                char* const name = DAT_GameSynchronyState::instance.finalResults.names[player];
+                DAT_TextManagerObject::instance.field_0x30 = TRUE;
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
+                    name, x, y, 260,
+                    DAT_RenderingDefinedData::instance
+                        .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[player]],
+                    0, 18, 0);
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+                    name, 18);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
-                    DAT_GameSynchronyState::instance.finalResults.finalMaxGoodThings[player] * 6
-                        - DAT_GameSynchronyState::instance.finalResults.finalMaxBadThings[player] + 140,
-                    columnOffset + 330 + x, y, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, 176, 0);
+                int iconX = x;
+                if (DAT_GameState::instance.mapAndTime.playerIsAlive[player] != 0) {
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 139, x, iconY - 2);
+                    iconX = x + 22;
+                }
+                for (int star = 0; star < stars[player]; ++star) {
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 139, iconX, iconY - 2);
+                    iconX += 22;
+                }
+                for (int lord = 0; lord < DAT_GameSynchronyState::instance.finalResults.finalKilledLords[player];
+                    ++lord) {
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 138, iconX, iconY - 5);
+                    iconX += 22;
+                }
+                if (DAT_GameSynchronyState::instance.finalResults.finalDateOfDeathInMonths[player] != 0) {
+                    // "("
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                        s_brace_close_005a2778, iconX + 8, iconY, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, iconX + 14, iconY - 5);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS,
+                            DAT_GameSynchronyState::instance.finalResults.finalDateOfDeathInMonths[player] % 12),
+                        iconX + 28, iconY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE,
+                        0);
+                    iconX += 32;
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                        DAT_GameSynchronyState::instance.finalResults.finalDateOfDeathInMonths[player] / 12, iconX,
+                        iconY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
+                    // ")"
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                        s_brace_open_005a2774, iconX, iconY, OpenSHC::Text::TTA_LEFT,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 19, TRUE, 0);
+                }
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[player], columnOffset + 395 + x,
-                    y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalBuidingsDestroyed[player],
-                    columnOffset + 453 + x, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18,
-                    FALSE, 0);
-                if (INT_00ec082c::instance == 1) {
+                if (INT_00ec082c::instance == 0 || INT_00ec082c::instance == 2) {
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
+                        DAT_TextManagerObject::ptr)(kills[player], x + 279, y, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
+                        DAT_TextManagerObject::ptr)(losses[player], x + 337, y, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
+                        DAT_TextManagerObject::ptr)(DAT_GameSynchronyState::instance.finalResults.finalGold[player],
+                        x + 395, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                        DAT_GameSynchronyState::instance.finalResults.finalTroopsProduced[player],
-                        columnOffset + 511 + x, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
-                        18, FALSE, 0);
+                        DAT_GameSynchronyState::instance.finalResults.finalFoodProduced[player], x + 453, y,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                        DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[player],
-                        columnOffset + 569 + x, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
-                        18, FALSE, 0);
+                        DAT_GameSynchronyState::instance.finalResults.finalWoodProduced[player], x + 511, y,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                        DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[player], columnOffset + 627 + x, y,
+                        DAT_GameSynchronyState::instance.finalResults.finalStoneProduced[player], x + 569, y,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                        DAT_GameSynchronyState::instance.finalResults.finalIronProduced[player], x + 627, y,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                        DAT_GameSynchronyState::instance.finalResults.finalPitchProduced[player], x + 685, y,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                        DAT_GameSynchronyState::instance.finalResults.finalWeaponsProduced[player], x + 743, y,
                         OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 }
+                if (INT_00ec082c::instance == 1 || INT_00ec082c::instance == 2) {
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                        DAT_GameSynchronyState::instance.finalResults.finalMaxPopulation[player],
+                        columnOffset + 279 + x, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                        18, FALSE, 0);
+                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
+                        = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                        DAT_GameSynchronyState::instance.finalResults.finalMaxGoodThings[player] * 6
+                            - DAT_GameSynchronyState::instance.finalResults.finalMaxBadThings[player] + 140,
+                        columnOffset + 330 + x, y, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, 176, 0);
+                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
+                        = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                        DAT_GameSynchronyState::instance.finalResults.finalBuildingsBurned[player],
+                        columnOffset + 395 + x, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                        18, FALSE, 0);
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                        DAT_GameSynchronyState::instance.finalResults.finalBuidingsDestroyed[player],
+                        columnOffset + 453 + x, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
+                        18, FALSE, 0);
+                    if (INT_00ec082c::instance == 1) {
+                        MACRO_CALL_MEMBER(
+                            OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                            DAT_GameSynchronyState::instance.finalResults.finalTroopsProduced[player],
+                            columnOffset + 511 + x, y, OpenSHC::Text::TTA_CENTER,
+                            OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                        MACRO_CALL_MEMBER(
+                            OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                            DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[player],
+                            columnOffset + 569 + x, y, OpenSHC::Text::TTA_CENTER,
+                            OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                        MACRO_CALL_MEMBER(
+                            OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                            DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[player],
+                            columnOffset + 627 + x, y, OpenSHC::Text::TTA_CENTER,
+                            OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    }
+                }
+                if (INT_00ec082c::instance == 3) {
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                        DAT_GameSynchronyState::instance.finalResults.finalTroopsProduced[player], x + 511, y,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                        DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[player], x + 569, y,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+                        DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[player], x + 627, y,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                }
+                y += 45;
+                iconY = y - 18;
             }
-            if (INT_00ec082c::instance == 3) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalTroopsProduced[player], x + 511, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalGoodsRecieved[player], x + 569, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameSynchronyState::instance.finalResults.finalGoodsSent[player], x + 627, y,
-                    OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-            }
-            y += 45;
         }
 
         if (CHAR_00eb0e44::instance == '\0') {
             if (DAT_00eb9af8::instance == 0
                 && DAT_GameSynchronyState::instance.finalResults.tail.tail1.yearStart != 0) {
-                // fixme: the original writes the date into the (no longer needed) statistic orders
-                char* const dateText = (char*)statOrder[0];
+                // the date text; 288 to 576 bytes put it in the statistic orders' slot, as in the original
+                char dateText[300];
                 MACRO_CALL(OpenSHC::OS_Func::_sprintf)(dateText, s__s__d____s__d_005aaf3c,
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS,
