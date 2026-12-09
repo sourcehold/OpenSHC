@@ -9,6 +9,7 @@
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
@@ -52,6 +53,7 @@ namespace AI {
             int locationCount = DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlotLocationCount
                                     [DAT_SkirmishDefinedData::instance.SiegeEngineMetaInfoArray[siegeIndex].slot];
             int i = 0;
+            // only the slot's first three locations are used
             if (locationCount > 3)
                 locationCount = 3;
             else if (locationCount <= 0)
@@ -113,6 +115,7 @@ namespace AI {
                 }
 
                 if (unitID == 0 && buildingID == 0) {
+                    // entries 0 and 1 spawn their unit on a tower, entries 2 and 3 place a building
                     if (building != 0) {
                         if (siegeIndex >= 2)
                             continue;
