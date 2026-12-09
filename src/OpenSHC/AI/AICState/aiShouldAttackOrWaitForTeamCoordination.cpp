@@ -32,7 +32,9 @@ namespace AI {
                 - DAT_GameState::instance.playerDataArray[playerID].totalAttackingEngineerTroops
             >= this->aics[aicIndex].AttForceBase
                 + DAT_GameState::instance.playerDataArray[playerID].currentWaveRandomAttackingStrength) {
-            // nested so that the three ways to attack share one return: an early return here loses the match
+            // nested so that the three ways to attack share one return: an early return here loses the match;
+            // the readiness test below stays outside (0 < 0 when the level is 0): inside, the level's compare
+            // has its operands the other way round
             if (DAT_GameState::instance.playerDataArray[playerID].aiAttackCoordinationLevel != 0) {
                 for (int otherPlayerID = 1; otherPlayerID < countof(DAT_GameState::instance.mapAndTime.playerTeams);
                     ++otherPlayerID) {
@@ -58,13 +60,13 @@ namespace AI {
                     else
                         ++unreadyTeamMembers;
                 }
-                if (readyTeamMembers < DAT_GameState::instance.playerDataArray[playerID].aiAttackCoordinationLevel
-                    && unreadyTeamMembers != 0) {
-                    ++DAT_GameState::instance.playerDataArray[playerID].aiCoordinatedAttackPatience;
-                    if (DAT_GameState::instance.playerDataArray[playerID].aiCoordinatedAttackPatience <= 48
-                        || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION)
-                        return FALSE;
-                }
+            }
+            if (readyTeamMembers < DAT_GameState::instance.playerDataArray[playerID].aiAttackCoordinationLevel
+                && unreadyTeamMembers != 0) {
+                ++DAT_GameState::instance.playerDataArray[playerID].aiCoordinatedAttackPatience;
+                if (DAT_GameState::instance.playerDataArray[playerID].aiCoordinatedAttackPatience <= 48
+                    || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION)
+                    return FALSE;
             }
             return TRUE;
         }
