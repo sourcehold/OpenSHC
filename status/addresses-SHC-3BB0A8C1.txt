@@ -35577,7 +35577,7 @@ SHC_3BB0A8C1_0x004D55D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D5780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D5810 | 59.8% | The frame is 4 bytes larger; register allocation differs: 0 kept in esi across the kill loop
+SHC_3BB0A8C1_0x004D5810 | 71.4% | Frame and slots as in the original; register allocation differs: 0 kept in esi across the kill loops, the text entry and menu position loaded in each resolution branch instead of once before it
 
 SHC_3BB0A8C1_0x004D5990 | 0.0% | Pending
 
