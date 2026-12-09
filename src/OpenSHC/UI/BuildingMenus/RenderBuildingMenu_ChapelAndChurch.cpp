@@ -37,8 +37,7 @@ namespace UI {
     void BuildingMenus::RenderBuildingMenu_ChapelAndChurch()
     {
         int const buildingID = DAT_BuildingsState::instance.menuSelectedBuildingID;
-        BuildingTypeShort const buildingType
-            = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].buildingType;
+        BuildingTypeShort const buildingType = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
         if (buildingType == OpenSHC::Map::Buildings::BT_CHAPEL) {
             int const titleY = DAT_MenuHandlerState::instance.y + 467;
             int const titleX = DAT_MenuHandlerState::instance.x + 25;
@@ -91,9 +90,8 @@ namespace UI {
                 return;
             }
             DAT_HusbandUnitType::instance
-                = (UnitTypeInt)(short)DAT_UnitsState::instance.units[DAT_HusbandID::instance].unitType;
-            DAT_WifeUnitType::instance
-                = (UnitTypeInt)(short)DAT_UnitsState::instance.units[DAT_WifeID::instance].unitType;
+                = (UnitTypeInt)DAT_UnitsState::instance.units[DAT_HusbandID::instance].unitType;
+            DAT_WifeUnitType::instance = (UnitTypeInt)DAT_UnitsState::instance.units[DAT_WifeID::instance].unitType;
             // the trade of the wife picks the text; each trade walks through its own ten texts
             switch (DAT_WifeUnitType::instance) {
             case OpenSHC::Map::Units::UT_BREWER:
@@ -117,11 +115,10 @@ namespace UI {
         }
         if (DAT_00b9843c::instance != 0) {
             // the wedding is off when one of the two changed trade
-            if ((short)DAT_UnitsState::instance.units[DAT_HusbandID::instance].unitType
-                != DAT_HusbandUnitType::instance) {
+            if (DAT_UnitsState::instance.units[DAT_HusbandID::instance].unitType != DAT_HusbandUnitType::instance) {
                 DAT_00b9843c::instance = 0;
             }
-            if ((short)DAT_UnitsState::instance.units[DAT_WifeID::instance].unitType != DAT_WifeUnitType::instance) {
+            if (DAT_UnitsState::instance.units[DAT_WifeID::instance].unitType != DAT_WifeUnitType::instance) {
                 DAT_00b9843c::instance = 0;
             }
             if (DAT_00b9843c::instance != 0) {
@@ -165,7 +162,7 @@ namespace UI {
                     3, DAT_MenuHandlerState::instance.x + 145, DAT_MenuHandlerState::instance.y + 477);
                 // the names of the two
                 int const husbandID = DAT_HusbandID::instance;
-                char const husbandName = (char)DAT_UnitsState::instance.units[DAT_HusbandID::instance].firstNameIndex;
+                char const husbandName = DAT_UnitsState::instance.units[husbandID].firstNameIndex;
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 if (husbandName > 0) {
                     int const nameY = DAT_MenuHandlerState::instance.y + 492;
@@ -174,7 +171,7 @@ namespace UI {
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PEASANT_NAMES, husbandName),
                         nameX, nameY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                    char const surname = (char)DAT_UnitsState::instance.units[husbandID].rng1_to_70;
+                    char const surname = DAT_UnitsState::instance.units[husbandID].rng1_to_70;
                     if (surname != 0) {
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
                             OpenSHC::DE::SHCDE::TEXT_PEASANT_SURNAMES, surname, DAT_MenuHandlerState::instance.x + 220,
@@ -182,7 +179,7 @@ namespace UI {
                     }
                 }
                 int const wifeID = DAT_WifeID::instance;
-                char const wifeName = (char)DAT_UnitsState::instance.units[DAT_WifeID::instance].firstNameIndex;
+                char const wifeName = DAT_UnitsState::instance.units[wifeID].firstNameIndex;
                 if (wifeName > 0) {
                     int const nameY = DAT_MenuHandlerState::instance.y + 517;
                     int const nameX = DAT_MenuHandlerState::instance.x + 230;
@@ -190,7 +187,7 @@ namespace UI {
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PEASANT_NAMES, wifeName),
                         nameX, nameY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                    char const surname = (char)DAT_UnitsState::instance.units[wifeID].rng1_to_70;
+                    char const surname = DAT_UnitsState::instance.units[wifeID].rng1_to_70;
                     if (surname != 0) {
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
                             OpenSHC::DE::SHCDE::TEXT_PEASANT_SURNAMES, surname, DAT_MenuHandlerState::instance.x + 235,
