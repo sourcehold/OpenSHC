@@ -95,11 +95,11 @@ namespace Map {
                 _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile > 0x13a0f)
                     break;
-                _x = (int)this->searchQueue.xQueue[this->searchQueue.readIndex];
                 _y = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
+                _x = (int)this->searchQueue.xQueue[this->searchQueue.readIndex];
                 _logic = DAT_TileMapState::instance.LogicLayer[_tile];
-                _zoneDistance = (uint)DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[param_7][_tile];
                 this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[_tile];
+                _zoneDistance = (uint)DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[param_7][_tile];
                 if ((int)this->searchQueue.currentDistance > param_1) {
                     this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
                     if (0x13a10 <= (int)this->searchQueue.readIndex) {
@@ -168,11 +168,11 @@ namespace Map {
                         }
                     }
                 }
+                _pArc = DAT_ClimbLogicDefinedData::instance.field_0x13c[param_4];
                 /*
                   expand along the arc: 1 direction on even distances, 3 on odd ones
                  */
                 _count = ((signed char)this->searchQueue.currentDistance & 1) * 2 | 1;
-                _pArc = DAT_ClimbLogicDefinedData::instance.field_0x13c[param_4];
                 do {
                     _direction = *_pArc;
                     _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
@@ -228,8 +228,8 @@ namespace Map {
             } while (this->searchQueue.readIndex != this->searchQueue.writeIndex);
             if (_bestX != -1) {
                 this->ALG_TargetX = _bestX;
-                this->ALG_TargetY = _bestY;
                 this->ALG_TargetTile = _bestTile;
+                this->ALG_TargetY = _bestY;
             }
             return;
         }
