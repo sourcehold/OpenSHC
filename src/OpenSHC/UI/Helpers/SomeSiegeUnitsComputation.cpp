@@ -12,7 +12,8 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0042C1E0
     void Helpers::SomeSiegeUnitsComputation(int slot)
     {
-        // The value table starts at ARCHER (7 entries of 3), the slot percentages at field_0x548dc.
+        // 21 values from ARCHER (7 units by 3), then 4 slot percentages from field_0x548dc: the last value and the
+        // first percentage are the same int, as in the original.
         int* const unitValues = &DAT_RenderingDefinedData::instance.ARCHER;
         int* const slotPercentages = &DAT_RenderingDefinedData::instance.field_0x548dc;
         // Setup 1's units: the total is summed from them, and the other setups are scaled from them below (the
