@@ -127,8 +127,8 @@ namespace UI {
                 INT_00b95b64::instance = 1;
                 DAT_WallAndPitchState::instance.countdown = 0;
                 DAT_MenuTextInputState::instance.field_0xa4 = 1;
-                if ((DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY)
-                    || (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER)) {
+                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY
+                    || DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     MACRO_CALL_MEMBER(
                         OpenSHC::UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                 }
