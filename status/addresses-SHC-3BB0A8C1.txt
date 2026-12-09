@@ -11149,7 +11149,7 @@ SHC_3BB0A8C1_0x00434350 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004347F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004348D0 | 59.2% | Register allocation and code layout differ; the 26 gotos left jump to blocks the original has once and enters from several places
+SHC_3BB0A8C1_0x004348D0 | 60.5% | Register allocation and code layout differ; the 22 gotos left reach blocks the original shares, or leave a loop or switch where a break would run a test the original skips
 
 SHC_3BB0A8C1_0x00434FE0 | 0.0% | Pending
 
