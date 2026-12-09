@@ -27,8 +27,6 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BF70
         BOOLEnum TroopValueState::giveLightPitchInstructionToUnitClosestToPitch(int tile)
         {
-            BOOLEnum isAIPlayerWithKeep;
-            int _shot;
             int _ditchID
                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getPitchDitchIDForTile, DAT_TileMapState::ptr)(tile);
             int _minUnitID = 0;
@@ -38,9 +36,8 @@ namespace Map {
                 Unit* _pUnit = &DAT_UnitsState::instance.units[1];
                 do {
                     if (_pUnit->logicalState != Map::Units::ULS_INVISIBLE
-                        && (isAIPlayerWithKeep = MACRO_CALL_MEMBER(
-                                Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)((int)_pUnit->owner),
-                            isAIPlayerWithKeep)
+                        && MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
+                            (int)_pUnit->owner)
                         && (_pUnit->unitType == Map::Units::UT_E_ARCHER
                             || (_pUnit->unitType == Map::Units::UT_A_ARCHER))
                         && !_pUnit->dying && _pUnit->field_0x40d != false
@@ -51,13 +48,12 @@ namespace Map {
                         int const _unitX = _ditchX - _pUnit->x;
                         int _distancePyth = _unitX * _unitX + _unitY * _unitY;
                         if (_distancePyth <= 2500
-                            && (_shot = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::arrowShootingRelated,
-                                    DAT_EntityState::ptr)((int)_pUnit->microXPosition, (int)(_pUnit->microYPosition),
-                                    (int)(_pUnit->buildingHeight + 30 + _pUnit->terrainOrClimbHeight), _ditchX * 8 + 4,
-                                    _ditchY * 8 + 4,
-                                    (int)(DAT_TileMapState::instance
-                                            .HeightLayer[DAT_TileMapState::instance.pitchDitches[_ditchID].tile])),
-                                0 < _shot)
+                            && 0 < MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::arrowShootingRelated,
+                                   DAT_EntityState::ptr)((int)_pUnit->microXPosition, (int)(_pUnit->microYPosition),
+                                   (int)(_pUnit->buildingHeight + 30 + _pUnit->terrainOrClimbHeight), _ditchX * 8 + 4,
+                                   _ditchY * 8 + 4,
+                                   (int)(DAT_TileMapState::instance
+                                           .HeightLayer[DAT_TileMapState::instance.pitchDitches[_ditchID].tile]))
                             && _distancePyth < _minDistance) {
                             _minDistance = _distancePyth;
                             _minUnitID = _unitID;
@@ -77,10 +73,10 @@ namespace Map {
             DAT_UnitsState::instance.units[_minUnitID].shootTargetZ
                 = DAT_TileMapState::instance.HeightLayer[DAT_TileMapState::instance.pitchDitches[_ditchID].tile];
             DAT_UnitsState::instance.units[_minUnitID].targetID_OR_targetBuildingID = (short)_ditchID;
-            int _ditchUID = DAT_TileMapState::instance.pitchDitches[_ditchID].uid;
             DAT_UnitsState::instance.units[_minUnitID].shootTargetedUnit = -1;
             DAT_UnitsState::instance.units[_minUnitID]
-                .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID = _ditchUID;
+                .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
+                = DAT_TileMapState::instance.pitchDitches[_ditchID].uid;
             DAT_UnitsState::instance.units[_minUnitID].field_0x3c5 = 0x22;
             DAT_UnitsState::instance.units[_minUnitID].targetingType = Map::Units::UIT_LIGHT_PITCH;
             DAT_UnitsState::instance.units[_minUnitID].field_0x3f8 = 0;
