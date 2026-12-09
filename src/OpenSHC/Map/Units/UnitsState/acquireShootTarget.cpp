@@ -32,16 +32,17 @@ namespace Map {
 
         {
             int _entityType;
-            int _unitPlayerID = this->units[unitID].owner;
-            int _microXUnit = this->units[unitID].microXPosition;
-            int _microYUnit = this->units[unitID].microYPosition;
-            int _unitTotalHeight = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
+            int _targetID;
             int _validTargetID = 0;
             int _bestScore = 100000;
             int _shotDistance = 0;
             int _bestUntargetedScore = 100000;
+            int _unitPlayerID = this->units[unitID].owner;
             int _untargetedTargetID = 0;
             int _untargetedShotDistance = 0;
+            int _microXUnit = this->units[unitID].microXPosition;
+            int _unitTotalHeight = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
+            int _microYUnit = this->units[unitID].microYPosition;
             switch (this->units[unitID].unitType) {
             case OpenSHC::Map::Units::UT_E_XBOW:
                 _entityType = OpenSHC::Map::Entities::ET_CROSSBOWARROW;
@@ -92,7 +93,7 @@ namespace Map {
                    fetch the targetedUnitID
                  */
 
-                int const _targetID = this->units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef;
+                _targetID = this->units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef;
                 if (this->units[_targetID].uid
                         == this->units[unitID]
                             .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
@@ -129,23 +130,19 @@ namespace Map {
                             this->units[unitID].shootTargetZ = this->units[_targetID].terrainOrClimbHeight;
                             if (_shootDistanceScore > 100) {
                                 this->units[unitID].jugglerCount = 0;
-                                this->units[_targetID].field_0x39a = 1;
-                                return TRUE;
-                            }
-                            int const _targetTotalHeight
-                                = this->units[_targetID].terrainOrClimbHeight + this->units[_targetID].buildingHeight;
-                            int const _shooterTotalHeight
-                                = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
-                            if (_shooterTotalHeight > _targetTotalHeight + 70) {
-                                this->units[unitID].jugglerCount = 1;
-                                this->units[_targetID].field_0x39a = 1;
-                                return TRUE;
-                            }
-                            /* -1 when shooting up at the target, 0 when level with it */
-                            if (_shooterTotalHeight >= _targetTotalHeight - 70) {
-                                this->units[unitID].jugglerCount = 0;
                             } else {
-                                this->units[unitID].jugglerCount = -1;
+                                int const _targetTotalHeight = this->units[_targetID].buildingHeight
+                                    + this->units[_targetID].terrainOrClimbHeight;
+                                int const _shooterTotalHeight
+                                    = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
+                                if (_shooterTotalHeight > _targetTotalHeight + 70) {
+                                    this->units[unitID].jugglerCount = 1;
+                                } else if (_shooterTotalHeight >= _targetTotalHeight - 70) {
+                                    /* -1 when shooting up at the target, 0 when level with it */
+                                    this->units[unitID].jugglerCount = 0;
+                                } else {
+                                    this->units[unitID].jugglerCount = -1;
+                                }
                             }
                             this->units[_targetID].field_0x39a = 1;
                             return TRUE;
@@ -161,7 +158,7 @@ namespace Map {
                         return TRUE;
                     }
                 }
-                short const _savedDestinationX = this->units[unitID]._someX_2;
+                int const _savedDestinationX = this->units[unitID]._someX_2;
                 this->units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef = 0;
                 this->units[unitID].shootTargetedUnit = 0;
                 this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
@@ -194,10 +191,10 @@ namespace Map {
                         _brazierEntityID != 0)) {
                     this->units[unitID].shootTargetMicroX = DAT_TileMapState::instance.pitchDitches[_ditchID].x * 8 + 4;
                     this->units[unitID].shootTargetMicroY = DAT_TileMapState::instance.pitchDitches[_ditchID].y * 8 + 4;
-                    this->units[unitID].shootTargetedUnit = -1;
                     this->units[unitID].shootTargetZ
                         = DAT_TileMapState::instance
                               .HeightLayer[DAT_TileMapState::instance.pitchDitches[_ditchID].tile];
+                    this->units[unitID].shootTargetedUnit = -1;
                     return TRUE;
                 }
             } else if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_BUILDING) {
@@ -215,8 +212,8 @@ namespace Map {
                     return TRUE;
                 }
             } else if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_WALL) {
-                short _wallY = this->units[unitID].attackAtTileY;
-                short _wallX = this->units[unitID].attackAtTileX;
+                int _wallY = this->units[unitID].attackAtTileY;
+                int _wallX = this->units[unitID].attackAtTileX;
                 int _wallTile = DAT_ViewportRenderState::instance.translationMatrix[_wallY].addXgetTile + _wallX;
                 BOOLEnum _tileIsValid = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                     DAT_ViewportRenderState::ptr)(_wallX, (_wallY));
@@ -244,15 +241,14 @@ namespace Map {
                         = DAT_GameState::instance.mapAndTime.playerEnemenyUnitUIDShortList[_unitPlayerID];
                     for (int _enemyIndex = 0;
                         _enemyIndex < DAT_GameState::instance.playerDataArray[_unitPlayerID].enemies; ++_enemyIndex) {
-                        int const _enemy
-                            = DAT_GameState::instance.playerDataArray[_unitPlayerID].enemyIDArray[_enemyIndex];
-                        if (this->units[_enemy].dying != 0) {
+                        _targetID = DAT_GameState::instance.playerDataArray[_unitPlayerID].enemyIDArray[_enemyIndex];
+                        if (this->units[_targetID].dying != 0) {
                             continue;
                         }
-                        if (this->units[_enemy].uid != _enemyUIDs[_enemyIndex]) {
+                        if (this->units[_targetID].uid != _enemyUIDs[_enemyIndex]) {
                             continue;
                         }
-                        switch (this->units[_enemy].unitType) {
+                        switch (this->units[_targetID].unitType) {
                         case OpenSHC::Map::Units::UT_ANTELOPESHDEER:
                             /* only hunters shoot deer */
                             if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_HUNTER) {
@@ -260,10 +256,10 @@ namespace Map {
                             }
                             continue;
                         case OpenSHC::Map::Units::UT_RABBIT: {
+                            int const _tribeID = this->units[unitID].tribeID;
                             if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_HUNTER) {
                                 continue;
                             }
-                            int const _tribeID = this->units[unitID].tribeID;
                             if (_tribeID <= 0) {
                                 continue;
                             }
@@ -273,15 +269,16 @@ namespace Map {
                             break;
                         }
                         case OpenSHC::Map::Units::UT_LIONSHWOLF: {
-                            int const _enemyTribeID = this->units[_enemy].tribeID;
+                            int const _enemyTribeID = this->units[_targetID].tribeID;
                             if (DAT_TribesState::instance.tribes[_enemyTribeID].unknownBool02 != 0) {
                                 continue;
                             }
                             if (DAT_TribesState::instance.tribes[_enemyTribeID].unknownBool01 == 0) {
-                                if (this->units[_enemy].state.generic != OpenSHC::Map::Units::States::US_UNKNOWN_207) {
+                                if (this->units[_targetID].state.generic
+                                    != OpenSHC::Map::Units::States::US_UNKNOWN_207) {
                                     continue;
                                 }
-                                if (this->units[this->units[_enemy].targetedUnitID__OR__engineerMannedSiegeEngineRef]
+                                if (this->units[this->units[_targetID].targetedUnitID__OR__engineerMannedSiegeEngineRef]
                                         .isStalked
                                     != 0) {
                                     continue;
@@ -290,44 +287,46 @@ namespace Map {
                             break;
                         }
                         case OpenSHC::Map::Units::UT_CAGEDOG:
-                            if (DAT_GameState::instance.mapAndTime.playerTeams[this->units[_enemy].displayColorPlayerID]
+                            if (DAT_GameState::instance.mapAndTime
+                                    .playerTeams[this->units[_targetID].displayColorPlayerID]
                                 == DAT_GameState::instance.mapAndTime.playerTeams[this->units[unitID].owner]) {
                                 continue;
                             }
                             break;
                         case OpenSHC::Map::Units::UT_A_ASSASSIN:
-                            if (DAT_UnitsState::instance.units[_enemy].assassinsMicroDistanceToEnemyUnk > 160) {
+                            if (DAT_UnitsState::instance.units[_targetID].assassinsMicroDistanceToEnemyUnk > 160) {
                                 continue;
                             }
                             break;
                         }
-                        int const _yTileDifference = _microYUnit / 8 - this->units[_enemy].microYPosition / 8;
-                        int const _xTileDifference = _microXUnit / 8 - this->units[_enemy].microXPosition / 8;
+                        int const _yTileDifference = _microYUnit / 8 - this->units[_targetID].microYPosition / 8;
+                        int const _xTileDifference = _microXUnit / 8 - this->units[_targetID].microXPosition / 8;
                         if (_xTileDifference * _xTileDifference + _yTileDifference * _yTileDifference > _rangeSquared) {
                             continue;
                         }
-                        int const _enemyMicroX = this->units[_enemy].microXPosition;
-                        int _score;
+                        int const _enemyMicroX = this->units[_targetID].microXPosition;
+                        int _xDistance;
                         if (_microXUnit > _enemyMicroX) {
-                            _score = _microXUnit - _enemyMicroX;
+                            _xDistance = _microXUnit - _enemyMicroX;
                         } else {
-                            _score = _enemyMicroX - _microXUnit;
+                            _xDistance = _enemyMicroX - _microXUnit;
                         }
-                        int const _enemyMicroY = this->units[_enemy].microYPosition;
+                        int const _enemyMicroY = this->units[_targetID].microYPosition;
                         int _yDistance;
                         if (_microYUnit > _enemyMicroY) {
                             _yDistance = _microYUnit - _enemyMicroY;
                         } else {
                             _yDistance = _enemyMicroY - _microYUnit;
                         }
+                        int _score = _xDistance;
                         if (_score < _yDistance) {
                             _score = _yDistance;
                         }
                         /* targets that others already aim at score worse */
-                        _score += this->units[_enemy].field_0x3dc * 50;
+                        _score += this->units[_targetID].field_0x3dc * 50;
                         if (_entityType == OpenSHC::Map::Entities::ET_MANGONEL) {
                             /* mangonels prefer siege engines, other targets only for a human player */
-                            switch (this->units[_enemy].unitType) {
+                            switch (this->units[_targetID].unitType) {
                             case OpenSHC::Map::Units::UT_E_ENGINEER:
                             case OpenSHC::Map::Units::UT_S_CATAPULT:
                             case OpenSHC::Map::Units::UT_S_TREBUCHET:
@@ -343,7 +342,7 @@ namespace Map {
                                     != -1) {
                                     continue;
                                 }
-                                if (this->units[_enemy].isSelectable_OR_matchTime != 0) {
+                                if (this->units[_targetID].isSelectable_OR_matchTime != 0) {
                                     _score = _score * 3 + 100;
                                 } else {
                                     _score = (_score * 5 + 50) * 2;
@@ -353,7 +352,7 @@ namespace Map {
                                 continue;
                             }
                         } else if (_entityType == OpenSHC::Map::Entities::ET_BALLISTA) {
-                            switch (this->units[_enemy].unitType) {
+                            switch (this->units[_targetID].unitType) {
                             case OpenSHC::Map::Units::UT_E_ENGINEER:
                             case OpenSHC::Map::Units::UT_S_CATAPULT:
                             case OpenSHC::Map::Units::UT_S_TREBUCHET:
@@ -388,7 +387,7 @@ namespace Map {
                                 _score = (_score * 5 + 200) * 2;
                             }
                         } else if (_entityType == OpenSHC::Map::Entities::ET_FIREBALLISTA) {
-                            switch (this->units[_enemy].unitType) {
+                            switch (this->units[_targetID].unitType) {
                             case OpenSHC::Map::Units::UT_E_ENGINEER:
                             case OpenSHC::Map::Units::UT_S_CATAPULT:
                             case OpenSHC::Map::Units::UT_S_TREBUCHET:
@@ -432,12 +431,13 @@ namespace Map {
                                 continue;
                             }
                         } else {
-                            if (this->units[_enemy].field_0x3ff != 0
-                                && DAT_GameSynchronyState::instance.currentPlayerFullIDArray[this->units[_enemy].owner]
+                            if (this->units[_targetID].field_0x3ff != 0
+                                && DAT_GameSynchronyState::instance
+                                        .currentPlayerFullIDArray[this->units[_targetID].owner]
                                     == -1) {
                                 _score /= 3;
                             }
-                            switch (this->units[_enemy].unitType) {
+                            switch (this->units[_targetID].unitType) {
                             case OpenSHC::Map::Units::UT_E_ARCHER:
                             case OpenSHC::Map::Units::UT_E_XBOW:
                             case OpenSHC::Map::Units::UT_A_ARCHER:
@@ -478,18 +478,19 @@ namespace Map {
                             int const _shotFlightDistance
                                 = MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::arrowShootingRelated,
                                     DAT_EntityState::ptr)(_microXUnit, _microYUnit, _unitTotalHeight + 30,
-                                    this->units[_enemy].microXPosition, _enemyMicroY,
-                                    this->units[_enemy].terrainOrClimbHeight + this->units[_enemy].buildingHeight + 26);
+                                    this->units[_targetID].microXPosition, _enemyMicroY,
+                                    this->units[_targetID].terrainOrClimbHeight + this->units[_targetID].buildingHeight
+                                        + 26);
                             if (_shotFlightDistance > 0) {
                                 if (_score < _bestScore) {
-                                    _bestScore = _score;
                                     _shotDistance = _shotFlightDistance;
-                                    _validTargetID = _enemy;
+                                    _bestScore = _score;
+                                    _validTargetID = _targetID;
                                 }
-                                if (this->units[_enemy].field_0x39a == 0 && _score < _bestUntargetedScore) {
-                                    _bestUntargetedScore = _score;
+                                if (this->units[_targetID].field_0x39a == 0 && _score < _bestUntargetedScore) {
                                     _untargetedShotDistance = _shotFlightDistance;
-                                    _untargetedTargetID = _enemy;
+                                    _bestUntargetedScore = _score;
+                                    _untargetedTargetID = _targetID;
                                 }
                             }
                         }
