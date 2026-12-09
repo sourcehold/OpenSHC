@@ -48879,7 +48879,7 @@ SHC_3BB0A8C1_0x0052A640 | 98.4% | Reimplemented, one instruction off: MSVC ancho
 
 SHC_3BB0A8C1_0x0052A700 | 98.6% | loop end is a relocation (&field_0xcc4[40].y) where the original has the absolute 0xb4df44
 
-SHC_3BB0A8C1_0x0052A7D0 | 83.7% | Aggressive-stance scan: the slot address and the tribe offset are hoisted differently (round-4 search: 50 variants, best quick_diff 0.8795)
+SHC_3BB0A8C1_0x0052A7D0 | 75.2% | kind 0.977/4: the zero/index piece takes ebp and the tribeID reload ebx (original the reverse), renaming both melee loops and the rally arm; the stance loop folds + 0xfe into the hoisted tribeID * 0x19a base (original keeps it in the displacement and enters the rotated loop with a jmp past the base reload); the original copies the found enemy id between two variables packed into one stack slot
 
 SHC_3BB0A8C1_0x0052ACB4 | 0.0% | Pending
 

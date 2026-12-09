@@ -101,21 +101,7 @@ namespace Map {
                                     if ((this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 0)
                                         && (this->tribes[tribeID].aggressiveStanceCounter == 0x3b)) {
                                         index = 0;
-                                        /*
-                                          Structurally closer form (commit rule: kept out because the raw score
-                                          drops): the original tests `xor ebx, ebx; cmp word ptr [esi + 0x5c], bx;
-                                          jle`, i.e. `size <= 0` against the zero that then becomes `index`. Written
-                                          `<= 0` the compare and its zero come out the same (kind 0.977, delta 6 ->
-                                          4), but reccmp drops 83.7% -> 75.2%: the zero/`index` piece takes ebp and
-                                          the `tribeID` reload ebx, the reverse of the original, renaming every
-                                          push and store in both melee loops and the rally arm. Still different in
-                                          that form: the stance loop folds `+ 0xfe` into the hoisted
-                                          `tribeID * 0x19a` base (the original keeps it in the `[edi + ecx*2 +
-                                          0x1fc]` displacement and enters the rotated loop with a `jmp` past the
-                                          base reload), and the original copies the found enemy id between two
-                                          variables packed into one stack slot before this test.
-                                         */
-                                        if (this->tribes[tribeID].size < 1)
+                                        if (this->tribes[tribeID].size <= 0)
                                             goto attackEnemyUnit;
                                         goto checkIdleMeleeUnits;
                                     }
