@@ -16373,7 +16373,7 @@ SHC_3BB0A8C1_0x00447D30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00447DC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00447FA0 | 50.0% | Register allocation differs: ebx holds 1 where the original keeps 0
+SHC_3BB0A8C1_0x00447FA0 | 53.2% | Register allocation differs: the original keeps 0 in ebx for its pushes and stores, ours pushes the constant and keeps the group's first icon and the fear factor in ebx
 
 SHC_3BB0A8C1_0x004482F0 | 100.0% | Reimplemented
 
@@ -21245,7 +21245,7 @@ SHC_3BB0A8C1_0x0046FF50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0046FFB0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00470040 | 65.5% | Register allocation differs: the menu bar height and the map-blit flag swap ebx and edi; the original subtracts the frame time before the mode test
+SHC_3BB0A8C1_0x00470040 | 77.3% | Register allocation differs: the menu bar height and the map-blit flag swap ebx and edi; the original subtracts the frame time before the mode test
 
 SHC_3BB0A8C1_0x00470610 | 100.0% | Reimplemented
 
