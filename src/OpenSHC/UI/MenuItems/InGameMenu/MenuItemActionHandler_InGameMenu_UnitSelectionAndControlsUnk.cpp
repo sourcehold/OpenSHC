@@ -17,6 +17,7 @@
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Player/PlayerData.hpp"
@@ -132,7 +133,7 @@ namespace UI {
                     DAT_UnitsState::instance.unitControlsRelated = 1;
                     DAT_TileMapState::instance.pendingUnitCommand = 0;
                     DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                     DAT_TileMapState::instance.shiftRelated0or3 = 1;
                     MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
                     MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
@@ -209,7 +210,7 @@ namespace UI {
                         DAT_TileMapState::instance.shiftRelated0or3 = 1;
                         DAT_TileMapState::instance.pendingUnitCommand = 0;
                         DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                        DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                        DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                         return;
                     }
                 }
@@ -311,7 +312,7 @@ namespace UI {
             } else if (DAT_TileMapState::instance.shiftRelated0or3 == 4) {
                 int const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent
                                       [DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile];
-                DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                 int const tileX = DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile
                     - DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
                 cursorState = 2;
@@ -473,7 +474,7 @@ namespace UI {
                 } else {
                     DAT_TileMapState::instance.cursorOverlayImageBase = 65;
                     DAT_TileMapState::instance.flagAnimationDivisor = 16;
-                    DAT_TileMapState::instance.cursorOverlayGmID = 172;
+                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                     cursorState = 4;
                 }
             } else if (!DAT_TileMapState::instance.shiftRelated0or3 || DAT_TileMapState::instance.shiftRelated0or3 == 3
@@ -560,7 +561,7 @@ namespace UI {
                     lordMayAct = DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY;
                     DAT_TileMapState::instance.pendingUnitCommand = 0;
                     DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                     DAT_TileMapState::instance.DAT_SelectionIconType = 1;
                     MACRO_CALL_MEMBER(
                         Map::Units::UnitsState_Func::getFirstSelectedSiegeEngineID, DAT_UnitsState::ptr)();
@@ -573,7 +574,7 @@ namespace UI {
                         moatCommand = 1;
                         cursorState = 1;
                         DAT_TileMapState::instance.DAT_SelectionIconType = 25;
-                        DAT_TileMapState::instance.cursorOverlayGmID = 16;
+                        DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS;
                         DAT_TileMapState::instance.cursorOverlayImageBase = 91;
                         DAT_TileMapState::instance.pendingUnitCommand = -1;
                     }
@@ -603,7 +604,7 @@ namespace UI {
                             DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                             DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                             cursorState = 2;
-                            DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                            DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                             // in range of a pitch ditch: the original leaves the attack checks here
                             goto checkLordCursor;
                         }
@@ -695,7 +696,7 @@ namespace UI {
                                     DAT_TileMapState::instance.pendingUnitCommand = 10;
                                 }
                                 DAT_TileMapState::instance.cursorOverlayImageBase = 32;
-                                DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                 DAT_TileMapState::instance.uiSelectedUnitIDUnk = targetUnitID;
                                 DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated
                                     = DAT_UnitsState::instance.units[targetUnitID].uid;
@@ -1042,7 +1043,8 @@ namespace UI {
                                                     DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                                     DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                                                     cursorState = 2;
-                                                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                                    DAT_TileMapState::instance.cursorOverlayGmID
+                                                        = DE::SHCDE::GM_CURSORS;
                                                 }
                                             }
                                         }
@@ -1143,7 +1145,7 @@ namespace UI {
                                         DAT_TileMapState::instance.pendingUnitCommand = 10;
                                     }
                                     DAT_TileMapState::instance.cursorOverlayImageBase = 32;
-                                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                     DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                     DAT_TileMapState::instance.uiSelectedUnitIDUnk = targetUnitID;
                                     DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated
@@ -1307,7 +1309,8 @@ namespace UI {
                                                         DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                                                         DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                                         cursorState = 2;
-                                                        DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                                        DAT_TileMapState::instance.cursorOverlayGmID
+                                                            = DE::SHCDE::GM_CURSORS;
                                                     }
                                                 }
                                             } else {
@@ -1339,12 +1342,12 @@ namespace UI {
                                                 DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                                                 DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                                 cursorState = 2;
-                                                DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                                DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                             } else {
                                                 DAT_TileMapState::instance.pendingUnitCommand = -1;
                                                 DAT_TileMapState::instance.cursorOverlayImageBase = 65;
                                                 DAT_TileMapState::instance.flagAnimationDivisor = 16;
-                                                DAT_TileMapState::instance.cursorOverlayGmID = 172;
+                                                DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                                                 DAT_TileMapState::instance.DAT_SelectionIconType = 17;
                                                 cursorState = 4;
                                             }
@@ -1390,7 +1393,7 @@ namespace UI {
                             DAT_TileMapState::instance.pendingUnitCommand = -1;
                             DAT_TileMapState::instance.cursorOverlayImageBase = 65;
                             DAT_TileMapState::instance.flagAnimationDivisor = 16;
-                            DAT_TileMapState::instance.cursorOverlayGmID = 172;
+                            DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                             DAT_TileMapState::instance.DAT_SelectionIconType = 17;
                             cursorState = 4;
                         } else {
@@ -1501,7 +1504,7 @@ namespace UI {
                                 if (DAT_ViewportRenderState::instance.viewportState.field_0x6c == 1) {
                                     DAT_TileMapState::instance.pendingUnitCommand = -1;
                                     DAT_TileMapState::instance.cursorOverlayImageBase = 181;
-                                    DAT_TileMapState::instance.cursorOverlayGmID = 172;
+                                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                                     DAT_TileMapState::instance.flagAnimationDivisor = 16;
                                     // MoveTo-Icon under mouse
                                     DAT_TileMapState::instance.DAT_SelectionIconType = 1;
@@ -1527,7 +1530,7 @@ namespace UI {
                                 DAT_TileMapState::instance.pendingUnitCommand = -10;
                                 DAT_TileMapState::instance.cursorOverlayImageBase = 65;
                                 DAT_TileMapState::instance.flagAnimationDivisor = 16;
-                                DAT_TileMapState::instance.cursorOverlayGmID = 172;
+                                DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                                 // NoEntry-Icon under mouse
                                 DAT_TileMapState::instance.DAT_SelectionIconType = 17;
                                 cursorState = 4;
@@ -1563,7 +1566,7 @@ namespace UI {
                     targetUnitID = MACRO_CALL_MEMBER(
                         Map::Units::UnitsState_Func::getSelectedEngineerCarryingResource, DAT_UnitsState::ptr)();
                     DAT_TileMapState::instance.pendingUnitCommand = 0;
-                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                     DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                     DAT_TileMapState::instance.uiSelectedUnitIDUnk = 0;
                     DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated = 0;
@@ -1580,7 +1583,7 @@ namespace UI {
                         DAT_TileMapState::instance.pendingUnitCommand = -1;
                         DAT_TileMapState::instance.cursorOverlayImageBase = 65;
                         DAT_TileMapState::instance.flagAnimationDivisor = 16;
-                        DAT_TileMapState::instance.cursorOverlayGmID = 172;
+                        DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                         cursorState = 4;
                     } else {
                         int const direction = (int)((DAT_DirectionAlgorithmState::instance.orientation
@@ -1594,7 +1597,7 @@ namespace UI {
                         DAT_TileMapState::instance.pendingUnitCommand = -1;
                         DAT_TileMapState::instance.cursorOverlayImageBase = 65;
                         DAT_TileMapState::instance.flagAnimationDivisor = 16;
-                        DAT_TileMapState::instance.cursorOverlayGmID = 172;
+                        DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                         DAT_TileMapState::instance.DAT_SelectionIconType = 17;
                         cursorState = 4;
                         id = MACRO_CALL_MEMBER(
@@ -1637,7 +1640,7 @@ namespace UI {
                     // the original has this block once; attack-ground in range jumps here
                 groundAttackCursor:
                     DAT_TileMapState::instance.pendingUnitCommand = 0;
-                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                     DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                     DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                     DAT_TileMapState::instance.uiSelectedUnitIDUnk = 0;
@@ -1742,7 +1745,7 @@ namespace UI {
                                 DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                                 DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                 cursorState = 2;
-                                DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                 // in range: the original leaves the checks here, whichever branch jumped in
                                 goto checkLordCursor;
                             }
@@ -1813,7 +1816,7 @@ namespace UI {
                     DAT_TileMapState::instance.pendingUnitCommand = -1;
                     DAT_TileMapState::instance.cursorOverlayImageBase = 65;
                     DAT_TileMapState::instance.flagAnimationDivisor = 16;
-                    DAT_TileMapState::instance.cursorOverlayGmID = 172;
+                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                     DAT_TileMapState::instance.DAT_SelectionIconType = 17;
                     cursorState = 4;
                 }
@@ -1825,7 +1828,7 @@ namespace UI {
                     DAT_TileMapState::instance.pendingUnitCommand = -1;
                     DAT_TileMapState::instance.cursorOverlayImageBase = 65;
                     DAT_TileMapState::instance.flagAnimationDivisor = 16;
-                    DAT_TileMapState::instance.cursorOverlayGmID = 172;
+                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
                     DAT_TileMapState::instance.DAT_SelectionIconType = 17;
                     cursorState = 4;
                 }
@@ -1859,7 +1862,7 @@ namespace UI {
                             DAT_UnitsState::instance.unitControlsRelated = 1;
                             DAT_TileMapState::instance.pendingUnitCommand = 0;
                             DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                            DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                            DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                             DAT_TileMapState::instance.shiftRelated0or3 = 0;
                         }
                     }
@@ -1886,7 +1889,7 @@ namespace UI {
                             DAT_UnitsState::instance.unitControlsRelated = 1;
                             DAT_TileMapState::instance.pendingUnitCommand = 0;
                             DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                            DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                            DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                             DAT_GameCore::instance.menuSwitchDelay = -1;
                             if (DAT_UnitsState::instance.totalUnitsInSelection <= 0
                                 || DAT_MouseState::instance.leftClickStartMoment == -1
@@ -1948,7 +1951,7 @@ namespace UI {
                                                 DAT_TileMapState::instance.uiSelectedUnitIDUnk);
                                         }
                                         DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                                        DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                        DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                         break;
                                     }
                                     if (DAT_TileMapState::instance.pendingUnitCommand == 12) {
@@ -2133,7 +2136,7 @@ namespace UI {
                                 DAT_UnitsState::instance.pendingUnitControlMode = 1;
                                 DAT_UnitsState::instance.unitControlsRelated = 1;
                                 DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                                DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                 break;
                             case 5:
                                 if (cursorState == 2) {
@@ -2187,7 +2190,7 @@ namespace UI {
                                     DAT_UnitsState::instance.pendingUnitControlMode = 1;
                                     DAT_UnitsState::instance.unitControlsRelated = 1;
                                     DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playUnitMoveSpeech,
                                         DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
                                     break;
@@ -2205,7 +2208,7 @@ namespace UI {
                                     DAT_UnitsState::instance.pendingUnitControlMode = 1;
                                     DAT_UnitsState::instance.unitControlsRelated = 1;
                                     DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                     id = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit,
                                         DAT_UnitsState::ptr)(1);
                                     if ((id)
@@ -2230,7 +2233,7 @@ namespace UI {
                                         DAT_ViewportRenderState::instance.viewportState.mouseX,
                                         DAT_ViewportRenderState::instance.viewportState.mouseY);
                                     DAT_TileMapState::instance.cursorOverlayImageBase = 0;
-                                    DAT_TileMapState::instance.cursorOverlayGmID = 107;
+                                    DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
                                     MACRO_CALL_MEMBER(
                                         Audio::SFX::SFXState_Func::playUnitSpeechEffect, DAT_SFXState::ptr)(23);
                                     break;
