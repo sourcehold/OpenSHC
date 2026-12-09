@@ -42,7 +42,7 @@ namespace UI {
                 return;
             }
             DWORD const now = timeGetTime();
-            // This may be an actual max fps: 200fps. But only other certain conditions? -TheRedDaemon
+            // returns within 5 ms of the last blit (at most 200 a second), except in mode 1
             if (this->unk_resetViewportRelated == 1) {
                 mapBltPending = FALSE;
                 this->pendingBltMode = 0;
