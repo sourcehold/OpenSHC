@@ -69,6 +69,7 @@ namespace UI {
                 }
             }
             // Colors 21 to 40 are hotspot runs (type 40 - color), colors 1 to 20 mark a point.
+            // A row pointer: indexing the buffer by row * 800 from a fixed base changes the code.
             byte const* pixels = (byte const*)DAT_TextureRenderCoreObject::instance.gmAndGfxImageDataBuffer;
             for (int row = 0; row < countof(DAT_ARRAY_00ec0840::instance); ++row) {
                 int count = 0;
@@ -98,6 +99,7 @@ namespace UI {
                         ++count;
                     }
                     ++x;
+                    // The original keeps at most 12 runs per row (the arrays hold 24).
                     if (x >= 800 || count >= 12) {
                         break;
                     }
