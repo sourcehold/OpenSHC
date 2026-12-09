@@ -23,8 +23,9 @@ namespace Map {
         // slots are shared that way
         int cellY;
         int cellX;
-        int x = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID].x / 10;
-        int y = DAT_UnitsState::instance.units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID].y / 10;
+        int const unitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
+        int x = DAT_UnitsState::instance.units[unitID].x / 10;
+        int y = DAT_UnitsState::instance.units[unitID].y / 10;
         this->casDisRelated = always2or3or5;
         this->candidateIndex = 0;
         this->candidateIndex2 = 1;
