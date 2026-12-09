@@ -40,8 +40,6 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D5810
     void Rendering::RenderGreatestLordScreen()
     {
-        int columnOffset;
-        int x;
         int player;
         // the tables, one entry per player slot (index 0 unused), as separate arrays: as one struct, the date written
         // into the statistic orders takes the address of all of them (the star loop then reads its count each pass)
@@ -50,8 +48,8 @@ namespace UI {
         int overallOrder[9];
         int kills[9];
         int losses[9];
-        char saveText[100];
-        char scoreText[100];
+        int x;
+        int columnOffset;
         if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
             x = DAT_MenuHandlerState::instance.x + 10;
             columnOffset = 58;
@@ -581,9 +579,11 @@ namespace UI {
         }
 
         // Extreme: show the score and the save file to submit it with
+        char scoreText[100];
         MACRO_CALL(OpenSHC::OS_Func::_sprintf)(scoreText, s____d_005aaf2c,
             MACRO_CALL(OpenSHC::UI::GreatestLord_Func::ComputeSkMasterScore)(
                 DAT_GameSynchronyState::instance.currentPlayerSlotID));
+        char saveText[100];
         MACRO_CALL(OpenSHC::OS_Func::_sprintf)(
             saveText, s____M_d_d_sav_005aaf18, DAT_GameCore::instance.extremeTrailProgress + 1, DAT_00ed3118::instance);
         int boxRight;
