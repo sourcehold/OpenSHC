@@ -38,6 +38,7 @@ namespace AI {
 
         int _currentGold
             = DAT_GameState::instance.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD];
+        // the original stores 0 before the gold test as well
         DAT_GameState::instance.playerDataArray[playerID].aiStrengthState = 0;
         if (_currentGold < 200)
             DAT_GameState::instance.playerDataArray[playerID].aiStrengthState = 0;
