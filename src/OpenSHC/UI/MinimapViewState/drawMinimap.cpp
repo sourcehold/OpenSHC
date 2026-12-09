@@ -64,7 +64,8 @@ namespace UI {
         int maxX;
         int quarterMargin;
         int halfMargin;
-        // MC_MAP_SIZE_400 - mapSize written out each time (a local for it changes the stack slots)
+        // MC_MAP_SIZE_400 - mapSize written out each time (a local for it changes the stack slots), and the two
+        // margins computed in both arms, as the original does (hoisted above the test, the frame grows by a slot)
         if (width < 200) {
             quarterMargin = (Map::MC_MAP_SIZE_400 - mapSize) / 4;
             minX = quarterMargin + 1;
