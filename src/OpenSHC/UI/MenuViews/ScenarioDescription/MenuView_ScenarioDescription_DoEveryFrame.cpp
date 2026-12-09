@@ -75,8 +75,8 @@ namespace UI {
                 MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(
                     DAT_MissionDefinedData::instance.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
-            // Structurally closer (kind 0.985 -> 0.993, delta 1 -> 0, the same 294 instructions as the original) but
-            // only 87.2% instead of 92.1%: pass the briefing position inline instead of through x and y,
+            // Structurally identical (kind 0.991 -> 1.000, delta 1 -> 0, the same 294 instructions as the original) but
+            // only 88.6% instead of 93.5%: pass the briefing position inline instead of through x and y,
             //
             //   MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(...,
             //       DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x1e,
@@ -87,8 +87,8 @@ namespace UI {
             // the objectives offset (`mov ecx, -0x1e` in the original, edx in ours) to the final render is one step
             // off. With x and y the loads are hinted and everything up to the hint loop matches; there textX's load
             // is hinted to textX's register (eax) where the original's is a round-robin temp, so `i + 2` takes eax,
-            // the revealed arm's `mov ecx, TextManager` is hoisted above the `je`, and the click arm and the final
-            // render are one step off instead.
+            // the revealed arm's `mov ecx, TextManager` is hoisted above the `je`, and the click arm and the
+            // non-economic briefing section loads are one step off instead.
             if (INT_00ed27bc::instance == 1) {
                 int const y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x32;
                 int const x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x1e;
@@ -197,11 +197,11 @@ namespace UI {
                 DAT_ARRAY_00ed26d0::instance[0].y = 1;
                 return;
             }
+            int const textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x32 + textOffset;
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     briefingSection, briefingIndex),
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x28,
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x32 + textOffset, 0x2d0, 0xc2f0eb, 0x12, 0);
+                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x28, textY, 0x2d0, 0xc2f0eb, 0x12, 0);
         }
 
     }

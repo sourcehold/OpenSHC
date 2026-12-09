@@ -36267,7 +36267,7 @@ SHC_3BB0A8C1_0x004DD100 | 96.3% | Stores after rep stosd use the zeroed eax
 
 SHC_3BB0A8C1_0x004DD300 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DD350 | 92.1% | hint loop: textX's load is hinted to textX's register (eax) where the original's is a round-robin temp, so `i + 2` takes eax (original ecx), the revealed arm's `mov ecx, TextManager` is hoisted above the je, and the click arm and final render registers are one step off
+SHC_3BB0A8C1_0x004DD350 | 93.5% | hint loop: textX's load is hinted to textX's register (eax) where the original's is a round-robin temp, so `i + 2` takes eax (original ecx), the revealed arm's `mov ecx, TextManager` is hoisted above the je, and the click arm and the non-economic briefing section loads are one step off
 
 SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
