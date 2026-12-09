@@ -150,13 +150,13 @@ namespace UI {
                     numberWidth = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeNumberTextWidth,
                         DAT_TextManagerObject::ptr)(INT_ARRAY_00ed2fc8::instance[objective], 18);
                     if (INT_ARRAY_00eb1238::instance[objective] > 0) {
-                        numberWidth = numberWidth
-                            + MACRO_CALL_MEMBER(
-                                OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
-                                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                    DAT_TextManagerObject::ptr)(
-                                    OpenSHC::DE::SHCDE::TEXT_GOODS, INT_ARRAY_00eb1238::instance[objective]),
-                                18)
+                        numberWidth
+                            += MACRO_CALL_MEMBER(
+                                   OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+                                   MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                                       DAT_TextManagerObject::ptr)(
+                                       OpenSHC::DE::SHCDE::TEXT_GOODS, INT_ARRAY_00eb1238::instance[objective]),
+                                   18)
                             + 6;
                     }
                     if (DAT_GameCore::instance.gameSuspended == 1) {
