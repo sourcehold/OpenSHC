@@ -101,7 +101,7 @@ namespace UI {
                         DAT_TextManagerObject::ptr)(INT_ARRAY_00ed2fc8::instance[objective], 18);
                     if (DAT_GameCore::instance.gameSuspended == 1) {
                         numberWidth += MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth,
-                            DAT_TextManagerObject::ptr)((char*)s___005aaf78, 18);
+                            DAT_TextManagerObject::ptr)(s___005aaf78, 18);
                         switch (objective) {
                         case OpenSHC::Game::ScenarioEvents::Enums::SECI_POPULATION:
                             value = DAT_GameState::instance
@@ -161,7 +161,7 @@ namespace UI {
                     }
                     if (DAT_GameCore::instance.gameSuspended == 1) {
                         numberWidth += MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth,
-                            DAT_TextManagerObject::ptr)((char*)s___005aaf78, 18);
+                            DAT_TextManagerObject::ptr)(s___005aaf78, 18);
                         int resource = INT_ARRAY_00eb1238::instance[objective];
                         if (resource == Game::Resources::RT_PARTIALPITCH) {
                             resource = Game::Resources::RT_PITCH;
@@ -227,7 +227,7 @@ namespace UI {
                     }
                     // " ("
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        (char*)s___005aaf74, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column, y,
+                        s___005aaf74, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column, y,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     switch (objective) {
                     case OpenSHC::Game::ScenarioEvents::Enums::SECI_POPULATION:
@@ -266,7 +266,7 @@ namespace UI {
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     // ")"
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        (char*)s_brace_open_005a2774, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column, y,
+                        s_brace_open_005a2774, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column, y,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     break;
                 case OpenSHC::Game::ScenarioEvents::Enums::SECI_FOOD_ACQUIRED:
@@ -291,7 +291,7 @@ namespace UI {
                     }
                     // " ("
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        (char*)s___005aaf74, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y,
+                        s___005aaf74, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y,
                         OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     {
                         int resource = INT_ARRAY_00eb1238::instance[objective];
@@ -308,9 +308,8 @@ namespace UI {
                         OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     // ")"
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        (char*)s_brace_open_005a2774,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
+                        s_brace_open_005a2774, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + column + 6, y,
+                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
                     break;
                 }
                 // tick box: done or not
