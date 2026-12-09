@@ -139,10 +139,15 @@ namespace Map {
                             // walls and gatehouses
                             DAT_TileMapState::instance.AIZoneLayer[neighbour]
                                 = (byte)this->searchQueue.currentDistance + 6;
-                        } else if ((logic & 0x40000000) != 0 && parity != 0) {
+                        } else if ((logic & 0x40000000) != 0) {
                             // moat
-                            DAT_TileMapState::instance.AIZoneLayer[neighbour]
-                                = (byte)this->searchQueue.currentDistance - 1;
+                            if (parity == 0) {
+                                DAT_TileMapState::instance.AIZoneLayer[neighbour]
+                                    = (byte)this->searchQueue.currentDistance;
+                            } else {
+                                DAT_TileMapState::instance.AIZoneLayer[neighbour]
+                                    = (byte)this->searchQueue.currentDistance - 1;
+                            }
                         } else {
                             DAT_TileMapState::instance.AIZoneLayer[neighbour] = (byte)this->searchQueue.currentDistance;
                         }

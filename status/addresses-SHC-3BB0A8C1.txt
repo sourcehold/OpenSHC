@@ -25221,7 +25221,7 @@ SHC_3BB0A8C1_0x004A3E80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A4140 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A4470 | 68.8% | goto removed via full flag
+SHC_3BB0A8C1_0x004A4470 | 88.8% | first pass: PathConnectionLayer test is cmp word mem,0 (original movsx+test), so direction takes ecx instead of edx
 
 SHC_3BB0A8C1_0x004A4500 | 0.0% | Pending
 
