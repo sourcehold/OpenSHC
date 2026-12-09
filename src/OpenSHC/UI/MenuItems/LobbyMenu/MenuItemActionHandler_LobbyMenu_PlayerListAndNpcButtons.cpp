@@ -35,6 +35,7 @@ namespace UI {
                 return;
             }
             // -1 to -9: the rows of the player list; a click on one's own row toggles it
+            // fixme: -9 reads one past the order array (index 9 of 9), as the original does
             if (buttonID > -10) {
                 if (DAT_GameSynchronyState::instance.DAT_RoundTableOrderArray[-buttonID]
                         == DAT_GameSynchronyState::instance.currentPlayerSlotID
