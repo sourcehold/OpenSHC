@@ -1347,11 +1347,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -1464,11 +1465,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -1509,11 +1511,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -1554,11 +1557,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -1604,11 +1608,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -1641,11 +1646,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -1700,11 +1706,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -1777,11 +1784,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -1858,11 +1866,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -1911,11 +1920,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -2050,11 +2060,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -2154,11 +2165,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
@@ -2219,11 +2231,12 @@ namespace Map {
                                         }
                                         this->scenarioEvents[_eventIndex].header.year
                                             = DAT_GameState::instance.mapAndTime.year + uVar19 / 0xc;
-                                        iVar18 = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
-                                        this->scenarioEvents[_eventIndex].header.month = iVar18;
-                                        if (iVar18 >= 12) {
+                                        this->scenarioEvents[_eventIndex].header.month
+                                            = DAT_GameState::instance.mapAndTime.month + uVar19 % 12;
+                                        if (this->scenarioEvents[_eventIndex].header.month >= 12) {
                                             this->scenarioEvents[_eventIndex].header.year++;
-                                            this->scenarioEvents[_eventIndex].header.month = iVar18 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month
+                                                = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
                                         _eventIndex = _eventIndex + -1;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
