@@ -24,29 +24,15 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FB90
         void TroopValueState::recountAttackTroopValue(BOOLEnum param_1)
         {
-            // Structurally identical to the original (kind 0.967 -> 1.000, shape 0.967 -> 1.000, delta 0) but only
-            // 81.1% instead of 96.7%:
-            //
-            //   if (param_1) {
-            //       DAT_TroopValueState::instance.attackInfo.counter = 0x10;
-            //   }
-            //   DAT_TroopValueState::instance.attackInfo.counter
-            //       = DAT_TroopValueState::instance.attackInfo.counter + 1;
-            //   if (16 <= DAT_TroopValueState::instance.attackInfo.counter) {
-            //       DAT_TroopValueState::instance.attackInfo.counter = 0;
-            //       MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(...);
-            //       DAT_TroopValueState::instance.attackInfo.lowTroopValueRelated = FALSE;
-            //       ... (the other eleven fields, then the tribe loop as below)
-            //
-            // The in-place `counter + 1` makes the constant 1 a register from the top (`mov esi, 1; add eax, esi`)
-            // instead of a lea, and the original clears `counter` before the fillMemory call and the other fields
-            // after it. Every instruction then matches in kind, order and operand shape; what remains is a pure
-            // esi/edi swap: the strength-reduced tribes[] pointer is served first and takes esi, the constant 1 gets
-            // edi (the original has them the other way round). Each change alone: 80.0% / 82.2%.
-            int const counter = param_1 ? 0x10 : DAT_TroopValueState::instance.attackInfo.counter;
-            DAT_TroopValueState::instance.attackInfo.counter = counter + 1;
+            if (param_1) {
+                DAT_TroopValueState::instance.attackInfo.counter = 0x10;
+            }
+            DAT_TroopValueState::instance.attackInfo.counter = DAT_TroopValueState::instance.attackInfo.counter + 1;
             if (16 <= DAT_TroopValueState::instance.attackInfo.counter) {
                 DAT_TroopValueState::instance.attackInfo.counter = 0;
+                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                    sizeof(DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType), '\0',
+                    (void*)((int)(&DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType)));
                 DAT_TroopValueState::instance.attackInfo.lowTroopValueRelated = FALSE;
                 DAT_TroopValueState::instance.attackInfo.size = 0;
                 DAT_TroopValueState::instance.attackInfo.aiTroops = 0;
@@ -59,9 +45,6 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.catapults = 0;
                 DAT_TroopValueState::instance.attackInfo.knights = 0;
                 DAT_TroopValueState::instance.attackInfo.ranged = 0;
-                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType), '\0',
-                    (void*)((int)(&DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType)));
                 for (int _tribeID = 1; _tribeID < 1250; ++_tribeID) {
                     if (DAT_TribesState::instance.tribes[_tribeID].tribeState != 0) {
                         BOOLEnum fullIDIsMinus1
