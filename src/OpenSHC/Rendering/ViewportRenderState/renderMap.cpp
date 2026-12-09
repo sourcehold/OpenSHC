@@ -2697,8 +2697,8 @@ namespace Rendering {
                             _viewportHeight - 8);
                         break;
                     case 5:
-                        iVar28 = DAT_TileMapState::instance.flagAnimationFrame
-                                % DAT_TileMapState::instance.flagAnimationDivisor
+                        iVar28 = (int)DAT_TileMapState::instance.flagAnimationFrame
+                                % (int)DAT_TileMapState::instance.flagAnimationDivisor
                             + DAT_TileMapState::instance.cursorOverlayImageBase;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)((GmID)DAT_TileMapState::instance.cursorOverlayGmID,
