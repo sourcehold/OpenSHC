@@ -39,8 +39,8 @@ namespace UI {
                 lastGameLoopDuration, posX, posY + 5, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0080FF,
                 0, 15, FALSE, 0);
         }
-        // The maximum is never used, but the original computes it. A pointer walk five entries at a time, as in the
-        // original (a plain loop over the entries loses the match)
+        // The maximum is never used, but the original computes it. Hand-unrolled by five: a plain loop over the
+        // entries gives the original's code for this loop, but the duration sum then takes ebp for the whole function.
         int maxDuration = -1;
         for (int* entry = DAT_GameLoopDurationBuffer::instance; entry < DAT_GameLoopDurationBuffer::instance + 100;
             entry += 5) {
