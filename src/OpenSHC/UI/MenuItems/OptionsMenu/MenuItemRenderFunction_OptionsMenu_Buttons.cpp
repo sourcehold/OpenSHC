@@ -56,6 +56,7 @@ namespace UI {
                     DAT_ButtonCurrentlyInteracting::instance = FALSE;
                     MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    // in locals as below (inlined, two pushes move ahead of this arithmetic and it loses the match)
                     int const textY = DAT_ButtonY::instance + 7;
                     int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
