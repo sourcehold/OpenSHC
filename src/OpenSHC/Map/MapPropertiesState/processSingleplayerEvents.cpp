@@ -330,16 +330,14 @@ namespace Map {
                         if ((((DAT_GameState::instance.mapAndTime.month == this->SEC_StartingMonth)
                                  && (DAT_GameState::instance.mapAndTime.year == this->SEC_StartingYear + 1))
                                 && (DAT_GameState::instance.gameTicksLoadBalancer == 1))
-                            && ((!DAT_GameState::instance.mapAndTime.week && (bVar23 = 0, 0 < this->eventsCount)))) {
-                            _pConditionIsMet = &this->scenarioEvents[0].data.scenario.scenarioEventType;
-                            iVar18 = this->eventsCount;
-                            do {
-                                if ((_pConditionIsMet[-3] == 3) && (*_pConditionIsMet == SET_FIRE)) {
+                            && !DAT_GameState::instance.mapAndTime.week) {
+                            bVar23 = 0;
+                            for (iVar18 = 0; iVar18 < this->eventsCount; iVar18++) {
+                                if (this->scenarioEvents[iVar18].header.tl_type == 3
+                                    && this->scenarioEvents[iVar18].data.scenario.scenarioEventType == SET_FIRE) {
                                     bVar23 = 1;
                                 }
-                                _pConditionIsMet = _pConditionIsMet + 0x39;
-                                iVar18 = iVar18 + -1;
-                            } while (iVar18);
+                            }
                             if (bVar23) {
                                 /*
                                   if a fire warning event
