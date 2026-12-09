@@ -471,17 +471,17 @@ namespace UI {
                         case 13:
                         case 16:
                             MACRO_CALL_MEMBER(Map::TileMapState_Func::spawnFloatingNumberAroundTile,
-                                DAT_TileMapState::ptr)(tileX, tileY, (int)(10));
+                                DAT_TileMapState::ptr)(tileX, tileY, 10);
                             break;
                         case 3:
                         case 5:
                         case 7:
                             MACRO_CALL_MEMBER(Map::TileMapState_Func::spawnFloatingNumberAroundTile,
-                                DAT_TileMapState::ptr)(tileX, tileY, (int)(14));
+                                DAT_TileMapState::ptr)(tileX, tileY, 14);
                             break;
                         default:
                             MACRO_CALL_MEMBER(Map::TileMapState_Func::spawnFloatingNumberAroundTile,
-                                DAT_TileMapState::ptr)(tileX, tileY, (int)(12));
+                                DAT_TileMapState::ptr)(tileX, tileY, 12);
                         }
                     }
                 } else {
