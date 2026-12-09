@@ -35,7 +35,7 @@ namespace UI {
                 int const width = DAT_GMImageHeaders::instance.imh[imageIndex].width;
                 this->currentImageWidth = width;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ShortValue, DAT_LowLevelMemory::ptr)(
-                    DAT_GMImageHeaders::instance.imh[imageIndex].height * width * 2,
+                    DAT_GMImageHeaders::instance.imh[imageIndex].height * width * sizeof(ushort),
                     COL_MAGENTA::instance.shortValue, surface);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                     = OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA;
@@ -58,7 +58,7 @@ namespace UI {
             int const width = DAT_GMImageHeaders::instance.imh[imageIndex].width;
             this->currentImageWidth = width;
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ShortValue, DAT_LowLevelMemory::ptr)(
-                DAT_GMImageHeaders::instance.imh[imageIndex].height * width * 2,
+                DAT_GMImageHeaders::instance.imh[imageIndex].height * width * sizeof(ushort),
                 COL_MAGENTA::instance.shortValue, this->surfacePtr);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                 = OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA;
