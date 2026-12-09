@@ -1448,11 +1448,11 @@ namespace UI {
                                 DAT_TileMapState::instance.DAT_SelectionIconType = 17;
                                 cursorState = 4;
                             } else {
-                                BOOLEnum secondPass = FALSE;
                                 // at most two passes: the second moves the cursor to the campground, when a lord is
-                                // selected, nothing can reach the cursor tile and that tile is a manor house. A while
-                                // loop: secondPass is set before the pass's last exit test (and read after the loop),
-                                // which a for loop's increment would not do
+                                // selected, nothing can reach the cursor tile and that tile is a manor house
+                                BOOLEnum secondPass = FALSE;
+                                // a while loop: secondPass is set before the pass's last exit test (and read after the
+                                // loop), which a for loop's increment would not do
                                 while (true) {
                                     int const blocked
                                         = DAT_TileMapState::instance
@@ -1953,7 +1953,7 @@ namespace UI {
                                     MACRO_CALL_MEMBER(
                                         Map::Units::UnitsState_Func::queueEscapeCommand, DAT_UnitsState::ptr)();
                                 }
-                                // as if / else it reads lower in quick_diff
+                                // a conditional, as the match needs (an if / else reads lower)
                                 DAT_TileMapState::instance.shiftRelated0or3
                                     = DAT_ModifierKeyState::instance.shift ? 3 : 0;
                                 DAT_UnitsState::instance.pendingUnitControlMode = 1;
