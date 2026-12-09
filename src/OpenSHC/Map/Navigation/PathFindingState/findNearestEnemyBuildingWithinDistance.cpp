@@ -85,18 +85,20 @@ namespace Map {
                     }
                     // an enemy building that stands, is not burning and can catch fire
                     int const _buildingID = DAT_TileMapState::instance.BuildingLayer[_next];
-                    if (_buildingID != 0
-                        && DAT_GameState::instance.mapAndTime.playerTeams[param_1]
-                            != DAT_GameState::instance.mapAndTime
-                                .playerTeams[DAT_BuildingsState::instance.buildings[_buildingID].owner]
-                        && DAT_BuildingsState::instance.buildings[_buildingID].logicalState != 0
-                        && DAT_BuildingsState::instance.buildings[_buildingID].logicalState != BLS_REMOVE
-                        && DAT_BuildingsState::instance.buildings[_buildingID].fireDuration == 0) {
-                        int const _flammability = MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlammabilityFactor,
-                            DAT_BuildingsState::ptr)(_buildingID);
-                        if (_flammability != 0 && _flammability != 4) {
-                            return _buildingID;
+                    if (_buildingID != 0) {
+                        int const _team = DAT_GameState::instance.mapAndTime.playerTeams[param_1];
+                        if (_team
+                                != DAT_GameState::instance.mapAndTime
+                                    .playerTeams[DAT_BuildingsState::instance.buildings[_buildingID].owner]
+                            && DAT_BuildingsState::instance.buildings[_buildingID].logicalState != 0
+                            && DAT_BuildingsState::instance.buildings[_buildingID].logicalState != BLS_REMOVE
+                            && DAT_BuildingsState::instance.buildings[_buildingID].fireDuration == 0) {
+                            int const _flammability = MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlammabilityFactor,
+                                DAT_BuildingsState::ptr)(_buildingID);
+                            if (_flammability != 0 && _flammability != 4) {
+                                return _buildingID;
+                            }
                         }
                     }
                 }
