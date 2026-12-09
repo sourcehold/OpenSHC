@@ -86,8 +86,8 @@ namespace UI {
             &OpenSHC::UI::Helpers::SomePopularityRelatedComputation)
         SomePopularityRelatedComputation;
 
-        MACRO_FUNCTION_RESOLVER(undefined4(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0043E5A0,
-            &OpenSHC::UI::Helpers::SomeFearFactorComputation)
+        MACRO_FUNCTION_RESOLVER(
+            int(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0043E5A0, &OpenSHC::UI::Helpers::SomeFearFactorComputation)
         SomeFearFactorComputation;
 
         MACRO_FUNCTION_RESOLVER(
@@ -193,6 +193,10 @@ namespace UI {
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BC6C0,
             &OpenSHC::UI::Helpers::ResetTutorialActionTrackers)
         ResetTutorialActionTrackers;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BC6F0, &OpenSHC::UI::Helpers::InitTutorialState)
+        InitTutorialState;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BC770,
             &OpenSHC::UI::Helpers::SetTutorialHintActiveWithTimestamp)

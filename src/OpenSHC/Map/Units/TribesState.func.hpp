@@ -75,8 +75,8 @@ namespace Map {
                 &TribesState::playUnitSelectSpeech)
             playUnitSelectSpeech;
 
-            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(undefined4), false, Address::SHC_3BB0A8C1_0x00521EF0,
-                &TribesState::playUnitMoveSpeech)
+            MACRO_FUNCTION_RESOLVER(
+                void (TribesState::*)(int), false, Address::SHC_3BB0A8C1_0x00521EF0, &TribesState::playUnitMoveSpeech)
             playUnitMoveSpeech;
 
             MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int), false, Address::SHC_3BB0A8C1_0x00522090,
@@ -128,10 +128,10 @@ namespace Map {
             unitIsSelectedByPlayer;
 
             MACRO_FUNCTION_RESOLVER(
-                void (TribesState::*)(uint, int), false, Address::SHC_3BB0A8C1_0x00522590, &TribesState::addUnitToTribe)
+                void (TribesState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00522590, &TribesState::addUnitToTribe)
             addUnitToTribe;
 
-            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(uint, int), false, Address::SHC_3BB0A8C1_0x00522630,
+            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00522630,
                 &TribesState::removeUnitFromThisTribeIfInTribe)
             removeUnitFromThisTribeIfInTribe;
 
@@ -171,8 +171,8 @@ namespace Map {
                 &TribesState::setUnitStance)
             setUnitStance;
 
-            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int, short, short, int), false,
-                Address::SHC_3BB0A8C1_0x00522C50, &TribesState::addRallyPoint)
+            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int, int, int, int), false, Address::SHC_3BB0A8C1_0x00522C50,
+                &TribesState::addRallyPoint)
             addRallyPoint;
 
             MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int), false, Address::SHC_3BB0A8C1_0x00522CA0,
@@ -183,8 +183,8 @@ namespace Map {
                 &TribesState::importStoredInfoFromSlot0)
             importStoredInfoFromSlot0;
 
-            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(undefined4, int), false, Address::SHC_3BB0A8C1_0x00522EF0,
-                &TribesState::trimTribeToSize)
+            MACRO_FUNCTION_RESOLVER(
+                void (TribesState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00522EF0, &TribesState::trimTribeToSize)
             trimTribeToSize;
 
             MACRO_FUNCTION_RESOLVER(void (TribesState::*)(AITribeType, int, int, int, UnitType, int, int), false,
@@ -196,7 +196,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x00523030, &TribesState::spawnUnitsIntoNewTribe)
             spawnUnitsIntoNewTribe;
 
-            MACRO_FUNCTION_RESOLVER(int (TribesState::*)(short, AITribeType, int, int, int, UnitType, int), false,
+            MACRO_FUNCTION_RESOLVER(int (TribesState::*)(int, AITribeType, int, int, int, UnitType, int), false,
                 Address::SHC_3BB0A8C1_0x00523190, &TribesState::createTribeWithSpawnedUnit)
             createTribeWithSpawnedUnit;
 
@@ -396,7 +396,7 @@ namespace Map {
                 &TribesState::clearTribesNotOfUnitType)
             clearTribesNotOfUnitType;
 
-            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(uint, int), false, Address::SHC_3BB0A8C1_0x00525A70,
+            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int, int), false, Address::SHC_3BB0A8C1_0x00525A70,
                 &TribesState::removeUnitFromTribe)
             removeUnitFromTribe;
 
@@ -432,7 +432,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x005263A0, &TribesState::giveTribeMoveInstruction)
             giveTribeMoveInstruction;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (TribesState::*)(int, uint, uint, undefined4), false,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (TribesState::*)(int, uint, uint, bool), false,
                 Address::SHC_3BB0A8C1_0x00526F00, &TribesState::commandUnitsToLocation)
             commandUnitsToLocation;
 
@@ -456,7 +456,7 @@ namespace Map {
                 &TribesState::moveTribeToNearbyClearTile)
             moveTribeToNearbyClearTile;
 
-            MACRO_FUNCTION_RESOLVER(int (TribesState::*)(int), false, Address::SHC_3BB0A8C1_0x0052A700,
+            MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int), false, Address::SHC_3BB0A8C1_0x0052A700,
                 &TribesState::moveTribeToIndexedNearbyTile)
             moveTribeToIndexedNearbyTile;
 

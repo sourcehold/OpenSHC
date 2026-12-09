@@ -136,7 +136,7 @@ namespace OS_Func {
         Address::SHC_3BB0A8C1_0x005815C6, &OpenSHC::OS::_ucrt_read)
     _ucrt_read;
 
-    MACRO_FUNCTION_RESOLVER(int(__cdecl*)(char* _Filename, int _OpenFlag, int _PMode), REIMPLEMENTED_CRT,
+    MACRO_FUNCTION_RESOLVER(int(__cdecl*)(char const* _Filename, int _OpenFlag, int _PMode), REIMPLEMENTED_CRT,
         Address::SHC_3BB0A8C1_0x005816C3, &OpenSHC::OS::_ucrt_open)
     _ucrt_open;
 
@@ -174,6 +174,10 @@ namespace OS_Func {
     MACRO_FUNCTION_RESOLVER(int(__cdecl*)(char const* _Str1, char const* _Str2, size_t _MaxCount), REIMPLEMENTED_CRT,
         Address::SHC_3BB0A8C1_0x005835BB, &OpenSHC::OS::__strnicmp)
     __strnicmp;
+
+    MACRO_FUNCTION_RESOLVER(void*(__cdecl*)(void* _Dst, void* _Src, size_t _Size), REIMPLEMENTED_CRT,
+        Address::SHC_3BB0A8C1_0x00583760, &OpenSHC::OS::_memmove)
+    _memmove;
 
     MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(int _Code), REIMPLEMENTED_CRT, Address::SHC_3BB0A8C1_0x00583D55, &OpenSHC::OS::_exit)

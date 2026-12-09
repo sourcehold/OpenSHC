@@ -17,7 +17,7 @@ namespace Map {
 
         int tile; // 0x00000000 length: 4
         int tile2; // 0x00000004 length: 4
-        int size; // 0x00000008 length: 4
+        int score; // 0x00000008 length: 4
         int unitID; // 0x0000000C length: 4
 
     } AttackInfoSubArrayElement2;
