@@ -44,7 +44,7 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A3B20
         BOOLEnum PathFindingState::certainDamageToUnitsUnk(
-            int tile, int maxDistance, int playerID, int damage, undefined4 isArrowVolley)
+            int tile, int maxDistance, int playerID, int damage, bool isArrowVolley)
         {
             this->searchGeneration++;
             this->calculations++;
@@ -72,8 +72,7 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[tile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             EntityType _projectileType = ET_ARROW_AND_DEFAULT;
-            // isArrowVolley is a bool in the original: callers push 1 or 0 and only its low byte is read
-            if ((char)isArrowVolley == 0) {
+            if (!isArrowVolley) {
                 _projectileType = ET_CATAPULT;
             }
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
@@ -103,7 +102,7 @@ namespace Map {
                             DAT_UnitsState::instance.units[_unitID].health = 0;
                             DAT_UnitsState::instance.units[_unitID].dying = 1;
                             DAT_UnitsState::instance.units[_unitID].animationCycleNumber = 0;
-                            if ((char)isArrowVolley != 0) {
+                            if (isArrowVolley) {
                                 DAT_UnitsState::instance.units[_unitID].state.generic = US_DEATH_01;
                                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
                                     DAT_SFXState::ptr)(DAT_UnitsState::instance.units[_unitID].x,
