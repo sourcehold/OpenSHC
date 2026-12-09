@@ -283,7 +283,7 @@ namespace UI {
             }
             for (player = 1; player < 9; ++player) {
                 stars[player] = points[player] / 3;
-                if (points[player] / 3 > 5) {
+                if (stars[player] > 5) {
                     stars[player] = 5;
                 }
                 if (starLimitUnk < 4 && stars[player] == 5) {
