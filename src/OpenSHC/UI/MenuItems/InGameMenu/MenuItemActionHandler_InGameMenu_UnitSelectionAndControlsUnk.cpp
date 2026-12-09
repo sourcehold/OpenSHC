@@ -90,16 +90,16 @@ namespace UI {
             int attackRange2;
             Map::Units::UnitInstructionType commandType;
             int attackRange;
-            int canReach;
-            int canMove;
+            BOOLEnum canReach;
+            BOOLEnum canMove;
             int combatUnitID;
             uint clickStarted;
             DWORD now = timeGetTime();
             int cursorState = -2;
-            int lordMayAct = 0;
-            int buildingTarget = 0;
-            int attackGround = 0;
-            int moatCommand = 0;
+            BOOLEnum lordMayAct = FALSE;
+            BOOLEnum buildingTarget = FALSE;
+            BOOLEnum attackGround = FALSE;
+            BOOLEnum moatCommand = FALSE;
             BOOLEnum siegeUnitSelectedUnk = FALSE;
             if (DAT_GameCore::instance.gamePausedLogical) {
                 return;
@@ -495,7 +495,7 @@ namespace UI {
                 if (DAT_MouseState::instance.leftClickStart) {
                     BOOLEnum_00b98414::instance = FALSE;
                     DAT_UnitsState::instance.someSelectedUnitID = -1;
-                    MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(0);
+                    MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(FALSE);
                     if (DAT_TileMapState::instance.shiftRelated0or3 == 2) {
                         DAT_UnitsState::instance.lastSelectedUnitID = 0;
                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
@@ -584,7 +584,7 @@ namespace UI {
                         || (DAT_ViewportRenderState::instance.viewportState.field_0x40
                             && (MACRO_CALL_MEMBER(
                                 Map::Units::UnitsState_Func::selectionHasFootSoldiers, DAT_UnitsState::ptr)()))) {
-                        moatCommand = 1;
+                        moatCommand = TRUE;
                         cursorState = 1;
                         DAT_TileMapState::instance.DAT_SelectionIconType = 25;
                         DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS;
@@ -705,7 +705,7 @@ namespace UI {
                                         DAT_UnitsState::ptr)()) {
                                     DAT_TileMapState::instance.pendingUnitCommand = 11;
                                 } else {
-                                    lordMayAct = 1;
+                                    lordMayAct = TRUE;
                                     DAT_TileMapState::instance.pendingUnitCommand = 10;
                                 }
                                 DAT_TileMapState::instance.cursorOverlayImageBase = 32;
@@ -750,7 +750,7 @@ namespace UI {
                                     = DAT_UnitsState::instance.units[targetUnitID]
                                           .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
                                 if ((manningCount) && (DAT_UnitsState::instance.units[targetUnitID].isSelected != 0)) {
-                                    int noneArriving = 1;
+                                    BOOLEnum noneArriving = TRUE;
                                     for (int i = 0; i < manningCount; ++i) {
                                         // 109 for an engineer; UnitState names it only for the jester
                                         if (DAT_UnitsState::instance
@@ -758,7 +758,7 @@ namespace UI {
                                                         .manningEngineerRef[i]]
                                                 .state.generic
                                             == Map::Units::States::US_JESTER_ROAM_TO) {
-                                            noneArriving = 0;
+                                            noneArriving = FALSE;
                                         }
                                     }
                                     if (noneArriving) {
@@ -790,7 +790,7 @@ namespace UI {
                                 case Map::Buildings::BT_TOWER5:
                                     break;
                                 default:
-                                    buildingTarget = true;
+                                    buildingTarget = TRUE;
                                     // any other building: the original enters the hit-box loop at its building test
                                     goto buildingUnderMouse;
                                 }
@@ -1055,7 +1055,7 @@ namespace UI {
                                                     if (attackGround)
                                                         goto groundAttackRange;
                                                 } else {
-                                                    lordMayAct = 1;
+                                                    lordMayAct = TRUE;
                                                     DAT_TileMapState::instance.pendingUnitCommand = 1;
                                                     DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                                     DAT_TileMapState::instance.cursorOverlayImageBase = 32;
@@ -1158,7 +1158,7 @@ namespace UI {
                                             DAT_UnitsState::ptr)()) {
                                         DAT_TileMapState::instance.pendingUnitCommand = 11;
                                     } else {
-                                        lordMayAct = 1;
+                                        lordMayAct = TRUE;
                                         DAT_TileMapState::instance.pendingUnitCommand = 10;
                                     }
                                     DAT_TileMapState::instance.cursorOverlayImageBase = 32;
@@ -1321,7 +1321,7 @@ namespace UI {
                                                                                   .viewportState.mouseAtomRefFloorTile]
                                                         - DAT_UnitsState::instance.units[combatUnitID].y;
                                                     if (attackRange * attackRange + dy * dy <= id) {
-                                                        lordMayAct = 1;
+                                                        lordMayAct = TRUE;
                                                         DAT_TileMapState::instance.pendingUnitCommand = 6;
                                                         DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                                                         DAT_TileMapState::instance.DAT_SelectionIconType = 9;
@@ -1414,7 +1414,7 @@ namespace UI {
                             DAT_TileMapState::instance.DAT_SelectionIconType = 17;
                             cursorState = 4;
                         } else {
-                            int secondPass = 0;
+                            BOOLEnum secondPass = FALSE;
                             // at most two passes: the second moves the cursor to the campground, when a lord is
                             // selected, nothing can reach the cursor tile and that tile is a manor house
                             while (true) {
@@ -1425,8 +1425,8 @@ namespace UI {
                                 targetArea
                                     = DAT_TileMapState::instance.PathConnectionLayer[DAT_ViewportRenderState::instance
                                             .viewportState.cursorTile];
-                                canReach = 0;
-                                canMove = 1;
+                                canReach = FALSE;
+                                canMove = TRUE;
                                 id = MACRO_CALL_MEMBER(
                                     Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
                                 if (0 < id) {
@@ -1446,20 +1446,20 @@ namespace UI {
                                             DAT_PathFindingState::ptr)(
                                             DAT_GameSynchronyState::instance.currentPlayerSlotID, (dword)targetArea,
                                             toArea, attackRange)) {
-                                        canReach = 1;
+                                        canReach = TRUE;
                                     }
                                 }
                                 if (MACRO_CALL_MEMBER(
                                         Map::Units::UnitsState_Func::isTowerTileOvercrowdedByCurrentPlayer,
                                         DAT_UnitsState::ptr)(
                                         DAT_ViewportRenderState::instance.viewportState.cursorTile)) {
-                                    canReach = 0;
-                                    canMove = 0;
+                                    canReach = FALSE;
+                                    canMove = FALSE;
                                 }
                                 if (!MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionHasMovableNonSiegeUnit,
                                         DAT_UnitsState::ptr)()) {
-                                    canReach = 0;
-                                    canMove = 0;
+                                    canReach = FALSE;
+                                    canMove = FALSE;
                                 }
                                 if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionHasMixedAssaultAndInfantry,
                                         DAT_UnitsState::ptr)()) {
@@ -1474,7 +1474,7 @@ namespace UI {
                                                                   calculatePathKeepAndWallsGatesNotAllowed,
                                             DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[id].x,
                                             DAT_UnitsState::instance.units[id].y, mouseTileX, mouseTileY, 100000)) {
-                                        canReach = 0;
+                                        canReach = FALSE;
                                     }
                                 }
                                 if (!MACRO_CALL_MEMBER(
@@ -1482,7 +1482,7 @@ namespace UI {
                                         DAT_UnitsState::ptr)()
                                     || canReach || lordMayAct || secondPass)
                                     break;
-                                secondPass = 1;
+                                secondPass = TRUE;
                                 if ((DAT_TileMapState::instance
                                             .BuildingLayer[DAT_ViewportRenderState::instance.viewportState.cursorTile]
                                         == 0)
@@ -1515,7 +1515,7 @@ namespace UI {
                                     DAT_PathFindingState::ptr)(
                                     DAT_ViewportRenderState::instance.viewportState.cursorTile,
                                     DAT_UnitsState::instance.units[id].tile)) {
-                                canReach = 1;
+                                canReach = TRUE;
                             }
                             if (canReach) {
                                 if (DAT_ViewportRenderState::instance.viewportState.field_0x6c == 1) {
@@ -1564,12 +1564,12 @@ namespace UI {
                                         if (buildingType < Map::Buildings::BT_KEEPFIVE + 1) {
                                             if (DAT_BuildingsState::instance.buildings[id].owner
                                                 == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                                                lordMayAct = 1;
+                                                lordMayAct = TRUE;
                                             }
                                         } else if (buildingType == Map::Buildings::BT_CAMPGROUND && secondPass
                                             && DAT_BuildingsState::instance.buildings[id].owner
                                                 == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                                            lordMayAct = true;
+                                            lordMayAct = TRUE;
                                             // the lord sent to his own campground: no lord check, the command at once
                                             if (DAT_MouseState::instance.leftClickStart)
                                                 goto issueCommand;
@@ -1664,7 +1664,7 @@ namespace UI {
                     DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated = 0;
                     cursorState = 2;
                 } else {
-                    attackGround = 1;
+                    attackGround = TRUE;
                     combatUnitID = MACRO_CALL_MEMBER(
                         Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
                     id = DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID;
@@ -1757,7 +1757,7 @@ namespace UI {
                                               [DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile]
                                 - DAT_UnitsState::instance.units[combatUnitID].y;
                             if (attackRange * attackRange + dy * dy <= id) {
-                                lordMayAct = 1;
+                                lordMayAct = TRUE;
                                 DAT_TileMapState::instance.pendingUnitCommand = 6;
                                 DAT_TileMapState::instance.cursorOverlayImageBase = 32;
                                 DAT_TileMapState::instance.DAT_SelectionIconType = 9;
