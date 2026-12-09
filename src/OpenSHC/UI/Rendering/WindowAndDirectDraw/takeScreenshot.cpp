@@ -67,8 +67,8 @@ namespace UI {
                 file << ((char*)&infoHeader)[i];
             }
 
-            // RGB565 rows, bottom-up, written as BGR24. The walking pointer and the named char locals are both
-            // load-bearing: row[x] cost 10 points and passing the expressions directly cost 6 (quick_diff).
+            // RGB565 rows, bottom-up, written as BGR24. The walking pointer and the named char locals are both needed
+            // for the match (row[x] and the expressions passed directly each lose it).
             for (int y = this->resolutionY - 1; y >= 0; --y) {
                 ushort* pixelPtr = this->surfacePointer_screenMenu + this->resolutionX * y;
                 for (int x = 0; x < this->resolutionX; ++x) {
