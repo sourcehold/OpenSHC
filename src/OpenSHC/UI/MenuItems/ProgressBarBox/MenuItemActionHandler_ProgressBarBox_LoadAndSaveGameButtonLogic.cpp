@@ -204,8 +204,11 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName,
                         DAT_ResourceManager::ptr)(OpenSHC::IO::FRT_MAPS, fileName);
                 }
-                DAT_SoundSystemState::instance.streamFlagsUnkAndLoopCount_0x34[4] = 0;
-                DAT_SoundSystemState::instance.streamFlagsUnkAndLoopCount_0x34[3] = 0;
+                // SoundSystem::endSpeechStreamsAndResetLoopFlags (0x00424700), inlined
+                DAT_SoundSystemState::instance
+                    .streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
+                DAT_SoundSystemState::instance
+                    .streamFlagsUnkAndLoopCount_0x34[OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
                 MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
                     OpenSHC::Audio::MSS::enums::SND_STR_SPEECH_1);
                 MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
