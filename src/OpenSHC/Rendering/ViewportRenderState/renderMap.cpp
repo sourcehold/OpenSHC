@@ -2428,11 +2428,11 @@ namespace Rendering {
                                 }
                             }
                         }
-                        if (*this->viewportState.ptrColor == (ushort)COL_MAGENTA::instance.shortValue) {
-                            *this->viewportState.ptrColor = uVar9;
-                        } else {
-                            this->viewportState.mouseRayUnitID = 0;
+                        if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA::instance.shortValue) {
                             this->viewportState.mouseRayBuildingID = uVar29;
+                            this->viewportState.mouseRayUnitID = 0;
+                        } else {
+                            *this->viewportState.ptrColor = uVar9;
                         }
                     }
                     if ((DAT_00ed3148::instance & 8) != 0 && (*puVar1 & 0x4000) != 0) {
