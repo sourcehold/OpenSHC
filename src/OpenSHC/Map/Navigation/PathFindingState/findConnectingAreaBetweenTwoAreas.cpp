@@ -30,7 +30,7 @@ namespace Map {
             dword _reachedAreas[200];
             struct {
                 int climbIndex;
-                int visited;
+                BOOLEnum visited;
             } _candidates[200];
             if (fromArea == toArea) {
                 return fromArea;
@@ -50,7 +50,7 @@ namespace Map {
                     && DAT_BuildingsState::instance.buildings[this->climbData[_index].buildingID].field_0x2c6 == 0) {
                     continue;
                 }
-                _candidates[_candidateCount].visited = 0;
+                _candidates[_candidateCount].visited = FALSE;
                 _candidates[_candidateCount].climbIndex = _index;
                 _candidateCount++;
             }
@@ -68,7 +68,7 @@ namespace Map {
                     }
                     _reachedAreas[_reachedCount] = _other;
                     _reachedCount++;
-                    _candidates[_candidate].visited = 1;
+                    _candidates[_candidate].visited = TRUE;
                     if (_second > 0) {
                         _reachedAreas[_reachedCount] = _second;
                         _reachedCount++;
@@ -83,7 +83,7 @@ namespace Map {
                     }
                     _reachedAreas[_reachedCount] = _other;
                     _reachedCount++;
-                    _candidates[_candidate].visited = 1;
+                    _candidates[_candidate].visited = TRUE;
                     if (_second > 0) {
                         _reachedAreas[_reachedCount] = _second;
                         _reachedCount++;
@@ -98,7 +98,7 @@ namespace Map {
                     }
                     _reachedAreas[_reachedCount] = _other;
                     _reachedCount++;
-                    _candidates[_candidate].visited = 1;
+                    _candidates[_candidate].visited = TRUE;
                     _reachedAreas[_reachedCount] = _second;
                     _reachedCount++;
                 }
@@ -110,7 +110,7 @@ namespace Map {
                 _area = _reachedAreas[_readIndex];
                 _readIndex++;
                 for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
-                    if (_candidates[_candidate].visited == 1) {
+                    if (_candidates[_candidate].visited == TRUE) {
                         continue;
                     }
                     _climbIndex = _candidates[_candidate].climbIndex;
@@ -126,7 +126,7 @@ namespace Map {
                         }
                         _reachedAreas[_reachedCount] = _other;
                         _reachedCount++;
-                        _candidates[_candidate].visited = 1;
+                        _candidates[_candidate].visited = TRUE;
                         if (_second > 0) {
                             _reachedAreas[_reachedCount] = _second;
                             _reachedCount++;
@@ -141,7 +141,7 @@ namespace Map {
                         }
                         _reachedAreas[_reachedCount] = _other;
                         _reachedCount++;
-                        _candidates[_candidate].visited = 1;
+                        _candidates[_candidate].visited = TRUE;
                         if (_second > 0) {
                             _reachedAreas[_reachedCount] = _second;
                             _reachedCount++;
@@ -156,7 +156,7 @@ namespace Map {
                         }
                         _reachedAreas[_reachedCount] = _other;
                         _reachedCount++;
-                        _candidates[_candidate].visited = 1;
+                        _candidates[_candidate].visited = TRUE;
                         _reachedAreas[_reachedCount] = _second;
                         _reachedCount++;
                     }

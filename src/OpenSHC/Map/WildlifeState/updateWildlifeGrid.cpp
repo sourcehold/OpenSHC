@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/Enums/OrganismLayerConstants.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
@@ -30,10 +31,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052BA10
     void WildlifeState::updateWildlifeGrid(int gridY)
     {
-        int const tileY10 = gridY * 10;
+        int const tileY10 = gridY * MC_MAP_SECTOR_SIZE;
         // indexed by player ID, slot 0 unused
-        int campgroundAreaIDs[9];
-        for (int playerID = 1; playerID < 9; playerID++) {
+        int campgroundAreaIDs[countof(DAT_GameState::instance.playerDataArray)];
+        for (int playerID = 1; playerID < countof(campgroundAreaIDs); playerID++) {
             campgroundAreaIDs[playerID] = -1;
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
                 campgroundAreaIDs[playerID]
@@ -46,8 +47,8 @@ namespace Map {
         if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
             return;
         }
-        for (int x = 0; x < 400; x += 10) {
-            int const gridX = x / 10;
+        for (int x = 0; x < MC_MAP_XY_LIMIT; x += MC_MAP_SECTOR_SIZE) {
+            int const gridX = x / MC_MAP_SECTOR_SIZE;
             this->grid[gridX][gridY].firstMember = 0;
             this->grid[gridX][gridY].separateAreaID = 0;
             this->grid[gridX][gridY].unclaimedArea = 0;
@@ -70,12 +71,12 @@ namespace Map {
             this->grid[gridX][gridY].castlebuildings = 0;
             this->grid[gridX][gridY].field_0x70 = 0;
             int areaCounts[100][2];
-            for (int k = 0; k < 100; k++) {
+            for (int k = 0; k < countof(areaCounts); k++) {
                 areaCounts[k][0] = -1;
                 areaCounts[k][1] = 0;
             }
-            for (int dy = 0; dy < 10; dy++) {
-                for (int dx = 0; dx < 10; dx++) {
+            for (int dy = 0; dy < MC_MAP_SECTOR_SIZE; dy++) {
+                for (int dx = 0; dx < MC_MAP_SECTOR_SIZE; dx++) {
                     uint const tileX = dx + x;
                     uint const tileY = dy + tileY10;
                     if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE || tileY > MC_MAP_XY_LIMIT_INCLUSIVE
@@ -89,7 +90,7 @@ namespace Map {
                     if (areaID == 0) {
                         this->grid[gridX][gridY].unclaimedArea++;
                     }
-                    for (int k = 0; k < 100; k++) {
+                    for (int k = 0; k < countof(areaCounts); k++) {
                         if (areaCounts[k][0] == areaID) {
                             areaCounts[k][1]++;
                             break;
@@ -101,7 +102,7 @@ namespace Map {
                         }
                     }
                     if (areaID != 0) {
-                        for (int playerID = 1; playerID < 9; playerID++) {
+                        for (int playerID = 1; playerID < countof(campgroundAreaIDs); playerID++) {
                             if (areaID == campgroundAreaIDs[playerID]) {
                                 this->grid[gridX][gridY].chimps++;
                             }
@@ -132,7 +133,7 @@ namespace Map {
                         this->grid[gridX][gridY].farmFieldTiles++;
                     }
                     int const treeID = DAT_TileMapState::instance.OrganismLayer[tile];
-                    if (treeID > 0 && treeID < 2000) {
+                    if (treeID > 0 && treeID < Map::Enums::OLC_ROCK_ID_OFFSET) {
                         TreeTypeShort const treeType = DAT_LandscapeState::instance.trees[treeID].treeType;
                         if (treeType == Map::Trees::TT_TREE_OLIVE || treeType == Map::Trees::TT_TREE_DATE
                             || treeType == Map::Trees::TT_TREE_COCONUT || treeType == Map::Trees::TT_TREE_CHERRY) {
@@ -225,7 +226,7 @@ namespace Map {
             }
             int separateAreaID = 0;
             int bestCount = 0;
-            for (int k = 0; k < 100; k++) {
+            for (int k = 0; k < countof(areaCounts); k++) {
                 if (areaCounts[k][0] == -1) {
                     break;
                 }

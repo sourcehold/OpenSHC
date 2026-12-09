@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -32,7 +33,7 @@ namespace Map {
             uint const _firstDirection = (unitID & 1) * 4;
             this->searchGeneration++;
             this->calculations++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                     sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
@@ -61,6 +62,7 @@ namespace Map {
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
                     return FALSE;
                 }
+                // search up to 12 tiles away, and only take a wall more than 3 tiles away
                 if (this->searchQueue.currentDistance > 12) {
                     return FALSE;
                 }

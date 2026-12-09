@@ -8,6 +8,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Game/Resources/FoodTypeEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -54,7 +55,7 @@ namespace Game {
             return;
         }
         MACRO_CALL_MEMBER(GameStateStructures_Func::updateFoodTypesInStockForAllPlayers, this)();
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(this->playerDataArray); ++playerID) {
             if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id <= 0
                 || this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id <= 0) {
                 continue;
@@ -70,8 +71,10 @@ namespace Game {
                 && MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::isAIPlayer, DAT_GameSynchronyState::ptr)(
                        playerID)
                     != FALSE) {
+                // AI players eat at 60% speed
                 this->playerDataArray[playerID].foodClockSpeed = (clockSpeed * 60) / 100;
             }
+            // rationsSetting: 0 no rations, 1 small, 2 normal, 3 extra, 4 double
             switch (this->playerDataArray[playerID].rationsSetting) {
             case 0:
                 this->playerDataArray[playerID].foodClockSpeed = 0;
@@ -114,7 +117,7 @@ namespace Game {
                             DAT_CounterFoodWarningInterval::instance = 0;
                         }
                     } else if (leftover < 2 && leftover != this->playerDataArray[playerID].foodStorageLevelLastLastMonth
-                        && this->playerDataArray[playerID].rationsSetting != 0) {
+                        && this->playerDataArray[playerID].rationsSetting != 0) { // not "no rations"
                         if (leftover == 1) {
                             if (MACRO_CALL_MEMBER(
                                     Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
@@ -134,34 +137,35 @@ namespace Game {
                 }
             }
             this->playerDataArray[playerID].foodClock += this->playerDataArray[playerID].foodClockSpeed;
+            // one food item is eaten each time the food clock passes 15000
             if (this->playerDataArray[playerID].foodClock > 15000) {
                 this->playerDataArray[playerID].foodClock = 0;
                 this->playerDataArray[playerID].foodTypesCurrentlyEaten
                     = this->playerDataArray[playerID].foodTypesInStock;
                 for (;;) {
                     ++this->playerDataArray[playerID].foodTypeToBeEatenNext;
-                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext > 3) {
-                        this->playerDataArray[playerID].foodTypeToBeEatenNext = 0;
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext > Resources::FTE_APPLE) {
+                        this->playerDataArray[playerID].foodTypeToBeEatenNext = Resources::FTE_BREAD;
                     }
-                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 0
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_BREAD
                         && this->playerDataArray[playerID].breadCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_BREAD, 1, 0);
                         break;
                     }
-                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 1
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_CHEESE
                         && this->playerDataArray[playerID].cheeseCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_CHEESE, 1, 0);
                         break;
                     }
-                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 2
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_MEAT
                         && this->playerDataArray[playerID].meatCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_MEAT, 1, 0);
                         break;
                     }
-                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == 3
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_APPLE
                         && this->playerDataArray[playerID].appleCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_APPLE, 1, 0);

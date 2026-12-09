@@ -9,7 +9,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0043E5A0
     int Helpers::SomeFearFactorComputation()
     {
-        // Picks a message number from the player's fear factor level (-5 .. 5).
+        // Picks the TEXT_PLAYER_DESC entry for the player's fear factor level (-5 .. 5).
         int const fearFactor
             = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                   .fearFactorLevel;

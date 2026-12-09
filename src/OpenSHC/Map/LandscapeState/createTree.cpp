@@ -1,5 +1,6 @@
 #include "../LandscapeState.func.hpp"
 
+#include "OpenSHC/Map/Trees/TreeStateEnum.hpp"
 #include "OpenSHC/Map/Trees/TreeTypeShort.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentTreeID.hpp"
@@ -21,11 +22,11 @@ namespace Map {
          ***   Find a free tree slot   ***
          */
         int _treeID = 1;
-        for (; _treeID < 2000; _treeID++) {
+        for (; _treeID < countof(this->trees); _treeID++) {
             if (!this->trees[_treeID].state) {
                 break;
             }
-            if (_treeID >= 1999) {
+            if (_treeID >= countof(this->trees) - 1) {
                 return 0;
             }
         }
@@ -48,10 +49,10 @@ namespace Map {
         case Map::Trees::TT_SHRUB_SUCCULENT:
         case Map::Trees::TT_SHRUB_CYCAD:
         case Map::Trees::TT_SHRUB_PRICKLYPEAR:
-            this->trees[_treeID].state = 4;
+            this->trees[_treeID].state = Map::Trees::TSE_STATIC;
             break;
         default:
-            this->trees[_treeID].state = 1;
+            this->trees[_treeID].state = Map::Trees::TSE_SPAWNED;
         }
         /*
          ***   Set (initial) values for tree   ***
@@ -62,6 +63,7 @@ namespace Map {
         this->trees[_treeID].yPosition = (ushort)y;
         this->trees[_treeID].tile
             = (int)(short)(ushort)x + DAT_ViewportRenderState::instance.translationMatrix[(short)(ushort)y].addXgetTile;
+        // 8 micro units per tile, 3 is near the centre
         this->trees[_treeID].microX = (ushort)x * 8 + 3;
         this->trees[_treeID].microY = (ushort)y * 8 + 3;
         uint const _tile = this->trees[_treeID].tile;
@@ -93,6 +95,7 @@ namespace Map {
         /*
          ***   Set tree type dependent values   ***
          */
+        // shrubs start at stage 4, the last growth stage
         switch (treeType) {
         case Map::Trees::TT_TREE_OLIVE:
             colourVariation = this->trees[_treeID].rng1 & 0xf;

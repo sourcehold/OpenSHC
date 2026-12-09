@@ -14,6 +14,7 @@ namespace Map {
         DAT_GameState::instance.mapAndTime.field3183_0x27dc = 0;
         DAT_GameState::instance.mapAndTime.militaryCampaignFlags = 0;
         DAT_GameState::instance.mapAndTime.yearCopy = (short)DAT_GameState::instance.mapAndTime.year;
+        // the last four campaign missions (17-20) move the event a few months on
         if (DAT_GameCore::instance.missionNumber1to20 == 17) {
             DAT_GameState::instance.mapAndTime.yearCopy = (short)DAT_GameState::instance.mapAndTime.year;
             DAT_GameState::instance.mapAndTime.monthCopy = (short)(DAT_GameState::instance.mapAndTime.month + 1);

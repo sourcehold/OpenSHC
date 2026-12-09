@@ -59,7 +59,8 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
         *slot = 0;
         slot[9] = -1;
         slot++;
-    } while ((int)slot < (int)(DAT_GameSynchronyState::instance.currentAIArray + 9));
+    } while ((int)slot < (int)(DAT_GameSynchronyState::instance.currentAIArray
+                 + countof(DAT_GameSynchronyState::instance.currentAIArray)));
     // strcpy of the player's name
     source = MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0);
     nameChar = DAT_GameSynchronyState::instance.DAT_PlayerNames + 1;
@@ -84,11 +85,11 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
     do {
         DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[index + 1] = (byte)*slot;
         if (index >= highestTeam) {
-            DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[index + 1] = 0xff;
+            DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[index + 1] = 0xff; // no player in this slot
         }
         index++;
         slot++;
-    } while (index < 8);
+    } while (index < countof(mission->teams));
     highestTeam = 0;
     index = 1;
     do {
@@ -102,7 +103,7 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
             }
         }
         index++;
-    } while (index < 9);
+    } while (index < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray));
     // players without a team each get a team of their own
     index = 1;
     do {
@@ -111,7 +112,7 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
             DAT_GameState::instance.mapAndTime.playerTeams[index] = highestTeam;
         }
         index++;
-    } while (index < 9);
+    } while (index < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray));
     DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance = mission->fairness;
     DAT_GameSynchronyState::instance.skirmishGameIntensityType = mission->startLevels;
     memset(DAT_GameSynchronyState::instance.playerPositionsArray, -10,
@@ -124,7 +125,7 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
         }
         highestTeam++;
         slot++;
-    } while (highestTeam < 8);
+    } while (highestTeam < countof(mission->positions));
 }
 
 }

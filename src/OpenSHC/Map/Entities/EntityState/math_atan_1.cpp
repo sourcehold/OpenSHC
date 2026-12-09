@@ -21,6 +21,7 @@ namespace Map {
             double const dd = (double)distance * distance;
             double const low = v / (distance * gravity);
             double tangent = low - sqrt(vv / (gravitySquared * dd) - 2 * v * heightDifference / (dd * gravity) - 1.0);
+            // 1000 marks an angle that cannot be reached
             int angleLow;
             if (tangent == DOUBLE_00b941c0::instance || _isnan(tangent)) {
                 angleLow = 1000;
@@ -40,6 +41,7 @@ namespace Map {
             } else {
                 angle = angleHigh;
             }
+            // fall back to 45 degrees when neither angle lies within -90..90
             if (angle < -90) {
                 if (angleLow > angleHigh) {
                     angle = angleLow;

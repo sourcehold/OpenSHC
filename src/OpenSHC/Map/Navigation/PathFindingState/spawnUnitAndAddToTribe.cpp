@@ -28,6 +28,7 @@ namespace Map {
                 int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
                 if (DAT_TileMapState::instance.CertainPathLayer[tile] != 100) {
                     lastTile = tile;
+                    // 8 micro units per tile
                     int const unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::spawnUnit,
                         DAT_UnitsState::ptr)(playerID, displayColor, x * 8, y * 8, 8, unitType);
                     if (unitID != 0) {

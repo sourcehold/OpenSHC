@@ -2,8 +2,10 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/Enums/OrganismLayerConstants.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
 #include "OpenSHC/Map/Trees/TreeTypeShort.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -42,7 +44,7 @@ namespace Map {
             }
             this->calculations++;
             this->searchGeneration++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                     sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
@@ -71,7 +73,7 @@ namespace Map {
                         continue;
                     }
                     int _organism = DAT_TileMapState::instance.OrganismLayer[_candidate];
-                    if (_organism != 0 && _organism < 2000) {
+                    if (_organism != 0 && _organism < OpenSHC::Map::Enums::OLC_ROCK_ID_OFFSET) {
                         TreeTypeShort _treeType = DAT_LandscapeState::instance.trees[_organism].treeType;
                         if (_treeType == TT_TREE_OLIVE || _treeType == TT_TREE_DATE || _treeType == TT_TREE_COCONUT
                             || _treeType == TT_TREE_CHERRY) {

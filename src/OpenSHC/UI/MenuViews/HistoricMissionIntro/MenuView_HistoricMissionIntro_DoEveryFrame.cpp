@@ -47,6 +47,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playAmbientSoundStreamUnk, DAT_SFXState::ptr)(
                     Audio::SFX::ASFXT_WIND_0);
             }
+            // DAT_00ed2780 is the intro phase: 1 the opening fade, 0 the scrolling text, 2 the closing fade
             if (DAT_MouseState::instance.leftClickStart) {
                 if (!DAT_00eb9b28::instance) {
                     DAT_00eb9b28::instance = 1;
@@ -69,10 +70,10 @@ namespace UI {
             } else if (DAT_00ed2780::instance == 2) {
                 alpha = (long)((double)FLOAT_00ec0834::instance);
             } else if (!DAT_00ed2780::instance) {
-                MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 0x24, 0x56);
+                MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 36, 86);
             }
             if (DAT_00ed2780::instance) {
-                MACRO_CALL(UI::Rendering_Func::RenderMenuGfxHelper)(DAT_00eb0b20::instance, 0x24, 0x56, alpha);
+                MACRO_CALL(UI::Rendering_Func::RenderMenuGfxHelper)(DAT_00eb0b20::instance, 36, 86, alpha);
             }
             if (DAT_00ed2780::instance == 2) {
                 int const textY = DAT_00eb9b34::instance;
@@ -86,11 +87,10 @@ namespace UI {
                 MACRO_CALL(UI::Credits_Func::RenderScrollingCreditsTextFrame)(30.0);
             }
             MACRO_CALL(UI::Rendering_Func::DrawLoadedMenuStringHelperWithBlending)(
-                0, 0x15e, 0xaa, 400, 0, 0x11, FALSE, alpha);
+                0, 350, 170, 400, 0, 17, FALSE, alpha);
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                DAT_ArrayOfStoredMenuStrings::instance[1],
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x15e,
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0xd2, 400, 0, 0x11, alpha);
+                DAT_ArrayOfStoredMenuStrings::instance[1], DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 350,
+                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 210, 400, 0, 17, alpha);
             if (!DAT_00ed2780::instance) {
                 return;
             }
@@ -106,7 +106,7 @@ namespace UI {
                 }
                 DAT_00ed2780::instance = 0;
                 int const missionIndex = DAT_GameCore::instance.missionNumber1to20 - 1;
-                if (missionIndex < 20) {
+                if (missionIndex < countof(DAT_MissionDefinedData::instance.HistoricMissionIntroSoundNames)) {
                     MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::playSoundOnStream3Unk, DAT_SoundSystemState::ptr)(
                         DAT_MissionDefinedData::instance.HistoricMissionIntroSoundNames[missionIndex], 1);
                 }

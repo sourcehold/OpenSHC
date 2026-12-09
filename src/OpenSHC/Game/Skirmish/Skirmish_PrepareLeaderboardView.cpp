@@ -2,6 +2,9 @@
 
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
+#include "OpenSHC/Game/Skirmish/Enums/LeaderBoardFilter.hpp"
+#include "OpenSHC/Game/Skirmish/Enums/LeaderBoardSortColumn.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed3124.hpp"
 #include "OpenSHC/Globals/DAT_MissionDefinedData.hpp"
@@ -23,14 +26,14 @@ namespace Game {
         for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
             INT_ARRAY_00eb0e48::instance[i] = 1;
         }
-        // filter 1 hides the custom maps (no trail mission score), filter 2 the trail missions
-        if (DAT_00ed3124::instance == 1) {
+        // custom maps have no trail mission score
+        if (DAT_00ed3124::instance == Enums::LBF_CRUSADER_TRAIL_ONLY) {
             for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                 if (!DAT_SkMasters2Data::instance.entries[i].score) {
                     INT_ARRAY_00eb0e48::instance[i] = 0;
                 }
             }
-        } else if (DAT_00ed3124::instance == 2) {
+        } else if (DAT_00ed3124::instance == Enums::LBF_CUSTOM_GAMES_ONLY) {
             for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                 if (DAT_SkMasters2Data::instance.entries[i].score) {
                     INT_ARRAY_00eb0e48::instance[i] = 0;
@@ -38,9 +41,9 @@ namespace Game {
             }
         }
         // columns 0 and 1 keep the stored order, forwards or backwards
-        if (DAT_MissionDefinedData::instance.sortColumn <= 1) {
+        if (DAT_MissionDefinedData::instance.sortColumn <= Enums::LBSC_UNKNOWN_1) {
             INT_00eb9b60::instance = 0;
-            if (DAT_MissionDefinedData::instance.descending == 1) {
+            if (DAT_MissionDefinedData::instance.descending == TRUE) {
                 for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                     if (INT_ARRAY_00eb0e48::instance[i] != 0) {
                         INT_ARRAY_00eb96d8::instance[INT_00eb9b60::instance] = i;
@@ -58,12 +61,12 @@ namespace Game {
             }
             return;
         }
-        // date
-        if (DAT_MissionDefinedData::instance.sortColumn == 4) {
+        if (DAT_MissionDefinedData::instance.sortColumn == Enums::LBSC_DATE) {
             INT_00eb9b60::instance = 0;
             for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                 if (INT_ARRAY_00eb0e48::instance[i] != 0) {
                     INT_ARRAY_00ed27f0::instance[INT_00eb9b60::instance] = i;
+                    // packed as year since 2000, month (4 bits), day (5 bits)
                     INT_ARRAY_00ed2be0::instance[INT_00eb9b60::instance]
                         = ((DAT_SkMasters2Data::instance.entries[i].localTimeYear - 2000) * 16
                               + DAT_SkMasters2Data::instance.entries[i].localTimeMonth)
@@ -75,15 +78,15 @@ namespace Game {
             MACRO_CALL(Game::Skirmish_Func::Skirmish_SortAIOpponentOrder)(DAT_MissionDefinedData::instance.descending);
             return;
         }
-        // mission: trail missions by score, custom maps by the first two letters of their name
-        if (DAT_MissionDefinedData::instance.sortColumn == 2) {
+        // trail missions by score, custom maps by the first two letters of their name
+        if (DAT_MissionDefinedData::instance.sortColumn == Enums::LBSC_MISSION) {
             INT_00eb9b60::instance = 0;
-            if (DAT_00ed3124::instance == 1) {
+            if (DAT_00ed3124::instance == Enums::LBF_CRUSADER_TRAIL_ONLY) {
                 for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                     if (INT_ARRAY_00eb0e48::instance[i] != 0) {
                         INT_ARRAY_00ed27f0::instance[INT_00eb9b60::instance] = i;
                         INT_ARRAY_00ed2be0::instance[INT_00eb9b60::instance]
-                            = 80 - DAT_SkMasters2Data::instance.entries[i].score;
+                            = 80 - DAT_SkMasters2Data::instance.entries[i].score; // earlier missions first
                         INT_00eb9b60::instance++;
                     }
                 }
@@ -114,8 +117,7 @@ namespace Game {
             MACRO_CALL(Game::Skirmish_Func::Skirmish_SortAIOpponentOrder)(DAT_MissionDefinedData::instance.descending);
             return;
         }
-        // duration
-        if (DAT_MissionDefinedData::instance.sortColumn == 3) {
+        if (DAT_MissionDefinedData::instance.sortColumn == Enums::LBSC_DURATION) {
             INT_00eb9b60::instance = 0;
             for (int i = 0; i < DAT_SkMasters2Data::instance.count; i++) {
                 if (INT_ARRAY_00eb0e48::instance[i] != 0) {

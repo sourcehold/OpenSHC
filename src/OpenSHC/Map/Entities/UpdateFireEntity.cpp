@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
@@ -21,6 +22,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00405680
     void Entities::UpdateFireEntity()
     {
+        // No enums yet: fireParameter_0xb6 is the fire strength (spreading passes it on one lower), someTracker is
+        // the fire phase (0 starting, 1 burning, 2 burnt out)
         short const fireParameter
             = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].fireParameter_0xb6;
         if (fireParameter == 5) {
@@ -34,7 +37,7 @@ namespace Map {
         } else {
             DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = 16;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmID = 0x76;
+        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmID = IO::Graphics::GID_BODY_FIRE;
         short const tracker = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker;
         int frame = 0;
         if (tracker < 0) {
@@ -49,7 +52,8 @@ namespace Map {
                               .FireAnimationFrames3[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
                                       .unknownAnimationFrameRelated];
                 } else {
-                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmID = 0x90;
+                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmID
+                        = IO::Graphics::GID_BODY_FIRE_2;
                     frame
                         = (char)DAT_EntityDefinedData::instance
                               .FireAnimationFrames5[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
@@ -76,7 +80,8 @@ namespace Map {
                               .FireAnimationFrames7[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
                                       .unknownAnimationFrameRelated];
                 } else {
-                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmID = 0x90;
+                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmID
+                        = IO::Graphics::GID_BODY_FIRE_2;
                     frame
                         = (char)DAT_EntityDefinedData::instance
                               .FireAnimationFrames8[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
@@ -103,7 +108,8 @@ namespace Map {
                               .FireAnimationFrames4[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
                                       .unknownAnimationFrameRelated];
                 } else {
-                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmID = 0x90;
+                    DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].gmID
+                        = IO::Graphics::GID_BODY_FIRE_2;
                     frame
                         = (char)DAT_EntityDefinedData::instance
                               .FireAnimationFrames6[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
@@ -172,6 +178,7 @@ namespace Map {
             short const direction = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].field_0xb8;
             int const tile = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].tile;
             int const height = DAT_TileMapState::instance.HeightLayer[tile];
+            // field_0xb8 walks the neighbours to spread to: x - 1, x + 1, y + 1, y - 1
             if (direction < 4
                 && DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].fireParameter_0xb6 > 1) {
                 if (direction == 0) {
