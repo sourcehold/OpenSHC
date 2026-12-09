@@ -61,6 +61,15 @@ namespace Map {
             this->searchQueue.yQueue[0] = (short)y;
             this->searchQueue.xQueue[0] = (short)x;
             int const _startTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            // Structurally closer (structural_diff kind 0.966 / delta 12 -> 0.968 / 9) but lower in raw match
+            // (quick_diff 0.871 -> 0.798): store the start tile into the queue after the CertainPathLayer store,
+            //
+            //   DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
+            //   this->searchQueue.tilesQueue[0] = _startTile;
+            //
+            // which drops our two extra movzx, but moves the register assignment away from the
+            // original's through the whole flood loop. The two extra jmp (the height passes reloading _startTile)
+            // and the missing lea remain in both forms.
             this->searchQueue.tilesQueue[0] = _startTile;
             DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
