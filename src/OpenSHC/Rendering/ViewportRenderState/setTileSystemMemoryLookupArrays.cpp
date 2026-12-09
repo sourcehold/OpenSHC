@@ -20,9 +20,8 @@ namespace Rendering {
             this->translationMatrix[row].distanceToCenter = (400 - rowWidth) / 2;
             this->translationMatrix[row].firstTileOfRow = tileNumber;
             this->translationMatrix[row].addXgetTile = tileNumber - (400 - rowWidth) / 2;
-            for (int column = 0; column < rowWidth; column++) {
+            for (int column = 0; column < rowWidth; column++, tileNumber++) {
                 tileGrid[rowFirstColumn + row * 400 + column] = tileNumber;
-                tileNumber++;
             }
             rowWidth += 2;
             rowFirstColumn--;
@@ -33,9 +32,8 @@ namespace Rendering {
             this->translationMatrix[row].distanceToCenter = (400 - rowWidth) / 2;
             this->translationMatrix[row].firstTileOfRow = tileNumber;
             this->translationMatrix[row].addXgetTile = tileNumber - (400 - rowWidth) / 2;
-            for (int column = 0; column < rowWidth; column++) {
+            for (int column = 0; column < rowWidth; column++, tileNumber++) {
                 tileGrid[row * 400 + rowFirstColumn + column] = tileNumber;
-                tileNumber++;
             }
         }
         this->translationMatrix[row].distanceToCenter = (400 - rowWidth) / 2;
