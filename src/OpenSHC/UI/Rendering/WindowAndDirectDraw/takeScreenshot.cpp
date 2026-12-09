@@ -43,7 +43,7 @@ namespace UI {
 
             BITMAPFILEHEADER fileHeader;
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(fileHeader), '\0', &fileHeader);
+                sizeof(fileHeader), 0, &fileHeader);
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
                 2, (void*)DAT_BMP_MAGICVALUE, &fileHeader);
             fileHeader.bfSize
@@ -55,7 +55,7 @@ namespace UI {
 
             BITMAPINFOHEADER infoHeader;
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(infoHeader), '\0', &infoHeader);
+                sizeof(infoHeader), 0, &infoHeader);
             infoHeader.biSize = sizeof(infoHeader);
             infoHeader.biPlanes = 1;
             infoHeader.biBitCount = 24;
