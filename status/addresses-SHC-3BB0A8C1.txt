@@ -36391,7 +36391,7 @@ SHC_3BB0A8C1_0x004E1F50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E1FA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2050 | 47.1% | orientation 6 inner2 counter merged into x by us (original keeps its own spilled counter, trip count still 201), orientation 4 exit values of column/rowBase not folded (original tail uses y=0 and lea -1, add -1), reg alloc (this in ebp)
+SHC_3BB0A8C1_0x004E2050 | 47.1% | kind 0.910/delta 3 (y stepped before x in the first orientation 6 inner loop: kind 0.913, raw 45.2, kept as a comment); orientation 6 inner2 counter merged into x by us (original keeps its own spilled counter, trip count still 201), orientation 4 exit values of column/rowBase not folded (original tail uses y=0 and lea -1, add -1), reg alloc (this in ebp)
 
 SHC_3BB0A8C1_0x004E21E0 | 0.0% | Pending
 

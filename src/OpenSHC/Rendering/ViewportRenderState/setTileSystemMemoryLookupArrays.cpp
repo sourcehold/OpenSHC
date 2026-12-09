@@ -81,6 +81,19 @@ namespace Rendering {
         for (int r = 0; r < 200; r++) {
             int x = startX;
             int y = startY * 400;
+            // Structurally closer (kind 0.910 -> 0.913, delta 3 tied, 360 instructions against the original's 363)
+            // but only 45.2% instead of 47.1%: step y before x in this first inner loop,
+            //
+            //   for (int n = 0; n < 200; n++) {
+            //       this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
+            //       y -= 400;
+            //       x--;
+            //   }
+            //
+            // The two decrements then come out in the original's order, but the loop's registers are renamed
+            // (skel 0.869 -> 0.841). Still different with either spelling: the inner2 counter merged into x, the
+            // orientation 4 exit values, and this in ebp. Combined with y-- before x++ in the second orientation 0
+            // inner loop and `int y` declared before `int x` here, raw goes to 47.5% but delta grows from 3 to 7.
             for (int n = 0; n < 200; n++) {
                 this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
                 x--;
