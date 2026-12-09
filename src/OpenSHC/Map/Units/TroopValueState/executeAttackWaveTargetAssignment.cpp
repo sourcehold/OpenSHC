@@ -222,7 +222,7 @@ namespace Map {
                 param_1, 1000, 10000, Map::Units::STBT_0x411);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::assignBehaviorTypeAndLinkSupportTribe, this)(
                 param_1, _playerID, Map::Units::STBT_0x411, 0, 0x14);
-            if ((5 < DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_L)
+            if ((5 < DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_LADDERMEN])
                 && (2 < DAT_TroopValueState::instance.attackInfo.value10
                         - DAT_TroopValueState::instance.attackInfo.reservedTroopBudget)) {
                 _tribeSizeSumLimit = DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].scale3;

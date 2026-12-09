@@ -32,7 +32,7 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.counter = 0;
                 MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                     sizeof(DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType), '\0',
-                    (void*)((int)(&DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType)));
+                    DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType);
                 DAT_TroopValueState::instance.attackInfo.lowTroopValueRelated = FALSE;
                 DAT_TroopValueState::instance.attackInfo.size = 0;
                 DAT_TroopValueState::instance.attackInfo.aiTroops = 0;
@@ -58,9 +58,9 @@ namespace Map {
                                     + DAT_TribesState::instance.tribes[_tribeID].size;
                             }
                         } else {
-                            ((int*)&DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType)
-                                [(short)DAT_TribesState::instance.tribes[_tribeID].tribeType]
-                                = ((int*)&DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType)
+                            DAT_TroopValueState::instance.attackInfo
+                                .aiTribeSizesPerTribeType[(short)DAT_TribesState::instance.tribes[_tribeID].tribeType]
+                                = DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType
                                       [(short)DAT_TribesState::instance.tribes[_tribeID].tribeType]
                                 + DAT_TribesState::instance.tribes[_tribeID].size;
                             if (DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_ENGINEERS) {
