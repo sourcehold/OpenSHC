@@ -39,13 +39,15 @@ namespace Map {
                disease cloud of a poisoned cow
              */
 
+            int _damage;
+            int _healthPercentage;
             BOOLEnum _unitIsSiegeEngine = FALSE;
             BOOLEnum _siegeProjectile = FALSE;
-            BOOLEnum _usesFemaleDeathScream = FALSE;
             int const _tribeID = this->units[unitID].tribeID;
+            int const _shooterID = DAT_EntityState::instance.entityArray[entityID].unitID_OR_seaGullID;
+            BOOLEnum _usesFemaleDeathScream = FALSE;
             UnitTypeShort const _unitType = this->units[unitID].unitType;
             int const _victimType = _unitType;
-            int const _shooterID = DAT_EntityState::instance.entityArray[entityID].unitID_OR_seaGullID;
             if (unitID <= 0) {
                 return FALSE;
             }
@@ -110,24 +112,23 @@ namespace Map {
                     == 0) {
                     return FALSE;
                 }
-                int _cowDiseaseDamage;
                 if (tileDistance == 0) {
-                    _cowDiseaseDamage = 400;
+                    _damage = 400;
                 } else {
-                    _cowDiseaseDamage = tileDistance == 1 ? 200 : 150;
+                    _damage = tileDistance == 1 ? 200 : 150;
                 }
                 int const _healerCount = DAT_GameState::instance.playerDataArray[this->units[unitID].owner].healerCount;
                 if (_healerCount >= 3) {
                     /* * 40 */
-                    _cowDiseaseDamage = (_cowDiseaseDamage * 40) / 100;
+                    _damage = (_damage * 40) / 100;
                 } else if (_healerCount == 2) {
                     /* * 60 */
-                    _cowDiseaseDamage = (_cowDiseaseDamage * 60) / 100;
+                    _damage = (_damage * 60) / 100;
                 } else if (_healerCount == 1) {
                     /* * 80 */
-                    _cowDiseaseDamage = (_cowDiseaseDamage * 80) / 100;
+                    _damage = (_damage * 80) / 100;
                 }
-                this->units[unitID].health -= _cowDiseaseDamage;
+                this->units[unitID].health -= _damage;
                 if (this->units[unitID].health <= 0) {
                     this->units[unitID].health = 0;
                     this->units[unitID].dying = 1;
@@ -135,7 +136,7 @@ namespace Map {
                     this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_02;
                     this->units[unitID].tunnelerFinishedDigging = 1;
                 }
-                int const _healthPercentage
+                _healthPercentage
                     = MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::computeHealthPercentage,
                         DAT_DirectionAlgorithmState::ptr)(this->units[unitID].health, this->units[unitID].maxHealth);
                 this->units[unitID].healthPercentage = _healthPercentage;
@@ -161,11 +162,13 @@ namespace Map {
             } else if (_unitType == OpenSHC::Map::Units::UT_S_MANGONEL) {
                 _unitHeight = 70;
                 _unitIsSiegeEngine = TRUE;
+            } else if (_unitType == OpenSHC::Map::Units::UT_S_BALLISTA) {
+                _unitIsSiegeEngine = TRUE;
+                _unitHeight = 42;
+            } else if (_unitType == OpenSHC::Map::Units::UT_S_FBALLISTA) {
+                _unitIsSiegeEngine = TRUE;
+                _unitHeight = 42;
             } else {
-                if (_unitType == OpenSHC::Map::Units::UT_S_BALLISTA
-                    || _unitType == OpenSHC::Map::Units::UT_S_FBALLISTA) {
-                    _unitIsSiegeEngine = TRUE;
-                }
                 _unitHeight = 42;
             }
             if (DAT_EntityState::instance.entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_TREBUCHET
@@ -230,7 +233,6 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXWeAreUnderAttack, DAT_SFXState::ptr)();
             }
             EntityTypeShort const _projectileType = DAT_EntityState::instance.entityArray[entityID].entityType;
-            int _damage;
             if (!_siegeProjectile) {
                 if (_projectileType == OpenSHC::Map::Entities::ET_ARROW_AND_DEFAULT) {
                     UnitTypeShort const _targetUnitType = this->units[unitID].unitType;
@@ -365,7 +367,7 @@ namespace Map {
                     = this->units[_shooterID].uid;
             }
             int const _unitHealth = this->units[unitID].health;
-            int const _healthPercentage
+            _healthPercentage
                 = MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::computeHealthPercentage,
                     DAT_DirectionAlgorithmState::ptr)(_unitHealth, this->units[unitID].maxHealth);
             this->units[unitID].healthPercentage = _healthPercentage;
@@ -402,54 +404,52 @@ namespace Map {
                         MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                             this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_HIT_SLINGSTONE);
                     }
-                    return TRUE;
-                }
-                switch (this->units[unitID].unitType) {
-                case OpenSHC::Map::Units::UT_S_SHIELD:
-                    if (this->units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 != 0
-                        && !_shotBySlinger) {
+                } else {
+                    switch (this->units[unitID].unitType) {
+                    case OpenSHC::Map::Units::UT_S_SHIELD:
+                        if (this->units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 != 0
+                            && !_shotBySlinger) {
+                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_DEATH_ARROW);
+                        } else {
+                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_SIEGE_DIE);
+                        }
+                        break;
+                    case OpenSHC::Map::Units::UT_S_CATAPULT:
+                    case OpenSHC::Map::Units::UT_S_MANGONEL:
+                    case OpenSHC::Map::Units::UT_S_TOWER:
+                    case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
+                    case OpenSHC::Map::Units::UT_S_BALLISTA:
+                    case OpenSHC::Map::Units::UT_S_FBALLISTA:
                         MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_DEATH_ARROW);
-                        return TRUE;
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_SIEGE_DIE);
+                        break;
+                    case OpenSHC::Map::Units::UT_S_TREBUCHET:
+                        /* the trebuchet also gets the crew's death scream below */
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_TR_DIE);
+                    default:
+                        if (_usesFemaleDeathScream) {
+                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_GIRL_DIE);
+                            if (!_shotBySlinger) {
+                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                    this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_ARROW_HIT);
+                            } else if (_shotBySlinger == TRUE) {
+                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                    this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_HIT_SLINGSTONE);
+                            }
+                        } else if (!_shotBySlinger) {
+                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_DEATH_ARROW);
+                        } else if (_shotBySlinger == TRUE) {
+                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_DEATH_SLINGSTONE);
+                        }
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_SIEGE_DIE);
-                    return TRUE;
-                case OpenSHC::Map::Units::UT_S_CATAPULT:
-                case OpenSHC::Map::Units::UT_S_MANGONEL:
-                case OpenSHC::Map::Units::UT_S_TOWER:
-                case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
-                case OpenSHC::Map::Units::UT_S_BALLISTA:
-                case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_SIEGE_DIE);
-                    return TRUE;
-                case OpenSHC::Map::Units::UT_S_TREBUCHET:
-                    /* the trebuchet also gets the crew's death scream below */
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_TR_DIE);
-                    break;
                 }
-                if (_usesFemaleDeathScream) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_GIRL_DIE);
-                    if (!_shotBySlinger) {
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_ARROW_HIT);
-                    } else if (_shotBySlinger == TRUE) {
-                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_HIT_SLINGSTONE);
-                    }
-                } else if (!_shotBySlinger) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_DEATH_ARROW);
-                } else if (_shotBySlinger == TRUE) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_DEATH_SLINGSTONE);
-                }
-                return TRUE;
-            }
-            if (this->units[unitID].isStalked != 0) {
+            } else if (this->units[unitID].isStalked != 0) {
                 if (!_shotBySlinger) {
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_ARROW_HIT_ANIMAL);
@@ -457,57 +457,57 @@ namespace Map {
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_HIT_SLINGSTONE);
                 }
-                return TRUE;
-            }
-            switch (this->units[unitID].unitType) {
-            case OpenSHC::Map::Units::UT_S_SHIELD:
-                if (this->units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 > 0) {
+            } else {
+                switch (this->units[unitID].unitType) {
+                case OpenSHC::Map::Units::UT_S_SHIELD:
+                    if (this->units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 > 0) {
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT2);
+                    }
+                    break;
+                case OpenSHC::Map::Units::UT_S_CATAPULT:
+                case OpenSHC::Map::Units::UT_S_TREBUCHET:
+                case OpenSHC::Map::Units::UT_S_MANGONEL:
+                case OpenSHC::Map::Units::UT_S_TOWER:
+                case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
+                case OpenSHC::Map::Units::UT_S_BALLISTA:
+                case OpenSHC::Map::Units::UT_S_FBALLISTA:
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT2);
+                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_WOOD_HIT);
+                    break;
+                case OpenSHC::Map::Units::UT_LORD:
+                    break;
+                default: {
+                    /* one of eight body-hit sounds, fixed per unit */
+                    uint const _hitSound = this->units[unitID].fixedRng & 7;
+                    if (_hitSound == 0) {
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT);
+                    } else if (_hitSound == 1) {
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT2);
+                    } else if (_hitSound == 2) {
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT3);
+                    } else if (_hitSound == 3) {
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT4);
+                    } else if (_hitSound == 4) {
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT5);
+                    } else if (_hitSound == 5) {
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT6);
+                    } else if (_hitSound == 6) {
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT7);
+                    } else if (_hitSound == 7) {
+                        MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                            this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT8);
+                    }
+                    break;
                 }
-                break;
-            case OpenSHC::Map::Units::UT_S_CATAPULT:
-            case OpenSHC::Map::Units::UT_S_TREBUCHET:
-            case OpenSHC::Map::Units::UT_S_MANGONEL:
-            case OpenSHC::Map::Units::UT_S_TOWER:
-            case OpenSHC::Map::Units::UT_S_BATTERINGRAM:
-            case OpenSHC::Map::Units::UT_S_BALLISTA:
-            case OpenSHC::Map::Units::UT_S_FBALLISTA:
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                    this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_WOOD_HIT);
-                break;
-            case OpenSHC::Map::Units::UT_LORD:
-                break;
-            default: {
-                /* one of eight body-hit sounds, fixed per unit */
-                uint const _hitSound = this->units[unitID].fixedRng & 7;
-                if (_hitSound == 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT);
-                } else if (_hitSound == 1) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT2);
-                } else if (_hitSound == 2) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT3);
-                } else if (_hitSound == 3) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT4);
-                } else if (_hitSound == 4) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT5);
-                } else if (_hitSound == 5) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT6);
-                } else if (_hitSound == 6) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT7);
-                } else if (_hitSound == 7) {
-                    MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                        this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT8);
                 }
-                break;
-            }
             }
             return TRUE;
         }
