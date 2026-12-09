@@ -523,7 +523,7 @@ SHC_3BB0A8C1_0x00402C50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00402DA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402E20 | 59.3% | register allocation: the original never enregisters height (adds 10 in its parameter slot) and keeps clearance in ebp, x in esi and this in ecx through the prologue; ours gives height ebp/ebx in every stepping loop, which shifts clearance, x and the step values and changes the tail merging of the two height-check arms in each loop
+SHC_3BB0A8C1_0x00402E20 | 59.9% | register allocation: the original never enregisters height (adds 10 in its parameter slot) and keeps clearance in ebp, x in esi and this in ecx through the prologue; ours gives height ebp/ebx in every stepping loop, which shifts clearance, x and the step values and changes the tail merging of the two height-check arms in each loop
 
 SHC_3BB0A8C1_0x00403200 | 0.0% | Pending
 

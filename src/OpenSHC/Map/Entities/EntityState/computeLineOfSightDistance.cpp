@@ -98,10 +98,10 @@ namespace Map {
                             n = 4;
                         }
                         for (int i = 1; i < n; i++) {
+                            int const tile = targetX / 8 - stepX * i
+                                + DAT_ViewportRenderState::instance.translationMatrix[targetY / 8].addXgetTile;
                             lastHeight = MACRO_CALL_MEMBER(
-                                Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(targetX / 8 - stepX * i
-                                    + DAT_ViewportRenderState::instance.translationMatrix[targetY / 8].addXgetTile,
-                                1);
+                                Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
                             if (lastHeight > targetHeight) {
                                 clearance = 28;
                             }
