@@ -30,7 +30,8 @@ namespace UI {
         {
             // "Load" from the main menu skips the tests: it is always drawn enabled
             if (!(button == 2 && DAT_GameCore::instance.currentMenuViewType == OpenSHC::UI::Enums::MVT_MAIN_MENU)) {
-                // greyed by the player's death, the game mode, or not being the host
+                // 2 "Load", 3 "Save", 39 "Briefing": greyed by the player's death, the game mode or not being the host,
+                // in one condition (as separate returns each case gets its own code, which loses the match)
                 if (((button == 2 || button == 3)
                         && DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY
                         && DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
