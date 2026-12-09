@@ -25301,7 +25301,7 @@ SHC_3BB0A8C1_0x004A7090 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A75B0 | 99.2% | height tolerance store scheduled before ring guard
 
-SHC_3BB0A8C1_0x004A79A0 | 71.7% | start tile kept doubled, loop rotation in passes
+SHC_3BB0A8C1_0x004A79A0 | 66.1% | kind 0.980/5: the original keeps _startTile * 2 in its own stack slot and reloads _startTile at the top of each height pass; ours enters each pass with it in ecx (2 extra jmp, 2 mov and 1 add short)
 
 SHC_3BB0A8C1_0x004A7F50 | 96.2% | loop alignment jumps, read index register, stack slots of the second pass's target and x
 

@@ -61,17 +61,8 @@ namespace Map {
             this->searchQueue.yQueue[0] = (short)y;
             this->searchQueue.xQueue[0] = (short)x;
             int const _startTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            // Structurally closer (structural_diff kind 0.966 / delta 12 -> 0.968 / 9) but lower in raw match
-            // (quick_diff 0.871 -> 0.798): store the start tile into the queue after the CertainPathLayer store,
-            //
-            //   DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
-            //   this->searchQueue.tilesQueue[0] = _startTile;
-            //
-            // which drops our two extra movzx, but moves the register assignment away from the
-            // original's through the whole flood loop. The two extra jmp (the height passes reloading _startTile)
-            // and the missing lea remain in both forms.
-            this->searchQueue.tilesQueue[0] = _startTile;
             DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
+            this->searchQueue.tilesQueue[0] = _startTile;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             // collect the tiles within 10 steps that the tribe can reach
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
@@ -125,23 +116,6 @@ namespace Map {
                     this->searchQueue.readIndex = 0;
                 }
             }
-            // Structurally closer (kind 0.966 -> 0.979, delta 12 -> 8, 327 instructions as in the original) but only
-            // 57.8% instead of 71.7%: in the two height passes below, drop the _tile local and index the height, logic
-            // and building layers with the queue entry each time:
-            //
-            //   int _height = DAT_TileMapState::instance.HeightLayer[QUEUED];
-            //   if ((DAT_TileMapState::instance.LogicLayer[QUEUED] & L_KEEP_NON_MANOR_HOUSE) != 0) {
-            //       _height += ...getBuildingHeightForBuildingID(DAT_TileMapState::instance.BuildingLayer[QUEUED]);
-            //   }
-            //
-            // with QUEUED written out as this->searchQueue.tilesQueue[this->searchQueue.readIndex].
-            // The repeated queue reads are CSE'd into the first one but leave the original's dead
-            // `lea eax, [esi + edx*4 + 0x1bb40]; mov eax, ecx` before the logic test, and the tile goes to eax as
-            // there. Left in both forms: the original keeps _startTile * 2 (shared by the CertainPathLayer store at the
-            // top and the BuildingLayer[_startTile] reads in the passes) in its own stack slot (frame 0x18, ours 0x14),
-            // so it reloads _startTile at the top of each pass instead of entering the pass with it in ecx (`jmp`
-            // past the reload, twice). uint/non-const _startTile, a function-scope _startHeight, a pointer to the
-            // start tile's building entry and WalkLayer[_startTile] at the top do not give that slot.
             // first the ring two tiles away, at a similar height
             for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;
                 this->searchQueue.readIndex++) {
@@ -151,12 +125,15 @@ namespace Map {
                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                         DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_startTile]);
                 }
-                int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                int _height = DAT_TileMapState::instance.HeightLayer[_tile];
-                if ((DAT_TileMapState::instance.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                int _height
+                    = DAT_TileMapState::instance.HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];
+                if ((DAT_TileMapState::instance.LogicLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]
+                        & L_KEEP_NON_MANOR_HOUSE)
+                    != 0) {
                     _height += MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_tile]);
+                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance
+                            .BuildingLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]);
                 }
                 int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
                 int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
@@ -183,12 +160,16 @@ namespace Map {
                             OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                             DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_startTile]);
                     }
-                    int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                    int _height = DAT_TileMapState::instance.HeightLayer[_tile];
-                    if ((DAT_TileMapState::instance.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                    int _height = DAT_TileMapState::instance
+                                      .HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];
+                    if ((DAT_TileMapState::instance
+                                .LogicLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]
+                            & L_KEEP_NON_MANOR_HOUSE)
+                        != 0) {
                         _height += MACRO_CALL_MEMBER(
                             OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_tile]);
+                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance
+                                .BuildingLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]);
                     }
                     int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
                     int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
