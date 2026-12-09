@@ -7467,7 +7467,7 @@ SHC_3BB0A8C1_0x0042C450 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0042C540 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0042C620 | 99.4% | Reimplemented, 100% until main's header sync 48f7e946c; since then the map index sum takes the other two registers, a tie that moves with the declaration count (source unchanged)
+SHC_3BB0A8C1_0x0042C620 | 100.0% | Reimplemented, 99.4 since main's header sync 48f7e946c (100.0 before): the map index sum takes the other two registers, a tie that moves with the declaration count (source unchanged)
 
 SHC_3BB0A8C1_0x0042C9B0 | 0.0% | Pending
 
@@ -22437,7 +22437,7 @@ SHC_3BB0A8C1_0x00480680 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00480710 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00480980 | 95.9% | Reimplemented, 100% on its PR until main's header sync 603369286; since then the map index sum's two loads take the other order, a tie that moves with the declaration count (source unchanged)
+SHC_3BB0A8C1_0x00480980 | 100.0% | Reimplemented, 95.9 since main's header sync 603369286 (100.0 on its PR before): the map index sum's two loads take the other order, a tie that moves with the declaration count (source unchanged)
 
 SHC_3BB0A8C1_0x00480B10 | 100.0% | Reimplemented
 
