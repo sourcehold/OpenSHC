@@ -11,11 +11,8 @@
 namespace OpenSHC {
 namespace OS {
 
-    // STUB: STRONGHOLDCRUSADER 0x0047C5D0
-    BOOLEnum isEqualGUID(GUID* param_1, GUID* param_2)
-    {
-        return static_cast<BOOLEnum>(IsEqualGUID(*param_1, *param_2));
-    }
+    // FUNCTION: STRONGHOLDCRUSADER 0x0047C5D0
+    BOOLEnum isEqualGUID(GUID* param_1, GUID* param_2) { return !memcmp(param_1, param_2, sizeof(GUID)); }
 
     // Very likely just default function call, using time64_t and localtime64 behind
     // STUB: STRONGHOLDCRUSADER 0x0057F5FE
@@ -111,7 +108,7 @@ namespace OS {
     }
 
     // STUB: STRONGHOLDCRUSADER 0x005816C3
-    int _ucrt_open(char* _Filename, int _OpenFlag, int _PMode) { return _open(_Filename, _OpenFlag, _PMode); }
+    int _ucrt_open(char const* _Filename, int _OpenFlag, int _PMode) { return _open(_Filename, _OpenFlag, _PMode); }
 
     // STUB: STRONGHOLDCRUSADER 0x005816FB
     int _rand() { return rand(); }

@@ -8,20 +8,22 @@
 
 #pragma once
 
+#include "OpenSHC/Game/Player/Enums/StorageMarketFailStateEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 namespace OpenSHC {
 namespace UI {
     namespace Actions {
 
+        using OpenSHC::Game::Player::Enums::StorageMarketFailStateEnum;
         using OpenSHC::Game::Resources::ResourceType;
 
         void __cdecl LaunchSinglePlayerGameUnk(int param_1);
 
         void __cdecl PlaceUnit();
 
-        void __cdecl LaunchSkirmishGame(int whichCastle);
+        void __cdecl LaunchSkirmishGame(int* whichCastle);
 
-        void __cdecl SetStorageMarketFailState(int state, ResourceType resource);
+        void __cdecl SetStorageMarketFailState(StorageMarketFailStateEnum state, ResourceType resource);
 
     } // namespace Actions
 } // namespace UI

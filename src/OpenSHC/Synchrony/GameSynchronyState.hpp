@@ -290,7 +290,7 @@ namespace Synchrony {
         undefined4 timeSkirmishGameStart; // 0x001092A4 length: 4
         int DAT_MapU4Int2_2; // 0x001092A8 length: 4
         undefined4 DAT_HashCountdown; // 0x001092AC length: 4
-        undefined4 connectionInfoExpanded; // 0x001092B0 length: 4
+        BOOLEnum connectionInfoExpanded; // 0x001092B0 length: 4
         undefined4 skirmishStrongWalls; // 0x001092B4 length: 4
         undefined4 skirmishAlliances; // 0x001092B8 length: 4
         undefined4 skirmishNoCowThrowing; // 0x001092BC length: 4
@@ -331,8 +331,8 @@ namespace Synchrony {
         int mapTimeInTicksSinglePlayer; // 0x00109E9C length: 4
         undefined4 localPlayerMapTime; // 0x00109EA0 length: 4
         undefined4 playerMapTimeSpread; // 0x00109EA4 length: 4
-        undefined4 ticksAheadOfSlowestPlayer; // 0x00109EA8 length: 4
-        undefined4 ticksBehindFastestPlayer; // 0x00109EAC length: 4
+        int ticksAheadOfSlowestPlayer; // 0x00109EA8 length: 4
+        int ticksBehindFastestPlayer; // 0x00109EAC length: 4
         undefined4 field_0x109eb0; // 0x00109EB0 length: 4
         undefined4 field_0x109eb4; // 0x00109EB4 length: 4
         undefined4 field_0x109eb8; // 0x00109EB8 length: 4
