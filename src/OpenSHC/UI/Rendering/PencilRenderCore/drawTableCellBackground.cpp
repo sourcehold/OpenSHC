@@ -17,7 +17,7 @@ namespace UI {
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // Pictures in GID_INTERFACE_ICONS_3, 20 pixels wide: a highlighted cell's ends and middles (the right end
-        // uses the middle's mask), or a run of stripe 69 or 71 by the row; each picture is followed by its mask.
+        // uses the middle's mask), or a run of stripe 69 or 71 by the row, each followed by its mask.
         int const TABLE_CELL_LEFT_PICTURE = 73;
         int const TABLE_CELL_MIDDLE_PICTURE = 74;
         int const TABLE_CELL_RIGHT_PICTURE = 75;
