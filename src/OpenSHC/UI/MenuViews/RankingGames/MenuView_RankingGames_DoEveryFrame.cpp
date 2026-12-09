@@ -508,12 +508,12 @@ namespace UI {
                     } else if (DAT_00ed27a0::instance == 0x17) {
                         textIndex = 4;
                     }
+                    int const textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, textIndex),
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xff,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                        0x11, TRUE, 0);
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xff, textY, OpenSHC::Text::TTA_LEFT,
+                        0xccfaff, 0x11, TRUE, 0);
                 }
             }
             if (DAT_00ed27a0::instance == 0) {
