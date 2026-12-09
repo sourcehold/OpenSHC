@@ -301,7 +301,8 @@ namespace UI {
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                     Commands::GCT_SET_TERRAIN);
                 return;
-            // param 4 is the river's kind: 0 river, 16 foam, 32 ripple; a ripple takes the brush size 1
+            // param 4 is the river's kind: 0 river, 16 foam, 32 ripple; a ripple takes the brush size 1 (a ripple
+            // is handed to HandleWallTerrainMouseDrag above, so its arm here is not reached)
             case Commands::M_MAPPER_RIVER:
             case Commands::M_MAPPER_FOAM:
             case Commands::M_MAPPER_RIPPLE:
