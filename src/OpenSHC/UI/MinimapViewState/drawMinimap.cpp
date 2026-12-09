@@ -49,7 +49,7 @@ namespace UI {
         int rowBase = VC_SCREEN_POINT_TABLE_START;
         int scale = 1;
         int blitWidth = width;
-        int blitHeight = height;
+        int const blitHeight = height;
         ushort* const buffer = this->field_0x44;
         int sourceColumnBase = 0;
         int sourceRowBase = 0;
