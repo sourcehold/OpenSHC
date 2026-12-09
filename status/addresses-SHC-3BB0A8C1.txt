@@ -36273,7 +36273,7 @@ SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DE300 | 79.9% | warchest and extreme else arms: strength-reduced render-data pointer based on [i][3] where the original uses [i][2], and the original hoists the Pos[i][1] load above the -1200 test; register allocation
+SHC_3BB0A8C1_0x004DE300 | 91.4% | warchest and extreme loops: the original hoists the Pos[i][1] load above the -1200 test into both arms (edx); ours loads it in each arm; register allocation
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 

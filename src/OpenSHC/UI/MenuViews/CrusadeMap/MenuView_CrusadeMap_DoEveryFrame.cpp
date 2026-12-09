@@ -152,9 +152,9 @@ namespace UI {
                         DAT_RenderedUnitOwner::instance = 0;
                         DAT_CurrentlyRenderedSpriteID::instance
                             = DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][0];
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                            (OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID::instance,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_MissionDefinedData::instance
+                                                                  .SkirmishTrailMissionRenderData[i][0],
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][1],
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][2]
                                 + DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][0] + left,
@@ -297,9 +297,9 @@ namespace UI {
                         DAT_RenderedUnitOwner::instance = 0;
                         DAT_CurrentlyRenderedSpriteID::instance
                             = DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][0];
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                            (OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID::instance,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_MissionDefinedData::instance
+                                                                  .SkirmishTrailMissionRenderData[i][0],
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][1],
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][0]
                                 + DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][2] + left,
@@ -442,9 +442,9 @@ namespace UI {
                         DAT_RenderedUnitOwner::instance = 0;
                         DAT_CurrentlyRenderedSpriteID::instance
                             = DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][0];
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                            (OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID::instance,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_MissionDefinedData::instance
+                                                                  .SkirmishTrailMissionRenderData[i][0],
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][1],
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][0] + left
                                 + DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][2],
