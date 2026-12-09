@@ -16871,7 +16871,7 @@ SHC_3BB0A8C1_0x0044B7D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044B800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044B840 | 95.6% | Reimplemented, identical code on its PR until main's header sync 603369286 (the loop-end compare is the next global's symbol in the original); since then the enemies' second counter sum is built in edx where the original has ecx, a tie that moves with the declaration count (source unchanged)
+SHC_3BB0A8C1_0x0044B840 | 100.0% | Reimplemented, 95.6 since main's header sync 603369286 (identical code at 100.0 on its PR before; the loop-end compare is the next global's symbol in the original): the enemies' second counter sum is built in edx where the original has ecx, a tie that moves with the declaration count (source unchanged)
 
 SHC_3BB0A8C1_0x0044B890 | 0.0% | Pending
 
@@ -19995,7 +19995,7 @@ SHC_3BB0A8C1_0x00466E20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00466F60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00467040 | 93.9% | Reimplemented, register choice only: the two player-index imuls swap ecx and edx and one load and one store take edx where the original has eax, which also moves two jne displacements by a byte (#414)
+SHC_3BB0A8C1_0x00467040 | 100.0% | Reimplemented, 93.9 with main's current headers (100.0 on reimpl/UnitsState-100, same code apart from enum names): the two player-index imuls swap ecx and edx and one load and one store take edx where the original has eax, which also moves two jne displacements by a byte (#414)
 
 SHC_3BB0A8C1_0x004672F0 | 100.0% | Reimplemented
 
@@ -62529,7 +62529,7 @@ SHC_3BB0A8C1_0x00551980 | 100.0% | 94.1 with OPENSHC_FUNCTION_VISIBILITY_UNITS o
 
 SHC_3BB0A8C1_0x005521D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00552F80 | 99.7% | Reimplemented, register choice only: the owner pushed for getBuildingThatCanStoreThisResource is loaded into eax, ecx in the original (#414)
+SHC_3BB0A8C1_0x00552F80 | 100.0% | Reimplemented, 99.7 with main's current headers (100.0 on reimpl/UnitsState-100, source unchanged): the owner pushed for getBuildingThatCanStoreThisResource is loaded into eax, ecx in the original (#414)
 
 SHC_3BB0A8C1_0x00553AE0 | 100.0% | 94.6 with OPENSHC_FUNCTION_VISIBILITY_UNITS off
 
@@ -67547,7 +67547,7 @@ SHC_3BB0A8C1_0x0057B9BE | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0057B9C0 | 100.0% | Reimplemented, only names differ: the original's FLAG_JokeAIMessageArray element addresses carry no symbol
 
-SHC_3BB0A8C1_0x0057BE10 | 0.0% | Pending
+SHC_3BB0A8C1_0x0057BE10 | 100.0% | Reimplemented, 99.9 normalized: one add esp, 4 after the final _exit call, which the original treats as noreturn
 
 SHC_3BB0A8C1_0x0057C815 | 0.0% | Pending
 
