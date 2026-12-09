@@ -23,6 +23,7 @@
 #include "OpenSHC/Game/Player/PlayerData.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -60,6 +61,17 @@ namespace UI {
     namespace MenuItems {
 
         using Map::Buildings::BuildingTypeShort;
+        using Map::LogicHelpers::L_BUILDING;
+        using Map::LogicHelpers::L_CRENEL;
+        using Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
+        using Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
+        using Map::LogicHelpers::L_MOAT;
+        using Map::LogicHelpers::L_RIVER;
+        using Map::LogicHelpers::L_ROCKY;
+        using Map::LogicHelpers::L_SEA;
+        using Map::LogicHelpers::L_STOCKPILEUnk;
+        using Map::LogicHelpers::L_TREE;
+        using Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
         using Map::Units::UnitTypeShort;
         using WindowsHelper::Enums::BOOLEnum;
 
@@ -322,7 +334,7 @@ namespace UI {
                 if (DAT_TileMapState::instance.activeTacticalPower == 6
                     && (DAT_TileMapState::instance
                             .LogicLayer[DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile]
-                        & 0x100U)) {
+                        & L_WALL_OR_GATEHOUSE)) {
                     outOfRange = true;
                 } else {
                     switch (DAT_TileMapState::instance.activeTacticalPower) {
@@ -435,7 +447,7 @@ namespace UI {
                     && !outOfRange
                     && ((!(DAT_TileMapState::instance
                                  .LogicLayer[DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile]
-                             & 0x40501481U)
+                             & (L_MOAT | L_CRENEL_VARIATIONUnk | L_RIVER | L_TREE | L_BUILDING | L_ROCKY | L_SEA))
                             && DAT_TileMapState::instance.PathConnectionLayer[DAT_ViewportRenderState::instance
                                        .viewportState.mouseAtomRefFloorTile]
                                 != 0)
@@ -1162,12 +1174,12 @@ namespace UI {
                                 if (DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile
                                     && (DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance
                                                 .viewportState.mouseAtomRefFloorTile]
-                                        & 0x10000300U)
+                                        & (L_KEEP_NON_MANOR_HOUSE | L_CRENEL | L_WALL_OR_GATEHOUSE))
                                     && (!MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsEngineersOnly,
                                             DAT_UnitsState::ptr)()
                                         && (!(DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance
                                                       .viewportState.mouseAtomRefFloorTile]
-                                            & 2)))) {
+                                            & L_STOCKPILEUnk)))) {
                                     targetArea = DAT_TileMapState::instance
                                                      .PathConnectionLayer[DAT_ViewportRenderState::instance
                                                              .viewportState.mouseAtomRefFloorTile];
@@ -1404,7 +1416,7 @@ namespace UI {
                                 int const blocked
                                     = DAT_TileMapState::instance
                                           .LogicLayer[DAT_ViewportRenderState::instance.viewportState.cursorTile]
-                                    & 0x10000100;
+                                    & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE);
                                 targetArea
                                     = DAT_TileMapState::instance.PathConnectionLayer[DAT_ViewportRenderState::instance
                                             .viewportState.cursorTile];
@@ -1415,7 +1427,7 @@ namespace UI {
                                 if (0 < id) {
                                     attackRange = DAT_UnitsState::instance.units[id].tile;
                                     dword toArea = DAT_TileMapState::instance.PathConnectionLayer[attackRange];
-                                    if ((DAT_TileMapState::instance.LogicLayer[attackRange] & 0x40000000U)) {
+                                    if ((DAT_TileMapState::instance.LogicLayer[attackRange] & L_MOAT)) {
                                         toArea = MACRO_CALL_MEMBER(
                                             Map::Navigation::PathFindingState_Func::canNavigateFunctionReturnsArea,
                                             DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[id].owner,
@@ -1514,7 +1526,7 @@ namespace UI {
                                 }
                             } else if (canMove
                                 && (DAT_TileMapState::instance.LogicLayer[DAT_UnitsState::instance.units[id].tile]
-                                    & 0x10000100U)
+                                    & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE))
                                 && MACRO_CALL_MEMBER(
                                     Map::Navigation::PathFindingState_Func::someBinaryAlgFunctionPathFinding,
                                     DAT_PathFindingState::ptr)(id)
@@ -1655,13 +1667,13 @@ namespace UI {
                         if (DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile
                             && (DAT_TileMapState::instance
                                     .LogicLayer[DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile]
-                                & 0x10000300U)
+                                & (L_KEEP_NON_MANOR_HOUSE | L_CRENEL | L_WALL_OR_GATEHOUSE))
                             && (check = MACRO_CALL_MEMBER(
                                     Map::Units::UnitsState_Func::selectionContainsEngineersOnly, DAT_UnitsState::ptr)(),
                                 !check
                                     && (!(DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance
                                                   .viewportState.mouseAtomRefFloorTile]
-                                        & 2)))) {
+                                        & L_STOCKPILEUnk)))) {
                             // the original has this block once; the unit attack checks above jump here for a wall
                         wallAttackRange:
                             unitType = DAT_UnitsState::instance.units[combatUnitID].unitType;
