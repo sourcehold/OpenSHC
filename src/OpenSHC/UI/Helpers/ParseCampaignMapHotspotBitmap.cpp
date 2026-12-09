@@ -18,10 +18,10 @@ namespace UI {
         FILE* const file = MACRO_CALL(OS_Func::_fopen)(s_gfx8_campaign_map_england_hotspo_005aaf4c, s_rb_005a4e18);
         BOOLEnum topDown = FALSE;
         INT_00ed3110::instance = 1;
-        for (int line = 0; line < 600; ++line) {
+        for (int line = 0; line < countof(DAT_ARRAY_00ec0840::instance); ++line) {
             DAT_ARRAY_00ec0840::instance[line].count = 0;
         }
-        for (int marker = 1; marker < 21; ++marker) {
+        for (int marker = 1; marker < countof(DAT_ARRAY_00ed26d0::instance); ++marker) {
             DAT_ARRAY_00ed26d0::instance[marker].x = 64;
             DAT_ARRAY_00ed26d0::instance[marker].y = 64;
         }
@@ -70,7 +70,7 @@ namespace UI {
             }
             // Colors 21 to 40 are hotspot runs (type 40 - color), colors 1 to 20 mark a point.
             byte const* pixels = (byte const*)DAT_TextureRenderCoreObject::instance.gmAndGfxImageDataBuffer;
-            for (int row = 0; row < 600; ++row) {
+            for (int row = 0; row < countof(DAT_ARRAY_00ec0840::instance); ++row) {
                 int count = 0;
                 // The bounds are tested after each pass: with them in the for header the count test moves first.
                 for (int x = 0;;) {
