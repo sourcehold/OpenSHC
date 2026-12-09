@@ -24,9 +24,16 @@ namespace Map {
                 US_LOOK_AROUNDUnk = 7, // 0x00000007
                 US_STAND_UPUnk = 8, // 0x00000008
                 US_STATE_9Unk = 9, // 0x00000009
+                US_UNKNOWN_10 = 10, // 0x0000000A
                 US_SIT_DOWNUnk = 11, // 0x0000000B
                 US_STATE_12Unk = 12, // 0x0000000C
+                US_UNKNOWN_13 = 13, // 0x0000000D
+                US_UNKNOWN_14 = 14, // 0x0000000E
+                US_UNKNOWN_15 = 15, // 0x0000000F
+                US_UNKNOWN_16 = 16, // 0x00000010
                 US_MOVE_TO_DESTINATION = 101, // 0x00000065
+                US_CLIMBING_LADDER = 104, // 0x00000068
+                US_RALLYING = 105, // 0x00000069
                 US_MELEE_ATTACK = 106, // 0x0000006A
                 US_MELEE_ATTACK_WALL = 107, // 0x0000006B
                 US_UNKNOWN_108 = 108, // 0x0000006C
@@ -42,6 +49,8 @@ namespace Map {
                 US_UNKNOWN_120 = 120, // 0x00000078
                 US_UNKNOWN_121 = 121, // 0x00000079
                 US_APPEAR = 122, // 0x0000007A
+                US_UNKNOWN_123 = 123, // 0x0000007B
+                US_DIG_MOAT = 124, // 0x0000007C
                 US_DIG = 125, // 0x0000007D
                 US_ASSASSIN_THROWING_HOOK = 126, // 0x0000007E
                 US_ASSASSIN_CLIMBING_UP = 127, // 0x0000007F
@@ -51,6 +60,9 @@ namespace Map {
                 US_UNKNOWN_203 = 203, // 0x000000CB
                 US_UNKNOWN_204 = 204, // 0x000000CC
                 US_UNKNOWN_205 = 205, // 0x000000CD
+                US_UNKNOWN_206 = 206, // 0x000000CE
+                US_UNKNOWN_207 = 207, // 0x000000CF
+                US_UNKNOWN_208 = 208, // 0x000000D0
                 US_UNKNOWN_209 = 209, // 0x000000D1
                 UnitStateInt__US_APPLEFARMER_PLUCK_APPLES = 2, // 0x00000002
                 UnitStateInt__US_Appear = 122, // 0x0000007A
