@@ -25251,7 +25251,7 @@ SHC_3BB0A8C1_0x004A5230 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A52D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A5320 | 78.2% | inline return epilogues in the toArea scans of both passes (original: all returns jump to shared tails)
+SHC_3BB0A8C1_0x004A5320 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A5420 | 0.0% | Pending
 

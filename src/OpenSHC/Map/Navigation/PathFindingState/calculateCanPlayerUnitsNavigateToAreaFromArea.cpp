@@ -82,8 +82,8 @@ namespace Map {
                         return toArea;
                     }
                     _reachedAreas[_reachedCount] = _other;
-                    _reachedCount++;
                     _candidates[_candidate].visited = 1;
+                    _reachedCount++;
                     if (_second > 0) {
                         _reachedAreas[_reachedCount] = _second;
                         _reachedCount++;
@@ -194,8 +194,8 @@ namespace Map {
                         return toArea;
                     }
                     _reachedAreas[_reachedCount] = _other;
-                    _reachedCount++;
                     _candidates[_candidate].visited = 1;
+                    _reachedCount++;
                     if (_second > 0) {
                         _reachedAreas[_reachedCount] = _second;
                         _reachedCount++;
