@@ -35,12 +35,12 @@ namespace Synchrony {
             DAT_GameSynchronyState::instance.relativeTickTime = 0;
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::computeLatencyAdjustmentFromMatchTimes, this)(
                 currentPlayerSlotID);
-            if ((int)this->ticksBehindFastestPlayer < 0) {
-                DAT_GameSynchronyState::instance.relativeTickTime = (int)this->ticksBehindFastestPlayer;
+            if (this->ticksBehindFastestPlayer < 0) {
+                DAT_GameSynchronyState::instance.relativeTickTime = this->ticksBehindFastestPlayer;
             } else {
-                if (0 < (int)this->ticksAheadOfSlowestPlayer) {
-                    DAT_GameSynchronyState::instance.relativeTickTime = (int)this->ticksAheadOfSlowestPlayer;
-                    if ((int)this->ticksAheadOfSlowestPlayer > (int)this->commandDelay + 75) {
+                if (0 < this->ticksAheadOfSlowestPlayer) {
+                    DAT_GameSynchronyState::instance.relativeTickTime = this->ticksAheadOfSlowestPlayer;
+                    if (this->ticksAheadOfSlowestPlayer > this->commandDelay + 75) {
                         if ((int)this->unknownIncrementBy40_01 < 1) {
                             this->unknownIncrementBy40_01 = 1;
                         }
@@ -48,8 +48,8 @@ namespace Synchrony {
                         if ((int)this->unknownIncrementBy40_01 > this->skirmishGameSpeedLevel) {
                             gameSpeed = this->skirmishGameSpeedLevel;
                         }
-                    } else if (5 < (int)this->ticksAheadOfSlowestPlayer) {
-                        gameSpeed = ((5 - (int)this->ticksAheadOfSlowestPlayer) * 2) / 3 + this->skirmishGameSpeedLevel;
+                    } else if (5 < this->ticksAheadOfSlowestPlayer) {
+                        gameSpeed = ((5 - this->ticksAheadOfSlowestPlayer) * 2) / 3 + this->skirmishGameSpeedLevel;
                         if (gameSpeed < 15) {
                             gameSpeed = 15;
                         }
