@@ -1,6 +1,5 @@
 #include "../GameSynchronyState.func.hpp"
 
-#include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
