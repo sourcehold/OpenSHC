@@ -16275,7 +16275,7 @@ SHC_3BB0A8C1_0x004476AC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004476AD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004476B0 | 89.0% | the needed branch has one renderText2 call per arm in the original; that form (comment in the source) is kind .977 but 84.6% because needed outranks employees for eax
+SHC_3BB0A8C1_0x004476B0 | 84.6% | needed gets a higher colouring key than employees (18 vs 16) and takes eax, so employees/needed swap eax/edx; with equal registers in both needed arms the ButtonX/ButtonY loads are head-merged (delta 4)
 
 SHC_3BB0A8C1_0x004479F8 | 0.0% | Pending
 
