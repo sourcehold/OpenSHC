@@ -16961,7 +16961,7 @@ SHC_3BB0A8C1_0x0044F6F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0044F850 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044FBF0 | 100.0% | Reimplemented as naked inline assembly; only works if global data is instantiated somewhere
+SHC_3BB0A8C1_0x0044FBF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00451E00 | 100.0% | Reimplemented
 
