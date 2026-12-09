@@ -215,7 +215,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::IO::FilePackager_Func::readMapOrSavFile, FilePackagerObj::ptr)(
                     DAT_MapDefinedData::instance.MapSectionAddressArray);
                 INT_00b95b64::instance = 1;
-                DAT_GameCore::instance.isBinkVideoPlaying = 0;
+                DAT_GameCore::instance.isBinkVideoPlaying = FALSE;
                 DAT_BuildingsState::instance.DAT_IsBuildingOrPeasantBinkPlaying = FALSE;
                 MACRO_CALL_MEMBER(
                     OpenSHC::Rendering::Bink::BinkControlClass_Func::stopAllBinkPlayback, DAT_BinkControlState::ptr)();
