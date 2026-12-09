@@ -79,8 +79,8 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004348D0
         void InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk(int unused, ...)
         {
-            int targetArea;
-            int selectionArea;
+            dword targetArea;
+            dword selectionArea;
             UnitTypeShort unitType;
             BuildingTypeShort buildingType;
             BOOLEnum check;
@@ -643,7 +643,7 @@ namespace UI {
                             if (MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                       calculateCanPlayerUnitsNavigateToAreaFromArea,
                                     DAT_PathFindingState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                                    (dword)targetArea, (dword)selectionArea, 1)) {
+                                    targetArea, selectionArea, 1)) {
                                 DAT_TileMapState::instance.pendingUnitCommand = 3;
                                 DAT_TileMapState::instance.cursorOverlayImageBase = -3;
                                 DAT_UnitsState::instance.units[targetUnitID].field_0x6c = 2;
@@ -666,8 +666,8 @@ namespace UI {
                                     Map::Units::UnitsState_Func::canAUnitClimb, DAT_UnitsState::ptr)();
                                 dy = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                            calculateCanPlayerUnitsNavigateToAreaFromArea,
-                                    DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[id].owner,
-                                    (dword)targetArea, (dword)selectionArea, dy);
+                                    DAT_PathFindingState::ptr)(
+                                    DAT_UnitsState::instance.units[id].owner, targetArea, selectionArea, dy);
                                 if (!dy
                                     && (!MACRO_CALL_MEMBER(
                                             Map::Units::UnitsState_Func::selectionContainsOnlyArabAssassins,
@@ -737,7 +737,7 @@ namespace UI {
                                 id = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                            calculateCanPlayerUnitsNavigateToAreaFromArea,
                                     DAT_PathFindingState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                                    (dword)targetArea,
+                                    targetArea,
                                     DAT_TileMapState::instance
                                         .PathConnectionLayer[DAT_UnitsState::instance.units[id].tile],
                                     1);
@@ -1083,8 +1083,8 @@ namespace UI {
                                         id = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                                    calculateCanPlayerUnitsNavigateToAreaFromArea,
                                             DAT_PathFindingState::ptr)(
-                                            DAT_GameSynchronyState::instance.currentPlayerSlotID, (dword)targetArea,
-                                            (dword)selectionArea, 1);
+                                            DAT_GameSynchronyState::instance.currentPlayerSlotID, targetArea,
+                                            selectionArea, 1);
                                         if (!id)
                                             break;
                                         DAT_TileMapState::instance.pendingUnitCommand = 3;
@@ -1114,8 +1114,8 @@ namespace UI {
                                             Map::Units::UnitsState_Func::canAUnitClimb, DAT_UnitsState::ptr)();
                                         dy = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                                    calculateCanPlayerUnitsNavigateToAreaFromArea,
-                                            DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[id].owner,
-                                            (dword)targetArea, (dword)selectionArea, dy);
+                                            DAT_PathFindingState::ptr)(
+                                            DAT_UnitsState::instance.units[id].owner, targetArea, selectionArea, dy);
                                         if (!dy
                                             && (!MACRO_CALL_MEMBER(
                                                     Map::Units::UnitsState_Func::selectionContainsOnlyArabAssassins,
@@ -1218,7 +1218,7 @@ namespace UI {
                                                                         DAT_PathFindingState::ptr)(
                                                                         DAT_GameSynchronyState::instance
                                                                             .currentPlayerSlotID,
-                                                                        (dword)targetArea, (dword)selectionArea, 0)
+                                                                        targetArea, selectionArea, 0)
                                                                     == 0))))))
                                                     && (id = MACRO_CALL_MEMBER(
                                                             Map::Units::UnitsState_Func::selectionContainsShieldmenOnly,
@@ -1337,8 +1337,8 @@ namespace UI {
                                                     Map::Navigation::PathFindingState_Func::
                                                         calculateCanPlayerUnitsNavigateToAreaFromArea,
                                                     DAT_PathFindingState::ptr)(
-                                                    DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                                                    (dword)targetArea, (dword)selectionArea, 1);
+                                                    DAT_GameSynchronyState::instance.currentPlayerSlotID, targetArea,
+                                                    selectionArea, 1);
                                                 if (!id
                                                     && (DAT_TileMapState::instance
                                                                .WallOwnerLayer[DAT_ViewportRenderState::instance
@@ -1438,7 +1438,7 @@ namespace UI {
                                         toArea = MACRO_CALL_MEMBER(
                                             Map::Navigation::PathFindingState_Func::canNavigateFunctionReturnsArea,
                                             DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[id].owner,
-                                            (dword)targetArea, DAT_UnitsState::instance.units[id].x,
+                                            targetArea, DAT_UnitsState::instance.units[id].x,
                                             DAT_UnitsState::instance.units[id].y);
                                     }
                                     attackRange = MACRO_CALL_MEMBER(
@@ -1446,8 +1446,8 @@ namespace UI {
                                     if (MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                               calculateCanPlayerUnitsNavigateToAreaFromArea,
                                             DAT_PathFindingState::ptr)(
-                                            DAT_GameSynchronyState::instance.currentPlayerSlotID, (dword)targetArea,
-                                            toArea, attackRange)) {
+                                            DAT_GameSynchronyState::instance.currentPlayerSlotID, targetArea, toArea,
+                                            attackRange)) {
                                         canReach = TRUE;
                                     }
                                 }
