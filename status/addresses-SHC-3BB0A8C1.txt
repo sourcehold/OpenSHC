@@ -15485,7 +15485,7 @@ SHC_3BB0A8C1_0x004451BD | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004451BE | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004451C0 | 31.9% | Draft: the mangonel/ballista and the five assembly point branches are merged where the original keeps one copy each, and the flag branch sits at the end of the original; register allocation
+SHC_3BB0A8C1_0x004451C0 | 61.7% | Draft: tail merges of the siege-engine and assembly point arms, the moat branch placed last in the original, the building switch ranges; register allocation
 
 SHC_3BB0A8C1_0x0044544B | 0.0% | Pending
 
