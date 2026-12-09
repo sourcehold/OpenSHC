@@ -330,6 +330,7 @@ namespace UI {
                     - DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
                 cursorState = 2;
                 DAT_TileMapState::instance.cursorOverlayImageBase = 32;
+                // bool, not BOOLEnum: the original keeps both in bytes
                 bool outOfRange = false;
                 bool rangeChecked = false;
                 if (DAT_TileMapState::instance.activeTacticalPower == 6
@@ -679,6 +680,8 @@ namespace UI {
                                             DAT_UnitsState::instance.units[id].tile)))) {
                                     attackRange = MACRO_CALL_MEMBER(
                                         Map::Units::UnitsState_Func::selectionHasNoRangedUnits, DAT_UnitsState::ptr)();
+                                    // -1 when no selected unit has a ranged attack, else 2916, as a mask (here and
+                                    // six times below): as a conditional it loses the match
                                     attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
                                 }
                                 break;
@@ -797,6 +800,8 @@ namespace UI {
                                     goto buildingUnderMouse;
                                 }
                             }
+                            // a do loop, at most two rounds: the goto above enters it at its building test, and the
+                            // original tests the cursor state at its end
                             do {
                                 if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getSelectedEngineerCarryingResource,
                                         DAT_UnitsState::ptr)()) {
@@ -1128,8 +1133,6 @@ namespace UI {
                                             attackRange = MACRO_CALL_MEMBER(
                                                 Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
                                                 DAT_UnitsState::ptr)();
-                                            // -1 when no selected unit has a ranged attack, else 2916, as a mask: as a
-                                            // conditional it loses the match
                                             attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
                                         }
                                         break;
@@ -1418,7 +1421,9 @@ namespace UI {
                         } else {
                             BOOLEnum secondPass = FALSE;
                             // at most two passes: the second moves the cursor to the campground, when a lord is
-                            // selected, nothing can reach the cursor tile and that tile is a manor house
+                            // selected, nothing can reach the cursor tile and that tile is a manor house. A while
+                            // loop: secondPass is set before the pass's last exit test (and read after the loop), which
+                            // a for loop's increment would not do
                             while (true) {
                                 int const blocked
                                     = DAT_TileMapState::instance
@@ -1778,6 +1783,7 @@ namespace UI {
                         if (!targetUnitID) {
                             check = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getBuildingHasHealthProperty,
                                 DAT_BuildingsState::ptr)(id, DAT_UnitsState::instance.units[combatUnitID].tile);
+                            // fixme: the original asks getBuildingHasHealthProperty a second time
                             if (!check
                                 && (!MACRO_CALL_MEMBER(
                                         Map::Buildings::BuildingsState_Func::getBuildingHasHealthProperty,
@@ -1903,6 +1909,7 @@ namespace UI {
                                 MACRO_CALL_MEMBER(
                                     Map::Units::UnitsState_Func::queueEscapeCommand, DAT_UnitsState::ptr)();
                             }
+                            // as if / else it reads lower in quick_diff
                             DAT_TileMapState::instance.shiftRelated0or3 = DAT_ModifierKeyState::instance.shift ? 3 : 0;
                             DAT_UnitsState::instance.pendingUnitControlMode = 1;
                             DAT_UnitsState::instance.unitControlsRelated = 1;
