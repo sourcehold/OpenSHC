@@ -104,7 +104,6 @@ using WindowsHelper::Enums::BOOLEnum;
 LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT message, WPARAM wParam, LPARAM lParam)
 {
     short _activation;
-    uint _cookie;
     BOOLEnum _restore;
     BOOL _paintInGameMenuCheck;
     int _newIndex;
@@ -129,7 +128,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     int _textIndex;
     HBINK* _hBinkPtr;
     int iVar4;
-    HWND__* _hwnd;
     PAINTSTRUCT _paintstruct;
     int _currentSelectionID;
     int _armoryCtrl;
@@ -146,8 +144,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
     MouseClickInteraction _clickType;
     XYPairShort _tile;
     _currentPlayerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-    _cookie = MSVC_SecurityCookie::instance ^ (uint)&_hwnd;
-    _hwnd = windowHandle;
     switch (message) {
     case WM_CREATE:
     case WM_MOVE:
@@ -1864,9 +1860,6 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             wParam = VK_SPACE;
         }
         break;
-    case WM_SYSKEYUP:
-        LVar1 = DefWindowProcA(_hwnd, message, wParam, lParam);
-        return LVar1;
     case WM_CHAR:
         /*
          **** Note that keydown events are translated in char events if not swalloed   ****      WM_CHAR
@@ -1943,7 +1936,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             (int)(short)(wParam >> 0x10));
     }
 switchD_004b4d0c_doDefWindowProcA:
-    LVar1 = DefWindowProcA(_hwnd, message, wParam, lParam);
+    LVar1 = DefWindowProcA(windowHandle, message, wParam, lParam);
     ;
     return LVar1;
 }

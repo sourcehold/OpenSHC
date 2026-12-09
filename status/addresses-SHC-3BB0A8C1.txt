@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 89.2% | register allocation: lParam in esi and wParam in edi where the original uses ecx and esi; the hotkey search reads its first unit with mov where the original uses lea + mov; ESC and cross-switch F-key and Ctrl+Alt+digit paths still share code through goto
+SHC_3BB0A8C1_0x004B2AE0 | 89.7% | WM_KEYUP..WM_SYSKEYUP is a compare chain where the original has a 5-entry jump table with WM_SYSKEYUP on the DefWindowProcA tail; the Z zoom toggle no longer shares the WM_PAINT tail (constant 2 held in esi); the hotkey search reads its first unit with mov where the original uses lea + mov; ESC and cross-switch F-key and Ctrl+Alt+digit paths still share code through goto
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 
