@@ -36,24 +36,10 @@ namespace Map {
                 DAT_PathFindingState::instance.field_0x94 = 0;
                 if (tileUnk != start) {
                     do {
-                        // Structurally closer (kind 0.951 -> 0.961, delta 6 -> 4) but only 37.9% instead of 51.9%:
-                        // read the logic word into its own local and mask it twice,
-                        //
-                        //   uint logic = DAT_TileMapState::instance.LogicLayer[tileUnk];
-                        //   uint isClimbable = logic & 0x40000000;
-                        //   uint isWalkableArea = logic & 0x100;
-                        //   int best = 8;
-                        //
-                        // (two separate LogicLayer[tileUnk] reads give the same code). The original's PathLinkage
-                        // test (`mov dl, [PathLinkage]; test [BitFlag], dl`) and the dir-loop shape come back, but
-                        // `this` then takes ebp from the prologue on instead of being spilled, isClimbable takes edi,
-                        // and the original's constant registers (0x100 in edi through the dir loop, reloaded at its
-                        // back edge, and 1 in edi at the latch) are still immediates: the three `mov edi, imm` and the
-                        // entry jmp over the back-edge reload are the delta left.
-                        uint isWalkableArea = DAT_TileMapState::instance.LogicLayer[tileUnk];
-                        uint isClimbable = isWalkableArea & 0x40000000;
+                        uint logic = DAT_TileMapState::instance.LogicLayer[tileUnk];
+                        uint isClimbable = logic & 0x40000000;
+                        uint isWalkableArea = logic & 0x100;
                         int best = 8;
-                        isWalkableArea = isWalkableArea & 0x100;
                         for (int dir = 0; dir < 8; dir++) {
                             if (param_5 == 1) {
                                 if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir]
