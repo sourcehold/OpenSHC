@@ -172,6 +172,8 @@ namespace Rendering {
         int _vpWidthPlus1;
         int _tile;
         int tileIndex;
+        int offsetX;
+        int offsetY;
         int _yOffset_01;
         int unitVanish;
         int unitField64;
@@ -280,28 +282,27 @@ namespace Rendering {
 
         iVar2 = layerTileIndex - 2 + _yOffset_01 * 401;
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::resetBatchedRender, this)();
+        _tile = this->screenPointToTileNumber[_yOffset_01 * 401 + layerTileIndex];
+        tileIndex = this->tileTranslationMatrix_YComponent[_tile];
+        _tile = _tile - this->translationMatrix[tileIndex].addXgetTile;
+        offsetX = this->viewportState.someXOffset;
+        offsetY = this->viewportState.someYOffset;
         if (DAT_TileMapState::instance.mapOrientation == 6) {
-            iVar26 = -this->viewportState.someYOffset;
-            iVar23 = this->viewportState.someXOffset;
+            iVar23 = offsetX;
+            iVar26 = -offsetY;
         } else if (DAT_TileMapState::instance.mapOrientation == 4) {
-            iVar23 = -this->viewportState.someYOffset;
-            iVar26 = -this->viewportState.someXOffset;
+            iVar23 = -offsetY;
+            iVar26 = -offsetX;
         } else {
-            iVar23 = this->viewportState.someYOffset;
-            iVar26 = this->viewportState.someXOffset;
+            iVar23 = offsetY;
+            iVar26 = offsetX;
             if (DAT_TileMapState::instance.mapOrientation == 2) {
-                iVar23 = -this->viewportState.someXOffset;
-                iVar26 = this->viewportState.someYOffset;
+                iVar23 = -offsetX;
+                iVar26 = offsetY;
             }
         }
-        this->viewportState.tileCenterX = iVar23
-            + (this->screenPointToTileNumber[_yOffset_01 * 401 + layerTileIndex]
-                - this
-                    ->translationMatrix[this->tileTranslationMatrix_YComponent[this
-                            ->screenPointToTileNumber[_yOffset_01 * 401 + layerTileIndex]]]
-                    .addXgetTile);
-        this->viewportState.tileCenterY = iVar26
-            + this->tileTranslationMatrix_YComponent[this->screenPointToTileNumber[_yOffset_01 * 401 + layerTileIndex]];
+        this->viewportState.tileCenterX = iVar23 + _tile;
+        this->viewportState.tileCenterY = iVar26 + tileIndex;
         DAT_TextureRenderCoreObject::instance.isZoom2 = this->viewportState.isZoomedOutUnk;
         if (this->viewportState.isZoomedOutUnk == 0) {
             layerTileIndex = DAT_WindowAndDirectDraw::instance.resolutionY + 24;
@@ -2725,15 +2726,17 @@ namespace Rendering {
                     OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
                     "(", iVar31 + 60, iVar28 + 7, OpenSHC::Text::TTA_LEFT, 0xb8eefb, 0, 18, FALSE, 0);
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
-                    _numberToDisplay
-                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .startResources[4]
-                        - DAT_TileMapState::instance.wallPlacementCost;
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
+                        DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                .startResources[4]
+                            - DAT_TileMapState::instance.wallPlacementCost,
+                        iVar31 + 60, iVar28 + 7, OpenSHC::Text::TTA_LEFT, 0xb8eefb, 0, 18, TRUE, 0);
                 } else {
-                    _numberToDisplay
-                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .currentResources[4]
-                        - DAT_TileMapState::instance.wallPlacementCost;
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
+                        DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                .currentResources[4]
+                            - DAT_TileMapState::instance.wallPlacementCost,
+                        iVar31 + 60, iVar28 + 7, OpenSHC::Text::TTA_LEFT, 0xb8eefb, 0, 18, TRUE, 0);
                 }
             } else {
                 if (DAT_MouseState::instance.field_0x1dc != 1001)
@@ -2750,9 +2753,9 @@ namespace Rendering {
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                           .currentResources[2]
                     - DAT_TileMapState::instance.wallPlacementCost;
+                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
+                    _numberToDisplay, iVar31 + 60, iVar28 + 7, OpenSHC::Text::TTA_LEFT, 0xb8eefb, 0, 18, TRUE, 0);
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                _numberToDisplay, iVar31 + 60, iVar28 + 7, OpenSHC::Text::TTA_LEFT, 0xb8eefb, 0, 18, TRUE, 0);
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
                 ")", iVar31 + 60, iVar28 + 7, OpenSHC::Text::TTA_LEFT, 0xb8eefb, 0, 18, TRUE, 0);
             DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
