@@ -9,6 +9,7 @@
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Game/ScenarioEvents/Enums/IngameEventType.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventConditionIndex.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -374,10 +375,12 @@ namespace UI {
                 || INT_ARRAY_00ed2630::instance[OpenSHC::Game::ScenarioEvents::Enums::SECI_NO_ENEMY_ON_MAP] != 0
                 || INT_00ec02e8::instance) {
                 for (int i = 0; i < DAT_MapPropertiesState::instance.eventsCount; ++i) {
-                    if (DAT_MapPropertiesState::instance.scenarioEvents[i].header.tl_type == 1
+                    if (DAT_MapPropertiesState::instance.scenarioEvents[i].header.tl_type
+                            == OpenSHC::Game::ScenarioEvents::Enums::IET_INVASION
                         && DAT_MapPropertiesState::instance.scenarioEvents[i].data.invasion.repeatMonths == 0) {
                         eventIndex = i;
-                    } else if (DAT_MapPropertiesState::instance.scenarioEvents[i].header.tl_type == 3
+                    } else if (DAT_MapPropertiesState::instance.scenarioEvents[i].header.tl_type
+                            == OpenSHC::Game::ScenarioEvents::Enums::IET_SCENARIO_EVENT
                         && DAT_MapPropertiesState::instance.scenarioEvents[i]
                             .data.scenario.conditions[OpenSHC::Game::ScenarioEvents::Enums::SECI_AUTO_STOP]
                             .enabled
