@@ -36,10 +36,10 @@ namespace UI {
     using OpenSHC::UI::Enums::MDF_VIEWPORT_BOX;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-    // A row of the minimap picture (200 pixels) in bytes, named here for the assembly (it cannot name a qualified one).
+    // a row of the minimap picture (200 pixels) in bytes, named here for the assembly (it cannot name a qualified one)
     using OpenSHC::UI::Enums::MMC_BUFFER_ROW_BYTES;
 
-    // Draws the minimap: the terrain picture, every unit as a dot in its player's colour, and the viewport's box.
+    // draws the minimap: the terrain picture, every unit as a dot in its player's colour, and the viewport's box
     // FUNCTION: STRONGHOLDCRUSADER 0x004B66C0
     void MinimapViewState::drawMinimap(int xPos, int yPos, int width, int height, uint flags, int xOffset, int yOffset,
         int widthFactor, int heightFactor, int intoPreview)
@@ -392,7 +392,7 @@ namespace UI {
                                 }
                             }
                         } else {
-                            // Every other pixel at half the position (a plain loop skipping odd ones loses the match).
+                            // every other pixel at half the position (a plain loop skipping odd ones loses the match)
                             for (offsetX = pixelX & 1; offsetX < widthFactor; offsetX += 2) {
                                 px = pixelX + offsetX;
                                 if (px >= 0 && px < width * widthFactor) {
@@ -516,7 +516,7 @@ namespace UI {
                                 }
                             }
                         } else {
-                            // Every other pixel at half the position (a plain loop skipping odd ones loses the match).
+                            // every other pixel at half the position (a plain loop skipping odd ones loses the match)
                             for (offsetX = pixelX & 1; offsetX < widthFactor; offsetX += 2) {
                                 px = pixelX + offsetX;
                                 if (px >= 0 && px < width * widthFactor) {
