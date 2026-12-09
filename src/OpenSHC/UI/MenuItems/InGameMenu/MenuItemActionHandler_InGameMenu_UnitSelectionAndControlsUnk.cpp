@@ -74,7 +74,6 @@ namespace UI {
             int id;
             int dy;
             int attackRange2;
-            DWORD clickTime;
             Map::Units::UnitInstructionType commandType;
             int attackRange;
             int canReach;
@@ -138,25 +137,27 @@ namespace UI {
                     MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
                     MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
                 } else {
-                    if (((DAT_UnitsState::instance.totalUnitsInSelection <= 0)
-                            || (DAT_MouseState::instance.leftClickStartMoment == -1))
-                        && (MACRO_CALL_MEMBER(
-                                Map::Units::UnitsState_Func::applyDragBoxSelectionByPriority, DAT_UnitsState::ptr)(),
-                            DAT_UnitsState::instance.totalUnitsInSelection == 0)) {
-                        if ((DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.tabType
-                                == UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM)
-                            || (DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.tabType
-                                == UI::Enums::BASMTT_SIEGETENT_SHIELD)) {
-                            DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.buildMenuTab
-                                = DAT_GameCore::instance.tabTypeSiegeSubset;
-                            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                                UI::Enums::MVT_BUILD_MENU, 0);
+                    if (DAT_UnitsState::instance.totalUnitsInSelection <= 0
+                        || DAT_MouseState::instance.leftClickStartMoment == -1) {
+                        MACRO_CALL_MEMBER(
+                            Map::Units::UnitsState_Func::applyDragBoxSelectionByPriority, DAT_UnitsState::ptr)();
+                        if (DAT_UnitsState::instance.totalUnitsInSelection == 0) {
+                            if ((DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.tabType
+                                    == UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM)
+                                || (DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.tabType
+                                    == UI::Enums::BASMTT_SIEGETENT_SHIELD)) {
+                                DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.buildMenuTab
+                                    = DAT_GameCore::instance.tabTypeSiegeSubset;
+                                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
+                                    UI::Enums::MVT_BUILD_MENU, 0);
+                            }
+                            DAT_UnitsState::instance.lastSelectedUnitID = 0;
+                            MACRO_CALL_MEMBER(
+                                Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
+                            MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueEscapeCommand, DAT_UnitsState::ptr)();
+                            MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
+                            DAT_TileMapState::instance.shiftRelated0or3 = 0;
                         }
-                        DAT_UnitsState::instance.lastSelectedUnitID = 0;
-                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
-                        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueEscapeCommand, DAT_UnitsState::ptr)();
-                        MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
-                        DAT_TileMapState::instance.shiftRelated0or3 = 0;
                     }
                     MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
                     if (0 < DAT_UnitsState::instance.totalUnitsInSelection) {
@@ -564,13 +565,11 @@ namespace UI {
                     MACRO_CALL_MEMBER(
                         Map::Units::UnitsState_Func::getFirstSelectedSiegeEngineID, DAT_UnitsState::ptr)();
                     if (((DAT_ViewportRenderState::instance.viewportState.field_0x38)
-                            && (id = MACRO_CALL_MEMBER(
-                                    Map::Units::UnitsState_Func::selectionHasFootSoldiers, DAT_UnitsState::ptr)(),
-                                id != 0))
+                            && (MACRO_CALL_MEMBER(
+                                Map::Units::UnitsState_Func::selectionHasFootSoldiers, DAT_UnitsState::ptr)()))
                         || (DAT_ViewportRenderState::instance.viewportState.field_0x40
-                            && (id = MACRO_CALL_MEMBER(
-                                    Map::Units::UnitsState_Func::selectionHasFootSoldiers, DAT_UnitsState::ptr)(),
-                                id != 0))) {
+                            && (MACRO_CALL_MEMBER(
+                                Map::Units::UnitsState_Func::selectionHasFootSoldiers, DAT_UnitsState::ptr)()))) {
                         moatCommand = 1;
                         cursorState = 1;
                         DAT_TileMapState::instance.DAT_SelectionIconType = 25;
@@ -585,9 +584,8 @@ namespace UI {
                                    .owner]
                             == DAT_GameState::instance.mapAndTime
                                 .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        && (check = MACRO_CALL_MEMBER(
-                                Map::Units::UnitsState_Func::selectionHasArchers, DAT_UnitsState::ptr)(),
-                            check)) {
+                        && (MACRO_CALL_MEMBER(
+                            Map::Units::UnitsState_Func::selectionHasArchers, DAT_UnitsState::ptr)())) {
                         attackRange = MACRO_CALL_MEMBER(
                             Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
                         dy = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::isBrazierNearby, DAT_EntityState::ptr)(
@@ -655,16 +653,14 @@ namespace UI {
                                     DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[id].owner,
                                     (dword)targetArea, (dword)selectionArea, dy);
                                 if (!dy
-                                    && (check = MACRO_CALL_MEMBER(
+                                    && (!MACRO_CALL_MEMBER(
                                             Map::Units::UnitsState_Func::selectionContainsOnlyArabAssassins,
-                                            DAT_UnitsState::ptr)(),
-                                        !check
-                                            || (check = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
-                                                                              calculateCanReachUsingCachedAreaLogic,
-                                                    DAT_PathFindingState::ptr)(
-                                                    DAT_UnitsState::instance.units[targetUnitID].tile,
-                                                    DAT_UnitsState::instance.units[id].tile),
-                                                !check))) {
+                                            DAT_UnitsState::ptr)()
+                                        || (!MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
+                                                                   calculateCanReachUsingCachedAreaLogic,
+                                            DAT_PathFindingState::ptr)(
+                                            DAT_UnitsState::instance.units[targetUnitID].tile,
+                                            DAT_UnitsState::instance.units[id].tile)))) {
                                     attackRange = MACRO_CALL_MEMBER(
                                         Map::Units::UnitsState_Func::selectionHasNoRangedUnits, DAT_UnitsState::ptr)();
                                     attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
@@ -822,27 +818,22 @@ namespace UI {
                                         = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getFirstSelectedSiegeEngineID,
                                             DAT_UnitsState::ptr)();
                                     if (targetUnitID
-                                        || (targetUnitID = MACRO_CALL_MEMBER(
-                                                Map::Buildings::BuildingsState_Func::isBuildingPathBlockerOrDamageable,
-                                                DAT_BuildingsState::ptr)(
-                                                id, DAT_UnitsState::instance.units[combatUnitID].tile),
-                                            targetUnitID)
-                                        || (check = MACRO_CALL_MEMBER(
+                                        || (MACRO_CALL_MEMBER(
+                                            Map::Buildings::BuildingsState_Func::isBuildingPathBlockerOrDamageable,
+                                            DAT_BuildingsState::ptr)(
+                                            id, DAT_UnitsState::instance.units[combatUnitID].tile))
+                                        || (MACRO_CALL_MEMBER(
                                                 Map::Buildings::BuildingsState_Func::getBuildingHasHealthProperty,
                                                 DAT_BuildingsState::ptr)(
-                                                id, DAT_UnitsState::instance.units[combatUnitID].tile),
-                                            check
-                                                && (attackRange
-                                                    = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::
-                                                                            selectionHasMixedAssaultAndInfantry,
-                                                        DAT_UnitsState::ptr)(),
-                                                    attackRange != 0))) {
+                                                id, DAT_UnitsState::instance.units[combatUnitID].tile)
+                                            && (MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::selectionHasMixedAssaultAndInfantry,
+                                                DAT_UnitsState::ptr)()))) {
                                         if ((DAT_BuildingsState::instance.buildings[id].buildingType
                                                 != Map::Buildings::BT_KILLINGPIT)
-                                            && (attackRange = MACRO_CALL_MEMBER(
-                                                    Map::Units::UnitsState_Func::selectionHasShieldOrSiegeTower,
-                                                    DAT_UnitsState::ptr)(),
-                                                attackRange == 0)) {
+                                            && (!MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::selectionHasShieldOrSiegeTower,
+                                                DAT_UnitsState::ptr)())) {
                                             check = MACRO_CALL_MEMBER(
                                                 Map::Units::UnitsState_Func::selectionContainsOnlyArabAssassins,
                                                 DAT_UnitsState::ptr)();
@@ -871,10 +862,9 @@ namespace UI {
                                                         .playerTeams[DAT_BuildingsState::instance.buildings[id].owner]
                                                     == DAT_GameState::instance.mapAndTime.playerTeams
                                                         [DAT_GameSynchronyState::instance.currentPlayerSlotID])
-                                                || (check = MACRO_CALL_MEMBER(
-                                                        Map::Units::UnitsState_Func::selectionContainsEngineersOnly,
-                                                        DAT_UnitsState::ptr)(),
-                                                    check)) {
+                                                || (MACRO_CALL_MEMBER(
+                                                    Map::Units::UnitsState_Func::selectionContainsEngineersOnly,
+                                                    DAT_UnitsState::ptr)())) {
                                                 check = MACRO_CALL_MEMBER(
                                                     Map::Units::UnitsState_Func::selectionHasEngineers,
                                                     DAT_UnitsState::ptr)();
@@ -1029,10 +1019,9 @@ namespace UI {
                                                 }
                                                 if ((DAT_BuildingsState::instance.buildings[id].buildingType
                                                         == Map::Buildings::BT_PITCHDITCH)
-                                                    && (check = MACRO_CALL_MEMBER(
-                                                            Map::Units::UnitsState_Func::selectionHasArchers,
-                                                            DAT_UnitsState::ptr)(),
-                                                        !check)) {
+                                                    && (!MACRO_CALL_MEMBER(
+                                                        Map::Units::UnitsState_Func::selectionHasArchers,
+                                                        DAT_UnitsState::ptr)())) {
                                                     attackRange = -1;
                                                 }
                                                 if (DAT_GameState::instance.mapAndTime.skirmishNoRushTicks
@@ -1111,17 +1100,14 @@ namespace UI {
                                             DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[id].owner,
                                             (dword)targetArea, (dword)selectionArea, dy);
                                         if (!dy
-                                            && (check = MACRO_CALL_MEMBER(
+                                            && (!MACRO_CALL_MEMBER(
                                                     Map::Units::UnitsState_Func::selectionContainsOnlyArabAssassins,
-                                                    DAT_UnitsState::ptr)(),
-                                                !check
-                                                    || (check
-                                                        = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
-                                                                                calculateCanReachUsingCachedAreaLogic,
-                                                            DAT_PathFindingState::ptr)(
-                                                            DAT_UnitsState::instance.units[targetUnitID].tile,
-                                                            DAT_UnitsState::instance.units[id].tile),
-                                                        !check))) {
+                                                    DAT_UnitsState::ptr)()
+                                                || (!MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
+                                                                           calculateCanReachUsingCachedAreaLogic,
+                                                    DAT_PathFindingState::ptr)(
+                                                    DAT_UnitsState::instance.units[targetUnitID].tile,
+                                                    DAT_UnitsState::instance.units[id].tile)))) {
                                             attackRange = MACRO_CALL_MEMBER(
                                                 Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
                                                 DAT_UnitsState::ptr)();
@@ -1179,14 +1165,11 @@ namespace UI {
                                     && (DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance
                                                 .viewportState.mouseAtomRefFloorTile]
                                         & 0x10000300U)
-                                    && (check
-                                        = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsEngineersOnly,
-                                            DAT_UnitsState::ptr)(),
-                                        !check
-                                            && (!(
-                                                DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance
-                                                        .viewportState.mouseAtomRefFloorTile]
-                                                & 2)))) {
+                                    && (!MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsEngineersOnly,
+                                            DAT_UnitsState::ptr)()
+                                        && (!(DAT_TileMapState::instance.LogicLayer[DAT_ViewportRenderState::instance
+                                                      .viewportState.mouseAtomRefFloorTile]
+                                            & 2)))) {
                                     targetArea = DAT_TileMapState::instance
                                                      .PathConnectionLayer[DAT_ViewportRenderState::instance
                                                              .viewportState.mouseAtomRefFloorTile];
@@ -1212,14 +1195,14 @@ namespace UI {
                                                         || ((unitType == Map::Units::UT_S_TREBUCHET
                                                             || (((unitType == Map::Units::UT_E_KNIGHT
                                                                      || (unitType == Map::Units::UT_S_TOWER))
-                                                                || (id = MACRO_CALL_MEMBER(
+                                                                || (MACRO_CALL_MEMBER(
                                                                         Map::Navigation::PathFindingState_Func::
                                                                             calculateCanPlayerUnitsNavigateToAreaFromArea,
                                                                         DAT_PathFindingState::ptr)(
                                                                         DAT_GameSynchronyState::instance
                                                                             .currentPlayerSlotID,
-                                                                        (dword)targetArea, (dword)selectionArea, 0),
-                                                                    id == 0))))))
+                                                                        (dword)targetArea, (dword)selectionArea, 0)
+                                                                    == 0))))))
                                                     && (id = MACRO_CALL_MEMBER(
                                                             Map::Units::UnitsState_Func::selectionContainsShieldmenOnly,
                                                             DAT_UnitsState::ptr)(),
@@ -1394,8 +1377,7 @@ namespace UI {
                         if (targetUnitID && DAT_UnitsState::instance.units[targetUnitID].isSelected == 0) {
                             cursorState = 0;
                         } else if (targetUnitID && targetUnitID == DAT_UnitsState::instance.someSelectedUnitID
-                            && (clickTime = timeGetTime(),
-                                clickTime - DAT_UnitsState::instance.timePreviousDoubleClick < 500)
+                            && (timeGetTime() - DAT_UnitsState::instance.timePreviousDoubleClick < 500)
                             && DAT_MouseState::instance.leftClickStart) {
                             DAT_00b98424::instance = 0;
                             MACRO_CALL_MEMBER(
@@ -1779,26 +1761,21 @@ namespace UI {
                             check = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getBuildingHasHealthProperty,
                                 DAT_BuildingsState::ptr)(id, DAT_UnitsState::instance.units[combatUnitID].tile);
                             if (!check
-                                && (check = MACRO_CALL_MEMBER(
+                                && (!MACRO_CALL_MEMBER(
                                         Map::Buildings::BuildingsState_Func::getBuildingHasHealthProperty,
-                                        DAT_BuildingsState::ptr)(id, DAT_UnitsState::instance.units[combatUnitID].tile),
-                                    !check
-                                        || (attackRange = MACRO_CALL_MEMBER(
-                                                Map::Units::UnitsState_Func::selectionHasMixedAssaultAndInfantry,
-                                                DAT_UnitsState::ptr)(),
-                                            attackRange == 0))) {
+                                        DAT_BuildingsState::ptr)(id, DAT_UnitsState::instance.units[combatUnitID].tile)
+                                    || (!MACRO_CALL_MEMBER(
+                                        Map::Units::UnitsState_Func::selectionHasMixedAssaultAndInfantry,
+                                        DAT_UnitsState::ptr)()))) {
                                 // not attackable: the original has the ground range check once, below
                                 goto groundAttackRange;
                             }
                         }
                         if (DAT_BuildingsState::instance.buildings[id].buildingType != Map::Buildings::BT_KILLINGPIT
-                            && (attackRange = MACRO_CALL_MEMBER(
-                                    Map::Units::UnitsState_Func::selectionHasShieldOrSiegeTower, DAT_UnitsState::ptr)(),
-                                attackRange == 0
-                                    && (check
-                                        = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsEngineersOnly,
-                                            DAT_UnitsState::ptr)(),
-                                        !check))) {
+                            && (!MACRO_CALL_MEMBER(
+                                    Map::Units::UnitsState_Func::selectionHasShieldOrSiegeTower, DAT_UnitsState::ptr)()
+                                && (!MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsEngineersOnly,
+                                    DAT_UnitsState::ptr)()))) {
                             // the original has the building range check once, in the unit attack checks above
                             goto buildingAttackRange;
                         }
@@ -2007,10 +1984,10 @@ namespace UI {
                                             buildingID, DAT_BuildingsState::instance.buildings[buildingID].uid);
                                         if ((DAT_BuildingsState::instance.buildings[buildingID].buildingType
                                                 != Map::Buildings::BT_OILSMELTER)
-                                            || (targetUnitID = MACRO_CALL_MEMBER(
+                                            || (MACRO_CALL_MEMBER(
                                                     Map::Units::UnitsState_Func::returnFirstSelectedEngineer,
-                                                    DAT_UnitsState::ptr)(),
-                                                targetUnitID == 0))
+                                                    DAT_UnitsState::ptr)()
+                                                == 0))
                                             break;
                                         if (DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount
                                             == 0) {
@@ -2060,10 +2037,8 @@ namespace UI {
                                             goto tileCommand;
                                         }
                                         if ((DAT_ViewportRenderState::instance.viewportState.field_0x38)
-                                            && (id = MACRO_CALL_MEMBER(
-                                                    Map::Units::UnitsState_Func::selectionHasFootSoldiers,
-                                                    DAT_UnitsState::ptr)(),
-                                                id != 0)) {
+                                            && (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionHasFootSoldiers,
+                                                DAT_UnitsState::ptr)())) {
                                             MACRO_CALL_MEMBER(
                                                 Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
                                                 DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
@@ -2075,10 +2050,8 @@ namespace UI {
                                             break;
                                         }
                                         if ((DAT_ViewportRenderState::instance.viewportState.field_0x40)
-                                            && (id = MACRO_CALL_MEMBER(
-                                                    Map::Units::UnitsState_Func::selectionHasFootSoldiers,
-                                                    DAT_UnitsState::ptr)(),
-                                                id != 0)) {
+                                            && (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionHasFootSoldiers,
+                                                DAT_UnitsState::ptr)())) {
                                             MACRO_CALL_MEMBER(
                                                 Map::Units::UnitsState_Func::queueDisbandAndAttackCommand5Params,
                                                 DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
