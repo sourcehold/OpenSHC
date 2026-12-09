@@ -18,6 +18,7 @@ namespace Synchrony {
             gameSpeed = 40;
             DAT_GameCore::instance.gameSpeedLevel = gameSpeed;
         }
+        // compared with TRUE: the original compares with 1 (a truth test loses the match)
         if (DAT_GameCore::instance.currentlyInGameUnk_0xa4 != TRUE) {
             return 0;
         }

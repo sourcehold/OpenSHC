@@ -142,6 +142,7 @@ namespace UI {
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
                 }
             }
+            // compared with TRUE: the original compares with 1 (a truth test loses the match)
             if (this->NOTSelfBufferOrWindowMode_0xf8 == TRUE) {
                 this->directDrawPrimarySurfacePointer->Flip(NULL, DDFLIP_WAIT);
                 // the menu bar or panel again, as after the map blit

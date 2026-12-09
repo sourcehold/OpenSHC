@@ -44,6 +44,8 @@ namespace UI {
                 this)(&destinationRect, &sourceRect);
             this->directDrawBackbufferSurfacePointer->Blt(
                 &destinationRect, this->directDrawOffscreenSurfacePointer_mapGame, &sourceRect, DDBLT_WAIT, NULL);
+            // compared with TRUE, though the same field is tested for truth above: the original compares with 1 here
+            // and with 0 there (a truth test here loses the match)
             if (this->NOTSelfBufferOrWindowMode_0xf8 == TRUE) {
                 this->directDrawPrimarySurfacePointer->Flip(NULL, DDFLIP_WAIT);
             }
