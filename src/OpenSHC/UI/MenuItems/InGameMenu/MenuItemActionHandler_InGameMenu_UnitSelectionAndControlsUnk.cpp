@@ -1689,19 +1689,19 @@ namespace UI {
                                 - DAT_UnitsState::instance.units[id].x;
                             id = DAT_ViewportRenderState::instance.viewportState.mouseY
                                 - DAT_UnitsState::instance.units[id].y;
+                            // out of range: the no-entry cursor stays
+                            if (attackRange < id * id + dy * dy)
+                                goto checkLordCursor;
                         }
-                        // unit control 22 out of range keeps the no-entry cursor
-                        if (DAT_UnitsState::instance.unitControlsRelated != 22 || attackRange >= id * id + dy * dy) {
-                            // the original has this block once; attack-ground in range jumps here
-                        groundAttackCursor:
-                            DAT_TileMapState::instance.pendingUnitCommand = 0;
-                            DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                            DAT_TileMapState::instance.cursorOverlayImageBase = 32;
-                            DAT_TileMapState::instance.DAT_SelectionIconType = 9;
-                            DAT_TileMapState::instance.uiSelectedUnitIDUnk = 0;
-                            DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated = 0;
-                            cursorState = 2;
-                        }
+                        // the original has this block once; attack-ground in range jumps here
+                    groundAttackCursor:
+                        DAT_TileMapState::instance.pendingUnitCommand = 0;
+                        DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                        DAT_TileMapState::instance.cursorOverlayImageBase = 32;
+                        DAT_TileMapState::instance.DAT_SelectionIconType = 9;
+                        DAT_TileMapState::instance.uiSelectedUnitIDUnk = 0;
+                        DAT_TileMapState::instance.DAT_SomeUNitUIDUIRelated = 0;
+                        cursorState = 2;
                     } else {
                         attackGround = TRUE;
                         combatUnitID = MACRO_CALL_MEMBER(
