@@ -33,8 +33,7 @@ namespace AI {
             >= this->aics[aicIndex].AttForceBase
                 + DAT_GameState::instance.playerDataArray[playerID].currentWaveRandomAttackingStrength) {
             // nested so that the three ways to attack share one return: an early return here loses the match;
-            // the readiness test below stays outside (0 < 0 when the level is 0): inside, the level's compare
-            // has its operands the other way round
+            // the readiness test stays behind it (0 < 0 for a level of 0): inside, the level's compare flips
             if (DAT_GameState::instance.playerDataArray[playerID].aiAttackCoordinationLevel != 0) {
                 for (int otherPlayerID = 1; otherPlayerID < countof(DAT_GameState::instance.mapAndTime.playerTeams);
                     ++otherPlayerID) {
