@@ -30,11 +30,12 @@ namespace UI {
             DAT_MenuHandlerState::instance.x + 25, DAT_MenuHandlerState::instance.y + 467, OpenSHC::Text::TTA_LEFT, 0,
             17, FALSE, 0);
         if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
-            // "Clicking on a food toggles consumption"
+            // "Clicking on a food toggles consumption"; its x is a local to keep the original's register order
+            int const hintX = DAT_MenuHandlerState::instance.x + 316;
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 23),
-                DAT_MenuHandlerState::instance.x + 316, top + 70, OpenSHC::Text::TTA_CENTER, 0, 18, FALSE, 0);
+                hintX, top + 70, OpenSHC::Text::TTA_CENTER, 0, 18, FALSE, 0);
         }
         // the stock of the four foods
         int x = left + 12;
