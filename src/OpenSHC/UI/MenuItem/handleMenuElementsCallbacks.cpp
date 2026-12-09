@@ -251,12 +251,12 @@ namespace UI {
         int left = this->menuPointer->xPosition + this->position.position.x;
         int start = left;
         if (type == OpenSHC::UI::Enums::MIT_SCROLLBARUnk) {
-            start = this->menuPointer->yPosition + this->position.position.y;
             mouse = DAT_MouseState::instance.screenSpaceY;
+            start = this->menuPointer->yPosition + this->position.position.y;
             size = this->itemHeight;
         }
-        int const range = highest - lowest;
         int thumb = size;
+        int const range = highest - lowest;
         if (range > 0) {
             thumb = size / (range + 1);
             if (thumb <= this->firstItemTypeData.itemsToSkip) {
