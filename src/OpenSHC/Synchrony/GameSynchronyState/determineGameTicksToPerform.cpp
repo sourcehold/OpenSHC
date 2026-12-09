@@ -32,8 +32,8 @@ namespace Synchrony {
             // Calculate multiplayer game speed.
             DAT_GameCore::instance.gameSpeedMultiplicator = 1;
             gameSpeed = this->skirmishGameSpeedLevel;
-            // relativeTickTime through the global, the rest through this: the original stores it at its absolute
-            // address (0x01A1F23C) in all three places
+            // relativeTickTime through the global, the rest through this: the original stores it at the global's
+            // address in all three places
             DAT_GameSynchronyState::instance.relativeTickTime = 0;
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::computeLatencyAdjustmentFromMatchTimes, this)(
                 currentPlayerSlotID);

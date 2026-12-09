@@ -100,8 +100,8 @@ namespace UI {
                     }
                     numberWidth = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeNumberTextWidth,
                         DAT_TextManagerObject::ptr)(INT_ARRAY_00ed2fc8::instance[objective], 18);
-                    // compared with 1 here and in the passes below, tested for truth at the timer: the original does
-                    // both (0x004D77DC, 0x004D7910, 0x004D7A88, 0x004D7BFF against 0x004D7EF9)
+                    // compared with 1 here and in the passes below, but tested for truth at the timer: the original
+                    // does both
                     if (DAT_GameCore::instance.gameSuspended == 1) {
                         // " ()"
                         numberWidth += MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth,
@@ -456,8 +456,7 @@ namespace UI {
         // builder mode: the map name and its description, scrolled by pages
         int const offset = y - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - 30;
         // the map name is read before the call (inline, the call comes after the pushes and loses the match); the
-        // description group it returns goes into eventIndex, which nothing reads any more: the original passes that
-        // slot (a local of its own grows the frame by 4 bytes and loses the match)
+        // description group goes into eventIndex's slot as in the original (a local of its own loses the match)
         char* const mapName = MACRO_CALL(OpenSHC::Global_Func::GetStringBasedOnHardcodedMaps)(
             DAT_GameCore::instance.standaloneFilename, &eventIndex);
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(mapName,

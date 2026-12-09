@@ -50,9 +50,8 @@ namespace UI {
         } else {
             groupSize = 9;
         }
-        // an icon and the head count of each unit type in the group; the unit type is read through row 0 at the
-        // group's first icon, as the original indexes the table (lea ebx, [ebx*4 + 0x6181e0] from group * 9):
-        // [DAT_00b95b68::instance][i] reads the same entry but loses the match
+        // an icon and the head count of each unit type in the group; the type is read through row 0 from the
+        // group's first icon, as the original indexes the table ([group][i] reads the same entry, loses the match)
         for (int i = 0; i < groupSize; ++i) {
             MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx,
                 DAT_TextureRenderCoreObject::ptr)(firstGroupIcon + i + 4, x + 85 + i * 46, top + 40);
