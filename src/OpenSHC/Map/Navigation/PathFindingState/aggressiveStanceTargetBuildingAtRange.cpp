@@ -83,21 +83,25 @@ namespace Map {
                 != 0) {
                 return;
             }
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+            if (this->searchQueue.readIndex == this->searchQueue.writeIndex) {
+                return;
+            }
+            PathFindingStatePartB* _queue = &this->searchQueue;
+            for (;;) {
+                int const _tile = _queue->tilesQueue[_queue->readIndex];
                 if (_tile < 0) {
                     return;
                 }
                 if (_tile >= MC_MAP_TILES_COUNT) {
                     return;
                 }
-                int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
-                int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
-                if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
+                int const _x = _queue->xQueue[_queue->readIndex];
+                int const _y = _queue->yQueue[_queue->readIndex];
+                _queue->currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                if (_queue->currentDistance > MC_MAP_TILES_COUNT) {
                     return;
                 }
-                if (this->searchQueue.currentDistance > maxDistance) {
+                if (_queue->currentDistance > maxDistance) {
                     return;
                 }
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction += 2) {
@@ -153,28 +157,31 @@ namespace Map {
                         return;
                     }
                     if ((_logic & (L_BORDER | L_BORDER_EDGE)) == 0) {
-                        DAT_TileMapState::instance.CertainPathLayer[_next]
-                            = (short)this->searchQueue.currentDistance + 1;
+                        DAT_TileMapState::instance.CertainPathLayer[_next] = (short)_queue->currentDistance + 1;
                         DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
-                        this->searchQueue.xQueue[this->searchQueue.writeIndex]
+                        _queue->xQueue[_queue->writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                   .short_.xOffset
                             + _x;
-                        this->searchQueue.yQueue[this->searchQueue.writeIndex]
+                        _queue->yQueue[_queue->writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                   .short_.yOffset
                             + _y;
-                        this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
-                        this->searchQueue.writeIndex++;
-                        if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
-                            this->searchQueue.writeIndex = 0;
+                        _queue->tilesQueue[_queue->writeIndex] = _next;
+                        _queue->writeIndex++;
+                        if (_queue->writeIndex >= MC_MAP_TILES_COUNT) {
+                            _queue->writeIndex = 0;
                         }
                     }
                 }
-                this->searchQueue.readIndex++;
-                if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
-                    this->searchQueue.readIndex = 0;
+                _queue->readIndex++;
+                if (_queue->readIndex >= MC_MAP_TILES_COUNT) {
+                    _queue->readIndex = 0;
                 }
+                if (_queue->readIndex != _queue->writeIndex) {
+                    continue;
+                }
+                return;
             }
         }
 

@@ -24877,7 +24877,7 @@ SHC_3BB0A8C1_0x004A0E4B | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A0E50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A1230 | 90.1% | loop exit layout, spill of current x/y
+SHC_3BB0A8C1_0x004A1230 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A1568 | 0.0% | Pending
 
