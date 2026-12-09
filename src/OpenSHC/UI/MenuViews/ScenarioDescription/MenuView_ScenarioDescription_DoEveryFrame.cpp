@@ -75,29 +75,15 @@ namespace UI {
                 MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(
                     DAT_MissionDefinedData::instance.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
-            // Structurally identical (kind 0.991 -> 1.000, delta 1 -> 0, the same 294 instructions as the original) but
-            // only 88.6% instead of 93.5%: pass the briefing position inline instead of through x and y,
-            //
-            //   MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(...,
-            //       DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x1e,
-            //       DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x32, Text::TTA_LEFT, ...);
-            //
-            // There the hint loop matches (textX in eax, `lea ecx, [edi + 2]`, the TextManager this loaded in each arm
-            // of the revealed test), but the two inline loads are round-robin temps, so every scratch register from
-            // the objectives offset (`mov ecx, -0x1e` in the original, edx in ours) to the final render is one step
-            // off. With x and y the loads are hinted and everything up to the hint loop matches; there textX's load
-            // is hinted to textX's register (eax) where the original's is a round-robin temp, so `i + 2` takes eax,
-            // the revealed arm's `mov ecx, TextManager` is hoisted above the `je`, and the click arm and the
-            // non-economic briefing section loads are one step off instead.
             if (INT_00ed27bc::instance == 1) {
-                int const y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x32;
-                int const x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x1e;
                 DAT_TextManagerObject::instance.field_0x24 = 1;
                 // "Briefing"
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                         DE::SHCDE::TEXT_MISSION_BUTTONS, 6),
-                    x, y, Text::TTA_LEFT, 0xccfaff, 0x11, FALSE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x1e,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x32, Text::TTA_LEFT, 0xccfaff, 0x11,
+                    FALSE, 0);
                 textOffset = 0x28;
             } else {
                 if (DAT_00ed2798::instance == UI::Enums::SDP_BRIEFING) {
