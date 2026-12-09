@@ -103,6 +103,7 @@ namespace UI {
                     // compared with 1 here and in the passes below, tested for truth at the timer: the original does
                     // both (0x004D77DC, 0x004D7910, 0x004D7A88, 0x004D7BFF against 0x004D7EF9)
                     if (DAT_GameCore::instance.gameSuspended == 1) {
+                        // " ()"
                         numberWidth += MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth,
                             DAT_TextManagerObject::ptr)(s___005aaf78, 18);
                         switch (objective) {
@@ -163,6 +164,7 @@ namespace UI {
                             + 6;
                     }
                     if (DAT_GameCore::instance.gameSuspended == 1) {
+                        // " ()"
                         numberWidth += MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth,
                             DAT_TextManagerObject::ptr)(s___005aaf78, 18);
                         int resource = INT_ARRAY_00eb1238::instance[objective];

@@ -56,8 +56,8 @@ namespace UI {
                 sourceRect.right = this->gameResolutionX;
                 sourceRect.bottom = this->gameResolutionY;
                 if (request == 1) {
-                    // "Vid %d, sys %d": the original's leftover debug text; nothing reads the buffer
                     char debugText[2000];
+                    // "Vid %d, sys %d": the original's leftover debug text; nothing reads the buffer
                     MACRO_CALL(OpenSHC::OS_Func::_sprintf)(debugText, s_Vid__d__sys__d_005a6208,
                         this->directDrawBackbufferSurfacePointer, this->directDrawOffscreenSurfacePointer_screenMenu);
                 }

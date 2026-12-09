@@ -24,9 +24,11 @@ namespace UI {
             // NOTE: Requires direct, non-resolved call due to copy elision.
             strcpy(path, DAT_ResourceManager::ptr->paths_getDocumentsFolderString(true).c_str());
             if (screenshotNumber == -1) {
+                // "screen_capture.bmp"
                 strcat(path, S_SCREEN_CAPTURE_BMP_005A6538);
             } else {
                 char fileName[1000];
+                // "screen_capture_%03d.bmp"
                 MACRO_CALL(OpenSHC::OS_Func::_sprintf)(fileName, s_screen_capture__03d_bmp_005a6520, screenshotNumber);
                 strcat(path, fileName);
             }
