@@ -105,7 +105,10 @@ namespace UI {
                             continue;
                         }
                         DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[count] = id;
-                        DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices2[count - 1] = id;
+                        // through a pointer (written as the field, the push of standaloneFilename for the
+                        // compare below is scheduled in front of both stores; the original pushes it between them)
+                        int* const mapIndices2 = DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices2;
+                        mapIndices2[count - 1] = id;
                         DAT_MenuTextInputState::instance.arrayOfMapEndInt2[id] = DAT_GameCore::instance.savedMapEndInt2;
                         if (MACRO_CALL(OpenSHC::OS_Func::__stricmp)(
                                 MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
