@@ -24423,7 +24423,7 @@ SHC_3BB0A8C1_0x0049B1D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049B2B0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049B5B0 | 89.9% | rotated loop: back-edge mov ebx,1 in an airlock before the body (entry jmp over it) and a duplicated epilogue instead of je epilogue; mov ebx,1; jmp body after the latch
+SHC_3BB0A8C1_0x0049B5B0 | 90.1% | body uses the header test's readIndex (mov eax,ecx) where the original reloads it; lea ecx,[edi+edi*2] scheduled after the seed stores
 
 SHC_3BB0A8C1_0x0049B6B0 | 0.0% | Pending
 

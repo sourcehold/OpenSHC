@@ -66,21 +66,8 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
                 = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            // Structurally closer (kind 0.970 -> 0.982, delta 8 -> 2) but only 86.6% instead of 89.9%: end the loop
-            // body, after the readIndex wrap, with
-            //
-            //   if (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-            //       continue;
-            //   }
-            //   return;
-            //
-            // (break instead of return is identical). The loop is then not rotated, the continue is threaded past the
-            // header test to the body, and the latch becomes the original's `cmp; je <epilogue>; mov ebx, 1; jmp body`
-            // (the constant reload sits in the single-successor jmp block instead of an airlock before the body, and
-            // the duplicated pop/ret epilogue is gone). Left in that form: the body's `mov eax, [readIndex]` reload is
-            // CSE'd into the header test (the original's entry test uses ecx and the body reloads into eax, as a
-            // rotated while does), which moves the entry registers and schedules `lea ecx, [edi + edi*2]` later.
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+            PathFindingStatePartB* _queue = &this->searchQueue;
+            while (_queue->readIndex != _queue->writeIndex) {
                 int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile < 0) {
                     return;
@@ -156,10 +143,14 @@ namespace Map {
                         }
                     }
                 }
-                this->searchQueue.readIndex++;
-                if (this->searchQueue.readIndex >= MC_MAP_TILES_COUNT) {
-                    this->searchQueue.readIndex = 0;
+                _queue->readIndex++;
+                if (_queue->readIndex >= MC_MAP_TILES_COUNT) {
+                    _queue->readIndex = 0;
                 }
+                if (_queue->readIndex != _queue->writeIndex) {
+                    continue;
+                }
+                return;
             }
         }
 
