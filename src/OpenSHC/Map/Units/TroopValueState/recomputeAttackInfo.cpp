@@ -187,12 +187,13 @@ namespace Map {
                                                 _teamsDifferent)) {
                                             break;
                                         }
-                                        uint _height1 = MACRO_CALL_MEMBER(
-                                            Map::TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(
-                                            DAT_TileMapState::instance
-                                                .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
-                                                                           [_directionStep]
-                                            + _tile);
+                                        int const _neighbourTile
+                                            = DAT_TileMapState::instance
+                                                  .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
+                                                                             [_directionStep]
+                                            + _tile;
+                                        uint _height1 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
+                                            DAT_TileMapState::ptr)(_neighbourTile);
                                         if ((int)_defaultHeight <= (int)(_height1 + 0x10)
                                             && (int)_defaultHeight >= (int)(_height1 - 0x10)) {
                                             DAT_TroopValueState::instance.attackInfo

@@ -46327,7 +46327,7 @@ SHC_3BB0A8C1_0x0051E2F2 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051E2F3 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0051E300 | 62.7% | zero kept in ebx as a byte-class constant (original: zero in edi, _logic in ebx, byte compares as immediates); the zero piece benefit is +2 where the original is <= 0
+SHC_3BB0A8C1_0x0051E300 | 64.7% | zero kept in ebx as a byte-class constant (original: zero in edi, _logic in ebx, byte compares as immediates); the zero piece benefit is +2 where the original is <= 0
 
 SHC_3BB0A8C1_0x0051E4D0 | 0.0% | Pending
 
