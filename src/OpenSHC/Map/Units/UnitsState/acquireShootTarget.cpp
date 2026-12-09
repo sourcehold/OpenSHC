@@ -135,10 +135,10 @@ namespace Map {
                                     + this->units[_targetID].terrainOrClimbHeight;
                                 int const _shooterTotalHeight
                                     = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
+                                // 1 when shooting down at the target, 0 when level with it, -1 when shooting up
                                 if (_shooterTotalHeight > _targetTotalHeight + 70) {
                                     this->units[unitID].jugglerCount = 1;
                                 } else if (_shooterTotalHeight >= _targetTotalHeight - 70) {
-                                    /* -1 when shooting up at the target, 0 when level with it */
                                     this->units[unitID].jugglerCount = 0;
                                 } else {
                                     this->units[unitID].jugglerCount = -1;
