@@ -346,21 +346,22 @@ namespace Map {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSheetFrameOffset = 1;
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].destinationNeeded
                 != OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET) {
+                int climbing = 0;
                 if (DAT_GameState::instance.playerDataArray[owner].totalEnemyUnitsCount <= 0
                     && DAT_GameState::instance.mapAndTime.field3171_0x27a8 == 0
                     && DAT_GameState::instance.mapAndTime.field3172_0x27ac
                             + DAT_GameState::instance.mapAndTime.field3170_0x27a4
                         <= 2) {
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::computeLadderClimbPath,
-                            DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance, 2, 1, 1)
-                        != 0) {
-                        DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].destinationNeeded
-                            = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
-                        return;
-                    }
+                    climbing = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::computeLadderClimbPath,
+                        DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance, 2, 1, 1);
                 }
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                    = OpenSHC::Map::Units::States::US_IDLEUnk;
+                if (climbing == 0) {
+                    DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
+                        = OpenSHC::Map::Units::States::US_IDLEUnk;
+                    return;
+                }
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].destinationNeeded
+                    = OpenSHC::Map::Units::Pathfinding::DNE_DESTINATION_HAS_BEEN_SET;
                 return;
             }
             if (DAT_GameState::instance.playerDataArray[owner].totalEnemyUnitsCount <= 0
