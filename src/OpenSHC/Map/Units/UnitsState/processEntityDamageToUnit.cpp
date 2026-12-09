@@ -407,7 +407,8 @@ namespace Map {
                 } else {
                     switch (this->units[unitID].unitType) {
                     case OpenSHC::Map::Units::UT_S_SHIELD:
-                        if (this->units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 != 0
+                        if (this->units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                                != 0
                             && !_shotBySlinger) {
                             MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                                 this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_DEATH_ARROW);
@@ -426,7 +427,7 @@ namespace Map {
                             this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_SIEGE_DIE);
                         break;
                     case OpenSHC::Map::Units::UT_S_TREBUCHET:
-                        /* the trebuchet also gets the crew's death scream below */
+                        // the trebuchet falls through to the crew's death scream
                         MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                             this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_TR_DIE);
                     default:
@@ -434,11 +435,13 @@ namespace Map {
                             MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                                 this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_GIRL_DIE);
                             if (!_shotBySlinger) {
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                                MACRO_CALL_MEMBER(
+                                    OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                                     this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_ARROW_HIT);
                             } else if (_shotBySlinger == TRUE) {
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                                    this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_HIT_SLINGSTONE);
+                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation,
+                                    DAT_SFXState::ptr)(this->units[unitID].x, this->units[unitID].y,
+                                    OpenSHC::DE::SHCDE::FX_HIT_SLINGSTONE);
                             }
                         } else if (!_shotBySlinger) {
                             MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
@@ -460,7 +463,8 @@ namespace Map {
             } else {
                 switch (this->units[unitID].unitType) {
                 case OpenSHC::Map::Units::UT_S_SHIELD:
-                    if (this->units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 > 0) {
+                    if (this->units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+                        > 0) {
                         MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                             this->units[unitID].x, this->units[unitID].y, OpenSHC::DE::SHCDE::FX_BODY_HIT2);
                     }
@@ -478,7 +482,7 @@ namespace Map {
                 case OpenSHC::Map::Units::UT_LORD:
                     break;
                 default: {
-                    /* one of eight body-hit sounds, fixed per unit */
+                    // one of eight body-hit sounds, fixed per unit
                     uint const _hitSound = this->units[unitID].fixedRng & 7;
                     if (_hitSound == 0) {
                         MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
