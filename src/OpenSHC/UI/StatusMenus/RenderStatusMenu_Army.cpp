@@ -93,10 +93,8 @@ namespace UI {
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 31),
                 x + 156, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .fearFactorLevel
-                    * 5,
-                x + 162, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00FF00, 0, 18, TRUE, 0);
+                fearFactor * 5, x + 162, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_00FF00, 0, 18,
+                TRUE, 0);
             color = OpenSHC::Rendering::Colors::COL_00FF00;
             percentX = x + 164;
         } else if (fearFactor < 0) {
@@ -109,10 +107,8 @@ namespace UI {
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 31),
                 x + 146, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .fearFactorLevel
-                    * 5,
-                x + 152, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0000FF, 0, 18, TRUE, 0);
+                fearFactor * 5, x + 152, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0000FF, 0, 18,
+                TRUE, 0);
             color = OpenSHC::Rendering::Colors::COL_0000FF;
             percentX = x + 154;
         } else {
