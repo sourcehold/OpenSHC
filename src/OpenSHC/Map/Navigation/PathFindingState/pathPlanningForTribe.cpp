@@ -116,6 +116,23 @@ namespace Map {
                     this->searchQueue.readIndex = 0;
                 }
             }
+            // Structurally closer (kind 0.966 -> 0.979, delta 12 -> 8, 327 instructions as in the original) but only
+            // 57.8% instead of 71.7%: in the two height passes below, drop the _tile local and index the height, logic
+            // and building layers with the queue entry each time:
+            //
+            //   int _height = DAT_TileMapState::instance.HeightLayer[QUEUED];
+            //   if ((DAT_TileMapState::instance.LogicLayer[QUEUED] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+            //       _height += ...getBuildingHeightForBuildingID(DAT_TileMapState::instance.BuildingLayer[QUEUED]);
+            //   }
+            //
+            // with QUEUED written out as this->searchQueue.tilesQueue[this->searchQueue.readIndex].
+            // The repeated queue reads are CSE'd into the first one but leave the original's dead
+            // `lea eax, [esi + edx*4 + 0x1bb40]; mov eax, ecx` before the logic test, and the tile goes to eax as
+            // there. Left in both forms: the original keeps _startTile * 2 (shared by the CertainPathLayer store at the
+            // top and the BuildingLayer[_startTile] reads in the passes) in its own stack slot (frame 0x18, ours 0x14),
+            // so it reloads _startTile at the top of each pass instead of entering the pass with it in ecx (`jmp`
+            // past the reload, twice). uint/non-const _startTile, a function-scope _startHeight, a pointer to the
+            // start tile's building entry and WalkLayer[_startTile] at the top do not give that slot.
             // first the ring two tiles away, at a similar height
             for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;
                 this->searchQueue.readIndex++) {
