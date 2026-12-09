@@ -603,26 +603,25 @@ namespace UI {
                                 .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                         && (MACRO_CALL_MEMBER(
                             Map::Units::UnitsState_Func::selectionHasArchers, DAT_UnitsState::ptr)())) {
-                        attackRange = MACRO_CALL_MEMBER(
+                        int const archerID = MACRO_CALL_MEMBER(
                             Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
-                        dy = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::isBrazierNearby, DAT_EntityState::ptr)(
-                            DAT_UnitsState::instance.units[attackRange].x,
-                            DAT_UnitsState::instance.units[attackRange].y,
-                            DAT_UnitsState::instance.units[attackRange].buildingHeight
-                                + DAT_UnitsState::instance.units[attackRange].terrainOrClimbHeight);
-                        if ((dy)
-                            && (dy = DAT_TileMapState::instance.pitchDitches[id].y
-                                    - DAT_UnitsState::instance.units[attackRange].y,
-                                id = DAT_TileMapState::instance.pitchDitches[id].x
-                                    - DAT_UnitsState::instance.units[attackRange].x,
-                                id * id + dy * dy <= 2401)) {
-                            DAT_TileMapState::instance.pendingUnitCommand = 12;
-                            DAT_TileMapState::instance.DAT_SelectionIconType = 9;
-                            DAT_TileMapState::instance.cursorOverlayImageBase = 32;
-                            cursorState = 2;
-                            DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
-                            // in range of a pitch ditch: the original leaves the attack checks here
-                            goto checkLordCursor;
+                        if (MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::isBrazierNearby, DAT_EntityState::ptr)(
+                                DAT_UnitsState::instance.units[archerID].x, DAT_UnitsState::instance.units[archerID].y,
+                                DAT_UnitsState::instance.units[archerID].buildingHeight
+                                    + DAT_UnitsState::instance.units[archerID].terrainOrClimbHeight)) {
+                            int const ditchDy = DAT_TileMapState::instance.pitchDitches[id].y
+                                - DAT_UnitsState::instance.units[archerID].y;
+                            int const ditchDx = DAT_TileMapState::instance.pitchDitches[id].x
+                                - DAT_UnitsState::instance.units[archerID].x;
+                            if (ditchDx * ditchDx + ditchDy * ditchDy <= 2401) {
+                                DAT_TileMapState::instance.pendingUnitCommand = 12;
+                                DAT_TileMapState::instance.DAT_SelectionIconType = 9;
+                                DAT_TileMapState::instance.cursorOverlayImageBase = 32;
+                                cursorState = 2;
+                                DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                // in range of a pitch ditch: the original leaves the attack checks here
+                                goto checkLordCursor;
+                            }
                         }
                     }
                     MACRO_CALL_MEMBER(Input::MouseState_Func::setupHitBox, DAT_MouseState::ptr)(4, 4);
