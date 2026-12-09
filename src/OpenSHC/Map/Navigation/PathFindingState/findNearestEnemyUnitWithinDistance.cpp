@@ -23,6 +23,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
         using OpenSHC::Map::Units::ULS_INVISIBLE;
         using OpenSHC::Map::Units::ULS_REMOVE;
+        using OpenSHC::Map::Units::UnitLogicStateShort;
 
         /*
           Structurally identical to findNearestEnemyBuildingWithinDistance but checks UnitLayer instead of
@@ -86,11 +87,12 @@ namespace Map {
                     if (_unitID != 0
                         && DAT_GameState::instance.mapAndTime.playerTeams[param_1]
                             != DAT_GameState::instance.mapAndTime
-                                .playerTeams[DAT_UnitsState::instance.units[_unitID].owner]
-                        && DAT_UnitsState::instance.units[_unitID].logicalState != ULS_INVISIBLE
-                        && DAT_UnitsState::instance.units[_unitID].logicalState != ULS_REMOVE
-                        && DAT_UnitsState::instance.units[_unitID].dying == 0) {
-                        return _unitID;
+                                .playerTeams[DAT_UnitsState::instance.units[_unitID].owner]) {
+                        UnitLogicStateShort const _state = DAT_UnitsState::instance.units[_unitID].logicalState;
+                        if (_state != ULS_INVISIBLE && _state != ULS_REMOVE
+                            && DAT_UnitsState::instance.units[_unitID].dying == 0) {
+                            return _unitID;
+                        }
                     }
                 }
                 this->searchQueue.readIndex++;

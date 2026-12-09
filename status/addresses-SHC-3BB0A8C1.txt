@@ -24735,7 +24735,7 @@ SHC_3BB0A8C1_0x004A0300 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A0460 | 74.5% | register allocation in direction loop
 
-SHC_3BB0A8C1_0x004A06B0 | 65.8% | Register allocation differs: the original keeps the constant 1 in ebx through the direction loop (rematerialised at the latch) and uses ecx as the loop scratch, reloading tile and y on the latch edge; in ours the constant's candidate keys -99 in the first round and only gets edi for the prologue in a later round, ebx is pinned (+300 to +6700) by single-register temporaries, so the scratch takes ebx and tile's piece stays in ecx to the latch; increment forms, continue/nested/do-while loop shapes and split unit checks are byte-identical; shift_sweep flat over 0-63
+SHC_3BB0A8C1_0x004A06B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A07C0 | 0.0% | Pending
 
