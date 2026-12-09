@@ -19,13 +19,12 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::prepareWindowAndDDrawUnk, this)();
                 SetRect(
                     &this->clientOnScreenCoords, 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
-                SetFocus(this->windowHandle);
-                return;
+            } else {
+                GetClientRect(window, &this->clientOnScreenCoords);
+                ClientToScreen(this->windowHandle, (LPPOINT) & this->clientOnScreenCoords.left);
+                ClientToScreen(this->windowHandle, (LPPOINT) & this->clientOnScreenCoords.right);
+                UpdateWindow(this->windowHandle);
             }
-            GetClientRect(window, &this->clientOnScreenCoords);
-            ClientToScreen(this->windowHandle, (LPPOINT) & this->clientOnScreenCoords.left);
-            ClientToScreen(this->windowHandle, (LPPOINT) & this->clientOnScreenCoords.right);
-            UpdateWindow(this->windowHandle);
             SetFocus(this->windowHandle);
         }
 

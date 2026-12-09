@@ -31,6 +31,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00491040
     void GameSynchronyState::handleCommandLineArguments(char* arguments)
     {
+        int index = 0;
         bool quoted = false;
         bool done = false;
         this->useTCPIP = FALSE;
@@ -38,99 +39,105 @@ namespace Synchrony {
             return;
         }
         // The arguments come as pairs of words, an option and its value; either may be quoted.
-        char words[4][256];
+        char words[2][256];
+        // The texts handed to the user text handler come from a second copy of the pair.
+        char wordCopies[2][256];
         words[0][0] = '\0';
         words[1][0] = '\0';
-        int word = 0;
         int length = 0;
-        for (int index = 0; !done;) {
+        int word = 0;
+        while (!done) {
+            // set when an option and its value are complete; the handling behind it gives the original's block order
+            bool pairComplete = false;
             char const character = arguments[index];
             if (character == '"') {
                 ++index;
                 quoted = !quoted;
-                if (quoted) {
-                    continue;
-                }
-                words[word][length] = '\0';
-                length = 0;
-                char const next = arguments[index + 1];
-                if (next != '+' && (next != '"' || arguments[index + 2] != '+') && word != 1) {
-                    ++word;
-                    continue;
-                }
-                word = 0;
-            } else if (character == '\0') {
-                words[word][length] = '\0';
-                length = 0;
-                done = true;
-            } else if (character == ' ') {
-                if (quoted) {
-                    words[word][length] = ' ';
-                    ++length;
-                    ++index;
-                    continue;
-                }
-                char const next = arguments[index + 1];
-                ++index;
-                words[word][length] = '\0';
-                length = 0;
-                if (next != '+' && (next != '"' || arguments[index + 1] != '+') && word != 1) {
-                    ++word;
-                    continue;
-                }
-                word = 0;
-            } else {
-                words[word][length] = character;
-                ++length;
-                ++index;
-                continue;
-            }
-            strcpy(words[2], words[0]);
-            strcpy(words[3], words[1]);
-            // The options are "+connect", "+host" and "+name".
-            if (MACRO_CALL(OS_Func::__stricmp)(s__connect_005a74e4, words[0]) == 0) {
-                this->useTCPIP = TRUE;
-                // The address goes into connectTarget, leaving its last byte 0; a port follows a colon.
-                int const targetLength = min(strlen(words[1]), sizeof(this->connectTarget) - 1);
-                memset(this->connectTarget, 0, sizeof(this->connectTarget));
-                int colon = 0;
-                for (; colon < targetLength; ++colon) {
-                    char const targetCharacter = words[1][colon];
-                    this->connectTarget[colon] = targetCharacter;
-                    if (targetCharacter == ':') {
-                        this->connectPort = atol(words[1] + colon + 1);
-                        break;
+                if (!quoted) {
+                    words[word][length] = '\0';
+                    length = 0;
+                    char const next = arguments[index + 1];
+                    if (next == '+' || (next == '"' && arguments[index + 2] == '+') || word == 1) {
+                        word = 0;
+                        pairComplete = true;
+                    } else {
+                        ++word;
                     }
                 }
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(5);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                    words[3]);
-                if (this->connectPort != 0) {
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(6);
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                        words[3] + colon + 1);
+            } else if (character == '\0') {
+                words[word][length] = character;
+                length = 0;
+                done = true;
+                pairComplete = true;
+            } else if (character == ' ') {
+                if (!quoted) {
+                    ++index;
+                    char const next = arguments[index];
+                    words[word][length] = '\0';
+                    length = 0;
+                    if (next == '+' || (next == '"' && arguments[index + 1] == '+') || word == 1) {
+                        word = 0;
+                        pairComplete = true;
+                    } else {
+                        ++word;
+                    }
+                } else {
+                    words[word][length++] = ' ';
+                    ++index;
                 }
-            } else if (MACRO_CALL(OS_Func::__stricmp)(s__host_005a74dc, words[0]) == 0) {
-                this->useTCPIP = TRUE;
-                this->willHost = 1;
-                this->connectPort = atol(words[1]);
-                if (this->connectPort != 0) {
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(6);
-                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                        words[3]);
-                }
-            } else if (MACRO_CALL(OS_Func::__stricmp)(s__name_005a74d4, words[0]) == 0) {
-                strcpy((char*)this->connectName, words[1]);
+            } else {
+                words[word][length++] = character;
+                ++index;
             }
-            words[0][0] = '\0';
-            words[1][0] = '\0';
+            if (pairComplete) {
+                strcpy(wordCopies[0], words[0]);
+                strcpy(wordCopies[1], words[1]);
+                if (MACRO_CALL(OS_Func::__stricmp)(s__connect_005a74e4, words[0]) == 0) {
+                    this->useTCPIP = TRUE;
+                    // The address goes into connectTarget, at most 29 characters; a port follows a colon.
+                    int const targetLength = min(strlen(words[1]), 29);
+                    memset(this->connectTarget, 0, sizeof(this->connectTarget));
+                    int colon = 0;
+                    for (; colon < targetLength; ++colon) {
+                        char const targetCharacter = words[1][colon];
+                        this->connectTarget[colon] = targetCharacter;
+                        if (targetCharacter == ':') {
+                            this->connectPort = atol(words[1] + colon + 1);
+                            break;
+                        }
+                    }
+                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(5);
+                    MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
+                        wordCopies[1]);
+                    if (this->connectPort != 0) {
+                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
+                            6);
+                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
+                            wordCopies[1] + colon + 1);
+                    }
+                } else if (MACRO_CALL(OS_Func::__stricmp)(s__host_005a74dc, words[0]) == 0) {
+                    this->useTCPIP = TRUE;
+                    this->willHost = 1;
+                    this->connectPort = atol(words[1]);
+                    if (this->connectPort != 0) {
+                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
+                            6);
+                        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
+                            wordCopies[1]);
+                    }
+                } else if (MACRO_CALL(OS_Func::__stricmp)(s__name_005a74d4, words[0]) == 0) {
+                    strcpy((char*)this->connectName, words[1]);
+                }
+                words[0][0] = '\0';
+                words[1][0] = '\0';
+            }
         }
         if (!this->useTCPIP) {
             return;
         }
         if (strlen(MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0))
             == 0) {
-            // Without a player name the default one is used: "Lord Crusader" from the game options texts.
+            // Without a player name the default one from the game options texts is used.
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(0);
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
@@ -139,13 +146,11 @@ namespace Synchrony {
         }
         // The original sets isHost and starts the session through the global instance.
         DAT_GameSynchronyState::instance.isHost = this->willHost;
-        if (this->willHost) {
+        if (DAT_GameSynchronyState::instance.isHost) {
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::initializeMultiplayerLobby, this)();
             if (MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::initializeDirectPlayAndCreateOrJoinSession,
                     DAT_GameSynchronyState::ptr)(FALSE)
-                < 0) {
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::disconnectDPlay, this)();
-            } else {
+                >= 0) {
                 DAT_GameSynchronyState::instance.field_0x106ee4 = 1;
                 DAT_GameCore::instance.menuTabToSwitchTo.tabType = 0;
                 MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
@@ -157,6 +162,8 @@ namespace Synchrony {
                 MACRO_CALL_MEMBER(Game::GameStateStructures_Func::resetTeams, DAT_GameState::ptr)();
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                     Commands::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+            } else {
+                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::disconnectDPlay, this)();
             }
         } else {
             this->nextModalDialog = UI::Enums::MMT_WAITING_FOR_HOST;

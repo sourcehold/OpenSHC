@@ -24,16 +24,18 @@ namespace Synchrony {
     {
         // The last four messages, newest at the bottom, each shown for ten seconds.
         this->chatMessageRenderIndex = this->DAT_ChatMessageArrayIndex;
+        int const x = xPos;
         for (int message = 4; message != 0; --message) {
+            // xPos is the line's text cursor, reset at every line: this keeps the saved x in its own stack slot
+            xPos = x;
             if (this->DAT_ChatEventArray[this->chatMessageRenderIndex].flag == 1) {
-                int const index = this->chatMessageRenderIndex;
-                if ((int)(timeGetTime() - this->DAT_ChatEventArray[index].time) > 10000) {
-                    this->DAT_ChatEventArray[index].flag = 0;
+                if ((int)(timeGetTime() - this->DAT_ChatEventArray[this->chatMessageRenderIndex].time) > 10000) {
+                    this->DAT_ChatEventArray[this->chatMessageRenderIndex].flag = 0;
                 } else {
-                    int const sender = this->DAT_ChatEventArray[index].subjectPlayer;
+                    int const sender = this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer;
                     int const lordID = DAT_GameState::instance.playerDataArray[sender].lordID;
                     int width = MACRO_CALL_MEMBER(Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
-                                    this->DAT_ChatMessageSubjectPlayerNameArray[index], 19)
+                                    this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], 19)
                         + 6;
                     width += MACRO_CALL_MEMBER(Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
                                  this->DAT_ChatMessageArray[this->chatMessageRenderIndex], 19)
@@ -50,7 +52,6 @@ namespace Synchrony {
                                 != DAT_GameState::instance.playerDataArray[sender].lordUID
                             || DAT_UnitsState::instance.units[lordID].logicalState != Map::Units::ULS_NORMAL)
                         && (int)(DAT_GameCore::instance.mapTimeInTicks - DAT_GameCore::instance.section1127) > 200) {
-                        // "(deceased)"
                         width
                             += MACRO_CALL_MEMBER(Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
                                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -60,11 +61,10 @@ namespace Synchrony {
                     }
                     DAT_PencilRenderCore::instance.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
                     MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
-                        DAT_PencilRenderCore::ptr)(xPos - 5, yPos - 4, width + xPos, yPos + 9, 16);
+                        DAT_PencilRenderCore::ptr)(x - 5, yPos - 4, width + x, yPos + 9, 16);
                     DAT_PencilRenderCore::instance.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
-                    int textX = xPos;
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], textX, yPos,
+                        this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], xPos, yPos,
                         Text::TTA_LEFT,
                         DAT_RenderingDefinedData::instance
                             .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor
@@ -75,22 +75,21 @@ namespace Synchrony {
                                 != DAT_GameState::instance.playerDataArray[sender].lordUID
                             || DAT_UnitsState::instance.units[lordID].logicalState != Map::Units::ULS_NORMAL)
                         && (int)(DAT_GameCore::instance.mapTimeInTicks - DAT_GameCore::instance.section1127) > 200) {
-                        textX += 6;
-                        // "(deceased)"
+                        xPos += 6;
                         MACRO_CALL_MEMBER(
                             Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
                             MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 44),
-                            textX, yPos, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 19, TRUE, 0);
+                            xPos, yPos, Text::TTA_LEFT, Rendering::Colors::COL_B8EEFB, 0, 19, TRUE, 0);
                     }
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        this->DAT_ChatMessageArray[this->chatMessageRenderIndex], textX + 6, yPos, Text::TTA_LEFT,
+                        this->DAT_ChatMessageArray[this->chatMessageRenderIndex], xPos + 6, yPos, Text::TTA_LEFT,
                         Rendering::Colors::COL_B8EEFB, 0, 19, TRUE, 0);
                     int const recipient = this->DAT_ChatEventArray[this->chatMessageRenderIndex].objectPlayer;
                     if (recipient != 0) {
                         MACRO_CALL_MEMBER(
                             Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                            this->DAT_ChatMessageObjectPlayerNameArray[this->chatMessageRenderIndex], textX + 12, yPos,
+                            this->DAT_ChatMessageObjectPlayerNameArray[this->chatMessageRenderIndex], xPos + 12, yPos,
                             Text::TTA_LEFT,
                             DAT_RenderingDefinedData::instance
                                 .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[recipient]],
@@ -99,7 +98,6 @@ namespace Synchrony {
                 }
             }
             --this->chatMessageRenderIndex;
-            // Back to the last of the 20 chat slots.
             if (this->chatMessageRenderIndex < 0) {
                 this->chatMessageRenderIndex = 19;
             }
