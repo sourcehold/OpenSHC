@@ -272,7 +272,7 @@ namespace UI {
                                 ++i) {
                                 DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
                             }
-                            if (!DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                            if (DAT_GameSynchronyState::instance.currentPlayerSlotID == 0) {
                                 DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
                             }
                             DAT_GameSynchronyState::instance
@@ -292,7 +292,7 @@ namespace UI {
                         for (int i = 0; i < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray); ++i) {
                             DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
                         }
-                        if (!DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                        if (DAT_GameSynchronyState::instance.currentPlayerSlotID == 0) {
                             DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
                         }
                         DAT_GameSynchronyState::instance
