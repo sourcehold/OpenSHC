@@ -8,6 +8,7 @@
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/Enums/EditorAffectType.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransition.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/Enums/MapOrientationInt.hpp"
@@ -132,18 +133,18 @@ namespace UI {
             Map::Enums::MapOrientationInt orientation;
             int const tileY = DAT_ViewportRenderState::instance.viewportState.mouseTileY;
             int const tileX = DAT_ViewportRenderState::instance.viewportState.mouseTileX;
-            // the click starts: its tile is kept, and whether it is on sea or on the unnamed 0x40 kind
+            // the click starts: its tile is kept, and whether it lands on water (sea or the 0x40 kind)
             if (DAT_MouseState::instance.leftClickStart) {
                 orientation = DAT_TileMapState::instance.mapOrientation;
                 DAT_TileMapState::instance.DAT_ClickedTileX = tileX;
                 DAT_TileMapState::instance.DAT_ClickedTileY = tileY;
                 if (MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                         DAT_ViewportRenderState::ptr)(tileX, tileY)) {
-                    DAT_TileMapState::instance.editorAffectType = 0;
+                    DAT_TileMapState::instance.editorAffectType = Map::Enums::EAT_LAND;
                     if (DAT_TileMapState::instance
                             .LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + tileX]
                         & (Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_UNNAMED_0x40)) {
-                        DAT_TileMapState::instance.editorAffectType = 1;
+                        DAT_TileMapState::instance.editorAffectType = Map::Enums::EAT_WATER;
                     }
                 }
             } else {
