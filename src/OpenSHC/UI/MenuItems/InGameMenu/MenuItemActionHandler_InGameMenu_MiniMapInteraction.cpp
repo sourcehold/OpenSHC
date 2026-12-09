@@ -2,7 +2,7 @@
 
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
@@ -29,10 +29,10 @@ namespace UI {
                 return;
             }
             // no scrolling while a wall, stair or crenel is being dragged out
-            if ((DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Commands::M_MAPPER_WALL
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Commands::M_MAPPER_WOODWALL
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Commands::M_MAPPER_STAIR
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Commands::M_MAPPER_CRENAL)
+            if ((DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_WALL
+                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_WOODWALL
+                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_STAIR
+                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_CRENAL)
                 && DAT_MouseState::instance.leftClickState) {
                 return;
             }

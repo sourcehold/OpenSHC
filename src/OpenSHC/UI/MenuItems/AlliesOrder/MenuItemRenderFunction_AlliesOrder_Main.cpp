@@ -1,9 +1,9 @@
 #include "../AlliesOrder.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -35,7 +35,7 @@ namespace UI {
         {
             if (button == -2) {
                 MACRO_CALL(
-                    OpenSHC::UI::Rendering_Func::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk)();
+                    OpenSHC::UI::Drawing_Func::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk)();
                 return;
             }
             if (button >= 10) {
@@ -44,7 +44,7 @@ namespace UI {
                     DAT_00df5200::instance = 0;
                 }
                 MACRO_CALL(
-                    OpenSHC::UI::Rendering_Func::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk)();
+                    OpenSHC::UI::Drawing_Func::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk)();
                 if (DAT_ButtonCurrentlyInteracting::instance) {
                     if (button == 10) {
                         // "Clear Orders"
@@ -64,7 +64,7 @@ namespace UI {
             if (button <= 6 && button != -1) {
                 --button;
                 if (button >= DAT_EnemyArrayIndex::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonX::instance + 71, DAT_ButtonY::instance + 71, COL_BLACK::instance.shortValue);
                 } else {
@@ -73,38 +73,38 @@ namespace UI {
                     if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[button] == -1) {
                         ai = DAT_GameSynchronyState::instance.currentAIArray[button];
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, button + 546,
                         DAT_ButtonX::instance, DAT_ButtonY::instance);
                     if (ai == 0) {
                         // a human: the lord's icon, or the own face
                         if (DAT_GameCore::instance.lordIcons[button] == 0) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 539,
                                 DAT_ButtonX::instance, DAT_ButtonY::instance);
                         } else if (DAT_GameCore::instance.lordIcons[button] == 1) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 540,
                                 DAT_ButtonX::instance, DAT_ButtonY::instance);
                         } else if (DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[button + 19] > 0) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 541,
                                 DAT_ButtonX::instance, DAT_ButtonY::instance);
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawBitmapFace,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawBitmapFace,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 button + 19, DAT_ButtonX::instance + 4, DAT_ButtonY::instance + 4);
                         }
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, ai + 522,
                             DAT_ButtonX::instance, DAT_ButtonY::instance);
                     }
                     if (DAT_ButtonCurrentlyInteracting::instance) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 514,
                             DAT_ButtonX::instance - 6, DAT_ButtonY::instance - 6,
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 513, 0);
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 574,
                             DAT_ButtonX::instance - 10, DAT_ButtonY::instance - 8,
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 575, 0);

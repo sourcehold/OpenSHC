@@ -15,7 +15,7 @@ namespace AI {
     void AIVState::aiPlaceQuarryAndOxtether(int playerID)
     {
         if (!MACRO_CALL_MEMBER(Game::GameStateStructures_Func::checkRequiredResourcesForBuildingOrPlanToBuy,
-                DAT_GameState::ptr)(Commands::M_MAPPER_QUARRY, playerID, FALSE)
+                DAT_GameState::ptr)(Map::M_MAPPER_QUARRY, playerID, FALSE)
             || DAT_BuildingsState::instance.unknownCountdown01 < 20) {
             return;
         }
@@ -36,9 +36,9 @@ namespace AI {
                   .y;
         MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID,
             quarryXOffset + this->buildingApproriateGridXPosition * 5,
-            quarryYOffset + this->buildingAppropriateGridYPosition * 5, Commands::M_MAPPER_QUARRY,
+            quarryYOffset + this->buildingAppropriateGridYPosition * 5, Map::M_MAPPER_QUARRY,
             MACRO_CALL_MEMBER(Map::TileMapState_Func::getBuildingSizeForCommandBuildingType, DAT_TileMapState::ptr)(
-                Commands::M_MAPPER_QUARRY),
+                Map::M_MAPPER_QUARRY),
             // rotation 15 is a magic value: the building ends up with rotation 0
             // unless DAT_TileMapState::skipPlacementCheck is set
             15);
@@ -58,9 +58,9 @@ namespace AI {
             int const yOffset = DAT_AIVDefinedData::instance.OffsetsForSpotCheckThreeByThreeAreaOnTheSide[side].y;
             MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID,
                 xOffset + this->buildingApproriateGridXPosition * 5,
-                yOffset + this->buildingAppropriateGridYPosition * 5, Commands::M_MAPPER_OXENBASE,
+                yOffset + this->buildingAppropriateGridYPosition * 5, Map::M_MAPPER_OXENBASE,
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::getBuildingSizeForCommandBuildingType, DAT_TileMapState::ptr)(
-                    Commands::M_MAPPER_OXENBASE),
+                    Map::M_MAPPER_OXENBASE),
                 // rotation 15 is a magic value: the building ends up with rotation 0
                 // unless DAT_TileMapState::skipPlacementCheck is set
                 15);

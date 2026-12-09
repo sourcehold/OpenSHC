@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -158,7 +158,7 @@ namespace UI {
             }
         }
         if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_MenuHandlerState::instance.x + 171, DAT_MenuHandlerState::instance.y + 474, foodValue, FALSE);
         }
         total += foodValue;
@@ -215,7 +215,7 @@ namespace UI {
             }
         }
         if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_MenuHandlerState::instance.x + 171, DAT_MenuHandlerState::instance.y + 498, taxValue, FALSE);
         }
         total += taxValue;
@@ -253,7 +253,7 @@ namespace UI {
             }
         }
         if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_MenuHandlerState::instance.x + 171, DAT_MenuHandlerState::instance.y + 522, crowdingValue, FALSE);
         }
         total += crowdingValue;
@@ -279,7 +279,7 @@ namespace UI {
             fearValue = 0;
         }
         if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_MenuHandlerState::instance.x + 171, DAT_MenuHandlerState::instance.y + 546, fearValue, FALSE);
         }
         total += fearValue;
@@ -318,7 +318,7 @@ namespace UI {
             religionValue += 50;
         }
         if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_MenuHandlerState::instance.x + 333, DAT_MenuHandlerState::instance.y + 474, religionValue, FALSE);
         }
         total += religionValue;
@@ -348,7 +348,7 @@ namespace UI {
             aleValue = 200;
         }
         if (DAT_GameCore::instance.popularityMessagePage == 0) {
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_MenuHandlerState::instance.x + 333, DAT_MenuHandlerState::instance.y + 498, aleValue, FALSE);
         }
         total += aleValue;
@@ -364,7 +364,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 9),
                 textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_PopularityMessageLayout::instance[eventRows[0]][1] - 22 + DAT_MenuHandlerState::instance.x,
                 DAT_PopularityMessageLayout::instance[eventRows[0]][2] - 1 + DAT_MenuHandlerState::instance.y, 400,
                 FALSE);
@@ -382,7 +382,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 149),
                 textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_PopularityMessageLayout::instance[row][1] - 22 + DAT_MenuHandlerState::instance.x,
                 DAT_PopularityMessageLayout::instance[row][2] - 1 + DAT_MenuHandlerState::instance.y,
                 DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -400,7 +400,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 150),
                 textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_PopularityMessageLayout::instance[eventRows[2]][1] - 22 + DAT_MenuHandlerState::instance.x,
                 DAT_PopularityMessageLayout::instance[eventRows[2]][2] - 1 + DAT_MenuHandlerState::instance.y,
                 DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -418,7 +418,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 139),
                 textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_PopularityMessageLayout::instance[eventRows[3]][1] - 22 + DAT_MenuHandlerState::instance.x,
                 DAT_PopularityMessageLayout::instance[eventRows[3]][2] - 1 + DAT_MenuHandlerState::instance.y,
                 DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -436,7 +436,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 145),
                 textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_PopularityMessageLayout::instance[eventRows[4]][1] - 22 + DAT_MenuHandlerState::instance.x,
                 DAT_PopularityMessageLayout::instance[eventRows[4]][2] - 1 + DAT_MenuHandlerState::instance.y,
                 DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -454,7 +454,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 146),
                 textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_PopularityMessageLayout::instance[eventRows[5]][1] - 22 + DAT_MenuHandlerState::instance.x,
                 DAT_PopularityMessageLayout::instance[eventRows[5]][2] - 1 + DAT_MenuHandlerState::instance.y,
                 DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -472,7 +472,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 179),
                 textX, textY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_PopularityMessageLayout::instance[eventRows[6]][1] - 22 + DAT_MenuHandlerState::instance.x,
                 DAT_PopularityMessageLayout::instance[eventRows[6]][2] - 1 + DAT_MenuHandlerState::instance.y,
                 DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -486,7 +486,7 @@ namespace UI {
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORTS, 4),
             monthX, monthY, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-        MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+        MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
             DAT_TextManagerObject::instance.currentXOffset_0x0 + 250 + DAT_MenuHandlerState::instance.x,
             DAT_MenuHandlerState::instance.y + 577, total, TRUE);
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;

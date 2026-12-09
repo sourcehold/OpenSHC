@@ -6,7 +6,7 @@
 #include "OpenSHC/UI/MenuItems/TutorialBox.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -252,8 +252,7 @@ namespace UI {
                 ++DAT_00df5590::instance;
                 DAT_00df5588::instance = 0;
             }
-            if (DAT_TileMapState::instance.currentMapperCommand == Commands::M_MAPPER_NULL
-                && DAT_00df5590::instance == 4) {
+            if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_NULL && DAT_00df5590::instance == 4) {
                 DAT_00df5560::instance = 1;
             }
             break;

@@ -2,12 +2,12 @@
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/AI/AIV/AIVSpec.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Map/ClimbData.hpp"
 #include "OpenSHC/Map/Entities/Entity.hpp"
 #include "OpenSHC/Map/Moat.hpp"
 #include "OpenSHC/Map/PitchDitch.hpp"
 #include "OpenSHC/Map/Units/Unit.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -379,7 +379,7 @@ namespace Synchrony {
         this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         if (!dontSendSyncCommand) {
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Commands::GCT_ANNOUNCE_PLAYER_INFORMATION_AVAILABLE_AIVSSPECIALTRANSMITLOGIC);
+                Synchrony::GCT_ANNOUNCE_PLAYER_INFORMATION_AVAILABLE_AIVSSPECIALTRANSMITLOGIC);
         }
     }
 
