@@ -105,13 +105,13 @@ namespace UI {
                     int const second = overallOrder[i + 1];
                     int const secondScore = MACRO_CALL(OpenSHC::UI::GreatestLord_Func::ComputeSkMasterScore)(second);
                     if (firstScore < secondScore
-                        || firstScore == secondScore
+                        || (firstScore == secondScore
                             && (DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[first]
                                     < DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[second]
-                                || DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[first]
+                                || (DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[first]
                                         == DAT_GameSynchronyState::instance.finalResults.finalTimeAlive[second]
                                     && DAT_GameState::instance.mapAndTime.playerIsAlive[first]
-                                        < DAT_GameState::instance.mapAndTime.playerIsAlive[second])) {
+                                        < DAT_GameState::instance.mapAndTime.playerIsAlive[second])))) {
                         overallOrder[i] = second;
                         overallOrder[i + 1] = first;
                     }
