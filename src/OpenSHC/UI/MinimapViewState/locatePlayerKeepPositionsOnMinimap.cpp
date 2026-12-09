@@ -1,5 +1,7 @@
 #include "../MinimapViewState.func.hpp"
 
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
+
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
@@ -31,12 +33,12 @@ namespace UI {
         // the other row parity read on its own (as viewportHeight + 1, the compiler recomputes it and loses the match)
         int const otherParity = DAT_ViewportRenderState::instance.viewportState.viewportHeight + 1;
         int rowParity = otherParity;
-        if (DAT_TileMapState::instance.mapOrientation != 0) {
-            if (DAT_TileMapState::instance.mapOrientation == 6) {
+        if (DAT_TileMapState::instance.mapOrientation != OpenSHC::Map::Enums::MO_NORTH) {
+            if (DAT_TileMapState::instance.mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                 orientationOffset = 80408;
-            } else if (DAT_TileMapState::instance.mapOrientation == 4) {
+            } else if (DAT_TileMapState::instance.mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
                 orientationOffset = 160808;
-            } else if (DAT_TileMapState::instance.mapOrientation == 2) {
+            } else if (DAT_TileMapState::instance.mapOrientation == OpenSHC::Map::Enums::MO_EAST) {
                 orientationOffset = 241208;
             }
         }
