@@ -96,16 +96,17 @@ namespace UI {
                 // over the map; the original has this block twice, word for word: here and after the flip
                 if (this->unk_resetViewportRelated == 2 && DAT_WindowAndDirectDraw::instance.pendingBltMode != 2) {
                     ++this->mbr_0xcc;
+                    sourceRect.left = 0;
                     sourceRect.top = DAT_WindowAndDirectDraw::instance.resolutionY - 128;
+                    sourceRect.right = DAT_WindowAndDirectDraw::instance.resolutionX;
                     sourceRect.bottom = DAT_WindowAndDirectDraw::instance.resolutionY;
                     destinationRect.left = this->clientOnScreenCoords.left;
-                    destinationRect.bottom
-                        = DAT_WindowAndDirectDraw::instance.resolutionY + this->clientOnScreenCoords.top;
+                    destinationRect.top
+                        = DAT_WindowAndDirectDraw::instance.resolutionY + this->clientOnScreenCoords.top - 128;
                     destinationRect.right
                         = this->clientOnScreenCoords.left + DAT_WindowAndDirectDraw::instance.resolutionX;
-                    sourceRect.right = DAT_WindowAndDirectDraw::instance.resolutionX;
-                    destinationRect.top = destinationRect.bottom - 128;
-                    sourceRect.left = 0;
+                    destinationRect.bottom
+                        = DAT_WindowAndDirectDraw::instance.resolutionY + this->clientOnScreenCoords.top;
                     MACRO_CALL_MEMBER(
                         OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
@@ -146,16 +147,17 @@ namespace UI {
                 // the menu bar or panel again, as after the map blit
                 if (this->unk_resetViewportRelated == 2 && DAT_WindowAndDirectDraw::instance.pendingBltMode != 2) {
                     ++this->mbr_0xcc;
+                    sourceRect.left = 0;
                     sourceRect.top = DAT_WindowAndDirectDraw::instance.resolutionY - 128;
+                    sourceRect.right = DAT_WindowAndDirectDraw::instance.resolutionX;
                     sourceRect.bottom = DAT_WindowAndDirectDraw::instance.resolutionY;
                     destinationRect.left = this->clientOnScreenCoords.left;
-                    destinationRect.bottom
-                        = DAT_WindowAndDirectDraw::instance.resolutionY + this->clientOnScreenCoords.top;
+                    destinationRect.top
+                        = DAT_WindowAndDirectDraw::instance.resolutionY + this->clientOnScreenCoords.top - 128;
                     destinationRect.right
                         = this->clientOnScreenCoords.left + DAT_WindowAndDirectDraw::instance.resolutionX;
-                    sourceRect.right = DAT_WindowAndDirectDraw::instance.resolutionX;
-                    destinationRect.top = destinationRect.bottom - 128;
-                    sourceRect.left = 0;
+                    destinationRect.bottom
+                        = DAT_WindowAndDirectDraw::instance.resolutionY + this->clientOnScreenCoords.top;
                     MACRO_CALL_MEMBER(
                         OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
