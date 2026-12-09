@@ -257,7 +257,6 @@ namespace UI {
                 xPos -= 2;
             }
         }
-        // the colour table: per colour slot four animation frames in the two colour modes
         uint color;
         // declared once for both unit loops (declared in each loop they take other stack slots)
         int row;
