@@ -123,16 +123,16 @@ namespace UI {
             DAT_MouseState::instance.field_0x1dc = -1;
             DAT_MouseState::instance.savedSelectionBoxState = DAT_MouseState::instance.selectionBoxState;
             DAT_TileMapState::instance.DAT_SelectionIconType = 0;
-            if (70 < (int)(now - DAT_TileMapState::instance.cursorAnimationTime)) {
+            if ((int)(now - DAT_TileMapState::instance.cursorAnimationTime) > 70) {
                 DAT_TileMapState::instance.cursorAnimationTime = now;
                 ++DAT_TileMapState::instance.cursorOverlayAnimationFrame;
-                if (16 < DAT_TileMapState::instance.cursorOverlayAnimationFrame) {
+                if (DAT_TileMapState::instance.cursorOverlayAnimationFrame > 16) {
                     DAT_TileMapState::instance.cursorOverlayAnimationFrame = 1;
                 }
                 ++DAT_TileMapState::instance.flagAnimationFrame;
             }
-            if (0
-                < DAT_UnitsState::instance.unitCountOfSelection[DAT_GameSynchronyState::instance.currentPlayerSlotID]) {
+            if (DAT_UnitsState::instance.unitCountOfSelection[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                > 0) {
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::drawFlagsAndUnitDestinations, DAT_TribesState::ptr)(
                     DAT_TribesState::instance.DAT_CurrentTribeID);
             }
@@ -174,7 +174,7 @@ namespace UI {
                         }
                     }
                     MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
-                    if (0 < DAT_UnitsState::instance.totalUnitsInSelection) {
+                    if (DAT_UnitsState::instance.totalUnitsInSelection > 0) {
                         id = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::createUnitSelection, DAT_UnitsState::ptr)();
                         if (!id) {
                             return;
@@ -306,7 +306,7 @@ namespace UI {
                     return;
                 }
                 DAT_UnitsState::instance.lastSelectedUnitID = 0;
-                if (0 < DAT_UnitsState::instance.totalUnitsInSelection) {
+                if (DAT_UnitsState::instance.totalUnitsInSelection > 0) {
                     MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueEscapeCommand, DAT_UnitsState::ptr)();
                     MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
                 }
@@ -394,12 +394,14 @@ namespace UI {
                             // the power's range
                             for (int playerID = 1; playerID < countof(DAT_GameState::instance.playerDataArray);
                                 ++playerID) {
-                                if (0 < DAT_GameState::instance.playerDataArray[playerID]
+                                if (DAT_GameState::instance.playerDataArray[playerID]
                                             .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
                                             .id
-                                    && 0 < DAT_GameState::instance.playerDataArray[playerID]
+                                        > 0
+                                    && DAT_GameState::instance.playerDataArray[playerID]
                                             .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                             .id
+                                        > 0
                                     && DAT_GameState::instance.mapAndTime
                                             .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                         != DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
@@ -508,7 +510,7 @@ namespace UI {
                         DAT_UnitsState::instance.lastSelectedUnitID
                             = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox, DAT_UnitsState::ptr)(
                                 Map::Units::Selection::UHBF_ANY);
-                        if (0 < DAT_UnitsState::instance.totalUnitsInSelection) {
+                        if (DAT_UnitsState::instance.totalUnitsInSelection > 0) {
                             DAT_UnitsState::instance.someSelectedUnitID = 0;
                             DAT_MouseState::instance.selectionBoxState = 1;
                             MACRO_CALL_MEMBER(Input::MouseState_Func::extendSelectionBoxToMouse, DAT_MouseState::ptr)();
@@ -1429,7 +1431,7 @@ namespace UI {
                                 canMove = TRUE;
                                 id = MACRO_CALL_MEMBER(
                                     Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
-                                if (0 < id) {
+                                if (id > 0) {
                                     attackRange = DAT_UnitsState::instance.units[id].tile;
                                     dword toArea = DAT_TileMapState::instance.PathConnectionLayer[attackRange];
                                     if ((DAT_TileMapState::instance.LogicLayer[attackRange] & L_MOAT)) {
@@ -1870,7 +1872,7 @@ namespace UI {
                             MACRO_CALL_MEMBER(
                                 Map::Units::UnitsState_Func::selectFirstUnitInDragBoxAnyPlayer, DAT_UnitsState::ptr)();
                             DAT_UnitsState::instance.someSelectedUnitID = -1;
-                            if (0 < DAT_UnitsState::instance.totalUnitsInSelection) {
+                            if (DAT_UnitsState::instance.totalUnitsInSelection > 0) {
                                 DAT_UnitsState::instance.someSelectedUnitID = 0;
                             }
                             DAT_MouseState::instance.selectionBoxState = 1;
@@ -2098,7 +2100,7 @@ namespace UI {
                                                     DAT_TribesState::instance.rallyCount = 9;
                                                 }
                                             } else {
-                                                if (9 < DAT_TribesState::instance.rallyCount) {
+                                                if (DAT_TribesState::instance.rallyCount > 9) {
                                                     DAT_TribesState::instance.rallyCount = 9;
                                                 } else if (DAT_TribesState::instance.rallyCount == 1) {
                                                     MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::giveMoveCommand,
