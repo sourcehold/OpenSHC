@@ -25897,7 +25897,7 @@ SHC_3BB0A8C1_0x004AEF5C | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004AEF60 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004AEF70 | 97.2% | AI name index loads scheduled differently; the structurally closer variation-local form (kind .995, 96.6%) is a comment in the source
+SHC_3BB0A8C1_0x004AEF70 | 96.6% | AI name call: loads ordered colour, AI type, ButtonY, variation, ButtonX (original colour, ButtonY, AI type, ButtonX, variation), so ButtonY/ButtonX take ecx/edx instead of edx/edi and the lea operands swap
 
 SHC_3BB0A8C1_0x004AF4C0 | 100.0% | Reimplemented
 
