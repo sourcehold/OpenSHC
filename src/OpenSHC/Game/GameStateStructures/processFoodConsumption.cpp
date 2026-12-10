@@ -7,6 +7,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Game/Player/Enums/RationsSettingEnum.hpp"
 #include "OpenSHC/Game/Resources/FoodTypeEnum.hpp"
 #include "OpenSHC/Game/Resources/FoodTypeEnumInt.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -61,20 +62,21 @@ namespace Game {
             if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY
                 && MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::isAIPlayer, DAT_GameSynchronyState::ptr)(
                     playerID)) {
+                // AI players eat at 60% speed
                 PLAYER_FIELD(int, foodClockSpeed) = (clockSpeed * 60) / 100;
             }
             switch (PLAYER_FIELD(int, rationsSetting)) {
-            case 0:
+            case Player::Enums::RSE_NO_RATIONS:
                 PLAYER_FIELD(int, foodClockSpeed) = 0;
                 PLAYER_FIELD(int, foodTypesCurrentlyEaten) = 0;
                 break;
-            case 1:
+            case Player::Enums::RSE_SMALL_RATIONS:
                 PLAYER_FIELD(int, foodClockSpeed) = PLAYER_FIELD(int, foodClockSpeed) / 2;
                 break;
-            case 3:
+            case Player::Enums::RSE_EXTRA_RATIONS:
                 PLAYER_FIELD(int, foodClockSpeed) = (PLAYER_FIELD(int, foodClockSpeed) * 3) / 2;
                 break;
-            case 4:
+            case Player::Enums::RSE_DOUBLE_RATIONS:
                 PLAYER_FIELD(int, foodClockSpeed) = PLAYER_FIELD(int, foodClockSpeed) * 2;
             }
             if (PLAYER_FIELD(int, foodClockSpeed) != 0) {
@@ -82,6 +84,8 @@ namespace Game {
                     = ((15000 / PLAYER_FIELD(int, foodClockSpeed)) * PLAYER_FIELD(int, totalFood)) / 800;
             }
             if (DAT_GameState::instance.mapAndTime.monthChanged != 0) {
+                // the stored levels are shorts, and the original compares the truncated value below: an int local
+                // measured 0.935 against 0.979 in quick_diff
                 short const leftover = PLAYER_FIELD(int, foodStorageLevel);
                 PLAYER_FIELD(short, foodStorageLevelLastLastMonth) = PLAYER_FIELD(short, foodStorageLevelLastMonth);
                 PLAYER_FIELD(short, foodStorageLevelLastMonth) = leftover;
@@ -100,7 +104,7 @@ namespace Game {
                             DAT_CounterFoodWarningInterval::instance = 0;
                         }
                     } else if (leftover < 2 && leftover != PLAYER_FIELD(short, foodStorageLevelLastLastMonth)
-                        && PLAYER_FIELD(int, rationsSetting) != 0) {
+                        && PLAYER_FIELD(int, rationsSetting) != Player::Enums::RSE_NO_RATIONS) {
                         if (leftover == 1) {
                             if (!MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying,
                                     DAT_SoundSystemState::ptr)()) {
@@ -117,6 +121,7 @@ namespace Game {
                     }
                 }
             }
+            // one food item is eaten each time the food clock passes 15000
             PLAYER_FIELD(int, foodClock) += PLAYER_FIELD(int, foodClockSpeed);
             if (PLAYER_FIELD(int, foodClock) > 15000) {
                 PLAYER_FIELD(int, foodClock) = 0;
