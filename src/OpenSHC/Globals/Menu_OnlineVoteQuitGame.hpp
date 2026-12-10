@@ -21,3 +21,8 @@ MACRO_STRUCT_RESOLVER(Menu, false, Address::SHC_3BB0A8C1_0x00B97A90) Menu_Online
 } // namespace OpenSHC
 
 MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B97A90);
+
+// Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.
+template <>
+struct StructResolver::Instance<OpenSHC::UI::Menu, Address::SHC_3BB0A8C1_0x00B97A90>
+    : StructResolver::ConstructedInstance<OpenSHC::UI::Menu, Address::SHC_3BB0A8C1_0x00B97A90> {};

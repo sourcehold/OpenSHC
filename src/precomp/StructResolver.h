@@ -12,6 +12,14 @@ private:
         static T* const ptr;
     };
 
+    // For a global the original constructs with arguments: its Globals header specializes Instance to derive from
+    // this. There is no generic definition of instance, so no file can create a default-constructed one; the single
+    // definition, with the constructor arguments, is in Global/Init, where the compiler generates its initializer.
+    template <typename T, int gameAddress> struct ConstructedInstance {
+        static T instance;
+        static T* const ptr;
+    };
+
     template <typename T, bool implemented, int gameAddress> struct InternalResolver;
     template <typename T, int gameAddress> struct InternalResolver<T, true, gameAddress> {
         typedef typename Instance<T, gameAddress> Holder;
@@ -44,6 +52,8 @@ public:
 };
 
 template <typename T, int address> T* const StructResolver::Extern<T, address>::ptr = &instance;
+
+template <typename T, int address> T* const StructResolver::ConstructedInstance<T, address>::ptr = &instance;
 
 template <int address> bool StructResolver::AddressUsageKeeper<address>::initialized = false;
 

@@ -8,10 +8,10 @@
 // from this definition.
 template <>
 OpenSHC::UI::DisplayElement
-    StructResolver::Instance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF4C98>::instance(
+    StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF4C98>::instance(
         OpenSHC::DE::SHCDE::OST_GAME_SPEED, 770, 9, 0,
         OpenSHC::UI::DisplayElements_Func::RenderGameSpeedTextDisplayElement::get(),
         OpenSHC::UI::Enums::DEPM_MAIN_MENU_X_Y);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C620
-// `dynamic initializer for 'StructResolver::Instance<OpenSHC::UI::DisplayElement,14634136>::instance''
+// `dynamic initializer for 'StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement,14634136>::instance''

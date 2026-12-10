@@ -8,10 +8,10 @@
 // compiler from this definition.
 template <>
 OpenSHC::UI::DisplayElement
-    StructResolver::Instance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF480C>::instance(
+    StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF480C>::instance(
         OpenSHC::DE::SHCDE::OST_WIN_TIMER, 0, 8, 0,
         OpenSHC::UI::DisplayElements_Func::RenderTimeUntilVictoryDisplayElement::get(),
         OpenSHC::UI::Enums::DEPM_RESOLUTION_Y);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C660
-// `dynamic initializer for 'StructResolver::Instance<OpenSHC::UI::DisplayElement,14632972>::instance''
+// `dynamic initializer for 'StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement,14632972>::instance''
