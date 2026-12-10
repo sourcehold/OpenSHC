@@ -1,7 +1,7 @@
 #include "../TileMapState.func.hpp"
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransition.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Rocks/Enums/EditorRockType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -24,7 +24,7 @@ namespace Map {
         this->editorSnapToMode = 0;
         this->editorAffectType = 0;
         this->unknownZero_0x554900 = 0;
-        this->currentMapperCommand = OpenSHC::Commands::M_MAPPER_NULL;
+        this->currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
         this->refreshRelatedOne = 1;
         this->disableElevationRendering = 0;
         this->refreshRelatedTwo = 0;

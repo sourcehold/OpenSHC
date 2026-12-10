@@ -1,6 +1,6 @@
 #include "../ViewportRenderState.func.hpp"
 
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -120,16 +120,16 @@ namespace Rendering {
             }
             if (_unitID == -1) {
                 if (_blendStrength < 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                         DAT_TextureRenderCoreObject::ptr)((GmID)DAT_CurrentlyRenderedSpriteID::instance, _imageID,
                         _drawX, _drawY, (GmID)(DAT_CurrentlyRenderedSpriteID::instance), _gmID, -1 - _blendStrength);
                 } else if (_blendStrength != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(
                         (GmID)DAT_CurrentlyRenderedSpriteID::instance, _imageID, _drawX, _drawY, _blendStrength);
                 } else {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         (eGM)DAT_CurrentlyRenderedSpriteID::instance, _imageID, _drawX, _drawY);
                 }
             } else if (_unitID != 0) {
@@ -149,7 +149,7 @@ namespace Rendering {
                     if (overlayX != 0) {
                         overlayY = (32 - _alpha) / 3;
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationWithBlendingUnk,
+                            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationWithBlendingUnk,
                             DAT_TextureRenderCoreObject::ptr)(_drawX, _drawY, _imageID, _blendStrength,
                             DAT_TextureRenderCoreObject::instance.gmProcessedImageData
                                 + DAT_GMImageOffsets::instance[GMFirstPictureIndex::instance[(
@@ -159,7 +159,7 @@ namespace Rendering {
                         graphicSize = DAT_UnitsState::instance.units[_unitID].drawYOffset;
                         if (graphicSize != 0) {
                             MACRO_CALL_MEMBER(
-                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationWithBlendingUnk,
+                                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationWithBlendingUnk,
                                 DAT_TextureRenderCoreObject::ptr)(_drawX, _drawY, _imageID, _blendStrength,
                                 DAT_TextureRenderCoreObject::instance.gmProcessedImageData
                                     + DAT_GMImageOffsets::instance[GMFirstPictureIndex::instance[(
@@ -170,8 +170,7 @@ namespace Rendering {
                     }
                 }
                 if (_alpha != 0) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationWithBlendingUnk,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationWithBlendingUnk,
                         DAT_TextureRenderCoreObject::ptr)(
                         _drawX, _drawY, _imageID, _blendStrength, (byte*)_gmID, _alpha);
                     if (*this->viewportState.ptrColor != (ushort)COL_MAGENTA::instance.shortValue) {
@@ -191,7 +190,7 @@ namespace Rendering {
                     } else {
                         overlayX = graphicSize;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationUnk,
                         DAT_TextureRenderCoreObject::ptr)(
                         _drawX, graphicSize + _drawY, _imageID, _blendStrength - overlayX, (byte*)_gmID);
                     graphicSize = DAT_UnitsState::instance.units[_unitID].graphicSize;
@@ -211,7 +210,7 @@ namespace Rendering {
                             } else {
                                 overlayY = graphicSize;
                             }
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationUnk,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 _drawX, graphicSize + _drawY, _imageID, _blendStrength - overlayY, image);
                         }
@@ -229,7 +228,7 @@ namespace Rendering {
                             } else {
                                 overlayY = graphicSize;
                             }
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationUnk,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 _drawX, graphicSize + _drawY, _imageID, _blendStrength - overlayY, image);
                         }
@@ -277,7 +276,7 @@ namespace Rendering {
                                 int const animationTick = (DAT_UnitsState::instance.units[_unitID].fixedRng
                                                               + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
                                     % 64;
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(
                                     OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1, overlayX, overlayY);
                             } else if ((unitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM)
@@ -317,7 +316,7 @@ namespace Rendering {
                                 int const animationTick = (DAT_UnitsState::instance.units[_unitID].fixedRng
                                                               + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
                                     % 64;
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(
                                     OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1, overlayX, overlayY);
                             }
@@ -336,28 +335,28 @@ namespace Rendering {
                         = (_blendStrength & 0x10) != 0 ? 0 : DAT_GameSynchronyState::instance.currentPlayerSlotID;
                     DAT_CurrentlyRenderedSpriteID::instance = _gmID;
                     if ((_blendStrength & 0x20) != 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(
                             (GmID)_gmID, _imageID, _drawX, _drawY, (GmID)_gmID, (_blendStrength >> 16) + _imageID, 0);
                     } else if ((_blendStrength & 0xffff0000) != 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(
                             (GmID)_gmID, _imageID, _drawX, _drawY, _blendStrength >> 16);
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((eGM)_gmID, _imageID, _drawX, _drawY);
                     }
                 } else {
                     if ((_blendStrength & 0x20) != 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(
                             (GmID)_gmID, _imageID, _drawX, _drawY, (GmID)_gmID, (_blendStrength >> 16) + _imageID, 0);
                     } else if ((_blendStrength & 0xffff0000) != 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(
                             (GmID)_gmID, _imageID, _drawX, _drawY, _blendStrength >> 16);
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((eGM)_gmID, _imageID, _drawX, _drawY);
                     }
                 }
@@ -370,12 +369,12 @@ namespace Rendering {
                         short const lordRating = DAT_UnitsState::instance.units[_unitID].maxHealthRatingLord;
                         int const barY = DAT_UnitsState::instance.units[_unitID].someDrawYOffset;
                         if (lordRating == 0) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
                                 DAT_UnitsState::instance.units[_unitID].healthbar + 17, barOffsetX + _drawX,
                                 barY - 6 + _drawY);
                         } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
                                 DAT_UnitsState::instance.units[_unitID].healthbar + 228 + lordRating * 11,
                                 barOffsetX + _drawX, barY - 8 + _drawY);
@@ -391,12 +390,12 @@ namespace Rendering {
                             } else {
                                 fearImage = 173 - fearFactor * 11;
                             }
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
                                 DAT_UnitsState::instance.units[_unitID].healthbar + fearImage, barOffsetX + _drawX,
                                 DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 8 + _drawY);
                         } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
                                 DAT_UnitsState::instance.units[_unitID].healthbar + 17, barOffsetX + _drawX,
                                 DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 6 + _drawY);
@@ -411,7 +410,7 @@ namespace Rendering {
                                 == OpenSHC::Map::Units::States::US_MELEE_ATTACK
                             || DAT_UnitsState::instance.units[_unitID].state.generic
                                 == OpenSHC::Map::Units::States::US_MELEE_ATTACK_WALL)) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 447,
                             barOffsetX + _drawX + 2,
                             DAT_UnitsState::instance.units[_unitID].someDrawYOffset - 27 + _drawY, 16);
@@ -419,7 +418,7 @@ namespace Rendering {
                 }
                 short const floaterImage = DAT_UnitsState::instance.units[_unitID].field_0x6e;
                 if (floaterImage != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW, floaterImage + 212,
                         DAT_UnitsState::instance.units[_unitID].drawX,
                         DAT_UnitsState::instance.units[_unitID].drawY - 54
@@ -433,7 +432,7 @@ namespace Rendering {
                     int offsetY = 0;
                     switch (siegeOverlay) {
                     case 1:
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                             DAT_TileMapState::instance.cursorOverlayAnimationFrame + 32,
                             DAT_UnitsState::instance.units[_unitID].field_0x2a - 53
@@ -472,7 +471,7 @@ namespace Rendering {
                             offsetY = 36;
                             break;
                         }
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                             DAT_TileMapState::instance.cursorOverlayAnimationFrame + 116,
                             DAT_UnitsState::instance.units[_unitID].drawX + offsetX,
@@ -511,7 +510,7 @@ namespace Rendering {
                             offsetY = 36;
                             break;
                         }
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                             DAT_TileMapState::instance.cursorOverlayAnimationFrame + 148,
                             DAT_UnitsState::instance.units[_unitID].drawX + offsetX,

@@ -10,7 +10,6 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Map/Version.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -18,6 +17,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -243,7 +243,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
                         DAT_BuildingsState::ptr)(buildingID);
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, this)(
-                        towerOwner, towerX, towerY, OpenSHC::Commands::M_MAPPER_TOWER1_DESTROYED, 3, 15);
+                        towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER1_DESTROYED, 3, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = 1;
@@ -260,7 +260,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
                         DAT_BuildingsState::ptr)(buildingID);
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, this)(
-                        towerOwner, towerX, towerY, OpenSHC::Commands::M_MAPPER_TOWER2_DESTROYED, 4, 15);
+                        towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER2_DESTROYED, 4, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = 1;
@@ -277,7 +277,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
                         DAT_BuildingsState::ptr)(buildingID);
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, this)(
-                        towerOwner, towerX, towerY, OpenSHC::Commands::M_MAPPER_TOWER3_DESTROYED, 5, 15);
+                        towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER3_DESTROYED, 5, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = 1;
@@ -294,7 +294,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
                         DAT_BuildingsState::ptr)(buildingID);
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, this)(
-                        towerOwner, towerX, towerY, OpenSHC::Commands::M_MAPPER_TOWER4_DESTROYED, 6, 15);
+                        towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER4_DESTROYED, 6, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = 1;
@@ -311,7 +311,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding,
                         DAT_BuildingsState::ptr)(buildingID);
                     MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, this)(
-                        towerOwner, towerX, towerY, OpenSHC::Commands::M_MAPPER_TOWER5_DESTROYED, 6, 15);
+                        towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER5_DESTROYED, 6, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
                     replaced = 1;

@@ -8,9 +8,9 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -309,7 +309,7 @@ namespace Rendering {
         } else {
             layerTileIndex = DAT_WindowAndDirectDraw::instance.resolutionY * 2 + 32;
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setMapSurfaceHeightRange,
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setMapSurfaceHeightRange,
             DAT_TextureRenderCoreObject::ptr)(iVar31, layerTileIndex);
         this->viewportState.ptrColor = (DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame
             + this->viewportState.currentCameraOffsetX + DAT_MouseState::instance.screenSpaceX
@@ -359,7 +359,7 @@ namespace Rendering {
                 if ((DAT_00ed3148::instance & 0x30) != 0) {
                     DAT_GmImageAddressToBeRendered::instance = GMFirstPictureIndex::instance[38] + 320;
                     DAT_RenderMap_YOffset::instance = 0;
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderTerrainTilesCenterPiece)();
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderTerrainTilesCenterPiece)();
                 } else {
                     /*
                       draw every tile
@@ -766,8 +766,8 @@ namespace Rendering {
                         *this->viewportState.ptrColor = COL_MAGENTA::instance.shortValue;
                     }
                     if (DAT_RenderMap_RowsLeft::instance != 0xff && bVar13 != 0
-                        && (MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderTerrainTilesCenterPiece)(), bVar12 != 0)) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        && (MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderTerrainTilesCenterPiece)(), bVar12 != 0)) {
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS,
                             DAT_RenderMap_ImageID::instance, DAT_RenderMap_DrawSomeX::instance,
                             (INT_00ed3154::instance - DAT_RenderMap_YOffset::instance)
@@ -783,7 +783,7 @@ namespace Rendering {
                          */
 
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderFunctionResponsibleForManyGameObjects,
+                            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderFunctionResponsibleForManyGameObjects,
                             DAT_TextureRenderCoreObject::ptr)(
                             (char)DAT_GMImageHeaders::instance.imh[DAT_GmImageAddressToBeRendered::instance]
                                     .horizontalOffsetImage
@@ -799,7 +799,7 @@ namespace Rendering {
                                     + (int)DAT_TextureRenderCoreObject::instance.gmProcessedImageData))));
                     }
                     if (local_2c != 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_ANIM_WHITECAPS, local_2c,
                             (DAT_RenderMap_DrawSomeX::instance
                                 - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[173].originX)
@@ -840,7 +840,7 @@ namespace Rendering {
                                       renders wall connections
                                      */
 
-                                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                           renderFunctionResponsibleForManyGameObjects,
                                         DAT_TextureRenderCoreObject::ptr)(DAT_RenderMap_DrawSomeX::instance,
                                         (int)(((iVar26 - uVar32) - _yOffset_01) + INT_00ed3154::instance + 98
@@ -866,7 +866,7 @@ namespace Rendering {
                                     iVar26 = (iVar26 - uVar32) + INT_00ed3154::instance - 1;
                                 }
                             }
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_CASTLE_ANIMS,
                                 DAT_GmImageAddressToBeRendered::instance, _yOffset_01,
                                 (int)(iVar26 + DAT_RenderMap_DrawSomeY::instance));
@@ -927,7 +927,7 @@ namespace Rendering {
                                         iVar26 = this->floatersArray[uVar32].imageID;
                                         GVar11 = (GmID)this->floatersArray[uVar32].gmID;
                                         MACRO_CALL_MEMBER(
-                                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                                             DAT_TextureRenderCoreObject::ptr)((GmID)GVar11, iVar26,
                                             this->floatersArray[uVar32].originX + DAT_RenderMap_DrawSomeX::instance,
                                             (int)((this->floatersArray[uVar32].originY - _yOffset_01)
@@ -936,7 +936,7 @@ namespace Rendering {
                                     } else {
                                         if ((uVar29 & 0xffff0000) != 0) {
                                             MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                                                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                                 DAT_TextureRenderCoreObject::ptr)(
                                                 (GmID)this->floatersArray[uVar32].gmID,
                                                 this->floatersArray[uVar32].imageID,
@@ -945,7 +945,7 @@ namespace Rendering {
                                                     + DAT_RenderMap_DrawSomeY::instance),
                                                 (int)uVar29 >> 0x10);
                                         } else {
-                                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                                 DAT_TextureRenderCoreObject::ptr)((eGM)this->floatersArray[uVar32].gmID,
                                                 this->floatersArray[uVar32].imageID,
                                                 this->floatersArray[uVar32].originX + DAT_RenderMap_DrawSomeX::instance,
@@ -1107,7 +1107,7 @@ namespace Rendering {
                                 if (unitVanish != 0) {
                                     if (unitVanish != 1) {
                                         if (local_2c != 0) {
-                                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                   renderUnitAnimationWithBlendingUnk,
                                                 DAT_TextureRenderCoreObject::ptr)(unitDrawX, sVar20, sVar5,
                                                 DAT_UnitsState::instance.units[unitID].drawHeight1,
@@ -1117,7 +1117,7 @@ namespace Rendering {
                                                 local_2c);
                                         } else {
                                             MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
+                                                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationUnk,
                                                 DAT_TextureRenderCoreObject::ptr)(unitDrawX, sVar20, sVar5,
                                                 DAT_UnitsState::instance.units[unitID].drawHeight1,
                                                 (byte*)((int)((DAT_GMImageOffsets::instance[imageIndex]
@@ -1186,7 +1186,7 @@ namespace Rendering {
                                                     local_14 = sVar24;
                                                 }
                                                 iVar27 = (32 - local_2c) / 3;
-                                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                       renderUnitAnimationWithBlendingUnk,
                                                     DAT_TextureRenderCoreObject::ptr)(unitDrawX,
                                                     DAT_UnitsState::instance.units[unitID].field_0x86 + sVar20, sVar5,
@@ -1203,7 +1203,7 @@ namespace Rendering {
                                                     } else {
                                                         offA = sVar20;
                                                     }
-                                                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                           renderUnitAnimationWithBlendingUnk,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         DAT_UnitsState::instance.units[unitID].drawX,
@@ -1229,7 +1229,7 @@ namespace Rendering {
                                                 } else {
                                                     offB = field86A;
                                                 }
-                                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                       renderUnitAnimationWithBlendingUnk,
                                                     DAT_TextureRenderCoreObject::ptr)(
                                                     DAT_UnitsState::instance.units[unitID].drawX,
@@ -1246,7 +1246,7 @@ namespace Rendering {
                                                 } else {
                                                     offC = field86A;
                                                 }
-                                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                       renderUnitAnimationUnk,
                                                     DAT_TextureRenderCoreObject::ptr)(
                                                     DAT_UnitsState::instance.units[unitID].drawX,
@@ -1271,7 +1271,7 @@ namespace Rendering {
                                                     } else {
                                                         offF = field88A;
                                                     }
-                                                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                           renderUnitAnimationUnk,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         DAT_UnitsState::instance.units[unitID].drawX,
@@ -1296,7 +1296,7 @@ namespace Rendering {
                                                     } else {
                                                         offG = drawYOffsetB;
                                                     }
-                                                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                           renderUnitAnimationUnk,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         DAT_UnitsState::instance.units[unitID].drawX,
@@ -1395,7 +1395,7 @@ namespace Rendering {
                                                               + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
                                                         % 64;
                                                     MACRO_CALL_MEMBER(
-                                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1,
                                                         flagX, flagY);
@@ -1422,7 +1422,7 @@ namespace Rendering {
                                                 local_c = (uint)sVar24;
                                             }
                                             iVar27 = (32 - local_2c) / 3;
-                                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                   renderUnitAnimationWithBlendingUnk,
                                                 DAT_TextureRenderCoreObject::ptr)(unitDrawX,
                                                 DAT_UnitsState::instance.units[unitID].field_0x86 + sVar20, sVar5,
@@ -1439,7 +1439,7 @@ namespace Rendering {
                                                 } else {
                                                     offD = sVar20;
                                                 }
-                                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                       renderUnitAnimationWithBlendingUnk,
                                                     DAT_TextureRenderCoreObject::ptr)(
                                                     DAT_UnitsState::instance.units[unitID].drawX,
@@ -1459,7 +1459,7 @@ namespace Rendering {
                                         *this->viewportState.ptrColor = COL_MAGENTA::instance.shortValue;
                                         bVar15 = DAT_UnitsState::instance.units[unitID].disappearFadeAlphaCountdown;
                                         if (bVar15 != 0) {
-                                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                   renderUnitAnimationWithBlendingUnk,
                                                 DAT_TextureRenderCoreObject::ptr)(
                                                 DAT_UnitsState::instance.units[unitID].drawX,
@@ -1490,7 +1490,7 @@ namespace Rendering {
                                                 offE = field86B;
                                             }
                                             MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
+                                                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationUnk,
                                                 DAT_TextureRenderCoreObject::ptr)(
                                                 DAT_UnitsState::instance.units[unitID].drawX,
                                                 field86B + DAT_UnitsState::instance.units[unitID].drawY,
@@ -1513,7 +1513,7 @@ namespace Rendering {
                                                     } else {
                                                         offH = field88B;
                                                     }
-                                                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                           renderUnitAnimationUnk,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         DAT_UnitsState::instance.units[unitID].drawX,
@@ -1538,7 +1538,7 @@ namespace Rendering {
                                                     } else {
                                                         offI = drawYOffsetD;
                                                     }
-                                                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                                           renderUnitAnimationUnk,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         DAT_UnitsState::instance.units[unitID].drawX,
@@ -1637,7 +1637,7 @@ namespace Rendering {
                                                               + DAT_GameState::instance.mapAndTime.totalGameTicksUnk)
                                                         % 64;
                                                     MACRO_CALL_MEMBER(
-                                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(
                                                         OpenSHC::DE::SHCDE::GM_ANIM_FLAG_SMALL, animationTick / 2 + 1,
                                                         flagXB, flagYB);
@@ -1661,7 +1661,7 @@ namespace Rendering {
                                                 == OpenSHC::Map::Units::UT_LORD) {
                                                 if (DAT_UnitsState::instance.units[unitID].maxHealthRatingLord == 0) {
                                                     MACRO_CALL_MEMBER(
-                                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
                                                         DAT_UnitsState::instance.units[unitID].healthbar + 17,
                                                         DAT_UnitsState::instance.units[unitID].drawX + selectX,
@@ -1669,7 +1669,7 @@ namespace Rendering {
                                                             + DAT_UnitsState::instance.units[unitID].drawY);
                                                 } else {
                                                     MACRO_CALL_MEMBER(
-                                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
                                                         DAT_UnitsState::instance.units[unitID].healthbar + 228
                                                             + DAT_UnitsState::instance.units[unitID].maxHealthRatingLord
@@ -1691,7 +1691,7 @@ namespace Rendering {
                                                         fearImage = 173 - fear * 11;
                                                     }
                                                     MACRO_CALL_MEMBER(
-                                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
                                                         DAT_UnitsState::instance.units[unitID].healthbar + fearImage,
                                                         DAT_UnitsState::instance.units[unitID].drawX + selectX,
@@ -1699,7 +1699,7 @@ namespace Rendering {
                                                             + DAT_UnitsState::instance.units[unitID].drawY);
                                                 } else {
                                                     MACRO_CALL_MEMBER(
-                                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_FLOATS,
                                                         DAT_UnitsState::instance.units[unitID].healthbar + 17,
                                                         DAT_UnitsState::instance.units[unitID].drawX + selectX,
@@ -1721,8 +1721,8 @@ namespace Rendering {
                                                             || (UVar4
                                                                 == OpenSHC::Map::Units::States::
                                                                     US_MELEE_ATTACK_WALL))))) {
-                                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
-                                                                      renderGMWithBlending,
+                                                MACRO_CALL_MEMBER(
+                                                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                                     DAT_TextureRenderCoreObject::ptr)(
                                                     OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 447,
                                                     DAT_UnitsState::instance.units[unitID].drawX + 2 + selectX,
@@ -1735,7 +1735,7 @@ namespace Rendering {
                                             && (field6e = DAT_UnitsState::instance.units[unitID].field_0x6e,
                                                 field6e != 0)) {
                                             MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                                                 field6e + 212, DAT_UnitsState::instance.units[unitID].drawX,
                                                 DAT_UnitsState::instance.units[unitID].someDrawYOffset - 54
@@ -1746,7 +1746,7 @@ namespace Rendering {
                                         switch (DAT_UnitsState::instance.units[unitID].field_0x6c) {
                                         case 1:
                                             MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                                                 DAT_TileMapState::instance.cursorOverlayAnimationFrame + 32,
                                                 DAT_UnitsState::instance.units[unitID].field_0x2a - 53
@@ -1790,7 +1790,7 @@ namespace Rendering {
                                                 break;
                                             }
                                             MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                                                 frame + 116, DAT_UnitsState::instance.units[unitID].drawX + offsetX,
                                                 (DAT_UnitsState::instance.units[unitID].someDrawYOffset - offsetY)
@@ -1832,7 +1832,7 @@ namespace Rendering {
                                                 break;
                                             }
                                             MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                                                 frame + 148, DAT_UnitsState::instance.units[unitID].drawX + offsetX,
                                                 (DAT_UnitsState::instance.units[unitID].someDrawYOffset - offsetY)
@@ -1962,7 +1962,7 @@ namespace Rendering {
                                         blendA = DAT_EntityState::instance.entityArray[entityID].blendStrength;
                                         if (blendA < 0) {
                                             MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                                                 DAT_TextureRenderCoreObject::ptr)(
                                                 (GmID)DAT_CurrentlyRenderedSpriteID::instance,
                                                 DAT_EntityState::instance.entityArray[entityID].graphicType2,
@@ -1979,8 +1979,8 @@ namespace Rendering {
                                         } else {
                                             _yOffset_01 = DAT_EntityState::instance.entityArray[entityID].originY;
                                             if (blendA != 0) {
-                                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
-                                                                      renderGMWithBlending,
+                                                MACRO_CALL_MEMBER(
+                                                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                                     DAT_TextureRenderCoreObject::ptr)(
                                                     (GmID)DAT_CurrentlyRenderedSpriteID::instance,
                                                     DAT_EntityState::instance.entityArray[entityID].graphicType2,
@@ -1995,7 +1995,7 @@ namespace Rendering {
                                                 _yOffset_01 = DAT_RenderMap_YOffset::instance;
                                             } else {
                                                 MACRO_CALL_MEMBER(
-                                                    OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                                     DAT_TextureRenderCoreObject::ptr)(
                                                     (eGM)DAT_CurrentlyRenderedSpriteID::instance,
                                                     DAT_EntityState::instance.entityArray[entityID].graphicType2,
@@ -2062,7 +2062,7 @@ namespace Rendering {
                                 blendB = DAT_EntityState::instance.entityArray[entityID].blendStrength;
                                 if (blendB < 0) {
                                     MACRO_CALL_MEMBER(
-                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                                         DAT_TextureRenderCoreObject::ptr)((GmID)DAT_CurrentlyRenderedSpriteID::instance,
                                         iVar26,
                                         (DAT_EntityState::instance.entityArray[entityID].x1
@@ -2078,7 +2078,7 @@ namespace Rendering {
                                     iVar27 = DAT_EntityState::instance.entityArray[entityID].originY;
                                     if (blendB != 0) {
                                         MACRO_CALL_MEMBER(
-                                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                                            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                             DAT_TextureRenderCoreObject::ptr)(
                                             (GmID)DAT_CurrentlyRenderedSpriteID::instance, iVar26,
                                             (int)((int)((DAT_EntityState::instance.entityArray[entityID].x1
@@ -2089,7 +2089,7 @@ namespace Rendering {
                                                 + DAT_RenderMap_DrawSomeY::instance)),
                                             blendB);
                                     } else {
-                                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                             DAT_TextureRenderCoreObject::ptr)(
                                             (eGM)DAT_CurrentlyRenderedSpriteID::instance, iVar26,
                                             (int)((int)((DAT_EntityState::instance.entityArray[entityID].x1
@@ -2129,7 +2129,7 @@ namespace Rendering {
                                     DAT_CurrentlyRenderedSpriteID::instance
                                         = (GmIDInt)DAT_EntityState::instance.entityArray[entityID].overlayGmID;
                                     MACRO_CALL_MEMBER(
-                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                         DAT_TextureRenderCoreObject::ptr)((GmID)DAT_CurrentlyRenderedSpriteID::instance,
                                         overlayPicture,
                                         DAT_EntityState::instance.entityArray[entityID].overlayOffsetX + iVar27,
@@ -2166,7 +2166,7 @@ namespace Rendering {
                               renders trees
                              */
 
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderUnitAnimationUnk,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationUnk,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 (DAT_RenderMap_DrawSomeX::instance
                                     - DAT_LandscapeState::instance.trees[iVar23].gmOriginX)
@@ -2182,7 +2182,7 @@ namespace Rendering {
                             DAT_TextureRenderCoreObject::instance.mbr_0x10 = 0;
                             if ((DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR)
                                 && (DAT_LandscapeState::instance.trees[iVar23].hasCrow != 0)) {
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_BODY_CROW,
                                     this->animationFrame36 % 12 + 73, DAT_RenderMap_DrawSomeX::instance - 30,
                                     (DAT_RenderMap_DrawSomeY::instance - DAT_RenderMap_YOffset::instance) - 220);
@@ -2240,7 +2240,7 @@ namespace Rendering {
                                 }
                                 if (bVar14 != 0) {
                                     MACRO_CALL_MEMBER(
-                                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS,
                                         DAT_RenderMap_ImageID::instance + 8, DAT_RenderMap_DrawSomeX::instance,
                                         (INT_00ed3154::instance - DAT_RenderMap_YOffset::instance) + 9
@@ -2360,7 +2360,7 @@ namespace Rendering {
                               renders building sprite ontop of tilemap
                              */
 
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                   renderFunctionResponsibleForManyGameObjects,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 (char)DAT_GMImageHeaders::instance.imh[DAT_GmImageAddressToBeRendered::instance]
@@ -2436,7 +2436,7 @@ namespace Rendering {
                         }
                     }
                     if ((DAT_00ed3148::instance & 8) != 0 && (*puVar1 & 0x4000) != 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
                             DAT_TileMapState::instance.cursorOverlayAnimationFrame,
                             DAT_RenderMap_DrawSomeX::instance - 35,
@@ -2507,7 +2507,7 @@ namespace Rendering {
                                         iVar18 = this->floatersArray[uVar32].imageID;
                                         GVar11 = (GmID)this->floatersArray[uVar32].gmID;
                                         MACRO_CALL_MEMBER(
-                                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                                            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                                             DAT_TextureRenderCoreObject::ptr)((GmID)GVar11, iVar18,
                                             this->floatersArray[uVar32].originX + DAT_RenderMap_DrawSomeX::instance,
                                             (int)((this->floatersArray[uVar32].originY - iVar26)
@@ -2516,7 +2516,7 @@ namespace Rendering {
                                     } else {
                                         if ((uVar29 & 0xffff0000) != 0) {
                                             MACRO_CALL_MEMBER(
-                                                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                                                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                                 DAT_TextureRenderCoreObject::ptr)(
                                                 (GmID)this->floatersArray[uVar32].gmID,
                                                 this->floatersArray[uVar32].imageID,
@@ -2525,7 +2525,7 @@ namespace Rendering {
                                                     + DAT_RenderMap_DrawSomeY::instance),
                                                 (int)uVar29 >> 0x10);
                                         } else {
-                                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                                 DAT_TextureRenderCoreObject::ptr)((eGM)this->floatersArray[uVar32].gmID,
                                                 this->floatersArray[uVar32].imageID,
                                                 this->floatersArray[uVar32].originX + DAT_RenderMap_DrawSomeX::instance,
@@ -2581,7 +2581,7 @@ namespace Rendering {
                                     iVar31 = (int)DAT_GMImageHeaders::instance
                                                  .imh[DAT_GmImageAddressToBeRendered::instance]
                                                  .tileOffset;
-                                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::
+                                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::
                                                           renderInterfaceOrBuildingOccupationArea,
                                         DAT_TextureRenderCoreObject::ptr)(
                                         (char)DAT_GMImageHeaders::instance.imh[DAT_GmImageAddressToBeRendered::instance]
@@ -2622,15 +2622,15 @@ namespace Rendering {
                 if ((DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_SIEGETENT_SIEGETOWER)
                     || (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_SIEGETENT_SHIELD)) {
                     DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                         DAT_PencilRenderCore::ptr)(0, 716, 4056, 716, 26);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                         DAT_PencilRenderCore::ptr)(0, 717, 4056, 717, 20);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                         DAT_PencilRenderCore::ptr)(0, 718, 4056, 718, 14);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                         DAT_PencilRenderCore::ptr)(0, 719, 4056, 719, 8);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(0, 720, 4056, 2033, (ushort)(COL_BLACK::instance.shortValue));
                     DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 }
@@ -2655,7 +2655,7 @@ namespace Rendering {
                 if (DAT_MouseState::instance.field_0x1dc != 1000) {
                     switch (DAT_MouseState::instance.field_0x1dc) {
                     case 1:
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_CURSORS, 81,
                             viewportWidth
                                 - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[107].originX,
@@ -2664,7 +2664,7 @@ namespace Rendering {
                                 + 45);
                         break;
                     case 3:
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)((GmID)DAT_TileMapState::instance.cursorOverlayGmID,
                             (int)(DAT_TileMapState::instance.cursorOverlayImageBase + 16
                                 + DAT_TileMapState::instance.cursorOverlayAnimationFrame),
@@ -2678,7 +2678,7 @@ namespace Rendering {
                                     .originY,
                             21);
                     case 2:
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((eGM)DAT_TileMapState::instance.cursorOverlayGmID,
                             (int)(DAT_TileMapState::instance.cursorOverlayImageBase
                                 + DAT_TileMapState::instance.cursorOverlayAnimationFrame),
@@ -2692,7 +2692,7 @@ namespace Rendering {
                                     .originY);
                         break;
                     case 4:
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((eGM)DAT_TileMapState::instance.cursorOverlayGmID,
                             (int)(DAT_TileMapState::instance.cursorOverlayImageBase), viewportWidth - 8,
                             _viewportHeight - 8);
@@ -2701,7 +2701,7 @@ namespace Rendering {
                         iVar28 = (int)DAT_TileMapState::instance.flagAnimationFrame
                                 % (int)DAT_TileMapState::instance.flagAnimationDivisor
                             + DAT_TileMapState::instance.cursorOverlayImageBase;
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)((GmID)DAT_TileMapState::instance.cursorOverlayGmID,
                             iVar28,
                             viewportWidth
@@ -2719,7 +2719,7 @@ namespace Rendering {
                 }
                 DAT_TextureRenderCoreObject::instance.isZoom2 = 0;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 123, iVar31 + 28, iVar28 + 4);
                 DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 MACRO_CALL_MEMBER(
@@ -2743,7 +2743,7 @@ namespace Rendering {
                     goto switchD_004ec5fa_default;
                 DAT_TextureRenderCoreObject::instance.isZoom2 = 0;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 126, iVar31 + 28, iVar28 + 4);
                 DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 MACRO_CALL_MEMBER(
@@ -2763,7 +2763,7 @@ namespace Rendering {
     switchD_004ec5fa_default:
         DAT_MouseState::instance.field_0x1dc = -1;
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::clearAllFloatingLayerElements, this)();
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setMapSurfaceHeightRangeUnk,
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setMapSurfaceHeightRangeUnk,
             DAT_TextureRenderCoreObject::ptr)();
         DAT_TextureRenderCoreObject::instance.isZoom2 = 0;
         DAT_TileMapState::instance.field_0x5549b8 = 0;

@@ -1,8 +1,8 @@
 #include "../Roundtable.func.hpp"
 
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
 #include "OpenSHC/Globals/DAT_00df4288.hpp"
@@ -27,7 +27,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                     DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx,
                 DAT_TextureRenderCoreObject::ptr)(2, x + 8, y + 8);
             // Players sit in their groups' order; each new group switches between the plain and the tinted shields
             int tint = 1;
@@ -56,11 +56,11 @@ namespace UI {
                     }
                 }
                 if (tint == 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGfxTgxWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGfxTgxWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(
                         seat + 2, seatPositions[seat - 1][0] + x, seatPositions[seat - 1][1] + y, 16);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGfxTgxWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGfxTgxWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(
                         seat + 2 + tint * 8, seatPositions[seat - 1][0] + x, seatPositions[seat - 1][1] + y, 20);
                 }

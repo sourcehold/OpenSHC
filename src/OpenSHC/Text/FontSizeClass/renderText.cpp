@@ -1,7 +1,7 @@
 #include "../FontSizeClass.func.hpp"
 
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
@@ -19,9 +19,8 @@ namespace Text {
         int _xPos = xPos;
         int _yPos = yPos;
 
-        Rendering::Colors::RGB15 const fillColor
-            = MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::transformBGR24ToScreenColor,
-                DAT_TextureRenderCoreObject::ptr)(color);
+        Rendering::Colors::RGB15 const fillColor = MACRO_CALL_MEMBER(
+            UI::Drawing::TextureRenderCore_Func::transformBGR24ToScreenColor, DAT_TextureRenderCoreObject::ptr)(color);
         Rendering::Enums::RenderTarget const _drawBufferTempUnk
             = (Rendering::Enums::RenderTarget)DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue;
 
@@ -46,8 +45,7 @@ namespace Text {
                     if (currentChar >= ' ') {
                         if (DAT_TextManagerObject::instance.helpTextLinkActive) {
                             int const lineY = this->baselineOffset_0x10 + _yPos + 2;
-                            MACRO_CALL_MEMBER(
-                                UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                                 _xPos, lineY, _xPos + this->whiteSpaceWidth_0x1c, lineY, fillColor);
                         }
                         _xPos += this->whiteSpaceWidth_0x1c;
@@ -58,7 +56,7 @@ namespace Text {
 
                 } else {
                     imageSeqId += this->fontStartImageId_0x8;
-                    MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderTextChar,
+                    MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderTextChar,
                         DAT_TextureRenderCoreObject::ptr)(_xPos, this->baselineOffset_0x10 + _yPos, imageSeqId,
                         (FontRenderType)this->renderType_0xc, this->lineHeight_0x14, fillColor, blendStrength);
                     _xPos += DAT_GMImageHeaders::instance.imh[imageSeqId].width + this->letterSpacing_0x18

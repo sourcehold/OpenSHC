@@ -55,8 +55,7 @@ namespace Map {
 
         if (this->UnitLayer[tile] != 0 && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0) {
             int const unitID = this->UnitLayer[tile];
-            if (mapperCommand == OpenSHC::Commands::M_MAPPER_CRENAL
-                || mapperCommand == OpenSHC::Commands::M_MAPPER_CRENAL2) {
+            if (mapperCommand == OpenSHC::Map::M_MAPPER_CRENAL || mapperCommand == OpenSHC::Map::M_MAPPER_CRENAL2) {
                 DAT_UnitsState::instance.units[unitID].logicalState = OpenSHC::Map::Units::ULS_REMOVE;
             }
         }
