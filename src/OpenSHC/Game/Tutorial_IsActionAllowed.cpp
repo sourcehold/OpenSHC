@@ -1,8 +1,5 @@
 #include "../Game.func.hpp"
 
-#include "OpenSHC/Game/Enums/TutorialActionType.hpp"
-#include "OpenSHC/Game/Player/Enums/RationsSettingEnum.hpp"
-#include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_00df5558.hpp"
@@ -17,11 +14,6 @@ namespace OpenSHC {
 
 using WindowsHelper::Enums::BOOLEnum;
 
-/*
-  Tells whether the tutorial allows an action at its current step. Everything is allowed when the tutorial
-  restrictions are off. For the building actions the parameter is a building type, for the rations and taxes actions
-  the new setting.
- */
 // FUNCTION: STRONGHOLDCRUSADER 0x004BD800
 BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
 {
@@ -29,69 +21,68 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
         return TRUE;
     }
     switch (actionType) {
-    case Enums::TAT_SELECT_BUILDING:
+    case 1:
         if (DAT_TutorialCurrentStep::instance == 2) {
-            if (DAT_00df5558::instance < 2 && actionParam == Map::Buildings::BT_MANORHOUSE) {
+            if (DAT_00df5558::instance < 2 && actionParam == 40) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 5) {
-            if (DAT_00df5558::instance == 0 && actionParam == Map::Buildings::BT_GRANARY) {
+            if (DAT_00df5558::instance == 0 && actionParam == 19) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 17) {
-            if (actionParam == Map::Buildings::BT_WOODCUTTERSHUT && DAT_00df5560::instance == 0) {
+            if (actionParam == 3 && DAT_00df5560::instance == 0) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 21) {
-            if (actionParam == Map::Buildings::BT_HUNTERSHUT) {
+            if (actionParam == 7) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 24) {
-            if (actionParam == Map::Buildings::BT_HOVEL) {
+            if (actionParam == 1) {
                 return TRUE;
             }
         }
         return FALSE;
-    case Enums::TAT_UNKNOWN_2:
+    case 2:
         if (DAT_TutorialCurrentStep::instance == 2) {
-            if (DAT_00df5558::instance < 2 && actionParam == Map::Buildings::BT_MANORHOUSE) {
+            if (DAT_00df5558::instance < 2 && actionParam == 40) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 5) {
-            if (DAT_00df5558::instance == 0 && actionParam == Map::Buildings::BT_GRANARY
-                && DAT_00df5560::instance == 0) {
+            if (DAT_00df5558::instance == 0 && actionParam == 19 && DAT_00df5560::instance == 0) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 17) {
-            if (actionParam == Map::Buildings::BT_WOODCUTTERSHUT && INT_00df5590::instance < 4) {
+            if (actionParam == 3 && (int)INT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 21) {
-            if (actionParam == Map::Buildings::BT_HUNTERSHUT && INT_00df5590::instance < 4) {
+            if (actionParam == 7 && (int)INT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 24) {
-            if (actionParam == Map::Buildings::BT_HOVEL && DAT_00df5560::instance == 0) {
+            if (actionParam == 1 && DAT_00df5560::instance == 0) {
                 return TRUE;
             }
         }
         return FALSE;
-    case Enums::TAT_CHANGE_RATIONS:
+    case 3:
         if (DAT_TutorialCurrentStep::instance != 8) {
             return FALSE;
         }
         if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID].rationsSetting
-                == Game::Player::Enums::RSE_DOUBLE_RATIONS
-            && actionParam != Game::Player::Enums::RSE_DOUBLE_RATIONS) {
+                == 4
+            && actionParam != 4) {
             return FALSE;
         }
         break;
-    case Enums::TAT_CHANGE_TAXES:
+    case 4:
         if (DAT_TutorialCurrentStep::instance != 10) {
             return FALSE;
         }
         if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID].taxesSetting
-                == 7 // the tax level this tutorial step asks for
+                == 7
             && actionParam != 7) {
             return FALSE;
         }
@@ -100,4 +91,4 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
     return TRUE;
 }
 
-} // namespace OpenSHC
+}
