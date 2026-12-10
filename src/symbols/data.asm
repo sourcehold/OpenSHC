@@ -1417,7 +1417,7 @@ PUBLIC ?instance@?$Extern@I$0NPFFII@@StructResolver@@2IA
 
 PUBLIC ?instance@?$Extern@I$0NPFFIM@@StructResolver@@2IA
 
-PUBLIC ?instance@?$Extern@I$0NPFFJA@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0NPFFJA@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@$$BY0CA@H$0NPFFJI@@StructResolver@@2PAHA
 
@@ -3108,7 +3108,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@I$0NPFFIM@@StructResolver@@2IA EQU 00DF558Ch
 
-?instance@?$Extern@I$0NPFFJA@@StructResolver@@2IA EQU 00DF5590h
+?instance@?$Extern@H$0NPFFJA@@StructResolver@@2HA EQU 00DF5590h
 
 ?instance@?$Extern@$$BY0CA@H$0NPFFJI@@StructResolver@@2PAHA EQU 00DF5598h
 

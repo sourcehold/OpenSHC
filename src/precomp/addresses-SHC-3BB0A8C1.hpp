@@ -97267,7 +97267,7 @@ enum {
     SHC_3BB0A8C1_0x00DF5588 = 0x00DF5588,
     // type: /undefined4
     SHC_3BB0A8C1_0x00DF558C = 0x00DF558C,
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00DF5590 = 0x00DF5590,
     // label: DAT_CopyOfScenarioGold
     // location:
