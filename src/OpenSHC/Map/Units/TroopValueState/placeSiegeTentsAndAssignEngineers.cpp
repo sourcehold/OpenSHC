@@ -36,7 +36,7 @@ namespace Map {
             for (int k = 0; k <= 4; k++) {
                 MappersEnum const buildingType = DAT_AttackInfoDefinedData::instance.field_0xc8[k];
                 int const engineers = INT_ARRAY_00b4d0f0::instance[k];
-                int const count = (char)DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[attackWave][k];
+                int const count = DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[attackWave][k];
                 for (int n = 0; n < count; n++) {
                     DAT_TroopValueState::instance.attackInfo
                         .engineerBuildQueue[DAT_TroopValueState::instance.attackInfo.createTribeAmount]
@@ -52,7 +52,7 @@ namespace Map {
                     }
                 }
             }
-            int const count = (char)DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[attackWave][8];
+            int const count = DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[attackWave][8];
             MappersEnum const buildingType = DAT_AttackInfoDefinedData::instance.field_0xc8[8];
             int const engineers = INT_ARRAY_00b4d0f0::instance[8];
             for (int n = 0; n < count; n++) {

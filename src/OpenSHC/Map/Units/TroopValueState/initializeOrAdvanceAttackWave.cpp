@@ -37,7 +37,7 @@ namespace Map {
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::applyTribeBehaviorType, DAT_TribesState::ptr)(
                     attackWave, Map::Units::STBT_3);
             }
-            if ((char)DAT_TroopValueState::instance.attackInfo.unknownByteArray02[attackWave]
+            if (DAT_TroopValueState::instance.attackInfo.unknownByteArray02[attackWave]
                 >= DAT_TroopValueState::instance.attackInfo.nof_tribes[attackWave] - 5) {
                 DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave]++;
                 if (DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave]
