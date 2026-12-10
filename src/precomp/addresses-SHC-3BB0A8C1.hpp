@@ -97267,7 +97267,7 @@ enum {
     SHC_3BB0A8C1_0x00DF5588 = 0x00DF5588,
     // type: /undefined4
     SHC_3BB0A8C1_0x00DF558C = 0x00DF558C,
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00DF5590 = 0x00DF5590,
     // label: DAT_CopyOfScenarioGold
     // location:
@@ -99797,7 +99797,7 @@ enum {
     SHC_3BB0A8C1_0x02337318 = 0x02337318,
     // label: UNK_UnusedClass1Location
     // location:
-    // type: /byte[10016]
+    // type: OpenSHC/Global/UnusedClass1
     SHC_3BB0A8C1_0x0234DBE0 = 0x0234DBE0,
     // label: DAT_EntityState
     // location:
@@ -99840,7 +99840,7 @@ enum {
     SHC_3BB0A8C1_0x02403678 = 0x02403678,
     // label: UNK_UnknownClassLocation2
     // location:
-    // type: /byte[1024]
+    // type: OpenSHC/Global/UnknownClass1
     SHC_3BB0A8C1_0x024036F8 = 0x024036F8,
     // label: DAT_TextEditorState
     // location:

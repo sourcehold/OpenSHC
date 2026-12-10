@@ -20,7 +20,6 @@
 #include "OpenSHC/Globals/DAT_00df556c.hpp"
 #include "OpenSHC/Globals/DAT_00df5588.hpp"
 #include "OpenSHC/Globals/DAT_00df558c.hpp"
-#include "OpenSHC/Globals/DAT_00df5590.hpp"
 #include "OpenSHC/Globals/DAT_DisableTutorialRestrictions.hpp"
 #include "OpenSHC/Globals/DAT_FileDoesntExist.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -37,6 +36,7 @@
 #include "OpenSHC/Globals/INT_00df557c.hpp"
 #include "OpenSHC/Globals/INT_00df5580.hpp"
 #include "OpenSHC/Globals/INT_00df5584.hpp"
+#include "OpenSHC/Globals/INT_00df5590.hpp"
 #include "OpenSHC/Globals/INT_00df5650.hpp"
 #include "OpenSHC/Globals/INT_00df5654.hpp"
 #include "OpenSHC/Globals/TUT_RotateMapHappened.hpp"
@@ -174,7 +174,7 @@ namespace UI {
             if (DAT_00df5558::instance == 0) {
                 if (DAT_00df5588::instance == 6) {
                     if (DAT_00df558c::instance == 19) {
-                        DAT_00df5590::instance = 1;
+                        INT_00df5590::instance = 1;
                     }
                 } else if (DAT_00df5588::instance == 7 && DAT_00df558c::instance == 19) {
                     DAT_00df5560::instance = 1;
@@ -249,18 +249,18 @@ namespace UI {
             break;
         case 17:
             if (DAT_00df5588::instance == 7 && DAT_00df558c::instance == 3) {
-                ++DAT_00df5590::instance;
+                ++INT_00df5590::instance;
                 DAT_00df5588::instance = 0;
             }
-            if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_NULL && DAT_00df5590::instance == 4) {
+            if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_NULL && INT_00df5590::instance == 4) {
                 DAT_00df5560::instance = 1;
             }
             break;
         case 21:
             if (DAT_00df5588::instance == 7 && DAT_00df558c::instance == 7) {
                 DAT_00df5588::instance = 0;
-                ++DAT_00df5590::instance;
-                if (DAT_00df5590::instance == 4) {
+                ++INT_00df5590::instance;
+                if (INT_00df5590::instance == 4) {
                     DAT_00df5560::instance = 1;
                 }
             }
