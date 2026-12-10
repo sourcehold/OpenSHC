@@ -11,11 +11,11 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -55,7 +55,7 @@ namespace UI {
         int const playerSlot = DAT_GameSynchronyState::instance.currentPlayerSlotID;
         DAT_GameCore::instance.section1066 = 1;
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-            Commands::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+            Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
         DAT_GameSynchronyState::instance.currentPlayerSlotID = playerSlot;
         // set before the map is loaded (in this order: in ascending order two of the stores move)
         DAT_MapPropertiesState::instance.SEC_XbowProducible_save = TRUE;

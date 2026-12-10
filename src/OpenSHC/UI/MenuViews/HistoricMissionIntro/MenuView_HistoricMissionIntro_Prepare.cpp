@@ -3,8 +3,8 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -31,8 +31,8 @@ namespace UI {
             // "m%dmap.tgx"
             MACRO_CALL(OpenSHC::OS_Func::_sprintf)(
                 fileName, s_m_dmap_tgx_005ab0b8, DAT_GameCore::instance.missionNumber1to20);
-            DAT_00eb0b20::instance = MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
-                DAT_TextureRenderCoreObject::ptr)(fileName);
+            DAT_00eb0b20::instance = MACRO_CALL_MEMBER(
+                OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(fileName);
             // the mission's story group: "Mission N", its title and the story
             DAT_NumberOfStoredMenuStrings::instance = 0;
             // three calls (a loop over the text number: quick_diff 0.9677 -> 0.6903)

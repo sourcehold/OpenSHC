@@ -240,7 +240,7 @@ namespace Map {
 
             BOOLEnum isTileInRangeOfKeepRange(int playerID, uint x, uint y, int range);
 
-            BOOLEnum findSomeSuitableLocationUnk(int param_1, uint x, uint y, int param_4);
+            BOOLEnum findSomeSuitableLocationUnk(int playerID, uint x, uint y, int maxDistance);
 
             void placeCommemoratingStatueAtGoodLocation(int playerID);
 
