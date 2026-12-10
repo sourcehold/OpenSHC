@@ -1,9 +1,9 @@
 #include "../LobbyMenu.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -63,11 +63,11 @@ namespace UI {
             // 4: the balance bar and its marker
             if (buttonID == 4) {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 674,
                     DAT_ButtonX::instance, DAT_ButtonY::instance,
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
                     DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance + 674,
                     DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance * 70 - 50 + DAT_ButtonX::instance,
@@ -102,7 +102,7 @@ namespace UI {
                         19, FALSE, (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 }
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 730,
                     DAT_ButtonX::instance + 165, DAT_ButtonY::instance + 41,
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
@@ -143,7 +143,7 @@ namespace UI {
                           .pictureInGm_0x4
                     + 1;
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::IO::Graphics::GmID)DAT_UIButtonDefinedData::instance
                                                           .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                                                           .gmId_0x0,
@@ -160,7 +160,7 @@ namespace UI {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             }
             // not the chosen type, or no longer after the draw: the plain button
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                 (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
         }
 

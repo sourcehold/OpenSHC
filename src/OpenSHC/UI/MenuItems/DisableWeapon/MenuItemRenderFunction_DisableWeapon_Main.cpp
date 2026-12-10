@@ -1,9 +1,9 @@
 #include "../DisableWeapon.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -81,7 +81,7 @@ namespace UI {
                     }
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 45,
                         DAT_ButtonX::instance + 6, DAT_ButtonY::instance + iconOffsetY - 5, 12);
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
@@ -90,7 +90,7 @@ namespace UI {
                 }
                 if (button == -3) {
                     // "Exit"
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     // One call per colour (one call with a colour local: quick_diff 0.8889 -> 0.7839)
                     // The position in each branch (once, before the test: quick_diff 0.8889 -> 0.8788)

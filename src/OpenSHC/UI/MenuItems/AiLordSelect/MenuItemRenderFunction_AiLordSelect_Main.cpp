@@ -1,7 +1,7 @@
 #include "../AiLordSelect.func.hpp"
 
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 
@@ -33,16 +33,14 @@ namespace UI {
                 return;
             }
             int const lordID = DAT_GameCore::instance.arrayOfLordIdsWithAIVsUnk[buttonID - 1];
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 555, DAT_ButtonX::instance, DAT_ButtonY::instance);
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, lordID + 522, DAT_ButtonX::instance, DAT_ButtonY::instance);
             if (!DAT_ButtonCurrentlyInteracting::instance) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 514,
                 DAT_ButtonX::instance - 6, DAT_ButtonY::instance - 6, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 513,
                 0);
