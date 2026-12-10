@@ -36,8 +36,7 @@ namespace Map {
             void (LandscapeState::*)(), false, Address::SHC_3BB0A8C1_0x004F1C60, &LandscapeState::clearRocksAndTrees)
         clearRocksAndTrees;
 
-        MACRO_FUNCTION_RESOLVER(
-            int (LandscapeState::*)(undefined4, undefined4, TreeType, undefined4, int, undefined4, int), false,
+        MACRO_FUNCTION_RESOLVER(int (LandscapeState::*)(short, short, TreeType, short, int, short, int), false,
             Address::SHC_3BB0A8C1_0x004F1CE0, &LandscapeState::createTree)
         createTree;
 

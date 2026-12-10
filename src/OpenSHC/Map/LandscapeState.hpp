@@ -66,8 +66,8 @@ namespace Map {
 
         void clearRocksAndTrees();
 
-        int createTree(undefined4 x, undefined4 y, TreeType treeType, undefined4 size, int stageRelatedValue,
-            undefined4 param_6, int stage);
+        int createTree(
+            short x, short y, TreeType treeType, short size, int stageRelatedValue, short param_6, int stage);
 
         void setTreeStageRelatedValues(int treeID, int stage);
 

@@ -399,7 +399,7 @@ namespace Map {
                 &PathFindingState::setMoveDestinationPairs)
             setMoveDestinationPairs;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int, UnitType, undefined4), false,
+            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int, UnitType, int), false,
                 Address::SHC_3BB0A8C1_0x004A67D0, &PathFindingState::spawnUnitAndAddToTribe)
             spawnUnitAndAddToTribe;
 

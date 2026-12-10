@@ -115,7 +115,7 @@ namespace Map {
             dword findNextTileByModuloAmongPreviousSearchNotOnDefensiveStructure(int modulo, int x, int y);
 
             BOOLEnum doMoveFromTileToTile(
-                int unitID, int tile, int y, int direction, int param_5, int ignoreAssassinClimbing);
+                int unitID, int tile, int y, int direction, int moveRelatedFlag, int ignoreAssassinClimbing);
 
             BOOL findNeighbourTileThatCanServeAsClimbPointClosestToXY(uint x, uint y, uint x2, uint y2);
 
@@ -189,7 +189,7 @@ namespace Map {
 
             void findWalkableTileThatDoesNotContainUnit(int unitID, uint x, uint y, int considerUnits);
 
-            BOOLEnum someBinaryAlgFunctionPathFinding(int param_1);
+            BOOLEnum someBinaryAlgFunctionPathFinding(int unitID);
 
             BOOLEnum findClosestFreeTileNearUnitOnBuilding(int buildingID, int unitID, int x, int y, int* pX, int* pY);
 
@@ -216,7 +216,7 @@ namespace Map {
 
             dword pathFindingRelated(int param_1, uint param_2, uint param_3, int param_4);
 
-            int pathfindingRelated49ff20(uint x, uint y, int playerID, uint distanceUnk, int param_5);
+            int pathfindingRelated49ff20(uint x, uint y, int playerID, uint distanceUnk, int usePenalty);
 
             int findBestAttackTileByPathCost(uint param_1, uint param_2, int param_3, uint param_4);
 
@@ -246,7 +246,8 @@ namespace Map {
 
             BOOLEnum isSignPostWithinDistance(uint x, uint y, int limit);
 
-            BOOLEnum spreadAlgorithmForFlagsAndBraziersUnk(int playerID, uint x, uint y, int param_4, int param_5);
+            BOOLEnum spreadAlgorithmForFlagsAndBraziersUnk(
+                int playerID, uint x, uint y, int maxDistance, int destroyFound);
 
             BOOLEnum igniteFireAtTilesDistanceAway(int tile, int maxDistance, int playerID);
 
@@ -276,7 +277,7 @@ namespace Map {
             int calculateCanPlayerUnitsNavigateToAreaFromArea(
                 int playerID, dword fromArea, dword toArea, int permitClimb);
 
-            dword findConnectingAreaBetweenTwoAreas(int param_1, dword param_2, dword param_3);
+            dword findConnectingAreaBetweenTwoAreas(int playerID, dword fromArea, dword toArea);
 
             BOOLEnum calculateCanReachUsingCachedAreaLogic(int tile1, int tile2);
 
@@ -296,8 +297,7 @@ namespace Map {
 
             void setMoveDestinationPairs(int playerIDmin1, int playerID, int maxCost);
 
-            void spawnUnitAndAddToTribe(
-                int playerID, int displayColor, int count, UnitType unitType, undefined4 tribeID);
+            void spawnUnitAndAddToTribe(int playerID, int displayColor, int count, UnitType unitType, int tribeID);
 
             void searchCertainPathLayer();
 
