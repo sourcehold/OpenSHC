@@ -1,7 +1,7 @@
 #include "../LobbyMenu.func.hpp"
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -34,7 +34,7 @@ namespace UI {
             }
             DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected = row;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Commands::GCT_CHANGE_MAP_SELECTION);
+                OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
         }
 
     }

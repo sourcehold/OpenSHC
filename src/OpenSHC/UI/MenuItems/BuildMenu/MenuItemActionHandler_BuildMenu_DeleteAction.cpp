@@ -8,16 +8,16 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_BottomLeftTextDisplayState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -42,7 +42,7 @@ namespace UI {
             {
                 if (DAT_GameSynchronyState::instance.syncStatus != 0
                     || DAT_GameSynchronyState::instance.saveRelated != 0
-                    || DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_DELETE) {
+                    || DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_DELETE) {
                     return;
                 }
                 DAT_TileMapState::instance.demolishBlocked = 0;
@@ -141,7 +141,7 @@ namespace UI {
                         = DAT_TileMapState::instance.DAT_ClickedTileY;
                     // GameCommandType has no constant for 97.
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)((OpenSHC::Commands::GameCommandType)97);
+                        DAT_GameSynchronyState::ptr)((OpenSHC::Synchrony::GameCommandType)97);
                     return;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::evaluateBuildingPlacementAtCursor,
@@ -178,7 +178,7 @@ namespace UI {
                                 = DAT_BuildingsState::instance.buildings[targetID].uid;
                         }
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_DESTROY_BUILDING);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_DESTROY_BUILDING);
                         return;
                     }
                     tile = DAT_ViewportRenderState::instance.viewportState.cursorWallTile;
@@ -186,7 +186,7 @@ namespace UI {
                 DAT_TileMapState::instance.MiscDisplayLayer[tile] |= 1024;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = tile;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_DESTROY2Unk);
+                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_DESTROY2Unk);
             }
 
         }

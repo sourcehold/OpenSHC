@@ -1,7 +1,7 @@
 #include "../General.func.hpp"
 
-#include "OpenSHC/UI/Rendering/ButtonGmData.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -28,11 +28,11 @@ namespace UI {
                 != 0) {
                 // a button with an alpha GM is drawn blended, and not at all at blend strength 32
                 if (DAT_ButtonBlendStrength::instance != 32) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::IO::Graphics::GmID)DAT_UIButtonDefinedData::instance
                                                               .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                                                               .gmId_0x0,
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
                             &DAT_UIButtonDefinedData::instance
                                 .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(
                             DAT_ButtonCurrentlyInteracting::instance),
@@ -44,11 +44,11 @@ namespace UI {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
-                                                      .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                                      .gmId_0x0,
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
+                    .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
+                    .gmId_0x0,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
                     &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(
                     DAT_ButtonCurrentlyInteracting::instance),
                 DAT_ButtonX::instance, DAT_ButtonY::instance);

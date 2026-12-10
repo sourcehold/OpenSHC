@@ -57,9 +57,9 @@ namespace AI {
                         AIVState_Func::convertAIVBuildingTypeToCommandBuildingType, this)((AIV::AIVBuildingType2)type);
                     int const step = this->steps[0][index];
                     // walls, moats and pitch ditches are collected below
-                    if (mapper == Commands::M_MAPPER_WALL || mapper == Commands::M_MAPPER_WOODWALL
-                        || mapper == Commands::M_MAPPER_CRENAL || mapper == Commands::M_MAPPER_CRENAL2
-                        || mapper == Commands::M_MAPPER_MOAT || mapper == Commands::M_MAPPER_PITCH_DITCH) {
+                    if (mapper == Map::M_MAPPER_WALL || mapper == Map::M_MAPPER_WOODWALL
+                        || mapper == Map::M_MAPPER_CRENAL || mapper == Map::M_MAPPER_CRENAL2
+                        || mapper == Map::M_MAPPER_MOAT || mapper == Map::M_MAPPER_PITCH_DITCH) {
                         continue;
                     }
                     this->isHandled[index] = 1;
@@ -189,9 +189,9 @@ namespace AI {
         // steps that can not be built
         for (int step = 1; step <= this->aivs[aivID].totalSteps; ++step) {
             int const buildingType = this->aivs[aivID].aivBuildingSteps[step].buildingType;
-            if (buildingType == Commands::M_MAPPER_NULL || buildingType == Commands::M_MAPPER_KEEP3
-                || buildingType == Commands::M_MAPPER_POND1 || buildingType == Commands::M_MAPPER_POND2_SMALL
-                || buildingType == Commands::M_MAPPER_POND3_LARGE1 || buildingType == Commands::M_MAPPER_POND4_LARGE2) {
+            if (buildingType == Map::M_MAPPER_NULL || buildingType == Map::M_MAPPER_KEEP3
+                || buildingType == Map::M_MAPPER_POND1 || buildingType == Map::M_MAPPER_POND2_SMALL
+                || buildingType == Map::M_MAPPER_POND3_LARGE1 || buildingType == Map::M_MAPPER_POND4_LARGE2) {
                 this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_disabled;
             }
         }

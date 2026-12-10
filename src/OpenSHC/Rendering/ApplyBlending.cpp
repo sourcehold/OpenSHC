@@ -1,7 +1,8 @@
 #include "../Rendering.func.hpp"
 
-#include "OpenSHC/UI/Rendering.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/Rendering/ColorMode.hpp"
+#include "OpenSHC/Rendering/Enums/RenderingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BlendFilterArrays.hpp"
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
@@ -22,8 +23,7 @@ namespace OpenSHC {
 // 4056-pixel-wide map surface; zoomed out, every other row and column is used.
 // The pixel loops are handwritten assembly in the original, transcribed here from the binary.
 
-// One row of the 4056-pixel map surface, in bytes.
-enum { MAP_ROW = 4056 * 2 };
+using OpenSHC::Rendering::Enums::RC_MAP_ROW;
 
 // FUNCTION: STRONGHOLDCRUSADER 0x00453600
 void Rendering::ApplyBlending(int blendLevel)
@@ -47,7 +47,7 @@ void Rendering::ApplyBlending(int blendLevel)
         source += DAT_GMImageOffsets::instance[DAT_GmImageAddressToBeRendered::instance];
         // Built on first use: the full-strength table's last entry is 0 until then.
         if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-            MACRO_CALL(UI::Rendering_Func::InitBlendFilterArraysUnk)();
+            MACRO_CALL(UI::Drawing_Func::InitBlendFilterArraysUnk)();
         }
         destinationTable = DAT_BlendFilterArrays::instance[blendLevel][0];
         sourceTable = DAT_BlendFilterArrays::instance[32 - blendLevel][0];
@@ -60,7 +60,7 @@ void Rendering::ApplyBlending(int blendLevel)
                 add eax, eax
                 add edi, eax
                 mov eax, drawY
-                mov edx, MAP_ROW
+                mov edx, RC_MAP_ROW
                 mul edx
                 add edi, eax
                 mov DAT_WindowAndDirectDraw::instance.unknownSpecificPointer, edi
@@ -130,7 +130,7 @@ void Rendering::ApplyBlending(int blendLevel)
             add eax, eax
             add edi, eax
             mov eax, drawY
-            mov edx, MAP_ROW
+            mov edx, RC_MAP_ROW
             mul edx
             add edi, eax
             mov DAT_WindowAndDirectDraw::instance.unknownSpecificPointer, edi
@@ -203,7 +203,7 @@ void Rendering::ApplyBlending(int blendLevel)
     source += DAT_GMImageOffsets::instance[DAT_GmImageAddressToBeRendered::instance];
     // Built on first use: the full-strength table's last entry is 0 until then.
     if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-        MACRO_CALL(UI::Rendering_Func::InitBlendFilterArraysUnk)();
+        MACRO_CALL(UI::Drawing_Func::InitBlendFilterArraysUnk)();
     }
     destinationTable = DAT_BlendFilterArrays::instance[blendLevel][0];
     sourceTable = DAT_BlendFilterArrays::instance[32 - blendLevel][0];
@@ -218,7 +218,7 @@ void Rendering::ApplyBlending(int blendLevel)
             mov eax, drawY
             mov ebx, eax
             shr eax, 1
-            mov edx, MAP_ROW
+            mov edx, RC_MAP_ROW
             mul edx
             add edi, eax
             mov DAT_WindowAndDirectDraw::instance.unknownSpecificPointer, edi
@@ -298,7 +298,7 @@ void Rendering::ApplyBlending(int blendLevel)
         mov eax, drawY
         mov ebx, eax
         shr eax, 1
-        mov edx, MAP_ROW
+        mov edx, RC_MAP_ROW
         mul edx
         add edi, eax
         mov DAT_WindowAndDirectDraw::instance.unknownSpecificPointer, edi

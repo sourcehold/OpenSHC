@@ -387,47 +387,47 @@ namespace AI {
             if (buildingStep.buildStatus == AIVBSS_disabled) {
                 // use the step for the next building that is still missing
                 if (stockpiles > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_STORES;
+                    buildingStep.buildingType = Map::M_MAPPER_STORES;
                 } else if (hovels > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_HOVEL;
+                    buildingStep.buildingType = Map::M_MAPPER_HOVEL;
                 } else if (granaries > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_GRANARY;
+                    buildingStep.buildingType = Map::M_MAPPER_GRANARY;
                 } else if (marketplaces > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_TRADEPOST;
+                    buildingStep.buildingType = Map::M_MAPPER_TRADEPOST;
                 } else if (barracks > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_BARRACKS_ARAB;
+                    buildingStep.buildingType = Map::M_MAPPER_BARRACKS_ARAB;
                 } else if (mercenaryPosts > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_BARRACKS_EURO;
+                    buildingStep.buildingType = Map::M_MAPPER_BARRACKS_EURO;
                 } else if (armories > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_ARMOURY;
+                    buildingStep.buildingType = Map::M_MAPPER_ARMOURY;
                 } else if (breweries > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_BREWER;
+                    buildingStep.buildingType = Map::M_MAPPER_BREWER;
                 } else if (bakeries > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_BAKER;
+                    buildingStep.buildingType = Map::M_MAPPER_BAKER;
                 } else if (mills > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_MILL;
+                    buildingStep.buildingType = Map::M_MAPPER_MILL;
                 } else if (poleturners > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_POLETURNER;
+                    buildingStep.buildingType = Map::M_MAPPER_POLETURNER;
                 } else if (fletchers > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_FLETCHER;
+                    buildingStep.buildingType = Map::M_MAPPER_FLETCHER;
                 } else if (tanners > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_TANNER;
+                    buildingStep.buildingType = Map::M_MAPPER_TANNER;
                 } else if (blacksmiths > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_BLACKSMITH;
+                    buildingStep.buildingType = Map::M_MAPPER_BLACKSMITH;
                 } else if (armourers > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_ARMOURER;
+                    buildingStep.buildingType = Map::M_MAPPER_ARMOURER;
                 } else if (chapels > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_CHURCH1;
+                    buildingStep.buildingType = Map::M_MAPPER_CHURCH1;
                 } else if (inns > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_INN;
+                    buildingStep.buildingType = Map::M_MAPPER_INN;
                 } else if (engineersGuilds > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_ENGINEERS_GUILD;
+                    buildingStep.buildingType = Map::M_MAPPER_ENGINEERS_GUILD;
                 } else if (tunnelersGuilds > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_TUNNELERS_GUILD;
+                    buildingStep.buildingType = Map::M_MAPPER_TUNNELERS_GUILD;
                 } else if (stables > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_STABLES;
+                    buildingStep.buildingType = Map::M_MAPPER_STABLES;
                 } else if (cathedrals > 0) {
-                    buildingStep.buildingType = Commands::M_MAPPER_CHURCH3;
+                    buildingStep.buildingType = Map::M_MAPPER_CHURCH3;
                 } else {
                     continue;
                 }
@@ -436,53 +436,53 @@ namespace AI {
 
             AIVBuildingStepStatusByte const buildStatus = buildingStep.buildStatus;
             if (buildStatus != AIVBSS_disabled) {
-                if (buildingStep.buildingType == Commands::M_MAPPER_HOVEL) {
+                if (buildingStep.buildingType == Map::M_MAPPER_HOVEL) {
                     --hovels;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_STORES) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_STORES) {
                     --stockpiles;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_GRANARY) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_GRANARY) {
                     --granaries;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_TRADEPOST) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_TRADEPOST) {
                     --marketplaces;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_BARRACKS_ARAB) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_BARRACKS_ARAB) {
                     --barracks;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_BARRACKS_EURO) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_BARRACKS_EURO) {
                     --mercenaryPosts;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_ARMOURY) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_ARMOURY) {
                     --armories;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_BREWER) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_BREWER) {
                     --breweries;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_BAKER) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_BAKER) {
                     --bakeries;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_MILL) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_MILL) {
                     --mills;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_POLETURNER) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_POLETURNER) {
                     --poleturners;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_FLETCHER) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_FLETCHER) {
                     --fletchers;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_TANNER) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_TANNER) {
                     --tanners;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_BLACKSMITH) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_BLACKSMITH) {
                     --blacksmiths;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_ARMOURER) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_ARMOURER) {
                     --armourers;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_CHURCH1) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_CHURCH1) {
                     --chapels;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_INN) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_INN) {
                     --inns;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_ENGINEERS_GUILD) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_ENGINEERS_GUILD) {
                     --engineersGuilds;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_TUNNELERS_GUILD) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_TUNNELERS_GUILD) {
                     --tunnelersGuilds;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_STABLES) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_STABLES) {
                     --stables;
-                } else if (buildingStep.buildingType == Commands::M_MAPPER_CHURCH3) {
+                } else if (buildingStep.buildingType == Map::M_MAPPER_CHURCH3) {
                     --cathedrals;
                 }
             }
 
             MappersEnum const mapper = (MappersEnum)buildingStep.buildingType;
-            if (isPausing && mapper != Commands::M_MAPPER_HOVEL) {
+            if (isPausing && mapper != Map::M_MAPPER_HOVEL) {
                 continue;
             }
             if (buildStatus == AIVBSS_built) {
@@ -504,7 +504,7 @@ namespace AI {
                 || DAT_BuildingsState::instance.unknownCountdown01 < 20) {
                 continue;
             }
-            if (mapper == Commands::M_MAPPER_WOODSMAN) {
+            if (mapper == Map::M_MAPPER_WOODSMAN) {
                 if (DAT_AIVState::instance.mapExtraInfo.totalWoodAvailable > 0) {
                     // enough wood. Written as a positive test with an empty arm on purpose: the original
                     // branches on `> 0` and falls through into the continue; `<= 0` lays the blocks out the
@@ -512,7 +512,7 @@ namespace AI {
                 } else {
                     continue;
                 }
-            } else if (mapper == Commands::M_MAPPER_GRANARY
+            } else if (mapper == Map::M_MAPPER_GRANARY
                 && !DAT_GameState::instance.playerDataArray[playerID].granaryIsAlmostFilledUp) {
                 continue;
             }
@@ -524,14 +524,14 @@ namespace AI {
             }
 
             int orientation = 15;
-            if (mapper == Commands::M_MAPPER_BARRACKS_ARAB || mapper == Commands::M_MAPPER_BARRACKS_EURO
-                || mapper == Commands::M_MAPPER_ENGINEERS_GUILD || mapper == Commands::M_MAPPER_TUNNELERS_GUILD
-                || mapper == Commands::M_MAPPER_OIL_SMELTER) {
+            if (mapper == Map::M_MAPPER_BARRACKS_ARAB || mapper == Map::M_MAPPER_BARRACKS_EURO
+                || mapper == Map::M_MAPPER_ENGINEERS_GUILD || mapper == Map::M_MAPPER_TUNNELERS_GUILD
+                || mapper == Map::M_MAPPER_OIL_SMELTER) {
                 orientation = this->aivs[aivID].keepOrientation;
-            } else if (mapper == Commands::M_MAPPER_POLETURNER || mapper == Commands::M_MAPPER_BLACKSMITH
-                || mapper == Commands::M_MAPPER_ARMOURER || mapper == Commands::M_MAPPER_TANNER
-                || mapper == Commands::M_MAPPER_FLETCHER || mapper == Commands::M_MAPPER_BAKER
-                || mapper == Commands::M_MAPPER_BREWER) {
+            } else if (mapper == Map::M_MAPPER_POLETURNER || mapper == Map::M_MAPPER_BLACKSMITH
+                || mapper == Map::M_MAPPER_ARMOURER || mapper == Map::M_MAPPER_TANNER
+                || mapper == Map::M_MAPPER_FLETCHER || mapper == Map::M_MAPPER_BAKER
+                || mapper == Map::M_MAPPER_BREWER) {
                 orientation = 8;
             }
             if (MACRO_CALL_MEMBER(AICState_Func::shouldWaitWithBuildingAPositiveFearFactor, DAT_AICState::ptr)(
@@ -550,7 +550,7 @@ namespace AI {
 
             uint x;
             uint y;
-            if (mapper == Commands::M_MAPPER_STORES) {
+            if (mapper == Map::M_MAPPER_STORES) {
                 // stockpiles are placed next to each other at the campground
                 if (stockpiles == 0) {
                     y = DAT_GameState::instance.playerDataArray[playerID]
@@ -581,9 +581,9 @@ namespace AI {
                         + 9;
                 }
             } else {
-                if (mapper == Commands::M_MAPPER_BARRACKS_ARAB || mapper == Commands::M_MAPPER_BARRACKS_EURO
-                    || mapper == Commands::M_MAPPER_ENGINEERS_GUILD || mapper == Commands::M_MAPPER_TUNNELERS_GUILD
-                    || mapper == Commands::M_MAPPER_CHURCH3) {
+                if (mapper == Map::M_MAPPER_BARRACKS_ARAB || mapper == Map::M_MAPPER_BARRACKS_EURO
+                    || mapper == Map::M_MAPPER_ENGINEERS_GUILD || mapper == Map::M_MAPPER_TUNNELERS_GUILD
+                    || mapper == Map::M_MAPPER_CHURCH3) {
                     MACRO_CALL_MEMBER(AIVState_Func::findAppropriateGridLocationForBuilding, this)(
                         DAT_GameState::instance.playerDataArray[playerID]
                                 .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
@@ -621,7 +621,7 @@ namespace AI {
             MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
                 playerID, x, y, mapper, buildingSize);
             // keep orientation is 0, 2, 4 or 6, halving it gives the index of the part offsets
-            if (mapper == Commands::M_MAPPER_BARRACKS_EURO || mapper == Commands::M_MAPPER_BARRACKS_ARAB) {
+            if (mapper == Map::M_MAPPER_BARRACKS_EURO || mapper == Map::M_MAPPER_BARRACKS_ARAB) {
                 // the three fields in front of the barracks
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
                     playerID,
@@ -644,7 +644,7 @@ namespace AI {
                     DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][2].y
                         + y,
                     mapper, buildingSize);
-            } else if (mapper == Commands::M_MAPPER_ENGINEERS_GUILD || mapper == Commands::M_MAPPER_TUNNELERS_GUILD) {
+            } else if (mapper == Map::M_MAPPER_ENGINEERS_GUILD || mapper == Map::M_MAPPER_TUNNELERS_GUILD) {
                 // the guild field
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
                     playerID,
@@ -653,7 +653,7 @@ namespace AI {
                     DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][1].y
                         + y,
                     mapper, buildingSize);
-            } else if (mapper == Commands::M_MAPPER_OIL_SMELTER) {
+            } else if (mapper == Map::M_MAPPER_OIL_SMELTER) {
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
                     playerID, DAT_TerrainDefinedData::instance.field_0x19c[this->aivs[aivID].keepOrientation / 2].x + x,
                     DAT_TerrainDefinedData::instance.field_0x19c[this->aivs[aivID].keepOrientation / 2].y + y, mapper,

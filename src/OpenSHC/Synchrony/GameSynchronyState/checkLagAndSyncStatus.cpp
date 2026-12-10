@@ -1,6 +1,6 @@
 #include "../GameSynchronyState.func.hpp"
 
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -8,7 +8,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    using Commands::GameCommandType;
+    using Synchrony::GameCommandType;
     using WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0048DA60
@@ -27,7 +27,7 @@ namespace Synchrony {
                             DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = _laggard;
                             DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 63;
                             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)(Commands::GCT_LEAVE_GAME);
+                                DAT_GameSynchronyState::ptr)(Synchrony::GCT_LEAVE_GAME);
                             this->syncStatus10Related[_laggard] = 1;
                         }
                     }
@@ -38,7 +38,7 @@ namespace Synchrony {
                 }
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_KILL_GAME);
+                    Synchrony::GCT_KILL_GAME);
                 return;
             }
         }
@@ -72,7 +72,7 @@ namespace Synchrony {
             }
         }
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-            Commands::GCT_SHARE_SYNC_STATUS);
+            Synchrony::GCT_SHARE_SYNC_STATUS);
     }
 
 }

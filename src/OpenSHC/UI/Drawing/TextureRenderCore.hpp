@@ -1,0 +1,218 @@
+/**
+  THIS FILE IS AUTO GENERATED
+  Communicate changes to the dev team (e.g. via a Pull Request).
+  Changes get lost otherwise.
+
+  path: 'OpenSHC/UI/Drawing/TextureRenderCore.hpp'
+*/
+
+#pragma once
+
+#include "OpenSHC/DE/SHCDE/eGM.hpp"
+#include "OpenSHC/IO/Graphics/GMFileHeaderColorpalette.hpp"
+#include "OpenSHC/IO/Graphics/GfxRef.hpp"
+#include "OpenSHC/IO/Graphics/GmID.hpp"
+#include "OpenSHC/Rendering/Colors/BGR24.hpp"
+#include "OpenSHC/Rendering/Colors/RGB15.hpp"
+#include "OpenSHC/Rendering/Enums/RenderTargetInt.hpp"
+#include "OpenSHC/Text/FontRenderType.hpp"
+#include "OpenSHC/UI/Drawing/Range.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+
+#include "WinDef.h"
+
+namespace OpenSHC {
+namespace UI {
+    namespace Drawing {
+
+        using OpenSHC::DE::SHCDE::eGM;
+        using OpenSHC::IO::Graphics::GfxRef;
+        using OpenSHC::IO::Graphics::GMFileHeaderColorpalette;
+        using OpenSHC::IO::Graphics::GmID;
+        using OpenSHC::Rendering::Colors::BGR24;
+        using OpenSHC::Rendering::Colors::RGB15;
+        using OpenSHC::Rendering::Enums::RenderTargetInt;
+        using OpenSHC::Text::FontRenderType;
+        using OpenSHC::UI::Drawing::Range;
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
+#pragma pack(push, 1)
+
+        // SIZE: 0x0016D484
+        class TextureRenderCore {
+        public:
+            dword bufferAllocStateUnk_0x0; // 0x00000000 length: 4
+            RenderTargetInt drawBufferChoiceValue; // 0x00000004 length: 4
+            RenderTargetInt currentRenderSurfaceIdentifierUnk_0x8; // 0x00000008 length: 4
+            ushort* currentRenderSurface; // 0x0000000C length: 4
+            dword mbr_0x10; // 0x00000010 length: 4
+            undefined1 padding_0x14[24]; // 0x00000014 length: 24
+            int field_0x2c; // 0x0000002C length: 4
+            undefined1 padding_0x30[20]; // 0x00000030 length: 20
+            int gmSizeOfProcessedPictures_0x44; // 0x00000044 length: 4
+            int gmNumberOfProcessedPictures; // 0x00000048 length: 4
+            int gmFileID; // 0x0000004C length: 4
+            BOOLEnum unknownSfxAndGmRelatedFlag; // 0x00000050 length: 4
+            int isZoom2; // 0x00000054 length: 4
+            Range mapGameSurfaceHeightRange; // 0x00000058 length: 8
+            Range screenMenuSurfaceHeightRange; // 0x00000060 length: 8
+            dword activeMenuTabIndex; // 0x00000068 length: 4
+            dword mbr_0x6c; // 0x0000006C length: 4
+            dword colorPaletteOverride; // 0x00000070 length: 4
+            int gmProcessedImageDataBufferSize_0x74; // 0x00000074 length: 4
+            byte* gmProcessedImageData; // 0x00000078 length: 4
+            int unknownMemSize_1_0x7c; // 0x0000007C length: 4
+            void* unknownMemPtr_1_0x80; // 0x00000080 length: 4
+            int unknownMemSize_2_0x84; // 0x00000084 length: 4
+            void* address2; // 0x00000088 length: 4
+            int gmAndGfxImageDataBufferSize_0x8c; // 0x0000008C length: 4
+            byte* gmAndGfxImageDataBuffer; // 0x00000090 length: 4
+            ushort* bitmapsFaces_0x94; // 0x00000094 length: 4
+            int bitmapFaceSizes[36]; // 0x00000098 length: 144
+            int field_0x128; // 0x00000128 length: 4
+            int field_0x12c; // 0x0000012C length: 4
+            undefined1 padding_0x130[1004]; // 0x00000130 length: 1004
+            GMFileHeaderColorpalette gmFileHeaderColorpaletteArray[240]; // 0x0000051C length: 1249920
+            char gmFileNameArray_UNUSEDUnk_0x13179c[240][1001]; // 0x0013179C length: 240240
+            GfxRef loadedGfxArray[100]; // 0x0016C20C length: 1600
+            int totalLoadedGfx; // 0x0016C84C length: 4
+            int backwardsLoadedGfxIndex_0x16C850; // 0x0016C850 length: 4
+            RECT renderingRect_16c854; // 0x0016C854 length: 16
+            Range mapSurfaceRangeTemporaryUnk_0x16c864; // 0x0016C864 length: 8
+            undefined1 padding_0x16c86c[24]; // 0x0016C86C length: 24
+            ushort campaignMapColorMapsUnk_0x16c886[6][256]; // 0x0016C884 length: 3072
+
+        private:
+            TextureRenderCore(TextureRenderCore const&);
+            void operator=(TextureRenderCore const&);
+
+        public:
+            TextureRenderCore() {};
+            ~TextureRenderCore() {};
+
+            // Constructor
+            TextureRenderCore* Constructor_TextureRenderCore(
+                int processedImageDataBufferSize, int gmAndGfxImageDataBufferSize, int unknownMemSize);
+
+            void Destructor_TextureRenderCore();
+
+            void drawLoadingBarUnk(GmID currentGmId, int barLengthUnk);
+
+            void transformGmColorTableFromRGB555To565IfRequired(int gmID);
+
+            void transformRawWithMarkerUnkToRGB555To565(int imageOffset, int imageSize);
+
+            void transformTgxFromRGB555ToRGB565(ushort* tgxDataPtr, int tgxByteSize);
+
+            void transformTileObjectToRGB565(int imageOffset);
+
+            void transformRawToRGB555To565(int imageOffset, int imageSize);
+
+            RGB15 transformBGR24ToScreenColor(BGR24 color);
+
+            void clearSomeMemory();
+
+            void setMapSurfaceHeightRange(int start, int end);
+
+            void setMapSurfaceHeightRangeUnk();
+
+            void temporarySaveMapSurfaceHeightRangeUnk();
+
+            void restoreMapSurfaceHeightRangeFromTemporaryUnk();
+
+            void setScreenMenuSurfaceHeightRange(int start, int end);
+
+            void setScreenMenuSurfaceHeightRangeToResolution();
+
+            void drawBitmapFace(int bitmapFaceIndex, int xPos, int yPos);
+
+            void renderFacesSmallUnk(int facesIndex, int drawX, int drawY);
+
+            void drawBitmapFaceWithBlendUnk(int bitmapFaceIndex, int xPos, int yPos, int colorOrBlendOrGammaUnk);
+
+            void renderFunctionResponsibleForManyGameObjects(
+                int drawX, int drawY, int imageWidth, int imageHeight, ushort* imageAddress);
+
+            void renderInterfaceOrBuildingOccupationArea(
+                int x, int y, int width, int height, ushort* imageDataPtr, int blendStrengthUnk);
+
+            void renderBlendedBlackBox(int drawX, int drawY, int drawXEnd, int drawYEnd, int blendStrengthUnk);
+
+            void renderGmWithPreparedAlphaMask(
+                int x, int y, int width, int height, ushort* imageDataPtr, int blendStrength);
+
+            void renderTgxWithColorUnk(
+                int xPos, int yPos, int width, int height, ushort* imageSource, ushort fillColorUnk);
+
+            void renderTgxWithColorAndBlendingUnk(int xPos, int yPos, int width, int height, ushort* imageSource,
+                ushort fillColorUnk, int blendStrengthUnk);
+
+            void renderUnitAnimationUnk(int xPosition, int yPosition, int width, int height, byte* imageAddress);
+
+            void renderUnitAnimationWithBlendingUnk(
+                int xPosition, int yPosition, int width, int height, byte* imageAddress, int blendStrengthUnk);
+
+            int loadGfxFile(char const* tgxFileName);
+
+            int loadGFX8(char* gfx8Filename);
+
+            int loadGfxAtBufferEnd(char* fileName);
+
+            BOOLEnum checkGfxResourceExists(char* param_1);
+
+            void renderLoadedGfx(int loadedGfxIndex, int xPos, int yPos);
+
+            void setRenderingRectToGameResolution();
+
+            void setRenderingRect(int xPos, int yPos, int width, int heigth);
+
+            BOOLEnum checkIfGfxTgxStartsWithTransparentPixels(int gfxIndex);
+
+            void renderGfxTgxWithBlending(int gfxIndex, int x, int y, int blendStrengthUnk);
+
+            void drawTgxOnFlaggedSurface(int xPos, int yPos, int gfxWidth, int gfxHeight, ushort* tgxSourcePtr);
+
+            void loadCampaignMapGfxUnk();
+
+            void setMenuTabIndexUnk(int indexToSetToMinusOne);
+
+            void setActiveMenuTabIndexToZero();
+
+            void moveOverlappingMenuPartsToMapSurface();
+
+            void transformUncompressedImageWithMarkerUnkToRGB565(int imageIndex);
+
+            void transformTgxCompressedImageToRGB565(int imageIndex);
+
+            void transformTilesetToRGB565(int imageIndex);
+
+            void transformUncompressedImageToRGB565(int imageIndex);
+
+            void renderGM(eGM gmID, int imageID, int drawX, int drawY);
+
+            void renderGMWithBlending(GmID GmID, int imageID, int drawX, int drawY, int blendStrengthUnk);
+
+            void drawTgxGmOnFlaggedSurface(GmID gmId, int imageIndexInGm, int xPos, int yPos);
+
+            void renderTextChar(int xPos, int yPos, int imageId, FontRenderType renderType, int lineHeight,
+                ushort fillColor, int blendStrength);
+
+            void renderGMWithAlphaMask(
+                GmID gmID, int imageID, int xPos, int yPos, GmID maskGmID, int alphaImageID, int blendStrength);
+
+            void drawGfxOnFlaggedSurface(int gfxIndex, int xPos, int yPos);
+
+            void adaptGmColorsToRGB565IfRequired(int gmID, int imageIndex);
+
+            void loadGMFile(GmID gmID, char* gmFileName);
+
+            void loadGmFiles(char* fileNameArray);
+        };
+
+        static_assert_cpp98_obj(sizeof(TextureRenderCore) == 1496196, TextureRenderCore);
+
+#pragma pack(pop)
+
+    } // namespace Drawing
+} // namespace UI
+} // namespace OpenSHC

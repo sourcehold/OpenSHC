@@ -2,9 +2,9 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/TextEditorState.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -75,7 +75,7 @@ namespace UI {
                     DAT_TextEditorState::instance.pendingCreditsFadeBorder = TRUE;
                 }
                 if (DAT_TextEditorState::instance.pendingCreditsFadeBorder != FALSE) {
-                    MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
+                    MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
                         DAT_TextureRenderCoreObject::ptr)(DAT_00b95b3c::instance,
                         (DAT_WindowAndDirectDraw::instance.resolutionX
                             - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
@@ -86,12 +86,12 @@ namespace UI {
                     if ((int)DAT_00b95b70::instance < 32) {
                         timeGetTime();
                         if (INT_00b95954::instance == 0) {
-                            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+                            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                                 DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
                                 DAT_MenuHandlerState::instance.y, DAT_MenuHandlerState::instance.x + 800,
                                 DAT_MenuHandlerState::instance.y + 600, DAT_00b95b70::instance);
                         } else {
-                            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+                            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                                 DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX / 2,
                                 DAT_WindowAndDirectDraw::instance.resolutionY, DAT_00b95b70::instance);
                         }
