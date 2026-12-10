@@ -16371,7 +16371,7 @@ SHC_3BB0A8C1_0x00447CF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00447D30 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00447DC0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00447DC0 | 100.0% | Reimplemented (counted: only the 30.0 float constant name differs)
 
 SHC_3BB0A8C1_0x00447FA0 | 0.0% | Pending
 
@@ -25935,7 +25935,7 @@ SHC_3BB0A8C1_0x004AFDA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AFE10 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B0390 | 0.0% | Pending
+SHC_3BB0A8C1_0x004B0390 | 92.2% | the original zeroes blendStrength (push edi; xor edi, edi) after the modal-dialog return, ours at entry (declared there, its benefit drops below posX and it gets edi as in the original; declared late it is served first and takes esi); the original updates posX right after the text render, before the currentPlayerFullIDArray test, ours after it (written right after the render, halfWidth is sunk past the render call)
 
 SHC_3BB0A8C1_0x004B07C0 | 100.0% | Reimplemented
 
@@ -36207,7 +36207,7 @@ SHC_3BB0A8C1_0x004DB600 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DB7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DB8B0 | 100.0% | Reimplemented (counted: only float constant names and _ftol2_sse differ)
+SHC_3BB0A8C1_0x004DB8B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DBAF0 | 100.0% | Reimplemented
 
@@ -36259,7 +36259,7 @@ SHC_3BB0A8C1_0x004DC9E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DCC70 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DCC90 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DCC90 | 84.3% | loop pointer based on the next row instead of the current one: table base stays in the copy displacements instead of being folded into esi, the original's `mov edx, esi` is missing, registers shift
 
 SHC_3BB0A8C1_0x004DD0C0 | 100.0% | Reimplemented
 
@@ -36267,17 +36267,17 @@ SHC_3BB0A8C1_0x004DD100 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD300 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DD350 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DD350 | 88.6% | same instructions as the original; the inline briefing x/y loads are round-robin temps, so scratch registers from the objectives offset (edx vs ecx) to the final render are one step off
 
 SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DE300 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DE300 | 91.4% | warchest and extreme loops: the original hoists the Pos[i][1] load above the -1200 test into both arms (edx); ours loads it in each arm; register allocation
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DFB90 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DFB90 | 90.1% | hovered entry index loads hoveredRow before the row offset (eax/ecx/edx rotation through the hovered block); in the 0x1f block textX takes eax where the original has ecx, so the custom-only arm keeps its own mainMenuBorderWidth load instead of sharing the one above the ==2 test
 
 SHC_3BB0A8C1_0x004E0A50 | 0.0% | Pending
 
