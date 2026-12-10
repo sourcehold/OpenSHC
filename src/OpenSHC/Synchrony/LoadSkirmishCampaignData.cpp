@@ -62,6 +62,7 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
     }
     // players in a group play as that team; the others each get a team of their own after the highest group
     int highestTeam = 0;
+    // both team loops stay do-while: as for loops MSVC unrolls them (quick_diff 0.99 -> 0.71; 0.89 / 0.86 each)
     int playerID = 1;
     do {
         char const group = DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[playerID];

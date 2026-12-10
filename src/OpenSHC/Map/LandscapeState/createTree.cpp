@@ -61,9 +61,8 @@ namespace Map {
         this->trees[_treeID].treeType = treeType;
         this->trees[_treeID].size = size;
         this->trees[_treeID].yPosition = y;
-        // x and y are tile coordinates in a word: the original sign-extends the low word for the tile index
-        this->trees[_treeID].tile
-            = (short)x + DAT_ViewportRenderState::instance.translationMatrix[(short)y].addXgetTile;
+        this->trees[_treeID].tile = this->trees[_treeID].xPosition
+            + DAT_ViewportRenderState::instance.translationMatrix[this->trees[_treeID].yPosition].addXgetTile;
         // 8 micro units per tile, 3 is near the centre
         this->trees[_treeID].microX = x * 8 + 3;
         this->trees[_treeID].microY = y * 8 + 3;
