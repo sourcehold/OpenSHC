@@ -49,15 +49,12 @@ namespace Map {
                     int const signpost
                         = DAT_TroopValueState::instance.attackInfo
                               .unknownSignpostRelatedArray[DAT_TribesState::instance.tribes[tribeID].attackWave];
+                    int const destinationIndex = DAT_TribesState::instance.tribes[tribeID].someIndex;
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
                         tribeID,
-                        DAT_GameState::instance.mapAndTime
-                            .unitMoveDestinationXYPairs[signpost][DAT_TribesState::instance.tribes[tribeID].someIndex]
-                            .x,
-                        DAT_GameState::instance.mapAndTime
-                            .unitMoveDestinationXYPairs[signpost][DAT_TribesState::instance.tribes[tribeID].someIndex]
-                            .y,
-                        0, 0, Map::Units::Instructions::UMSE_0);
+                        DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[signpost][destinationIndex].x,
+                        DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[signpost][destinationIndex].y, 0,
+                        0, Map::Units::Instructions::UMSE_0);
                     DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = Map::Units::STBT_4;
                 }
                 return;
