@@ -12,13 +12,14 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0053CBD0
         void UnitsState::prepareProjectileTarget(int shooterID, int targetID, int leadDistanceUnk)
         {
-            uint _targetFixedRng = 0;
+            int _targetFixedRng = 0;
             if (targetID == -1) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setRandomShootLocation, this)(shooterID,
                     this->units[shooterID].shootTargetMicroX, this->units[shooterID].shootTargetMicroY,
                     this->units[shooterID].shootTargetZ);
             } else {
                 _targetFixedRng = this->units[targetID].fixedRng;
+                // the three stores stand in both arms (once above the if loses the match)
                 if (this->units[targetID].tunnelerFinishedDigging != 2) {
                     this->units[shooterID].shootTargetMicroX = this->units[targetID].x * 8 + 4;
                     this->units[shooterID].shootTargetMicroY = this->units[targetID].y * 8 + 4;
@@ -26,7 +27,7 @@ namespace Map {
                         = this->units[targetID].buildingHeight + this->units[targetID].terrainOrClimbHeight;
                 } else {
                     int _lead = (leadDistanceUnk * 133) / 100;
-                    int _adjustment;
+                    int _adjustment = 0;
                     /* todo:fixme:ucp: this if-else should be improved to also trigger when the
                        targetID has negative height (walking in pitch or moat) */
                     if (this->units[targetID].stateBasedSpeed != 0) {
@@ -64,9 +65,8 @@ namespace Map {
                     }
                 }
             }
-            int _scatter;
-            /* The original's jump tables carry entries for the archers that end up in the same place as
-               every other unhandled type, so their arms did something that was optimised away. */
+            int _scatter = 0;
+            // a dead store: it keeps the archer entries in both jump tables (without it they start at the catapult)
             BOOLEnum _archerScatter;
             if (this->units[shooterID].terrainOrClimbHeight > this->units[shooterID].shootTargetZ) {
                 switch (this->units[shooterID].unitType) {
@@ -131,33 +131,27 @@ namespace Map {
                 if (_scatter == 0) {
                     _scatter = 1;
                 }
-                int _horizontalRng = abs((_rng / 512) + this->units[shooterID].fixedRng);
-                this->units[shooterID].shootTargetMicroX += ((_horizontalRng % _scatter) - (_scatter / 2));
-                int _verticalRng = abs(_rng + _targetFixedRng);
-                this->units[shooterID].shootTargetMicroY += ((_verticalRng % _scatter) - (_scatter / 2));
-                return;
-            }
-            if ((_rng & 7) < 6) {
+                this->units[shooterID].shootTargetMicroX
+                    += ((abs((_rng / 512) + this->units[shooterID].fixedRng) % _scatter) - (_scatter / 2));
+                this->units[shooterID].shootTargetMicroY += ((abs(_rng + _targetFixedRng) % _scatter) - (_scatter / 2));
+            } else if ((_rng & 7) < 6) {
                 _scatter /= 6;
                 if (_scatter == 0) {
                     _scatter = 1;
                 }
-                int _heightRng = abs(this->units[shooterID].fixedRng + _rng);
-                int _heightOffset = _heightRng % _scatter + 20;
-                int const _z = (ushort)this->units[shooterID].shootTargetZ;
-                if ((short)_z < _heightOffset + 8) {
-                    this->units[shooterID].shootTargetZ = _z + _heightOffset;
-                    return;
+                int _heightOffset = abs(this->units[shooterID].fixedRng + _rng) % _scatter + 20;
+                if (this->units[shooterID].shootTargetZ < _heightOffset + 8) {
+                    this->units[shooterID].shootTargetZ += _heightOffset;
+                } else {
+                    this->units[shooterID].shootTargetZ -= _heightOffset;
                 }
-                this->units[shooterID].shootTargetZ = _z - _heightOffset;
-                return;
+            } else {
+                _scatter /= 6;
+                if (_scatter == 0) {
+                    _scatter = 1;
+                }
+                this->units[shooterID].shootTargetZ += (abs(_rng + _targetFixedRng) % _scatter) + 40;
             }
-            _scatter /= 6;
-            if (_scatter == 0) {
-                _scatter = 1;
-            }
-            int _heightRng = abs(_rng + _targetFixedRng);
-            this->units[shooterID].shootTargetZ = this->units[shooterID].shootTargetZ + (_heightRng % _scatter) + 40;
         }
 
     }

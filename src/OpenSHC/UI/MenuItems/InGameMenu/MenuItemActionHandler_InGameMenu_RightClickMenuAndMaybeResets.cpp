@@ -1,7 +1,7 @@
 #include "../InGameMenu.func.hpp"
 
 #include "OpenSHC/Input/MouseState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -33,7 +33,7 @@ namespace UI {
                         OpenSHC::Input::MouseState_Func::updateRightDragCameraControl, DAT_MouseState::ptr)();
                     return;
                 }
-            } else if (DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Commands::M_MAPPER_NULL) {
+            } else if (DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_NULL) {
                 MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::storeXYAndResetMouseState, DAT_MouseState::ptr)();
                 DAT_MouseState::instance.previewEnabled = 1;
                 DAT_GameSynchronyState::instance.editorPlacementPlayerID = 1;

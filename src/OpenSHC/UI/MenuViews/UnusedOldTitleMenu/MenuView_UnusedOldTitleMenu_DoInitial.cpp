@@ -1,8 +1,8 @@
 #include "../UnusedOldTitleMenu.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -22,7 +22,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042DD00
         void UnusedOldTitleMenu::MenuView_UnusedOldTitleMenu_DoInitial()
         {
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0, 0,
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0, 0,
                 DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
                 COL_BLACK::instance.shortValue);
             int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
@@ -33,13 +33,13 @@ namespace UI {
             DAT_MenuHandlerState::instance.x = borderWidth;
             DAT_MenuHandlerState::instance.y = borderHeight;
             MACRO_CALL_MEMBER(
-                UI::Rendering::PencilRenderCore_Func::drawPixelPattern4x4OverWholeScreen, DAT_PencilRenderCore::ptr)();
+                UI::Drawing::PencilRenderCore_Func::drawPixelPattern4x4OverWholeScreen, DAT_PencilRenderCore::ptr)();
             int const top = (DAT_WindowAndDirectDraw::instance.resolutionY - 400) / 2;
             int const left = (DAT_WindowAndDirectDraw::instance.resolutionX - 600) / 2;
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 left, top, left + 600, top + 400, COL_WHITE::instance.shortValue);
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
-                0, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 100,
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(0,
+                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 100,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100);
             // "FireFly's"
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(

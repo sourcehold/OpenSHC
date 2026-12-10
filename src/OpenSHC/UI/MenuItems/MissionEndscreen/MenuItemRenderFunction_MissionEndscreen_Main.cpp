@@ -1,8 +1,8 @@
 #include "../MissionEndscreen.func.hpp"
 
+#include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/UI/Rendering/ButtonGmData.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 
@@ -43,11 +43,11 @@ namespace UI {
                 DAT_ButtonUnknownZero::instance = TRUE;
                 DAT_ButtonCurrentlyInteracting::instance = FALSE;
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
                                                           .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                                                           .gmId_0x0,
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
                         &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(
                         FALSE)
                         + 2,
@@ -66,11 +66,11 @@ namespace UI {
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     if (DAT_FinalResultsOrderByColumn::instance < 13) {
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                             (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
                                 .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                                 .gmId_0x0,
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
                                 &DAT_UIButtonDefinedData::instance
                                     .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(TRUE)
                                 + 14,
@@ -79,11 +79,11 @@ namespace UI {
                             = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                         return;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
                                                               .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                                                               .gmId_0x0,
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
                             &DAT_UIButtonDefinedData::instance
                                 .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(TRUE)
                             + 1,

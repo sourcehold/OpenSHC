@@ -8,14 +8,14 @@
 
 #pragma once
 
-#include "OpenSHC/UI/Rendering/TextureRenderCore.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x01FEA090
-// StructResolver::Instance<OpenSHC::UI::Rendering::TextureRenderCore,33464464>::instance
+// StructResolver::Instance<OpenSHC::UI::Drawing::TextureRenderCore,33464464>::instance
 
 namespace OpenSHC {
 
-using OpenSHC::UI::Rendering::TextureRenderCore;
+using OpenSHC::UI::Drawing::TextureRenderCore;
 
 MACRO_STRUCT_RESOLVER(TextureRenderCore, false, Address::SHC_3BB0A8C1_0x01FEA090) DAT_TextureRenderCoreObject;
 } // namespace OpenSHC

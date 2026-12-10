@@ -6,7 +6,7 @@
 #include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Text/Enums/HelpTextPicturePositionToken.hpp"
 #include "OpenSHC/wstring-literals.hpp"
 
@@ -125,12 +125,12 @@ namespace Text {
                     hotspotStepCountUnk = 0;
                     int xPos = this->dialogContentX + xModify;
                     int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         xPos + leftPosition - 1, yPos + lineY - 1, xPos + leftPosition - 1, yPos + lineEndY + 1,
                         COL_DARK_LIME::instance.shortValue);
                     xPos = this->dialogContentX + xModify;
                     yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         xPos + leftPosition, yPos + lineY - 1, xPos + leftPosition, yPos + lineEndY + 1,
                         COL_DARK_LIME::instance.shortValue);
                     hotspotHandled = TRUE;
@@ -476,12 +476,12 @@ namespace Text {
                         }
                         int xPos = this->dialogContentX + xModify;
                         int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                             xPos - 1 + leftPosition, yPos - 1 + lineStartY, xPos - 1 + leftPosition,
                             yPos + 1 + lineEndY, COL_DARK_LIME::instance.shortValue);
                         xPos = this->dialogContentX + xModify;
                         yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                             xPos + leftPosition, yPos - 1 + lineStartY, xPos + leftPosition, yPos + 1 + lineEndY,
                             COL_DARK_LIME::instance.shortValue);
                         hotspotHandled = TRUE;
@@ -696,13 +696,13 @@ namespace Text {
                                     hotspotStepCountUnk = 0;
                                     int xPos = this->dialogContentX + centeringXOffset;
                                     int yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine,
+                                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine,
                                         DAT_PencilRenderCore::ptr)(xPos - 1 + leftPosition, yPos - 1 + lineY,
                                         xPos - 1 + leftPosition, yPos + 1 + lineEndY,
                                         COL_DARK_LIME::instance.shortValue);
                                     xPos = this->dialogContentX + centeringXOffset;
                                     yPos = this->dialogContentY - this->helpContentScrollOffsetY;
-                                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine,
+                                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine,
                                         DAT_PencilRenderCore::ptr)(xPos + leftPosition, yPos - 1 + lineY,
                                         xPos + leftPosition, yPos + 1 + lineEndY, COL_DARK_LIME::instance.shortValue);
                                     hotspotHandled = TRUE;
@@ -743,10 +743,10 @@ namespace Text {
             for (int i = 0; i < wordLength; ++i) {
                 if (this->useAlternateHelpTab && i + tokenStartIndex == this->activeHelpHotspotIndex) {
                     if (interactionModeUnk == 1 && isPlainTextTokenUnk) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                             charXPos - 1, charYPos - 1, charXPos - 1, charYPos + 1 + currentFontLineHeight,
                             COL_DARK_LIME::instance.shortValue);
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                             charXPos, charYPos - 1, charXPos, charYPos + 1 + currentFontLineHeight,
                             COL_DARK_LIME::instance.shortValue);
                         hotspotHandled = TRUE;

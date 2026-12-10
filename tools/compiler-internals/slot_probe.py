@@ -58,29 +58,91 @@ EQ = BS + Q
 NL = BS + BS + 'n'
 
 
+def _rel(src):
+    return os.path.relpath(os.path.abspath(src), str(common.ROOT)).replace('\\', '/')
+
+
+def _lines(path):
+    p = common.ROOT / path
+    return [l.strip() for l in common.read_text(p).splitlines() if l.strip()] if p.exists() else []
+
+
+def is_gl(src):
+    """OPENSHC_PROBE_GL=1/0 forces it; otherwise a file in cmake/compiler-flags-gl.txt is probed under /GL."""
+    force = os.environ.get('OPENSHC_PROBE_GL')
+    if force in ('0', '1'):
+        return force == '1'
+    return _rel(src) in _lines('cmake/compiler-flags-gl.txt')
+
+
+def _gl_obj(rel):
+    return common.ROOT / common.BUILD_DIR / 'CMakeFiles' / 'OpenSHC.dll.dir' / (rel + '.obj')
+
+
+def gl_callee_objects(src):
+    """The /GL objects quick_gl.py links with: every `X_Func::name` the file calls, transitively, whose
+    `.../X/name.cpp` is in the build list and in compiler-flags-gl.txt and already built."""
+    gl = set(_lines('cmake/compiler-flags-gl.txt'))
+    build = [f for f in _lines('cmake/openshc-sources.txt.local') if f in gl and _gl_obj(f).exists()]
+    target = _rel(src)
+    seen, todo = [], [target]
+    while todo:
+        f = todo.pop(0)
+        if f in seen:
+            continue
+        seen.append(f)
+        text = common.read_text(common.ROOT / f)
+        for c, n in sorted(set(re.findall(r'(\w+)_Func::\s*(\w+)', text))):
+            todo += [b for b in build if b.endswith('/%s/%s.cpp' % (c, n))]
+    return [str(_gl_obj(f)) for f in seen if f != target]
+
+
 def compile_command(src, tag='r'):
+    """The command line to run under cdb so that c2 generates the code of `src`.
+
+    Without /GL that is the compile itself. With /GL, c2 only runs at link time, inside link.exe /LTCG, so the
+    file is first compiled with /GL here (no debugger needed) and the returned command is the LTCG link of that
+    object with its callees' /GL objects, as in quick_gl.py: the code c2 generates there is the code the build
+    produces, inlining and callee register knowledge included."""
     cc = json.loads(common.read_text(common.BUILD_DIR / 'compile_commands.json'))
     ours = [e for e in cc if 'OpenSHC.dll.dir' in e['command']
             and '/src/OpenSHC/' in e['file'].replace('\\', '/')]
     if not ours:
         sys.exit('configure the build first')
     o = str(out).replace('\\', '/')
-    cmd = re.sub(r'/Fo\S+', lambda _m: '/Fo%s/%s.obj' % (o, tag), ours[0]['command'])   # one .obj per run, so runs can overlap
-    # c2 only runs at compile time without /GL; with it, code generation moves to the link and no
-    # breakpoint is ever reached. The first compile_commands entry may be a /GL file.
-    cmd = cmd.replace(' /GL ', ' ')
+    gl = is_gl(src)
+    base = ([e for e in ours if (' /GL ' in e['command']) == gl] or ours)[0]
+    cmd = re.sub(r'/Fo\S+', lambda _m: '/Fo%s/%s.obj' % (o, tag), base['command'])   # one .obj per run, so runs can overlap
     cmd = re.sub(r'-c \S+$', lambda _m: '-c ' + os.path.abspath(src), cmd)
-    return cmd, ours[0]['directory']
+    if not gl:
+        # c2 only runs at compile time without /GL; with it, code generation moves to the link and no
+        # breakpoint is ever reached. The first compile_commands entry may be a /GL file.
+        return cmd.replace(' /GL ', ' '), base['directory']
+    if ' /GL ' not in cmd:
+        cmd = cmd.replace(' /c ', ' /GL /c ', 1) if ' /c ' in cmd else cmd.replace(' -c ', ' /GL -c ', 1)
+    r = subprocess.run(cmd, cwd=base['directory'], env=_env(), capture_output=True, text=True, timeout=3600)
+    if r.returncode:
+        sys.exit('/GL compile failed:\n' + ('\n'.join(l for l in r.stdout.splitlines() if 'error' in l) or r.stdout[-1500:]))
+    dll = '%s/%s.gl.dll' % (o, tag)
+    link = ['"%s"' % (common.ROOT / 'MSVC1400-SP1' / 'VC' / 'bin' / 'link.exe'), '/nologo', '/LTCG', '/DLL',
+            '/NOENTRY', '/FORCE:UNRESOLVED', '/OPT:NOREF', '/OPT:NOICF', '/NODEFAULTLIB', '/OUT:"%s"' % dll,
+            '/PDB:"%s/%s.gl.pdb"' % (o, tag), '"%s/%s.obj"' % (o, tag)]
+    link += ['"%s"' % p for p in gl_callee_objects(src)]
+    return ' '.join(link), o
+
+
+def _env():
+    env = common.build_env()
+    env['PATH'] = str(common.ROOT / 'MSVC1400-SP1' / 'Common7' / 'IDE') + os.pathsep + env['PATH']
+    return env
 
 
 def run(lines, src, tag):
     path = out / (tag + '.cdb')
     common.write_text(path, c2base.rebase('\r\n'.join(lines) + '\r\n'))
     cmd, cwd = compile_command(src, tag)
-    env = common.build_env()
-    env['PATH'] = str(common.ROOT / 'MSVC1400-SP1' / 'Common7' / 'IDE') + os.pathsep + env['PATH']
     full = '"%s" -cf "%s" %s' % (CDB, path, cmd)
-    r = subprocess.run(full, cwd=cwd, env=env, capture_output=True, text=True, timeout=3600)
+    r = subprocess.run(full, cwd=cwd, env=_env(), capture_output=True, text=True, timeout=3600)
     common.write_text(out / (tag + '.log'), r.stdout)
     return r.stdout
 

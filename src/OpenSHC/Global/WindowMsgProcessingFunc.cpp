@@ -2,13 +2,12 @@
 #define WM_MOUSEWHEEL 0x020A // WinUser.h gates this behind _WIN32_WINNT >= 0x0400
 #endif
 
-#include "../Global.func.hpp"
-
 #include "OpenSHC/AI/AICState.func.hpp"
-#include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
+#include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
+#include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
@@ -20,16 +19,14 @@
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/IdentityOptions.func.hpp"
 #include "OpenSHC/UI/MenuItems/NewEventCondition.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/WindowAndDirectDraw.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Coordinates/XYPairShort.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -37,8 +34,10 @@
 #include "OpenSHC/Input/Mouse/MouseClickInteraction.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
@@ -77,16 +76,16 @@
 
 namespace OpenSHC {
 
-using Commands::GameCommandType;
-using Commands::MappersEnum;
 using Coordinates::XYPairShort;
 using Game::GameMode;
 using Game::GameMode2;
 using Input::Mouse::MouseClickInteraction;
+using Map::MappersEnum;
 using Map::MapType2;
 using Map::Buildings::BuildingType;
 using Map::Units::UnitLogicState;
 using Map::Units::UnitType;
+using Synchrony::GameCommandType;
 using Text::TextArrayIndexType;
 using UI::Enums::BuildingsAndStatusMenuTabType;
 using UI::Enums::DisplayElementID;
@@ -151,7 +150,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             break;
         DAT_WindowAndDirectDraw::instance.windowMoveEventBlitCountdown = 10;
     LAB_004b2b45:
-        MACRO_CALL_MEMBER(UI::Rendering::WindowAndDirectDraw_Func::reinitWindow, DAT_WindowAndDirectDraw::ptr)();
+        MACRO_CALL_MEMBER(UI::Drawing::WindowAndDirectDraw_Func::reinitWindow, DAT_WindowAndDirectDraw::ptr)();
         /*
           The following three calls fill the RECT structure with coords that describe   the client in screen
           coordinates.
@@ -189,13 +188,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
               restore everything
              */
             _restore = MACRO_CALL_MEMBER(
-                UI::Rendering::WindowAndDirectDraw_Func::restoreDXSurfaces, DAT_WindowAndDirectDraw::ptr)();
+                UI::Drawing::WindowAndDirectDraw_Func::restoreDXSurfaces, DAT_WindowAndDirectDraw::ptr)();
             if (_restore) {
                 /*
                   Restoring DirectX succeeded
                  */
-                MACRO_CALL_MEMBER(
-                    UI::Rendering::WindowAndDirectDraw_Func::reinitWindow, DAT_WindowAndDirectDraw::ptr)();
+                MACRO_CALL_MEMBER(UI::Drawing::WindowAndDirectDraw_Func::reinitWindow, DAT_WindowAndDirectDraw::ptr)();
             }
             MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
             MACRO_CALL_MEMBER(Input::MouseState_Func::storeXYAndResetMouseState, DAT_MouseState::ptr)();
@@ -237,8 +235,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         _paintInGameMenuCheck = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
         if (!_paintInGameMenuCheck) {
             DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
-            MACRO_CALL_MEMBER(UI::Rendering::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(
-                1);
+            MACRO_CALL_MEMBER(UI::Drawing::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(1);
         }
         DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 2;
         DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
@@ -449,7 +446,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         if (_pCurrentText[_textIndex] != ' ') {
                             DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 0;
                             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)(Commands::GCT_TAUNT_OR_CHAT);
+                                DAT_GameSynchronyState::ptr)(Synchrony::GCT_TAUNT_OR_CHAT);
                             MACRO_CALL_MEMBER(
                                 Text::UserTextHandler_Func::clearTextAndCursor, DAT_UserTextHandlerState::ptr)();
                             if (DAT_GameCore::instance.currentMenuViewType != UI::Enums::MVT_LOBBY_MENU) {
@@ -570,7 +567,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                       Escape ally switching
                      */
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Commands::GCT_SEND_QUIT_GAME_VOTE);
+                        Synchrony::GCT_SEND_QUIT_GAME_VOTE);
                     goto LAB_004b33a8;
                 }
                 if (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NEW_EVENT_CONDITION) {
@@ -590,7 +587,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     if (DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter == 2000) {
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 1;
                         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(Commands::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
+                            DAT_GameSynchronyState::ptr)(Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
                     }
                 } else if (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_IDENTITY_OPTIONS) {
                     MACRO_CALL(UI::MenuItems::IdentityOptions_Func::MenuItemActionHandler_IdentityOptions_Confirm)(
@@ -827,7 +824,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 if (DAT_GameCore::instance.gamePausedLogical) {
                     MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
                         UI::Enums::DEID_GAME_PAUSED_TEXT, 1);
-                    DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
+                    DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
                     if (DAT_GameCore::instance.genieVoiceActive) {
                         /*
                           "Game paused"
@@ -869,7 +866,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                           .id;
                 if (buildingID) {
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
             } else {
@@ -884,7 +881,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
                         DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_buildingID);
                 }
             }
@@ -914,7 +911,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                           .id;
                 if (buildingID) {
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
             } else {
@@ -929,7 +926,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
                         DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_buildingID);
                 }
             }
@@ -991,7 +988,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                           .id;
                 if (_barracksCtrl) {
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_barracksCtrl);
                 }
             } else {
@@ -1006,7 +1003,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
                         DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_buildingID);
                 }
             }
@@ -1036,7 +1033,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                           .id;
                 if (buildingID) {
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
             } else {
@@ -1051,7 +1048,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
                         DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_buildingID);
                 }
             }
@@ -1121,7 +1118,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                           .id;
                 if (buildingID) {
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
             } else {
@@ -1135,7 +1132,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
                         DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_buildingID);
                 }
             }
@@ -1165,7 +1162,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                           .id;
                 if (buildingID) {
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
             } else {
@@ -1180,7 +1177,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
                         DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_buildingID);
                 }
             }
@@ -1210,7 +1207,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
                           .id;
                 if (buildingID) {
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(buildingID);
                 }
             } else {
@@ -1225,7 +1222,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
                         DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_buildingID);
                 }
             }
@@ -1256,7 +1253,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
                           .id;
                 if (_armoryCtrl) {
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_armoryCtrl);
                 }
             } else {
@@ -1271,7 +1268,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
                         DAT_ViewportRenderState::ptr)((short)_buildingX + 2, (int)((short)_buildingY + 2));
-                    MACRO_CALL_MEMBER(UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+                    MACRO_CALL_MEMBER(UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                         AlphaAndButtonSurfaceObj::ptr)(_buildingID);
                 }
             }
@@ -1438,7 +1435,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                                 goto switchD_004b4d0c_doDefWindowProcA;
                             }
                             MACRO_CALL(UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                (Commands::MappersEnum)(Commands::M_MAPPER_PLACE_ASSEMBLY_POINT1 + assemblyPoint));
+                                (Map::MappersEnum)(Map::M_MAPPER_PLACE_ASSEMBLY_POINT1 + assemblyPoint));
                             break;
                         }
                         if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_MERCENARYPOST) {
@@ -1469,15 +1466,15 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                                 goto switchD_004b4d0c_doDefWindowProcA;
                             }
                             MACRO_CALL(UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                (Commands::MappersEnum)(Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM1 + assemblyPoint));
+                                (Map::MappersEnum)(Map::M_MAPPER_PLACE_ASSEMBLY_POINTM1 + assemblyPoint));
                             break;
                         }
                         if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_ENGINEERSGUILD) {
                             uint const engineersPoint = wParam - '1';
                             if (engineersPoint <= 1) {
                                 MACRO_CALL(
-                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)((
-                                    Commands::MappersEnum)(Commands::M_MAPPER_PLACE_ASSEMBLY_POINTE1 + engineersPoint));
+                                    UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
+                                    (Map::MappersEnum)(Map::M_MAPPER_PLACE_ASSEMBLY_POINTE1 + engineersPoint));
                             }
                             break;
                         }
@@ -1485,7 +1482,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             if (wParam - '1' == 0) {
                                 MACRO_CALL(
                                     UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINTT1);
+                                    Map::M_MAPPER_PLACE_ASSEMBLY_POINTT1);
                             }
                             break;
                         }
@@ -1493,7 +1490,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             if (wParam - '1' == 0) {
                                 MACRO_CALL(
                                     UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    Commands::M_MAPPER_PLACE_ASSEMBLY_POINTK1);
+                                    Map::M_MAPPER_PLACE_ASSEMBLY_POINTK1);
                             }
                             break;
                         }
@@ -1613,8 +1610,8 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             _screenshotInGameMenuCheck
                 = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
             if (_screenshotInGameMenuCheck) {
-                MACRO_CALL_MEMBER(UI::Rendering::WindowAndDirectDraw_Func::takeScreenshot,
-                    DAT_WindowAndDirectDraw::ptr)(DAT_ShortcutDefinedData::instance.ScreenshotFilenameVariant);
+                MACRO_CALL_MEMBER(UI::Drawing::WindowAndDirectDraw_Func::takeScreenshot, DAT_WindowAndDirectDraw::ptr)(
+                    DAT_ShortcutDefinedData::instance.ScreenshotFilenameVariant);
                 DAT_ShortcutDefinedData::instance.ScreenshotFilenameVariant
                     = DAT_ShortcutDefinedData::instance.ScreenshotFilenameVariant + 1;
             }
@@ -1835,7 +1832,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 }
                 DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = wParam - VK_DIVIDE;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_TAUNT_OR_CHAT);
+                    Synchrony::GCT_TAUNT_OR_CHAT);
                 if ((DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER)
                     && (DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage != 6)) {
                     MACRO_CALL_MEMBER(AI::AICState_Func::setTriggerForAITauntResponse, DAT_AICState::ptr)();

@@ -1,10 +1,9 @@
-#include "../Rendering.func.hpp"
-
-#include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
+#include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
+#include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/Audio/mss/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_00eb0e40.hpp"
@@ -341,7 +340,7 @@ void Rendering::ProcessCreditsScriptCommands()
             DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
             break;
         case 27:
-            MACRO_CALL(UI::Rendering_Func::DisplayFullScreenTextPage)(
+            MACRO_CALL(UI::Drawing_Func::DisplayFullScreenTextPage)(
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream);
             DWORD_00eb9ac4::instance = 1;
             DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
