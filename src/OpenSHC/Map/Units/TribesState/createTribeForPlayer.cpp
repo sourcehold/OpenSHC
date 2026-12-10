@@ -12,8 +12,6 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using AI::Tribes::AITribeType;
-
         // FUNCTION: STRONGHOLDCRUSADER 0x005227E0
         int TribesState::createTribeForPlayer(int playerID)
         {
