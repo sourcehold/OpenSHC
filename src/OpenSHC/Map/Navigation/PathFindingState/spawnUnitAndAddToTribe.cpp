@@ -16,7 +16,7 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A67D0
         void PathFindingState::spawnUnitAndAddToTribe(
-            int playerID, int displayColor, int count, UnitType unitType, undefined4 tribeID)
+            int playerID, int displayColor, int count, UnitType unitType, int tribeID)
         {
             this->calculations++;
             int lastTile = -1;
@@ -57,15 +57,14 @@ namespace Map {
             if (count > 0 && lastTile != -1) {
                 int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[lastTile];
                 int const x = lastTile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-                do {
+                for (; count > 0; count--) {
                     int const unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::spawnUnit,
                         DAT_UnitsState::ptr)(playerID, displayColor, x * 8, y * 8, 8, unitType);
                     if (unitID != 0) {
                         MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
                             unitID, tribeID);
                     }
-                    count--;
-                } while (count > 0);
+                }
             }
         }
 

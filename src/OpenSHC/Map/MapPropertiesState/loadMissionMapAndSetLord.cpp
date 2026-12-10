@@ -9,9 +9,8 @@ namespace OpenSHC {
 namespace Map {
 
     /*
-      Loads the map file for the given mission number (1-20) from the mission map names in
-      MissionAestheticsDefinedData, then calls UnitsState::setMissionNumberSpecificLord to configure the lord unit for
-      that mission.
+      Loads the map of a 1-based mission number (1-20), then sets up the lord for that mission. The map names are four
+      chapters of five missions, which is why the original has four identical branches.
      */
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6880
     void MapPropertiesState::loadMissionMapAndSetLord(int missionNumber)
@@ -34,5 +33,5 @@ namespace Map {
             missionNumber + 1);
     }
 
-}
-}
+} // namespace Map
+} // namespace OpenSHC

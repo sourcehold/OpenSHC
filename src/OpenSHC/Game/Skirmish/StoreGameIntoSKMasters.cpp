@@ -1,7 +1,6 @@
 #include "../Skirmish.func.hpp"
 
 #include "OpenSHC/IO.func.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_SkMasterDataEntry.hpp"
 #include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
@@ -24,6 +23,7 @@ namespace Game {
             insertIndex = count;
         }
         if (insertIndex != 0) {
+            // the table is sorted by score, best first
             for (int i = 0; i < count; i++) {
                 if (DAT_SkMasterDataEntry::instance.skMasterScore
                     > DAT_SkMasters2Data::instance.entries[i].skMasterScore) {
@@ -35,6 +35,7 @@ namespace Game {
                 return;
             }
         }
+        // shift the later entries down one; the last one falls off a full table
         for (; count > insertIndex; count--) {
             if (count <= countof(DAT_SkMasters2Data::instance.entries) - 1) {
                 DAT_SkMasters2Data::instance.entries[count] = DAT_SkMasters2Data::instance.entries[count - 1];
@@ -47,5 +48,5 @@ namespace Game {
         MACRO_CALL(IO_Func::WriteSkMasters2)();
     }
 
-}
-}
+} // namespace Game
+} // namespace OpenSHC

@@ -25,7 +25,7 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0049FF20
-        int PathFindingState::pathfindingRelated49ff20(uint x, uint y, int playerID, uint distanceUnk, int param_5)
+        int PathFindingState::pathfindingRelated49ff20(uint x, uint y, int playerID, uint distanceUnk, int usePenalty)
         {
             int _bestCost = 1000;
             int _bestTile = 0;
@@ -45,11 +45,11 @@ namespace Map {
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            this->searchQueue.yQueue[0] = (short)y;
+            this->searchQueue.yQueue[0] = y;
             this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
-                = (short)this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+                = this->searchQueue.currentDistance;
+            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile < 0) {
@@ -82,7 +82,7 @@ namespace Map {
                         = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance
                                 .attackInfo.playerInfo[playerID - 1]
                                 .currentPlayerID_OR_attackedPlayerID_OR_one][_next];
-                    if (param_5 == 0) {
+                    if (!usePenalty) {
                         _penalty = 0;
                     }
                     int _entity = DAT_TileMapState::instance.EntityLayer[_next];
@@ -99,8 +99,8 @@ namespace Map {
                             }
                         }
                     }
-                    DAT_TileMapState::instance.CertainPathLayer[_next] = (short)this->searchQueue.currentDistance + 1;
-                    DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                    DAT_TileMapState::instance.CertainPathLayer[_next] = this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState::instance.WalkLayer[_next] = this->searchGeneration;
                     this->searchQueue.yQueue[this->searchQueue.writeIndex]
                         = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
                         + _y;

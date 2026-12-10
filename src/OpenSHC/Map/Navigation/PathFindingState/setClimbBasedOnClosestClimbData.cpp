@@ -36,7 +36,7 @@ namespace Map {
             }
             for (int _climbDataID1 = 1; _climbDataID1 < this->maxClimbDataCount; _climbDataID1++) {
                 if (this->climbData[_climbDataID1].canBeUsed == TRUE
-                    && this->climbData[_climbDataID1].isRecognizedByPathfinding != 0) {
+                    && this->climbData[_climbDataID1].isRecognizedByPathfinding != FALSE) {
                     _usable
                         = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::checkUnitHasPropertyBasedOnUnitType,
                             DAT_UnitsState::ptr)(unitID, this->climbData[_climbDataID1].type);

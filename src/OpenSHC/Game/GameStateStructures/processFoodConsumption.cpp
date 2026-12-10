@@ -8,6 +8,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Game/Player/Enums/RationsSettingEnum.hpp"
 #include "OpenSHC/Game/Resources/FoodTypeEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
@@ -74,20 +75,19 @@ namespace Game {
                 // AI players eat at 60% speed
                 this->playerDataArray[playerID].foodClockSpeed = (clockSpeed * 60) / 100;
             }
-            // rationsSetting: 0 no rations, 1 small, 2 normal, 3 extra, 4 double
             switch (this->playerDataArray[playerID].rationsSetting) {
-            case 0:
+            case Player::Enums::RSE_NO_RATIONS:
                 this->playerDataArray[playerID].foodClockSpeed = 0;
                 this->playerDataArray[playerID].foodTypesCurrentlyEaten = 0;
                 break;
-            case 1:
+            case Player::Enums::RSE_SMALL_RATIONS:
                 this->playerDataArray[playerID].foodClockSpeed = this->playerDataArray[playerID].foodClockSpeed / 2;
                 break;
-            case 3:
+            case Player::Enums::RSE_EXTRA_RATIONS:
                 this->playerDataArray[playerID].foodClockSpeed
                     = (this->playerDataArray[playerID].foodClockSpeed * 3) / 2;
                 break;
-            case 4:
+            case Player::Enums::RSE_DOUBLE_RATIONS:
                 this->playerDataArray[playerID].foodClockSpeed = this->playerDataArray[playerID].foodClockSpeed * 2;
             }
             if (this->playerDataArray[playerID].foodClockSpeed != 0) {
@@ -97,7 +97,9 @@ namespace Game {
                     / 800;
             }
             if (DAT_GameState::instance.mapAndTime.monthChanged != 0) {
-                short leftover = (short)this->playerDataArray[playerID].foodStorageLevel;
+                // the food storage level (stock in 800-tick steps), kept as a short like the two stored levels;
+                // the warnings below fire when it drops to 1 or 0 and differs from two months ago
+                short const leftover = this->playerDataArray[playerID].foodStorageLevel;
                 this->playerDataArray[playerID].foodStorageLevelLastLastMonth
                     = this->playerDataArray[playerID].foodStorageLevelLastMonth;
                 this->playerDataArray[playerID].foodStorageLevelLastMonth = leftover;
@@ -117,7 +119,7 @@ namespace Game {
                             DAT_CounterFoodWarningInterval::instance = 0;
                         }
                     } else if (leftover < 2 && leftover != this->playerDataArray[playerID].foodStorageLevelLastLastMonth
-                        && this->playerDataArray[playerID].rationsSetting != 0) { // not "no rations"
+                        && this->playerDataArray[playerID].rationsSetting != Player::Enums::RSE_NO_RATIONS) {
                         if (leftover == 1) {
                             if (MACRO_CALL_MEMBER(
                                     Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()

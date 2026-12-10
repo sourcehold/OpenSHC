@@ -40,14 +40,14 @@ namespace Map {
             }
             int const _startY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
             int const _startX = tile - DAT_ViewportRenderState::instance.translationMatrix[_startY].addXgetTile;
-            this->searchQueue.yQueue[0] = (short)_startY;
+            this->searchQueue.yQueue[0] = _startY;
             this->searchQueue.tilesQueue[0] = tile;
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
-            this->searchQueue.xQueue[0] = (short)_startX;
+            this->searchQueue.xQueue[0] = _startX;
             this->searchQueue.currentDistance = 1;
-            DAT_TileMapState::instance.CertainPathLayer[tile] = (short)this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+            DAT_TileMapState::instance.CertainPathLayer[tile] = this->searchQueue.currentDistance;
+            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile < 0) {
@@ -80,9 +80,8 @@ namespace Map {
                     int _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
                     if (DAT_TileMapState::instance.WalkLayer[_next] != this->searchGeneration
                         && (DAT_TileMapState::instance.LogicLayer[_next] & (L_BORDER | L_BORDER_EDGE)) == 0) {
-                        DAT_TileMapState::instance.CertainPathLayer[_next]
-                            = (short)this->searchQueue.currentDistance + 1;
-                        DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                        DAT_TileMapState::instance.CertainPathLayer[_next] = this->searchQueue.currentDistance + 1;
+                        DAT_TileMapState::instance.WalkLayer[_next] = this->searchGeneration;
                         this->searchQueue.xQueue[this->searchQueue.writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                   .short_.xOffset

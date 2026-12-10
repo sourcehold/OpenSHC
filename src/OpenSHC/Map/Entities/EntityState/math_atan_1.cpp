@@ -9,6 +9,11 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        /*
+          The launch angle in degrees that lets a projectile with the given speed reach a target at the given
+          distance and height difference: the two solutions of the ballistic equation
+          tan(angle) = (v^2 +- sqrt(v^4 - g * (g * d^2 + 2 * h * v^2))) / (g * d), of which the flatter one is used.
+         */
         // FUNCTION: STRONGHOLDCRUSADER 0x00402C50
         int EntityState::math_atan_1(int entityType, double speed, int distance, int heightDifference)
         {

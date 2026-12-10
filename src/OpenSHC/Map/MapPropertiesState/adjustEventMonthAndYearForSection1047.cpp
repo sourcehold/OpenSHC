@@ -10,24 +10,24 @@ namespace Map {
     void MapPropertiesState::adjustEventMonthAndYearForSection1047()
     {
         DAT_GameState::instance.mapAndTime.militaryCampaignStage = 0;
-        DAT_GameState::instance.mapAndTime.monthCopy = (short)DAT_GameState::instance.mapAndTime.month;
+        DAT_GameState::instance.mapAndTime.monthCopy = DAT_GameState::instance.mapAndTime.month;
         DAT_GameState::instance.mapAndTime.field3183_0x27dc = 0;
         DAT_GameState::instance.mapAndTime.militaryCampaignFlags = 0;
-        DAT_GameState::instance.mapAndTime.yearCopy = (short)DAT_GameState::instance.mapAndTime.year;
+        DAT_GameState::instance.mapAndTime.yearCopy = DAT_GameState::instance.mapAndTime.year;
         // the last four campaign missions (17-20) move the event a few months on
         if (DAT_GameCore::instance.missionNumber1to20 == 17) {
-            DAT_GameState::instance.mapAndTime.yearCopy = (short)DAT_GameState::instance.mapAndTime.year;
-            DAT_GameState::instance.mapAndTime.monthCopy = (short)(DAT_GameState::instance.mapAndTime.month + 1);
+            DAT_GameState::instance.mapAndTime.yearCopy = DAT_GameState::instance.mapAndTime.year;
+            DAT_GameState::instance.mapAndTime.monthCopy = DAT_GameState::instance.mapAndTime.month + 1;
         } else if (DAT_GameCore::instance.missionNumber1to20 == 18) {
-            DAT_GameState::instance.mapAndTime.yearCopy = (short)DAT_GameState::instance.mapAndTime.year;
-            DAT_GameState::instance.mapAndTime.monthCopy = (short)(DAT_GameState::instance.mapAndTime.month + 1);
+            DAT_GameState::instance.mapAndTime.yearCopy = DAT_GameState::instance.mapAndTime.year;
+            DAT_GameState::instance.mapAndTime.monthCopy = DAT_GameState::instance.mapAndTime.month + 1;
             return;
         } else if (DAT_GameCore::instance.missionNumber1to20 == 19) {
-            DAT_GameState::instance.mapAndTime.yearCopy = (short)DAT_GameState::instance.mapAndTime.year;
-            DAT_GameState::instance.mapAndTime.monthCopy = (short)(DAT_GameState::instance.mapAndTime.month + 6);
+            DAT_GameState::instance.mapAndTime.yearCopy = DAT_GameState::instance.mapAndTime.year;
+            DAT_GameState::instance.mapAndTime.monthCopy = DAT_GameState::instance.mapAndTime.month + 6;
         } else if (DAT_GameCore::instance.missionNumber1to20 == 20) {
-            DAT_GameState::instance.mapAndTime.yearCopy = (short)DAT_GameState::instance.mapAndTime.year;
-            DAT_GameState::instance.mapAndTime.monthCopy = (short)(DAT_GameState::instance.mapAndTime.month + 3);
+            DAT_GameState::instance.mapAndTime.yearCopy = DAT_GameState::instance.mapAndTime.year;
+            DAT_GameState::instance.mapAndTime.monthCopy = DAT_GameState::instance.mapAndTime.month + 3;
         } else {
             return;
         }
@@ -39,5 +39,5 @@ namespace Map {
         }
     }
 
-}
-}
+} // namespace Map
+} // namespace OpenSHC

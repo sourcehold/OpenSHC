@@ -3,7 +3,6 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
@@ -11,6 +10,7 @@
 #include "OpenSHC/Map/Location/Point8ShortXY.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -34,7 +34,7 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A2A90
         BOOLEnum PathFindingState::spreadAlgorithmForFlagsAndBraziersUnk(
-            int playerID, uint x, uint y, int param_4, int param_5)
+            int playerID, uint x, uint y, int maxDistance, int destroyFound)
         {
             if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return FALSE;
@@ -52,12 +52,12 @@ namespace Map {
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            this->searchQueue.yQueue[0] = (short)y;
-            this->searchQueue.xQueue[0] = (short)x;
+            this->searchQueue.yQueue[0] = y;
+            this->searchQueue.xQueue[0] = x;
             this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
-                = (short)this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+                = this->searchQueue.currentDistance;
+            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (tile < 0) {
@@ -72,7 +72,7 @@ namespace Map {
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
                     return FALSE;
                 }
-                if (this->searchQueue.currentDistance > param_4) {
+                if (this->searchQueue.currentDistance > maxDistance) {
                     return FALSE;
                 }
                 int entityID = DAT_TileMapState::instance.EntityLayer[tile];
@@ -89,15 +89,14 @@ namespace Map {
                             if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT
                                 && DAT_EntityState::instance.entityArray[entityID].logicalState
                                     != OpenSHC::Map::Entities::Enums::ELS_REMOVE) {
-                                if (param_5 == 0) {
+                                if (!destroyFound) {
                                     return TRUE;
                                 }
                                 // a brazier removed in a Siege That game refunds its gold
                                 int stoneCost = 0;
                                 int goldCost = 0;
                                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingCost,
-                                    DAT_BuildingsState::ptr)(
-                                    OpenSHC::Commands::M_MAPPER_BRAZIER, &stoneCost, &goldCost);
+                                    DAT_BuildingsState::ptr)(OpenSHC::Map::M_MAPPER_BRAZIER, &stoneCost, &goldCost);
                                 DAT_GameState::instance
                                     .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                     .startResources[RT_GOLD] += goldCost;
@@ -108,7 +107,7 @@ namespace Map {
                         case OpenSHC::Map::Entities::ET_FLAG_2:
                         case OpenSHC::Map::Entities::ET_FLAG_3:
                         case OpenSHC::Map::Entities::ET_HEADS_ON_SPIKES:
-                            if (param_5 == 0) {
+                            if (!destroyFound) {
                                 return TRUE;
                             }
                             MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::destroyEntitiesOnTile,
@@ -125,9 +124,8 @@ namespace Map {
                         = DAT_TileMapState::instance.directionTranslationMatrix[curY][_direction] + tile;
                     if (DAT_TileMapState::instance.WalkLayer[neighbour] != this->searchGeneration
                         && (DAT_TileMapState::instance.LogicLayer[neighbour] & (L_BORDER | L_BORDER_EDGE)) == 0) {
-                        DAT_TileMapState::instance.CertainPathLayer[neighbour]
-                            = (short)this->searchQueue.currentDistance + 1;
-                        DAT_TileMapState::instance.WalkLayer[neighbour] = (short)this->searchGeneration;
+                        DAT_TileMapState::instance.CertainPathLayer[neighbour] = this->searchQueue.currentDistance + 1;
+                        DAT_TileMapState::instance.WalkLayer[neighbour] = this->searchGeneration;
                         this->searchQueue.xQueue[this->searchQueue.writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                   .short_.xOffset

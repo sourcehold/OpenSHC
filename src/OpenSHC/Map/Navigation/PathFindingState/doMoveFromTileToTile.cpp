@@ -38,18 +38,19 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00497280
         BOOLEnum PathFindingState::doMoveFromTileToTile(
-            int unitID, int tileUnk, int y, int direction, int param_5, int ignoreAssassinClimbing)
+            int unitID, int tileUnk, int y, int direction, int moveRelatedFlag, int ignoreAssassinClimbing)
         {
             uint const _blocked = L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
                 | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT;
-            if (param_5 == 0) {
+            // moveRelatedFlag is the unit's moveRelatedFlag: 0 checks the full walk rules, 1 only borders and sea
+            if (moveRelatedFlag == 0) {
                 // no path linkage in that direction: only assassins climb and moat tiles are entered
                 if ((DAT_TileMapState::instance.PathLinkageLayer[tileUnk]
                         & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[direction])
                     == 0) {
                     int const _targetTile
                         = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tileUnk;
-                    if (ignoreAssassinClimbing == 0) {
+                    if (!ignoreAssassinClimbing) {
                         if (DAT_UnitsState::instance.units[unitID].unitType == UT_A_ASSASSIN) {
                             uint const _targetLogic = DAT_TileMapState::instance.LogicLayer[_targetTile];
                             if ((_targetLogic & _blocked) != 0) {
@@ -119,7 +120,7 @@ namespace Map {
                     return FALSE;
                 }
                 DAT_UnitsState::instance.units[unitID].counter = 0;
-            } else if (param_5 == 1) {
+            } else if (moveRelatedFlag == 1) {
                 int const _targetTile = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tileUnk;
                 if ((DAT_TileMapState::instance.LogicLayer[_targetTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                     return FALSE;

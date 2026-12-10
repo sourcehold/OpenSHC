@@ -1,6 +1,7 @@
 #include "../Game.func.hpp"
 
 #include "OpenSHC/Game/Enums/TutorialActionType.hpp"
+#include "OpenSHC/Game/Player/Enums/RationsSettingEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -66,11 +67,11 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 17) {
-            if (actionParam == BT_WOODCUTTERSHUT && (int)DAT_00df5590::instance < 4) {
+            if (actionParam == BT_WOODCUTTERSHUT && DAT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 21) {
-            if (actionParam == BT_HUNTERSHUT && (int)DAT_00df5590::instance < 4) {
+            if (actionParam == BT_HUNTERSHUT && DAT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 24) {
@@ -84,8 +85,8 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
             return FALSE;
         }
         if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID].rationsSetting
-                == 4 // double rations
-            && actionParam != 4) {
+                == Game::Player::Enums::RSE_DOUBLE_RATIONS
+            && actionParam != Game::Player::Enums::RSE_DOUBLE_RATIONS) {
             return FALSE;
         }
         break;

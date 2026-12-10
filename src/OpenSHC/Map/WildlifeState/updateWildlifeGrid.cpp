@@ -38,10 +38,9 @@ namespace Map {
             campgroundAreaIDs[playerID] = -1;
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
                 campgroundAreaIDs[playerID]
-                    = (short)DAT_TileMapState::instance
-                          .PathConnectionLayer[DAT_GameState::instance.playerDataArray[playerID]
-                                  .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
-                                  .tileEntry];
+                    = DAT_TileMapState::instance.PathConnectionLayer[DAT_GameState::instance.playerDataArray[playerID]
+                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
+                            .tileEntry];
             }
         }
         if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
@@ -86,7 +85,7 @@ namespace Map {
                     }
                     this->grid[gridX][gridY].firstMember++;
                     int const tile = DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile + dx + x;
-                    int const areaID = (short)DAT_TileMapState::instance.PathConnectionLayer[tile];
+                    int const areaID = DAT_TileMapState::instance.PathConnectionLayer[tile];
                     if (areaID == 0) {
                         this->grid[gridX][gridY].unclaimedArea++;
                     }

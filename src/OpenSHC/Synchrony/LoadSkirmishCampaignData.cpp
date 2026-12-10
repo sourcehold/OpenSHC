@@ -1,13 +1,15 @@
+// disable deprecation warnings for strcpy
+#pragma warning(disable : 4996)
+
 #include "../Synchrony.func.hpp"
 
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/CampaignTrailMission.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/CHAR_ARRAY_00eb0ab0.hpp"
@@ -19,113 +21,77 @@
 
 namespace OpenSHC {
 
-using Commands::GameCommandType;
 using Game::CampaignTrailMission;
-using Game::GameMode;
-using Game::TrailType;
-using WindowsHelper::Enums::BOOLEnum;
 
 // FUNCTION: STRONGHOLDCRUSADER 0x004C6B20
 void Synchrony::LoadSkirmishCampaignData(int missionID)
 {
-    char character;
-    char* source;
-    int* slot;
-    int index;
-    int team;
-    int highestTeam;
-    char (*nameChar)[250];
-    CampaignTrailMission* mission;
-    mission = DAT_SkirmishDefinedData::instance.SkirmishTrailMissions + missionID;
+    CampaignTrailMission* mission = &DAT_SkirmishDefinedData::instance.SkirmishTrailMissions[missionID];
     if (DAT_GameCore::instance.currentTrailType == Game::TT_EXTREME) {
-        mission = DAT_SkirmishDefinedData::instance.ExtremeTrailMissions + missionID;
+        mission = &DAT_SkirmishDefinedData::instance.ExtremeTrailMissions[missionID];
     } else if (DAT_GameCore::instance.currentTrailType == Game::TT_WARCHEST) {
-        mission = DAT_SkirmishDefinedData::instance.WarchestTrailMissions + missionID;
+        mission = &DAT_SkirmishDefinedData::instance.WarchestTrailMissions[missionID];
     }
-    // strcpy of the map name
-    source = (char*)(mission->mapNameAddress);
-    highestTeam = (int)CHAR_ARRAY_00eb0ab0::instance - (int)source;
-    do {
-        character = *source;
-        source[highestTeam] = character;
-        source++;
-    } while (character != '\0');
+    strcpy(CHAR_ARRAY_00eb0ab0::instance, mission->mapNameAddress);
     MACRO_CALL(OS_Func::_memset)(
         DAT_GameSynchronyState::instance.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState::instance.DAT_PlayerNames));
-    // clears currentPlayerFullIDArray, currentAIArray and aiVariationArray, which lie 0x6c bytes apart
-    slot = DAT_GameSynchronyState::instance.currentAIArray;
+    int player = 0;
     do {
-        slot[-27] = -1;
-        *slot = 0;
-        slot[9] = -1;
-        slot++;
-    } while ((int)slot < (int)(DAT_GameSynchronyState::instance.currentAIArray
-                 + countof(DAT_GameSynchronyState::instance.currentAIArray)));
-    // strcpy of the player's name
-    source = MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0);
-    nameChar = DAT_GameSynchronyState::instance.DAT_PlayerNames + 1;
-    do {
-        character = *source;
-        (*nameChar)[0] = character;
-        source++;
-        nameChar = (char (*)[250])(*nameChar + 1);
-    } while (character != '\0');
+        DAT_GameSynchronyState::instance.currentPlayerFullIDArray[player] = -1;
+        DAT_GameSynchronyState::instance.currentAIArray[player] = 0;
+        DAT_GameSynchronyState::instance.aiVariationArray[player] = -1;
+        player++;
+    } while (player < countof(DAT_GameSynchronyState::instance.currentAIArray));
+    strcpy(DAT_GameSynchronyState::instance.DAT_PlayerNames[1],
+        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
     DAT_GameSynchronyState::instance.isHost = TRUE;
     DAT_GameSynchronyState::instance.currentGameMode = Game::GM_SKIRMISH_SINGLE_PLAYER;
     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-        Commands::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+        Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+    // the mission lists the AI of every player after the first, which is the human
     for (int i = 1; i < mission->numberOfPlayers; i++) {
         DAT_GameSynchronyState::instance.currentAIArray[i + 1] = mission->playerAI[i];
         MACRO_CALL(Synchrony_Func::ResetAiVariationArrayValue)(i + 1);
     }
     MACRO_CALL(Synchrony_Func::SetAIPlayerNickNames)();
-    highestTeam = mission->numberOfPlayers;
-    index = 0;
-    slot = mission->teams;
-    do {
-        DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[index + 1] = (byte)*slot;
-        if (index >= highestTeam) {
-            DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[index + 1] = 0xff; // no player in this slot
+    for (int i = 0; i < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray) - 1; i++) {
+        DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = mission->teams[i];
+        if (i >= mission->numberOfPlayers) {
+            DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = -1;
         }
-        index++;
-        slot++;
-    } while (index < countof(mission->teams));
-    highestTeam = 0;
-    index = 1;
+    }
+    // players in a group play as that team; the others each get a team of their own after the highest group
+    int highestTeam = 0;
+    int playerID = 1;
     do {
-        byte const group = DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[index];
-        team = (int)(char)group;
-        DAT_GameState::instance.mapAndTime.playerGroupArray[index] = team;
-        if ((char)group > 0) {
-            DAT_GameState::instance.mapAndTime.playerTeams[index] = team;
-            if (team > highestTeam) {
-                highestTeam = team;
+        char const group = DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[playerID];
+        DAT_GameState::instance.mapAndTime.playerGroupArray[playerID] = group;
+        if (group > 0) {
+            DAT_GameState::instance.mapAndTime.playerTeams[playerID] = group;
+            if (group > highestTeam) {
+                highestTeam = group;
             }
         }
-        index++;
-    } while (index < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray));
-    // players without a team each get a team of their own
-    index = 1;
+        playerID++;
+    } while (playerID < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray));
+    playerID = 1;
     do {
-        if (DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[index] == 0) {
+        if (DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[playerID] == 0) {
             highestTeam++;
-            DAT_GameState::instance.mapAndTime.playerTeams[index] = highestTeam;
+            DAT_GameState::instance.mapAndTime.playerTeams[playerID] = highestTeam;
         }
-        index++;
-    } while (index < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray));
+        playerID++;
+    } while (playerID < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray));
     DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance = mission->fairness;
     DAT_GameSynchronyState::instance.skirmishGameIntensityType = mission->startLevels;
     memset(DAT_GameSynchronyState::instance.playerPositionsArray, -10,
         sizeof(DAT_GameSynchronyState::instance.playerPositionsArray));
-    slot = mission->positions;
-    highestTeam = 0;
-    do {
-        if (*slot != 0) {
-            DAT_GameSynchronyState::instance.playerPositionsArray[*slot - 1] = (char)highestTeam;
+    // position N of the map goes to the player that lists it
+    for (int i = 0; i < countof(DAT_GameSynchronyState::instance.playerPositionsArray); i++) {
+        if (mission->positions[i] != 0) {
+            DAT_GameSynchronyState::instance.playerPositionsArray[mission->positions[i] - 1] = i;
         }
-        highestTeam++;
-        slot++;
-    } while (highestTeam < countof(mission->positions));
+    }
 }
 
-}
+} // namespace OpenSHC

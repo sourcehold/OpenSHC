@@ -6,8 +6,9 @@ namespace OpenSHC {
 namespace Map {
 
     /*
-      Loads the siege header sections of the map for a 1-based mission number (1-20). The map names are four chapters
-      of five missions each. Does nothing when the number is out of range.
+      Loads the siege header sections of the map for a 1-based mission number (1-20). The map names are four chapters of
+      five missions, which is why the original has four identical branches. Does nothing when the number is out of
+      range.
      */
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6820
     void MapPropertiesState::loadMapSiegeHeaderForMissionIndex(int missionNumber)
