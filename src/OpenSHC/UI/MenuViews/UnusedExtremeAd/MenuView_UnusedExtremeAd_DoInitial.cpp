@@ -1,7 +1,7 @@
 #include "../UnusedExtremeAd.func.hpp"
 
 #include "OpenSHC/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
@@ -15,7 +15,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004E1A50
         void UnusedExtremeAd::MenuView_UnusedExtremeAd_DoInitial()
         {
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0, 0,
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0, 0,
                 DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
                 COL_BLACK::instance.shortValue);
             int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;

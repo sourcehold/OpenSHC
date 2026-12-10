@@ -20,16 +20,16 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/HoveredState.func.hpp"
 #include "OpenSHC/UI/Menu.func.hpp"
 #include "OpenSHC/UI/MenuHandlerState.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/UI/ScrollingHandler.func.hpp"
 #include "OpenSHC/Util/Timing/Stopwatch.func.hpp"
 #include "OpenSHC/DE/SHCDE/eMusicIDs.hpp"
@@ -140,12 +140,12 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     }
     MACRO_CALL_MEMBER(OpenSHC::IO::SettingsFileState_Func::readUserConfig, DAT_SettingsFileState::ptr)();
     MACRO_CALL(OpenSHC::IO_Func::ReadSkMasters2)();
-    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::createCrusaderWindow,
+    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::createCrusaderWindow,
         DAT_WindowAndDirectDraw::ptr)(hInstance, s_Crusader_005a22b8, 0x65);
     DAT_MouseState::instance.waitCursorToggle = 1;
     MACRO_CALL(OpenSHC::UI::Helpers_Func::SetCursorDependingOnProgramState)();
     MACRO_CALL_MEMBER(
-        OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::prepareWindowAndDDraw_2Unk, DAT_WindowAndDirectDraw::ptr)(
+        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::prepareWindowAndDDraw_2Unk, DAT_WindowAndDirectDraw::ptr)(
         TRUE, (ScreenResolutionEnum)DAT_WindowAndDirectDraw::instance.currentGameResolution);
     MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::initMiles, DAT_SoundSystemState::ptr)();
     MACRO_CALL_MEMBER(OpenSHC::IO::BitMapState_Func::loadFacesBMP, DAT_BitMapState::ptr)();
@@ -164,7 +164,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     MACRO_CALL_MEMBER(OpenSHC::UI::MenuHandlerState_Func::setupMenuForRendering, DAT_MenuHandlerState::ptr)(
         OpenSHC::UI::Enums::MVT_INTRO_LOGOS);
     DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
-    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
         s_frontend_loading_tgx_005abf10);
     /*
       processExtremeTrailCsv
@@ -180,24 +180,24 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     DAT_MenuHandlerState::instance.y = mainMenuBorderHeight;
     DAT_MenuHandlerState::instance.x = mainMenuBorderWidth;
     MACRO_CALL_MEMBER(
-        OpenSHC::UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface, DAT_TextureRenderCoreObject::ptr)(0,
+        OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface, DAT_TextureRenderCoreObject::ptr)(0,
         (DAT_WindowAndDirectDraw::instance.resolutionX - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
             / 2,
         (DAT_WindowAndDirectDraw::instance.resolutionY - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
             / 2);
-    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
         DAT_MenuHandlerState::instance.x + 0xe7, DAT_MenuHandlerState::instance.y + 0x236,
         DAT_MenuHandlerState::instance.x + 0x239, DAT_MenuHandlerState::instance.y + 0x248, 0x14);
-    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
         DAT_MenuHandlerState::instance.x + 0xe7, DAT_MenuHandlerState::instance.y + 0x236,
         DAT_MenuHandlerState::instance.x + 0x239, DAT_MenuHandlerState::instance.y + 0x248,
         COL_BLACK::instance.shortValue);
-    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(
+    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(
         0);
     MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::setupVolumeAndSoundID, DAT_SoundSystemState::ptr)(
         OpenSHC::DE::SHCDE::MUSIC_TUNE_CHOIR2);
     MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::playRandomAmbientMusic, DAT_SoundSystemState::ptr)();
-    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGmFiles, DAT_TextureRenderCoreObject::ptr)(
+    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGmFiles, DAT_TextureRenderCoreObject::ptr)(
         DAT_MapDefinedData::instance.GMNameArray[0]);
     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::setupFontSizeClassObjects, DAT_TextManagerObject::ptr)();
     DAT_GameCore::instance.missionNumber1to20 = 1000;
@@ -375,7 +375,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                             }
                             MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::copyBinkToVideoBuffer,
                                 DAT_BinkControlState::ptr)(2);
-                            MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderCurrentMenuView)();
+                            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentMenuView)();
                             MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::copyBinkToVideoBuffer,
                                 DAT_BinkControlState::ptr)(1);
                             renderCurrentMenu(DAT_MenuHandlerState::instance.currentMenu);
@@ -430,10 +430,10 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                         MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::copyBinkToVideoBuffer,
                             DAT_BinkControlState::ptr)(0);
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Rendering::TextureRenderCore_Func::moveOverlappingMenuPartsToMapSurface,
+                            OpenSHC::UI::Drawing::TextureRenderCore_Func::moveOverlappingMenuPartsToMapSurface,
                             DAT_TextureRenderCoreObject::ptr)();
                         MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::soundRelatedMethod1, DAT_SFXState::ptr)();
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::renderBltAndFlip,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::renderBltAndFlip,
                             DAT_WindowAndDirectDraw::ptr)(0);
                     }
                     MACRO_CALL_MEMBER(OpenSHC::Util::Timing::Stopwatch_Func::stop, DAT_GameLoopStopwatch::ptr)();
@@ -486,7 +486,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     MACRO_CALL(OpenSHC::IO_Func::WriteSkMasters2)();
     MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::shutdownSoundSystem, DAT_SoundSystemState::ptr)();
     MACRO_CALL_MEMBER(
-        OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::finalizeDirectDrawShutdown, DAT_WindowAndDirectDraw::ptr)();
+        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::finalizeDirectDrawShutdown, DAT_WindowAndDirectDraw::ptr)();
     if (DAT_GameSynchronyState::instance.openOnClose) {
         ShellExecuteA(NULL, s_open_005abef4, DAT_GameSynchronyState::instance.shellExecuteTarget,
             s__svc_strongholdce_005abefc, NULL, 1);

@@ -60,7 +60,7 @@ namespace Map {
         this->constructionTileCount = MACRO_CALL_MEMBER(
             OpenSHC::Game::GameStateStructures_Func::getWallTilesThatCanBeBuilt, DAT_GameState::ptr)(playerID, 4);
         int overshoot = 2;
-        if (wallType == OpenSHC::Commands::M_MAPPER_STAIR) {
+        if (wallType == OpenSHC::Map::M_MAPPER_STAIR) {
             budget = this->maxWallHeightInPath;
         }
         if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
@@ -76,7 +76,7 @@ namespace Map {
         int y = y1;
         int* translation = &DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile;
         do {
-            if (wallType == OpenSHC::Commands::M_MAPPER_STAIR && budget < 24) {
+            if (wallType == OpenSHC::Map::M_MAPPER_STAIR && budget < 24) {
                 break;
             }
             if (placed >= tileCountUnk || wallCount > this->constructionTileCount) {
@@ -85,12 +85,12 @@ namespace Map {
             placed++;
             int const tile = *translation + x;
             BOOLEnum towerNeighbours = FALSE;
-            if (wallType == OpenSHC::Commands::M_MAPPER_STAIR && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0) {
+            if (wallType == OpenSHC::Map::M_MAPPER_STAIR && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0) {
                 break;
             }
             BOOLEnum applyWall = FALSE;
             BOOLEnum overCrenel = FALSE;
-            if (wallType == OpenSHC::Commands::M_MAPPER_WALL && (this->LogicLayer[tile] & L_CRENEL) != 0) {
+            if (wallType == OpenSHC::Map::M_MAPPER_WALL && (this->LogicLayer[tile] & L_CRENEL) != 0) {
                 overCrenel = TRUE;
             }
             if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) == 0 || this->DamageLayer[tile] != 0 || overCrenel) {
@@ -110,11 +110,11 @@ namespace Map {
                     }
                 }
 
-                if (wallType == OpenSHC::Commands::M_MAPPER_WALL) {
+                if (wallType == OpenSHC::Map::M_MAPPER_WALL) {
                     this->HeightLayer[tile] += WALL_HIGH_HEIGHT;
-                } else if (wallType == OpenSHC::Commands::M_MAPPER_WOODWALL) {
+                } else if (wallType == OpenSHC::Map::M_MAPPER_WOODWALL) {
                     this->HeightLayer[tile] += WALL_LOW_HEIGHT;
-                } else if (wallType == OpenSHC::Commands::M_MAPPER_CRENAL) {
+                } else if (wallType == OpenSHC::Map::M_MAPPER_CRENAL) {
                     this->LogicLayer[tile] |= L_CRENEL;
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::hasOnlyTowerNeighborsNoWalls, this)(
                             tile, y)) {
@@ -128,7 +128,7 @@ namespace Map {
                     } else if ((x & 1) == 0 && (y & 1) != 0) {
                         this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
                     }
-                } else if (wallType == OpenSHC::Commands::M_MAPPER_STAIR) {
+                } else if (wallType == OpenSHC::Map::M_MAPPER_STAIR) {
                     int const steps = budget - this->HeightLayer[tile] - 16;
                     if (steps > 0) {
                         this->LogicLayer[tile] |= L_STAIRS;
@@ -178,7 +178,7 @@ namespace Map {
                                 }
                             }
                         }
-                        if (wallType == OpenSHC::Commands::M_MAPPER_WOODWALL || towerNeighbours) {
+                        if (wallType == OpenSHC::Map::M_MAPPER_WOODWALL || towerNeighbours) {
                             this->LogicLayer[tile] |= L_UNKNOWN_WALL_RELATED;
                         }
                         this->WallOwnerLayer[tile] = (this->WallOwnerLayer[tile] & ~WO_OWNER_MASK) | (playerID - 1);
@@ -194,7 +194,7 @@ namespace Map {
 
             int const stepX = x >= x2 ? leftX : rightX;
             int const stepY = y >= y2 ? upY : downY;
-            if (wallType == OpenSHC::Commands::M_MAPPER_STAIR) {
+            if (wallType == OpenSHC::Map::M_MAPPER_STAIR) {
                 if (stepX > stepY) {
                     if (x >= x2) {
                         leftX -= 1;
@@ -254,7 +254,7 @@ namespace Map {
             }
         } while (x != x2 || y != y2 || overshoot != 0);
 
-        if (wallType == OpenSHC::Commands::M_MAPPER_WOODWALL) {
+        if (wallType == OpenSHC::Map::M_MAPPER_WOODWALL) {
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processWallBuildingLoss,
                 DAT_BuildingsState::ptr)(playerID, 0, wallCount, 0);
         } else {

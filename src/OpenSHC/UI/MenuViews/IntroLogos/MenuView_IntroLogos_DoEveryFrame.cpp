@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -29,7 +29,7 @@ namespace UI {
         {
             // the two logos, then the online-play notice on black
             if (DAT_IntroStep::instance < 2) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
                     DAT_TextureRenderCoreObject::ptr)(0,
                     (DAT_WindowAndDirectDraw::instance.resolutionX
                         - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
@@ -38,9 +38,9 @@ namespace UI {
                         - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
                         / 2);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                    DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX,
-                    DAT_WindowAndDirectDraw::instance.resolutionY, COL_BLACK::instance.shortValue);
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                    0, 0, DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
+                    COL_BLACK::instance.shortValue);
                 int const y = DAT_WindowAndDirectDraw::instance.resolutionY / 2 - 30;
                 int const x = DAT_WindowAndDirectDraw::instance.resolutionX / 2;
                 // "Gameplay may change during online play"
@@ -95,7 +95,7 @@ namespace UI {
             }
             // the original calls timeGetTime() here and drops the result
             timeGetTime();
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                 DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX,
                 DAT_WindowAndDirectDraw::instance.resolutionY, DAT_IntroBlendStrength::instance);
         }
