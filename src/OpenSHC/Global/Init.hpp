@@ -526,8 +526,6 @@ namespace Global {
 
         void __cdecl CreatePeopleLeftToPlaceDisplayElement();
 
-        void __cdecl Constructor_UnknownClass1();
-
         void __cdecl Constructor_WindowAndDirectDraw();
 
         void __cdecl Constructor_WindowInformation();
@@ -545,8 +543,6 @@ namespace Global {
         void __cdecl Constructor_UserTextHandler();
 
         void __cdecl Constructor_TextManagerObj();
-
-        void __cdecl Constructor_UnusedClass1Unk();
 
         void __cdecl Constructor_RNGState();
 
