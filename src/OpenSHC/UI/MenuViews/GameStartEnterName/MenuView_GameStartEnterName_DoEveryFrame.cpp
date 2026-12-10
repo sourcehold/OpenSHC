@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -26,7 +26,7 @@ namespace UI {
             if (DAT_GameCore::instance.isNameEntryActive == TRUE) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
                 DAT_TextureRenderCoreObject::ptr)(0,
                 (DAT_WindowAndDirectDraw::instance.resolutionX
                     - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)

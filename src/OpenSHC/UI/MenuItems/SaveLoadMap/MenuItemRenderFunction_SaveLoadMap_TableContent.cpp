@@ -3,7 +3,7 @@
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -26,7 +26,7 @@ namespace UI {
         void SaveLoadMap::MenuItemRenderFunction_SaveLoadMap_TableContent(int row, ...)
         {
             MACRO_CALL_MEMBER(
-                OpenSHC::UI::Rendering::PencilRenderCore_Func::drawTableCellBackground, DAT_PencilRenderCore::ptr)(
+                OpenSHC::UI::Drawing::PencilRenderCore_Func::drawTableCellBackground, DAT_PencilRenderCore::ptr)(
                 row == DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionIndex, row, 0);
             if (DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset + row
                 >= DAT_MenuTextInputState::instance.fileListEntryCount) {

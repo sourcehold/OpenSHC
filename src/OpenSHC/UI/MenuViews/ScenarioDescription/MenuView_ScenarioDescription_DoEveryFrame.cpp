@@ -1,12 +1,12 @@
 #include "../ScenarioDescription.func.hpp"
 
-#include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
+#include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -56,8 +56,8 @@ namespace UI {
                 return;
             }
             MACRO_CALL(UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
-            MACRO_CALL(UI::Rendering_Func::DrawOuterMenuBorder)();
-            MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(0, 0, 0);
+            MACRO_CALL(UI::Drawing_Func::DrawOuterMenuBorder)();
+            MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
             if (DAT_00ed2794::instance && (int)(now - DAT_00ed2794::instance) > 1500) {
                 int const missionIndex = DAT_GameCore::instance.missionNumber1to20 - 1;
                 DAT_00ed2794::instance = 0;
@@ -72,7 +72,7 @@ namespace UI {
                 INT_00ed3130::instance = timeGetTime();
             }
             if (frame < 26) {
-                MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(
+                MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(
                     DAT_MissionDefinedData::instance.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
             if (INT_00ed27bc::instance == 1) {
@@ -87,11 +87,11 @@ namespace UI {
                 textOffset = 0x28;
             } else {
                 if (DAT_00ed2798::instance == UI::Enums::SDP_BRIEFING) {
-                    textOffset = MACRO_CALL(UI::Rendering_Func::RenderMissionObjectivesUnk)()
+                    textOffset = MACRO_CALL(UI::Drawing_Func::RenderMissionObjectivesUnk)()
                         - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - 0x1e;
                 }
                 if (DAT_00ed2798::instance == UI::Enums::SDP_OBJECTIVES) {
-                    MACRO_CALL(UI::Rendering_Func::RenderMissionObjectivesUnk)();
+                    MACRO_CALL(UI::Drawing_Func::RenderMissionObjectivesUnk)();
                     return;
                 }
                 if (DAT_00ed2798::instance == UI::Enums::SDP_HINTS) {
@@ -133,7 +133,7 @@ namespace UI {
                         for (int i = 0; i < hintCount; i++) {
                             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                                 = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(DE::SHCDE::GM_INTERFACE_ICONS3, 0x14,
                                 DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x28, y - 2);
                             int const textX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x41;

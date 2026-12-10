@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -33,7 +33,7 @@ namespace UI {
         INT_00b96120::instance = 0x47;
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         MACRO_CALL_MEMBER(
-            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
+            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
             0, DAT_MenuHandlerState::instance.x + 0x12, DAT_MenuHandlerState::instance.y + 0x1c7);
         int const nameY = DAT_MenuHandlerState::instance.y + 0x1cf;
         int const nameX = DAT_MenuHandlerState::instance.x + 0x8d;

@@ -1,14 +1,14 @@
 #include "../HistoricMissionIntro.func.hpp"
 
-#include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
+#include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Audio/SFX/AmbientSFXType.hpp"
+#include "OpenSHC/Audio/mss/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -67,18 +67,18 @@ namespace UI {
             if (!iVar2) {
                 return;
             }
-            MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(0, 0, 0);
-            MACRO_CALL(UI::Rendering_Func::RenderHistoryBookEdgeUnk)();
+            MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
+            MACRO_CALL(UI::Drawing_Func::RenderHistoryBookEdgeUnk)();
             iVar2 = 0;
             if (DAT_00ed2780::instance == 1) {
                 iVar2 = 0x1f - (long)((double)FLOAT_00ec0834::instance);
             } else if (DAT_00ed2780::instance == 2) {
                 iVar2 = (long)((double)FLOAT_00ec0834::instance);
             } else if (!DAT_00ed2780::instance) {
-                MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 0x24, 0x56);
+                MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 0x24, 0x56);
             }
             if (DAT_00ed2780::instance) {
-                MACRO_CALL(UI::Rendering_Func::RenderMenuGfxHelper)(DAT_00eb0b20::instance, 0x24, 0x56, iVar2);
+                MACRO_CALL(UI::Drawing_Func::RenderMenuGfxHelper)(DAT_00eb0b20::instance, 0x24, 0x56, iVar2);
             }
             if (DAT_00ed2780::instance == 2) {
                 int const textY = DAT_00eb9b34::instance;
@@ -91,7 +91,7 @@ namespace UI {
             } else if (!DAT_00ed2780::instance) {
                 MACRO_CALL(UI::Credits_Func::RenderScrollingCreditsTextFrame)(30.0);
             }
-            MACRO_CALL(UI::Rendering_Func::DrawLoadedMenuStringHelperWithBlending)(
+            MACRO_CALL(UI::Drawing_Func::DrawLoadedMenuStringHelperWithBlending)(
                 0, 0x15e, 0xaa, 400, 0, 0x11, FALSE, iVar2);
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
                 DAT_ArrayOfStoredMenuStrings::instance[1],

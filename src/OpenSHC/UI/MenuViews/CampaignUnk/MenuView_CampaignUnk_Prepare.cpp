@@ -1,8 +1,8 @@
 #include "../CampaignUnk.func.hpp"
 
 #include "OpenSHC/Rendering.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_00ec02f4.hpp"
@@ -93,55 +93,55 @@ namespace UI {
             INT_00ed3068::instance = 0;
             INT_00ec0838::instance = 0;
             DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_01.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_02.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_03.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_04.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_05.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_06.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_07.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_08.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_09.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_10.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_11.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_12.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_13.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_14.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_15.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_16.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_17.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_18.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_19.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
                 "campaign_map_england_20.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                 "map_pig.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                 "map_rat.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                 "map_snake.tgx");
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                 "map_wolf.tgx");
             MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
             MACRO_CALL(Rendering_Func::TicksStartCounter)();

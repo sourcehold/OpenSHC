@@ -3,9 +3,9 @@
 #include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -53,12 +53,12 @@ namespace UI {
             int const mouseX = DAT_MouseState::instance.screenSpaceX;
             int const mouseY = DAT_MouseState::instance.screenSpaceY;
             int hoveredRow = -1;
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderGfxHelperUnk)(0, 0, 0);
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
                 DAT_PencilRenderCore::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0xc, 0x300, 0x240);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
                 DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_MASTERS, 0,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0xc, 0x300, 0x240);
@@ -78,11 +78,11 @@ namespace UI {
                     || INT_00ed3120::instance + row >= INT_00eb9b60::instance) {
                     x = x + 0x28;
                     if (row == (row & 0xfffffffe)) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2d8, x - 0x10, iconY, 0xe);
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2d9, x - 0x10, iconY, 0xe);
                     }
@@ -90,11 +90,11 @@ namespace UI {
                     x = x + 0x28;
                     hoveredRow = row;
                     if (row == (row & 0xfffffffe)) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2ed, x - 0x10, iconY, 0xe);
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x2ee, x - 0x10, iconY, 0xe);
                     }
@@ -185,17 +185,17 @@ namespace UI {
                     playerStep = 0x24;
                     separatorStep = 0x10;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x2cf, x, y);
                 if (entry.lordType == 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x2cd, x, y);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x2ce, x, y);
                 }
                 if (entry.results.finalDateOfDeathInMonths[1] != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x299, x + 0x16, y);
                 }
                 x = x + playerStep;
@@ -214,14 +214,14 @@ namespace UI {
                 if (i <= entry.activePlayerCount) {
                     for (player = 2; player <= entry.activePlayerCount; player++) {
                         if (entry.array1[player] == lordTeam) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, player + 0x2ce, x, y);
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, (int)(entry.aiArray[player] + 700), x, y);
                             if (entry.results.finalDateOfDeathInMonths[player] != 0) {
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(
                                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x299, x + 0x16, y);
                             }
@@ -231,13 +231,13 @@ namespace UI {
                     }
                     if (drawn < entry.activePlayerCount) {
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x2d7, x, separatorY);
                         x = x + separatorStep;
                     }
                 } else {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x2d7, x, separatorY);
                     x = x + separatorStep;
                 }
@@ -256,14 +256,14 @@ namespace UI {
                     }
                     for (player = 2; player <= entry.activePlayerCount; player++) {
                         if (entry.array1[player] == team) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, player + 0x2ce, x, y);
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, (int)(entry.aiArray[player] + 700), x, y);
                             if (entry.results.finalDateOfDeathInMonths[player] != 0) {
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(
                                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x299, x + 0x16, y);
                             }
@@ -275,21 +275,21 @@ namespace UI {
                         break;
                     }
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x2d7, x, separatorY);
                     x = x + separatorStep;
                 }
                 if (drawn < entry.activePlayerCount) {
                     for (player = 2; player <= entry.activePlayerCount; player++) {
                         if (entry.array1[player] == 0) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, player + 0x2ce, x, y);
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, (int)(entry.aiArray[player] + 700), x, y);
                             if (entry.results.finalDateOfDeathInMonths[player] != 0) {
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(
                                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x299, x + 0x16, y);
                             }
@@ -298,7 +298,7 @@ namespace UI {
                             if (drawn >= entry.activePlayerCount) {
                                 break;
                             }
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x2d7, x, separatorY);
                             x = x + separatorStep;
@@ -308,11 +308,11 @@ namespace UI {
                 int const scoreX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x299;
                 if (entry.aliveArray[1] != 0) {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 0x8b, scoreX - 8, separatorY);
                 } else {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x299, scoreX - 6, numberY);
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(

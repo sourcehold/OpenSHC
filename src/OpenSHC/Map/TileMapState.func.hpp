@@ -2,8 +2,6 @@
   path: 'OpenSHC/Map/TileMapState.func.hpp'
 */
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
-#include "OpenSHC/Commands/MappersEnumShort.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
@@ -16,15 +14,17 @@
 #include "OpenSHC/Map/Enums/TerrainHeightBrushModeShort.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnumShort.hpp"
 #include "OpenSHC/Map/TileMapState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace Map {
     namespace TileMapState_Func {
 
-        using OpenSHC::Commands::MappersEnum;
-        using OpenSHC::Commands::MappersEnumShort;
         using OpenSHC::IO::PackagedFileMagicNum;
+        using OpenSHC::Map::MappersEnum;
+        using OpenSHC::Map::MappersEnumShort;
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::Map::Buildings::BuildingTypeShort;
         using OpenSHC::Map::Buildings::Enums::BuildingTilePlacementResult;

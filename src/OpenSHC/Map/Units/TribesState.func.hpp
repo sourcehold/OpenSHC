@@ -3,8 +3,8 @@
 */
 
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
@@ -19,8 +19,8 @@ namespace Map {
         namespace TribesState_Func {
 
             using OpenSHC::AI::Tribes::AITribeType;
-            using OpenSHC::Commands::MappersEnum;
             using OpenSHC::IO::PackagedFileMagicNum;
+            using OpenSHC::Map::MappersEnum;
             using OpenSHC::Map::Units::SomeTribeBehaviorType;
             using OpenSHC::Map::Units::UnitInstructionType;
             using OpenSHC::Map::Units::UnitType;
@@ -196,7 +196,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x00523030, &TribesState::spawnUnitsIntoNewTribe)
             spawnUnitsIntoNewTribe;
 
-            MACRO_FUNCTION_RESOLVER(int (TribesState::*)(short, AITribeType, int, int, int, UnitType, int), false,
+            MACRO_FUNCTION_RESOLVER(int (TribesState::*)(int, AITribeType, int, int, int, UnitType, int), false,
                 Address::SHC_3BB0A8C1_0x00523190, &TribesState::createTribeWithSpawnedUnit)
             createTribeWithSpawnedUnit;
 

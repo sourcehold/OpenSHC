@@ -1,11 +1,11 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingPlacementWarning.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingTilePlacementResult.hpp"
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -57,37 +57,37 @@ namespace Map {
         int height = this->HeightLayer[tile];
         if ((logic & L_WALL_OR_GATEHOUSE) != 0 && (this->WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 == playerID) {
             switch (commandBuildingType) {
-            case OpenSHC::Commands::M_MAPPER_GATEHOUSE:
-            case OpenSHC::Commands::M_MAPPER_GATE_MAIN:
-            case OpenSHC::Commands::M_MAPPER_GATE_INNER:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD:
-            case OpenSHC::Commands::M_MAPPER_GATE_POSTERN:
-            case OpenSHC::Commands::M_MAPPER_TOWER1:
-            case OpenSHC::Commands::M_MAPPER_TOWER2:
-            case OpenSHC::Commands::M_MAPPER_TOWER3:
-            case OpenSHC::Commands::M_MAPPER_TOWER4:
-            case OpenSHC::Commands::M_MAPPER_TOWER5:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1A:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1B:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1C:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1D:
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE1A:
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE1B:
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE2A:
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE2B:
+            case OpenSHC::Map::M_MAPPER_GATEHOUSE:
+            case OpenSHC::Map::M_MAPPER_GATE_MAIN:
+            case OpenSHC::Map::M_MAPPER_GATE_INNER:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD:
+            case OpenSHC::Map::M_MAPPER_GATE_POSTERN:
+            case OpenSHC::Map::M_MAPPER_TOWER1:
+            case OpenSHC::Map::M_MAPPER_TOWER2:
+            case OpenSHC::Map::M_MAPPER_TOWER3:
+            case OpenSHC::Map::M_MAPPER_TOWER4:
+            case OpenSHC::Map::M_MAPPER_TOWER5:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1A:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1B:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1C:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1D:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE1A:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE1B:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE2A:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE2B:
                 height = this->DefaultHeightLayer[tile];
             }
         }
 
         if (this->buildingHeightLimit >= 0) {
             if (height > this->buildingHeightLimit) {
-                if (commandBuildingType == OpenSHC::Commands::M_MAPPER_CATTLEFARM) {
+                if (commandBuildingType == OpenSHC::Map::M_MAPPER_CATTLEFARM) {
                     this->placementWarning = BPW_CATTLE_FARM_TOO_HIGH;
-                } else if (commandBuildingType == OpenSHC::Commands::M_MAPPER_APPLEFARM) {
+                } else if (commandBuildingType == OpenSHC::Map::M_MAPPER_APPLEFARM) {
                     this->placementWarning = BPW_APPLE_FARM_TOO_HIGH;
-                } else if (commandBuildingType == OpenSHC::Commands::M_MAPPER_HOPSFARM) {
+                } else if (commandBuildingType == OpenSHC::Map::M_MAPPER_HOPSFARM) {
                     this->placementWarning = BPW_HOPS_FARM_TOO_HIGH;
-                } else if (commandBuildingType == OpenSHC::Commands::M_MAPPER_WHEATFARM) {
+                } else if (commandBuildingType == OpenSHC::Map::M_MAPPER_WHEATFARM) {
                     this->placementWarning = BPW_WHEAT_FARM_TOO_HIGH;
                 }
                 return BTPR_BLOCKED;
@@ -98,7 +98,7 @@ namespace Map {
         if (height > this->buildingMaxHeightDifference + this->buildingMinHeight) {
             return BTPR_BLOCKED;
         }
-        if ((logic & L_PLAIN2_AND_PITCH) != 0 && commandBuildingType == OpenSHC::Commands::M_MAPPER_PITCH_DITCH) {
+        if ((logic & L_PLAIN2_AND_PITCH) != 0 && commandBuildingType == OpenSHC::Map::M_MAPPER_PITCH_DITCH) {
             return BTPR_BLOCKED;
         }
         if (building != 0) {
@@ -135,24 +135,24 @@ namespace Map {
                 return BTPR_BLOCKED;
             }
             switch (commandBuildingType) {
-            case OpenSHC::Commands::M_MAPPER_GATEHOUSE:
-            case OpenSHC::Commands::M_MAPPER_GATE_MAIN:
-            case OpenSHC::Commands::M_MAPPER_GATE_INNER:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD:
-            case OpenSHC::Commands::M_MAPPER_GATE_POSTERN:
-            case OpenSHC::Commands::M_MAPPER_TOWER1:
-            case OpenSHC::Commands::M_MAPPER_TOWER2:
-            case OpenSHC::Commands::M_MAPPER_TOWER3:
-            case OpenSHC::Commands::M_MAPPER_TOWER4:
-            case OpenSHC::Commands::M_MAPPER_TOWER5:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1A:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1B:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1C:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1D:
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE1A:
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE1B:
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE2A:
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE2B:
+            case OpenSHC::Map::M_MAPPER_GATEHOUSE:
+            case OpenSHC::Map::M_MAPPER_GATE_MAIN:
+            case OpenSHC::Map::M_MAPPER_GATE_INNER:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD:
+            case OpenSHC::Map::M_MAPPER_GATE_POSTERN:
+            case OpenSHC::Map::M_MAPPER_TOWER1:
+            case OpenSHC::Map::M_MAPPER_TOWER2:
+            case OpenSHC::Map::M_MAPPER_TOWER3:
+            case OpenSHC::Map::M_MAPPER_TOWER4:
+            case OpenSHC::Map::M_MAPPER_TOWER5:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1A:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1B:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1C:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1D:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE1A:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE1B:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE2A:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE2B:
                 break;
             default:
                 return BTPR_BLOCKED;

@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -83,7 +83,7 @@ namespace UI {
                     lordFrame = 0x24;
                 }
             }
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderGfxHelperUnk)(0, 0, 0);
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             int const left = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
                 - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originX - 0xb;
@@ -101,14 +101,14 @@ namespace UI {
                         if (i == 0x22
                             && DAT_WindowAndDirectDraw::instance.currentGameResolution
                                 == OpenSHC::Rendering::SRE_800x600) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
                                 lordFrame + 0x5e,
                                 DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[0x22][0] - 0x14 + left,
                                 DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[0x22][1] - 0x1a + top,
                                 0x10);
                         } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
                                 lordFrame + 0x5e,
                                 DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][0] + 10 + left,
@@ -120,7 +120,7 @@ namespace UI {
                         if (i == 0x12 || i == 0x22) {
                             iconShift = iconShift + 4;
                         }
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
                             DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x2d + iconShift,
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][0] + left,
@@ -131,19 +131,19 @@ namespace UI {
                         if (i == 0x22
                             && DAT_WindowAndDirectDraw::instance.currentGameResolution
                                 == OpenSHC::Rendering::SRE_800x600) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
                                 DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[0x22][0] - 0x14 + left,
                                 DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[0x22][1] - 0x1a + top);
                         } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
                                 DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][0] + 10 + left,
                                 DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][1] - 0x1a + top);
                         }
                     }
                     if (DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[i] != -1200) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc,
                             DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x21 + iconShift,
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][0] + left,
@@ -152,7 +152,7 @@ namespace UI {
                         DAT_RenderedUnitOwner::instance = 0;
                         DAT_CurrentlyRenderedSpriteID::instance
                             = DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][0];
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_MissionDefinedData::instance
                                                                   .SkirmishTrailMissionRenderData[i][0],
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][1],
@@ -164,12 +164,12 @@ namespace UI {
                 }
                 int const progress = DAT_GameCore::instance.skirmishTrailProgress;
                 if (progress == DAT_GameCore::instance.furthestSkirmishTrailMission || progress == 0x31) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
                         lordFrame + 0x5e,
                         DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][0] + 10 + left,
                         DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][1] - 0x1a + top, 0x10);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
                         DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][0] + 10 + left,
                         DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][1] - 0x1a + top);
@@ -184,12 +184,12 @@ namespace UI {
                 int const mapY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
                     - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originY;
                 if (next != DAT_GameCore::instance.skirmishTrailProgress) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, frame + 0x11,
                         DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[next][0] + mapX,
                         DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[next][1] + mapY, 0x10);
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, frame + 1,
                     DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[next][1] + mapY);
@@ -268,27 +268,27 @@ namespace UI {
                         break;
                     }
                     if (i == DAT_GameCore::instance.warchestTrailProgress) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
                             lordFrame + 0x5e,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][0] + 10 + left,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][1] - 0x1a + top, 0x10);
                     }
                     if (DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken[i] != -1200) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
                             DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x2d,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][0] + left,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][1] + top, 0x10);
                     }
                     if (i == DAT_GameCore::instance.warchestTrailProgress) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][0] + 10 + left,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][1] - 0x1a + top);
                     }
                     if (DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken[i] != -1200) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc,
                             DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x21,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][0] + left,
@@ -297,7 +297,7 @@ namespace UI {
                         DAT_RenderedUnitOwner::instance = 0;
                         DAT_CurrentlyRenderedSpriteID::instance
                             = DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][0];
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_MissionDefinedData::instance
                                                                   .SkirmishTrailMissionRenderData[i][0],
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][1],
@@ -309,12 +309,12 @@ namespace UI {
                 }
                 int const progress = DAT_GameCore::instance.warchestTrailProgress;
                 if (progress == DAT_GameCore::instance.furthestWarchestTrailMission || progress == 0x1d) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
                         lordFrame + 0x5e,
                         DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][0] + 10 + left,
                         DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][1] - 0x1a + top, 0x10);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
                         DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][0] + 10 + left,
                         DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][1] - 0x1a + top);
@@ -329,12 +329,12 @@ namespace UI {
                 int const mapY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
                     - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originY;
                 if (next != DAT_GameCore::instance.warchestTrailProgress) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, frame + 0x11,
                         DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[next][0] + mapX,
                         DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[next][1] + mapY, 0x10);
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, frame + 1,
                     DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[next][1] + mapY);
@@ -413,27 +413,27 @@ namespace UI {
                         break;
                     }
                     if (i == DAT_GameCore::instance.extremeTrailProgress) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
                             lordFrame + 0x5e,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][0] + 10 + left,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][1] - 0x1a + top, 0x10);
                     }
                     if (DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken[i] != -1200) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
                             DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x2d,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][0] + left,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][1] + top, 0x10);
                     }
                     if (i == DAT_GameCore::instance.extremeTrailProgress) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][0] + 10 + left,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][1] - 0x1a + top);
                     }
                     if (DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken[i] != -1200) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc,
                             DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x21,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][0] + left,
@@ -442,7 +442,7 @@ namespace UI {
                         DAT_RenderedUnitOwner::instance = 0;
                         DAT_CurrentlyRenderedSpriteID::instance
                             = DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][0];
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_MissionDefinedData::instance
                                                                   .SkirmishTrailMissionRenderData[i][0],
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionRenderData[i][1],
@@ -454,12 +454,12 @@ namespace UI {
                 }
                 int const progress = DAT_GameCore::instance.extremeTrailProgress;
                 if (progress == DAT_GameCore::instance.furthestExtremeTrailMission || progress == 0x13) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
                         lordFrame + 0x5e,
                         DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][0] + 10 + left,
                         DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][1] - 0x1a + top, 0x10);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
                         DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][0] + 10 + left,
                         DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][1] - 0x1a + top);
@@ -474,12 +474,12 @@ namespace UI {
                 int const mapY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
                     - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originY;
                 if (next != DAT_GameCore::instance.extremeTrailProgress) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, frame + 0x11,
                         DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[next][0] + mapX,
                         DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[next][1] + mapY, 0x10);
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, frame + 1,
                     DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[next][1] + mapY);
