@@ -18186,7 +18186,7 @@ enum {
     SHC_3BB0A8C1_0x00449B0C = 0x00449B0C,
     // type: /undefined *32
     SHC_3BB0A8C1_0x00449B10 = 0x00449B10,
-    // label: freeMemoryAt
+    // label: Destructor_SFXState
     // location: OpenSHC/Audio/SFX/SFXState
     // type: function
     SHC_3BB0A8C1_0x00449B20 = 0x00449B20,
@@ -23200,7 +23200,7 @@ enum {
     // location: OpenSHC/Game/GameCore
     // type: function
     SHC_3BB0A8C1_0x0046B1F0 = 0x0046B1F0,
-    // label: setViewOnExitUnk
+    // label: Destructor_GameCore
     // location: OpenSHC/Game/GameCore
     // type: function
     SHC_3BB0A8C1_0x0046B2F0 = 0x0046B2F0,
@@ -43879,7 +43879,7 @@ enum {
     // location: OpenSHC/Map/Version
     // type: function
     SHC_3BB0A8C1_0x004F3900 = 0x004F3900,
-    // label: Construct_LandscapeState
+    // label: Constructor_LandscapeState
     // location: OpenSHC/Map/LandscapeState
     // type: function
     SHC_3BB0A8C1_0x004F3930 = 0x004F3930,
@@ -79936,7 +79936,7 @@ enum {
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D590 = 0x0059D590,
-    // label: Destructor_GameCoreAndRendering
+    // label: Destructor_GameCore
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D5A0 = 0x0059D5A0,
@@ -79972,7 +79972,7 @@ enum {
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D620 = 0x0059D620,
-    // label: Destructor_0059d630
+    // label: Destructor_SFXState
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D630 = 0x0059D630,
