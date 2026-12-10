@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -246,9 +246,9 @@ namespace UI {
                         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                             = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Rendering::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
+                            OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
                             this->hoverTextX, this->hoverTextY, this->hoverTextX + width + 18, this->hoverTextY + 26);
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox,
                             DAT_PencilRenderCore::ptr)(this->hoverTextX - 1, this->hoverTextY - 1,
                             this->hoverTextX + width + 19, this->hoverTextY + 27,
                             COL_GREYISH_YELLOW::instance.shortValue);

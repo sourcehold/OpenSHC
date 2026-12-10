@@ -1,6 +1,6 @@
 #include "../MinimapViewState.func.hpp"
 
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -43,9 +43,8 @@ namespace UI {
             && DAT_MouseState::instance.screenSpaceY >= DAT_MenuHandlerState::instance.y + 465
             && DAT_MouseState::instance.screenSpaceY < DAT_MenuHandlerState::instance.y + 591) {
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_MINI_CURSORS,
-                DAT_TileMapState::instance.DAT_SelectionIconType,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_MINI_CURSORS, DAT_TileMapState::instance.DAT_SelectionIconType,
                 DAT_MouseState::instance.screenSpaceX
                     - DAT_TextureRenderCoreObject::instance
                         .gmFileHeaderColorpaletteArray[OpenSHC::DE::SHCDE::GM_MINI_CURSORS]

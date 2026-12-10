@@ -1,6 +1,6 @@
 #include "../Commands.func.hpp"
 
-#include "OpenSHC/Commands/GameCommandScheduling.hpp"
+#include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 
@@ -13,11 +13,11 @@ namespace Synchrony {
         DAT_GameSynchronyState::instance.DAT_CommandSize = 0;
         DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
             .time = 0;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Commands::GCS_SCHEDULE_AND_SEND) {
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Commands::GCS_EXECUTE;
+        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Commands::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
         DAT_GameSynchronyState::instance

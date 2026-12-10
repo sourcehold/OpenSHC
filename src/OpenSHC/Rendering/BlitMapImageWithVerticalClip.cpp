@@ -1,5 +1,7 @@
 #include "../Rendering.func.hpp"
 
+#include "OpenSHC/Rendering/Enums/RenderingConstants.hpp"
+
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
 #include "OpenSHC/Globals/DAT_GMImageOffsets.hpp"
 #include "OpenSHC/Globals/DAT_GmImageAddressToBeRendered.hpp"
@@ -21,8 +23,7 @@ namespace OpenSHC {
 // is drawn (0 both, 1 right, 2 left, 3 only the middle column). Zoomed out, every other row and pixel is used.
 // The copy loops are handwritten assembly in the original, transcribed here from the binary.
 
-// One row of the 4056-pixel map surface, in bytes.
-enum { MAP_ROW = 4056 * 2 };
+using OpenSHC::Rendering::Enums::RC_MAP_ROW;
 
 // One row of a map image: 15 dwords.
 enum { IMAGE_ROW = 60 };
@@ -84,7 +85,7 @@ void Rendering::BlitMapImageWithVerticalClip()
             add eax, eax
             add edi, eax
             mov eax, drawY
-            mov edx, MAP_ROW
+            mov edx, RC_MAP_ROW
             mul edx
             add edi, eax
             mov edx, firstRows
@@ -103,34 +104,34 @@ void Rendering::BlitMapImageWithVerticalClip()
             mov ebx, dword ptr [esi + 4]
             mov ecx, dword ptr [esi + 8]
             mov dword ptr [edi], eax
-            mov dword ptr [edi + MAP_ROW + 4], ebx
-            mov dword ptr [edi + 2 * MAP_ROW + 8], ecx
+            mov dword ptr [edi + RC_MAP_ROW + 4], ebx
+            mov dword ptr [edi + 2 * RC_MAP_ROW + 8], ecx
             mov eax, dword ptr [esi + 12]
             mov ebx, dword ptr [esi + 16]
             mov ecx, dword ptr [esi + 20]
-            mov dword ptr [edi + 3 * MAP_ROW + 12], eax
-            mov dword ptr [edi + 4 * MAP_ROW + 16], ebx
-            mov dword ptr [edi + 5 * MAP_ROW + 20], ecx
+            mov dword ptr [edi + 3 * RC_MAP_ROW + 12], eax
+            mov dword ptr [edi + 4 * RC_MAP_ROW + 16], ebx
+            mov dword ptr [edi + 5 * RC_MAP_ROW + 20], ecx
             mov eax, dword ptr [esi + 24]
             mov ebx, dword ptr [esi + 28]
             mov ecx, dword ptr [esi + 32]
-            mov dword ptr [edi + 6 * MAP_ROW + 24], eax
-            mov dword ptr [edi + 7 * MAP_ROW + 28], ebx
-            mov dword ptr [edi + 6 * MAP_ROW + 32], ecx
+            mov dword ptr [edi + 6 * RC_MAP_ROW + 24], eax
+            mov dword ptr [edi + 7 * RC_MAP_ROW + 28], ebx
+            mov dword ptr [edi + 6 * RC_MAP_ROW + 32], ecx
             mov eax, dword ptr [esi + 36]
             mov ebx, dword ptr [esi + 40]
             mov ecx, dword ptr [esi + 44]
-            mov dword ptr [edi + 5 * MAP_ROW + 36], eax
-            mov dword ptr [edi + 4 * MAP_ROW + 40], ebx
-            mov dword ptr [edi + 3 * MAP_ROW + 44], ecx
+            mov dword ptr [edi + 5 * RC_MAP_ROW + 36], eax
+            mov dword ptr [edi + 4 * RC_MAP_ROW + 40], ebx
+            mov dword ptr [edi + 3 * RC_MAP_ROW + 44], ecx
             mov eax, dword ptr [esi + 48]
             mov ebx, dword ptr [esi + 52]
             mov ecx, dword ptr [esi + 56]
-            mov dword ptr [edi + 2 * MAP_ROW + 48], eax
-            mov dword ptr [edi + MAP_ROW + 52], ebx
+            mov dword ptr [edi + 2 * RC_MAP_ROW + 48], eax
+            mov dword ptr [edi + RC_MAP_ROW + 52], ebx
             mov dword ptr [edi + 56], ecx
             add esi, IMAGE_ROW
-            add edi, MAP_ROW
+            add edi, RC_MAP_ROW
             sub edx, 1
             cmp edx, 0
             jle next_image
@@ -138,22 +139,22 @@ void Rendering::BlitMapImageWithVerticalClip()
         copy_right_half:
             mov ebx, dword ptr [esi + 28]
             mov ecx, dword ptr [esi + 32]
-            mov dword ptr [edi + 7 * MAP_ROW + 28], ebx
-            mov dword ptr [edi + 6 * MAP_ROW + 32], ecx
+            mov dword ptr [edi + 7 * RC_MAP_ROW + 28], ebx
+            mov dword ptr [edi + 6 * RC_MAP_ROW + 32], ecx
             mov eax, dword ptr [esi + 36]
             mov ebx, dword ptr [esi + 40]
             mov ecx, dword ptr [esi + 44]
-            mov dword ptr [edi + 5 * MAP_ROW + 36], eax
-            mov dword ptr [edi + 4 * MAP_ROW + 40], ebx
-            mov dword ptr [edi + 3 * MAP_ROW + 44], ecx
+            mov dword ptr [edi + 5 * RC_MAP_ROW + 36], eax
+            mov dword ptr [edi + 4 * RC_MAP_ROW + 40], ebx
+            mov dword ptr [edi + 3 * RC_MAP_ROW + 44], ecx
             mov eax, dword ptr [esi + 48]
             mov ebx, dword ptr [esi + 52]
             mov ecx, dword ptr [esi + 56]
-            mov dword ptr [edi + 2 * MAP_ROW + 48], eax
-            mov dword ptr [edi + MAP_ROW + 52], ebx
+            mov dword ptr [edi + 2 * RC_MAP_ROW + 48], eax
+            mov dword ptr [edi + RC_MAP_ROW + 52], ebx
             mov dword ptr [edi + 56], ecx
             add esi, IMAGE_ROW
-            add edi, MAP_ROW
+            add edi, RC_MAP_ROW
             sub edx, 1
             cmp edx, 0
             jle next_image
@@ -163,29 +164,29 @@ void Rendering::BlitMapImageWithVerticalClip()
             mov ebx, dword ptr [esi + 4]
             mov ecx, dword ptr [esi + 8]
             mov dword ptr [edi], eax
-            mov dword ptr [edi + MAP_ROW + 4], ebx
-            mov dword ptr [edi + 2 * MAP_ROW + 8], ecx
+            mov dword ptr [edi + RC_MAP_ROW + 4], ebx
+            mov dword ptr [edi + 2 * RC_MAP_ROW + 8], ecx
             mov eax, dword ptr [esi + 12]
             mov ebx, dword ptr [esi + 16]
             mov ecx, dword ptr [esi + 20]
-            mov dword ptr [edi + 3 * MAP_ROW + 12], eax
-            mov dword ptr [edi + 4 * MAP_ROW + 16], ebx
-            mov dword ptr [edi + 5 * MAP_ROW + 20], ecx
+            mov dword ptr [edi + 3 * RC_MAP_ROW + 12], eax
+            mov dword ptr [edi + 4 * RC_MAP_ROW + 16], ebx
+            mov dword ptr [edi + 5 * RC_MAP_ROW + 20], ecx
             mov eax, dword ptr [esi + 24]
             mov ebx, dword ptr [esi + 28]
-            mov dword ptr [edi + 6 * MAP_ROW + 24], eax
-            mov dword ptr [edi + 7 * MAP_ROW + 28], ebx
+            mov dword ptr [edi + 6 * RC_MAP_ROW + 24], eax
+            mov dword ptr [edi + 7 * RC_MAP_ROW + 28], ebx
             add esi, IMAGE_ROW
-            add edi, MAP_ROW
+            add edi, RC_MAP_ROW
             sub edx, 1
             cmp edx, 0
             jle next_image
             jmp copy_left_half
         copy_middle:
             mov ebx, dword ptr [esi + 28]
-            mov dword ptr [edi + 7 * MAP_ROW + 28], ebx
+            mov dword ptr [edi + 7 * RC_MAP_ROW + 28], ebx
             add esi, IMAGE_ROW
-            add edi, MAP_ROW
+            add edi, RC_MAP_ROW
             sub edx, 1
             cmp edx, 0
             jle next_image
@@ -216,7 +217,7 @@ void Rendering::BlitMapImageWithVerticalClip()
         mov eax, drawY
         mov ecx, eax
         shr eax, 1
-        mov edx, MAP_ROW
+        mov edx, RC_MAP_ROW
         mul edx
         add edi, eax
         mov edx, firstRows
@@ -238,18 +239,18 @@ void Rendering::BlitMapImageWithVerticalClip()
         mov ax, word ptr [esi]
         mov bx, word ptr [esi + 8]
         mov word ptr [edi], ax
-        mov word ptr [edi + MAP_ROW + 4], bx
+        mov word ptr [edi + RC_MAP_ROW + 4], bx
         mov ax, word ptr [esi + 16]
         mov bx, word ptr [esi + 24]
-        mov word ptr [edi + 2 * MAP_ROW + 8], ax
-        mov word ptr [edi + 3 * MAP_ROW + 12], bx
+        mov word ptr [edi + 2 * RC_MAP_ROW + 8], ax
+        mov word ptr [edi + 3 * RC_MAP_ROW + 12], bx
         mov ax, word ptr [esi + 32]
         mov bx, word ptr [esi + 40]
-        mov word ptr [edi + 3 * MAP_ROW + 16], ax
-        mov word ptr [edi + 2 * MAP_ROW + 20], bx
+        mov word ptr [edi + 3 * RC_MAP_ROW + 16], ax
+        mov word ptr [edi + 2 * RC_MAP_ROW + 20], bx
         mov ax, word ptr [esi + 48]
         mov bx, word ptr [esi + 56]
-        mov word ptr [edi + MAP_ROW + 24], ax
+        mov word ptr [edi + RC_MAP_ROW + 24], ax
         mov word ptr [edi + 28], bx
         add esi, IMAGE_ROW
         add ecx, 1
@@ -258,19 +259,19 @@ void Rendering::BlitMapImageWithVerticalClip()
         jle zoom_next_image
         jmp zoom_whole_row
     zoom_whole_row_odd:
-        add edi, MAP_ROW
+        add edi, RC_MAP_ROW
         mov ax, word ptr [esi + 4]
         mov bx, word ptr [esi + 12]
         mov word ptr [edi + 2], ax
-        mov word ptr [edi + MAP_ROW + 6], bx
+        mov word ptr [edi + RC_MAP_ROW + 6], bx
         mov ax, word ptr [esi + 20]
         mov bx, word ptr [esi + 28]
-        mov word ptr [edi + 2 * MAP_ROW + 10], ax
-        mov word ptr [edi + 3 * MAP_ROW + 14], bx
+        mov word ptr [edi + 2 * RC_MAP_ROW + 10], ax
+        mov word ptr [edi + 3 * RC_MAP_ROW + 14], bx
         mov ax, word ptr [esi + 36]
         mov bx, word ptr [esi + 44]
-        mov word ptr [edi + 2 * MAP_ROW + 18], ax
-        mov word ptr [edi + MAP_ROW + 22], bx
+        mov word ptr [edi + 2 * RC_MAP_ROW + 18], ax
+        mov word ptr [edi + RC_MAP_ROW + 22], bx
         mov ax, word ptr [esi + 52]
         mov word ptr [edi + 26], ax
         add esi, IMAGE_ROW
@@ -285,11 +286,11 @@ void Rendering::BlitMapImageWithVerticalClip()
         jne zoom_right_half_odd
         mov ax, word ptr [esi + 32]
         mov bx, word ptr [esi + 40]
-        mov word ptr [edi + 3 * MAP_ROW + 16], ax
-        mov word ptr [edi + 2 * MAP_ROW + 20], bx
+        mov word ptr [edi + 3 * RC_MAP_ROW + 16], ax
+        mov word ptr [edi + 2 * RC_MAP_ROW + 20], bx
         mov ax, word ptr [esi + 48]
         mov bx, word ptr [esi + 56]
-        mov word ptr [edi + MAP_ROW + 24], ax
+        mov word ptr [edi + RC_MAP_ROW + 24], ax
         mov word ptr [edi + 28], bx
         add esi, IMAGE_ROW
         add ecx, 1
@@ -298,14 +299,14 @@ void Rendering::BlitMapImageWithVerticalClip()
         jle zoom_next_image
         jmp zoom_right_half
     zoom_right_half_odd:
-        add edi, MAP_ROW
+        add edi, RC_MAP_ROW
         mov ax, word ptr [esi + 28]
         mov bx, word ptr [esi + 36]
-        mov word ptr [edi + 3 * MAP_ROW + 14], ax
-        mov word ptr [edi + 2 * MAP_ROW + 18], bx
+        mov word ptr [edi + 3 * RC_MAP_ROW + 14], ax
+        mov word ptr [edi + 2 * RC_MAP_ROW + 18], bx
         mov ax, word ptr [esi + 44]
         mov bx, word ptr [esi + 52]
-        mov word ptr [edi + MAP_ROW + 22], ax
+        mov word ptr [edi + RC_MAP_ROW + 22], ax
         mov word ptr [edi + 26], bx
         add esi, IMAGE_ROW
         add ecx, 1
@@ -320,11 +321,11 @@ void Rendering::BlitMapImageWithVerticalClip()
         mov ax, word ptr [esi]
         mov bx, word ptr [esi + 8]
         mov word ptr [edi], ax
-        mov word ptr [edi + MAP_ROW + 4], bx
+        mov word ptr [edi + RC_MAP_ROW + 4], bx
         mov ax, word ptr [esi + 16]
         mov bx, word ptr [esi + 24]
-        mov word ptr [edi + 2 * MAP_ROW + 8], ax
-        mov word ptr [edi + 3 * MAP_ROW + 12], bx
+        mov word ptr [edi + 2 * RC_MAP_ROW + 8], ax
+        mov word ptr [edi + 3 * RC_MAP_ROW + 12], bx
         add esi, IMAGE_ROW
         add ecx, 1
         sub edx, 1
@@ -332,15 +333,15 @@ void Rendering::BlitMapImageWithVerticalClip()
         jle zoom_next_image
         jmp zoom_left_half
     zoom_left_half_odd:
-        add edi, MAP_ROW
+        add edi, RC_MAP_ROW
         mov ax, word ptr [esi + 4]
         mov bx, word ptr [esi + 12]
         mov word ptr [edi + 2], ax
-        mov word ptr [edi + MAP_ROW + 6], bx
+        mov word ptr [edi + RC_MAP_ROW + 6], bx
         mov ax, word ptr [esi + 20]
         mov bx, word ptr [esi + 28]
-        mov word ptr [edi + 2 * MAP_ROW + 10], ax
-        mov word ptr [edi + 3 * MAP_ROW + 14], bx
+        mov word ptr [edi + 2 * RC_MAP_ROW + 10], ax
+        mov word ptr [edi + 3 * RC_MAP_ROW + 14], bx
         add esi, IMAGE_ROW
         add ecx, 1
         sub edx, 1
@@ -358,9 +359,9 @@ void Rendering::BlitMapImageWithVerticalClip()
         jle zoom_next_image
         jmp zoom_middle
     zoom_middle_odd:
-        add edi, MAP_ROW
+        add edi, RC_MAP_ROW
         mov ax, word ptr [esi + 28]
-        mov word ptr [edi + 3 * MAP_ROW + 14], ax
+        mov word ptr [edi + 3 * RC_MAP_ROW + 14], ax
         add esi, IMAGE_ROW
         add ecx, 1
         sub edx, 1

@@ -1,7 +1,7 @@
 #include "../SendMapTo.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 
@@ -21,7 +21,7 @@ namespace UI {
         void SendMapTo::MenuModalRenderFunction_SendMapTo(int x, int y, int width, int height)
         {
             // "Send Map To"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
                 DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 106, x, y, width, height);
             int rowOffsetY = 0;
             for (int playerID = 1; playerID < countof(DAT_GameSynchronyState::instance.mapTransferStatePerPlayer);
@@ -37,10 +37,10 @@ namespace UI {
                     17, FALSE, 0);
                 if (DAT_GameSynchronyState::instance.DAT_MapFileReceivingState != 0) {
                     int barX = width / 2 + x;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox,
-                        DAT_PencilRenderCore::ptr)(barX - 1, rowOffsetY + 82 + y, width - 19 + x, rowOffsetY + 99 + y,
-                        COL_BLACK::instance.shortValue);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(barX - 1,
+                        rowOffsetY + 82 + y, width - 19 + x, rowOffsetY + 99 + y, COL_BLACK::instance.shortValue);
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(barX, rowOffsetY + 83 + y,
                         ((width / 2 - 20) * DAT_GameSynchronyState::instance.mapSendingByteBufferAddress[playerID])
                                 / DAT_GameSynchronyState::instance.mapSendingFileSize

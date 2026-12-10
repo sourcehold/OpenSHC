@@ -4,8 +4,8 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -41,7 +41,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                         DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UNKNOWN_91);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_91);
                     DAT_GameSynchronyState::instance.quitGameVoteRelated = 2;
                     // the empty slots count as yes votes, and so does the player asking
                     for (int slot = 1; slot < countof(DAT_GameSynchronyState::instance.quitGameVoteArray); ++slot) {
@@ -65,14 +65,14 @@ namespace UI {
             case 4:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_SEND_QUIT_GAME_VOTE);
+                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_QUIT_GAME_VOTE);
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                     DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 break;
             case 5:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 1;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_SEND_QUIT_GAME_VOTE);
+                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_QUIT_GAME_VOTE);
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                     DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 break;

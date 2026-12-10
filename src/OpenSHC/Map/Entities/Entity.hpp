@@ -102,14 +102,14 @@ namespace Map {
             short field_0xb8; // 0x000000B8 length: 2
             short clearanceStepsRemaining; // 0x000000BA length: 2
             short rng_2; // 0x000000BC length: 2
-            short overlayGmID; // 0x000000BE length: 2
-            short overlayGmPictureIndex; // 0x000000C0 length: 2
+            ushort overlayGmID; // 0x000000BE length: 2
+            ushort overlayGmPictureIndex; // 0x000000C0 length: 2
             byte unused_0xc2[2]; // 0x000000C2 length: 2
             int displayValue; // 0x000000C4 length: 4
-            short overlayOffsetX; // 0x000000C8 length: 2
-            short overlayOffsetY; // 0x000000CA length: 2
-            short displayValueOffsetX; // 0x000000CC length: 2
-            short displayValueOffsetY; // 0x000000CE length: 2
+            ushort overlayOffsetX; // 0x000000C8 length: 2
+            ushort overlayOffsetY; // 0x000000CA length: 2
+            ushort displayValueOffsetX; // 0x000000CC length: 2
+            ushort displayValueOffsetY; // 0x000000CE length: 2
             short field_0xd0; // 0x000000D0 length: 2
             short unitID_healer; // 0x000000D2 length: 2
             int unitUID; // 0x000000D4 length: 4
