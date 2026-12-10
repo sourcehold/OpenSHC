@@ -81,6 +81,25 @@ def num(m):
     return 'G' if v >= 0x400000 else hex(v)
 
 
+def pads_to(jmp):
+    """True if `jmp` only skips padding: a direct forward jump over nothing but nop-equivalents."""
+    try:
+        t = int(jmp.op_str, 16)
+    except ValueError:
+        return False
+    start = jmp.address + jmp.size
+    if not start < t <= start + 15:
+        return False
+    o = off(start)
+    a = start
+    for p in md.disasm(d[o:o + (t - start)], start):
+        if not (p.mnemonic in ('nop', 'int3') or p.mnemonic == 'lea' and re.match(r'(\w+), \[\1\]$', p.op_str)
+                or p.mnemonic == 'mov' and p.op_str == 'edi, edi'):
+            return False
+        a = p.address + p.size
+    return a == t
+
+
 def orig(va):
     o = off(va)
     res = []
@@ -112,6 +131,10 @@ def orig(va):
             s = re.sub(r'(\w+) [+] G\b', r'\1 + G', s)
         if i.mnemonic == 'nop' or s.startswith('lea ') and re.match(r'lea (\w+), \[\1\]$', s) or s in ('mov edi, edi',):
             prev = prev
+            continue
+        if i.mnemonic == 'jmp' and pads_to(i):
+            # MSVC aligns a loop head by jumping over its padding (`eb 03` + `lea ecx, [ecx]`); our
+            # listing writes that whole run as `npad N`, which is dropped on our side
             continue
         res.append(s.strip())
         prev = i.mnemonic

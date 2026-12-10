@@ -8,7 +8,6 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/Scenario/BarracksRecruitabilityShort.hpp"
 #include "OpenSHC/Game/ScenarioEvents/InGameEventExtra.hpp"
 #include "OpenSHC/Game/ScenarioEvents/InGameEventUnionVersion.hpp"
@@ -17,12 +16,12 @@
 #include "OpenSHC/Game/Siege/SiegeGameModeRelatedSection.hpp"
 #include "OpenSHC/Game/TradeableResourcesSection.hpp"
 #include "OpenSHC/Map/MapType2Int.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Commands::MappersEnum;
     using OpenSHC::Game::TradeableResourcesSection;
     using OpenSHC::Game::Scenario::BarracksRecruitabilityShort;
     using OpenSHC::Game::ScenarioEvents::InGameEventExtra;
@@ -30,6 +29,7 @@ namespace Map {
     using OpenSHC::Game::ScenarioEvents::InGameEventUnionVersion;
     using OpenSHC::Game::ScenarioEvents::IngameInvasionEventItemContent;
     using OpenSHC::Game::Siege::SiegeGameModeRelatedSection;
+    using OpenSHC::Map::MappersEnum;
     using OpenSHC::Map::MapType2Int;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 

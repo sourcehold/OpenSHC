@@ -1,7 +1,7 @@
 #include "../SFXState.func.hpp"
 
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_LoadingBarProgress.hpp"
@@ -62,7 +62,7 @@ namespace Audio {
                 IO::Graphics::GmID currentGmId
                     = (IO::Graphics::GmID)(loadingBar / 270 + DAT_LoadingBarProgress::instance);
 
-                MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::drawLoadingBarUnk,
+                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::drawLoadingBarUnk,
                     DAT_TextureRenderCoreObject::ptr)(currentGmId, DAT_LoadingBarProgress::instance + 180);
             }
         }

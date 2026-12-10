@@ -24,7 +24,7 @@ namespace AI {
         MappersEnum const mapper = (MappersEnum)this->aivs[aivID].aivBuildingSteps[step].buildingType;
 
         // when pausing, only hovels are built
-        if (isPausing && mapper != Commands::M_MAPPER_HOVEL) {
+        if (isPausing && mapper != Map::M_MAPPER_HOVEL) {
             return FALSE;
         }
         // disabled steps and steps without room are never built
@@ -56,7 +56,7 @@ namespace AI {
             return FALSE;
         }
 
-        if (mapper == Commands::M_MAPPER_MOAT) {
+        if (mapper == Map::M_MAPPER_MOAT) {
             if (this->aivs[aivID].aivBuildingSteps[step].buildStatus == AIVBSS_built
                 && this->aivs[aivID].aivBuildingSteps[step].wait > 0) {
                 --this->aivs[aivID].aivBuildingSteps[step].wait;
@@ -73,14 +73,14 @@ namespace AI {
             return FALSE;
         }
 
-        if (mapper == Commands::M_MAPPER_PITCH_DITCH) {
+        if (mapper == Map::M_MAPPER_PITCH_DITCH) {
             if (this->aivs[aivID].aivBuildingSteps[step].buildStatus == AIVBSS_built) {
                 if (this->aivs[aivID].aivBuildingSteps[step].wait > 0) {
                     --this->aivs[aivID].aivBuildingSteps[step].wait;
                     return FALSE;
                 }
                 if (!MACRO_CALL_MEMBER(Game::GameStateStructures_Func::checkRequiredResourcesForBuildingOrPlanToBuy,
-                        DAT_GameState::ptr)(Commands::M_MAPPER_PITCH_DITCH, playerID, FALSE)) {
+                        DAT_GameState::ptr)(Map::M_MAPPER_PITCH_DITCH, playerID, FALSE)) {
                     return FALSE;
                 }
             }
@@ -90,9 +90,9 @@ namespace AI {
                 y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
                 x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID, x, y,
-                    Commands::M_MAPPER_PITCH_DITCH,
+                    Map::M_MAPPER_PITCH_DITCH,
                     MACRO_CALL_MEMBER(Map::TileMapState_Func::getBuildingSizeForCommandBuildingType,
-                        DAT_TileMapState::ptr)(Commands::M_MAPPER_PITCH_DITCH),
+                        DAT_TileMapState::ptr)(Map::M_MAPPER_PITCH_DITCH),
                     // rotation 15 is a magic value: the building ends up with rotation 0
                     // unless DAT_TileMapState::skipPlacementCheck is set
                     15);
@@ -103,8 +103,8 @@ namespace AI {
         }
 
         // walls
-        if (mapper == Commands::M_MAPPER_WALL || mapper == Commands::M_MAPPER_WOODWALL
-            || mapper == Commands::M_MAPPER_CRENAL || mapper == Commands::M_MAPPER_CRENAL2) {
+        if (mapper == Map::M_MAPPER_WALL || mapper == Map::M_MAPPER_WOODWALL || mapper == Map::M_MAPPER_CRENAL
+            || mapper == Map::M_MAPPER_CRENAL2) {
             if (this->aivs[aivID].aivBuildingSteps[step].buildStatus == AIVBSS_built) {
                 if (this->aivs[aivID].aivBuildingSteps[step].wait > 0) {
                     --this->aivs[aivID].aivBuildingSteps[step].wait;
@@ -138,9 +138,8 @@ namespace AI {
             if (!DAT_TileMapState::instance.illegalBuild) {
                 return TRUE;
             }
-        } else if (mapper == Commands::M_MAPPER_STAIR1 || mapper == Commands::M_MAPPER_STAIR2
-            || mapper == Commands::M_MAPPER_STAIR3 || mapper == Commands::M_MAPPER_STAIR4
-            || mapper == Commands::M_MAPPER_STAIR5 || mapper == Commands::M_MAPPER_STAIR6) {
+        } else if (mapper == Map::M_MAPPER_STAIR1 || mapper == Map::M_MAPPER_STAIR2 || mapper == Map::M_MAPPER_STAIR3
+            || mapper == Map::M_MAPPER_STAIR4 || mapper == Map::M_MAPPER_STAIR5 || mapper == Map::M_MAPPER_STAIR6) {
             if (this->aivs[aivID].aivBuildingSteps[step].buildStatus == AIVBSS_built
                 && this->aivs[aivID].aivBuildingSteps[step].wait > 0) {
                 --this->aivs[aivID].aivBuildingSteps[step].wait;
@@ -183,28 +182,28 @@ namespace AI {
             y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
             x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
             int orientation = 15;
-            if (mapper == Commands::M_MAPPER_BARRACKS_ARAB || mapper == Commands::M_MAPPER_BARRACKS_EURO
-                || mapper == Commands::M_MAPPER_ENGINEERS_GUILD || mapper == Commands::M_MAPPER_TUNNELERS_GUILD
-                || mapper == Commands::M_MAPPER_OIL_SMELTER) {
+            if (mapper == Map::M_MAPPER_BARRACKS_ARAB || mapper == Map::M_MAPPER_BARRACKS_EURO
+                || mapper == Map::M_MAPPER_ENGINEERS_GUILD || mapper == Map::M_MAPPER_TUNNELERS_GUILD
+                || mapper == Map::M_MAPPER_OIL_SMELTER) {
                 orientation = this->aivs[aivID].keepOrientation;
-            } else if (mapper == Commands::M_MAPPER_GATE_STONE1A || mapper == Commands::M_MAPPER_GATE_STONE2A) {
+            } else if (mapper == Map::M_MAPPER_GATE_STONE1A || mapper == Map::M_MAPPER_GATE_STONE2A) {
                 if (this->aivs[aivID].keepOrientation == 0 || this->aivs[aivID].keepOrientation == 4) {
                     orientation = 81;
                 } else {
                     orientation = 80;
                 }
-            } else if (mapper == Commands::M_MAPPER_GATE_STONE1B || mapper == Commands::M_MAPPER_GATE_STONE2B) {
+            } else if (mapper == Map::M_MAPPER_GATE_STONE1B || mapper == Map::M_MAPPER_GATE_STONE2B) {
                 if (this->aivs[aivID].keepOrientation == 2 || this->aivs[aivID].keepOrientation == 6) {
                     orientation = 81;
                 } else {
                     orientation = 80;
                 }
-            } else if (mapper == Commands::M_MAPPER_POLETURNER || mapper == Commands::M_MAPPER_BLACKSMITH
-                || mapper == Commands::M_MAPPER_ARMOURER || mapper == Commands::M_MAPPER_TANNER
-                || mapper == Commands::M_MAPPER_FLETCHER || mapper == Commands::M_MAPPER_BAKER
-                || mapper == Commands::M_MAPPER_BREWER) {
+            } else if (mapper == Map::M_MAPPER_POLETURNER || mapper == Map::M_MAPPER_BLACKSMITH
+                || mapper == Map::M_MAPPER_ARMOURER || mapper == Map::M_MAPPER_TANNER
+                || mapper == Map::M_MAPPER_FLETCHER || mapper == Map::M_MAPPER_BAKER
+                || mapper == Map::M_MAPPER_BREWER) {
                 orientation = 8;
-            } else if (mapper == Commands::M_MAPPER_DRAWBRIDGE) {
+            } else if (mapper == Map::M_MAPPER_DRAWBRIDGE) {
                 DAT_TileMapState::instance.buildingPlacementFail = FALSE;
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::checkDrawbridgePlacement, DAT_TileMapState::ptr)(x, y);
                 if (DAT_TileMapState::instance.buildingPlacementFail) {
@@ -251,7 +250,7 @@ namespace AI {
             MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
                 playerID, x, y, mapper, buildingSize);
             // keep orientation is 0, 2, 4 or 6, halving it gives the index of the part offsets
-            if (mapper == Commands::M_MAPPER_BARRACKS_EURO || mapper == Commands::M_MAPPER_BARRACKS_ARAB) {
+            if (mapper == Map::M_MAPPER_BARRACKS_EURO || mapper == Map::M_MAPPER_BARRACKS_ARAB) {
                 // the three fields in front of the barracks
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
                     playerID,
@@ -274,7 +273,7 @@ namespace AI {
                     DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][2].y
                         + y,
                     mapper, buildingSize);
-            } else if (mapper == Commands::M_MAPPER_ENGINEERS_GUILD || mapper == Commands::M_MAPPER_TUNNELERS_GUILD) {
+            } else if (mapper == Map::M_MAPPER_ENGINEERS_GUILD || mapper == Map::M_MAPPER_TUNNELERS_GUILD) {
                 // the guild field
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
                     playerID,
@@ -283,10 +282,9 @@ namespace AI {
                     DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][1].y
                         + y,
                     mapper, buildingSize);
-            } else if (mapper == Commands::M_MAPPER_OIL_SMELTER) {
+            } else if (mapper == Map::M_MAPPER_OIL_SMELTER) {
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
-                    playerID,
-                    DAT_TerrainDefinedData::instance.field_0x19c[this->aivs[aivID].keepOrientation / 2].x + x,
+                    playerID, DAT_TerrainDefinedData::instance.field_0x19c[this->aivs[aivID].keepOrientation / 2].x + x,
                     DAT_TerrainDefinedData::instance.field_0x19c[this->aivs[aivID].keepOrientation / 2].y + y, mapper,
                     buildingSize);
             }
@@ -302,8 +300,8 @@ namespace AI {
             }
             if (!DAT_TileMapState::instance.buildingPlacementFail) {
                 this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_built;
-            } else if (mapper == Commands::M_MAPPER_WHEATFARM || mapper == Commands::M_MAPPER_HOPSFARM
-                || mapper == Commands::M_MAPPER_APPLEFARM || mapper == Commands::M_MAPPER_CATTLEFARM) {
+            } else if (mapper == Map::M_MAPPER_WHEATFARM || mapper == Map::M_MAPPER_HOPSFARM
+                || mapper == Map::M_MAPPER_APPLEFARM || mapper == Map::M_MAPPER_CATTLEFARM) {
                 this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_insufficient_roomUnk;
             } else {
                 this->aivs[aivID].aivBuildingSteps[step].buildStatus = AIVBSS_insufficient_resources;

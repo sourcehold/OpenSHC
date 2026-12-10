@@ -1,6 +1,6 @@
 #include "../RankingGames.func.hpp"
 
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
@@ -22,13 +22,13 @@ namespace UI {
         {
             DAT_ButtonUnknownZero::instance = FALSE;
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonX::instance + 19,
                 DAT_ButtonY::instance + DAT_ButtonH::instance - 1, COL_BLACK::instance.shortValue);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawScrollbar, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawScrollbar, DAT_PencilRenderCore::ptr)(
                 DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonH::instance, thumbYPos, isDragged, thumbHeight,
                 0);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                 DAT_ButtonX::instance - 1, DAT_ButtonY::instance - 1, DAT_ButtonX::instance + 20,
                 DAT_ButtonY::instance + DAT_ButtonH::instance, COL_VERY_SOFT_YELLOW::instance.shortValue);
         }

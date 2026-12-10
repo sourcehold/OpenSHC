@@ -2,9 +2,9 @@
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -116,22 +116,22 @@ namespace UI {
             rationIcon = 285;
             iconOffsetY = 0;
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, rationIcon, DAT_MenuHandlerState::instance.x + 345 + iconOffsetX,
             DAT_MenuHandlerState::instance.y + 527 + iconOffsetY);
         int barY = DAT_MenuHandlerState::instance.y + 494;
         int barX = DAT_MenuHandlerState::instance.x + 23;
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
             OpenSHC::DE::SHCDE::GM_INTERFACE_SLIDER, 6, barX + 8, barY + 4);
         MACRO_CALL_MEMBER(
-            OpenSHC::UI::Rendering::TextureRenderCore_Func::setRenderingRect, DAT_TextureRenderCoreObject::ptr)(0, 0,
+            OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRect, DAT_TextureRenderCoreObject::ptr)(0, 0,
             (DAT_GameState::instance.playerDataArray[playerID].foodClock * 162) / 15000 + 16 + barX,
             DAT_WindowAndDirectDraw::instance.resolutionY);
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 8, barX + 8, barY + 4);
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setRenderingRectToGameResolution,
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRectToGameResolution,
             DAT_TextureRenderCoreObject::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 5, barX, barY - 1,
             OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 7, 0);
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
@@ -188,7 +188,7 @@ namespace UI {
                 popularity = -200;
             }
         }
-        MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+        MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
             DAT_MenuHandlerState::instance.x + 520, DAT_MenuHandlerState::instance.y + 483, popularity, FALSE);
         int months = DAT_GameState::instance.playerDataArray[playerID].foodStorageLevel;
         if (months != -1) {
@@ -265,7 +265,7 @@ namespace UI {
         } else if (varieties == 4) {
             popularity = 75;
         }
-        MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+        MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
             DAT_MenuHandlerState::instance.x + 60 + eatenWidth, DAT_MenuHandlerState::instance.y + 568, popularity,
             FALSE);
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;

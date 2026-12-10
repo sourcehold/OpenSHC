@@ -5,9 +5,9 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -35,7 +35,7 @@ namespace Map {
             DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = patrol;
             DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = matchUnitSpeeds;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Commands::GCT_UNITS_MOVE);
+                OpenSHC::Synchrony::GCT_UNITS_MOVE);
             UnitType _mostFrequentUnitType = MACRO_CALL_MEMBER(
                 OpenSHC::Map::Units::TribesState_Func::getMajoritySelectedUnitType, DAT_TribesState::ptr)(tribeID, 0);
             dword _areaAtDestination

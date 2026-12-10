@@ -1,9 +1,9 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -86,11 +86,11 @@ namespace Map {
                 }
             }
 
-            if (commandBuildingType == OpenSHC::Commands::M_MAPPER_MOAT) {
+            if (commandBuildingType == OpenSHC::Map::M_MAPPER_MOAT) {
                 if ((this->LogicLayer[brushTile] & (L_MOAT | L_MOAT_DUG_OR_PLANNED)) == 0) {
                     validTiles += 1;
                 }
-            } else if (commandBuildingType != OpenSHC::Commands::M_MAPPER_ANTIMOAT
+            } else if (commandBuildingType != OpenSHC::Map::M_MAPPER_ANTIMOAT
                 || (this->LogicLayer[brushTile] & L_MOAT_DUG_OR_PLANNED) != 0) {
                 validTiles += 1;
             }

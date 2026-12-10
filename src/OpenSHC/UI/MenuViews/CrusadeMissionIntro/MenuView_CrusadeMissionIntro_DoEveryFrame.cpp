@@ -3,11 +3,11 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -43,7 +43,7 @@ namespace UI {
             if (!DAT_MissionDefinedData::instance.field_0xaf8) {
                 return;
             }
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderGfxHelperUnk)(0, 0, 0);
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
             // the four are read before the tests, as the original does; the campaign data is loaded with them
             int const trailType = DAT_GameCore::instance.currentTrailType;
             int const extremeProgress = DAT_GameCore::instance.extremeTrailProgress;
@@ -121,7 +121,7 @@ namespace UI {
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::ReadMapHeaderFromFile)(CHAR_ARRAY_00eb0ab0::instance);
             }
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
                 DAT_PencilRenderCore::ptr)(previewX, previewY, 216, 216);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::renderMinimapPreview, DAT_MinimapViewState::ptr)(
@@ -131,7 +131,7 @@ namespace UI {
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     if (DAT_GameSynchronyState::instance.playerPositionsArray[i] != -10) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                             DAT_GameSynchronyState::instance.playerPositionsArray[i] + 470,
                             DAT_GameCore::instance.keepPositions[i].x + previewX + 5,
@@ -141,7 +141,7 @@ namespace UI {
             }
             // the lords and the gold
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
                 DAT_PencilRenderCore::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 16,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 10, 528, 216);
             // the position in locals, y first (inline, the scratch registers rotate from here on)
@@ -184,22 +184,22 @@ namespace UI {
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 280,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 140, OpenSHC::Text::TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, FALSE, 0);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 730,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 730,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 350,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 92);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 730,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 730,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 350,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 132);
             if (DAT_GameSynchronyState::instance.skirmishGameIntensityType == 2) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 604,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 500,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 180);
             }
             // the opponents' box
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
                 DAT_PencilRenderCore::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 16,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 238, 768, 288);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -429,24 +429,24 @@ namespace UI {
                 if (teams[id - 1] > prev) {
                     prev = teams[id - 1];
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 576, avatarX, avatarY + 25);
                     avatarX += 36;
                     markX += 36;
                 }
                 if (noLord[id]
                     && (int)DAT_GameCore::instance.mapTimeInTicks > (int)(DAT_GameCore::instance.section1127 + 200)) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, listX, iconY);
                 }
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderPlayerAvatars)(id, avatarX, avatarY);
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderPlayerAvatars)(id, avatarX, avatarY);
                 // the same test again after the avatar, as the original makes it
                 if (noLord[id]
                     && (int)DAT_GameCore::instance.mapTimeInTicks > (int)(DAT_GameCore::instance.section1127 + 200)) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
                         markX, avatarY + 2, avatarX + 69, avatarY + 69);
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, markX, avatarY + 2);
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow,
@@ -456,7 +456,7 @@ namespace UI {
                         .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[id]],
                     0, 18, FALSE, 0);
                 // the blend strength the long way round, as the original computes it
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, id + 469,
                     listX + 20, iconY, (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
             }

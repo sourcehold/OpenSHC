@@ -1,7 +1,7 @@
 #include "../BuildingAvailability.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -28,7 +28,7 @@ namespace UI {
                     = DAT_MissionAestheticsDefinedData::instance.BuildingAvailabilityStructIndexForNameArray
                           [DAT_MapPropertiesState::instance.DAT_BuildingAvailabilityScrollbarOffset + row];
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawTableCellBackground,
+                MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawTableCellBackground,
                     DAT_PencilRenderCore::ptr)(FALSE, row, 0);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // The building's name: highlighted while hovered, grey when the building is not available.
