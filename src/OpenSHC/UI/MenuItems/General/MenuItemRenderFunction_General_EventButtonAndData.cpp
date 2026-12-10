@@ -1,8 +1,8 @@
 #include "../General.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -30,10 +30,10 @@ namespace UI {
             int month;
             BGR24 color;
             if (itemIndex != -1) {
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderScenarioButtonWithText)(itemIndex);
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(itemIndex);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                 AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
             int const textY = DAT_ButtonY::instance + 6;

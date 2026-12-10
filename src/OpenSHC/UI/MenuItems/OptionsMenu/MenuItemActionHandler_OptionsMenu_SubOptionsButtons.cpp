@@ -51,12 +51,12 @@ namespace UI {
                     DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_SOUND_OPTIONS);
                 return;
             case 45:
-                DAT_UserTextHandlerState::instance.allowUserTextInput = 0;
+                DAT_UserTextHandlerState::instance.allowUserTextInput = FALSE;
                 MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
                     OpenSHC::Text::TAIT_ZERO);
                 MACRO_CALL_MEMBER(
                     OpenSHC::Text::UserTextHandler_Func::moveCursorToEnd, DAT_UserTextHandlerState::ptr)();
-                DAT_UserTextHandlerState::instance.allowUserTextInput = 1;
+                DAT_UserTextHandlerState::instance.allowUserTextInput = TRUE;
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
                     DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_IDENTITY_OPTIONS);
                 return;
