@@ -4,8 +4,8 @@
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -64,7 +64,7 @@ namespace UI {
         }
         // 1: the unit type's sketch, which the menu's Prepare loads
         MACRO_CALL_MEMBER(
-            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
+            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
             1, DAT_MenuHandlerState::instance.x + 14, DAT_MenuHandlerState::instance.y + 489);
         // the first name, the surname if it has one, and the unit type (none for the five animals); a ghost has
         // its type only. The type is read from the unit again: the original compares it in memory here.
@@ -86,12 +86,12 @@ namespace UI {
                     DAT_MenuHandlerState::instance.y + 486, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
             }
             // what the unit is doing; written in both arms, as the original evaluates the arguments in each
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderPeasantMenu_CurrentActionUnk)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderPeasantMenu_CurrentActionUnk)(
                 unitID, DAT_MenuHandlerState::instance.x + 140, DAT_MenuHandlerState::instance.y + 521);
         } else {
             renderTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_CHIMP_NAMES, type, DAT_MenuHandlerState::instance.x + 140,
                 DAT_MenuHandlerState::instance.y + 481, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderPeasantMenu_CurrentActionUnk)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderPeasantMenu_CurrentActionUnk)(
                 unitID, DAT_MenuHandlerState::instance.x + 140, DAT_MenuHandlerState::instance.y + 521);
         }
         // the comment, chosen once per selected unit; these types have none

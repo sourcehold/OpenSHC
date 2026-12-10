@@ -9,9 +9,9 @@
 #pragma once
 
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 #include "OpenSHC/Map/AttackInfo.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -22,9 +22,9 @@ namespace Map {
     namespace Units {
 
         using OpenSHC::AI::Tribes::AITribeType;
-        using OpenSHC::Commands::MappersEnum;
         using OpenSHC::IO::PackagedFileMagicNum;
         using OpenSHC::Map::AttackInfo;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::Map::Units::SomeTribeBehaviorType;
         using OpenSHC::Map::Units::UnitInstructionType;
         using OpenSHC::Map::Units::UnitType;
@@ -66,7 +66,7 @@ namespace Map {
                 SomeTribeBehaviorType tribeBehaviorType, SomeTribeBehaviorType tribeBehaviorType2, int off1, int off2);
 
             void assignBehaviorTypeToNearbyTribes(
-                SomeTribeBehaviorType param_1, undefined4 param_2, short param_3, short param_4);
+                SomeTribeBehaviorType tribeBehaviorType, undefined4 param_2, int upperLimitBase, int upperLimitStep);
 
             void assignBehaviorTypeAndLinkSupportTribe(
                 int param_1, int param_2, SomeTribeBehaviorType param_3, undefined4 param_4, undefined4 param_5);

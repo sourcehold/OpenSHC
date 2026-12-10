@@ -1,7 +1,6 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Navigation/Algorithms/XYPair.hpp"
 
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
@@ -14,8 +13,6 @@
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
-
-        using OpenSHC::Map::Navigation::Algorithms::XYPair;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8780
         int PathFindingState::findUnitPreferredOrientationBasedConnectedTile(int unitID, int tile)
@@ -30,10 +27,15 @@ namespace Map {
             int const area
                 = DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
             for (int i = 0; i < 4; ++i) {
-                XYPair const& offset
-                    = DAT_ClimbLogicDefinedData::instance.OrderedOrientationBasedCardinalDirectionList[orientation][i];
+                // x and y as two locals: in one expression the sum is associated the other way
+                int const candidateY
+                    = DAT_ClimbLogicDefinedData::instance.OrderedOrientationBasedCardinalDirectionList[orientation][i].y
+                    + y;
+                int const candidateX
+                    = DAT_ClimbLogicDefinedData::instance.OrderedOrientationBasedCardinalDirectionList[orientation][i].x
+                    + x;
                 int const candidate
-                    = DAT_ViewportRenderState::instance.translationMatrix[offset.y + y].addXgetTile + offset.x + x;
+                    = DAT_ViewportRenderState::instance.translationMatrix[candidateY].addXgetTile + candidateX;
                 int const candidateArea = DAT_TileMapState::instance.PathConnectionLayer[candidate];
                 if (area == candidateArea
                     || MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::

@@ -4,13 +4,13 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
-#include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -56,14 +56,14 @@ namespace Map {
         using OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A8AB0
-        void PathFindingState::pathfindingUpdate_0x4a8ab0(int param_1)
+        void PathFindingState::pathfindingUpdate_0x4a8ab0(int maxDistance)
         {
             this->searchGeneration++;
             this->calculations++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, DAT_TileMapState::instance.WalkLayer);
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             this->searchQueue.currentDistance = 1;
             this->searchQueue.readIndex = 0;
@@ -97,12 +97,9 @@ namespace Map {
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT
-                    || this->searchQueue.currentDistance > param_1) {
+                    || this->searchQueue.currentDistance > maxDistance) {
                     break;
                 }
-                int* _pChangedTile = &this->searchQueue.tilesQueue[_changed];
-                short* _pChangedY = &this->searchQueue.yQueue[_changed];
-                short* _pChangedX = &this->searchQueue.xQueue[_changed];
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
                     int const _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
                     uint const _logic = DAT_TileMapState::instance.LogicLayer[_next];
@@ -156,22 +153,21 @@ namespace Map {
                             DAT_EntityState::ptr)(_next);
                         DAT_TileMapState::instance.LogicLayer[_next] &= ~(
                             L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_UNKNOWN_WALL_RELATED | L_CRENEL_VARIATIONUnk);
-                        _changed++;
                         DAT_TileMapState::instance.HeightLayer[_next]
                             = DAT_TileMapState::instance.DefaultHeightLayer[_next];
                         DAT_TileMapState::instance.DamageLayer[_next] = 0;
                         DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
                         DAT_TileMapState::instance.field_0x554a30 = 1;
-                        *_pChangedX = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                          .int_.xOffset
+                        this->searchQueue.xQueue[_changed]
+                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
+                                  .int_.xOffset
                             + _x;
-                        *_pChangedY = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                          .int_.yOffset
+                        this->searchQueue.yQueue[_changed]
+                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
+                                  .int_.yOffset
                             + _y;
-                        *_pChangedTile = _next;
-                        _pChangedY++;
-                        _pChangedX++;
-                        _pChangedTile++;
+                        this->searchQueue.tilesQueue[_changed] = _next;
+                        _changed++;
                     }
                     // fill the moat
                     if ((_logic & L_MOAT) != 0) {
@@ -180,19 +176,18 @@ namespace Map {
                                 + _x,
                             DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset
                                 + _y);
-                        _changed++;
                         DAT_TileMapState::instance.HeightLayer[_next] = 8;
                         DAT_TileMapState::instance.LogicLayer[_next] &= ~(L_MOAT | L_MOAT_DUG_OR_PLANNED);
-                        *_pChangedX = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                          .int_.xOffset
+                        this->searchQueue.xQueue[_changed]
+                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
+                                  .int_.xOffset
                             + _x;
-                        *_pChangedY = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                          .int_.yOffset
+                        this->searchQueue.yQueue[_changed]
+                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
+                                  .int_.yOffset
                             + _y;
-                        *_pChangedTile = _next;
-                        _pChangedX++;
-                        _pChangedY++;
-                        _pChangedTile++;
+                        this->searchQueue.tilesQueue[_changed] = _next;
+                        _changed++;
                     }
                     if ((_logic & L_PLAIN2_AND_PITCH) != 0) {
                         DAT_TileMapState::instance.LogicLayer[_next] &= ~L_PLAIN2_AND_PITCH;

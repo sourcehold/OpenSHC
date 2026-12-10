@@ -1,6 +1,6 @@
 #include "../Meta.func.hpp"
 
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 
@@ -10,7 +10,7 @@ namespace OpenSHC {
 void Meta::Destructor_TextureRenderingCore()
 {
     MACRO_CALL_MEMBER(
-        UI::Rendering::TextureRenderCore_Func::Destructor_TextureRenderCore, DAT_TextureRenderCoreObject::ptr)();
+        UI::Drawing::TextureRenderCore_Func::Destructor_TextureRenderCore, DAT_TextureRenderCoreObject::ptr)();
 }
 
 }

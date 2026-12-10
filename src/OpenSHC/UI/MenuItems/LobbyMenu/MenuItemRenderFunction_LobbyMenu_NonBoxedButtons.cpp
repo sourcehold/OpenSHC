@@ -2,10 +2,10 @@
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -69,7 +69,7 @@ namespace UI {
             // the scroll buttons (up, down): -1 / -2 the chat, -10 / -11 the map list, -100 / -101 the map description
             // six cases in this order (-11 and -101 may swap): the compiler joins them itself; joined here, no match
             case -10:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::renderUpDownButtonUnk,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
                     DAT_PencilRenderCore::ptr)(0, DAT_ButtonBackgroundBlendStrength::instance);
                 break;
             case -1:
@@ -77,26 +77,26 @@ namespace UI {
                 if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::renderUpDownButtonUnk,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
                     DAT_PencilRenderCore::ptr)(0, DAT_ButtonBackgroundBlendStrength::instance);
                 break;
             case -11:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::renderUpDownButtonUnk,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
                     DAT_PencilRenderCore::ptr)(1, DAT_ButtonBackgroundBlendStrength::instance);
                 break;
             case -2:
                 if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::renderUpDownButtonUnk,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
                     DAT_PencilRenderCore::ptr)(1, DAT_ButtonBackgroundBlendStrength::instance);
                 break;
             case -100:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::renderUpDownButtonUnk,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
                     DAT_PencilRenderCore::ptr)(0, DAT_ButtonBackgroundBlendStrength::instance);
                 break;
             case -101:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::renderUpDownButtonUnk,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
                     DAT_PencilRenderCore::ptr)(1, DAT_ButtonBackgroundBlendStrength::instance);
                 break;
             // 1: the host's Load button, lit once every human player is ready and checkPlayerSetValid gives 2 or more
@@ -120,18 +120,18 @@ namespace UI {
                         >= 2
                     && allReady) {
                     // the fade written the long way round, for the match; it comes back to the blend strength itself
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                         (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 } else {
                     DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                         (DAT_ButtonBackgroundBlendStrength::instance - 32) * 16 / 32 + 32);
                 }
                 break;
             }
             // 2: Main Menu (leave the lobby), always lit
             case 2:
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 break;
             // 3: a Ready text button (its click toggles ready, as -20's does); the text is lighter while it is
@@ -140,8 +140,8 @@ namespace UI {
                 if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(
+                MACRO_CALL_MEMBER(
+                    OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton, AlphaAndButtonSurfaceObj::ptr)(
                     DAT_ButtonBackgroundBlendStrength::instance, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // two calls: one call with the colour chosen in it compiles without the branch
                 // "Ready" (the button's own number, 3)
@@ -176,7 +176,7 @@ namespace UI {
                     == 0) {
                     ++DAT_CurrentButtonGmDataIndex::instance;
                 }
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 break;
             // 4: the host's Launch Game button, lit once every human player is ready, checkPlayerSetValid gives 2 or
@@ -211,7 +211,7 @@ namespace UI {
                     DAT_ButtonCurrentlyInteracting::instance = FALSE;
                     strength = 16;
                 }
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     32 - (32 - DAT_ButtonBackgroundBlendStrength::instance) * strength / 32);
                 break;
             }
@@ -249,8 +249,8 @@ namespace UI {
                     DAT_ButtonUnknownZero::instance = TRUE;
                     break;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(
+                MACRO_CALL_MEMBER(
+                    OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton, AlphaAndButtonSurfaceObj::ptr)(
                     DAT_ButtonBackgroundBlendStrength::instance, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // two calls, as for button 3
                 // "Send Map"
@@ -276,7 +276,7 @@ namespace UI {
                     DAT_ButtonUnknownZero::instance = TRUE;
                     break;
                 }
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 break;
             }

@@ -1,7 +1,7 @@
 #include "../SaveLoadMap.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -31,7 +31,7 @@ namespace UI {
                 textNumInGroup = 27; // "Name"
                 break;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawTableCellBackground,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawTableCellBackground,
                 DAT_PencilRenderCore::ptr)(FALSE, 1, 0);
             // one call per hover state, the two the same: the form that compiles to the original's code
             if (!DAT_ButtonCurrentlyInteracting::instance) {

@@ -816,7 +816,7 @@ enum {
     // location: OpenSHC/Map/Entities/EntityState
     // type: function
     SHC_3BB0A8C1_0x00402BD0 = 0x00402BD0,
-    // label: math_atan_1
+    // label: computeLaunchAngle
     // location: OpenSHC/Map/Entities/EntityState
     // type: function
     SHC_3BB0A8C1_0x00402C50 = 0x00402C50,
@@ -2986,7 +2986,7 @@ enum {
     // location: OpenSHC/Rendering/Bink/BinkControlClass
     // type: function
     SHC_3BB0A8C1_0x00409200 = 0x00409200,
-    // label: stopAllBinkPlaybackThunk
+    // label: Destructor_BinkControlClass
     // location: OpenSHC/Rendering/Bink/BinkControlClass
     // type: function
     SHC_3BB0A8C1_0x004092B0 = 0x004092B0,
@@ -7616,7 +7616,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004246B0 = 0x004246B0,
     // label: renderNonInteractingButtonBackground
-    // location: OpenSHC/UI/Rendering/AlphaAndButtonSurface
+    // location: OpenSHC/UI/Drawing/AlphaAndButtonSurface
     // type: function
     SHC_3BB0A8C1_0x004246E0 = 0x004246E0,
     // label: endSpeechStreamsAndResetLoopFlags
@@ -7656,7 +7656,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00424BD0 = 0x00424BD0,
     // label: DrawOuterMenuBorder
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00424BE0 = 0x00424BE0,
     // label: MenuView_MainMenu_Prepare
@@ -12329,7 +12329,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00433230 = 0x00433230,
     // label: RenderScribeFrame
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00433260 = 0x00433260,
     // label: MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange
@@ -12355,7 +12355,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00433630 = 0x00433630,
     // label: RenderGoldValue
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00433780 = 0x00433780,
     // label: RenderConnectAndPathLinkageInfoTextDisplayElement
@@ -12363,7 +12363,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00433BC0 = 0x00433BC0,
     // label: TransformAndRenderPercentage
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00433C20 = 0x00433C20,
     // label: RenderBottomLeftDateDisplayElement
@@ -14874,7 +14874,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0043CB90 = 0x0043CB90,
     // label: RenderPeasantMenu_CurrentActionUnk
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x0043CC30 = 0x0043CC30,
     // label: RenderBuildingMenu_Marketplace
@@ -15218,7 +15218,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00440E50 = 0x00440E50,
     // label: DisplayMapDescriptionAndAllocatePlayersToSlots
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004410D0 = 0x004410D0,
     // type: function
@@ -18563,67 +18563,67 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0044C740 = 0x0044C740,
     // label: Destructor_TextureRenderCore
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044C7E0 = 0x0044C7E0,
     // label: drawLoadingBarUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044C850 = 0x0044C850,
     // label: transformGmColorTableFromRGB555To565IfRequired
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044C8F0 = 0x0044C8F0,
     // label: transformRawWithMarkerUnkToRGB555To565
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044C940 = 0x0044C940,
     // label: transformTgxFromRGB555ToRGB565
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044C9C0 = 0x0044C9C0,
     // label: transformTileObjectToRGB565
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CAE0 = 0x0044CAE0,
     // label: transformRawToRGB555To565
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CB60 = 0x0044CB60,
     // label: transformBGR24ToScreenColor
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CBE0 = 0x0044CBE0,
     // label: clearSomeMemory
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CC30 = 0x0044CC30,
     // label: setMapSurfaceHeightRange
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CCA0 = 0x0044CCA0,
     // label: setMapSurfaceHeightRangeUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CCC0 = 0x0044CCC0,
     // label: temporarySaveMapSurfaceHeightRangeUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CCD0 = 0x0044CCD0,
     // label: restoreMapSurfaceHeightRangeFromTemporaryUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CCF0 = 0x0044CCF0,
     // label: setScreenMenuSurfaceHeightRange
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CD10 = 0x0044CD10,
     // label: setScreenMenuSurfaceHeightRangeToResolution
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CD30 = 0x0044CD30,
     // label: drawBitmapFace
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CD40 = 0x0044CD40,
     // type: function
@@ -18631,13 +18631,13 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0044CDD0 = 0x0044CDD0,
     // label: renderFacesSmallUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CE00 = 0x0044CE00,
     // type: function
     SHC_3BB0A8C1_0x0044CE80 = 0x0044CE80,
     // label: drawBitmapFaceWithBlendUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044CEB0 = 0x0044CEB0,
     // type: function
@@ -18649,43 +18649,43 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0044D340 = 0x0044D340,
     // label: renderFunctionResponsibleForManyGameObjects
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044D3D0 = 0x0044D3D0,
     // label: InitBlendFilterArraysUnk
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x0044E510 = 0x0044E510,
     // label: renderInterfaceOrBuildingOccupationArea
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044E630 = 0x0044E630,
     // label: renderBlendedBlackBox
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044F020 = 0x0044F020,
     // label: renderGmWithPreparedAlphaMask
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044F170 = 0x0044F170,
     // label: renderTgxWithColorUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044F6F0 = 0x0044F6F0,
     // label: renderTgxWithColorAndBlendingUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044F850 = 0x0044F850,
     // label: renderUnitAnimationUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x0044FBF0 = 0x0044FBF0,
     // label: renderUnitAnimationWithBlendingUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00451E00 = 0x00451E00,
     // label: RenderTerrainTilesCenterPiece
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00452900 = 0x00452900,
     // label: ApplyBlending
@@ -18701,47 +18701,47 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00454080 = 0x00454080,
     // label: loadGfxFile
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00454620 = 0x00454620,
     // label: loadGFX8
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00454700 = 0x00454700,
     // label: loadGfxAtBufferEnd
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x004547C0 = 0x004547C0,
     // label: checkGfxResourceExists
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x004548D0 = 0x004548D0,
     // label: renderLoadedGfx
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00454900 = 0x00454900,
     // label: setRenderingRectToGameResolution
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00454960 = 0x00454960,
     // label: setRenderingRect
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00454990 = 0x00454990,
     // label: checkIfGfxTgxStartsWithTransparentPixels
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x004549C0 = 0x004549C0,
     // label: renderGfxTgxWithBlending
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x004549F0 = 0x004549F0,
     // label: drawTgxOnFlaggedSurface
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00454A60 = 0x00454A60,
     // label: loadCampaignMapGfxUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00454CB0 = 0x00454CB0,
     // type: function
@@ -18749,73 +18749,73 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00454D20 = 0x00454D20,
     // label: setMenuTabIndexUnk
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00454EE0 = 0x00454EE0,
     // label: setActiveMenuTabIndexToZero
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00454EF0 = 0x00454EF0,
     // label: moveOverlappingMenuPartsToMapSurface
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00454F00 = 0x00454F00,
     // label: Constructor_TextureRenderCore
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00455050 = 0x00455050,
     // label: transformUncompressedImageWithMarkerUnkToRGB565
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00455250 = 0x00455250,
     // label: transformTgxCompressedImageToRGB565
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00455270 = 0x00455270,
     // label: transformTilesetToRGB565
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00455290 = 0x00455290,
     // label: transformUncompressedImageToRGB565
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x004552E0 = 0x004552E0,
     // label: renderGM
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00455300 = 0x00455300,
     // label: renderGMWithBlending
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00455390 = 0x00455390,
     // label: drawTgxGmOnFlaggedSurface
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x004554A0 = 0x004554A0,
     // label: renderTextChar
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00455540 = 0x00455540,
     // label: renderGMWithAlphaMask
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x004557B0 = 0x004557B0,
     // label: drawGfxOnFlaggedSurface
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x004558E0 = 0x004558E0,
     // label: adaptGmColorsToRGB565IfRequired
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00455930 = 0x00455930,
     // label: loadGMFile
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x004559B0 = 0x004559B0,
     // type: function
     SHC_3BB0A8C1_0x00455B70 = 0x00455B70,
     // label: loadGmFiles
-    // location: OpenSHC/UI/Rendering/TextureRenderCore
+    // location: OpenSHC/UI/Drawing/TextureRenderCore
     // type: function
     SHC_3BB0A8C1_0x00455C60 = 0x00455C60,
     // label: clearMapAndTimeAndPlayerData
@@ -20141,7 +20141,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0045D080 = 0x0045D080,
     // label: freeMemory
-    // location: OpenSHC/UI/Rendering/AlphaAndButtonSurface
+    // location: OpenSHC/UI/Drawing/AlphaAndButtonSurface
     // type: function
     SHC_3BB0A8C1_0x0045D0B0 = 0x0045D0B0,
     // label: resetHelpStateFields
@@ -21235,27 +21235,27 @@ enum {
     // type: /byte
     SHC_3BB0A8C1_0x00462FDF = 0x00462FDF,
     // label: Constructor_AlphaAndButtonSurface
-    // location: OpenSHC/UI/Rendering/AlphaAndButtonSurface
+    // location: OpenSHC/UI/Drawing/AlphaAndButtonSurface
     // type: function
     SHC_3BB0A8C1_0x00462FE0 = 0x00462FE0,
     // label: prepareButtonAndAlphaSurface
-    // location: OpenSHC/UI/Rendering/AlphaAndButtonSurface
+    // location: OpenSHC/UI/Drawing/AlphaAndButtonSurface
     // type: function
     SHC_3BB0A8C1_0x00462FF0 = 0x00462FF0,
     // label: getPictureNumberInGm
-    // location: OpenSHC/UI/Rendering/ButtonGmData
+    // location: OpenSHC/UI/Drawing/ButtonGmData
     // type: function
     SHC_3BB0A8C1_0x004630B0 = 0x004630B0,
     // label: isMouseOnButtonImageUnk
-    // location: OpenSHC/UI/Rendering/AlphaAndButtonSurface
+    // location: OpenSHC/UI/Drawing/AlphaAndButtonSurface
     // type: function
     SHC_3BB0A8C1_0x004630D0 = 0x004630D0,
     // label: processBuildingClickBonus
-    // location: OpenSHC/UI/Rendering/AlphaAndButtonSurface
+    // location: OpenSHC/UI/Drawing/AlphaAndButtonSurface
     // type: function
     SHC_3BB0A8C1_0x00463270 = 0x00463270,
     // label: openBuildingStatusMenuForBuildingID
-    // location: OpenSHC/UI/Rendering/AlphaAndButtonSurface
+    // location: OpenSHC/UI/Drawing/AlphaAndButtonSurface
     // type: function
     SHC_3BB0A8C1_0x00463310 = 0x00463310,
     // type: /pointer
@@ -21845,11 +21845,11 @@ enum {
     // type: /byte
     SHC_3BB0A8C1_0x004639FA = 0x004639FA,
     // label: selectUnitAndOpenStatusMenu
-    // location: OpenSHC/UI/Rendering/AlphaAndButtonSurface
+    // location: OpenSHC/UI/Drawing/AlphaAndButtonSurface
     // type: function
     SHC_3BB0A8C1_0x00463A00 = 0x00463A00,
     // label: renderBasicButton
-    // location: OpenSHC/UI/Rendering/AlphaAndButtonSurface
+    // location: OpenSHC/UI/Drawing/AlphaAndButtonSurface
     // type: function
     SHC_3BB0A8C1_0x00463A90 = 0x00463A90,
     // label: MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface
@@ -21857,11 +21857,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00463FF0 = 0x00463FF0,
     // label: RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004640D0 = 0x004640D0,
     // label: RenderButtonImageWithBlending
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004641A0 = 0x004641A0,
     // label: MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main
@@ -21869,11 +21869,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00464260 = 0x00464260,
     // label: RenderCurrentButtonOnScreenMenu
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00464300 = 0x00464300,
     // label: RenderCurrentButtonToScreenMenuWithBlendingUnk
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00464370 = 0x00464370,
     // label: MenuItemRenderFunction_InGameMenu_MainButtons
@@ -22287,7 +22287,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00467830 = 0x00467830,
     // label: TransformToCurrentModeColor
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00467850 = 0x00467850,
     // label: InitializeColors
@@ -22295,15 +22295,15 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00467890 = 0x00467890,
     // label: Constructor_WindowAndDirectDraw
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x004679F0 = 0x004679F0,
     // label: createWindow
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x00467A90 = 0x00467A90,
     // label: getDeviceCapsAndSetup
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x00467B40 = 0x00467B40,
     // label: EnumDisplayModesCallback
@@ -22311,37 +22311,37 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00467BC0 = 0x00467BC0,
     // label: releaseSurfacesAndDirectDraw
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x00467D80 = 0x00467D80,
     // label: prt_467daa_50058f48
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
     SHC_3BB0A8C1_0x00467DAA = 0x00467DAA,
     // label: prt_467dbc_40107254
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
     SHC_3BB0A8C1_0x00467DBC = 0x00467DBC,
     // label: prt_467dd4_40107254
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
     SHC_3BB0A8C1_0x00467DD4 = 0x00467DD4,
     // label: prt_467dec_40107254
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
     SHC_3BB0A8C1_0x00467DEC = 0x00467DEC,
     // label: prt_467e04_40107254
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
     SHC_3BB0A8C1_0x00467E04 = 0x00467E04,
     // label: prt_467e26_c34967f8
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/releaseSurfacesAndDirectDraw/override
     SHC_3BB0A8C1_0x00467E26 = 0x00467E26,
     // label: finalizeDirectDrawShutdown
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x00467E40 = 0x00467E40,
     // label: adjustForNotExclusiveFullscreenUnk
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x00467E50 = 0x00467E50,
     // label: restoreDXSurfaces
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x00467EC0 = 0x00467EC0,
     // label: Constructor_Empty
@@ -22425,47 +22425,47 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00468C40 = 0x00468C40,
     // label: setupPencilSurface
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00468C50 = 0x00468C50,
     // label: setupPencil
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00468C80 = 0x00468C80,
     // label: drawHorizontalLine
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00468DE0 = 0x00468DE0,
     // label: drawVerticalLine
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00468E40 = 0x00468E40,
     // label: dimHorizontalLine
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00468EA0 = 0x00468EA0,
     // label: drawCurrentPixel
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00468F20 = 0x00468F20,
     // label: drawPixelPattern4x4
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00468F70 = 0x00468F70,
     // label: drawHeaderBanner
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00468FE0 = 0x00468FE0,
     // label: drawScrollbar
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x004690E0 = 0x004690E0,
     // label: renderUpDownButtonUnk
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00469290 = 0x00469290,
     // label: drawTableCellBackground
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x004692E0 = 0x004692E0,
     // label: Constructor_UserTextHandler
@@ -23774,100 +23774,100 @@ enum {
     // location: HoldStrong_lib
     // type: function
     SHC_3BB0A8C1_0x0046F6B0 = 0x0046F6B0,
-    // label: cleanDirectDraw
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // label: Destructor_WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x0046F730 = 0x0046F730,
     // label: setWindowStyleRectAndPosition
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x0046F750 = 0x0046F750,
     // label: prt_46f77c_fef6e54e
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/setWindowStyleRectAndPosition/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/setWindowStyleRectAndPosition/override
     SHC_3BB0A8C1_0x0046F77C = 0x0046F77C,
     // label: setupPreferredScreenResolution
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x0046F880 = 0x0046F880,
     // label: initializeDirectDraw
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x0046FA70 = 0x0046FA70,
     // label: prt_46fb01_96d077d
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FB01 = 0x0046FB01,
     // label: prt_46fb2a_3aac729e
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FB2A = 0x0046FB2A,
     // label: prt_46fbab_50058f48
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FBAB = 0x0046FBAB,
     // label: prt_46fbc4_87d47d64
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FBC4 = 0x0046FBC4,
     // label: prt_46fbe5_50058f48
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FBE5 = 0x0046FBE5,
     // label: prt_46fc32_ed922612
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FC32 = 0x0046FC32,
     // label: prt_46fc98_ed922612
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FC98 = 0x0046FC98,
     // label: prt_46fcd9_85f38085
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FCD9 = 0x0046FCD9,
     // label: prt_46fd34_ed922612
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FD34 = 0x0046FD34,
     // label: prt_46fd74_f3096517
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FD74 = 0x0046FD74,
     // label: prt_46fd99_aa14ea2
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FD99 = 0x0046FD99,
     // label: prt_46fdef_ed922612
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FDEF = 0x0046FDEF,
     // label: prt_46fe2b_f3096517
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FE2B = 0x0046FE2B,
     // label: prt_46fe62_aa14ea2
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FE62 = 0x0046FE62,
     // label: prt_46fe9e_9b16d2f0
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw/initializeDirectDraw/override
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw/initializeDirectDraw/override
     SHC_3BB0A8C1_0x0046FE9E = 0x0046FE9E,
     // label: createCrusaderWindow
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x0046FF50 = 0x0046FF50,
     // label: prepareWindowAndDDrawUnk
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x0046FFB0 = 0x0046FFB0,
     // label: renderBltAndFlip
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x00470040 = 0x00470040,
     // label: bltMapGameSurfaceToScreenMenuSurfaceComplete
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x00470610 = 0x00470610,
     // label: bltMapGameSurfaceToScreenMenuSurface
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x004706A0 = 0x004706A0,
     // label: bltMapGameSurfaceToScreen
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x004706E0 = 0x004706E0,
     // label: bltScreenMenuSurfaceToScreen
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x004707F0 = 0x004707F0,
     // label: reinitWindow
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x004708F0 = 0x004708F0,
     // label: Constructor_MouseState
@@ -23887,49 +23887,49 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00470BC0 = 0x00470BC0,
     // label: drawColorBox
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00470E90 = 0x00470E90,
     // label: drawBoxWithRoundedEdgesAndColor
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00470EE0 = 0x00470EE0,
     // type: function
     SHC_3BB0A8C1_0x00470FC0 = 0x00470FC0,
     // label: drawBlendedBlackBox
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00471000 = 0x00471000,
     // label: dimBox
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00471050 = 0x00471050,
     // label: drawBoxWithRoundedEdges
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x004710A0 = 0x004710A0,
     // label: drawBorderBox
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x004711B0 = 0x004711B0,
     // label: drawDiagonalHeigherThanWideUnk
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00471220 = 0x00471220,
     // label: drawDiagonalWiderThanHighUnk
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00471280 = 0x00471280,
     // label: drawPixelPattern4x4OverWholeScreen
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x004712E0 = 0x004712E0,
     // label: drawBorderedBoxWithBlendedBackground
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00471340 = 0x00471340,
     // label: drawBorderedBoxWithCustomBlendedBackground
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00471440 = 0x00471440,
     // label: getTextWidthUntilCurrentCursor
@@ -24165,7 +24165,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00472950 = 0x00472950,
     // label: prepareWindowAndDDraw_2Unk
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x004729B0 = 0x004729B0,
     // label: drawMouseBasedBox
@@ -24173,7 +24173,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00472A90 = 0x00472A90,
     // label: drawLine
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00472B20 = 0x00472B20,
     // label: clearTextAndCursor
@@ -24787,7 +24787,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00475BE0 = 0x00475BE0,
     // label: drawHeaderTextBanner
-    // location: OpenSHC/UI/Rendering/PencilRenderCore
+    // location: OpenSHC/UI/Drawing/PencilRenderCore
     // type: function
     SHC_3BB0A8C1_0x00475CC0 = 0x00475CC0,
     // label: renderInGameTextWithShadow
@@ -25113,7 +25113,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00479400 = 0x00479400,
     // label: takeScreenshot
-    // location: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x00479540 = 0x00479540,
     // type: function
@@ -27247,7 +27247,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00493560 = 0x00493560,
     // label: RenderLoadAndSaveBar
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00493690 = 0x00493690,
     // type: function
@@ -33373,7 +33373,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004BA8B0 = 0x004BA8B0,
     // label: RenderScenarioButtonWithText
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004BA910 = 0x004BA910,
     // label: MenuItemRenderFunction_UnusedCreateMessageEvent_Buttons
@@ -34455,11 +34455,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004BC770 = 0x004BC770,
     // label: RenderAnimatedTutorialFloatOverlay
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004BC790 = 0x004BC790,
     // label: RenderTutorialFloatForUIElement
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004BC910 = 0x004BC910,
     // type: /undefined *32
@@ -40413,7 +40413,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004D5780 = 0x004D5780,
     // label: RenderGreatestLordScreen
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004D5810 = 0x004D5810,
     // type: function
@@ -40691,7 +40691,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004D7200 = 0x004D7200,
     // label: RenderMissionObjectivesUnk
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004D76A0 = 0x004D76A0,
     // type: function
@@ -40861,7 +40861,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004D8AB0 = 0x004D8AB0,
     // label: RenderPlayerAvatars
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004D8AE0 = 0x004D8AE0,
     // label: MenuItemRenderFunction_CrusadeMissionIntro_Main
@@ -41045,19 +41045,19 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004DA360 = 0x004DA360,
     // label: RenderGfxHelperUnk
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004DA570 = 0x004DA570,
     // label: RenderMenuGfxHelper
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004DA640 = 0x004DA640,
     // label: DrawLoadedMenuStringHelper
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004DA670 = 0x004DA670,
     // label: DrawLoadedMenuStringHelperWithBlending
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004DA6E0 = 0x004DA6E0,
     // label: StoreStringInMenuStringArray
@@ -41145,11 +41145,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004DAF50 = 0x004DAF50,
     // label: RenderTextPageProgressBar
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004DAFB0 = 0x004DAFB0,
     // label: DisplayFullScreenTextPage
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004DB0D0 = 0x004DB0D0,
     // label: BuildIntroLogoSequence
@@ -41169,7 +41169,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004DB390 = 0x004DB390,
     // label: RenderHistoryBookEdgeUnk
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004DB490 = 0x004DB490,
     // label: MenuView_HistoricMissionPicture_Prepare
@@ -43922,7 +43922,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004F4050 = 0x004F4050,
     // label: RenderNoViewsFoundWarning
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004F4070 = 0x004F4070,
     // label: Constructor_Menu
@@ -44010,7 +44010,7 @@ enum {
     // type: /pointer
     SHC_3BB0A8C1_0x004F6200 = 0x004F6200,
     // label: RenderCurrentMenuView
-    // location: OpenSHC/UI/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x004F6210 = 0x004F6210,
     // label: handleMenuItems
@@ -79888,7 +79888,7 @@ enum {
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D4D0 = 0x0059D4D0,
-    // label: Destructor_0059d4e0
+    // label: Destructor_WindowAndDirectDraw
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D4E0 = 0x0059D4E0,
@@ -80056,7 +80056,7 @@ enum {
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D770 = 0x0059D770,
-    // label: Destructor_0059d780
+    // label: Destructor_TextEditorState
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D780 = 0x0059D780,
@@ -97267,7 +97267,7 @@ enum {
     SHC_3BB0A8C1_0x00DF5588 = 0x00DF5588,
     // type: /undefined4
     SHC_3BB0A8C1_0x00DF558C = 0x00DF558C,
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00DF5590 = 0x00DF5590,
     // label: DAT_CopyOfScenarioGold
     // location:
@@ -97939,7 +97939,7 @@ enum {
     SHC_3BB0A8C1_0x00F2B3E0 = 0x00F2B3E0,
     // label: AlphaAndButtonSurfaceObj
     // location:
-    // type: OpenSHC/UI/Rendering/AlphaAndButtonSurface
+    // type: OpenSHC/UI/Drawing/AlphaAndButtonSurface
     SHC_3BB0A8C1_0x00F2C7BC = 0x00F2C7BC,
     // label: DAT_SomeGmImageWidthUnk
     // location:
@@ -98007,7 +98007,7 @@ enum {
     SHC_3BB0A8C1_0x00F78F30 = 0x00F78F30,
     // label: DAT_WindowAndDirectDraw
     // location:
-    // type: OpenSHC/UI/Rendering/WindowAndDirectDraw
+    // type: OpenSHC/UI/Drawing/WindowAndDirectDraw
     SHC_3BB0A8C1_0x00F98338 = 0x00F98338,
     // label: DAT_ScreenWidthInPixels
     // location:
@@ -98726,7 +98726,7 @@ enum {
     SHC_3BB0A8C1_0x0191D718 = 0x0191D718,
     // label: DAT_PencilRenderCore
     // location:
-    // type: OpenSHC/UI/Rendering/PencilRenderCore
+    // type: OpenSHC/UI/Drawing/PencilRenderCore
     SHC_3BB0A8C1_0x0191D720 = 0x0191D720,
     // label: PTR_SurfacePointer3
     // location:
@@ -99612,7 +99612,7 @@ enum {
     SHC_3BB0A8C1_0x01FEA086 = 0x01FEA086,
     // label: DAT_TextureRenderCoreObject
     // location:
-    // type: OpenSHC/UI/Rendering/TextureRenderCore
+    // type: OpenSHC/UI/Drawing/TextureRenderCore
     SHC_3BB0A8C1_0x01FEA090 = 0x01FEA090,
     // label: DAT_DrawBufferChoiceValueUnk
     // location:
@@ -99797,7 +99797,7 @@ enum {
     SHC_3BB0A8C1_0x02337318 = 0x02337318,
     // label: UNK_UnusedClass1Location
     // location:
-    // type: /byte[10016]
+    // type: OpenSHC/Global/UnusedClass1
     SHC_3BB0A8C1_0x0234DBE0 = 0x0234DBE0,
     // label: DAT_EntityState
     // location:
@@ -99840,7 +99840,7 @@ enum {
     SHC_3BB0A8C1_0x02403678 = 0x02403678,
     // label: UNK_UnknownClassLocation2
     // location:
-    // type: /byte[1024]
+    // type: OpenSHC/Global/UnknownClass1
     SHC_3BB0A8C1_0x024036F8 = 0x024036F8,
     // label: DAT_TextEditorState
     // location:

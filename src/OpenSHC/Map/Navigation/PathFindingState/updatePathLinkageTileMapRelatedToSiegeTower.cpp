@@ -9,23 +9,26 @@ namespace Map {
     namespace Navigation {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0049A2E0
-        void PathFindingState::updatePathLinkageTileMapRelatedToSiegeTower(int param_1)
+        void PathFindingState::updatePathLinkageTileMapRelatedToSiegeTower(int buildingID)
         {
-            int iVar4 = (int)(short)DAT_BuildingsState::instance.buildings[param_1].x;
-            int iVar2 = (int)(short)DAT_BuildingsState::instance.buildings[param_1].y;
-            int iVar5 = DAT_ViewportRenderState::instance.translationMatrix[iVar2 - 1].addXgetTile + iVar4 + 1;
-            DAT_TileMapState::instance.PathLinkageLayer[iVar5] |= 0x10;
-            iVar5 = DAT_ViewportRenderState::instance.translationMatrix[iVar2].addXgetTile + iVar4 + 1;
-            DAT_TileMapState::instance.PathLinkageLayer[iVar5] |= 0x11;
-            iVar5 = DAT_ViewportRenderState::instance.translationMatrix[iVar2 + 2].addXgetTile + iVar4 + 1;
-            DAT_TileMapState::instance.PathLinkageLayer[iVar5] |= 0x11;
-            iVar5 = DAT_ViewportRenderState::instance.translationMatrix[iVar2 + 3].addXgetTile + iVar4 + 1;
-            int iVar3 = DAT_ViewportRenderState::instance.translationMatrix[iVar2 + 1].addXgetTile + iVar4;
-            DAT_TileMapState::instance.PathLinkageLayer[iVar5] |= 1;
-            DAT_TileMapState::instance.PathLinkageLayer[iVar3 - 1] |= 4;
-            DAT_TileMapState::instance.PathLinkageLayer[iVar3] |= 0x44;
-            DAT_TileMapState::instance.PathLinkageLayer[iVar3 + 2] |= 0x44;
-            DAT_TileMapState::instance.PathLinkageLayer[iVar3 + 3] |= 0x40;
+            // PathLinkageLayer bits: 0x01 north, 0x04 east, 0x10 south, 0x40 west
+            int const x = DAT_BuildingsState::instance.buildings[buildingID].x;
+            int const y = DAT_BuildingsState::instance.buildings[buildingID].y;
+            int tile = DAT_ViewportRenderState::instance.translationMatrix[y - 1].addXgetTile + x + 1;
+            DAT_TileMapState::instance.PathLinkageLayer[tile] |= 0x10;
+            tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x + 1;
+            DAT_TileMapState::instance.PathLinkageLayer[tile] |= 0x11;
+            tile = DAT_ViewportRenderState::instance.translationMatrix[y + 2].addXgetTile + x + 1;
+            DAT_TileMapState::instance.PathLinkageLayer[tile] |= 0x11;
+            tile = DAT_ViewportRenderState::instance.translationMatrix[y + 3].addXgetTile + x + 1;
+            int const rowTile = DAT_ViewportRenderState::instance.translationMatrix[y + 1].addXgetTile + x;
+            DAT_TileMapState::instance.PathLinkageLayer[tile] |= 1;
+            DAT_TileMapState::instance.PathLinkageLayer[rowTile - 1] |= 4;
+            DAT_TileMapState::instance.PathLinkageLayer[rowTile] |= 0x44;
+            DAT_TileMapState::instance.PathLinkageLayer[rowTile + 2] |= 0x44;
+            // via tile: indexed with rowTile + 3 the store is moved before the 0x44 ones
+            tile = rowTile + 3;
+            DAT_TileMapState::instance.PathLinkageLayer[tile] |= 0x40;
         }
 
     }

@@ -1,7 +1,7 @@
 #include "../FontSizeClass.func.hpp"
 
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
@@ -22,9 +22,8 @@ namespace Text {
         Rendering::Enums::RenderTarget renderTargetTemp
             = (Rendering::Enums::RenderTarget)DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue;
 
-        Rendering::Colors::RGB15 const _fillColorUnk
-            = MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::transformBGR24ToScreenColor,
-                DAT_TextureRenderCoreObject::ptr)(bgr24);
+        Rendering::Colors::RGB15 const _fillColorUnk = MACRO_CALL_MEMBER(
+            UI::Drawing::TextureRenderCore_Func::transformBGR24ToScreenColor, DAT_TextureRenderCoreObject::ptr)(bgr24);
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = DAT_TextManagerObject::instance.textSurfaceTarget;
 
         if (this->fontStartImageId_0x8 == -1) {
@@ -42,7 +41,7 @@ namespace Text {
             if (imageSeqID == -1) {
                 if (charId >= ' ') {
                     if (DAT_TextManagerObject::instance.helpTextLinkActive != 0) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                             _xPos, this->baselineOffset_0x10 + 2 + _yPos, this->whiteSpaceWidth_0x1c + _xPos,
                             this->baselineOffset_0x10 + 2 + _yPos, _fillColorUnk);
                     }
@@ -50,7 +49,7 @@ namespace Text {
                 }
             } else {
                 imageSeqID += this->fontStartImageId_0x8;
-                MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderTextChar,
+                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderTextChar,
                     DAT_TextureRenderCoreObject::ptr)(_xPos, _yPos + this->baselineOffset_0x10, imageSeqID,
                     (FontRenderType)this->renderType_0xc, this->lineHeight_0x14, _fillColorUnk, blendStrengthUnk);
                 _xPos += DAT_GMImageHeaders::instance.imh[imageSeqID].width + this->letterSpacing_0x18

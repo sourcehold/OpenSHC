@@ -43,22 +43,12 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004999C0
         BOOLEnum PathFindingState::updatePathLinkageLayerBasedOnBuildingsUnk(int yUnk, int tile)
         {
-            int _kind;
-            uint _height;
-            int _direction;
-            int _building;
-            byte _linkageResult;
-            BOOLEnum _result;
-            int _minHeight;
-            uint _maxHeight;
-            uint _neighbourLogic[8];
-            uint _logic;
-            _logic = DAT_TileMapState::instance.LogicLayer[tile];
-            _height = DAT_TileMapState::instance.HeightLayer[tile];
-            _building = DAT_TileMapState::instance.BuildingLayer[tile];
-            _result = FALSE;
-            _minHeight = _height - 16;
-            _maxHeight = _height + 16;
+            uint _logic = DAT_TileMapState::instance.LogicLayer[tile];
+            uint _height = DAT_TileMapState::instance.HeightLayer[tile];
+            int const _building = DAT_TileMapState::instance.BuildingLayer[tile];
+            int _minHeight = _height - 16;
+            uint _maxHeight = _height + 16;
+            BOOLEnum _result = FALSE;
             if ((_logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
                 _height
                     += MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
@@ -78,20 +68,23 @@ namespace Map {
                     _result = TRUE;
                 }
             }
-            _kind = 0;
-            _linkageResult = 0;
-            byte _blocked = 0;
-            int _onWall = 0;
+            // the four flags are zeroed before _kind, the order the original sets them in
             int _onKeep = 0;
             int _onStairs = 0;
+            int _onWall = 0;
             int _onOpenGround = 0;
+            int _kind = 0;
+            byte _linkageResult = 0;
+            byte _blocked = 0;
             DAT_TileMapState::instance.PathLinkageLayer[tile] = 0;
             // classify the tile itself
             if ((_logic & L_CLIMBABLE) == 0) {
                 if ((_logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
                     _onKeep = 1;
                     _kind = 1;
-                } else if ((_logic & L_STOCKPILEUnk) != 0 || (_logic & L_FORD) != 0) {
+                } else if ((_logic & L_STOCKPILEUnk) != 0) {
+                    _onOpenGround = 1;
+                } else if ((_logic & L_FORD) != 0) {
                     _onOpenGround = 1;
                 } else if ((_logic & L_STAIRS) != 0) {
                     _onStairs = 1;
@@ -108,15 +101,18 @@ namespace Map {
                     _onOpenGround = 1;
                 }
             }
-            int* _offset = DAT_TileMapState::instance.directionTranslationMatrix[yUnk];
-            for (_direction = 0; _direction < CD_UPPER_LIMIT; ++_direction, ++_offset) {
-                int _tile = *_offset + tile;
+            uint _neighbourLogic[CD_UPPER_LIMIT];
+            for (int _direction = 0; _direction < CD_UPPER_LIMIT; ++_direction) {
+                int _tile = DAT_TileMapState::instance.directionTranslationMatrix[yUnk][_direction] + tile;
                 _logic = DAT_TileMapState::instance.LogicLayer[_tile];
                 _neighbourLogic[_direction] = _logic;
                 // which neighbours can be linked at all; structures count into _blocked for the corner checks below
                 if ((_logic & L_FORD) == 0) {
                     if ((_logic & L_STAIRS) != 0) {
-                        if (_kind == 1 || (char)DAT_TileMapState::instance.DamageLayer[_tile] > 20) {
+                        if (_kind == 1) {
+                            continue;
+                        }
+                        if ((char)DAT_TileMapState::instance.DamageLayer[_tile] > 20) {
                             continue;
                         }
                     } else if ((_logic & L_STOCKPILEUnk) != 0) {
@@ -178,6 +174,8 @@ namespace Map {
                 }
                 _linkageResult |= DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[_direction];
             }
+            // linkage bits: 0x01 N, 0x02 NE, 0x04 E, 0x08 SE, 0x10 S, 0x20 SW, 0x40 W, 0x80 NW; a diagonal is
+            // unlinked when both cardinal neighbours beside it are blocked
             if (_onOpenGround) {
                 if ((_linkageResult & 1) == 0 && (_blocked & 1) != 0) {
                     if ((_linkageResult & 4) == 0 && (_blocked & 4) != 0) {

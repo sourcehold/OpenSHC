@@ -85,7 +85,7 @@ namespace AI {
                 removedPlayer = TRUE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = player;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_HOST_REMOVE_PLAYER_BY_SLOT);
+                    Synchrony::GCT_HOST_REMOVE_PLAYER_BY_SLOT);
             }
             if (removedPlayer) {
                 MACRO_CALL_MEMBER(

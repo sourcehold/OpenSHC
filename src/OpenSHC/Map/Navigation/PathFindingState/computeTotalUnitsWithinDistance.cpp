@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -32,10 +33,10 @@ namespace Map {
             this->ALGO_TotalTroopCount = 0;
             this->field_0x64 = 0;
             this->searchGeneration++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
@@ -46,12 +47,13 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[tile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                uint _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
+                // the original keeps the current tile in the parameter's stack slot
+                tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if ((uint)tile > MC_MAP_TILES_COUNT_MIN_1) {
                     return;
                 }
                 int y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                for (int unitID = DAT_TileMapState::instance.UnitLayer[_tile]; unitID != 0;
+                for (int unitID = DAT_TileMapState::instance.UnitLayer[tile]; unitID != 0;
                     unitID = DAT_UnitsState::instance.units[unitID].nextUnitOnTheSameTile) {
                     // sameTeamUnits 1 counts the player's team, 0 every other team, anything else all units
                     if (sameTeamUnits == 1) {
@@ -80,16 +82,16 @@ namespace Map {
                         this->field_0x64 = unitID;
                     }
                 }
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[tile];
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
                     return;
                 }
                 if (this->searchQueue.currentDistance > distance) {
                     return;
                 }
-                byte const pathLinkage = DAT_TileMapState::instance.PathLinkageLayer[_tile];
+                byte const pathLinkage = DAT_TileMapState::instance.PathLinkageLayer[tile];
                 for (int direction = 0; direction < CD_UPPER_LIMIT; ++direction) {
-                    int const neighbour = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + _tile;
+                    int const neighbour = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tile;
                     if (DAT_TileMapState::instance.WalkLayer[neighbour] == this->searchGeneration) {
                         continue;
                     }
