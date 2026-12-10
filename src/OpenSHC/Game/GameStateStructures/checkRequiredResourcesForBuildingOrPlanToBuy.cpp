@@ -3,11 +3,11 @@
 #include "OpenSHC/Audio/MissingResourceState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Audio/SFX/ResourceLackSFX.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -18,7 +18,7 @@
 namespace OpenSHC {
 namespace Game {
 
-    using Commands::MappersEnum;
+    using Map::MappersEnum;
     using Map::Buildings::BuildingType;
     using WindowsHelper::Enums::BOOLEnum;
 
@@ -40,13 +40,13 @@ namespace Game {
             return TRUE;
         }
         if (DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY) {
-            if (commandBuildingType == Commands::M_MAPPER_KEEP1) {
+            if (commandBuildingType == Map::M_MAPPER_KEEP1) {
                 return TRUE;
             }
-            if (commandBuildingType == Commands::M_MAPPER_KEEP2) {
+            if (commandBuildingType == Map::M_MAPPER_KEEP2) {
                 return TRUE;
             }
-            if (commandBuildingType == Commands::M_MAPPER_KEEP3) {
+            if (commandBuildingType == Map::M_MAPPER_KEEP3) {
                 return TRUE;
             }
         } else if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1

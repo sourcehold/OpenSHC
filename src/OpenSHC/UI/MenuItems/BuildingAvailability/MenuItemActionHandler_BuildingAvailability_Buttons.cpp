@@ -1,7 +1,7 @@
 #include "../BuildingAvailability.func.hpp"
 
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
@@ -33,17 +33,17 @@ namespace UI {
                                             + action - 2000]]
                             .field_0x4[0]
                             .identifier1) {
-                    case Commands::M_MAPPER_BARRACKS_EURO:
+                    case Map::M_MAPPER_BARRACKS_EURO:
                         MACRO_CALL_MEMBER(MenuModalComposition_Func::activateModalDialog,
                             DAT_MenuModalComposition1::ptr)(Enums::MMT_DISABLE_ARAB_TROOPS, FALSE);
                         break;
-                    case Commands::M_MAPPER_BARRACKS_ARAB:
+                    case Map::M_MAPPER_BARRACKS_ARAB:
                         MACRO_CALL_MEMBER(MenuModalComposition_Func::activateModalDialog,
                             DAT_MenuModalComposition1::ptr)(Enums::MMT_DISABLE_EURO_TROOPS, FALSE);
                         break;
-                    case Commands::M_MAPPER_FLETCHER:
-                    case Commands::M_MAPPER_POLETURNER:
-                    case Commands::M_MAPPER_BLACKSMITH:
+                    case Map::M_MAPPER_FLETCHER:
+                    case Map::M_MAPPER_POLETURNER:
+                    case Map::M_MAPPER_BLACKSMITH:
                         MACRO_CALL_MEMBER(MenuModalComposition_Func::activateModalDialog,
                             DAT_MenuModalComposition1::ptr)(Enums::MMT_DISABLE_WEAPON, FALSE);
                         break;

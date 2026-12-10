@@ -1,6 +1,6 @@
 #include "../AICState.func.hpp"
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
 
@@ -9,9 +9,9 @@ namespace AI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004ECAB0
     BOOLEnum AICState::mapperIsWoodCuttersHutWhileNoWoodAvailable(
-        undefined4 playerID, Commands::MappersEnum commandBuildingType)
+        undefined4 playerID, Map::MappersEnum commandBuildingType)
     {
-        if (commandBuildingType == Commands::M_MAPPER_WOODSMAN
+        if (commandBuildingType == Map::M_MAPPER_WOODSMAN
             && DAT_AIVState::instance.mapExtraInfo.totalWoodAvailable <= 0)
             return TRUE;
         return FALSE;

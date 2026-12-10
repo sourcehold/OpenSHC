@@ -4,7 +4,7 @@
 #include "../ResourceManager.func.hpp"
 
 #include "OpenSHC/IO/FilePackager.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -47,7 +47,7 @@ namespace IO {
             int _progress = mapIndex * 100;
             if (drawLoadingBar == TRUE) {
                 MACRO_CALL_MEMBER(
-                    UI::Rendering::TextureRenderCore_Func::drawLoadingBarUnk, DAT_TextureRenderCoreObject::ptr)(
+                    UI::Drawing::TextureRenderCore_Func::drawLoadingBarUnk, DAT_TextureRenderCoreObject::ptr)(
                     (Graphics::GmID)((_progress / this->mapFileCounter) + 80 + DAT_LoadingBarProgress::instance),
                     DAT_LoadingBarProgress::instance + 180);
             }

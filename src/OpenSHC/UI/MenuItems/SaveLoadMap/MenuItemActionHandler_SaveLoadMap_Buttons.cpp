@@ -8,9 +8,9 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -106,7 +106,7 @@ namespace UI {
                                     DAT_ResourceManager::ptr)(
                                     DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[listIndex]));
                             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UNKNOWN_40);
+                                DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_40);
                         } else {
                             DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 31;
                             MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
@@ -185,7 +185,7 @@ namespace UI {
                                 DAT_GameSynchronyState::ptr)();
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = 0;
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_SAVE);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SAVE);
                     } else {
                         DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 32;
                         MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,

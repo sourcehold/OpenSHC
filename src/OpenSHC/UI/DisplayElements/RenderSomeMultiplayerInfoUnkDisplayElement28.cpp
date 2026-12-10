@@ -3,12 +3,12 @@
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 
@@ -46,7 +46,7 @@ namespace UI {
                         // "Timed Out"
                         DAT_GameSynchronyState::instance.lagNotificationCode = 65;
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UNKNOWN_99);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_99);
                     } else if (currentTime
                             - DAT_GameSynchronyState::instance
                                 .connectionLagInfoArray[DAT_GameSynchronyState::instance.laggingPlayerIDUnk]
@@ -56,7 +56,7 @@ namespace UI {
                         // "Back in the Game!"
                         DAT_GameSynchronyState::instance.lagNotificationCode = 67;
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UNKNOWN_99);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_99);
                     }
                 }
             } else if (currentTime - DAT_GameSynchronyState::instance.DAT_SomeTime > 2000) {
@@ -67,7 +67,7 @@ namespace UI {
                 return;
             }
             DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
                 DAT_PencilRenderCore::ptr)(posX - 204, posY, 408, 96);
             DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             int const textY = posY + 20;
@@ -108,7 +108,7 @@ namespace UI {
                             posY - DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY + 52, 180,
                             28)) {
                         DAT_ButtonCurrentlyInteracting::instance = TRUE;
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                             AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                         // "Eject", highlighted
                         MACRO_CALL_MEMBER(
@@ -124,11 +124,11 @@ namespace UI {
                         // "Ejected"
                         DAT_GameSynchronyState::instance.lagNotificationCode = 66;
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UNKNOWN_99);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_99);
                         return;
                     }
                     DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     // "Eject"
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(

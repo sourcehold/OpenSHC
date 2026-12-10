@@ -3,8 +3,8 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -31,8 +31,8 @@ namespace UI {
             MACRO_CALL(OpenSHC::OS_Func::_sprintf)(
                 fileName, s_m_dpic_tgx_005ab0a0, (DAT_GameCore::instance.missionNumber1to20 - 1) / 5 + 1);
             MACRO_CALL(OpenSHC::UI::Helpers_Func::PrepareHistoryBook)();
-            DAT_00eb0b20::instance = MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
-                DAT_TextureRenderCoreObject::ptr)(fileName);
+            DAT_00eb0b20::instance = MACRO_CALL_MEMBER(
+                OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(fileName);
             // the mission's story group: "Mission N" and its title
             DAT_NumberOfStoredMenuStrings::instance = 0;
             MACRO_CALL(OpenSHC::UI::Helpers_Func::StoreStringInMenuStringArray)(

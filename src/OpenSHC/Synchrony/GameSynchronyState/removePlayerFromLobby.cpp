@@ -3,7 +3,7 @@
 #include "OpenSHC/AI/AIVState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Synchrony/Actions.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
@@ -13,7 +13,7 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    using Commands::GameCommandType;
+    using Synchrony::GameCommandType;
     using WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00490380
@@ -26,11 +26,11 @@ namespace Synchrony {
             DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = this->kickDueToLagStatusUnk;
             if ((!this->syncStatus) && (!this->saveRelated)) {
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)(Commands::GCT_SEND_RESYNC_TILEMAPDATA2
-                        | Commands::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS));
+                    (Synchrony::GameCommandType)(Synchrony::GCT_SEND_RESYNC_TILEMAPDATA2
+                        | Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS));
             } else {
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_LEAVE_GAME);
+                    Synchrony::GCT_LEAVE_GAME);
             }
             this->unknownIncrementBy40_01 += 40;
             this->unknownPlayerInfo_03[playerID] = 1;
