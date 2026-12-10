@@ -114,16 +114,21 @@ namespace UI {
                             = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                         return;
                     }
+                    // the lord's name. Its arguments are read into locals first, in this order: the original has
+                    // all five loaded before the first push, and written inline they are loaded one at a time
+                    // between the pushes.
+                    int const color = DAT_RenderingDefinedData::instance
+                                          .ColorTable1[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[playerID]];
+                    int const nameY = DAT_ButtonY::instance + 80;
+                    int const firstName = DAT_GameSynchronyState::instance.currentAIArray[playerID] * 9;
+                    int const nameX = DAT_ButtonX::instance + 32;
+                    int const variation = DAT_GameSynchronyState::instance.aiVariationArray[playerID];
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM,
-                            DAT_GameSynchronyState::instance.currentAIArray[playerID] * 9 + 231
-                                + DAT_GameSynchronyState::instance.aiVariationArray[playerID]),
-                        DAT_ButtonX::instance + 32, DAT_ButtonY::instance + 80, OpenSHC::Text::TTA_CENTER,
-                        DAT_RenderingDefinedData::instance
-                            .ColorTable1[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[playerID]],
-                        0, 18, FALSE, 0);
+                        MACRO_CALL_MEMBER(
+                            OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
+                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, firstName + 231 + variation),
+                        nameX, nameY, OpenSHC::Text::TTA_CENTER, color, 0, 18, FALSE, 0);
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
