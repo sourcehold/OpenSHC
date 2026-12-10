@@ -13,8 +13,6 @@ namespace UI {
 
         // Constructor
 
-
-
     } // namespace MenuView_Func
 } // namespace UI
 } // namespace OpenSHC

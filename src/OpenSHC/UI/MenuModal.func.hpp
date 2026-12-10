@@ -9,7 +9,6 @@ namespace UI {
 
         // Constructor
 
-
     } // namespace MenuModal_Func
 } // namespace UI
 } // namespace OpenSHC

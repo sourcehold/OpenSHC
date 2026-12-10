@@ -8,5 +8,7 @@ template OpenSHC::Rendering::ViewportRenderState
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059CA20
 // `dynamic initializer for 'StructResolver::Instance<OpenSHC::Rendering::ViewportRenderState,35318744>::instance''
 
+// clang-format off
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059D660
 // `dynamic atexit destructor for 'StructResolver::Instance<OpenSHC::Rendering::ViewportRenderState,35318744>::instance''
+// clang-format on

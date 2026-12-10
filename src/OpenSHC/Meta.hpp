@@ -11,127 +11,6 @@
 namespace OpenSHC {
 namespace Meta {
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     void __cdecl Destructor_0059d4d0();
 
     void __cdecl Destructor_0059d4e0();
@@ -181,7 +60,6 @@ namespace Meta {
     void __cdecl Destructor_AlphaAndButtonSurface();
 
     void __cdecl Destructor_0059d650();
-
 
     void __cdecl Destructor_0059d670();
 
