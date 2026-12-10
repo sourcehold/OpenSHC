@@ -7,11 +7,11 @@
 
 #include "OpenSHC/Globals/DAT_00df5558.hpp"
 #include "OpenSHC/Globals/DAT_00df5560.hpp"
-#include "OpenSHC/Globals/INT_00df5590.hpp"
 #include "OpenSHC/Globals/DAT_DisableTutorialRestrictions.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_TutorialCurrentStep.hpp"
+#include "OpenSHC/Globals/INT_00df5590.hpp"
 
 namespace OpenSHC {
 
