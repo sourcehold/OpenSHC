@@ -25,23 +25,23 @@ namespace Map {
                 sizeof(DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[waveIndex]), 0,
                 &DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[waveIndex]);
             DAT_TroopValueState::instance.attackInfo.aiTickPhase = 0;
-            DAT_TroopValueState::instance.attackInfo.counter = 0x10;
+            DAT_TroopValueState::instance.attackInfo.counter = 16;
             DAT_TroopValueState::instance.attackInfo.archerPointCountPrev = -1;
             DAT_TroopValueState::instance.attackInfo.delayedWaveAssignmentCount = 0;
             DAT_TroopValueState::instance.attackInfo.buildingDamageEventCount = 0;
             DAT_TroopValueState::instance.attackInfo.enemyUnitsInsideCastleCount = 0;
-            for (int _player = 0; _player < countof(DAT_TroopValueState::instance.attackInfo.playerInfo); ++_player) {
-                DAT_TroopValueState::instance.attackInfo.playerInfo[_player].field22_0x3ea4 = 0;
-                DAT_TroopValueState::instance.attackInfo.playerInfo[_player].field_0x3ea8 = 0;
+            for (int player = 0; player < countof(DAT_TroopValueState::instance.attackInfo.playerInfo); ++player) {
+                DAT_TroopValueState::instance.attackInfo.playerInfo[player].field22_0x3ea4 = 0;
+                DAT_TroopValueState::instance.attackInfo.playerInfo[player].field_0x3ea8 = 0;
             }
-            int _randomSignpost = MACRO_CALL_MEMBER(
+            int randomSignpost = MACRO_CALL_MEMBER(
                 Game::GameStateStructures_Func::pickRandomAccessibleSignpostEntry, DAT_GameState::ptr)();
-            int _activeSignposts
+            int activeSignposts
                 = MACRO_CALL_MEMBER(Game::GameStateStructures_Func::countActiveSignposts, DAT_GameState::ptr)();
-            if (signpostNumber <= _activeSignposts && signpostNumber != 0) {
+            if (signpostNumber <= activeSignposts && signpostNumber != 0) {
                 DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[waveIndex] = signpostNumber - 1;
             } else {
-                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[waveIndex] = _randomSignpost;
+                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[waveIndex] = randomSignpost;
             }
             DAT_TroopValueState::instance.attackInfo.field_0x469d4
                 = DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[waveIndex];
