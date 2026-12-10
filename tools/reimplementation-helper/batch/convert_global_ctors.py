@@ -200,6 +200,11 @@ def declare_specialization(glob, full, gaddr):
         die('expected one "%s" in %s' % (instance.strip(), path))
     decl = ('\n// Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.\n'
             + SPECIALIZATION % dict(full=full, gaddr=gaddr))
+    # the GLOBAL marker's second line is the variable's name, which reccmp matches against the PDB
+    s, n = re.subn(r'(// GLOBAL: STRONGHOLDCRUSADER 0x[0-9A-F]{8}\n// StructResolver::)Instance<',
+                   r'\1ConstructedInstance<', s)
+    if n != 1:
+        die('expected one GLOBAL marker in %s' % path)
     write(path, s.replace(instance, instance + decl))
     common.format_file(path)
 

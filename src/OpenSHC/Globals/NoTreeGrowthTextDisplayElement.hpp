@@ -11,7 +11,7 @@
 #include "OpenSHC/UI/DisplayElement.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4B3C
-// StructResolver::Instance<OpenSHC::UI::DisplayElement,14633788>::instance
+// StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement,14633788>::instance
 
 namespace OpenSHC {
 

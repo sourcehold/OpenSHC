@@ -11,7 +11,7 @@
 #include "OpenSHC/UI/Drawing/TextureRenderCore.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x01FEA090
-// StructResolver::Instance<OpenSHC::UI::Drawing::TextureRenderCore,33464464>::instance
+// StructResolver::ConstructedInstance<OpenSHC::UI::Drawing::TextureRenderCore,33464464>::instance
 
 namespace OpenSHC {
 

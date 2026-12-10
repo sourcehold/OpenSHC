@@ -11,7 +11,7 @@
 #include "OpenSHC/UI/Menu.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B96698
-// StructResolver::Instance<OpenSHC::UI::Menu,12150424>::instance
+// StructResolver::ConstructedInstance<OpenSHC::UI::Menu,12150424>::instance
 
 namespace OpenSHC {
 
