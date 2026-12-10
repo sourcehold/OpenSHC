@@ -304,8 +304,7 @@ namespace UI {
                 DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = OpenSHC::Map::Units::STBT_1;
                 DAT_TribesState::instance.tribes[tribeID].initialMoveOrderGiven
                     = OpenSHC::Map::Units::Enums::TIMS_GIVEN;
-                if (DAT_TileMapState::instance.currentMapperCommand
-                    == OpenSHC::Map::M_MAPPER_PEOPLE_ENGINEERS_POTS) {
+                if (DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_PEOPLE_ENGINEERS_POTS) {
                     // the engineers with pots start with oil in them
                     for (int i = 0; i < DAT_TileMapState::instance.unitPlacementCount; ++i) {
                         DAT_UnitsState::instance

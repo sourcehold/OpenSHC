@@ -46967,7 +46967,7 @@ SHC_3BB0A8C1_0x005266F0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00526D50 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00526F00 | 90.3% | Register allocation differs
+SHC_3BB0A8C1_0x00526F00 | 98.4% | 98.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (90.3 without, where this and the unit index swap edi/ebp); left: the original stores noneCommanded = TRUE (1 in ebx) before the size test, ours after it in the loop preheader, and with the assignment written first the constant 1 loses ebx to the tribe offset
 
 SHC_3BB0A8C1_0x005270F0 | 0.0% | Pending
 
