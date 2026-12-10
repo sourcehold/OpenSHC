@@ -46,9 +46,38 @@ DTOR_DIRS = {'Meta': 'Meta', 'Init': 'Global/Init'}  # where the hand-written at
 
 INIT_BODY = re.compile(
     r'// FUNCTION: STRONGHOLDCRUSADER (?P<init>0x[0-9A-Fa-f]+)\s*void Init::\w+\(\)\s*\{\s*'
-    r'MACRO_CALL_MEMBER\((?:[\w:]+::)?(?P<cls>\w+)_Func::(?P<ctor>Constructor_\w+), (?P<glob>\w+)::ptr\)\((?P<args>.*?)\);\s*'
+    r'MACRO_CALL_MEMBER\(\s*(?:[\w:]+::)?(?P<cls>\w+)_Func::(?P<ctor>Construct(?:or)?_\w+),\s*(?P<glob>\w+)::ptr\)\((?P<args>.*?)\);\s*'
     r'(?:MACRO_CALL\(OS_Func::_atexit\)\((?:Global::)?(?P<dtorns>Meta|Init)_Func::(?P<dtor>\w+)::get\(\)\);\s*)?\}', re.S)
+# the original calls Init::Constructor_Empty (0x00467F50, "mov eax, ecx; ret"): every out-of-line empty constructor,
+# which the original linker folded into one
+INIT_EMPTY = re.compile(
+    r'// FUNCTION: STRONGHOLDCRUSADER (?P<init>0x[0-9A-Fa-f]+)\s*void Init::\w+\(\)\s*\{\s*'
+    r'\(\(void\s*\*\s*\(__fastcall\s*\*\)\((?P<cls>\w+)\s*\*\)\)MACRO_CALL\(Global::Init_Func::Constructor_Empty\)\)\(\s*'
+    r'(?P<glob>\w+)::ptr\);\s*'
+    r'(?:MACRO_CALL\(OS_Func::_atexit\)\((?:Global::)?(?P<dtorns>Meta|Init)_Func::(?P<dtor>\w+)::get\(\)\);\s*)?\}', re.S)
+# no constructor code at all (an inline empty constructor), only the destructor registration
+INIT_ATEXIT_ONLY = re.compile(
+    r'// FUNCTION: STRONGHOLDCRUSADER (?P<init>0x[0-9A-Fa-f]+)\s*void Init::\w+\(\)\s*\{\s*'
+    r'MACRO_CALL\(OS_Func::_atexit\)\((?:Global::)?(?P<dtorns>Meta|Init)_Func::(?P<dtor>\w+)::get\(\)\);\s*\}', re.S)
+CONSTRUCTOR_EMPTY = 0x00467F50
 INIT_NAME = re.compile(r'void Init::(\w+)\(\)')
+
+
+def match_init(s):
+    """(constructor kind, class, global, constructor member, arguments, destructor name, its namespace) or None."""
+    m = INIT_BODY.search(s)
+    if m:
+        return 'call', m.group('cls'), m.group('glob'), m.group('ctor'), m.group('args'), m.group('dtor'), m.group('dtorns')
+    m = INIT_EMPTY.search(s)
+    if m:
+        return 'empty', m.group('cls'), m.group('glob'), None, '', m.group('dtor'), m.group('dtorns')
+    m = INIT_ATEXIT_ONLY.search(s)
+    if m:
+        stub = os.path.join(SRC, DTOR_DIRS[m.group('dtorns')], m.group('dtor') + '.cpp')
+        g = re.search(r'\b(\w+)::ptr\)', read(stub)) if os.path.exists(stub) else None
+        if g and os.path.exists(os.path.join(SRC, 'Globals', g.group(1) + '.hpp')):
+            return 'none', global_info(g.group(1))[0], g.group(1), None, '', m.group('dtor'), m.group('dtorns')
+    return None
 
 
 def read(path):
@@ -82,14 +111,22 @@ def exe_reader():
 
 
 def destructor_kind(read_at, addr, glob_addr):
-    """'ret', 'folded' (mov ecx, global; jmp DoNothing) or 'body'."""
+    """'ret', 'folded' (mov ecx, global; jmp DoNothing), 'member 0x...' (mov ecx, global; jmp to the out-of-line
+    destructor) or 'body'."""
     b = read_at(addr, 10)
     if b[:1] == b'\xc3':
         return 'ret'
     if b[:1] == b'\xb9' and struct.unpack_from('<I', b, 1)[0] == glob_addr and b[5:6] == b'\xe9':
-        if addr + 10 + struct.unpack_from('<i', b, 6)[0] == DO_NOTHING:
-            return 'folded'
+        target = addr + 10 + struct.unpack_from('<i', b, 6)[0]
+        return 'folded' if target == DO_NOTHING else 'member 0x%08X' % target
     return 'body'
+
+
+def destructor_member(cls, func_hpp, addr):
+    """The member of CLASS whose resolver points at ADDR: the out-of-line destructor under another name."""
+    m = re.search(r'MACRO_FUNCTION_RESOLVER\((?:(?!MACRO_FUNCTION_RESOLVER).)*?Address::SHC_3BB0A8C1_0x%08X,\s*'
+                  r'&%s::(\w+)\)' % (addr, cls), read(func_hpp), re.S)
+    return m.group(1) if m else None
 
 
 # --- source lookups -----------------------------------------------------------------------------------------------
@@ -105,7 +142,7 @@ def global_info(glob):
     """(type, game address, fully qualified type) of a global from its Globals header."""
     path = os.path.join(SRC, 'Globals', glob + '.hpp')
     s = read(path)
-    m = re.search(r'MACRO_STRUCT_RESOLVER\((\w+), \w+, Address::SHC_3BB0A8C1_0x([0-9A-Fa-f]+)\) %s;' % glob, s)
+    m = re.search(r'MACRO_STRUCT_RESOLVER\((\w+), \w+, Address::SHC_3BB0A8C1_0x([0-9A-Fa-f]+)\)\s*%s;' % glob, s)
     if not m:
         die('%s does not declare %s with MACRO_STRUCT_RESOLVER' % (path, glob))
     u = re.search(r'using (OpenSHC::[\w:]*::%s);' % m.group(1), s)
@@ -177,20 +214,25 @@ def main():
         if not f.endswith('.cpp'):
             continue
         s = read(path)
-        m = INIT_BODY.search(s)
-        if not m or m.group('cls') != cls:
+        m = match_init(s)
+        if not m or m[1] != cls:
             continue
-        typ, gaddr, full = global_info(m.group('glob'))
+        kind, _, glob, ctor, args, dtor, dtorns = m
+        typ, gaddr, full = global_info(glob)
         if typ != cls:
-            die('%s constructs %s, whose declared type is %s' % (f, m.group('glob'), typ))
+            die('%s constructs %s, whose declared type is %s' % (f, glob, typ))
         if full is None:
-            die('Globals/%s.hpp has no "using OpenSHC::...::%s;" to take the full class name from' % (m.group('glob'), cls))
-        inits.append(dict(path=path, file=f, src=s, name=INIT_NAME.search(s).group(1), init=int(m.group('init'), 16),
-                          ctor=m.group('ctor'), glob=m.group('glob'), gaddr=gaddr, full=full, args=m.group('args'),
-                          dtor=m.group('dtor'), dtorns=m.group('dtorns')))
+            die('Globals/%s.hpp has no "using OpenSHC::...::%s;" to take the full class name from' % (glob, cls))
+        init = int(re.search(r'// FUNCTION: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)\s*void Init::', s).group(1), 16)
+        inits.append(dict(path=path, file=f, src=s, name=INIT_NAME.search(s).group(1), init=init, kind=kind,
+                          ctor=ctor, glob=glob, gaddr=gaddr, full=full, args=args, dtor=dtor, dtorns=dtorns))
     if not inits:
         die('no Global/Init/*.cpp constructs a %s global' % cls)
     full = inits[0]['full']
+    ctor_kind = set(i['kind'] for i in inits)
+    if len(ctor_kind) > 1:
+        die('the %s globals disagree about their constructor (%s); convert this class by hand' % (cls, ctor_kind))
+    ctor_kind = ctor_kind.pop()
 
     # 2. the destructor, from the original
     kinds = set()
@@ -213,7 +255,29 @@ def main():
     if len(hpp) != 1:
         die('expected one %s.hpp, found %s' % (cls, hpp))
     hpp = hpp[0]
-    print('%s (%s): %d globals, destructor: %s' % (cls, full, len(inits), dtor))
+    func_hpp = hpp[:-4] + '.func.hpp'
+    dtor_member = None
+    if dtor.startswith('member') and destructor_defined(cls, os.path.dirname(hpp)):
+        # written by hand already, e.g. one the original linker folded into another class's identical destructor
+        dtor = 'defined'
+        dtor_desc = 'already defined as %s::~%s()' % (cls, cls)
+    elif dtor.startswith('member'):
+        dtor_member = destructor_member(cls, func_hpp, int(dtor.split()[1], 16))
+        if dtor_member is None:
+            die('the %s destructor stub jumps to %s, which is not a member of %s' % (cls, dtor.split()[1], cls))
+        if not find_one(r'^%s\.cpp$' % dtor_member, os.path.dirname(hpp)):
+            die('%s::%s, the destructor, is not reimplemented yet' % (cls, dtor_member))
+        callers = subprocess.run(['git', 'grep', '-l', '-E', r'_Func::%s\b' % dtor_member, '--', 'src/OpenSHC/*.cpp',
+                                  ':!src/OpenSHC/Meta/*', ':!src/OpenSHC/Global/Init/*'],
+                                 cwd=ROOT, capture_output=True, text=True).stdout.split()
+        if callers:
+            die('%s::%s is also called outside the atexit stub (%s); convert this class by hand'
+                % (cls, dtor_member, ' '.join(callers)))
+        dtor = 'member'
+        dtor_desc = 'member: %s::%s becomes ~%s()' % (cls, dtor_member, cls)
+    else:
+        dtor_desc = dtor
+    print('%s (%s): %d globals, destructor: %s' % (cls, full, len(inits), dtor_desc))
     embedders = embedding_headers(cls)
     for e in embedders:
         print('  kept the empty default constructor: %s holds a %s member' % (os.path.relpath(e, ROOT), cls))
@@ -224,23 +288,34 @@ def main():
 
     # 3. the class header and the constructor resolvers
     h = read(hpp)
-    if not embedders:
+    if ctor_kind == 'empty':
+        h, k = re.subn(r'(?<!~)\b%s\(\) \{\};?' % cls, '%s();' % cls, h)  # out of line, see step 4
+        if k != 1:
+            die('expected one "%s() {}" in %s' % (cls, hpp))
+    elif ctor_kind == 'call' and not embedders:
         h = re.sub(r'\n[ \t]*%s\(\) \{\};?' % cls, '', h)
-    dtor_decl = {'none': '', 'ret': '        ~%s() {}\n' % cls, 'folded': '        ~%s();\n' % cls}[dtor]
+    # with ctor_kind 'none' the inline empty constructor stays: the original has no constructor code
+    dtor_decl = {'none': '', 'ret': '        ~%s() {}\n' % cls, 'folded': '        ~%s();\n' % cls, 'member': '',
+                 'defined': ''}[dtor]
+    if dtor_member:
+        # the member's own declaration becomes the destructor's
+        h, k = re.subn(r'\bvoid %s\(\);' % dtor_member, '~%s();' % cls, h)
+        if k != 1:
+            die('expected one "void %s();" in %s' % (dtor_member, hpp))
     h, k = re.subn(r'[ \t]*~%s\(\) \{\};?\n' % cls, dtor_decl, h)
     if k == 0 and dtor_decl and ('~%s(' % cls) not in h:
         h = re.sub(r'(\n[ \t]*public:\n)(?=(?:(?!\n[ \t]*(?:public|private|protected):).)*%s\()' % cls,
                    r'\1' + dtor_decl, h, count=1, flags=re.S)
-    ctor_names = re.findall(r'%s\* (Constructor_\w+)\(' % cls, h)
+    ctor_names = re.findall(r'%s\* (Construct(?:or)?_\w+)\(' % cls, h)
     h = re.sub(r'[ \t]*// Constructor\n', '', h)
     for n in ctor_names:
         h = h.replace('%s* %s(' % (cls, n), '%s(' % cls)
     h = re.sub(r'\n([ \t]*)(%s\((?:\w+::)*\w+ \w+\);)' % cls, r'\n\1explicit \2', h)
     write(hpp, h)
-    func_hpp = hpp[:-4] + '.func.hpp'
-    if ctor_names and os.path.exists(func_hpp):
+    replaced = ctor_names + ([dtor_member] if dtor_member else [])
+    if replaced and os.path.exists(func_hpp):
         s = read(func_hpp)
-        for n in ctor_names:
+        for n in replaced:
             s, k = re.subn(r'\n[ \t]*MACRO_FUNCTION_RESOLVER\((?:(?!MACRO_FUNCTION_RESOLVER).)*?&%s::%s\)\s*%s;\n' % (cls, n, n),
                            '\n', s, flags=re.S)
             if k != 1:
@@ -255,13 +330,42 @@ def main():
             s = read(path)
             s = s.replace('%s* %s::%s(' % (cls, cls, n), '%s::%s(' % (cls, cls))
             s = re.sub(r'\n[ \t]*return this;\n([ \t]*\}\s*\n)', r'\n\1', s, count=1)
-            if dtor == 'folded' and not destructor_defined(cls, os.path.dirname(hpp)):
-                # before the first closing brace in column 0, which closes the namespaces
-                end = s.index('\n}', s.index('%s::%s(' % (cls, cls)))
-                s = s[:end] + ('\n\n    // The original folds this empty body with every other empty function into '
-                               'Global::DoNothing (0x00469F10).\n'
-                               '    // FUNCTION: STRONGHOLDCRUSADER 0x00469F10 FOLDED\n'
-                               '    %s::~%s() {}\n' % (cls, cls)) + s[end:]
+            write(path, s)
+            touched.append(path)
+    defs = []
+    if ctor_kind == 'empty':
+        defs.append('// The original folds this empty constructor with every other one into Init::Constructor_Empty '
+                    '(0x00467F50).\n// FUNCTION: STRONGHOLDCRUSADER 0x00467F50 FOLDED\n%s::%s() {}\n' % (cls, cls))
+    if dtor == 'folded' and not destructor_defined(cls, os.path.dirname(hpp)):
+        defs.append('// The original folds this empty body with every other empty function into Global::DoNothing '
+                    '(0x00469F10).\n// FUNCTION: STRONGHOLDCRUSADER 0x00469F10 FOLDED\n%s::~%s() {}\n' % (cls, cls))
+    if defs:
+        # next to the constructor, or in a new CLASS/CLASS.cpp
+        files = [p for n in ctor_names for p in find_one(r'^%s\.cpp$' % n, os.path.dirname(hpp))]
+        path = files[0] if files else os.path.join(hpp[:-4], cls + '.cpp')
+        if os.path.exists(path):
+            s = read(path)
+        else:
+            header = os.path.basename(func_hpp if os.path.exists(func_hpp) else hpp)
+            namespaces = full.split('::')[:-1]
+            s = '#include "../%s"\n\n%s\n%s\n' % (header, '\n'.join('namespace %s {' % n for n in namespaces),
+                                                  '\n'.join('}' for _ in namespaces))
+        # inside the innermost namespace: before as many closing braces, counted from the end, as namespaces opened
+        lines = s.rstrip('\n').split('\n')
+        end = len(lines)
+        for _ in range(sum(1 for l in lines if re.match(r'^\s*namespace \w+ \{', l))):
+            end -= 1
+            while not re.match(r'^\s*\}( //.*)?$', lines[end]):
+                end -= 1
+        s = '\n'.join(lines[:end] + ['', '\n'.join(defs), ''] + lines[end:]) + '\n'
+        write(path, s)
+        touched.append(path)
+    if dtor_member:
+        for path in find_one(r'^%s\.cpp$' % dtor_member, os.path.dirname(hpp)):
+            s = read(path)
+            s, k = re.subn(r'\bvoid %s::%s\(\)' % (cls, dtor_member), '%s::~%s()' % (cls, cls), s)
+            if k != 1:
+                die('expected one definition of %s::%s in %s' % (cls, dtor_member, path))
             write(path, s)
             touched.append(path)
 
@@ -271,14 +375,22 @@ def main():
     removed_meta = []
     for i in inits:
         includes = ''.join(drop_includes.sub('', l) for l in re.findall(r'#include "[^"]+"\n', i['src']))
+        global_include = '#include "OpenSHC/Globals/%s.hpp"\n' % i['glob']
+        if global_include not in includes:
+            includes += global_include
         args = qualify(i['args'])
         has_dtor = i['dtor'] is not None
         what = 'Its dynamic initializer (0x%08X)' % i['init']
         what += ' and the destructor it registers with atexit (0x%08X) are' % i['dtor_addr'] if has_dtor else ' is'
         out = includes + '\n'
         out += '// Defines the %s instance. %s generated by the compiler from this definition.\n' % (i['glob'], what)
-        out += 'template <>\n%s StructResolver::Instance<%s, Address::SHC_3BB0A8C1_0x%08X>::instance(%s);\n' % (
-            full, full, i['gaddr'], args)
+        if args.strip():
+            out += 'template <>\n%s StructResolver::Instance<%s, Address::SHC_3BB0A8C1_0x%08X>::instance(%s);\n' % (
+                full, full, i['gaddr'], args)
+        else:
+            # "instance()" would declare a function; instantiating the generic definition default-constructs it
+            out += 'template %s StructResolver::Instance<%s, Address::SHC_3BB0A8C1_0x%08X>::instance;\n' % (
+                full, full, i['gaddr'])
         inst = "StructResolver::Instance<%s,%d>::instance" % (full, i['gaddr'])
         out += synthetic(i['init'], "dynamic initializer for '%s'" % inst)
         if has_dtor:
