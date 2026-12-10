@@ -54,7 +54,7 @@ namespace Audio {
             // Constructor
             SFXState* Constructor_SFXState();
 
-            void freeMemoryAt();
+            void Destructor_SFXState();
 
             void loadWavSounds(char* param_1);
 
