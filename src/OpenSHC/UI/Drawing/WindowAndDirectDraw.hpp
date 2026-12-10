@@ -107,7 +107,7 @@ namespace UI {
 
             BOOLEnum restoreDXSurfaces();
 
-            void cleanDirectDraw();
+            void Destructor_WindowAndDirectDraw();
 
             void setWindowStyleRectAndPosition();
 
