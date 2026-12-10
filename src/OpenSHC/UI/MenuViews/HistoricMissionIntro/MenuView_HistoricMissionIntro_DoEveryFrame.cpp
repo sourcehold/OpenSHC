@@ -5,8 +5,8 @@
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Audio/SFX/AmbientSFXType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -46,6 +46,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playAmbientSoundStreamUnk, DAT_SFXState::ptr)(
                     Audio::SFX::ASFXT_WIND_0);
             }
+            // DAT_00ed2780 is the intro phase: 1 the opening fade, 0 the scrolling text, 2 the closing fade
             if (DAT_MouseState::instance.leftClickStart) {
                 if (!DAT_00eb9b28::instance) {
                     DAT_00eb9b28::instance = 1;
@@ -60,18 +61,18 @@ namespace UI {
             if (!MACRO_CALL(UI::Helpers_Func::TicksSinceCounterStart)()) {
                 return;
             }
-            MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(0, 0, 0);
-            MACRO_CALL(UI::Rendering_Func::RenderHistoryBookEdgeUnk)();
+            MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
+            MACRO_CALL(UI::Drawing_Func::RenderHistoryBookEdgeUnk)();
             int blendStrength = 0;
             if (DAT_00ed2780::instance == 1) {
                 blendStrength = 31 - (long)FLOAT_00ec0834::instance;
             } else if (DAT_00ed2780::instance == 2) {
                 blendStrength = (long)FLOAT_00ec0834::instance;
             } else if (!DAT_00ed2780::instance) {
-                MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 36, 86);
+                MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 36, 86);
             }
             if (DAT_00ed2780::instance) {
-                MACRO_CALL(UI::Rendering_Func::RenderMenuGfxHelper)(DAT_00eb0b20::instance, 36, 86, blendStrength);
+                MACRO_CALL(UI::Drawing_Func::RenderMenuGfxHelper)(DAT_00eb0b20::instance, 36, 86, blendStrength);
             }
             if (DAT_00ed2780::instance == 2) {
                 int const textY = DAT_00eb9b34::instance;
@@ -84,7 +85,7 @@ namespace UI {
             } else if (!DAT_00ed2780::instance) {
                 MACRO_CALL(UI::Credits_Func::RenderScrollingCreditsTextFrame)(30.0f);
             }
-            MACRO_CALL(UI::Rendering_Func::DrawLoadedMenuStringHelperWithBlending)(
+            MACRO_CALL(UI::Drawing_Func::DrawLoadedMenuStringHelperWithBlending)(
                 0, 350, 170, 400, 0, 17, FALSE, blendStrength);
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
                 DAT_ArrayOfStoredMenuStrings::instance[1], DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 350,

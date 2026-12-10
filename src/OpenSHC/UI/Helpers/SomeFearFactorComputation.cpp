@@ -9,7 +9,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0043E5A0
     int Helpers::SomeFearFactorComputation()
     {
-        // Picks a message number from the player's fear factor level (-5 .. 5).
+        // Picks the TEXT_PLAYER_DESC entry for the player's fear factor level (-5 .. 5).
         int const fearFactor
             = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                   .fearFactorLevel;
@@ -28,6 +28,8 @@ namespace UI {
         if (fearFactor >= 3) {
             return 18;
         }
+        // 0 .. 2. The test is always true here, but it is what keeps MSVC from folding the
+        // 17/18 pair above into a setge (the original loads 18 before the jge).
         if (fearFactor >= 0) {
             return 17;
         }
