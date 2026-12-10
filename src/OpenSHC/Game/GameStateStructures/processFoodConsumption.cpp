@@ -27,8 +27,21 @@
 namespace OpenSHC {
 namespace Game {
 
-#define PLAYER_FIELD(type, field)                                                                                      \
-    (*(type*)((char*)foodClockSpeed + offsetof(PlayerData, field) - offsetof(PlayerData, foodClockSpeed)))
+    /**
+     * The original walks a pointer to foodClockSpeed and reaches every other PlayerData field by its distance from it.
+     * This form matches 100% (proven with this file on /GL next to updateFoodTypesInStockForAllPlayers):
+     *
+     *   #define this->playerDataArray[playerID].field
+     *       (*(type*)((char*)foodClockSpeed + offsetof(PlayerData, field) - offsetof(PlayerData, foodClockSpeed)))
+     *
+     *   int playerID = 1;
+     *   int* foodClockSpeed = &this->playerDataArray[1].foodClockSpeed;
+     *   for (; playerID < 9; ++playerID, foodClockSpeed += sizeof(PlayerData) / sizeof(int)) {
+     *       if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id <= 0 ...
+     *
+     * The original developers are unlikely to have written that, so the function indexes playerDataArray[playerID]
+     * instead. MSVC then bases the loop on another field, which shifts every displacement and costs the match.
+     */
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00458AD0
     void GameStateStructures::processFoodConsumption()
@@ -44,54 +57,55 @@ namespace Game {
             return;
         }
         MACRO_CALL_MEMBER(GameStateStructures_Func::updateFoodTypesInStockForAllPlayers, this)();
-        int playerID = 1;
-        int* foodClockSpeed = &this->playerDataArray[1].foodClockSpeed;
-        for (; playerID < countof(this->playerDataArray);
-            ++playerID, foodClockSpeed += sizeof(PlayerData) / sizeof(int)) {
-            if (PLAYER_FIELD(int, buildingEntryInfos[Player::Enums::BEIE_KEEP].id) <= 0
-                || PLAYER_FIELD(int, buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id) <= 0) {
+        for (int playerID = 1; playerID < countof(this->playerDataArray); ++playerID) {
+            if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id <= 0
+                || this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id <= 0) {
                 continue;
             }
-            PLAYER_FIELD(int, foodStorageLevel) = -1;
-            if (PLAYER_FIELD(int, foodTypesInStock) <= 0) {
-                PLAYER_FIELD(int, foodTypesCurrentlyEaten) = 0;
+            this->playerDataArray[playerID].foodStorageLevel = -1;
+            if (this->playerDataArray[playerID].foodTypesInStock <= 0) {
+                this->playerDataArray[playerID].foodTypesCurrentlyEaten = 0;
                 continue;
             }
-            int const clockSpeed = PLAYER_FIELD(int, currentPopulation) * 3;
-            PLAYER_FIELD(int, foodClockSpeed) = clockSpeed;
+            int const clockSpeed = this->playerDataArray[playerID].currentPopulation * 3;
+            this->playerDataArray[playerID].foodClockSpeed = clockSpeed;
             if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY
                 && MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::isAIPlayer, DAT_GameSynchronyState::ptr)(
                     playerID)) {
                 // AI players eat at 60% speed
-                PLAYER_FIELD(int, foodClockSpeed) = (clockSpeed * 60) / 100;
+                this->playerDataArray[playerID].foodClockSpeed = (clockSpeed * 60) / 100;
             }
-            switch (PLAYER_FIELD(int, rationsSetting)) {
+            switch (this->playerDataArray[playerID].rationsSetting) {
             case Player::Enums::RSE_NO_RATIONS:
-                PLAYER_FIELD(int, foodClockSpeed) = 0;
-                PLAYER_FIELD(int, foodTypesCurrentlyEaten) = 0;
+                this->playerDataArray[playerID].foodClockSpeed = 0;
+                this->playerDataArray[playerID].foodTypesCurrentlyEaten = 0;
                 break;
             case Player::Enums::RSE_SMALL_RATIONS:
-                PLAYER_FIELD(int, foodClockSpeed) = PLAYER_FIELD(int, foodClockSpeed) / 2;
+                this->playerDataArray[playerID].foodClockSpeed = this->playerDataArray[playerID].foodClockSpeed / 2;
                 break;
             case Player::Enums::RSE_EXTRA_RATIONS:
-                PLAYER_FIELD(int, foodClockSpeed) = (PLAYER_FIELD(int, foodClockSpeed) * 3) / 2;
+                this->playerDataArray[playerID].foodClockSpeed
+                    = (this->playerDataArray[playerID].foodClockSpeed * 3) / 2;
                 break;
             case Player::Enums::RSE_DOUBLE_RATIONS:
-                PLAYER_FIELD(int, foodClockSpeed) = PLAYER_FIELD(int, foodClockSpeed) * 2;
+                this->playerDataArray[playerID].foodClockSpeed = this->playerDataArray[playerID].foodClockSpeed * 2;
             }
-            if (PLAYER_FIELD(int, foodClockSpeed) != 0) {
-                PLAYER_FIELD(int, foodStorageLevel)
-                    = ((15000 / PLAYER_FIELD(int, foodClockSpeed)) * PLAYER_FIELD(int, totalFood)) / 800;
+            if (this->playerDataArray[playerID].foodClockSpeed != 0) {
+                this->playerDataArray[playerID].foodStorageLevel
+                    = ((15000 / this->playerDataArray[playerID].foodClockSpeed)
+                          * this->playerDataArray[playerID].totalFood)
+                    / 800;
             }
             if (DAT_GameState::instance.mapAndTime.monthChanged != 0) {
                 // the stored levels are shorts, and the original compares the truncated value below: an int local
                 // measured 0.935 against 0.979 in quick_diff
-                short const leftover = PLAYER_FIELD(int, foodStorageLevel);
-                PLAYER_FIELD(short, foodStorageLevelLastLastMonth) = PLAYER_FIELD(short, foodStorageLevelLastMonth);
-                PLAYER_FIELD(short, foodStorageLevelLastMonth) = leftover;
+                short const leftover = this->playerDataArray[playerID].foodStorageLevel;
+                this->playerDataArray[playerID].foodStorageLevelLastLastMonth
+                    = this->playerDataArray[playerID].foodStorageLevelLastMonth;
+                this->playerDataArray[playerID].foodStorageLevelLastMonth = leftover;
                 if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
                     && DAT_GameState::instance.mapAndTime.singlePlayerHasKeepAndGranary) {
-                    if (PLAYER_FIELD(int, totalFood) == 0) {
+                    if (this->playerDataArray[playerID].totalFood == 0) {
                         if (DAT_CounterFoodWarningInterval::instance == 0
                             && !MACRO_CALL_MEMBER(
                                 Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()) {
@@ -103,8 +117,8 @@ namespace Game {
                         if (DAT_CounterFoodWarningInterval::instance > 2) {
                             DAT_CounterFoodWarningInterval::instance = 0;
                         }
-                    } else if (leftover < 2 && leftover != PLAYER_FIELD(short, foodStorageLevelLastLastMonth)
-                        && PLAYER_FIELD(int, rationsSetting) != Player::Enums::RSE_NO_RATIONS) {
+                    } else if (leftover < 2 && leftover != this->playerDataArray[playerID].foodStorageLevelLastLastMonth
+                        && this->playerDataArray[playerID].rationsSetting != Player::Enums::RSE_NO_RATIONS) {
                         if (leftover == 1) {
                             if (!MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying,
                                     DAT_SoundSystemState::ptr)()) {
@@ -122,35 +136,36 @@ namespace Game {
                 }
             }
             // one food item is eaten each time the food clock passes 15000
-            PLAYER_FIELD(int, foodClock) += PLAYER_FIELD(int, foodClockSpeed);
-            if (PLAYER_FIELD(int, foodClock) > 15000) {
-                PLAYER_FIELD(int, foodClock) = 0;
-                PLAYER_FIELD(int, foodTypesCurrentlyEaten) = PLAYER_FIELD(int, foodTypesInStock);
+            this->playerDataArray[playerID].foodClock += this->playerDataArray[playerID].foodClockSpeed;
+            if (this->playerDataArray[playerID].foodClock > 15000) {
+                this->playerDataArray[playerID].foodClock = 0;
+                this->playerDataArray[playerID].foodTypesCurrentlyEaten
+                    = this->playerDataArray[playerID].foodTypesInStock;
                 for (;;) {
-                    ++PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext);
-                    if (PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) > Resources::FTE_APPLE) {
-                        PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) = Resources::FTE_BREAD;
+                    ++this->playerDataArray[playerID].foodTypeToBeEatenNext;
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext > Resources::FTE_APPLE) {
+                        this->playerDataArray[playerID].foodTypeToBeEatenNext = Resources::FTE_BREAD;
                     }
-                    if (PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) == Resources::FTE_BREAD
-                        && PLAYER_FIELD(int, breadCount) > 0) {
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_BREAD
+                        && this->playerDataArray[playerID].breadCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_BREAD, 1, 0);
                         break;
                     }
-                    if (PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) == Resources::FTE_CHEESE
-                        && PLAYER_FIELD(int, cheeseCount) > 0) {
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_CHEESE
+                        && this->playerDataArray[playerID].cheeseCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_CHEESE, 1, 0);
                         break;
                     }
-                    if (PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) == Resources::FTE_MEAT
-                        && PLAYER_FIELD(int, meatCount) > 0) {
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_MEAT
+                        && this->playerDataArray[playerID].meatCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_MEAT, 1, 0);
                         break;
                     }
-                    if (PLAYER_FIELD(Resources::FoodTypeEnumInt, foodTypeToBeEatenNext) == Resources::FTE_APPLE
-                        && PLAYER_FIELD(int, appleCount) > 0) {
+                    if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_APPLE
+                        && this->playerDataArray[playerID].appleCount > 0) {
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
                             DAT_BuildingsState::ptr)(playerID, Resources::RT_APPLE, 1, 0);
                         break;
@@ -159,8 +174,6 @@ namespace Game {
             }
         }
     }
-
-#undef PLAYER_FIELD
 
 } // namespace Game
 } // namespace OpenSHC
