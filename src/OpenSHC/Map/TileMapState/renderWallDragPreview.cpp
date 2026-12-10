@@ -1,9 +1,9 @@
 #include "../TileMapState.func.hpp"
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -31,7 +31,7 @@ namespace Map {
 
         this->DAT_WallTileCountCurrentDrag = 0;
         int overshoot = 2;
-        if (command == OpenSHC::Commands::M_MAPPER_STAIR) {
+        if (command == OpenSHC::Map::M_MAPPER_STAIR) {
             budget = this->maxWallHeightInPath;
             if (this->field_0x554920 == 0) {
                 this->ConstructionGFXLayer[DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile + x1]
@@ -50,11 +50,11 @@ namespace Map {
         int rightX = x2 - x1;
         int* translation = &DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile;
         do {
-            if (command == OpenSHC::Commands::M_MAPPER_STAIR && budget < 24) {
+            if (command == OpenSHC::Map::M_MAPPER_STAIR && budget < 24) {
                 break;
             }
             int const tile = *translation + x;
-            if (command == OpenSHC::Commands::M_MAPPER_STAIR && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0) {
+            if (command == OpenSHC::Map::M_MAPPER_STAIR && (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0) {
                 break;
             }
             if (this->DAT_WallTileCountCurrentDrag >= this->constructionTileCount) {
@@ -63,7 +63,7 @@ namespace Map {
             this->DAT_WallTileCountCurrentDrag += 1;
 
             BOOLEnum onCrenel = FALSE;
-            if (command == OpenSHC::Commands::M_MAPPER_WALL && (this->LogicLayer[tile] & L_CRENEL) != 0) {
+            if (command == OpenSHC::Map::M_MAPPER_WALL && (this->LogicLayer[tile] & L_CRENEL) != 0) {
                 onCrenel = TRUE;
             }
             if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0 && this->DamageLayer[tile] == 0 && !onCrenel) {
@@ -73,28 +73,28 @@ namespace Map {
                     this->DAT_WallTileCountCurrentDrag -= 1;
                 }
                 if (this->illegalBuild != FALSE) {
-                    if (command == OpenSHC::Commands::M_MAPPER_WALL) {
+                    if (command == OpenSHC::Map::M_MAPPER_WALL) {
                         this->ConstructionGFXLayer[tile]
                             = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
-                    } else if (command == OpenSHC::Commands::M_MAPPER_WOODWALL) {
+                    } else if (command == OpenSHC::Map::M_MAPPER_WOODWALL) {
                         this->ConstructionGFXLayer[tile]
                             = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
-                    } else if (command == OpenSHC::Commands::M_MAPPER_CRENAL) {
+                    } else if (command == OpenSHC::Map::M_MAPPER_CRENAL) {
                         this->ConstructionGFXLayer[tile]
                             = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 20;
-                    } else if (command == OpenSHC::Commands::M_MAPPER_STAIR) {
+                    } else if (command == OpenSHC::Map::M_MAPPER_STAIR) {
                         this->ConstructionGFXLayer[tile]
                             = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
                     }
-                } else if (command == OpenSHC::Commands::M_MAPPER_WALL) {
+                } else if (command == OpenSHC::Map::M_MAPPER_WALL) {
                     this->ConstructionGFXLayer[tile] = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1];
-                } else if (command == OpenSHC::Commands::M_MAPPER_WOODWALL) {
+                } else if (command == OpenSHC::Map::M_MAPPER_WOODWALL) {
                     this->ConstructionGFXLayer[tile]
                         = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 1;
-                } else if (command == OpenSHC::Commands::M_MAPPER_CRENAL) {
+                } else if (command == OpenSHC::Map::M_MAPPER_CRENAL) {
                     this->ConstructionGFXLayer[tile]
                         = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 4;
-                } else if (command == OpenSHC::Commands::M_MAPPER_STAIR) {
+                } else if (command == OpenSHC::Map::M_MAPPER_STAIR) {
                     int steps = (budget - this->HeightLayer[tile]) / 8 - 1;
                     if (steps <= 0) {
                         this->DAT_WallTileCountCurrentDrag -= 1;
@@ -107,7 +107,7 @@ namespace Map {
 
             int const stepX = x >= targetX ? leftX : rightX;
             int const stepY = y >= targetY ? upY : downY;
-            if (command == OpenSHC::Commands::M_MAPPER_STAIR) {
+            if (command == OpenSHC::Map::M_MAPPER_STAIR) {
                 if (stepX > stepY) {
                     if (x >= targetX) {
                         leftX -= 1;
@@ -175,7 +175,7 @@ namespace Map {
         if (this->wallDragButtonUp != 0) {
             return;
         }
-        if (command == OpenSHC::Commands::M_MAPPER_WOODWALL) {
+        if (command == OpenSHC::Map::M_MAPPER_WOODWALL) {
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processWallBuildingLoss,
                 DAT_BuildingsState::ptr)(playerID, 0, this->DAT_WallTileCountCurrentDrag, 1);
             return;

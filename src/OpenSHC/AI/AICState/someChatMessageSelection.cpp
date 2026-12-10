@@ -4,8 +4,8 @@
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/AI/AIType.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -82,7 +82,7 @@ namespace AI {
                                   .tribeCount;
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = playerID;
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_TAUNT_OR_CHAT);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_TAUNT_OR_CHAT);
                         break;
                     }
                 }

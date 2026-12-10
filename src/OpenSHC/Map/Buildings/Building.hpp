@@ -202,7 +202,7 @@ namespace Map {
             short hasAccessToKeep; // 0x000002BC length: 2
             short fireDuration; // 0x000002BE length: 2
             short gateKeepClosedTimer; // 0x000002C0 length: 2
-            undefined1 padding_0x2c2[2]; // 0x000002C2 length: 2
+            short flagEntityID; // 0x000002C2 length: 2
             short cooldownTimer; // 0x000002C4 length: 2
             short field_0x2c6; // 0x000002C6 length: 2
             short field_0x2c8; // 0x000002C8 length: 2

@@ -1,5 +1,5 @@
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuViews/UnusedDemoBuyItScreen.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
@@ -13,7 +13,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004266A0
             void MenuView_UnusedDemoBuyItScreen_DoEveryFrame()
             {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
                     DAT_TextureRenderCoreObject::ptr)(0,
                     (DAT_WindowAndDirectDraw::instance.resolutionX
                         - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)

@@ -1,8 +1,8 @@
 #include "../Unused.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -42,7 +42,7 @@ namespace UI {
                     frame = 0;
                 }
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance.ButtonGmDataArray[buttonIndex].gmId_0x0,
                     DAT_UIButtonDefinedData::instance.ButtonGmDataArray[buttonIndex].pictureInGm_0x4 + frame,
                     DAT_ButtonX::instance, DAT_ButtonY::instance);

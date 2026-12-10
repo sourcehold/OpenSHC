@@ -1,8 +1,8 @@
 #include "../SelectCrusade.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -21,7 +21,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042BBF0
         void SelectCrusade::MenuView_SelectCrusade_DoEveryFrame()
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
                 DAT_TextureRenderCoreObject::ptr)(0,
                 (DAT_WindowAndDirectDraw::instance.resolutionX
                     - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
@@ -30,11 +30,11 @@ namespace UI {
                     - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
                     / 2);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
                 DAT_PencilRenderCore::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 88,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, 624, 400);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderBanner,
-                DAT_PencilRenderCore::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 88,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderBanner, DAT_PencilRenderCore::ptr)(
+                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 88,
                 DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100, 624, 400);
             int const titleY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 130;
             int const titleX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 400;

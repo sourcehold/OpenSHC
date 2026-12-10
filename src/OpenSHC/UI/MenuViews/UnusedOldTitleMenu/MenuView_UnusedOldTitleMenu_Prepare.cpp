@@ -1,6 +1,6 @@
 #include "../UnusedOldTitleMenu.func.hpp"
 
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -25,7 +25,7 @@ namespace UI {
             DAT_MenuHandlerState::instance.x = borderWidth;
             DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
             // "gm_fly.tgx"
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                 s_gm_fly_tgx_005a2110);
         }
 
