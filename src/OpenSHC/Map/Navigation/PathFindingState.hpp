@@ -277,7 +277,7 @@ namespace Map {
             int calculateCanPlayerUnitsNavigateToAreaFromArea(
                 int playerID, dword fromArea, dword toArea, int permitClimb);
 
-            dword findConnectingAreaBetweenTwoAreas(int playerID, dword fromArea, dword toArea);
+            int findConnectingAreaBetweenTwoAreas(int playerID, dword fromArea, dword toArea);
 
             BOOLEnum calculateCanReachUsingCachedAreaLogic(int tile1, int tile2);
 

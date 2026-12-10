@@ -7,7 +7,7 @@
 
 #include "OpenSHC/Globals/DAT_00df5558.hpp"
 #include "OpenSHC/Globals/DAT_00df5560.hpp"
-#include "OpenSHC/Globals/DAT_00df5590.hpp"
+#include "OpenSHC/Globals/INT_00df5590.hpp"
 #include "OpenSHC/Globals/DAT_DisableTutorialRestrictions.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -67,11 +67,11 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 17) {
-            if (actionParam == BT_WOODCUTTERSHUT && DAT_00df5590::instance < 4) {
+            if (actionParam == BT_WOODCUTTERSHUT && INT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 21) {
-            if (actionParam == BT_HUNTERSHUT && DAT_00df5590::instance < 4) {
+            if (actionParam == BT_HUNTERSHUT && INT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 24) {

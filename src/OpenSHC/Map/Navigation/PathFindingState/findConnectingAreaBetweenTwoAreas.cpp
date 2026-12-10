@@ -16,7 +16,7 @@ namespace Map {
           climb data of that player's team, or on buildings with field_0x2c6 set, take part.
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x004A58A0
-        dword PathFindingState::findConnectingAreaBetweenTwoAreas(int playerID, dword fromArea, dword toArea)
+        int PathFindingState::findConnectingAreaBetweenTwoAreas(int playerID, dword fromArea, dword toArea)
         {
             int _candidateCount;
             int _readIndex;

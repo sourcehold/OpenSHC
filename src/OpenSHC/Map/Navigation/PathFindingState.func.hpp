@@ -363,7 +363,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x004A5320, &PathFindingState::calculateCanPlayerUnitsNavigateToAreaFromArea)
             calculateCanPlayerUnitsNavigateToAreaFromArea;
 
-            MACRO_FUNCTION_RESOLVER(dword (PathFindingState::*)(int, dword, dword), false,
+            MACRO_FUNCTION_RESOLVER(int (PathFindingState::*)(int, dword, dword), false,
                 Address::SHC_3BB0A8C1_0x004A58A0, &PathFindingState::findConnectingAreaBetweenTwoAreas)
             findConnectingAreaBetweenTwoAreas;
 
