@@ -8,12 +8,16 @@
 
 #pragma once
 
+#include "OpenSHC/Global/UnusedClass1.hpp"
+
 // GLOBAL: STRONGHOLDCRUSADER 0x0234DBE0
-// StructResolver::Instance<unsigned char [10016],37018592>::instance
+// StructResolver::Instance<OpenSHC::Global::UnusedClass1,37018592>::instance
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(byte[10016], false, Address::SHC_3BB0A8C1_0x0234DBE0) UNK_UnusedClass1Location;
+using OpenSHC::Global::UnusedClass1;
+
+MACRO_STRUCT_RESOLVER(UnusedClass1, false, Address::SHC_3BB0A8C1_0x0234DBE0) UNK_UnusedClass1Location;
 } // namespace OpenSHC
 
 MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x0234DBE0);
