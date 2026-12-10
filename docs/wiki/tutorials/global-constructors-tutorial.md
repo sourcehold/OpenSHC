@@ -42,14 +42,18 @@ the original developers wrote it:
 
 ```cpp
 template <>
-OpenSHC::UI::Menu StructResolver::Instance<OpenSHC::UI::Menu, Address::SHC_3BB0A8C1_0x00B965F0>::instance(
+OpenSHC::UI::Menu StructResolver::ConstructedInstance<OpenSHC::UI::Menu, Address::SHC_3BB0A8C1_0x00B965F0>::instance(
     OpenSHC::DAT_RenderingDefinedData::instance.MenuItems_MainMenu);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AAA0
-// `dynamic initializer for 'StructResolver::Instance<OpenSHC::UI::Menu,12150256>::instance''
+// `dynamic initializer for 'StructResolver::ConstructedInstance<OpenSHC::UI::Menu,12150256>::instance''
 ```
 
 The compiler now generates the start-up function itself.
+`ConstructedInstance` is used for every global built with constructor arguments. The global's header in `Globals/`
+says so in two lines the script adds: one tells every other file not to build its own default-constructed copy, and
+the `GLOBAL` marker names `ConstructedInstance`, so reccmp can still find the global. A class whose constructor takes
+no arguments keeps the usual `StructResolver::Instance`.
 The `SYNTHETIC` comment tells reccmp which function in the original it should be compared with. The long name on its
 second line is the name the compiler gives the generated function, and the number in it (`12150256`) is the global's
 address `0x00B965F0` written in decimal.
@@ -63,13 +67,17 @@ The original code for it was generated too, and the script handles it the same w
 `tools/reimplementation-helper/batch/convert_global_ctors.py CLASS` does, for one class:
 
 1. It finds every `Global/Init/*.cpp` that only constructs one global of that class.
-2. It looks at the original exe to see which destructor the class had: none, an empty one written in the class, or an
-   empty one written separately (which the original linker merged into `DoNothing` at 0x00469F10).
+2. It looks at the original exe to see which destructor the class had: none, an empty one written in the class, an
+   empty one written separately (which the original linker merged into `DoNothing` at 0x00469F10), or a member
+   function that does real work and that nothing but the quit-time function calls (for example `freeMemory`), which
+   then becomes the destructor.
 3. It changes the class header: removes the empty placeholder constructor, renames `Constructor_X` to a real
    constructor, declares the destructor from step 2, and removes the constructor's resolver from the `.func.hpp`.
 4. It renames the constructor in its `.cpp` and removes its `return this;`.
 5. It rewrites every `Init` file from step 1 into the global's definition plus `SYNTHETIC` comments. It also deletes
    the hand-written destructor functions in `Meta` (or `Init`), with their declarations and resolvers.
+6. For globals built with arguments, it adds the `ConstructedInstance` lines to their `Globals/` headers (see the
+   background above).
 
 It stops before changing anything if something needs a human, and tells you why (see "When the script stops" below).
 
@@ -92,7 +100,8 @@ branch. They are only switched on locally to measure, and are never committed.
 
 ### Step 2: pick a class
 
-These are the classes whose globals the script can convert, and how many globals each has:
+On the `refactor/global-constructors` branch every class below is converted already. The table is kept as a guide
+to the kinds of class you meet; new ones appear when a new `Init` file is reimplemented.
 
 | Class            | Globals | Destructor                  | Notes                                     |
 |------------------|--------:|-----------------------------|-------------------------------------------|
@@ -101,11 +110,11 @@ These are the classes whose globals the script can convert, and how many globals
 | `MenuView`       | 48      | empty, merged into DoNothing| two constructors, one with one argument   |
 | `DisplayElement` | 18      | none                        |                                           |
 | `Stopwatch`      | 2       | empty, merged into DoNothing|                                           |
-| about 25 others  | 1 each  | varies                      | the `...State` classes, `RNG`, `GameCore`… |
+| about 40 others  | 1 each  | varies                      | the `...State` classes, `RNG`, `GameCore`… |
 
 Do one class per branch and pull request; that keeps each review small.
-Some classes are not possible with the script, for example `GameCore`, whose destructor does real work. The script
-tells you so in step 3.
+Some classes are not possible with the script, for example a class whose quit-time function does real work that the
+game also calls elsewhere. The script tells you so in step 3.
 
 ### Step 3: ask the script what it would do
 
@@ -172,6 +181,9 @@ python tools/reimplementation-helper/batch/check_generated_functions.py
 
 What to expect:
 
+If you changed `src/precomp/StructResolver.h`, delete
+`build-RelWithDebInfo/CMakeFiles/OpenSHC.dll.dir/cmake_pch.cxx.pch` first, or the build uses the old version.
+
 * **The constructor** (for example `Menu::Menu` at 0x004F4100) is listed by `reccmp_report.py`. Its "normalized"
   column (the second number) must be **100**, as it was before. The first number can be lower while the data
   resolvers are switched off, because reccmp then cannot name the globals the constructor uses.
@@ -217,6 +229,12 @@ which is ignored. If a `.func.hpp` or `Globals/*.hpp` shows a resolver flag chan
 | `... constructs G, whose declared type is T` | The global is declared with a different type than the class. | Report it; the header in `Globals/` is probably wrong. |
 | `Globals/G.hpp has no "using OpenSHC::...::X;"` | The script cannot find the class's full name. | Add the `using` line to that header in the same style as the other globals, then run again. |
 | `expected one declaration of ...` | A header has an unusual layout. | Report it, with the message. |
+
+### Results
+
+On the branch, every class with a global initializer in `Init` is converted, except two `void*` globals with no
+class and two C runtime objects. Built with the data resolvers on, all 107 functions in the build read 100%, and of
+the 471 generated functions 190 read 100% and the other 281 differ only in names.
 
 ### Results of the trial run
 
