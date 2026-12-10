@@ -110,8 +110,8 @@ namespace Map {
             angleToRotationFrameIndex;
 
             MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int, double, int, int), false,
-                Address::SHC_3BB0A8C1_0x00402C50, &EntityState::math_atan_1)
-            math_atan_1;
+                Address::SHC_3BB0A8C1_0x00402C50, &EntityState::computeLaunchAngle)
+            computeLaunchAngle;
 
             MACRO_FUNCTION_RESOLVER(int (EntityState::*)(int, double, int, int), false,
                 Address::SHC_3BB0A8C1_0x00402DA0, &EntityState::computeVelocity)
