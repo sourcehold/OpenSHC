@@ -2,7 +2,7 @@
 #include "../WildlifeState.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -63,11 +63,11 @@ namespace Map {
         }
         // render the squares
         for (int line = 0; line < 41; line++) {
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                 x1, y + line * 10, x1 + 400, y + line * 10, COL_WHITE::instance.shortValue);
         }
         for (int line = 0; line < 41; line++) {
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                 x1 + line * 10, y, x1 + line * 10, y + 400, COL_WHITE::instance.shortValue);
         }
         for (int row = 0; row < 40; row++) {
@@ -78,251 +78,251 @@ namespace Map {
                 if (this->DAT_DebugDataMapDataDisplayType == 0) {
                     int const areaColour = this->grid[column][row].separateAreaID & 7;
                     if (!this->grid[column][row].separateAreaID) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLUE::instance.shortValue);
                     } else if (areaColour == 1) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else if (areaColour == 2) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BRIGHT_YELLOW::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BRIGHT_YELLOW::instance.shortValue);
                     } else if (areaColour == 3) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_MODERATE_GREEN::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_MODERATE_GREEN::instance.shortValue);
                     } else if (areaColour == 4) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_WHITE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_WHITE::instance.shortValue);
                     } else if (areaColour == 5) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_DARK_CYAN_GREY::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_DARK_CYAN_GREY::instance.shortValue);
                     } else if (areaColour == 6) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_LIME::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_LIME::instance.shortValue);
                     } else if (areaColour == 7) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_VIVID_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_VIVID_BLUE::instance.shortValue);
                     } else {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_VERY_DARK_GREY::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_VERY_DARK_GREY::instance.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 1) {
                     if (!this->grid[column][row].separateAreaID) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLUE::instance.shortValue);
                     } else if (this->grid[column][row].chimps) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_LIME::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_LIME::instance.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 2) {
                     if (!this->grid[column][row].separateAreaID) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLUE::instance.shortValue);
                     } else if (this->grid[column][row].farmFieldTiles) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_DARK_GREEN::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_DARK_GREEN::instance.shortValue);
                     } else if (this->grid[column][row].rabbitCount) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else if (this->grid[column][row].field_0x3c) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_WHITE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_WHITE::instance.shortValue);
                     } else if (this->grid[column][row].field_0x50) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_DARK_CYAN_GREY::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_DARK_CYAN_GREY::instance.shortValue);
                     } else {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_LIME::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_LIME::instance.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 3) {
                     if (!this->grid[column][row].separateAreaID) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLUE::instance.shortValue);
                     } else if (this->grid[column][row].unstalkedUnitCount) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_LIME::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_LIME::instance.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 4) {
                     if (!this->grid[column][row].separateAreaID) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLUE::instance.shortValue);
                     } else if (this->grid[column][row].unstalkedUnitCount) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else if (this->grid[column][row].buildingTiles) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else if (this->grid[column][row].field_0x34) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BRIGHT_YELLOW::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BRIGHT_YELLOW::instance.shortValue);
                     } else {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_LIME::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_LIME::instance.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 5) {
                     if (!this->grid[column][row].separateAreaID) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLUE::instance.shortValue);
                     } else if (this->grid[column][row].unstalkedUnitCount) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else if (this->grid[column][row].buildingTiles) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else if (this->grid[column][row].lionCount) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLACK::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLACK::instance.shortValue);
                     } else if (this->grid[column][row].camelCount) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLACK::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLACK::instance.shortValue);
                     } else if (this->grid[column][row].deerCount) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_MODERATE_GREEN::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_MODERATE_GREEN::instance.shortValue);
                     } else if (this->grid[column][row].field_0x34) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BRIGHT_YELLOW::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BRIGHT_YELLOW::instance.shortValue);
                     } else {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_LIME::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_LIME::instance.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 6) {
                     if (!this->grid[column][row].separateAreaID) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLUE::instance.shortValue);
                     } else if (this->grid[column][row].deerCount) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else if (this->grid[column][row].lionCount) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_VIVID_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_VIVID_BLUE::instance.shortValue);
                     } else if (this->grid[column][row].field_0x3c) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_WHITE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_WHITE::instance.shortValue);
                     } else if (this->grid[column][row].casDisRelated2) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BRIGHT_YELLOW::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BRIGHT_YELLOW::instance.shortValue);
                     } else if (this->grid[column][row].field_0x34) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLACK::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLACK::instance.shortValue);
                     } else {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_LIME::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_LIME::instance.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 7) {
                     if (!this->grid[column][row].separateAreaID) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLUE::instance.shortValue);
                     } else if (this->grid[column][row].field_0x48) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_WHITE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_WHITE::instance.shortValue);
                     } else if (this->grid[column][row].deerCount) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else if (this->grid[column][row].field_0x34) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLACK::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLACK::instance.shortValue);
                     } else {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_LIME::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_LIME::instance.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 8) {
                     if (this->grid[column][row].field_0x60) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_WHITE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_WHITE::instance.shortValue);
                     } else if (this->grid[column][row].field_0x64) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLACK::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLACK::instance.shortValue);
                     } else if (this->grid[column][row].castlebuildings) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BRIGHT_YELLOW::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BRIGHT_YELLOW::instance.shortValue);
                     } else if (!this->grid[column][row].separateAreaID) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLUE::instance.shortValue);
                     } else if (this->grid[column][row].unknownNonZero01) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_VIVID_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_VIVID_BLUE::instance.shortValue);
                     } else if (this->grid[column][row].field_0x6c) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_LIME::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_LIME::instance.shortValue);
                     }
                 } else if (this->DAT_DebugDataMapDataDisplayType == 9) {
                     if (this->grid[column][row].field_0x74) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_RED::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_RED::instance.shortValue);
                     } else if (this->grid[column][row].unknownNonZero01) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_VIVID_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_VIVID_BLUE::instance.shortValue);
                     } else if (!this->grid[column][row].separateAreaID) {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_BLUE::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_BLUE::instance.shortValue);
                     } else {
-                        MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                            DAT_PencilRenderCore::ptr)(x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9,
-                            y + row * 10 + 9, COL_LIME::instance.shortValue);
+                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                            x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
+                            COL_LIME::instance.shortValue);
                     }
                 }
             }

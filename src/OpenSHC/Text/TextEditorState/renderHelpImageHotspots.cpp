@@ -1,8 +1,8 @@
 #include "../TextEditorState.func.hpp"
 
 #include "OpenSHC/Input/MouseState.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/COL_GREYISH_YELLOW.hpp"
 #include "OpenSHC/Globals/DAT_MouseState.hpp"
@@ -18,7 +18,7 @@ namespace Text {
         for (int i = 0; i < this->imageHotspotCount; ++i) {
             int _gfxIndex = 99 - this->imageHotspotTable[i].imageIndex;
             if ((this->useInGameHelpHandler || this->helpDialogVariant == 1)
-                && !MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::checkIfGfxTgxStartsWithTransparentPixels,
+                && !MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::checkIfGfxTgxStartsWithTransparentPixels,
                     DAT_TextureRenderCoreObject::ptr)(_gfxIndex)) {
                 int x1 = this->imageHotspotTable[i].xPos + this->dialogContentX - 2;
                 int y1 = this->imageHotspotTable[i].yPos - this->helpContentScrollOffsetY + this->dialogContentY - 2;
@@ -35,25 +35,25 @@ namespace Text {
                 int const y2 = y1 + height;
                 if (y2 >= this->dialogContentY && y1 < this->dialogContentY + this->dialogContentHeight) {
                     int const x2 = x1 + width;
-                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         x1, y1, x2, y1, COL_GREYISH_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         x1, y1 + 1, x2, y1 + 1, COL_GREYISH_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         x1, y2, x2, y2, COL_GREYISH_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         x1, y2 - 1, x2, y2 - 1, COL_GREYISH_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         x1, y1, x1, y2, COL_GREYISH_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         x1 + 1, y1, x1 + 1, y2, COL_GREYISH_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         x2, y1, x2, y2, COL_GREYISH_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         x2 - 1, y1, x2 - 1, y2, COL_GREYISH_YELLOW::instance.shortValue);
                 }
             }
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
                 DAT_TextureRenderCoreObject::ptr)(_gfxIndex, this->imageHotspotTable[i].xPos + this->dialogContentX,
                 this->imageHotspotTable[i].yPos - this->helpContentScrollOffsetY + this->dialogContentY);
 

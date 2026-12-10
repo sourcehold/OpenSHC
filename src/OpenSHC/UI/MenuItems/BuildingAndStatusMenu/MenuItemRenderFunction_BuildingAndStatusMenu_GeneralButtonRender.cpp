@@ -1,7 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
-#include "OpenSHC/UI/Rendering/ButtonGmData.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"
@@ -23,9 +23,9 @@ namespace UI {
                 ButtonGmData* const buttonGmData
                     = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     (DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                    MACRO_CALL_MEMBER(Rendering::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
+                    MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
                         DAT_ButtonCurrentlyInteracting::instance),
                     DAT_ButtonX::instance, DAT_ButtonY::instance);
                 DAT_CurrentButtonPictureInGm::instance

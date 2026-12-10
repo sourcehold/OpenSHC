@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -84,7 +84,7 @@ namespace UI {
                     DAT_ButtonX::instance + 6, DAT_ButtonY::instance, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18,
                     TRUE);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     GM_INTERFACE_ICONS2, 124,
                     DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + 10,
                     DAT_ButtonY::instance);
@@ -120,7 +120,7 @@ namespace UI {
                 DAT_ButtonX::instance + 16, DAT_ButtonY::instance + 152, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18,
                 TRUE);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 GM_INTERFACE_ICONS2, 124,
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + 20,
                 DAT_ButtonY::instance + 152);
@@ -263,7 +263,7 @@ namespace UI {
                     DAT_ButtonX::instance + offset, DAT_ButtonY::instance, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
-                MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     GM_INTERFACE_ICONS2, 126,
                     DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + offset,
                     DAT_ButtonY::instance - 6);
@@ -286,7 +286,7 @@ namespace UI {
                     DAT_ButtonX::instance + offset, DAT_ButtonY::instance, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
-                MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     GM_INTERFACE_ICONS2, 123,
                     DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + offset,
                     DAT_ButtonY::instance - 4);
@@ -307,7 +307,7 @@ namespace UI {
                     DAT_ButtonX::instance + offset, DAT_ButtonY::instance, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
-                MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     GM_INTERFACE_ICONS2, 125,
                     DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + offset,
                     DAT_ButtonY::instance - 4);
@@ -330,7 +330,7 @@ namespace UI {
                     DAT_ButtonX::instance + offset, DAT_ButtonY::instance, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
-                MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     GM_INTERFACE_ICONS2, 155,
                     DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + offset,
                     DAT_ButtonY::instance - 10);
@@ -353,7 +353,7 @@ namespace UI {
                     DAT_ButtonX::instance + offset, DAT_ButtonY::instance, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
-                MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     GM_INTERFACE_ICONS2, 124,
                     DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + offset,
                     DAT_ButtonY::instance + 6);
@@ -375,7 +375,7 @@ namespace UI {
                 (eTextSections)this->currentlyDisplayedUnkTextGroupIndex_0x4,
                 this->currentlyDisplayedUnkTextNumInGroup_0x8, DAT_ButtonX::instance, DAT_ButtonY::instance, TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
-            MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 GM_INTERFACE_ICONS2, 123,
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + 30,
                 DAT_ButtonY::instance - 4);
@@ -404,7 +404,7 @@ namespace UI {
                 (eTextSections)this->currentlyDisplayedUnkTextGroupIndex_0x4,
                 this->currentlyDisplayedUnkTextNumInGroup_0x8, DAT_ButtonX::instance, DAT_ButtonY::instance, TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE);
-            MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 GM_INTERFACE_ICONS2, 126,
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + 30,
                 DAT_ButtonY::instance - 4);
@@ -441,7 +441,7 @@ namespace UI {
             MACRO_CALL_MEMBER(TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(cost,
                 DAT_ButtonX::instance + 30, DAT_ButtonY::instance, TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0,
                 18, TRUE, 0);
-            MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 GM_INTERFACE_ICONS2, 124,
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + 32,
                 DAT_ButtonY::instance - 4);
@@ -503,14 +503,14 @@ namespace UI {
                     = DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + scroll + 28;
                 if (percentageX + 20 > DAT_TextManagerObject::instance.textClipMin
                     && percentageX < DAT_TextManagerObject::instance.textClipMax) {
-                    MACRO_CALL(Rendering_Func::TransformAndRenderPercentage)(
+                    MACRO_CALL(Drawing_Func::TransformAndRenderPercentage)(
                         percentageX, DAT_ButtonY::instance, percentage, FALSE);
                 }
                 MACRO_CALL_MEMBER(
-                    Rendering::TextureRenderCore_Func::renderGMWithAlphaMask, DAT_TextureRenderCoreObject::ptr)(
+                    Drawing::TextureRenderCore_Func::renderGMWithAlphaMask, DAT_TextureRenderCoreObject::ptr)(
                     IO::Graphics::GID_INTERFACE_ICONS_2, 206, 124, 578, IO::Graphics::GID_INTERFACE_ICONS_2, 208, 0);
                 MACRO_CALL_MEMBER(
-                    Rendering::TextureRenderCore_Func::renderGMWithAlphaMask, DAT_TextureRenderCoreObject::ptr)(
+                    Drawing::TextureRenderCore_Func::renderGMWithAlphaMask, DAT_TextureRenderCoreObject::ptr)(
                     IO::Graphics::GID_INTERFACE_ICONS_2, 207, 522, 578, IO::Graphics::GID_INTERFACE_ICONS_2, 209, 0);
                 if (scroll < -300) {
                     this->countdown = 0;
@@ -550,7 +550,7 @@ namespace UI {
                     DAT_ButtonX::instance + offset, DAT_ButtonY::instance, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
-                MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     GM_INTERFACE_ICONS2, 126,
                     DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + offset,
                     DAT_ButtonY::instance - 6);
@@ -573,7 +573,7 @@ namespace UI {
                     DAT_ButtonX::instance + offset, DAT_ButtonY::instance, TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
                 offset += 2;
-                MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     GM_INTERFACE_ICONS2, 123,
                     DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + offset,
                     DAT_ButtonY::instance - 4);

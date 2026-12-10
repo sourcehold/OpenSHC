@@ -15,8 +15,8 @@ namespace Map {
     using Map::Trees::TreeTypeShort;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F1CE0
-    int LandscapeState::createTree(undefined4 x, undefined4 y, TreeType treeType, undefined4 size,
-        int stageRelatedValue, undefined4 param_6, int stage)
+    int LandscapeState::createTree(
+        int x, int y, TreeType treeType, short size, int stageRelatedValue, short param_6, int stage)
     {
         undefined2 uVar1;
         undefined4 uVar3;

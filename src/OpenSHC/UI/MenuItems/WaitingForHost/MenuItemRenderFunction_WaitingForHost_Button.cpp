@@ -1,7 +1,7 @@
 #include "../WaitingForHost.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -21,7 +21,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047E420
         void WaitingForHost::MenuItemRenderFunction_WaitingForHost_Button(int button, ...)
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                 AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // the label, centred 6 pixels below the button's top
             int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;

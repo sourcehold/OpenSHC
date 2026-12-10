@@ -2,10 +2,10 @@
 
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
+#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
-#include "OpenSHC/UI/Rendering/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
 #include "OpenSHC/UI/Enums/CursorType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -63,7 +63,7 @@ namespace UI {
             case 18: // apply the settings, then close
                 if (DAT_MenuTextInputState::instance.menuCurrentlySelectedResolution
                     != DAT_WindowAndDirectDraw::instance.currentGameResolution) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::prepareWindowAndDDraw_2Unk,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::prepareWindowAndDDraw_2Unk,
                         DAT_WindowAndDirectDraw::ptr)(DAT_WindowAndDirectDraw::instance.runGameAsExclusiveFullscreen,
                         (OpenSHC::Rendering::ScreenResolutionEnum)
                             DAT_MenuTextInputState::instance.menuCurrentlySelectedResolution);

@@ -27,7 +27,7 @@ namespace Synchrony {
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = other;
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 63;
                         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(Commands::GCT_LEAVE_GAME);
+                            DAT_GameSynchronyState::ptr)(Synchrony::GCT_LEAVE_GAME);
                         this->receivedSyncStatusByPlayerUnk[other] = 2;
                     }
                 }
@@ -38,7 +38,7 @@ namespace Synchrony {
             }
             DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Commands::GCT_KILL_GAME);
+                Synchrony::GCT_KILL_GAME);
             return;
         }
         this->field_0xb9c = 0;
@@ -54,7 +54,7 @@ namespace Synchrony {
                             != this->HASH_Units[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_UNIT);
+                            this)(Synchrony::GCT_SEND_RESYNC_UNIT);
                         break;
                     }
                 }
@@ -68,7 +68,7 @@ namespace Synchrony {
                             != this->HASH_Buildings[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_BUILDING);
+                            this)(Synchrony::GCT_SEND_RESYNC_BUILDING);
                         break;
                     }
                 }
@@ -82,7 +82,7 @@ namespace Synchrony {
                             != this->HASH_Trees[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_TREE);
+                            this)(Synchrony::GCT_SEND_RESYNC_TREE);
                         break;
                     }
                 }
@@ -96,7 +96,7 @@ namespace Synchrony {
                             != this->HASH_Tribes[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_UNITSELECTION);
+                            this)(Synchrony::GCT_SEND_RESYNC_UNITSELECTION);
                         break;
                     }
                 }
@@ -110,7 +110,7 @@ namespace Synchrony {
                             != this->HASH_PlayerDatas[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_PLAYERDATA);
+                            this)(Synchrony::GCT_SEND_RESYNC_PLAYERDATA);
                         break;
                     }
                 }
@@ -124,7 +124,7 @@ namespace Synchrony {
                             != this->HASH_Section1023[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_UNKNOWN);
+                            this)(Synchrony::GCT_SEND_RESYNC_UNKNOWN);
                         break;
                     }
                 }
@@ -138,7 +138,7 @@ namespace Synchrony {
                             != this->HASH_Entities[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_ENTITY);
+                            this)(Synchrony::GCT_SEND_RESYNC_ENTITY);
                         break;
                     }
                 }
@@ -152,7 +152,7 @@ namespace Synchrony {
                             != this->HASH_Moats[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_MOAT);
+                            this)(Synchrony::GCT_SEND_RESYNC_MOAT);
                         break;
                     }
                 }
@@ -166,7 +166,7 @@ namespace Synchrony {
                             != this->HASH_ClimbData[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_CLIMB_DATA);
+                            this)(Synchrony::GCT_SEND_RESYNC_CLIMB_DATA);
                         break;
                     }
                 }
@@ -180,7 +180,7 @@ namespace Synchrony {
                             != this->HASH_PitchDitches[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_PITCH_DITCH);
+                            this)(Synchrony::GCT_SEND_RESYNC_PITCH_DITCH);
                         break;
                     }
                 }
@@ -194,7 +194,7 @@ namespace Synchrony {
                             != this->HASH_Unknown2[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_UNKNOWN2);
+                            this)(Synchrony::GCT_SEND_RESYNC_UNKNOWN2);
                         break;
                     }
                 }
@@ -208,7 +208,7 @@ namespace Synchrony {
                             != this->HASH_AIVS[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_HOST_SHARE_AIV);
+                            this)(Synchrony::GCT_HOST_SHARE_AIV);
                         break;
                     }
                 }
@@ -222,7 +222,7 @@ namespace Synchrony {
                             != this->HASH_HeatMaps[player][index]) {
                         this->DAT_GameCommandParam0 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_HOST_SHARE_HEATMAP);
+                            this)(Synchrony::GCT_HOST_SHARE_HEATMAP);
                         break;
                     }
                 }
@@ -241,7 +241,7 @@ namespace Synchrony {
                         this->DAT_GameCommandParam0 = 0;
                         this->DAT_GameCommandParam1 = index;
                         resyncSize += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                            this)(Commands::GCT_SEND_RESYNC_LOGICALTILEMAP);
+                            this)(Synchrony::GCT_SEND_RESYNC_LOGICALTILEMAP);
                         break;
                     }
                 }
@@ -258,7 +258,7 @@ namespace Synchrony {
                             this->DAT_GameCommandParam1 = entry;
                             resyncSize
                                 += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                                    this)(Commands::GCT_SEND_RESYNC_TILEMAPDATA2);
+                                    this)(Synchrony::GCT_SEND_RESYNC_TILEMAPDATA2);
                             break;
                         }
                     }
@@ -276,7 +276,7 @@ namespace Synchrony {
                             this->DAT_GameCommandParam1 = entry;
                             resyncSize
                                 += MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendLongerDataSuchAsResync,
-                                    this)(Commands::GCT_SEND_RESYNC_TILEMAPDATA1);
+                                    this)(Synchrony::GCT_SEND_RESYNC_TILEMAPDATA1);
                             break;
                         }
                     }
@@ -307,7 +307,7 @@ namespace Synchrony {
         this->resyncTransferTotalSize = resyncSize;
         this->currentPacketTotalSize = 0;
         this->syncStatus = 2;
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, this)(Commands::GCT_UNKNOWN_90);
+        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, this)(Synchrony::GCT_UNKNOWN_90);
     }
 
 }

@@ -3,8 +3,8 @@
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
 #include "OpenSHC/Globals/DAT_00eb0b20.hpp"
@@ -41,17 +41,17 @@ namespace UI {
                 if (MACRO_CALL(UI::Helpers_Func::TicksSinceCounterStart)() == 0) {
                     return;
                 }
-                MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(0, 0, 0);
-                MACRO_CALL(UI::Rendering_Func::RenderHistoryBookEdgeUnk)();
+                MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
+                MACRO_CALL(UI::Drawing_Func::RenderHistoryBookEdgeUnk)();
                 if (DAT_00ed2780::instance == 0) {
-                    MACRO_CALL(UI::Rendering_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 62, 103);
+                    MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 62, 103);
                 }
                 if (DAT_00ed2780::instance == 1) {
-                    MACRO_CALL(UI::Rendering_Func::RenderMenuGfxHelper)(
+                    MACRO_CALL(UI::Drawing_Func::RenderMenuGfxHelper)(
                         DAT_00eb0b20::instance, 62, 103, 31 - (int)FLOAT_00ec0834::instance);
                 }
                 if (DAT_00ed2780::instance == 2) {
-                    MACRO_CALL(UI::Rendering_Func::RenderMenuGfxHelper)(
+                    MACRO_CALL(UI::Drawing_Func::RenderMenuGfxHelper)(
                         DAT_00eb0b20::instance, 62, 103, (int)FLOAT_00ec0834::instance);
                 }
                 int blendStrength = 0;
@@ -60,9 +60,9 @@ namespace UI {
                 } else if (DAT_00ed2780::instance == 2) {
                     blendStrength = (int)FLOAT_00ec0834::instance;
                 }
-                MACRO_CALL(UI::Rendering_Func::DrawLoadedMenuStringHelperWithBlending)(
+                MACRO_CALL(UI::Drawing_Func::DrawLoadedMenuStringHelperWithBlending)(
                     0, 400, 70, 0, 0, 16, TRUE, blendStrength);
-                MACRO_CALL(UI::Rendering_Func::DrawLoadedMenuStringHelperWithBlending)(
+                MACRO_CALL(UI::Drawing_Func::DrawLoadedMenuStringHelperWithBlending)(
                     1, 400, 110, 0, 0, 16, TRUE, blendStrength);
                 if (DAT_00ed2780::instance == 0) {
                     return;

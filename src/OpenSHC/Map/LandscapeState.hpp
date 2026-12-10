@@ -8,8 +8,8 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Rocks/Enums/RockType.hpp"
 #include "OpenSHC/Map/Rocks/Rock.hpp"
 #include "OpenSHC/Map/Trees/Tree.hpp"
@@ -22,8 +22,8 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Commands::MappersEnum;
     using OpenSHC::IO::PackagedFileMagicNum;
+    using OpenSHC::Map::MappersEnum;
     using OpenSHC::Map::WindState;
     using OpenSHC::Map::Rocks::Rock;
     using OpenSHC::Map::Rocks::Enums::RockType;
@@ -66,8 +66,7 @@ namespace Map {
 
         void clearRocksAndTrees();
 
-        int createTree(undefined4 x, undefined4 y, TreeType treeType, undefined4 size, int stageRelatedValue,
-            undefined4 param_6, int stage);
+        int createTree(int x, int y, TreeType treeType, short size, int stageRelatedValue, short param_6, int stage);
 
         void setTreeStageRelatedValues(int treeID, int stage);
 
