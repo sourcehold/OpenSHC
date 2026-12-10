@@ -11,7 +11,6 @@
 namespace OpenSHC {
 namespace Meta {
 
-    void __cdecl Destructor_0059cd30();
 
     void __cdecl Destructor_MenuView_IntroLogos();
 
@@ -79,7 +78,6 @@ namespace Meta {
 
     void __cdecl Destructor_MenuView_CustomScenarios();
 
-    void __cdecl Destructor_MenuView_Credits();
 
     void __cdecl Destructor_MenuView_UnusedDemoBuyItScreen();
 
@@ -125,7 +123,6 @@ namespace Meta {
 
     void __cdecl Destructor_MenuModal_DebugDataMapData();
 
-    void __cdecl Destructor_MenuModal_PauseMenu();
 
     void __cdecl Destructor_MenuModal_VideoOptions();
 

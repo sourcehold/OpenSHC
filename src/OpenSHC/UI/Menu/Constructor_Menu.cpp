@@ -9,7 +9,7 @@ namespace UI {
     using namespace OpenSHC::UI::Enums;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F4100
-    Menu* Menu::Constructor_Menu(MenuItem* menuItemArrayAddress)
+    Menu::Menu(MenuItem* menuItemArrayAddress)
     {
         // item types and flags without a name yet, as in handleMenuItems
         int const optionGroupFlag = 1 << 29;
@@ -86,7 +86,6 @@ namespace UI {
                 head->menuItemType |= alternativesFlag;
             }
         }
-        return this;
     }
 
 }

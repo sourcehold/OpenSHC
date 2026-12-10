@@ -42,11 +42,9 @@ namespace UI {
         void operator=(MenuModal const&);
 
     public:
-        MenuModal() {};
         ~MenuModal() {};
 
-        // Constructor
-        MenuModal* Constructor_MenuModal(MenuModalType menuModalId, int xPos, int yPos, int width, int height,
+        MenuModal(MenuModalType menuModalId, int xPos, int yPos, int width, int height,
             int borderStyle, int backgroundColourIndex, MenuModalRenderFunction* renderFunctionPtr, Menu* menuPtr);
     };
 

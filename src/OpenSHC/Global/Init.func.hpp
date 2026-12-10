@@ -17,9 +17,6 @@ namespace Global {
             void*(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00467F50, &OpenSHC::Global::Init::Constructor_Empty)
         Constructor_Empty;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059A170,
-            &OpenSHC::Global::Init::Constructor_MenuView_Reduced)
-        Constructor_MenuView_Reduced;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059A190,
             &OpenSHC::Global::Init::Constructor_MenuView_IntroLogos)
@@ -157,9 +154,6 @@ namespace Global {
             &OpenSHC::Global::Init::Constructor_MenuView_CustomScenarios)
         Constructor_MenuView_CustomScenarios;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059A7F0,
-            &OpenSHC::Global::Init::Constructor_MenuView_Credits)
-        Constructor_MenuView_Credits;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059A820,
             &OpenSHC::Global::Init::Constructor_MenuView_UnusedDemoBuyItScreen)
@@ -225,9 +219,6 @@ namespace Global {
             &OpenSHC::Global::Init::Constructor_Menu_StartEnterName)
         Constructor_Menu_StartEnterName;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059AAA0,
-            &OpenSHC::Global::Init::Constructor_Menu_MainMenu)
-        Constructor_Menu_MainMenu;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059AAB0,
             &OpenSHC::Global::Init::Constructor_Menu_HistoricCampaignSelect)
@@ -681,9 +672,6 @@ namespace Global {
             &OpenSHC::Global::Init::Constructor_MenuModal_DebugDataMapData)
         Constructor_MenuModal_DebugDataMapData;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059B3A0,
-            &OpenSHC::Global::Init::Constructor_MenuModal_PauseMenu)
-        Constructor_MenuModal_PauseMenu;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059B3E0,
             &OpenSHC::Global::Init::Constructor_MenuModal_VideoOptions)

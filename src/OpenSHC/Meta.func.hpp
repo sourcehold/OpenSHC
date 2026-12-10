@@ -12,9 +12,6 @@
 namespace OpenSHC {
 namespace Meta_Func {
 
-    MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CD30, &OpenSHC::Meta::Destructor_0059cd30)
-    Destructor_0059cd30;
 
     MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CD40, &OpenSHC::Meta::Destructor_MenuView_IntroLogos)
@@ -148,9 +145,6 @@ namespace Meta_Func {
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CF50, &OpenSHC::Meta::Destructor_MenuView_CustomScenarios)
     Destructor_MenuView_CustomScenarios;
 
-    MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CF60, &OpenSHC::Meta::Destructor_MenuView_Credits)
-    Destructor_MenuView_Credits;
 
     MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CF70,
         &OpenSHC::Meta::Destructor_MenuView_UnusedDemoBuyItScreen)
@@ -240,9 +234,6 @@ namespace Meta_Func {
         &OpenSHC::Meta::Destructor_MenuModal_DebugDataMapData)
     Destructor_MenuModal_DebugDataMapData;
 
-    MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D0D0, &OpenSHC::Meta::Destructor_MenuModal_PauseMenu)
-    Destructor_MenuModal_PauseMenu;
 
     MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D0E0, &OpenSHC::Meta::Destructor_MenuModal_VideoOptions)

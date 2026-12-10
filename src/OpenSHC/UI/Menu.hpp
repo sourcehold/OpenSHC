@@ -46,11 +46,8 @@ namespace UI {
         void operator=(Menu const&);
 
     public:
-        Menu() {};
-        ~Menu() {};
 
-        // Constructor
-        Menu* Constructor_Menu(MenuItem* menuItemArrayAddress);
+        explicit Menu(MenuItem* menuItemArrayAddress);
 
         void handleMenuItems(MenuItemHandleState funcIndex);
 

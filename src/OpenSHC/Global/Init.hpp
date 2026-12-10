@@ -14,7 +14,6 @@ namespace Global {
 
         void* __cdecl Constructor_Empty();
 
-        void __cdecl Constructor_MenuView_Reduced();
 
         void __cdecl Constructor_MenuView_IntroLogos();
 
@@ -84,7 +83,6 @@ namespace Global {
 
         void __cdecl Constructor_MenuView_CustomScenarios();
 
-        void __cdecl Constructor_MenuView_Credits();
 
         void __cdecl Constructor_MenuView_UnusedDemoBuyItScreen();
 
@@ -118,7 +116,6 @@ namespace Global {
 
         void __cdecl Constructor_Menu_StartEnterName();
 
-        void __cdecl Constructor_Menu_MainMenu();
 
         void __cdecl Constructor_Menu_HistoricCampaignSelect();
 
@@ -346,7 +343,6 @@ namespace Global {
 
         void __cdecl Constructor_MenuModal_DebugDataMapData();
 
-        void __cdecl Constructor_MenuModal_PauseMenu();
 
         void __cdecl Constructor_MenuModal_VideoOptions();
 
