@@ -2,9 +2,9 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Text/TextEditorState.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Menu.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/UI/Enums/MenuItemHandleState.hpp"
@@ -106,21 +106,21 @@ namespace UI {
         }
         if ((this->modalMenu.borderStyle & 2) != 0) {
             // title bar
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 left, top, left + width, top + 12, COL_DARK_CYAN_GREY::instance.shortValue);
             top += 12;
             height -= 12;
         }
         if ((this->modalMenu.borderStyle & 1) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 left, top, left + width, top + height, (ushort)this->modalMenu.backgroundColourIndex);
         }
         if ((this->modalMenu.borderStyle & 8) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
                 left, top, left + width, top + height);
         }
         if ((this->modalMenu.borderStyle & 0x10) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdges,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
                 DAT_PencilRenderCore::ptr)(left, top, left + width, top + height, OpenSHC::UI::Enums::RBERL_STRONG);
         }
         if ((this->modalMenu.borderStyle & 0x20) != 0) {
@@ -128,15 +128,15 @@ namespace UI {
                 left, top, width, height);
         }
         if ((this->modalMenu.borderStyle & 0x80) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
                 DAT_PencilRenderCore::ptr)(
                 left, top, left + width, top + height, (ushort)color, OpenSHC::UI::Enums::RBERL_STRONG);
         }
         if ((this->modalMenu.borderStyle & 0x100) != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
                 DAT_PencilRenderCore::ptr)(left, top, left + width, top + height, COL_BLACK::instance.shortValue,
                 OpenSHC::UI::Enums::RBERL_STRONG);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
                 DAT_PencilRenderCore::ptr)(
                 left + 3, top + 3, left + width - 3, top + height - 3, (ushort)color, OpenSHC::UI::Enums::RBERL_STRONG);
         }
@@ -163,13 +163,13 @@ namespace UI {
                             imageID = rowImage + 1;
                         }
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, imageID,
                         x + left, y + top, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, imageID + 3,
                         32 - this->disappearAfter);
                 }
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                 DAT_PencilRenderCore::ptr)(left + 24, top + 24, left + this->modalMenu.width - 25,
                 top + this->modalMenu.height - 25, 32 - this->disappearAfter * 16 / 32);
         }

@@ -21,7 +21,7 @@ namespace UI {
 
         void __cdecl PlaceUnit();
 
-        void __cdecl LaunchSkirmishGame(int whichCastle);
+        void __cdecl LaunchSkirmishGame(int* whichCastle);
 
         void __cdecl SetStorageMarketFailState(StorageMarketFailStateEnum state, ResourceType resource);
 

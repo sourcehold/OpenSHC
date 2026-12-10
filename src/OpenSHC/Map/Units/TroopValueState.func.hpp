@@ -3,8 +3,8 @@
 */
 
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
@@ -16,8 +16,8 @@ namespace Map {
         namespace TroopValueState_Func {
 
             using OpenSHC::AI::Tribes::AITribeType;
-            using OpenSHC::Commands::MappersEnum;
             using OpenSHC::IO::PackagedFileMagicNum;
+            using OpenSHC::Map::MappersEnum;
             using OpenSHC::Map::Units::SomeTribeBehaviorType;
             using OpenSHC::Map::Units::UnitInstructionType;
             using OpenSHC::Map::Units::UnitType;
@@ -53,7 +53,7 @@ namespace Map {
                 false, Address::SHC_3BB0A8C1_0x00518870, &TroopValueState::applyTribeBehaviorTypes)
             applyTribeBehaviorTypes;
 
-            MACRO_FUNCTION_RESOLVER(void (TroopValueState::*)(SomeTribeBehaviorType, undefined4, short, short), false,
+            MACRO_FUNCTION_RESOLVER(void (TroopValueState::*)(SomeTribeBehaviorType, undefined4, int, int), false,
                 Address::SHC_3BB0A8C1_0x00518930, &TroopValueState::assignBehaviorTypeToNearbyTribes)
             assignBehaviorTypeToNearbyTribes;
 

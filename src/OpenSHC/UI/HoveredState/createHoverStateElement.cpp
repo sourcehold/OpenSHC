@@ -15,7 +15,7 @@ namespace UI {
             return;
         }
         for (int i = 0; i < countof(this->elements); ++i) {
-            if (this->elements[i].type == Commands::M_MAPPER_NULL) {
+            if (this->elements[i].type == Map::M_MAPPER_NULL) {
                 this->elements[i].x = x;
                 this->elements[i].y = y;
                 this->elements[i].type = type;

@@ -1,8 +1,7 @@
-#include "../MenuItem.func.hpp"
-
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/MenuItem.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/Rendering/Enums/GmDataIndex.hpp"
 #include "OpenSHC/UI/Enums/MenuItemRenderFunctionType.hpp"
@@ -73,7 +72,7 @@ namespace UI {
                 DAT_ButtonCurrentlyInteracting::instance = (BOOLEnum)(this->hovering | this->clicked);
                 DAT_CurrentButtonPictureInGm::instance
                     = this->secondItemTypeData.buttonState.currentButtonPictureInGm_0xc;
-                if (!MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::isMouseOnButtonImageUnk,
+                if (!MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::isMouseOnButtonImageUnk,
                         AlphaAndButtonSurfaceObj::ptr)()) {
                     return 0;
                 }

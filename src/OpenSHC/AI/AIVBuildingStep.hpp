@@ -10,14 +10,14 @@
 
 #include "OpenSHC/AI/AIV/AIVBuildLocationUnion.hpp"
 #include "OpenSHC/AI/AIVBuildingStepStatusByte.hpp"
-#include "OpenSHC/Commands/MappersEnumShort.hpp"
+#include "OpenSHC/Map/MappersEnumShort.hpp"
 
 namespace OpenSHC {
 namespace AI {
 
     using OpenSHC::AI::AIVBuildingStepStatusByte;
     using OpenSHC::AI::AIV::AIVBuildLocationUnion;
-    using OpenSHC::Commands::MappersEnumShort;
+    using OpenSHC::Map::MappersEnumShort;
 
 #pragma pack(push, 1)
     // SIZE: 0x0000000C

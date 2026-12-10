@@ -14,11 +14,11 @@
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -49,8 +49,8 @@ namespace UI {
     namespace MenuItems {
 
         using OpenSHC::Audio::SFX::SoundEffectID;
-        using OpenSHC::Commands::MappersEnum;
         using OpenSHC::DE::SHCDE::eTextSections;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::Map::Buildings::BuildingTypeShort;
         using OpenSHC::Map::Units::UnitLogicState;
@@ -343,7 +343,7 @@ namespace UI {
                             MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::findRecentOrSignpostSpawnLocation,
                                 DAT_TribesState::ptr)(&spawnX, &spawnY);
                             lionTribe = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::createAnimal,
-                                DAT_TribesState::ptr)(OpenSHC::Commands::M_MAPPER_LION, (uint)(spawnX), spawnY,
+                                DAT_TribesState::ptr)(OpenSHC::Map::M_MAPPER_LION, (uint)(spawnX), spawnY,
                                 (int)((uint)
                                     * (byte*)(DAT_ViewportRenderState::instance.translationMatrix[spawnY].addXgetTile
                                         + 0x1d32c38 + spawnX)));

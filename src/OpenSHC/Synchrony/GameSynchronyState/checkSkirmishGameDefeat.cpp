@@ -135,7 +135,7 @@ namespace Synchrony {
                 MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
                     UI::Enums::MVT_BUILD_MENU, 0);
             }
-            DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
+            DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
             if (DAT_UnitsState::instance.totalUnitsInSelection > 0) {
                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::queueEscapeCommand, DAT_UnitsState::ptr)();

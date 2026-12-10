@@ -50,7 +50,7 @@ namespace Map {
         }
         DAT_VideoBikQueue::instance.storedMessages_0x924 = 0;
         DAT_GameCore::instance.section1076 = 0;
-        DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
+        DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
         DAT_GameCore::instance.gamePausedLogical = 0;
         MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseCursorState, DAT_MouseState::ptr)();
         DAT_GameCore::instance.viewportFocusBeforeBarracksHotkey = -1;

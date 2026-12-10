@@ -1,7 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
@@ -172,7 +172,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
                     OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 10, DAT_ButtonX::instance + 0x96,
                     DAT_ButtonY::instance - 10, OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE);
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderPeasantMenu_CurrentActionUnk)(
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderPeasantMenu_CurrentActionUnk)(
                     unit, DAT_ButtonX::instance + 0x96, DAT_ButtonY::instance + 10);
                 return;
             case OpenSHC::Map::Buildings::BT_IRONMINE:
@@ -183,7 +183,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
                     OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 10, DAT_ButtonX::instance + 0x96,
                     DAT_ButtonY::instance - 20, OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE);
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderPeasantMenu_CurrentActionUnk)(
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderPeasantMenu_CurrentActionUnk)(
                     unit, DAT_ButtonX::instance + 0x96, DAT_ButtonY::instance);
                 return;
             }
