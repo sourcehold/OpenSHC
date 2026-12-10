@@ -5,6 +5,10 @@
 #include "OpenSHC/Map/WildlifeState.func.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
+// Map.func.hpp above and this include are unused, but the register allocation here depends on which names the
+// translation unit declares: the Ghidra sync that added AITT_DEER..AITT_CAMEL dropped the function from 1.0 to
+// 0.52 in quick_diff, and this include brings it back
+#include "OpenSHC/Map/Buildings/BuildingType.hpp"
 
 #include "OpenSHC/Globals/DAT_AttackInfoDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
