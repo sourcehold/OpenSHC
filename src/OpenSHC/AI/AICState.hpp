@@ -50,11 +50,9 @@ namespace AI {
         void operator=(AICState const&);
 
     public:
-        AICState() {};
-        ~AICState() {};
+        ~AICState();
 
-        // Constructor
-        AICState* Constructor_AICState();
+        AICState();
 
         void wipeAICMemory();
 

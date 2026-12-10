@@ -8,7 +8,7 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0045F130
-    TextEditorState* TextEditorState::Constructor_TextEditorState()
+    TextEditorState::TextEditorState()
     {
         this->isDialogStateInitialized = 0;
         this->helpDialogVariant = 0;
@@ -36,7 +36,16 @@ namespace Text {
         for (int i = 0; i < 20; ++i) {
             this->intArray1[i] = 0;
         }
-        return this;
+    }
+
+    // The original linker folds this into AlphaAndButtonSurface::~AlphaAndButtonSurface (0x0045D0B0), whose code is
+    // identical: both free the buffer at offset 0.
+    // FUNCTION: STRONGHOLDCRUSADER 0x0045D0B0 FOLDED
+    TextEditorState::~TextEditorState()
+    {
+        if (this->DAT_PointerToTemporaryTextMemory != NULL) {
+            MACRO_CALL(OpenSHC::OS_Func::_free_base)(this->DAT_PointerToTemporaryTextMemory);
+        }
     }
 
 }

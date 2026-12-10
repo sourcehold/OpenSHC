@@ -20,10 +20,6 @@ namespace Map {
 
         // Constructor
 
-        MACRO_FUNCTION_RESOLVER(LandscapeState* (LandscapeState::*)(), false, Address::SHC_3BB0A8C1_0x004F3930,
-            &LandscapeState::Construct_LandscapeState)
-        Construct_LandscapeState;
-
         MACRO_FUNCTION_RESOLVER(TreeType (LandscapeState::*)(MappersEnum), false, Address::SHC_3BB0A8C1_0x004F1A60,
             &LandscapeState::mapUITreeTypeToLogicalTreeType)
         mapUITreeTypeToLogicalTreeType;

@@ -31,11 +31,9 @@ namespace IO {
         void operator=(DecoderState const&);
 
     public:
-        DecoderState() {};
-        ~DecoderState() {};
+        ~DecoderState();
 
-        // Constructor
-        DecoderState* Constructor_DecoderState();
+        DecoderState();
 
         int compressRLE(char* src, void* dst, int size);
 

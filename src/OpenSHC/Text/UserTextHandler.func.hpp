@@ -12,10 +12,6 @@ namespace Text {
 
         // Constructor
 
-        MACRO_FUNCTION_RESOLVER(UserTextHandler* (UserTextHandler::*)(), false, Address::SHC_3BB0A8C1_0x004694A0,
-            &UserTextHandler::Constructor_UserTextHandler)
-        Constructor_UserTextHandler;
-
         MACRO_FUNCTION_RESOLVER(
             void (UserTextHandler::*)(int), false, Address::SHC_3BB0A8C1_0x00469790, &UserTextHandler::resetToTextIndex)
         resetToTextIndex;

@@ -5,11 +5,7 @@ namespace UI {
     namespace Drawing {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00462FE0
-        AlphaAndButtonSurface* AlphaAndButtonSurface::Constructor_AlphaAndButtonSurface()
-        {
-            this->surfacePtr = NULL;
-            return this;
-        }
+        AlphaAndButtonSurface::AlphaAndButtonSurface() { this->surfacePtr = NULL; }
 
     }
 }

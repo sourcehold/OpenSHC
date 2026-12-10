@@ -18,10 +18,6 @@ namespace UI {
 
             // Constructor
 
-            MACRO_FUNCTION_RESOLVER(WindowAndDirectDraw* (WindowAndDirectDraw::*)(), false,
-                Address::SHC_3BB0A8C1_0x004679F0, &WindowAndDirectDraw::Constructor_WindowAndDirectDraw)
-            Constructor_WindowAndDirectDraw;
-
             MACRO_FUNCTION_RESOLVER(BOOLEnum (WindowAndDirectDraw::*)(LPCSTR, uint), false,
                 Address::SHC_3BB0A8C1_0x00467A90, &WindowAndDirectDraw::createWindow)
             createWindow;
@@ -45,10 +41,6 @@ namespace UI {
             MACRO_FUNCTION_RESOLVER(BOOLEnum (WindowAndDirectDraw::*)(), false, Address::SHC_3BB0A8C1_0x00467EC0,
                 &WindowAndDirectDraw::restoreDXSurfaces)
             restoreDXSurfaces;
-
-            MACRO_FUNCTION_RESOLVER(void (WindowAndDirectDraw::*)(), false, Address::SHC_3BB0A8C1_0x0046F730,
-                &WindowAndDirectDraw::cleanDirectDraw)
-            cleanDirectDraw;
 
             MACRO_FUNCTION_RESOLVER(void (WindowAndDirectDraw::*)(), false, Address::SHC_3BB0A8C1_0x0046F750,
                 &WindowAndDirectDraw::setWindowStyleRectAndPosition)

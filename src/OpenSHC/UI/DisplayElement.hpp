@@ -43,11 +43,7 @@ namespace UI {
         void operator=(DisplayElement const&);
 
     public:
-        DisplayElement() {};
-        ~DisplayElement() {};
-
-        // Constructor
-        DisplayElement* Constructor_DisplayElement(eOnScreenText elementID, int xPos, int yPos, dword elementState,
+        DisplayElement(eOnScreenText elementID, int xPos, int yPos, dword elementState,
             DisplayElementRenderFunc* renderFunction, DisplayElementPositionModifier positionModifier);
     };
 

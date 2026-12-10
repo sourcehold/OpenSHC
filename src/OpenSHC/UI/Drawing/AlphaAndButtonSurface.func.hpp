@@ -15,17 +15,9 @@ namespace UI {
 
             // Constructor
 
-            MACRO_FUNCTION_RESOLVER(AlphaAndButtonSurface* (AlphaAndButtonSurface::*)(), false,
-                Address::SHC_3BB0A8C1_0x00462FE0, &AlphaAndButtonSurface::Constructor_AlphaAndButtonSurface)
-            Constructor_AlphaAndButtonSurface;
-
             MACRO_FUNCTION_RESOLVER(void (AlphaAndButtonSurface::*)(int), false, Address::SHC_3BB0A8C1_0x004246E0,
                 &AlphaAndButtonSurface::renderNonInteractingButtonBackground)
             renderNonInteractingButtonBackground;
-
-            MACRO_FUNCTION_RESOLVER(void (AlphaAndButtonSurface::*)(), false, Address::SHC_3BB0A8C1_0x0045D0B0,
-                &AlphaAndButtonSurface::freeMemory)
-            freeMemory;
 
             MACRO_FUNCTION_RESOLVER(void (AlphaAndButtonSurface::*)(), false, Address::SHC_3BB0A8C1_0x00462FF0,
                 &AlphaAndButtonSurface::prepareButtonAndAlphaSurface)

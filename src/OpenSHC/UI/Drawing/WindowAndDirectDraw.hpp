@@ -89,11 +89,7 @@ namespace UI {
             void operator=(WindowAndDirectDraw const&);
 
         public:
-            WindowAndDirectDraw() {};
-            ~WindowAndDirectDraw() {};
-
-            // Constructor
-            WindowAndDirectDraw* Constructor_WindowAndDirectDraw();
+            WindowAndDirectDraw();
 
             BOOLEnum createWindow(LPCSTR windowName, uint cursorResource);
 
@@ -107,7 +103,7 @@ namespace UI {
 
             BOOLEnum restoreDXSurfaces();
 
-            void cleanDirectDraw();
+            ~WindowAndDirectDraw();
 
             void setWindowStyleRectAndPosition();
 

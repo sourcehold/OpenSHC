@@ -8,7 +8,7 @@ namespace UI {
     namespace Drawing {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00455050
-        TextureRenderCore* TextureRenderCore::Constructor_TextureRenderCore(
+        TextureRenderCore::TextureRenderCore(
             int processedImageDataBufferSize, int gmAndGfxImageDataBufferSize, int unknownMemSize)
         {
             // the buffer sizes are kept here and allocated below; the second unknown buffer is half the first
@@ -35,18 +35,17 @@ namespace UI {
                 = (byte*)MACRO_CALL(OpenSHC::OS_Func::_malloc)(this->gmProcessedImageDataBufferSize_0x74);
             if (!this->gmProcessedImageData) {
                 this->bufferAllocStateUnk_0x0 = 1;
-                return this;
             }
             if (unknownMemSize != 0) {
                 this->unknownMemPtr_1_0x80 = MACRO_CALL(OpenSHC::OS_Func::_malloc)(this->unknownMemSize_1_0x7c);
                 if (!this->unknownMemPtr_1_0x80) {
                     this->bufferAllocStateUnk_0x0 = 2;
-                    return this;
+                    return;
                 }
                 this->address2 = MACRO_CALL(OpenSHC::OS_Func::_malloc)(this->unknownMemSize_2_0x84);
                 if (!this->address2) {
                     this->bufferAllocStateUnk_0x0 = 3;
-                    return this;
+                    return;
                 }
             } else {
                 this->unknownMemPtr_1_0x80 = NULL;
@@ -56,7 +55,7 @@ namespace UI {
                 = (byte*)MACRO_CALL(OpenSHC::OS_Func::_malloc)(this->gmAndGfxImageDataBufferSize_0x8c);
             if (!this->gmAndGfxImageDataBuffer) {
                 this->bufferAllocStateUnk_0x0 = 1;
-                return this;
+                return;
             }
             this->totalLoadedGfx = 0;
             this->colorPaletteOverride = 0;
@@ -66,7 +65,7 @@ namespace UI {
             for (int i = 0; i < countof(this->bitmapFaceSizes); ++i) {
                 this->bitmapFaceSizes[i] = 0;
             }
-            return this;
+            return;
         }
 
     }

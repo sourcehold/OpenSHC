@@ -41,11 +41,9 @@ namespace Text {
         void operator=(UserTextHandler const&);
 
     public:
-        UserTextHandler() {};
-        ~UserTextHandler() {};
+        ~UserTextHandler();
 
-        // Constructor
-        UserTextHandler* Constructor_UserTextHandler();
+        UserTextHandler();
 
         void resetToTextIndex(int textIndex);
 

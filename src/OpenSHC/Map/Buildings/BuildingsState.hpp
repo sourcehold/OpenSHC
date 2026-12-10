@@ -82,11 +82,9 @@ namespace Map {
             void operator=(BuildingsState const&);
 
         public:
-            BuildingsState() {};
-            ~BuildingsState() {};
+            ~BuildingsState();
 
-            // Constructor
-            BuildingsState* Constructor_BuildingsState();
+            BuildingsState();
 
             int getBuildingResourceAmountByUid(int buildingID, int param_2, ResourceType param_3);
 

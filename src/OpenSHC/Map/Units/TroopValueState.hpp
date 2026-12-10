@@ -45,11 +45,9 @@ namespace Map {
             void operator=(TroopValueState const&);
 
         public:
-            TroopValueState() {};
-            ~TroopValueState() {};
+            ~TroopValueState();
 
-            // Constructor
-            TroopValueState* Constructor_TroopValueState();
+            TroopValueState();
 
             void clearAttackInfo();
 

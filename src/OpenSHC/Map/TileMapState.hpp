@@ -266,11 +266,9 @@ namespace Map {
         void operator=(TileMapState const&);
 
     public:
-        TileMapState() {};
-        ~TileMapState() {};
+        ~TileMapState();
 
-        // Constructor
-        TileMapState* Constructor_TileMapState();
+        TileMapState();
 
         void processEntityDamageToBuildingCollateralThunk(
             int tile, uint x_2, uint y_2, int damage, int playerID, undefined4 unused);

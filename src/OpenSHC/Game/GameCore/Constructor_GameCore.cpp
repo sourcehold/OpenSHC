@@ -4,7 +4,7 @@ namespace OpenSHC {
 namespace Game {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0046B1F0
-    GameCore* GameCore::Constructor_GameCore()
+    GameCore::GameCore()
     {
         this->currentMenuViewType = UI::Enums::MVT_NO_VIEW;
         this->unknownAlwaysZero01 = 0;
@@ -47,7 +47,6 @@ namespace Game {
         this->viewportFocusBeforeMarketHotkey = -1;
         this->viewportFocusBeforeKeepHotkey = -1;
         this->viewportFocusBeforeArmoryHotkey = -1;
-        return this;
     }
 
 }

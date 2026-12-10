@@ -73,7 +73,7 @@ namespace Audio {
 
         public:
             SoundSystem() {};
-            ~SoundSystem() {};
+            ~SoundSystem();
 
             void endSpeechStreamsAndResetLoopFlags();
 
