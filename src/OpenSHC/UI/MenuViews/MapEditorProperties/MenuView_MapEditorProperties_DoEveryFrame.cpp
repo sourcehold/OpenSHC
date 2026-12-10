@@ -3,9 +3,9 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
@@ -39,7 +39,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042E0D0
         void MapEditorProperties::MenuView_MapEditorProperties_DoEveryFrame()
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
                 DAT_TextureRenderCoreObject::ptr)(0,
                 (DAT_WindowAndDirectDraw::instance.resolutionX
                     - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
@@ -48,8 +48,7 @@ namespace UI {
                     - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
                     / 2);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderBanner, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderBanner, DAT_PencilRenderCore::ptr)(
                 DAT_MenuHandlerState::instance.x + 48, DAT_MenuHandlerState::instance.y + 6, 704, 50);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             if (DAT_GameCore::instance.mapLoadedForEditor) {
@@ -212,40 +211,39 @@ namespace UI {
                 switch (mapSize) {
                 case OpenSHC::Map::MC_MAP_SIZE_300:
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                         centerX - 75, centerY - 75, centerX + 73, centerY + 74, COL_BLACK::instance.shortValue);
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                         centerX - 76, centerY - 76, centerX + 74, centerY + 75, COL_BLACK::instance.shortValue);
                     break;
                 case OpenSHC::Map::MC_MAP_SIZE_200:
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                         centerX - 98, centerY - 99, centerX + 99, centerY + 99, COL_BLACK::instance.shortValue);
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                         centerX - 99, centerY - 100, centerX + 100, centerY + 100, COL_BLACK::instance.shortValue);
                     break;
                 case OpenSHC::Map::MC_MAP_SIZE_160:
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                         centerX - 78, centerY - 79, centerX + 78, centerY + 77, COL_BLACK::instance.shortValue);
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                         centerX - 79, centerY - 80, centerX + 79, centerY + 78, COL_BLACK::instance.shortValue);
                     break;
                 default:
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                         centerX - 100, centerY - 100, centerX + 99, centerY + 100, COL_BLACK::instance.shortValue);
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                         centerX - 101, centerY - 101, centerX + 100, centerY + 101, COL_BLACK::instance.shortValue);
                     break;
                 }
                 int const right = width + left;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
-                    right
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(right
                         - MACRO_CALL_MEMBER(
                             OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(sizeText, 19)
                         - 15,

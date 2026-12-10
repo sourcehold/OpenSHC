@@ -6,8 +6,8 @@
 #include "OpenSHC/AI/AINervousDestroyBuildingCategory.hpp"
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/AI/AIVUnitType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
@@ -17,8 +17,8 @@ namespace AI {
         using OpenSHC::AI::AINervousDestroyBuildingCategory;
         using OpenSHC::AI::AIUnitBehaviourType;
         using OpenSHC::AI::AIVUnitType;
-        using OpenSHC::Commands::MappersEnum;
         using OpenSHC::Game::Resources::ResourceType;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 

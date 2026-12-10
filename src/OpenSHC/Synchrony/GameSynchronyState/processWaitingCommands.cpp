@@ -1,15 +1,15 @@
 #include "../GameSynchronyState.func.hpp"
 
-#include "OpenSHC/Commands/GameCommandScheduling.hpp"
-#include "OpenSHC/Commands/GameCommandState.hpp"
+#include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
+#include "OpenSHC/Synchrony/GameCommandState.hpp"
 
 #include "OpenSHC/Globals/DAT_ProtocolDefinedData.hpp"
 
 namespace OpenSHC {
 namespace Synchrony {
 
-    using Commands::GameCommandScheduling;
-    using Commands::GameCommandState;
+    using Synchrony::GameCommandScheduling;
+    using Synchrony::GameCommandState;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004892F0
     void GameSynchronyState::processWaitingCommands()
@@ -32,12 +32,12 @@ namespace Synchrony {
                 this->DAT_GameCommandParam2 = 0;
                 this->DAT_GameCommandParam1 = 0;
                 this->DAT_GameCommandParam0 = 0;
-                this->DAT_CommandActionPlan = Commands::GCS_EXECUTE;
+                this->DAT_CommandActionPlan = Synchrony::GCS_EXECUTE;
                 this->DAT_CommandParameterOffset = 0;
                 DAT_ProtocolDefinedData::instance
                     .commandFunctions[this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType]();
                 ++_gameCommandID;
-                this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Commands::GCS_PROCESSED;
+                this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Synchrony::GCS_PROCESSED;
                 ++_selected;
             }
         }

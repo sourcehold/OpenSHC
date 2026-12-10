@@ -1,11 +1,11 @@
 #include "../InGameMenu.func.hpp"
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/ButtonGmData.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
@@ -207,7 +207,7 @@ namespace UI {
                                 picture = 59;
                                 break;
                             }
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
                                     .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
@@ -227,12 +227,12 @@ namespace UI {
                 }
             }
             // held as a pointer: the original keeps it in ecx across the getPictureNumberInGm call
-            OpenSHC::UI::Rendering::ButtonGmData* const buttonGmData
+            OpenSHC::UI::Drawing::ButtonGmData* const buttonGmData
                 = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                (OpenSHC::DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
                     DAT_ButtonCurrentlyInteracting::instance)
                     + pictureOffset,
                 DAT_ButtonX::instance, DAT_ButtonY::instance);
@@ -243,17 +243,17 @@ namespace UI {
                 + pictureOffset;
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             if (button == -4) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                     DAT_ButtonX::instance - 1, DAT_ButtonY::instance + 17, DAT_ButtonX::instance - 1,
                     DAT_ButtonH::instance + DAT_ButtonY::instance - 1, COL_BLACK::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                     DAT_ButtonX::instance - 2, DAT_ButtonY::instance + 17, DAT_ButtonX::instance - 2,
                     DAT_ButtonH::instance + DAT_ButtonY::instance - 1, COL_BLACK::instance.shortValue);
                 return;
             }
             if (button == 71) {
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderScribeFrame)();
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderGoldValue)();
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScribeFrame)();
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGoldValue)();
             }
         }
 

@@ -35,7 +35,7 @@ namespace Map {
                 DAT_TileMapState::instance.buildingPlacementFail = 0;
                 DAT_TileMapState::instance.skipPlacementCheck = 1;
                 MACRO_CALL_MEMBER(TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(
-                    owner, x, y, Commands::M_MAPPER_DRAWBRIDGE, 5, orientation);
+                    owner, x, y, Map::M_MAPPER_DRAWBRIDGE, 5, orientation);
             }
         }
     }
