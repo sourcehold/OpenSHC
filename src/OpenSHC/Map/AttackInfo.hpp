@@ -15,7 +15,6 @@
 #include "OpenSHC/Map/AttackInfoSubArrayElement3.hpp"
 #include "OpenSHC/Map/AttackInfoSubElement.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveStateInt.hpp"
-#include "OpenSHC/Map/Units/Attack/TribeSizesPerTribeType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {
@@ -28,7 +27,6 @@ namespace Map {
     using OpenSHC::Map::AttackInfoSubArrayElement3;
     using OpenSHC::Map::AttackInfoSubElement;
     using OpenSHC::Map::Enums::AttackWaveStateInt;
-    using OpenSHC::Map::Units::Attack::TribeSizesPerTribeType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
 #pragma pack(push, 1)
