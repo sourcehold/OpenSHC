@@ -6,8 +6,8 @@
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/SaveLoadMap.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-macros.hpp"
 
@@ -52,7 +52,7 @@ namespace UI {
                 if (action != UI::Enums::MMT_SAVE_MAP) {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = i;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        (Commands::GameCommandType)50);
+                        Synchrony::GCT_UNKNOWN_50);
                 }
             }
         } else {

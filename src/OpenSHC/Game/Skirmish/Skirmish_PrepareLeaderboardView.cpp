@@ -107,6 +107,8 @@ namespace Game {
                         if (second >= 'A' && second <= 'Z') {
                             second += 'a' - 'A';
                         }
+                        // sort key: the first two letters, lower-cased, as one number, so the names sort
+                        // alphabetically; negated like the keys of the other columns
                         INT_ARRAY_00ed2be0::instance[INT_00eb9b60::instance] = -1 - first * 256 - second;
                         INT_ARRAY_00ed27f0::instance[INT_00eb9b60::instance] = i;
                         INT_00eb9b60::instance++;

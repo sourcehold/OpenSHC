@@ -62,11 +62,11 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 17) {
-            if (actionParam == Map::Buildings::BT_WOODCUTTERSHUT && (int)DAT_00df5590::instance < 4) {
+            if (actionParam == Map::Buildings::BT_WOODCUTTERSHUT && DAT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 21) {
-            if (actionParam == Map::Buildings::BT_HUNTERSHUT && (int)DAT_00df5590::instance < 4) {
+            if (actionParam == Map::Buildings::BT_HUNTERSHUT && DAT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 24) {

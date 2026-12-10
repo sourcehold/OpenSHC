@@ -14,6 +14,7 @@ namespace Map {
         DAT_GameState::instance.mapAndTime.field3183_0x27dc = 0;
         DAT_GameState::instance.mapAndTime.militaryCampaignFlags = 0;
         DAT_GameState::instance.mapAndTime.yearCopy = DAT_GameState::instance.mapAndTime.year;
+        // the last four campaign missions (17-20) move the event a few months on
         if (DAT_GameCore::instance.missionNumber1to20 == 17) {
             DAT_GameState::instance.mapAndTime.yearCopy = DAT_GameState::instance.mapAndTime.year;
             DAT_GameState::instance.mapAndTime.monthCopy = DAT_GameState::instance.mapAndTime.month + 1;
@@ -30,6 +31,8 @@ namespace Map {
         } else {
             return;
         }
+        // fixme: the original wraps month/year here, not the monthCopy/yearCopy it just advanced, so monthCopy can
+        // end up at 12 or more
         if (DAT_GameState::instance.mapAndTime.month >= 12) {
             DAT_GameState::instance.mapAndTime.month -= 12;
             DAT_GameState::instance.mapAndTime.year++;

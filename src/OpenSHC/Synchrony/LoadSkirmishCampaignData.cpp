@@ -6,10 +6,10 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/CampaignTrailMission.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/CHAR_ARRAY_00eb0ab0.hpp"
@@ -32,7 +32,7 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
     } else if (DAT_GameCore::instance.currentTrailType == Game::TT_WARCHEST) {
         mission = &DAT_SkirmishDefinedData::instance.WarchestTrailMissions[missionID];
     }
-    strcpy(CHAR_ARRAY_00eb0ab0::instance, (char*)mission->mapNameAddress);
+    strcpy(CHAR_ARRAY_00eb0ab0::instance, mission->mapNameAddress);
     MACRO_CALL(OS_Func::_memset)(
         DAT_GameSynchronyState::instance.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState::instance.DAT_PlayerNames));
     int player = 0;
@@ -47,15 +47,15 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
     DAT_GameSynchronyState::instance.isHost = TRUE;
     DAT_GameSynchronyState::instance.currentGameMode = Game::GM_SKIRMISH_SINGLE_PLAYER;
     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-        Commands::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+        Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
     // the mission lists the AI of every player after the first, which is the human
     for (int i = 1; i < mission->numberOfPlayers; i++) {
-        DAT_GameSynchronyState::instance.currentAIArray[i + 1] = (&mission->player1AI)[i];
+        DAT_GameSynchronyState::instance.currentAIArray[i + 1] = mission->playerAI[i];
         MACRO_CALL(Synchrony_Func::ResetAiVariationArrayValue)(i + 1);
     }
     MACRO_CALL(Synchrony_Func::SetAIPlayerNickNames)();
     for (int i = 0; i < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray) - 1; i++) {
-        DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = (&mission->team1)[i];
+        DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = mission->teams[i];
         if (i >= mission->numberOfPlayers) {
             DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = -1;
         }
@@ -88,8 +88,8 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
         sizeof(DAT_GameSynchronyState::instance.playerPositionsArray));
     // position N of the map goes to the player that lists it
     for (int i = 0; i < countof(DAT_GameSynchronyState::instance.playerPositionsArray); i++) {
-        if ((&mission->position1)[i] != 0) {
-            DAT_GameSynchronyState::instance.playerPositionsArray[(&mission->position1)[i] - 1] = i;
+        if (mission->positions[i] != 0) {
+            DAT_GameSynchronyState::instance.playerPositionsArray[mission->positions[i] - 1] = i;
         }
     }
 }
