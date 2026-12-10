@@ -5,7 +5,7 @@
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 
@@ -55,7 +55,7 @@ namespace AI {
             MACRO_CALL_MEMBER(
                 OpenSHC::Map::Units::TroopValueState_Func::placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers,
                 DAT_TroopValueState::ptr)(
-                tribeID, OpenSHC::Commands::M_MAPPER_TUNNEL_CONSTRUCTION, 50, (UnitInstructionType)21);
+                tribeID, OpenSHC::Map::M_MAPPER_TUNNEL_CONSTRUCTION, 50, (UnitInstructionType)21);
         }
     }
 

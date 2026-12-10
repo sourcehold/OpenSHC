@@ -6,7 +6,7 @@
 #include "OpenSHC/AI/AITypeInt.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 
@@ -18,7 +18,7 @@
 namespace OpenSHC {
 namespace AI {
 
-    using OpenSHC::Commands::MappersEnum;
+    using OpenSHC::Map::MappersEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004CEFD0
     void AICState::useAITribe_0x12_toPlaceSiegeTentsAndAssignEngineers(int playerID)

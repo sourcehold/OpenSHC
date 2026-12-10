@@ -1,7 +1,7 @@
 #include "../ProgressBarBox.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -52,8 +52,7 @@ namespace UI {
                 int barY = top + 65;
                 // the bar's x: the original keeps it in y's place on the stack, so it is assigned to y
                 y = barInset + x;
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                     y, barY, x - barInset + width, top + 80, COL_VERY_SOFT_YELLOW::instance.shortValue);
                 DAT_MenuTextInputState::instance.progressBarY = barY;
                 DAT_MenuTextInputState::instance.progressBarX = y;
@@ -62,7 +61,7 @@ namespace UI {
                 int barY = top + 65;
                 // the bar's x: the original keeps it in y's place on the stack, so it is assigned to y
                 y = barInset + x;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
                     y, barY, x - barInset + width, top + 80);
                 DAT_MenuTextInputState::instance.progressBarY = barY;
                 DAT_MenuTextInputState::instance.progressBarX = y;

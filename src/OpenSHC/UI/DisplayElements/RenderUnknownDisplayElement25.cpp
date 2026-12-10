@@ -1,7 +1,7 @@
 #include "../DisplayElements.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 
@@ -44,7 +44,7 @@ namespace UI {
                 }
                 DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+                    OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
                     posX + column * 200 - 95, posY - 5, posX + column * 200 + 95, posY + 50, 16);
                 DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow,
@@ -71,12 +71,14 @@ namespace UI {
                 int divisor = 10000000;
                 BOOL numberStarted = FALSE;
                 int digit = 7;
+                // the column's offset in a local of its own puts its sum in front of the loop's start value
+                int const columnX = column * 200;
                 for (int digitOffsetX = 77; digitOffsetX >= 0; digitOffsetX -= 11) {
                     int const digitValue
                         = (DAT_GameState::instance.playerDataArray[player].field_0x229c / divisor) % 10;
                     if (digitValue != 0 || numberStarted || digit == 0) {
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                            digitValue, posX + column * 200 + numberWidth / 2 - digitOffsetX, posY + 25,
+                            digitValue, posX + columnX + numberWidth / 2 - digitOffsetX, posY + 25,
                             OpenSHC::Text::TTA_RIGHT,
                             DAT_RenderingDefinedData::instance
                                 .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[player]],

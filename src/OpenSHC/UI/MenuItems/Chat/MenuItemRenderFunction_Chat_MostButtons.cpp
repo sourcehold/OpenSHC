@@ -2,9 +2,9 @@
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -53,7 +53,7 @@ namespace UI {
                         }
                         DAT_ButtonCurrentlyInteracting::instance
                             = DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[player] != 0;
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                             AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                         if (!DAT_ButtonCurrentlyInteracting::instance) {
                             MACRO_CALL_MEMBER(
@@ -78,11 +78,11 @@ namespace UI {
                                 if (DAT_GameState::instance.mapAndTime.playerTeams[teammate]
                                     == DAT_GameState::instance.mapAndTime.playerTeams[player]) {
                                     int const left = DAT_ButtonX::instance + offsetX;
-                                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                                         DAT_PencilRenderCore::ptr)(left + 4, DAT_ButtonY::instance + 4, left + 12,
                                         DAT_ButtonY::instance + 6,
                                         MACRO_CALL_MEMBER(
-                                            OpenSHC::UI::Rendering::TextureRenderCore_Func::transformBGR24ToScreenColor,
+                                            OpenSHC::UI::Drawing::TextureRenderCore_Func::transformBGR24ToScreenColor,
                                             DAT_TextureRenderCoreObject::ptr)(DAT_RenderingDefinedData::instance
                                                 .ColorArray[DAT_BlendingDefinedData::instance
                                                         .PlayerSlotUnitColor[teammate]]));
@@ -95,7 +95,7 @@ namespace UI {
                         DAT_ButtonUnknownZero::instance = TRUE;
                     }
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     int const textX = DAT_ButtonX::instance + DAT_ButtonW::instance / 2;
                     int const textY = DAT_ButtonY::instance + 7;

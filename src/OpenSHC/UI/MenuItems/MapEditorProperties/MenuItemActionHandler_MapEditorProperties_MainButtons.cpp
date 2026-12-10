@@ -8,15 +8,15 @@
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/WindowAndDirectDraw.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -104,7 +104,7 @@ namespace UI {
                     return;
                 }
                 INT_00b95f68::instance = TRUE;
-                DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
+                DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
                 DAT_GameCore::instance.gameMode_2 = Game::GM_EDITOR;
                 DAT_GameCore::instance.missionNumber1to20 = 27;
                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
@@ -117,16 +117,16 @@ namespace UI {
                 DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
                 // the feature tab has a multiplayer version; the one that fits the map is opened
                 if (DAT_GameCore::instance.landscapingmenuMenuTabToSwitchTo.buildMenuTab
-                        == Commands::M_MAPPER_SUB_MODE_FEATURE
+                        == Map::M_MAPPER_SUB_MODE_FEATURE
                     && DAT_GameCore::instance.U2_mapType_singleOrMulti >= 1) {
                     DAT_GameCore::instance.landscapingmenuMenuTabToSwitchTo.buildMenuTab
-                        = Commands::M_MAPPER_SUB_MODE_FEATURE_MP;
+                        = Map::M_MAPPER_SUB_MODE_FEATURE_MP;
                 }
                 if (DAT_GameCore::instance.landscapingmenuMenuTabToSwitchTo.buildMenuTab
-                        == Commands::M_MAPPER_SUB_MODE_FEATURE_MP
+                        == Map::M_MAPPER_SUB_MODE_FEATURE_MP
                     && DAT_GameCore::instance.U2_mapType_singleOrMulti == 0) {
                     DAT_GameCore::instance.landscapingmenuMenuTabToSwitchTo.buildMenuTab
-                        = Commands::M_MAPPER_SUB_MODE_FEATURE;
+                        = Map::M_MAPPER_SUB_MODE_FEATURE;
                 }
                 MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
                     UI::Enums::MVT_MAP_EDITOR_LANDSCAPING, 0);
@@ -142,11 +142,11 @@ namespace UI {
                     UI::Enums::MMT_PROGRESS_BAR_BOX, FALSE);
                 MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::renderMenuModal, DAT_MenuModalComposition1::ptr)();
                 MACRO_CALL_MEMBER(
-                    UI::Rendering::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(0);
+                    UI::Drawing::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(0);
                 // "auto_backup_map.map"
                 MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
                     IO::FRT_MAPS, STR_AutoBackupMap);
-                FilePackagerObj::instance.loadAndSaveBarFunc = MACRO_CALL(UI::Rendering_Func::RenderLoadAndSaveBar);
+                FilePackagerObj::instance.loadAndSaveBarFunc = MACRO_CALL(UI::Drawing_Func::RenderLoadAndSaveBar);
                 MACRO_CALL_MEMBER(IO::FilePackager_Func::writeMapOrSaveFile, FilePackagerObj::ptr)(
                     DAT_MapDefinedData::instance.MapSectionAddressArray);
                 if (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
@@ -158,7 +158,7 @@ namespace UI {
                     UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                 DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
                 DAT_GameSynchronyState::instance.currentPlayerFullIDArray[1] = 1;
-                DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
+                DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
                 DAT_GameCore::instance.gameMode_2 = Game::GM_BUILDERUnk;
                 DAT_GameCore::instance.field_0x6c = 1;
                 DAT_GameState::instance.mapAndTime.difficulty = 1;

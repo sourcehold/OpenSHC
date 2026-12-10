@@ -13,6 +13,7 @@
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalTypeInt.hpp"
 #include "OpenSHC/UI/ScrollSpeedInt.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {
 namespace UI {
@@ -22,6 +23,7 @@ namespace UI {
     using OpenSHC::UI::Enums::CursorTypeInt;
     using OpenSHC::UI::Enums::MenuModalType;
     using OpenSHC::UI::Enums::MenuModalTypeInt;
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
 #pragma pack(push, 1)
 
@@ -45,12 +47,12 @@ namespace UI {
         undefined4 pendingSettingBubbleHelp; // 0x00000038 length: 4
         undefined1 pendingUnusedOption1; // 0x0000003C length: 1
         undefined1 padding_0x3d[3]; // 0x0000003D length: 3
-        undefined4 DAT_SoundActiveMenuVar; // 0x00000040 length: 4
+        BOOLEnum DAT_SoundActiveMenuVar; // 0x00000040 length: 4
         undefined4 pendingStreamVolume0; // 0x00000044 length: 4
         undefined4 pendingStreamVolume1; // 0x00000048 length: 4
         undefined4 pendingStreamVolume3; // 0x0000004C length: 4
         CursorTypeInt menuCursorType; // 0x00000050 length: 4
-        undefined4 DAT_GenieVoiceActiveMenuVar; // 0x00000054 length: 4
+        BOOLEnum DAT_GenieVoiceActiveMenuVar; // 0x00000054 length: 4
         undefined4 DAT_MenuOptionsActionParameter; // 0x00000058 length: 4
         MenuModalTypeInt currentModalDialog; // 0x0000005C length: 4
         MenuModalTypeInt previousModalDialogs[5]; // 0x00000060 length: 20
