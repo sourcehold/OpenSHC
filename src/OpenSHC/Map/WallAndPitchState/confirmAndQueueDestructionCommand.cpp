@@ -1,7 +1,7 @@
 #include "../WallAndPitchState.func.hpp"
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -11,7 +11,7 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Commands::GameCommandType;
+    using OpenSHC::Synchrony::GameCommandType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x005118C0
@@ -29,7 +29,7 @@ namespace Map {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 100;
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = uid;
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_DESTROY_BUILDING);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_DESTROY_BUILDING);
                     break;
                 }
                 case 1: {

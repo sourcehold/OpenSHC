@@ -1,7 +1,7 @@
 #include "../Chat.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -20,7 +20,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047FFE0
         void Chat::MenuItemRenderFunction_Chat_TauntButtons(int taunt, ...)
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                 AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             if (taunt < 10) {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(

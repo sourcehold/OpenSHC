@@ -14,63 +14,63 @@ namespace Map {
             *pStone = this->buildingCosts[buildingType].requiredStone_0x4;
             *pGold = this->buildingCosts[buildingType].requiredGold;
             switch (commandBuildingType) {
-            case Commands::M_MAPPER_PEOPLE_ARCHERS:
+            case Map::M_MAPPER_PEOPLE_ARCHERS:
                 *pGold = 12;
                 break;
-            case Commands::M_MAPPER_PEOPLE_SPEARMEN:
+            case Map::M_MAPPER_PEOPLE_SPEARMEN:
                 *pGold = 8;
                 break;
-            case Commands::M_MAPPER_PEOPLE_PIKEMEN:
-            case Commands::M_MAPPER_PEOPLE_MACEMEN:
-            case Commands::M_MAPPER_PEOPLE_XBOWMEN:
-            case Commands::M_MAPPER_PEOPLE_TUNNELERS:
+            case Map::M_MAPPER_PEOPLE_PIKEMEN:
+            case Map::M_MAPPER_PEOPLE_MACEMEN:
+            case Map::M_MAPPER_PEOPLE_XBOWMEN:
+            case Map::M_MAPPER_PEOPLE_TUNNELERS:
                 *pGold = 20;
                 break;
-            case Commands::M_MAPPER_PEOPLE_SWORDSMEN:
-            case Commands::M_MAPPER_PEOPLE_KNIGHTS:
+            case Map::M_MAPPER_PEOPLE_SWORDSMEN:
+            case Map::M_MAPPER_PEOPLE_KNIGHTS:
                 *pGold = 40;
                 break;
-            case Commands::M_MAPPER_MOAT:
-            case Commands::M_MAPPER_PEOPLE_LADDERMEN:
+            case Map::M_MAPPER_MOAT:
+            case Map::M_MAPPER_PEOPLE_LADDERMEN:
                 *pGold = 1;
                 break;
-            case Commands::M_MAPPER_PEOPLE_ENGINEERS:
+            case Map::M_MAPPER_PEOPLE_ENGINEERS:
                 *pGold = 30;
                 break;
-            case Commands::M_MAPPER_PEOPLE_MONKS:
+            case Map::M_MAPPER_PEOPLE_MONKS:
                 *pGold = 10;
                 break;
-            case Commands::M_MAPPER_PITCH_DITCH:
+            case Map::M_MAPPER_PITCH_DITCH:
                 *pGold = 2;
                 break;
-            case Commands::M_MAPPER_KILLING_PIT:
-            case Commands::M_MAPPER_BRAZIER:
+            case Map::M_MAPPER_KILLING_PIT:
+            case Map::M_MAPPER_BRAZIER:
                 *pGold = 5;
                 break;
-            case Commands::M_MAPPER_PEOPLE_CATAPULTS:
+            case Map::M_MAPPER_PEOPLE_CATAPULTS:
                 *pGold = this->buildingCosts[BT_CATAPULT].requiredGold;
                 break;
-            case Commands::M_MAPPER_PEOPLE_TREBUCHETS:
+            case Map::M_MAPPER_PEOPLE_TREBUCHETS:
                 *pGold = this->buildingCosts[BT_TREBUCHET].requiredGold;
                 break;
-            case Commands::M_MAPPER_MANGONEL:
+            case Map::M_MAPPER_MANGONEL:
                 *pGold = this->buildingCosts[BT_MANGONEL].requiredGold;
                 break;
-            case Commands::M_MAPPER_BALLISTA:
+            case Map::M_MAPPER_BALLISTA:
                 *pGold = this->buildingCosts[BT_BALLISTA].requiredGold;
                 break;
-            case Commands::M_MAPPER_PEOPLE_PORTABLE_SHIELDS:
+            case Map::M_MAPPER_PEOPLE_PORTABLE_SHIELDS:
                 *pGold = this->buildingCosts[BT_SHIELD].requiredGold;
                 break;
-            case Commands::M_MAPPER_PEOPLE_SIEGE_TOWERS:
+            case Map::M_MAPPER_PEOPLE_SIEGE_TOWERS:
                 // The original reads entry 82 here and entry 83 for battering rams, so one of the two enums
                 // probably has these names swapped.
                 *pGold = this->buildingCosts[BT_BATTERINGRAM].requiredGold;
                 break;
-            case Commands::M_MAPPER_PEOPLE_BATTERING_RAMS:
+            case Map::M_MAPPER_PEOPLE_BATTERING_RAMS:
                 *pGold = this->buildingCosts[BT_SIEGETOWER].requiredGold;
                 break;
-            case Commands::M_MAPPER_PEOPLE_ARAB_BALLISTA:
+            case Map::M_MAPPER_PEOPLE_ARAB_BALLISTA:
                 *pGold = this->buildingCosts[BT_FIREBALLISTA].requiredGold;
                 break;
             }

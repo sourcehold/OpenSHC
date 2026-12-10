@@ -1,8 +1,8 @@
 #include "../General.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -81,12 +81,12 @@ namespace UI {
                 // the colour before the call here and after it below (the other way, the match is lost)
                 if (DAT_ButtonCurrentlyInteracting::instance && DAT_GameSynchronyState::instance.isHost) {
                     color = OpenSHC::Rendering::Colors::COL_CCFAFF;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(
                         DAT_ButtonBackgroundBlendStrength::instance, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 } else {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderNonInteractingButtonBackground,
+                        OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderNonInteractingButtonBackground,
                         AlphaAndButtonSurfaceObj::ptr)(DAT_ButtonBackgroundBlendStrength::instance);
                     color = OpenSHC::Rendering::Colors::COL_C2F0EB;
                 }
@@ -184,11 +184,11 @@ namespace UI {
                 // 206 when the option is on, 208 when it is off
                 // a call in each arm (one call with a conditional expression loses the match)
                 if (DAT_GameSynchronyState::instance.skirmishNoCowThrowing) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 206,
                         DAT_ButtonW::instance + DAT_ButtonX::instance - 50, DAT_ButtonY::instance);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 208,
                         DAT_ButtonW::instance + DAT_ButtonX::instance - 50, DAT_ButtonY::instance);
                 }
@@ -203,11 +203,11 @@ namespace UI {
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 if (DAT_GameSynchronyState::instance.skirmishNoDogs) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 206,
                         DAT_ButtonW::instance + DAT_ButtonX::instance - 50, DAT_ButtonY::instance);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 208,
                         DAT_ButtonW::instance + DAT_ButtonX::instance - 50, DAT_ButtonY::instance);
                 }
@@ -222,11 +222,11 @@ namespace UI {
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 if (DAT_GameSynchronyState::instance.skirmishExtremeMode) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 206,
                         DAT_ButtonW::instance + DAT_ButtonX::instance - 50, DAT_ButtonY::instance);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 208,
                         DAT_ButtonW::instance + DAT_ButtonX::instance - 50, DAT_ButtonY::instance);
                 }
@@ -242,11 +242,11 @@ namespace UI {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 if (DAT_GameSynchronyState::instance.skirmishExtremeMode2
                     && DAT_GameSynchronyState::instance.skirmishExtremeMode) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 206,
                         DAT_ButtonW::instance + DAT_ButtonX::instance - 50, DAT_ButtonY::instance);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 208,
                         DAT_ButtonW::instance + DAT_ButtonX::instance - 50, DAT_ButtonY::instance);
                 }
@@ -261,11 +261,11 @@ namespace UI {
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 if (DAT_GameSynchronyState::instance.skirmishStrongWalls) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 206,
                         DAT_ButtonW::instance + DAT_ButtonX::instance - 50, DAT_ButtonY::instance);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 208,
                         DAT_ButtonW::instance + DAT_ButtonX::instance - 50, DAT_ButtonY::instance);
                 }

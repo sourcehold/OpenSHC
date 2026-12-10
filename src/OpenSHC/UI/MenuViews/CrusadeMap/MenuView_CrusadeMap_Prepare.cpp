@@ -1,7 +1,7 @@
 #include "../CrusadeMap.func.hpp"
 
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -26,17 +26,17 @@ namespace UI {
                 if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
                     DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
                     // "shcx_map.tgx"
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                         DAT_TextureRenderCoreObject::ptr)(s_shcx_map_tgx_005aafcc);
                 } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
                     DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
                     // "skirmish_trail2.tgx"
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                         DAT_TextureRenderCoreObject::ptr)(s_skirmish_trail2_tgx_005aafb8);
                 } else {
                     DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
                     // "skirmish_trail.tgx"
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                         DAT_TextureRenderCoreObject::ptr)(s_skirmish_trail_tgx_005aafa4);
                 }
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();

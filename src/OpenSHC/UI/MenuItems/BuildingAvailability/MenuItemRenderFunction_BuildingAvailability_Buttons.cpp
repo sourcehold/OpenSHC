@@ -1,11 +1,11 @@
 #include "../BuildingAvailability.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -46,7 +46,7 @@ namespace UI {
                     } else {
                         textID = 173;
                     }
-                    MACRO_CALL_MEMBER(Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                    MACRO_CALL_MEMBER(Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     // One call per colour, which MSVC merges (one call with a colour local: quick_diff 0.9000 ->
                     // 0.7763) The position in each branch (once, before the test: quick_diff 0.9000 -> 0.8909)
@@ -78,13 +78,13 @@ namespace UI {
                                             + button - 2000]]
                             .field_0x4[0]
                             .identifier1) {
-                    case Commands::M_MAPPER_FLETCHER:
-                    case Commands::M_MAPPER_POLETURNER:
-                    case Commands::M_MAPPER_BLACKSMITH:
-                    case Commands::M_MAPPER_BARRACKS_EURO:
-                    case Commands::M_MAPPER_BARRACKS_ARAB:
+                    case Map::M_MAPPER_FLETCHER:
+                    case Map::M_MAPPER_POLETURNER:
+                    case Map::M_MAPPER_BLACKSMITH:
+                    case Map::M_MAPPER_BARRACKS_EURO:
+                    case Map::M_MAPPER_BARRACKS_ARAB:
                         DAT_ButtonUnknownZero::instance = FALSE;
-                        MACRO_CALL_MEMBER(Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                        MACRO_CALL_MEMBER(Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                             AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                         // One call per colour (one call with a colour local: quick_diff 0.9000 -> 0.8018)
                         if (!DAT_ButtonCurrentlyInteracting::instance) {
@@ -109,21 +109,21 @@ namespace UI {
                 case -2:
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    MACRO_CALL_MEMBER(
-                        Rendering::PencilRenderCore_Func::renderUpDownButtonUnk, DAT_PencilRenderCore::ptr)(1, 0);
+                    MACRO_CALL_MEMBER(Drawing::PencilRenderCore_Func::renderUpDownButtonUnk, DAT_PencilRenderCore::ptr)(
+                        1, 0);
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 case -1:
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    MACRO_CALL_MEMBER(
-                        Rendering::PencilRenderCore_Func::renderUpDownButtonUnk, DAT_PencilRenderCore::ptr)(0, 0);
+                    MACRO_CALL_MEMBER(Drawing::PencilRenderCore_Func::renderUpDownButtonUnk, DAT_PencilRenderCore::ptr)(
+                        0, 0);
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 }
-                MACRO_CALL(Rendering_Func::RenderScenarioButtonWithText)(button);
+                MACRO_CALL(Drawing_Func::RenderScenarioButtonWithText)(button);
             }
 
         }

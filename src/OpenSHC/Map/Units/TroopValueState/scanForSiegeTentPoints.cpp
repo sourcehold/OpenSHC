@@ -2,6 +2,8 @@
 
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -19,15 +21,15 @@ namespace Map {
         void TroopValueState::scanForSiegeTentPoints()
         {
             DAT_TroopValueState::instance.attackInfo.tentPoints = 0;
-            for (int _candidateTile = 0; _candidateTile < 80400; ++_candidateTile) {
+            for (int _candidateTile = 0; _candidateTile < Map::MC_MAP_TILES_COUNT; ++_candidateTile) {
                 if (DAT_TileMapState::instance.AIInfoLayer[_candidateTile] != 8) {
                     continue;
                 }
-                // Counts the flat, free and reachable tiles around the candidate: 8 neighbours, 8 each.
-                int _flatTileCount = 0;
                 if (DAT_TileMapState::instance.UnitLayer[_candidateTile] != 0) {
                     continue;
                 }
+                // counts the flat, free and reachable tiles around the candidate: 8 neighbours, 8 each
+                int _flatTileCount = 0;
                 int const _y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_candidateTile];
                 int const _baseHeight = DAT_TileMapState::instance.HeightLayer[_candidateTile];
                 for (int _outerDirection = 0; _outerDirection < 8; _outerDirection++) {
@@ -38,92 +40,27 @@ namespace Map {
                         || DAT_TileMapState::instance.UnitLayer[_neighbourTile] != 0
                         || (short)DAT_TileMapState::instance.PathConnectionLayer[_neighbourTile]
                             != DAT_TroopValueState::instance.attackInfo.startCon
-                        || (DAT_TileMapState::instance.LogicLayer[_neighbourTile] & 0xa0002400U)) {
+                        || (DAT_TileMapState::instance.LogicLayer[_neighbourTile]
+                            & (LogicHelpers::L_OIL | LogicHelpers::L_MARSH | LogicHelpers::L_TREE_VARIATION
+                                | LogicHelpers::L_BUILDING))) {
                         break;
                     }
-                    int _inner;
-                    uint _logic;
-                    for (int _innerDirection = 0; _innerDirection < 8; _innerDirection += 4) {
-                        _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection]
+                    for (int _innerDirection = 0; _innerDirection < 8; _innerDirection++) {
+                        int const _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection]
                             + _neighbourTile;
                         _height = DAT_TileMapState::instance.HeightLayer[_inner];
+                        // the four LogicLayer tests stay separate: one combined mask unrolls differently
                         if (_height > _baseHeight + 8 || _height < _baseHeight - 8
                             || DAT_TileMapState::instance.UnitLayer[_inner] != 0
                             || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
                                 != DAT_TroopValueState::instance.attackInfo.startCon
-                            || (DAT_TileMapState::instance.LogicLayer[_inner] & 0xa0002400U)) {
+                            || (DAT_TileMapState::instance.LogicLayer[_inner] & LogicHelpers::L_TREE_VARIATION)
+                            || (DAT_TileMapState::instance.LogicLayer[_inner] & LogicHelpers::L_MARSH)
+                            || (DAT_TileMapState::instance.LogicLayer[_inner] & LogicHelpers::L_OIL)
+                            || (DAT_TileMapState::instance.LogicLayer[_inner] & LogicHelpers::L_BUILDING)) {
                             break;
                         }
-                        _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection + 1]
-                            + _neighbourTile;
-                        _height = DAT_TileMapState::instance.HeightLayer[_inner];
-                        if (_height > _baseHeight + 8 || _height < _baseHeight - 8
-                            || DAT_TileMapState::instance.UnitLayer[_inner] != 0
-                            || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
-                                != DAT_TroopValueState::instance.attackInfo.startCon
-                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)) {
-                            _flatTileCount += 1;
-                            break;
-                        }
-                        if (_logic & 0x20000000) {
-                            _flatTileCount += 1;
-                            break;
-                        }
-                        if (_logic & 0x80000000) {
-                            _flatTileCount += 1;
-                            break;
-                        }
-                        if (_logic & 0x400) {
-                            _flatTileCount += 1;
-                            break;
-                        }
-                        _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection + 2]
-                            + _neighbourTile;
-                        _height = DAT_TileMapState::instance.HeightLayer[_inner];
-                        if (_height > _baseHeight + 8 || _height < _baseHeight - 8
-                            || DAT_TileMapState::instance.UnitLayer[_inner] != 0
-                            || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
-                                != DAT_TroopValueState::instance.attackInfo.startCon
-                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)) {
-                            _flatTileCount += 2;
-                            break;
-                        }
-                        if (_logic & 0x20000000) {
-                            _flatTileCount += 2;
-                            break;
-                        }
-                        if (_logic & 0x80000000) {
-                            _flatTileCount += 2;
-                            break;
-                        }
-                        if (_logic & 0x400) {
-                            _flatTileCount += 2;
-                            break;
-                        }
-                        _inner = DAT_TileMapState::instance.directionTranslationMatrix[_y][_innerDirection + 3]
-                            + _neighbourTile;
-                        _height = DAT_TileMapState::instance.HeightLayer[_inner];
-                        if (_height > _baseHeight + 8 || _height < _baseHeight - 8
-                            || DAT_TileMapState::instance.UnitLayer[_inner] != 0
-                            || (short)DAT_TileMapState::instance.PathConnectionLayer[_inner]
-                                != DAT_TroopValueState::instance.attackInfo.startCon
-                            || ((_logic = DAT_TileMapState::instance.LogicLayer[_inner]) & 0x2000)) {
-                            _flatTileCount += 3;
-                            break;
-                        }
-                        if (_logic & 0x20000000) {
-                            _flatTileCount += 3;
-                            break;
-                        }
-                        if (_logic & 0x80000000) {
-                            _flatTileCount += 3;
-                            break;
-                        }
-                        if (_logic & 0x400) {
-                            _flatTileCount += 3;
-                            break;
-                        }
-                        _flatTileCount += 4;
+                        _flatTileCount++;
                     }
                 }
                 if (_flatTileCount < 64) {
@@ -134,6 +71,7 @@ namespace Map {
                         DAT_PathFindingState::ptr)(6, _x, _y, 0x80)) {
                     continue;
                 }
+                // AIInfoLayer bit 0x80: a tent point, also what findAIZoneWithFlags looks for above
                 DAT_TileMapState::instance.AIInfoLayer[_candidateTile] |= 0x80;
                 int const _sIndex
                     = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getSiegeIndexForTile, this)(_candidateTile);

@@ -1,6 +1,6 @@
 #include "../FilePackager.func.hpp"
 
-#include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
+#include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/IO/DecoderState.func.hpp"

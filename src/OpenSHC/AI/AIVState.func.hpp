@@ -5,7 +5,7 @@
 #include "OpenSHC/AI/AIGridComputationResourceType.hpp"
 #include "OpenSHC/AI/AIV/AIVBuildingType2.hpp"
 #include "OpenSHC/AI/AIVState.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace AI {
@@ -13,7 +13,7 @@ namespace AI {
 
         using OpenSHC::AI::AIGridComputationResourceType;
         using OpenSHC::AI::AIV::AIVBuildingType2;
-        using OpenSHC::Commands::MappersEnum;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // Constructor
