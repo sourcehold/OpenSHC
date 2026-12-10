@@ -35,6 +35,7 @@ namespace UI {
                 = (byte*)MACRO_CALL(OpenSHC::OS_Func::_malloc)(this->gmProcessedImageDataBufferSize_0x74);
             if (!this->gmProcessedImageData) {
                 this->bufferAllocStateUnk_0x0 = 1;
+                return;
             }
             if (unknownMemSize != 0) {
                 this->unknownMemPtr_1_0x80 = MACRO_CALL(OpenSHC::OS_Func::_malloc)(this->unknownMemSize_1_0x7c);
@@ -65,7 +66,6 @@ namespace UI {
             for (int i = 0; i < countof(this->bitmapFaceSizes); ++i) {
                 this->bitmapFaceSizes[i] = 0;
             }
-            return;
         }
 
     }
