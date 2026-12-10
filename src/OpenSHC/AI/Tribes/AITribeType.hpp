@@ -24,6 +24,10 @@ namespace AI {
             AITT_KNIGHTS = 10, // 0x0000000A
             AITT_ENGINEERS = 11, // 0x0000000B
             AITT_HOPS_FARMER_UNK = 12, // 0x0000000C
+            AITT_DEER = 13, // 0x0000000D
+            AITT_LION = 14, // 0x0000000E
+            AITT_RABBIT = 15, // 0x0000000F
+            AITT_CAMEL = 16, // 0x00000010
             AITT_BATTERING_RAM = 19, // 0x00000013
             AITT_SIEGE_TOWER = 20, // 0x00000014
             AITT_PORTABLE_SHIELD = 21, // 0x00000015
