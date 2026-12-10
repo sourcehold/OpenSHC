@@ -17,31 +17,25 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB3F0
     void TileMapState::spawnFloatingNumberAroundTile(int x, int y, int type)
     {
-        int radius = type / 2;
+        int const radius = type / 2;
         int index = 0;
-        int xBase = x - radius;
-        int yBase = y - radius;
-        int xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][0].x;
-        if (xOffset == -1) {
-            return;
-        }
-
-        do {
-            int yOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].y;
-            int tileUnk
-                = DAT_ViewportRenderState::instance.translationMatrix[yOffset + yBase].addXgetTile + xOffset + xBase;
-            if ((this->LogicLayer[tileUnk] & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) == 0
+        x -= radius;
+        y -= radius;
+        for (int xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].x; xOffset != -1;
+            xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].x) {
+            int const yOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].y;
+            int const tile = DAT_ViewportRenderState::instance.translationMatrix[yOffset + y].addXgetTile + xOffset + x;
+            if ((this->LogicLayer[tile] & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) == 0
                 && (index & 1) == 0) {
-                int frame = ((int)DAT_TileMapState::instance.cursorOverlayAnimationFrame + yOffset + xOffset + index
-                                + yBase + xBase - 1)
+                int const frame
+                    = (DAT_TileMapState::instance.cursorOverlayAnimationFrame + yOffset + xOffset + index + x + y - 1)
                     % 16;
                 MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                     DAT_ViewportRenderState::ptr)(
-                    OpenSHC::IO::Graphics::GID_FLOATS_NEW, frame + 0xe5, 16, 14, tileUnk, 0x100021);
+                    OpenSHC::IO::Graphics::GID_FLOATS_NEW, frame + 229, 16, 14, tile, 0x100021);
             }
             index++;
-            xOffset = DAT_TerrainDefinedData::instance.field_0x2764[radius][index].x;
-        } while (xOffset != -1);
+        }
     }
 
 }

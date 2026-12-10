@@ -1,9 +1,9 @@
 #include "../NewEventCondition.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventConditionIndex.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -44,7 +44,7 @@ namespace UI {
             case -1:
                 // The event's month: X + W / 2 here (W / 2 + X, as in 2002: reccmp 99.7% -> 99.3%)
                 // One call per colour (one call with a colour local: quick_diff 0.9440 -> 0.9237)
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                     AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 if (!DAT_ButtonCurrentlyInteracting::instance) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
@@ -73,7 +73,7 @@ namespace UI {
                 }
                 // as 19
             case 19:
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderScenarioButtonWithText)(button);
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(button);
                 return;
             case 104:
                 if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
@@ -81,7 +81,7 @@ namespace UI {
                     // "All of these"
                     button = 105;
                 }
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderScenarioButtonWithText)(button);
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(button);
                 return;
             case 209: {
                 // "Win Timer" (row 39) only while one of these conditions is on: else DAT_ButtonUnknownZero
@@ -186,7 +186,7 @@ namespace UI {
                 if (DAT_ButtonCurrentlyInteracting::instance) {
                     color = OpenSHC::Rendering::Colors::COL_CCFAFF;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                     AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // "Food Acquired" (111) and "Weapons Acquired" (112, 123) show "Goods Acquired" (113)
                 if (textNumber == 111 || textNumber == 112 || textNumber == 113 || textNumber == 123) {
@@ -245,12 +245,12 @@ namespace UI {
                     return;
                 }
                 if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdges,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         OpenSHC::UI::Enums::RBERL_SLIGHT);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         COL_BLUE::instance.shortValue, OpenSHC::UI::Enums::RBERL_SLIGHT);
@@ -264,12 +264,12 @@ namespace UI {
                     return;
                 }
                 if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdges,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         OpenSHC::UI::Enums::RBERL_SLIGHT);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         COL_BLUE::instance.shortValue, OpenSHC::UI::Enums::RBERL_SLIGHT);
@@ -282,12 +282,12 @@ namespace UI {
                     return;
                 }
                 if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdges,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         OpenSHC::UI::Enums::RBERL_SLIGHT);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         COL_BLUE::instance.shortValue, OpenSHC::UI::Enums::RBERL_SLIGHT);
@@ -297,7 +297,7 @@ namespace UI {
                 if (DAT_MissionAestheticsDefinedData::instance
                         .EventConditionParamKind[DAT_MapPropertiesState::instance.invasionTroopIndex]
                     == 1) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
                         OpenSHC::DE::SHCDE::TEXT_SCENARIO,
@@ -314,7 +314,7 @@ namespace UI {
                     != 2) {
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                     AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
                     OpenSHC::DE::SHCDE::TEXT_SCENARIO,
@@ -332,19 +332,19 @@ namespace UI {
                     return;
                 }
                 if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdges,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         OpenSHC::UI::Enums::RBERL_SLIGHT);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         COL_BLUE::instance.shortValue, OpenSHC::UI::Enums::RBERL_SLIGHT);
                 }
                 return;
             default:
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderScenarioButtonWithText)(button);
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(button);
                 return;
             }
         }

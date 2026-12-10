@@ -3,8 +3,8 @@
 #include "OpenSHC/AI/AIVState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
@@ -20,7 +20,7 @@ namespace Map {
 
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
-    using OpenSHC::Commands::MappersEnum;
+    using Map::MappersEnum;
     using OpenSHC::Map::Buildings::BuildingType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -54,9 +54,8 @@ namespace Map {
         /* nine attempts at a pile location, moving further from the quarry each time */
         int attempt = 1;
         do {
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::findQuarryPileLocation, DAT_BuildingsState::ptr)(
-                playerID, x, y, buildingSize, 2, attempt, OpenSHC::Commands::M_MAPPER_QUARRYPILE);
+            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::findQuarryPileLocation,
+                DAT_BuildingsState::ptr)(playerID, x, y, buildingSize, 2, attempt, Map::M_MAPPER_QUARRYPILE);
             if (this->buildingPlacementFail == FALSE) {
                 break;
             }

@@ -1,7 +1,7 @@
 #include "../Unused.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -33,7 +33,7 @@ namespace UI {
             }
             // two calls, one per colour (one call with colour locals: 100.0% -> 71.1%)
             if (DAT_ButtonCurrentlyInteracting::instance) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
                     DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                     DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonY::instance + DAT_ButtonH::instance,
                     COL_BLUE::instance.shortValue, OpenSHC::UI::Enums::RBERL_SLIGHT);
@@ -47,7 +47,7 @@ namespace UI {
                     OpenSHC::Rendering::Colors::COL_000000, 17, FALSE, 0);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdges,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
                 DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                 DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonY::instance + DAT_ButtonH::instance,
                 OpenSHC::UI::Enums::RBERL_SLIGHT);

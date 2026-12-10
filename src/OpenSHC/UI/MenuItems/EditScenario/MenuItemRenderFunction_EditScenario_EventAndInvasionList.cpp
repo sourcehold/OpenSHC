@@ -1,7 +1,7 @@
 #include "../EditScenario.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -27,7 +27,7 @@ namespace UI {
                 DAT_MapPropertiesState::instance.eventListSelection = DAT_MapPropertiesState::instance.eventsCount - 1;
             }
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawTableCellBackground,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawTableCellBackground,
                 DAT_PencilRenderCore::ptr)(row == DAT_MapPropertiesState::instance.eventListSelection, row, 0);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             // the event index is re-read after every call (an eventID local: quick_diff 0.9831 -> 0.6609)
@@ -113,7 +113,7 @@ namespace UI {
                 // the event names start at 128 in the scenario texts, with 21 other texts after the 28th
                 int textIndex = DAT_MapPropertiesState::instance
                                     .scenarioEvents[DAT_MapPropertiesState::instance.eventListScrollOffset + row]
-                                    .data.scenario.ScenarioEventType
+                                    .data.scenario.scenarioEventType
                     + 128;
                 if (textIndex > 155) {
                     textIndex += 21;

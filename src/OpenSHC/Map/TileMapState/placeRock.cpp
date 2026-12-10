@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/LandscapeState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/Rocks/Enums/RockType.hpp"
 
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
@@ -48,71 +49,67 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FB4D0
     void TileMapState::placeRock(uint x, uint y, int kind)
     {
-        RockType rockType = RT_NONE;
         int size = 1;
-        if (x > 399) {
+        RockType rockType = RT_NONE;
+        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return;
         }
-        if (y > 399) {
+        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
-            return;
-        }
-        /* every rock kind has its own footprint size and rock type */
-        if ((short)kind == 0) {
+        short const rockKind = *(short volatile*)&kind;
+        if (rockKind == 0) {
             rockType = RT_1X1_A;
-        } else if ((short)kind == 1) {
+        } else if (rockKind == 1) {
             rockType = RT_1X1_B;
-        } else if ((short)kind == 2) {
+        } else if (rockKind == 2) {
             rockType = RT_1X1_C;
-        } else if ((short)kind == 3) {
+        } else if (rockKind == 3) {
             rockType = RT_1X1_D;
-        } else if ((short)kind == 4) {
+        } else if (rockKind == 4) {
             size = 2;
             rockType = RT_2X2_A;
-        } else if ((short)kind == 5) {
+        } else if (rockKind == 5) {
             size = 2;
             rockType = RT_2X2_B;
-        } else if ((short)kind == 6) {
+        } else if (rockKind == 6) {
             size = 2;
             rockType = RT_2X2_C;
-        } else if ((short)kind == 7) {
+        } else if (rockKind == 7) {
             size = 2;
             rockType = RT_2X2_D;
-        } else if ((short)kind == 8) {
+        } else if (rockKind == 8) {
             size = 3;
             rockType = RT_3X3_A;
-        } else if ((short)kind == 9) {
+        } else if (rockKind == 9) {
             size = 3;
             rockType = RT_3X3_B;
-        } else if ((short)kind == 0xa) {
+        } else if (rockKind == 10) {
             size = 3;
             rockType = RT_3X3_C;
-        } else if ((short)kind == 0xb) {
+        } else if (rockKind == 11) {
             size = 3;
             rockType = RT_3X3_D;
-        } else if ((short)kind == 0xc) {
+        } else if (rockKind == 12) {
             rockType = RT_4X4_A;
             size = 4;
-        } else if ((short)kind == 0xd) {
+        } else if (rockKind == 13) {
             rockType = RT_4X4_B;
             size = 4;
-        } else if ((short)kind == 0xe) {
+        } else if (rockKind == 14) {
             rockType = RT_4X4_C;
             size = 4;
-        } else if ((short)kind == 0xf) {
+        } else if (rockKind == 15) {
             rockType = RT_4X4_D;
             size = 4;
         }
 
-        /* the original reuses the kind parameter to hold the lowest height under the footprint */
         kind = 1000;
         int highest = 0;
         int index = 0;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 return;
@@ -126,31 +123,29 @@ namespace Map {
             if (this->HeightLayer[tile] > highest) {
                 highest = this->HeightLayer[tile];
             }
-            if (this->HeightLayer[tile] < (int)kind) {
+            if (this->HeightLayer[tile] < kind) {
                 kind = this->HeightLayer[tile];
             }
             index++;
         } while (index < this->constructionTileCount);
 
-        int height = (int)(highest - kind) / 2 + kind;
-        int rockID = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::createRock, DAT_LandscapeState::ptr)(
+        int const height = (highest - *(int volatile*)&kind) / 2 + kind;
+        int const rockID = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::createRock, DAT_LandscapeState::ptr)(
             x, y, rockType, size, this->rockOrientation);
-        /* ... and again for the organism id the rock is stamped with */
         kind = rockID + 2000;
         index = 0;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
             index++;
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x;
-            this->HeightLayer[tile] = (byte)height;
-            this->DefaultHeightLayer[tile] = (byte)height;
-            this->LogicLayer[tile] = this->LogicLayer[tile]
-                & ~(L_SEA | L_PLAIN2_AND_PITCH | L_UNNAMED_0x40 | L_BOULDERS | L_PEBBLES | L_IRON | L_RIVER | L_FORD
-                    | L_MARSH | L_MOAT | L_OIL);
+            this->HeightLayer[tile] = height;
+            this->DefaultHeightLayer[tile] = height;
+            this->LogicLayer[tile] &= ~(L_SEA | L_PLAIN2_AND_PITCH | L_UNNAMED_0x40 | L_BOULDERS | L_PEBBLES | L_IRON
+                | L_RIVER | L_FORD | L_MARSH | L_MOAT | L_OIL);
             this->Logic2Layer[tile] = 0;
-            this->LogicLayer[tile] = this->LogicLayer[tile] | L_ROCKY;
-            this->OrganismLayer[tile] = (short)kind;
+            this->LogicLayer[tile] |= L_ROCKY;
+            this->OrganismLayer[tile] = kind;
         } while (index < this->constructionTileCount);
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
             DAT_PathFindingState::ptr)(9, x, y);

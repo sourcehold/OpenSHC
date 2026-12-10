@@ -1,7 +1,7 @@
 #include "../NewEvent.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -20,7 +20,7 @@ namespace UI {
         void NewEvent::MenuModalRenderFunction_NewEvent(int x, int y, int width, int height)
         {
             // "Event"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
                 DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 48, x, y, width, height);
             // Lists the event's first seven enabled conditions, each with its parameter and value
             int rowsDrawn = 0;
@@ -107,7 +107,7 @@ namespace UI {
             // Event action names are texts 128-155, then 177 on
             int eventText
                 = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                      .data.scenario.ScenarioEventType
+                      .data.scenario.scenarioEventType
                 + 128;
             if (eventText > 155) {
                 eventText += 21;

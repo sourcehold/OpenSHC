@@ -11,14 +11,15 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F9590
     void TileMapState::setupBuildingSizeIndexMappingForBuildingWithSize(int buildingSize)
     {
-        int tileCount = buildingSize * buildingSize;
+        int const tileCount = buildingSize * buildingSize;
+        int const maxCoord = buildingSize - 1;
         MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            4056, '\0', DAT_BuildingSizeIndexMapping::instance + buildingSize);
+            sizeof(DAT_BuildingSizeIndexMapping::instance[buildingSize]), 0,
+            DAT_BuildingSizeIndexMapping::instance + buildingSize);
         if (buildingSize <= 1) {
             return;
         }
 
-        /* pass 0: the unrotated footprint, in reading order */
         for (int y = 0; y < buildingSize; y++) {
             for (int x = 0; x < buildingSize; x++) {
                 DAT_BuildingSizeIndexMapping::instance[buildingSize][y * buildingSize + x].x = x;
@@ -26,13 +27,13 @@ namespace Map {
             }
         }
 
-        /* passes 1 to 4: the same tiles walked diagonally, one pass per rotation */
-        int last = tileCount - 1;
+        int const last = tileCount - 1;
         int x = 0;
         int y = 0;
-        int run = 1;
+        int run;
         int index = last;
-        for (int diagonal = 0; diagonal < buildingSize * 2 - 1; diagonal++) {
+        int diagonal;
+        for (diagonal = 0, run = 1; diagonal < buildingSize * 2 - 1; diagonal++) {
             for (int step = 0; step < run; step++) {
                 DAT_BuildingSizeIndexMapping::instance[buildingSize][y * buildingSize + x].orientedPartIndex[0] = index;
                 index--;
@@ -47,16 +48,15 @@ namespace Map {
                 y = 0;
             } else {
                 run--;
-                x = buildingSize - 1;
-                y = (1 - (buildingSize - 1)) + diagonal;
+                x = maxCoord;
+                y = 1 - maxCoord + diagonal;
             }
         }
 
-        x = buildingSize - 1;
+        x = maxCoord;
         y = 0;
-        run = 1;
         index = last;
-        for (int diagonal = 0; diagonal < buildingSize * 2 - 1; diagonal++) {
+        for (diagonal = 0, run = 1; diagonal < buildingSize * 2 - 1; diagonal++) {
             for (int step = 0; step < run; step++) {
                 DAT_BuildingSizeIndexMapping::instance[buildingSize][y * buildingSize + x].orientedPartIndex[1] = index;
                 index--;
@@ -65,61 +65,61 @@ namespace Map {
                     y--;
                 }
             }
-            if (diagonal < buildingSize - 1) {
+            if (diagonal < maxCoord) {
                 run++;
-                x = buildingSize - 1;
+                x = maxCoord;
                 y = diagonal + 1;
             } else {
                 run--;
-                x = (buildingSize - 1) + (buildingSize - 2) - diagonal;
-                y = buildingSize - 1;
+                x = maxCoord + (buildingSize - 2) - diagonal;
+                y = maxCoord;
             }
         }
 
-        x = buildingSize - 1;
-        y = buildingSize - 1;
-        run = 1;
-        index = last;
-        for (int diagonal = 0; diagonal < buildingSize * 2 - 1; diagonal++) {
+        x = maxCoord;
+        y = maxCoord;
+        int secondIndex = last;
+        for (diagonal = 0, run = 1; diagonal < buildingSize * 2 - 1; diagonal++) {
             for (int step = 0; step < run; step++) {
-                DAT_BuildingSizeIndexMapping::instance[buildingSize][y * buildingSize + x].orientedPartIndex[2] = index;
-                index--;
+                DAT_BuildingSizeIndexMapping::instance[buildingSize][y * buildingSize + x].orientedPartIndex[2]
+                    = secondIndex;
+                secondIndex--;
                 if (step < run - 1) {
                     x++;
                     y--;
                 }
             }
-            if (diagonal < buildingSize - 1) {
+            if (diagonal < maxCoord) {
                 run++;
                 x = buildingSize - 2 - diagonal;
-                y = buildingSize - 1;
+                y = maxCoord;
             } else {
                 run--;
                 x = 0;
-                y = (buildingSize - 2 - diagonal) + (buildingSize - 1);
+                y = (buildingSize - 2 - diagonal) + maxCoord;
             }
         }
 
         x = 0;
-        y = buildingSize - 1;
-        run = 1;
-        index = last;
-        for (int diagonal = 0; diagonal < buildingSize * 2 - 1; diagonal++) {
+        y = maxCoord;
+        secondIndex = last;
+        for (diagonal = 0, run = 1; diagonal < buildingSize * 2 - 1; diagonal++) {
             for (int step = 0; step < run; step++) {
-                DAT_BuildingSizeIndexMapping::instance[buildingSize][y * buildingSize + x].orientedPartIndex[3] = index;
-                index--;
+                DAT_BuildingSizeIndexMapping::instance[buildingSize][y * buildingSize + x].orientedPartIndex[3]
+                    = secondIndex;
+                secondIndex--;
                 if (step < run - 1) {
                     x++;
                     y++;
                 }
             }
-            if (diagonal < buildingSize - 1) {
+            if (diagonal < maxCoord) {
                 run++;
                 x = 0;
                 y = buildingSize - 2 - diagonal;
             } else {
                 run--;
-                x = (1 - (buildingSize - 1)) + diagonal;
+                x = 1 - maxCoord + diagonal;
                 y = 0;
             }
         }

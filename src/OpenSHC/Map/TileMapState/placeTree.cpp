@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/LandscapeState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -32,21 +33,22 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00515DA0
     void TileMapState::placeTree(uint x, uint y, MappersEnumShort treeType)
     {
-        if (x > 399 || y > 399) {
+        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
 
-        int stage = MACRO_CALL_MEMBER(
+        int const stage = MACRO_CALL_MEMBER(
             OpenSHC::Map::LandscapeState_Func::getValueFrom0UpTo3ForTreeTypeAndTreeStage, DAT_LandscapeState::ptr)(
             MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::mapUITreeTypeToLogicalTreeType,
-                DAT_LandscapeState::ptr)((MappersEnum)treeType),
+                DAT_LandscapeState::ptr)((OpenSHC::Map::MappersEnum)treeType),
             3);
-        uint baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-        int brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[stage];
-        if ((this->LogicLayer[baseTile]
+        int const baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        int tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[stage];
+        if ((this->LogicLayer[tile]
                 & (L_SEA | L_PLAIN1_AND_FARM | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_WALL_OR_GATEHOUSE | L_BUILDING
                     | L_TREE_VARIATION | L_BOULDERS | L_PEBBLES | L_IRON | L_RIVER | L_FORD | L_KEEP_NON_MANOR_HOUSE
                     | L_MARSH | L_MOAT))
@@ -54,40 +56,31 @@ namespace Map {
             return;
         }
 
-        uint tile = baseTile;
-        uint brushY = y;
-        int index = 0;
-        if (brushSize > 0) {
-            do {
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                    1, index, (int*)&tile, (int*)&brushY, baseTile, y);
-                if ((this->LogicLayer[tile] & L_BORDER) != 0) {
-                    break;
-                }
-                if ((this->LogicLayer[tile] & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_RIVER | L_KEEP_NON_MANOR_HOUSE))
-                    != 0) {
-                    return;
-                }
-                if ((this->LogicLayer[tile] & L_ROCKY) != 0) {
-                    return;
-                }
-                if (this->OrganismLayer[tile] != 0) {
-                    return;
-                }
-                index++;
-            } while (index < brushSize);
+        int brushY = y;
+        for (int index = 0; index < brushSize; index++) {
+            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
+                TRUE, index, &tile, &brushY, baseTile, y);
+            if ((this->LogicLayer[tile] & L_BORDER) != 0) {
+                break;
+            }
+            if ((this->LogicLayer[tile] & (L_WALL_OR_GATEHOUSE | L_BUILDING | L_RIVER | L_KEEP_NON_MANOR_HOUSE)) != 0) {
+                return;
+            }
+            if ((this->LogicLayer[tile] & L_ROCKY) != 0) {
+                return;
+            }
+            if (this->OrganismLayer[tile] != 0) {
+                return;
+            }
         }
 
-        ushort logicalType
-            = (ushort)MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::mapUITreeTypeToLogicalTreeType,
-                DAT_LandscapeState::ptr)((MappersEnum)treeType);
-        int treeID = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::createTree, DAT_LandscapeState::ptr)(
-            x, y, (TreeType)(short)logicalType, stage, 0, 0, 3);
-        this->LogicLayer[DAT_LandscapeState::instance.trees[treeID].tile]
-            = this->LogicLayer[DAT_LandscapeState::instance.trees[treeID].tile] & ~L_ROCKY;
-        this->LogicLayer[DAT_LandscapeState::instance.trees[treeID].tile]
-            = this->LogicLayer[DAT_LandscapeState::instance.trees[treeID].tile] | L_TREE;
-        this->OrganismLayer[DAT_LandscapeState::instance.trees[treeID].tile] = (short)treeID;
+        short logicalType = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::mapUITreeTypeToLogicalTreeType,
+            DAT_LandscapeState::ptr)((OpenSHC::Map::MappersEnum)treeType);
+        int const treeID = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::createTree, DAT_LandscapeState::ptr)(
+            x, y, (TreeType)logicalType, stage, 0, 0, 3);
+        this->LogicLayer[DAT_LandscapeState::instance.trees[treeID].tile] &= ~L_ROCKY;
+        this->LogicLayer[DAT_LandscapeState::instance.trees[treeID].tile] |= L_TREE;
+        this->OrganismLayer[DAT_LandscapeState::instance.trees[treeID].tile] = treeID;
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::applyTreeBrushToLogicalLayer, this)(treeID, 0);
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
             DAT_PathFindingState::ptr)(

@@ -15,26 +15,29 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00515C80
     void TileMapState::createWaterForDrawBridge(int buildingID)
     {
-        int variation = DAT_BuildingsState::instance.buildings[buildingID].buildingVariation / 2;
-        uint xPosition = DAT_BuildingsState::instance.buildings[buildingID].x;
-        uint widthOrHeight = DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight;
-        uint yPosition = DAT_BuildingsState::instance.buildings[buildingID].y;
+        Buildings::Building const& building = DAT_BuildingsState::instance.buildings[buildingID];
+        int const xPosition = building.x;
+        int const yPosition = building.y;
+        int const widthOrHeight = building.widthOrHeight;
         int buildingSizeTileIndex = 0;
+        int const* drawbridgeMapping
+            = DAT_TerrainDefinedData::instance.DrawbridgeOrientationMapping[building.buildingVariation / 2];
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
                 buildingSizeTileIndex, 5);
-            uint footprintY = yPosition + this->buildingY;
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[footprintY].addXgetTile + this->buildingX
-                + xPosition;
-            if (DAT_TerrainDefinedData::instance.DrawbridgeOrientationMapping[variation][buildingSizeTileIndex] != 0) {
+            int const tile
+                = DAT_ViewportRenderState::instance.translationMatrix[yPosition + this->buildingY].addXgetTile
+                + this->buildingX + xPosition;
+            if (*drawbridgeMapping != 0) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::createMoatData, this)(
-                    DAT_BuildingsState::instance.buildings[buildingID].owner, this->buildingX + xPosition, footprintY,
-                    1);
-                this->LogicLayer[tile] = this->LogicLayer[tile] & ~L_MOAT;
+                    DAT_BuildingsState::instance.buildings[buildingID].owner, this->buildingX + xPosition,
+                    yPosition + this->buildingY, TRUE);
+                this->LogicLayer[tile] &= ~L_MOAT;
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMoatVisualStateAtTile, this)(tile, 0);
                 this->HeightLayer[tile] = 0;
             }
             buildingSizeTileIndex++;
+            drawbridgeMapping++;
         } while (buildingSizeTileIndex < this->constructionTileCount);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, this)(buildingID);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);

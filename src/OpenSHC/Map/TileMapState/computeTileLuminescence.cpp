@@ -2,17 +2,28 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/LandscapeState.func.hpp"
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
 
-/* the original takes the larger of the building height and 0x10 with a max macro, which calls the getter twice */
-#define MAX_OF(A, B) ((A) < (B) ? (B) : (A))
-
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::Map::Enums::CD_EAST;
+    using OpenSHC::Map::Enums::CD_NORTH;
+    using OpenSHC::Map::Enums::CD_NORTHEAST;
+    using OpenSHC::Map::Enums::CD_NORTHWEST;
+    using OpenSHC::Map::Enums::CD_SOUTH;
+    using OpenSHC::Map::Enums::CD_SOUTHEAST;
+    using OpenSHC::Map::Enums::CD_SOUTHWEST;
+    using OpenSHC::Map::Enums::CD_WEST;
+    using OpenSHC::Map::Enums::MO_EAST;
+    using OpenSHC::Map::Enums::MO_NORTH;
+    using OpenSHC::Map::Enums::MO_SOUTH;
+    using OpenSHC::Map::Enums::MO_WEST;
     using OpenSHC::Map::LogicHelpers::L_BORDER;
     using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
@@ -22,66 +33,65 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_TREE_VARIATION;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F7A80
-    void TileMapState::computeTileLuminescence(int tileUnk, int y)
+    void TileMapState::computeTileLuminescence(int tile, int y)
     {
-        uint logic = this->LogicLayer[tileUnk];
+        uint logic = this->LogicLayer[tile];
+        int diagonal = 0;
+        int opposite = 0;
+        int slope = 0;
         int shade = 2;
         int alongShade = 2;
         int acrossShade = 2;
-        int diagonal = 0;
-        int opposite = 0;
-        int across = 0;
         int along = 0;
+        int across = 0;
         int high = 0;
-        int slope = 0;
         if ((logic & (L_BORDER | L_BORDER_EDGE | L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
             return;
         }
 
-        /* the light comes from one corner of the screen, so the rays turn with the map */
         switch (this->mapOrientation) {
-        case 0:
-            diagonal = 5;
-            opposite = 1;
-            along = 4;
-            across = 6;
+        case MO_NORTH:
+            diagonal = CD_SOUTHWEST;
+            opposite = CD_NORTHEAST;
+            along = CD_SOUTH;
+            across = CD_WEST;
             break;
-        case 2:
-            diagonal = 7;
-            opposite = 3;
-            along = 6;
-            across = 0;
+        case MO_EAST:
+            diagonal = CD_NORTHWEST;
+            opposite = CD_SOUTHEAST;
+            along = CD_WEST;
+            across = CD_NORTH;
             break;
-        case 4:
-            diagonal = 1;
-            opposite = 5;
-            along = 0;
-            across = 2;
+        case MO_SOUTH:
+            diagonal = CD_NORTHEAST;
+            opposite = CD_SOUTHWEST;
+            along = CD_NORTH;
+            across = CD_EAST;
             break;
-        case 6:
-            diagonal = 3;
-            opposite = 7;
-            along = 2;
-            across = 4;
+        case MO_WEST:
+            diagonal = CD_SOUTHEAST;
+            opposite = CD_NORTHWEST;
+            along = CD_EAST;
+            across = CD_SOUTH;
         }
 
-        int ownHeight = this->HeightLayer[tileUnk];
-        if ((logic & L_TREE) != 0) {
-            int stage = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
-                &DAT_LandscapeState::instance)(this->OrganismLayer[tileUnk]);
-            if (stage > 2) {
-                shade = stage;
-            }
-        } else if ((logic & L_TREE_VARIATION) != 0) {
-            shade = 5;
-        }
-
-        /* first ray: along the light's diagonal, shading hardest close to the tile */
-        int rayTile = tileUnk;
+        int ownHeight = this->HeightLayer[tile];
         int rayY = y;
-        for (int step = 6; step > 1; step = step - 1) {
-            rayTile = rayTile + this->directionTranslationMatrix[rayY][diagonal];
-            rayY = rayY + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
+        int stage = 0;
+        if ((logic & L_TREE) != 0) {
+            stage = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
+                &DAT_LandscapeState::instance)(this->OrganismLayer[tile]);
+        } else if ((logic & L_TREE_VARIATION) != 0) {
+            stage = 5;
+        }
+        if (stage > 2) {
+            shade = stage;
+        }
+
+        int rayTile = tile;
+        for (int i = 0; i < 5; i++) {
+            rayTile += this->directionTranslationMatrix[rayY][diagonal];
+            rayY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
             if ((this->LogicLayer[rayTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 break;
             }
@@ -91,36 +101,35 @@ namespace Map {
                         &DAT_BuildingsState::instance)(building)
                     == 0) {
                     high = this->HeightLayer[rayTile]
-                        + MAX_OF(MACRO_CALL_MEMBER(
-                                     OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                     &DAT_BuildingsState::instance)(building),
-                            0x10);
+                        + max(16,
+                            MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                                &DAT_BuildingsState::instance)(building));
                 }
             } else {
                 high = this->HeightLayer[rayTile];
             }
             if ((this->LogicLayer[rayTile] & L_TREE) != 0) {
-                high = high
-                    + MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
-                          &DAT_LandscapeState::instance)(this->OrganismLayer[rayTile])
-                        * 7;
+                high += MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
+                            &DAT_LandscapeState::instance)(this->OrganismLayer[rayTile])
+                    * 7;
             } else if ((this->LogicLayer[rayTile] & L_TREE_VARIATION) != 0) {
-                high = high + 0x28;
+                high += 40;
             }
             int rise = high - ownHeight;
             int lit;
             if (rise <= 0) {
                 lit = 2;
-            } else if (rise > 0x12) {
-                lit = step + 1;
-            } else if (rise > 0xe) {
-                lit = step;
-            } else if (rise > 0xa) {
-                lit = step - 1;
+            } else if (rise > 18) {
+                lit = 7 - i;
+            } else if (rise > 14) {
+                lit = 6 - i;
+            } else if (rise > 10) {
+                lit = 5 - i;
             } else if (rise > 6) {
-                lit = step - 2;
+                lit = 4 - i;
             } else if (rise > 2) {
-                lit = step - 3;
+                lit = 3 - i;
             } else {
                 lit = 0;
             }
@@ -129,152 +138,138 @@ namespace Map {
             }
         }
 
-        /* second ray: one cardinal step off the diagonal */
-        rayTile = this->directionTranslationMatrix[y][along] + tileUnk;
-        rayY = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[along].int_.yOffset + y;
-        along = 4;
-        int sampled = high;
-        do {
-            if ((this->LogicLayer[rayTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
+        int alongTile = this->directionTranslationMatrix[y][along] + tile;
+        int alongY = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[along].int_.yOffset + y;
+        for (int reach = 4; reach > -1; reach--) {
+            if ((this->LogicLayer[alongTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 break;
             }
-            if ((this->LogicLayer[rayTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
-                int building = this->BuildingLayer[rayTile];
+            if ((this->LogicLayer[alongTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
+                int building = this->BuildingLayer[alongTile];
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag3,
                         &DAT_BuildingsState::instance)(building)
                     == 0) {
-                    sampled = this->HeightLayer[rayTile]
-                        + MAX_OF(MACRO_CALL_MEMBER(
-                                     OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                     &DAT_BuildingsState::instance)(building),
-                            0x10);
+                    high = this->HeightLayer[alongTile]
+                        + max(16,
+                            MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                                &DAT_BuildingsState::instance)(building));
                 }
             } else {
-                sampled = this->HeightLayer[rayTile];
+                high = this->HeightLayer[alongTile];
             }
-            if ((this->LogicLayer[rayTile] & L_TREE) != 0) {
-                sampled = sampled
-                    + MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
-                          &DAT_LandscapeState::instance)(this->OrganismLayer[rayTile])
-                        * 7;
-            } else if ((this->LogicLayer[rayTile] & L_TREE_VARIATION) != 0) {
-                sampled = sampled + 0x28;
+            if ((this->LogicLayer[alongTile] & L_TREE) != 0) {
+                high += MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
+                            &DAT_LandscapeState::instance)(this->OrganismLayer[alongTile])
+                    * 7;
+            } else if ((this->LogicLayer[alongTile] & L_TREE_VARIATION) != 0) {
+                high += 40;
             }
-            int rise = sampled - ownHeight;
+            int rise = high - ownHeight;
             int lit;
             if (rise <= 0) {
                 lit = 2;
-            } else if (rise > 0x12) {
-                lit = along + 1;
-            } else if (rise > 0xc) {
-                lit = along;
+            } else if (rise > 18) {
+                lit = reach + 1;
+            } else if (rise > 12) {
+                lit = reach;
             } else if (rise > 6) {
-                lit = along - 1;
+                lit = reach - 1;
             } else {
                 lit = 0;
             }
             if (lit > alongShade) {
                 alongShade = lit;
             }
-            rayTile = rayTile + this->directionTranslationMatrix[rayY][diagonal];
-            rayY = rayY + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
-            along = along - 1;
-        } while (along > -1);
+            alongTile += this->directionTranslationMatrix[alongY][diagonal];
+            alongY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
+        }
 
-        /* third ray: the same, one cardinal step the other way */
-        rayTile = this->directionTranslationMatrix[y][across] + tileUnk;
-        rayY = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[across].int_.yOffset + y;
-        across = 4;
-        do {
-            if ((this->LogicLayer[rayTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
+        int acrossTile = this->directionTranslationMatrix[y][across] + tile;
+        int acrossY = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[across].int_.yOffset + y;
+        for (int reach = 4; reach > -1; reach--) {
+            if ((this->LogicLayer[acrossTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 break;
             }
-            if ((this->LogicLayer[rayTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
-                int building = this->BuildingLayer[rayTile];
+            if ((this->LogicLayer[acrossTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
+                int building = this->BuildingLayer[acrossTile];
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag3,
                         &DAT_BuildingsState::instance)(building)
                     == 0) {
-                    sampled = this->HeightLayer[rayTile]
-                        + MAX_OF(MACRO_CALL_MEMBER(
-                                     OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                     &DAT_BuildingsState::instance)(building),
-                            0x10);
+                    high = this->HeightLayer[acrossTile]
+                        + max(16,
+                            MACRO_CALL_MEMBER(
+                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                                &DAT_BuildingsState::instance)(building));
                 }
             } else {
-                sampled = this->HeightLayer[rayTile];
+                high = this->HeightLayer[acrossTile];
             }
-            if ((this->LogicLayer[rayTile] & L_TREE) != 0) {
-                sampled = sampled
-                    + MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
-                          &DAT_LandscapeState::instance)(this->OrganismLayer[rayTile])
-                        * 7;
-            } else if ((this->LogicLayer[rayTile] & L_TREE_VARIATION) != 0) {
-                sampled = sampled + 0x28;
+            if ((this->LogicLayer[acrossTile] & L_TREE) != 0) {
+                high += MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
+                            &DAT_LandscapeState::instance)(this->OrganismLayer[acrossTile])
+                    * 7;
+            } else if ((this->LogicLayer[acrossTile] & L_TREE_VARIATION) != 0) {
+                high += 40;
             }
-            int rise = sampled - ownHeight;
+            int rise = high - ownHeight;
             int lit;
             if (rise <= 0) {
                 lit = 2;
-            } else if (rise > 0x12) {
-                lit = across + 1;
-            } else if (rise > 0xc) {
-                lit = across;
+            } else if (rise > 18) {
+                lit = reach + 1;
+            } else if (rise > 12) {
+                lit = reach;
             } else if (rise > 6) {
-                lit = across - 1;
+                lit = reach - 1;
             } else {
                 lit = 0;
             }
             if (lit > acrossShade) {
                 acrossShade = lit;
             }
-            rayTile = rayTile + this->directionTranslationMatrix[rayY][diagonal];
-            rayY = rayY + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
-            across = across - 1;
-        } while (across > -1);
+            acrossTile += this->directionTranslationMatrix[acrossY][diagonal];
+            acrossY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
+        }
 
         if (acrossShade + alongShade - 4 > shade - 2) {
-            shade = acrossShade + alongShade - 2;
-            if (shade >= 7) {
-                shade = 7;
-            }
+            int sum = acrossShade + alongShade - 2;
+            shade = sum < 7 ? sum : 7;
         }
         if (shade == 2) {
-            /* nothing casts onto the tile, so shade it by the slope it sits on */
-            int diagonalTile = this->directionTranslationMatrix[y][diagonal] + tileUnk;
-            int lightSide;
+            int diagonalTile = this->directionTranslationMatrix[y][diagonal] + tile;
             if ((this->LogicLayer[diagonalTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
-                lightSide = ownHeight;
+                high = ownHeight;
             } else {
                 if ((this->LogicLayer[diagonalTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                     int building = this->BuildingLayer[diagonalTile];
                     if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag3,
                             &DAT_BuildingsState::instance)(building)
                         == 0) {
-                        sampled = this->HeightLayer[diagonalTile]
-                            + MAX_OF(MACRO_CALL_MEMBER(
-                                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                         &DAT_BuildingsState::instance)(building),
-                                0x10);
+                        high = this->HeightLayer[diagonalTile]
+                            + max(16,
+                                MACRO_CALL_MEMBER(
+                                    OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                                    &DAT_BuildingsState::instance)(building));
                     }
                 } else {
-                    sampled = this->HeightLayer[diagonalTile];
+                    high = this->HeightLayer[diagonalTile];
                 }
-                lightSide = sampled;
             }
-            int oppositeTile = this->directionTranslationMatrix[y][opposite] + tileUnk;
+            int oppositeTile = this->directionTranslationMatrix[y][opposite] + tile;
             int darkSide;
             if ((this->LogicLayer[oppositeTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 darkSide = ownHeight;
             } else {
                 darkSide = this->HeightLayer[oppositeTile];
             }
-            if (lightSide < ownHeight - 4) {
+            if (high < ownHeight - 4) {
                 slope = 1;
             }
             if (darkSide > ownHeight + 4) {
-                slope = slope + 1;
+                slope += 1;
             }
-            if ((this->LogicLayer[tileUnk] & L_MOAT) == 0) {
+            if ((this->LogicLayer[tile] & L_MOAT) == 0) {
                 if (slope == 1) {
                     shade = 1;
                 } else if (slope == 2) {
@@ -282,7 +277,7 @@ namespace Map {
                 }
             }
         }
-        this->LuminesenceLayer[tileUnk] = (uchar)shade;
+        this->LuminesenceLayer[tile] = shade;
     }
 
 }

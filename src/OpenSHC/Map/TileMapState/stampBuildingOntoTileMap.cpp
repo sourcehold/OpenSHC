@@ -11,28 +11,28 @@ namespace Map {
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00507060
-    void TileMapState::stampBuildingOntoTileMap(int param_1, uint param_2, uint param_3, BuildingTypeShort param_4,
-        short param_5, uint param_6, int param_7, int param_8)
+    void TileMapState::stampBuildingOntoTileMap(int playerID, uint x, uint y, BuildingTypeShort buildingType,
+        short variation, uint buildingSize, int orientation, int averageHeight)
     {
-        int buildingID = MACRO_CALL_MEMBER(
+        int index = 0;
+        int const buildingID = MACRO_CALL_MEMBER(
             OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
-            param_1, param_2, param_3, param_8, (BuildingType)(short)param_4, param_6, param_1, (short)param_5);
+            playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, variation);
         this->placedBuildingID = buildingID;
-        int buildingSizeTileIndex = 0;
         do {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                buildingSizeTileIndex, param_6);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + param_3].addXgetTile
-                + this->buildingX + param_2;
-            if (buildingSizeTileIndex < 36) {
-                DAT_BuildingsState::instance.buildings[buildingID].tileRefs[buildingSizeTileIndex] = tile;
+                index, buildingSize);
+            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
+                + this->buildingX + x;
+            if (index < countof(DAT_BuildingsState::instance.buildings[buildingID].tileRefs)) {
+                DAT_BuildingsState::instance.buildings[buildingID].tileRefs[index] = tile;
             }
-            this->HeightLayer[tile] = (byte)param_8;
-            this->LogicLayer[tile] = this->LogicLayer[tile] | L_BUILDING;
-            this->BuildingLayer[tile] = (short)buildingID;
-            buildingSizeTileIndex++;
+            this->HeightLayer[tile] = averageHeight;
+            this->LogicLayer[tile] |= L_BUILDING;
+            this->BuildingLayer[tile] = buildingID;
+            index++;
             this->ChangedLayer[tile] = 2;
-        } while (buildingSizeTileIndex < this->constructionTileCount);
+        } while (index < this->constructionTileCount);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
     }

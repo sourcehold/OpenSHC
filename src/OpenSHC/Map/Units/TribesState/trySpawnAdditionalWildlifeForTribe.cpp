@@ -1,7 +1,7 @@
 #include "../TribesState.func.hpp"
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -60,7 +60,7 @@ namespace Map {
             }
             if (unitType == Map::Units::UT_CAMELSHBEAR) {
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createAnimal, this)(
-                    Commands::M_MAPPER_CAMEL, _spawnX, _spawnY, _spawnHeight);
+                    Map::M_MAPPER_CAMEL, _spawnX, _spawnY, _spawnHeight);
             }
             return TRUE;
         }

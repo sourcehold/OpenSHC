@@ -1,68 +1,72 @@
 #include "../TileMapState.func.hpp"
 
+#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
+
 namespace OpenSHC {
 namespace Map {
+
+    using OpenSHC::Map::Enums::CD_EAST;
+    using OpenSHC::Map::Enums::CD_NORTH;
+    using OpenSHC::Map::Enums::CD_NORTHEAST;
+    using OpenSHC::Map::Enums::CD_NORTHWEST;
+    using OpenSHC::Map::Enums::CD_SOUTH;
+    using OpenSHC::Map::Enums::CD_SOUTHEAST;
+    using OpenSHC::Map::Enums::CD_SOUTHWEST;
+    using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
+    using OpenSHC::Map::Enums::CD_WEST;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6B20
     void TileMapState::setupMovementDirectionTranslationMatrix()
     {
-        /*
-          Ghidra rendered the two running values of the first loop as directionTranslationMatrix[199][4]
-          and [200][5]; in the original they are registers, and rows 199 and 200 are only written by
-          the block after the loop. Rows 0..198 count up in "step" and down in "counter", rows 201.. count
-          back down again.
-        */
-        int step = 2;
-        for (int row = 0; row < 199; row++) {
-            this->directionTranslationMatrix[row][0] = 1 - step;
-            this->directionTranslationMatrix[row][3] = step + 2;
-            this->directionTranslationMatrix[row][4] = step + 1;
-            this->directionTranslationMatrix[row][1] = 2 - step;
-            this->directionTranslationMatrix[row][5] = step;
-            this->directionTranslationMatrix[row][2] = 1;
-            this->directionTranslationMatrix[row][6] = -1;
-            this->directionTranslationMatrix[row][7] = -step;
-            this->yArray1[row] = step;
-            step = step + 2;
+        int width = 2;
+        for (int row = 0, offsetIndex = 0; width < MC_MAP_XY_LIMIT; row++, width += 2, offsetIndex += CD_UPPER_LIMIT) {
+            int* const offsets = this->directionTranslationMatrix[0] + offsetIndex;
+            offsets[CD_NORTH] = 1 - width;
+            offsets[CD_NORTHEAST] = 2 - width;
+            offsets[CD_EAST] = 1;
+            offsets[CD_SOUTHEAST] = width + 2;
+            offsets[CD_SOUTH] = width + 1;
+            offsets[CD_SOUTHWEST] = width;
+            offsets[CD_WEST] = -1;
+            offsets[CD_NORTHWEST] = -width;
+            this->yArray1[row] = width;
         }
 
-        this->directionTranslationMatrix[199][1] = 2 - step;
-        this->directionTranslationMatrix[199][4] = step;
-        this->directionTranslationMatrix[199][6] = -1;
-        this->directionTranslationMatrix[199][2] = 1;
-        this->directionTranslationMatrix[199][3] = step + 1;
-        this->directionTranslationMatrix[199][0] = 1 - step;
-        this->directionTranslationMatrix[199][7] = -step;
-        this->directionTranslationMatrix[199][5] = step - 1;
-        this->yArray1[199] = step;
-        this->directionTranslationMatrix[200][0] = -step;
-        this->directionTranslationMatrix[200][1] = 1 - step;
-        this->directionTranslationMatrix[200][2] = 1;
-        this->directionTranslationMatrix[200][3] = step;
-        this->directionTranslationMatrix[200][4] = step - 1;
-        this->directionTranslationMatrix[200][5] = step - 2;
-        this->directionTranslationMatrix[200][6] = -1;
-        this->directionTranslationMatrix[200][7] = -1 - step;
-        this->yArray1[200] = step;
+        int (&upperMiddle)[CD_UPPER_LIMIT] = this->directionTranslationMatrix[MC_MAP_XY_LIMIT / 2 - 1];
+        upperMiddle[CD_NORTH] = 1 - width;
+        upperMiddle[CD_NORTHEAST] = 2 - width;
+        upperMiddle[CD_EAST] = 1;
+        upperMiddle[CD_SOUTHEAST] = width + 1;
+        upperMiddle[CD_SOUTH] = width;
+        upperMiddle[CD_SOUTHWEST] = width - 1;
+        upperMiddle[CD_WEST] = -1;
+        upperMiddle[CD_NORTHWEST] = -width;
+        this->yArray1[MC_MAP_XY_LIMIT / 2 - 1] = width;
+        int (&lowerMiddle)[CD_UPPER_LIMIT] = this->directionTranslationMatrix[MC_MAP_XY_LIMIT / 2];
+        lowerMiddle[CD_NORTH] = -width;
+        lowerMiddle[CD_NORTHEAST] = 1 - width;
+        lowerMiddle[CD_EAST] = 1;
+        lowerMiddle[CD_SOUTHEAST] = width;
+        lowerMiddle[CD_SOUTH] = width - 1;
+        lowerMiddle[CD_SOUTHWEST] = width - 2;
+        lowerMiddle[CD_WEST] = -1;
+        lowerMiddle[CD_NORTHWEST] = -1 - width;
+        this->yArray1[MC_MAP_XY_LIMIT / 2] = width;
 
-        if (step - 2 > 0) {
-            int lowerStep = step - 2;
-            int lowerCounter = -2 - lowerStep;
-            int lowerRow = 201;
-            do {
-                this->directionTranslationMatrix[lowerRow][0] = lowerCounter + 1;
-                this->directionTranslationMatrix[lowerRow][1] = lowerCounter + 2;
-                this->directionTranslationMatrix[lowerRow][4] = lowerStep - 1;
-                this->directionTranslationMatrix[lowerRow][3] = lowerStep;
-                this->directionTranslationMatrix[lowerRow][7] = lowerCounter;
-                this->directionTranslationMatrix[lowerRow][2] = 1;
-                this->directionTranslationMatrix[lowerRow][5] = lowerStep - 2;
-                this->directionTranslationMatrix[lowerRow][6] = -1;
-                this->yArray1[lowerRow] = lowerStep;
-                lowerStep = lowerStep - 2;
-                lowerCounter = lowerCounter + 2;
-                lowerRow++;
-            } while (lowerStep > 0);
+        for (int row = MC_MAP_XY_LIMIT / 2 + 1, lowerWidth = width - 2,
+                 offsetIndex = (MC_MAP_XY_LIMIT / 2 + 1) * CD_UPPER_LIMIT;
+            lowerWidth > 0; row++, lowerWidth -= 2, offsetIndex += CD_UPPER_LIMIT) {
+            int* const offsets = this->directionTranslationMatrix[0] + offsetIndex;
+            offsets[CD_NORTH] = -1 - lowerWidth;
+            offsets[CD_NORTHEAST] = -lowerWidth;
+            offsets[CD_EAST] = 1;
+            offsets[CD_SOUTHEAST] = lowerWidth;
+            offsets[CD_SOUTH] = lowerWidth - 1;
+            offsets[CD_SOUTHWEST] = lowerWidth - 2;
+            offsets[CD_WEST] = -1;
+            offsets[CD_NORTHWEST] = -2 - lowerWidth;
+            this->yArray1[row] = lowerWidth;
         }
     }
 
