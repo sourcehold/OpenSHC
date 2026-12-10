@@ -15,7 +15,7 @@ namespace AI {
     void AIVState::aiPlaceWoodcuttershut(int playerID)
     {
         if (!MACRO_CALL_MEMBER(Game::GameStateStructures_Func::checkRequiredResourcesForBuildingOrPlanToBuy,
-                DAT_GameState::ptr)(Commands::M_MAPPER_WOODSMAN, playerID, FALSE)
+                DAT_GameState::ptr)(Map::M_MAPPER_WOODSMAN, playerID, FALSE)
             || DAT_BuildingsState::instance.unknownCountdown01 < 20) {
             return;
         }
@@ -35,9 +35,9 @@ namespace AI {
               .structureCount;
         MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID,
             this->buildingApproriateGridXPosition * 5, this->buildingAppropriateGridYPosition * 5,
-            Commands::M_MAPPER_WOODSMAN,
+            Map::M_MAPPER_WOODSMAN,
             MACRO_CALL_MEMBER(Map::TileMapState_Func::getBuildingSizeForCommandBuildingType, DAT_TileMapState::ptr)(
-                Commands::M_MAPPER_WOODSMAN),
+                Map::M_MAPPER_WOODSMAN),
             Map::Enums::MO_NONE);
     }
 

@@ -1,5 +1,5 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/DisplayElement.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 

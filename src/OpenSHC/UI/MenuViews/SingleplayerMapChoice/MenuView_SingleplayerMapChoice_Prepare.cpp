@@ -3,9 +3,9 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/SinglePlayerMapChoice.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
@@ -67,11 +67,11 @@ namespace UI {
             DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
             if ((int)DAT_MapMissionType::instance < 2) {
                 // "frontend_economics2.tgx"
-                MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                     s_frontend_economics2_tgx_005a203c);
             } else {
                 // "frontend_combat2.tgx"
-                MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                     s_frontend_combat2_tgx_005a2010);
             }
             MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();

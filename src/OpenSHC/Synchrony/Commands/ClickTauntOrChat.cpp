@@ -10,11 +10,11 @@
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
 #include "OpenSHC/Audio/mss/SoundFlagsAndLoopCountBitwiseFlagEnum.hpp"
-#include "OpenSHC/Commands/GameCommandParameterLocation.hpp"
-#include "OpenSHC/Commands/GameCommandParameterReadWrite.hpp"
-#include "OpenSHC/Commands/GameCommandScheduling.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
+#include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_ProtocolDefinedData.hpp"
@@ -35,30 +35,30 @@ namespace Synchrony {
         DAT_GameSynchronyState::instance.DAT_CommandSize = 544;
         DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
             .time = 0;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Commands::GCS_SCHEDULE_AND_SEND) {
+        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
                 DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage,
                 sizeof(DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage),
-                OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
                 DAT_WideCharMultiByteState::ptr)(wideMessage,
                 MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::getCurrentText, DAT_UserTextHandlerState::ptr)(),
                 250);
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(wideMessage, 500, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+                DAT_GameSynchronyState::ptr)(wideMessage, 500, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
                 DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray,
                 sizeof(DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray),
-                OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
                 DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
                 sizeof(DAT_GameSynchronyState::instance.DAT_GameCommandParam0),
-                OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Commands::GCS_EXECUTE;
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Commands::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
         // only the eight players chat
@@ -69,20 +69,20 @@ namespace Synchrony {
         int receivers[9] = { 0 };
         int taunt;
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&taunt, sizeof(taunt), OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-            OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+            DAT_GameSynchronyState::ptr)(&taunt, sizeof(taunt), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(wideMessage, 500, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-            OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+            DAT_GameSynchronyState::ptr)(wideMessage, 500, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
             DAT_WideCharMultiByteState::ptr)(DAT_GameSynchronyState::instance.receivedChatMessage, wideMessage, 250);
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
             DAT_GameSynchronyState::ptr)(receivers, sizeof(receivers),
-            OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
             DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
             sizeof(DAT_GameSynchronyState::instance.DAT_GameCommandParam0),
-            OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         if (receivers[DAT_GameSynchronyState::instance.currentPlayerSlotID] == 0) {
             return;
         }

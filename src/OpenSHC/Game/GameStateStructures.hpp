@@ -8,25 +8,25 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/Player/PlayerData.hpp"
 #include "OpenSHC/Game/Player/PlayerDataBuildingCategoryEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/State/MapAndTimeState.hpp"
 #include "OpenSHC/Game/State/UnitSelectionHotKeyEntry.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {
 namespace Game {
 
-    using OpenSHC::Commands::MappersEnum;
     using OpenSHC::Game::Player::PlayerData;
     using OpenSHC::Game::Player::PlayerDataBuildingCategoryEnum;
     using OpenSHC::Game::Resources::ResourceType;
     using OpenSHC::Game::State::MapAndTimeState;
     using OpenSHC::Game::State::UnitSelectionHotKeyEntry;
     using OpenSHC::IO::PackagedFileMagicNum;
+    using OpenSHC::Map::MappersEnum;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
 #pragma pack(push, 1)

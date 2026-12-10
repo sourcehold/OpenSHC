@@ -6,17 +6,17 @@
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 #include "OpenSHC/string-macros.hpp"
@@ -54,7 +54,7 @@ namespace UI {
         void LobbyMenu::MenuView_LobbyMenu_DoEveryFrame()
         {
             int const now = timeGetTime();
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
                 DAT_TextureRenderCoreObject::ptr)(0,
                 (DAT_WindowAndDirectDraw::instance.resolutionX
                     - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
@@ -85,24 +85,24 @@ namespace UI {
             if (!MACRO_CALL(OpenSHC::UI::Helpers_Func::AModalDialogIsActiveButIsNotQuitting)()) {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderedBoxWithCustomBlendedBackground,
+                    OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithCustomBlendedBackground,
                     DAT_PencilRenderCore::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 10,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 5, 552, 216,
                     DAT_ButtonBackgroundBlendStrength::instance);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                     DAT_PencilRenderCore::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 15,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 10,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 557,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 216,
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 16 / 32 + 32);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                     DAT_PencilRenderCore::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 10,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 227,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 370,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 403,
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 16 / 32 + 32);
                 if (DAT_ButtonBackgroundBlendStrength::instance == 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox,
                         DAT_PencilRenderCore::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 10,
                         DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 227,
                         DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 370,
@@ -116,29 +116,22 @@ namespace UI {
                 int const top = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 351;
                 int const bottom = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 532;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+                    OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
                     left, top, right - 20, bottom, (DAT_ButtonBackgroundBlendStrength::instance - 32) * 16 / 32 + 32);
                 if (DAT_00b960dc::instance == 0) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         left - 1, top - 1, right + 1, top - 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         left - 1, bottom + 1, right + 1, bottom + 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         left - 1, top + 20, right + 1, top + 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         left - 1, top, left - 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         right + 1, top, right + 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         right - 20, top, right - 20, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         right - 19, bottom - 20, right, bottom - 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
                 }
             }
@@ -158,7 +151,7 @@ namespace UI {
                             DAT_GameSynchronyState::instance.mapTransferTicksPerPlayer[player]++;
                             DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = player;
                             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)((OpenSHC::Commands::GameCommandType)106);
+                                DAT_GameSynchronyState::ptr)((OpenSHC::Synchrony::GameCommandType)106);
                         }
                     }
                 }
@@ -193,7 +186,7 @@ namespace UI {
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1
                     = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC);
+                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC);
                 DAT_00b960f8::instance++;
                 if ((int)DAT_00b960f8::instance >= 66) {
                     DAT_00b960f8::instance = 0;
@@ -207,9 +200,9 @@ namespace UI {
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                            OpenSHC::Commands::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);
+                            OpenSHC::Synchrony::GCT_TRIGGER_LOBBY_PLAYER_INFORMATION_REFRESH);
                     } else if (INT_00b95958::instance == 0) {
-                        MACRO_CALL(OpenSHC::UI::Rendering_Func::DisplayMapDescriptionAndAllocatePlayersToSlots)();
+                        MACRO_CALL(OpenSHC::UI::Drawing_Func::DisplayMapDescriptionAndAllocatePlayersToSlots)();
                     }
                 }
 
@@ -266,7 +259,7 @@ namespace UI {
                             DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = mapID;
                             if (DAT_GameSynchronyState::instance.isHost) {
                                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_LOAD_MAP_HEADER);
+                                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_LOAD_MAP_HEADER);
                             }
                             ++mapCount;
                         }
@@ -340,7 +333,7 @@ namespace UI {
                             OpenSHC::UI::MenuItems::LobbyMenu_Func::MenuItemActionHandler_LobbyMenu_MapSelectTable)(
                             DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected);
                         if (!DAT_GameSynchronyState::instance.isHost) {
-                            MACRO_CALL(OpenSHC::UI::Rendering_Func::DisplayMapDescriptionAndAllocatePlayersToSlots)();
+                            MACRO_CALL(OpenSHC::UI::Drawing_Func::DisplayMapDescriptionAndAllocatePlayersToSlots)();
                         }
                         DAT_MenuModalComposition1::instance.activeModalDialogID = openDialog;
                     }
@@ -366,16 +359,16 @@ namespace UI {
             int const right = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 548;
             int const bottom = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 425;
             MACRO_CALL_MEMBER(
-                OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+                OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
                 left, top, right, bottom, (DAT_ButtonBackgroundBlendStrength::instance - 32) * 16 / 32 + 32);
             if (DAT_00b960dc::instance == 0) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                     left - 1, top - 1, right + 1, top - 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                     left - 1, bottom + 1, right + 1, bottom + 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                     left - 1, top, left - 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                     right + 1, top, right + 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
             }
             if (MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
@@ -408,11 +401,11 @@ namespace UI {
             for (int player = 1; player < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray);
                 ++player) {
                 if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[player] != -1) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, player + 718, x, y);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderFacesSmallUnk,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderFacesSmallUnk,
                         DAT_TextureRenderCoreObject::ptr)(player + 19, x + 2, y + 2);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox,
                         DAT_PencilRenderCore::ptr)(x, y, x + 35, y + 35, COL_BLACK::instance.shortValue);
                     ++drawn;
                     x += 40;
@@ -421,9 +414,9 @@ namespace UI {
                         y += 38;
                     }
                 } else if (DAT_GameSynchronyState::instance.currentAIArray[player] != OpenSHC::AI::AITA_NULL) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, player + 718, x, y);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                         DAT_GameSynchronyState::instance.currentAIArray[player] + 700, x, y);
                     ++drawn;

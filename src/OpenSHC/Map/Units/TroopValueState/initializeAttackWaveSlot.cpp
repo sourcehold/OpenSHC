@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveState.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -13,14 +14,16 @@ namespace Map {
     namespace Units {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00518180
-        void TroopValueState::initializeAttackWaveSlot(int attackWave, int signpostChoice)
+        void TroopValueState::initializeAttackWaveSlot(int waveIndex, int signpostNumber)
         {
-            DAT_TroopValueState::instance.attackInfo.value3Array01[attackWave] = Map::Enums::AWS_GATHERING;
-            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave] = 0;
-            DAT_TroopValueState::instance.attackInfo.someIntArray2[attackWave - 1] = 0;
+            DAT_TroopValueState::instance.attackInfo.value3Array01[waveIndex] = Map::Enums::AWS_GATHERING;
+            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[waveIndex] = 0;
+            // through a reference: written on the array directly, the store moves into the call set-up
+            int& someInt2 = DAT_TroopValueState::instance.attackInfo.someIntArray2[waveIndex - 1];
+            someInt2 = 0;
             MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[attackWave]), 0,
-                &DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[attackWave]);
+                sizeof(DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[waveIndex]), 0,
+                &DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[waveIndex]);
             DAT_TroopValueState::instance.attackInfo.aiTickPhase = 0;
             DAT_TroopValueState::instance.attackInfo.counter = 16;
             DAT_TroopValueState::instance.attackInfo.archerPointCountPrev = -1;
@@ -35,13 +38,13 @@ namespace Map {
                 Game::GameStateStructures_Func::pickRandomAccessibleSignpostEntry, DAT_GameState::ptr)();
             int activeSignposts
                 = MACRO_CALL_MEMBER(Game::GameStateStructures_Func::countActiveSignposts, DAT_GameState::ptr)();
-            if (signpostChoice <= activeSignposts && signpostChoice) {
-                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[attackWave] = signpostChoice - 1;
+            if (signpostNumber <= activeSignposts && signpostNumber != 0) {
+                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[waveIndex] = signpostNumber - 1;
             } else {
-                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[attackWave] = randomSignpost;
+                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[waveIndex] = randomSignpost;
             }
             DAT_TroopValueState::instance.attackInfo.field_0x469d4
-                = DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[attackWave];
+                = DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[waveIndex];
         }
 
     }

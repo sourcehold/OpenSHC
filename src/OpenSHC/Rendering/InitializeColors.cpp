@@ -1,6 +1,6 @@
 #include "../Rendering.func.hpp"
 
-#include "OpenSHC/UI/Rendering.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/Rendering/ColorMode.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
@@ -57,15 +57,14 @@ namespace Rendering {
             COL_VERY_SOFT_YELLOW::instance.shortValue = (short)61303;
         }
         COL_LIGHT_GREY::instance.shortValue
-            = (short)MACRO_CALL(UI::Rendering_Func::TransformToCurrentModeColor)(192, 192, 192);
+            = (short)MACRO_CALL(UI::Drawing_Func::TransformToCurrentModeColor)(192, 192, 192);
         COL_GREYISH_YELLOW::instance.shortValue
-            = (short)MACRO_CALL(UI::Rendering_Func::TransformToCurrentModeColor)(215, 210, 164);
+            = (short)MACRO_CALL(UI::Drawing_Func::TransformToCurrentModeColor)(215, 210, 164);
         COL_DARK_LIME::instance.shortValue
-            = (short)MACRO_CALL(UI::Rendering_Func::TransformToCurrentModeColor)(41, 117, 32);
+            = (short)MACRO_CALL(UI::Drawing_Func::TransformToCurrentModeColor)(41, 117, 32);
         COL_DARK_GRAYISH_GREEN::instance.shortValue
-            = (short)MACRO_CALL(UI::Rendering_Func::TransformToCurrentModeColor)(104, 116, 88);
-        COL_DARK_RED::instance.shortValue
-            = (short)MACRO_CALL(UI::Rendering_Func::TransformToCurrentModeColor)(140, 0, 0);
+            = (short)MACRO_CALL(UI::Drawing_Func::TransformToCurrentModeColor)(104, 116, 88);
+        COL_DARK_RED::instance.shortValue = (short)MACRO_CALL(UI::Drawing_Func::TransformToCurrentModeColor)(140, 0, 0);
     }
 
 }

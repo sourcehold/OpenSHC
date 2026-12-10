@@ -103,14 +103,14 @@ namespace UI {
             } else if (param_1 == 83) {
                 DAT_GameSynchronyState::instance.skirmishTroopsCostGold ^= 1;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)52);
+                    (Synchrony::GameCommandType)52);
             } else if (param_1 == 109) {
                 DAT_GameState::instance.mapAndTime.skirmishFogOfWar += 1;
                 if (DAT_GameState::instance.mapAndTime.skirmishFogOfWar == 3) {
                     DAT_GameState::instance.mapAndTime.skirmishFogOfWar = 0;
                 }
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)52);
+                    (Synchrony::GameCommandType)52);
             } else if (param_1 == 93) {
                 MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
                     (UI::Enums::MenuModalType)32, FALSE);
@@ -128,7 +128,7 @@ namespace UI {
                     DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes = 0;
                 }
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)52);
+                    (Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes == 0) {
                     sprintf(DAT_GameSynchronyState::instance.receivedChatMessage, s__s__s_005a228c,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -166,13 +166,13 @@ namespace UI {
                     .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
                 DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 10000;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)14);
+                    (Synchrony::GameCommandType)14);
                 MACRO_CALL_MEMBER(Text::UserTextHandler_Func::clearEntry, DAT_UserTextHandlerState::ptr)(
                     DAT_UserTextHandlerState::instance.textArrayIndex);
             } else if (param_1 == 99) {
                 DAT_GameSynchronyState::instance.skirmishStrongWalls ^= 1;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)52);
+                    (Synchrony::GameCommandType)52);
                 sprintf(DAT_GameSynchronyState::instance.receivedChatMessage, s__s__s_005a228c,
                     MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                         DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 99),
@@ -190,13 +190,13 @@ namespace UI {
                     .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
                 DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 10000;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)14);
+                    (Synchrony::GameCommandType)14);
                 MACRO_CALL_MEMBER(Text::UserTextHandler_Func::clearEntry, DAT_UserTextHandlerState::ptr)(
                     DAT_UserTextHandlerState::instance.textArrayIndex);
             } else if (param_1 == 100) {
                 DAT_GameSynchronyState::instance.skirmishAlliances ^= 1;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)52);
+                    (Synchrony::GameCommandType)52);
             } else if (param_1 == -1000) {
                 MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
                     (UI::Enums::MenuModalType)-1, FALSE);
@@ -214,7 +214,7 @@ namespace UI {
             } else if (param_1 == -10) {
                 DAT_GameSynchronyState::instance.skirmishNoCowThrowing ^= 1;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)52);
+                    (Synchrony::GameCommandType)52);
                 sprintf(DAT_GameSynchronyState::instance.receivedChatMessage, s__s__s_005a228c,
                     MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                         DE::SHCDE::TEXT_SKIRMISH_MISC, 5),
@@ -232,13 +232,13 @@ namespace UI {
                     .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
                 DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 10000;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)14);
+                    (Synchrony::GameCommandType)14);
                 MACRO_CALL_MEMBER(Text::UserTextHandler_Func::clearEntry, DAT_UserTextHandlerState::ptr)(
                     DAT_UserTextHandlerState::instance.textArrayIndex);
             } else if (param_1 == -11) {
                 DAT_GameSynchronyState::instance.skirmishNoDogs ^= 1;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)52);
+                    (Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState::instance.skirmishNoDogs != 0) {
                     sprintf(DAT_GameSynchronyState::instance.receivedChatMessage, s__s__s_005a228c,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -261,13 +261,13 @@ namespace UI {
                     .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
                 DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 10000;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)14);
+                    (Synchrony::GameCommandType)14);
                 MACRO_CALL_MEMBER(Text::UserTextHandler_Func::clearEntry, DAT_UserTextHandlerState::ptr)(
                     DAT_UserTextHandlerState::instance.textArrayIndex);
             } else if (param_1 == -13) {
                 DAT_GameSynchronyState::instance.skirmishExtremeMode ^= 1;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)52);
+                    (Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState::instance.skirmishExtremeMode != 0) {
                     sprintf(DAT_GameSynchronyState::instance.receivedChatMessage, s__s__s_005a228c,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -290,13 +290,13 @@ namespace UI {
                     .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
                 DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 10000;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)14);
+                    (Synchrony::GameCommandType)14);
                 MACRO_CALL_MEMBER(Text::UserTextHandler_Func::clearEntry, DAT_UserTextHandlerState::ptr)(
                     DAT_UserTextHandlerState::instance.textArrayIndex);
             } else if (param_1 == -14) {
                 DAT_GameSynchronyState::instance.skirmishExtremeMode2 ^= 1;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)52);
+                    (Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState::instance.skirmishExtremeMode != 0) {
                     sprintf(DAT_GameSynchronyState::instance.receivedChatMessage, s__s__s_005a228c,
                         MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -319,7 +319,7 @@ namespace UI {
                     .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
                 DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 10000;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)14);
+                    (Synchrony::GameCommandType)14);
                 MACRO_CALL_MEMBER(Text::UserTextHandler_Func::clearEntry, DAT_UserTextHandlerState::ptr)(
                     DAT_UserTextHandlerState::instance.textArrayIndex);
             } else if (param_1 == -12) {
@@ -328,7 +328,7 @@ namespace UI {
                     DAT_GameSynchronyState::instance.skirmishNoRushSetting = 0;
                 }
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)52);
+                    (Synchrony::GameCommandType)52);
                 if (DAT_GameSynchronyState::instance.skirmishNoRushSetting == 0) {
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameText2, DAT_TextManagerObject::ptr)(
                         DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 95, DAT_ButtonX::instance + DAT_ButtonW::instance - 20,
@@ -424,7 +424,7 @@ namespace UI {
                     .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
                 DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 10000;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Commands::GameCommandType)14);
+                    (Synchrony::GameCommandType)14);
                 MACRO_CALL_MEMBER(Text::UserTextHandler_Func::clearEntry, DAT_UserTextHandlerState::ptr)(
                     DAT_UserTextHandlerState::instance.textArrayIndex);
             }

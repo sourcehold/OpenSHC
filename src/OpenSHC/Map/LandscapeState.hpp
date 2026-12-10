@@ -8,8 +8,8 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Rocks/Enums/RockType.hpp"
 #include "OpenSHC/Map/Rocks/Rock.hpp"
 #include "OpenSHC/Map/Trees/Tree.hpp"
@@ -22,8 +22,8 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Commands::MappersEnum;
     using OpenSHC::IO::PackagedFileMagicNum;
+    using OpenSHC::Map::MappersEnum;
     using OpenSHC::Map::WindState;
     using OpenSHC::Map::Rocks::Rock;
     using OpenSHC::Map::Rocks::Enums::RockType;

@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
 #include "OpenSHC/Globals/DAT_EnemyArrayIndex.hpp"
@@ -45,7 +45,7 @@ namespace UI {
                 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
             DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = button;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Commands::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+                OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
             // 10 shows the allies dialog again after its order, the others close it
             if (button == 10) {
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
