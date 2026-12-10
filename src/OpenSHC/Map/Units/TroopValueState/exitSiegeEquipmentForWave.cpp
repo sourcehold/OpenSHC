@@ -13,18 +13,15 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using AI::Tribes::AITribeType;
-
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BD10
         void TroopValueState::exitSiegeEquipmentForWave(int wave)
         {
             for (int _tribeID = 1; _tribeID < countof(DAT_TribesState::instance.tribes); ++_tribeID) {
-                // 19 to 24 are the siege equipment tribe types; 19 to 21 have no AITribeType name yet.
                 if (DAT_TribesState::instance.tribes[_tribeID].tribeState
                     && DAT_TribesState::instance.tribes[_tribeID].attackWave == wave
-                    && (DAT_TribesState::instance.tribes[_tribeID].tribeType == 19
-                        || DAT_TribesState::instance.tribes[_tribeID].tribeType == 20
-                        || DAT_TribesState::instance.tribes[_tribeID].tribeType == 21
+                    && (DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_BATTERING_RAM
+                        || DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_SIEGE_TOWER
+                        || DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_PORTABLE_SHIELD
                         || DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_CATAPULT
                         || DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_TREBUCHET
                         || DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_FIRE_BALLISTA)) {
