@@ -1,7 +1,7 @@
 #include "../SendReceiveMap.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -26,7 +26,7 @@ namespace UI {
             if (DAT_GameSynchronyState::instance.DAT_MapFileReceivingState != 0 && buttonID == 68) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                 AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // the position in each path, which MSVC hoists the way the original does (above the if: 100.0% -> 97.3%)
             if (DAT_ButtonCurrentlyInteracting::instance) {

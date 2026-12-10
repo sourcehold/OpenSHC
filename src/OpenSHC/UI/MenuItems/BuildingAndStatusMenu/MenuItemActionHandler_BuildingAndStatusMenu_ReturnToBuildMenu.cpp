@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -36,29 +36,26 @@ namespace UI {
                 }
                 // The menu stays while the building's assembly point is being placed.
                 if (DAT_GameCore::instance.activeMenuTab.tabType == Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
-                    if (DAT_TileMapState::instance.currentMapperCommand >= Commands::M_MAPPER_PLACE_ASSEMBLY_POINT1
-                        && DAT_TileMapState::instance.currentMapperCommand
-                            <= Commands::M_MAPPER_PLACE_ASSEMBLY_POINT7) {
+                    if (DAT_TileMapState::instance.currentMapperCommand >= Map::M_MAPPER_PLACE_ASSEMBLY_POINT1
+                        && DAT_TileMapState::instance.currentMapperCommand <= Map::M_MAPPER_PLACE_ASSEMBLY_POINT7) {
                         return;
                     }
                 } else if (DAT_GameCore::instance.activeMenuTab.tabType == Enums::BASMTT_MERCENARYPOST) {
-                    if (DAT_TileMapState::instance.currentMapperCommand >= Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM1
-                        && DAT_TileMapState::instance.currentMapperCommand
-                            <= Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM7) {
+                    if (DAT_TileMapState::instance.currentMapperCommand >= Map::M_MAPPER_PLACE_ASSEMBLY_POINTM1
+                        && DAT_TileMapState::instance.currentMapperCommand <= Map::M_MAPPER_PLACE_ASSEMBLY_POINTM7) {
                         return;
                     }
                 } else if (DAT_GameCore::instance.activeMenuTab.tabType == Enums::BASMTT_ENGINEERSGUILD) {
-                    if (DAT_TileMapState::instance.currentMapperCommand >= Commands::M_MAPPER_PLACE_ASSEMBLY_POINTE1
-                        && DAT_TileMapState::instance.currentMapperCommand
-                            <= Commands::M_MAPPER_PLACE_ASSEMBLY_POINTE2) {
+                    if (DAT_TileMapState::instance.currentMapperCommand >= Map::M_MAPPER_PLACE_ASSEMBLY_POINTE1
+                        && DAT_TileMapState::instance.currentMapperCommand <= Map::M_MAPPER_PLACE_ASSEMBLY_POINTE2) {
                         return;
                     }
                 } else if (DAT_GameCore::instance.activeMenuTab.tabType == Enums::BASMTT_TUNNELERSGUILD) {
-                    if (DAT_TileMapState::instance.currentMapperCommand == Commands::M_MAPPER_PLACE_ASSEMBLY_POINTT1) {
+                    if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_PLACE_ASSEMBLY_POINTT1) {
                         return;
                     }
                 } else if (DAT_GameCore::instance.activeMenuTab.tabType == Enums::BASMTT_CATHEDRAL) {
-                    if (DAT_TileMapState::instance.currentMapperCommand == Commands::M_MAPPER_PLACE_ASSEMBLY_POINTK1) {
+                    if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_PLACE_ASSEMBLY_POINTK1) {
                         return;
                     }
                 }

@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -34,7 +34,7 @@ namespace UI {
                 return MACRO_CALL_MEMBER(Input::MouseState_Func::setCursor, DAT_MouseState::ptr)(1);
             }
             if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILD_MENU
-                && DAT_TileMapState::instance.currentMapperCommand == Commands::M_MAPPER_DELETE) {
+                && DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_DELETE) {
                 if (!DAT_TileMapState::instance.demolishBlocked) {
                     return MACRO_CALL_MEMBER(Input::MouseState_Func::setCursor, DAT_MouseState::ptr)(2);
                 }

@@ -41,7 +41,7 @@ namespace Map {
                 &PathFindingState::findClosestTileToStartingTile)
             findClosestTileToStartingTile;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x00496F90,
+            MACRO_FUNCTION_RESOLVER(int (PathFindingState::*)(int, int, int), false, Address::SHC_3BB0A8C1_0x00496F90,
                 &PathFindingState::findNextTileInExistingSearchThatIsModuloDistanceAway)
             findNextTileInExistingSearchThatIsModuloDistanceAway;
 
@@ -323,7 +323,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x004A36B0, &PathFindingState::healUnitsOfPlayerWithinRadius)
             healUnitsOfPlayerWithinRadius;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(int, int, int, int, undefined4), false,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(int, int, int, int, bool), false,
                 Address::SHC_3BB0A8C1_0x004A3B20, &PathFindingState::certainDamageToUnitsUnk)
             certainDamageToUnitsUnk;
 
@@ -363,7 +363,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x004A5320, &PathFindingState::calculateCanPlayerUnitsNavigateToAreaFromArea)
             calculateCanPlayerUnitsNavigateToAreaFromArea;
 
-            MACRO_FUNCTION_RESOLVER(dword (PathFindingState::*)(int, dword, dword), false,
+            MACRO_FUNCTION_RESOLVER(int (PathFindingState::*)(int, dword, dword), false,
                 Address::SHC_3BB0A8C1_0x004A58A0, &PathFindingState::findConnectingAreaBetweenTwoAreas)
             findConnectingAreaBetweenTwoAreas;
 
@@ -399,7 +399,7 @@ namespace Map {
                 &PathFindingState::setMoveDestinationPairs)
             setMoveDestinationPairs;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int, UnitType, undefined4), false,
+            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, int, int, UnitType, int), false,
                 Address::SHC_3BB0A8C1_0x004A67D0, &PathFindingState::spawnUnitAndAddToTribe)
             spawnUnitAndAddToTribe;
 

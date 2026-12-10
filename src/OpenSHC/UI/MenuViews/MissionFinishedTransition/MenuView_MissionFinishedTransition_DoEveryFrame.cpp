@@ -6,18 +6,18 @@
 #include "OpenSHC/Game/Skirmish/SkirmishLobbySetupStructure.func.hpp"
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/CustomScenarios.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/MainMenu.func.hpp"
 #include "OpenSHC/UI/MenuItems/SelectCrusade.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -51,7 +51,7 @@ namespace UI {
             } else {
                 if (DAT_GameSynchronyState::instance.currentGameMode
                     == OpenSHC::Game::GM_SKIRMISH_END_OF_GAME_SINGLE_PLAYER) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
                         DAT_TextureRenderCoreObject::ptr)(0,
                         (DAT_WindowAndDirectDraw::instance.resolutionX
                             - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
@@ -60,7 +60,7 @@ namespace UI {
                             - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
                             / 2);
                 }
-                MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderGreatestLordScreen)();
+                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGreatestLordScreen)();
             }
             // a flag, not a goto: the timed-out path skips the return below
             BOOLEnum waitedLongEnough = FALSE;
@@ -270,7 +270,7 @@ namespace UI {
                             OpenSHC::Game::Skirmish::SkirmishLobbySetupStructure_Func::restoreSkirmishLobbySetup,
                             SEC_SkirmishLobbySetupStructure::ptr)();
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_HOST_SHARE_LOBBY_STATE);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);
                     }
                 }
             } else if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {

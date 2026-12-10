@@ -71,7 +71,7 @@ namespace Map {
             int const centerX = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x + half;
             int const xEnd = centerX + 8;
             int const centerY = half + DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y;
-            short const yEnd = centerY + 8;
+            int const yEnd = centerY + 8;
             int const yStart = centerY - 8;
             for (int x = centerX - 8; x < xEnd; ++x) {
                 for (int y = yStart; y < yEnd; ++y) {
@@ -259,8 +259,8 @@ namespace Map {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x308 < delay) {
                 return;
             }
-            int const mask
-                = (ushort)DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].outpostRelatedUnk1;
+            ushort const mask
+                = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].outpostRelatedUnk1;
             int enabledTypes = 0;
             if ((mask & 1) != 0) {
                 enabledTypes += 1;
@@ -389,29 +389,10 @@ namespace Map {
             return;
         }
         int choices = 0;
-        if (DAT_BuildingDefinedData::instance.SpawnUnitProperties[index][4] != 0) {
-            choices += 1;
-        }
-        if (DAT_BuildingDefinedData::instance.SpawnUnitProperties[index][5] != 0) {
-            choices += 1;
-        }
-        if (DAT_BuildingDefinedData::instance.SpawnUnitProperties[index][6] != 0) {
-            choices += 1;
-        }
-        if (DAT_BuildingDefinedData::instance.SpawnUnitProperties[index][7] != 0) {
-            choices += 1;
-        }
-        if (DAT_BuildingDefinedData::instance.SpawnUnitProperties[index][8] != 0) {
-            choices += 1;
-        }
-        if (DAT_BuildingDefinedData::instance.SpawnUnitProperties[index][9] != 0) {
-            choices += 1;
-        }
-        if (DAT_BuildingDefinedData::instance.SpawnUnitProperties[index][10] != 0) {
-            choices += 1;
-        }
-        if (DAT_BuildingDefinedData::instance.SpawnUnitProperties[index][11] != 0) {
-            choices += 1;
+        for (int column = 4; column < 12; ++column) {
+            if (DAT_BuildingDefinedData::instance.SpawnUnitProperties[index][column] != 0) {
+                choices += 1;
+            }
         }
         if (index == 7 || index == 6) {
             if ((DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].outpostRelatedUnk3 == 0

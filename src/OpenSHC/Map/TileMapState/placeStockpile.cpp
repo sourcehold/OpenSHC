@@ -57,7 +57,9 @@ namespace Map {
         }
 
         this->placedBuildingID = buildingID;
-        for (int slot = 0; slot != countof(DAT_TerrainDefinedData::instance.StockpilePathableOffsets); slot++) {
+        // count > slot: the usual bound forms change how this loop is unrolled or ended
+        for (int slot = 0; countof(DAT_TerrainDefinedData::instance.StockpilePathableOffsets) > slot; slot++) {
+            // through a reference: indexed directly, the offsets are added in a different order
             Navigation::Algorithms::XYPair const& offset
                 = DAT_TerrainDefinedData::instance.StockpilePathableOffsets[slot];
             int const tile
