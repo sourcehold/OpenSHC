@@ -253,7 +253,8 @@ namespace Meta {
 
     void __cdecl Destructor_MenuModal_DebugDataAivStateUnk();
 
-    void __cdecl Destructor_0059d4e0();
+
+    void __cdecl Destructor_WindowAndDirectDraw();
 
     void __cdecl Destructor_0059d4f0();
 
@@ -270,6 +271,7 @@ namespace Meta {
     void __cdecl Destructor_0059d550();
 
     void __cdecl Destructor_0059d560();
+
 
     void __cdecl Destructor_0059d580();
 
@@ -335,7 +337,7 @@ namespace Meta {
 
     void __cdecl Destructor_0059d770();
 
-    void __cdecl Destructor_0059d780();
+    void __cdecl Destructor_TextEditorState();
 
     void __cdecl Destructor_BinkControlClass();
 

@@ -17733,7 +17733,7 @@ SHC_3BB0A8C1_0x00458A70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458A80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00458AD0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00458AD0 | 100.0% | Reimplemented, 77.6 with plain playerDataArray[playerID] indexing instead of the PLAYER_FIELD pointer-offset macro, which the original devs are unlikely to have written
 
 SHC_3BB0A8C1_0x00458D38 | 0.0% | Pending
 
@@ -17749,7 +17749,7 @@ SHC_3BB0A8C1_0x00458D50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00458E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00458E60 | 0.0% | Pending
+SHC_3BB0A8C1_0x00458E60 | 100.0% | Reimplemented, 77.4 with plain playerDataArray[playerID] indexing (edi and ebx swapped) instead of the PLAYER_FIELD field walk kept in the comment above the function
 
 SHC_3BB0A8C1_0x00458EC0 | 100.0% | Reimplemented
 
@@ -18707,7 +18707,7 @@ SHC_3BB0A8C1_0x0045EF80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0045EF84 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0045EF90 | 0.0% | Pending
+SHC_3BB0A8C1_0x0045EF90 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F080 | 100.0% | Reimplemented
 
@@ -23935,7 +23935,7 @@ SHC_3BB0A8C1_0x004940A9 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004940AA | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004940B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004940B0 | 92.4% | the sound toggle's zero is kept in eax like the original by holding it in a function-scope local that the reset arms also use (a memory variable, its address is taken there), at the price of one store the original does not have; the slider's min and max are one 8-byte local, which gives all three reset arms the original's slots
 
 SHC_3BB0A8C1_0x004941A0 | 0.0% | Pending
 
@@ -25897,7 +25897,7 @@ SHC_3BB0A8C1_0x004AEF5C | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004AEF60 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004AEF70 | 0.0% | Pending
+SHC_3BB0A8C1_0x004AEF70 | 99.5% | the lord's name arguments are read into locals before the call, as the original loads all five before its first push; left: the name index lea takes the variation as base and the first name as index and gets ecx by rotation (the original: first name as base, result in eax)
 
 SHC_3BB0A8C1_0x004AF4C0 | 100.0% | Reimplemented
 
@@ -32107,7 +32107,7 @@ SHC_3BB0A8C1_0x004BFE13 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BFE20 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BFFA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BFFA0 | 87.6% | Register allocation differs
 
 SHC_3BB0A8C1_0x004C0040 | 100.0% | Reimplemented, only the atol call target differs
 
@@ -49297,7 +49297,7 @@ SHC_3BB0A8C1_0x0052DF50 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052DF60 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052E020 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052E020 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052E120 | 0.0% | Pending
 

@@ -97,7 +97,7 @@ namespace Map {
 
             int angleToRotationFrameIndex(int param_1);
 
-            int math_atan_1(int entityType, double speed, int distance, int heightDifference);
+            int computeLaunchAngle(int entityType, double speed, int distance, int heightDifference);
 
             int computeVelocity(int param_2, double param_3, int param_4, int param_5);
 

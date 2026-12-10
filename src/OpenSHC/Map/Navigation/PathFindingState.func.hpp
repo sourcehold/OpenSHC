@@ -66,7 +66,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x00497690, &PathFindingState::findPositionForGivenClimbArea)
             findPositionForGivenClimbArea;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(uint, uint, int, int, int, BOOLEnum), false,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(uint, uint, uint, uint, int, BOOLEnum), false,
                 Address::SHC_3BB0A8C1_0x00497740, &PathFindingState::findLinkageBasedPathOrWalkRadius)
             findLinkageBasedPathOrWalkRadius;
 
