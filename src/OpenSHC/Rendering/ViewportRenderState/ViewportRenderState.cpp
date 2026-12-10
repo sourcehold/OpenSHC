@@ -6,7 +6,7 @@ namespace OpenSHC {
 namespace Rendering {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004E1FA0
-    ViewportRenderState* ViewportRenderState::Constructor_ViewportRenderState()
+    ViewportRenderState::ViewportRenderState()
     {
         this->viewportState.viewportX = Enums::VC_TILE_PIXEL_WIDTH;
         this->viewportState.viewportY = Enums::VC_TILE_ROW_PIXEL_HEIGHT;
@@ -36,8 +36,11 @@ namespace Rendering {
         for (int i = 0; i < countof(this->landscapeAnimationRandomTileArray); ++i) {
             this->landscapeAnimationRandomTileArray[i] = 0;
         }
-        return this;
     }
+
+    // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).
+    // FUNCTION: STRONGHOLDCRUSADER 0x00469F10 FOLDED
+    ViewportRenderState::~ViewportRenderState() {}
 
 }
 }

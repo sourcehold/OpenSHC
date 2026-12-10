@@ -597,10 +597,6 @@ namespace Meta_Func {
     Destructor_0059d650;
 
     MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D660, &OpenSHC::Meta::Destructor_0059d660)
-    Destructor_0059d660;
-
-    MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D670, &OpenSHC::Meta::Destructor_0059d670)
     Destructor_0059d670;
 

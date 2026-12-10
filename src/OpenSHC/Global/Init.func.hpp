@@ -1141,10 +1141,6 @@ namespace Global {
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CA10, &OpenSHC::Global::Init::Constructor_Empty1)
         Constructor_Empty1;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CA20,
-            &OpenSHC::Global::Init::Constructor_ViewportRenderState)
-        Constructor_ViewportRenderState;
-
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CA40, &OpenSHC::Global::Init::Constructor_MiniMapView)
         Constructor_MiniMapView;

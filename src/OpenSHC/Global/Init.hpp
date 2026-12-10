@@ -576,7 +576,6 @@ namespace Global {
 
         void __cdecl Constructor_Empty1();
 
-        void __cdecl Constructor_ViewportRenderState();
 
         void __cdecl Constructor_MiniMapView();
 
