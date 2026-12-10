@@ -42,10 +42,11 @@ namespace UI {
         void operator=(MenuModal const&);
 
     public:
-        ~MenuModal() {};
+        MenuModal() {}
+        ~MenuModal() {}
 
-        MenuModal(MenuModalType menuModalId, int xPos, int yPos, int width, int height,
-            int borderStyle, int backgroundColourIndex, MenuModalRenderFunction* renderFunctionPtr, Menu* menuPtr);
+        MenuModal(MenuModalType menuModalId, int xPos, int yPos, int width, int height, int borderStyle,
+            int backgroundColourIndex, MenuModalRenderFunction* renderFunctionPtr, Menu* menuPtr);
     };
 
     static_assert_cpp98_obj(sizeof(MenuModal) == 40, MenuModal);

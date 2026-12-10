@@ -46,7 +46,6 @@ namespace UI {
         void operator=(Menu const&);
 
     public:
-
         explicit Menu(MenuItem* menuItemArrayAddress);
 
         void handleMenuItems(MenuItemHandleState funcIndex);
