@@ -4,9 +4,9 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -35,7 +35,7 @@ namespace UI {
         void BuildMenu::MenuItemRenderFunction_BuildMenu_UnitActionButtons(int mapperValue, ...)
         {
             if (!MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::isMapperAvailable, DAT_MapPropertiesState::ptr)(
-                    (Commands::MappersEnum)mapperValue)) {
+                    (Map::MappersEnum)mapperValue)) {
                 DAT_ButtonUnknownZero::instance = TRUE;
                 return;
             }

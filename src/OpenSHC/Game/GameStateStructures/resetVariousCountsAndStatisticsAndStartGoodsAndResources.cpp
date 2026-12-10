@@ -28,10 +28,9 @@ namespace Game {
             this->playerDataArray[playerID].foodStorageLevelLastMonth = 0;
             this->playerDataArray[playerID].vclock = 2000;
             this->playerDataArray[playerID].someCount43 = 0;
-            int const startingPopularity = this->mapAndTime.startingPopularity * 10;
-            this->playerDataArray[playerID].popularity = startingPopularity;
-            this->playerDataArray[playerID].storedPopularityPercent = startingPopularity;
-            this->playerDataArray[playerID].someCount44 = (short)startingPopularity;
+            this->playerDataArray[playerID].popularity = this->mapAndTime.startingPopularity * 10;
+            this->playerDataArray[playerID].storedPopularityPercent = this->playerDataArray[playerID].popularity;
+            this->playerDataArray[playerID].someCount44 = (short)this->playerDataArray[playerID].popularity;
             this->playerDataArray[playerID].taxesSetting = 3;
             this->playerDataArray[playerID].rationsSetting = 2;
             int const currentPlayerRations

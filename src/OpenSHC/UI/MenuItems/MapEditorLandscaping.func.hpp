@@ -8,14 +8,14 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/MenuItems/MapEditorLandscaping.hpp"
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
         namespace MapEditorLandscaping_Func {
 
-            using OpenSHC::Commands::MappersEnum;
+            using OpenSHC::Map::MappersEnum;
 
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00431460,
                 &OpenSHC::UI::MenuItems::MapEditorLandscaping::

@@ -2,9 +2,9 @@
   path: 'OpenSHC/Synchrony/GameSynchronyState.func.hpp'
 */
 
-#include "OpenSHC/Commands/GameCommandParameterLocation.hpp"
-#include "OpenSHC/Commands/GameCommandParameterReadWrite.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -16,9 +16,9 @@ namespace OpenSHC {
 namespace Synchrony {
     namespace GameSynchronyState_Func {
 
-        using OpenSHC::Commands::GameCommandParameterLocation;
-        using OpenSHC::Commands::GameCommandParameterReadWrite;
-        using OpenSHC::Commands::GameCommandType;
+        using OpenSHC::Synchrony::GameCommandParameterLocation;
+        using OpenSHC::Synchrony::GameCommandParameterReadWrite;
+        using OpenSHC::Synchrony::GameCommandType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // Constructor

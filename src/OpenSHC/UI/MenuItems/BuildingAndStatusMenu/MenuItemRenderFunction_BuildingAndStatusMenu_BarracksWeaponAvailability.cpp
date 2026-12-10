@@ -1,8 +1,8 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/ButtonGmData.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -56,9 +56,9 @@ namespace UI {
                             ButtonGmData* const buttonGmData
                                 = &DAT_UIButtonDefinedData::instance
                                        .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                            MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                                MACRO_CALL_MEMBER(Rendering::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
+                                MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
                                     DAT_ButtonCurrentlyInteracting::instance)
                                     + 287,
                                 DAT_ButtonX::instance, DAT_ButtonY::instance);
@@ -78,9 +78,9 @@ namespace UI {
                             ButtonGmData* const buttonGmData
                                 = &DAT_UIButtonDefinedData::instance
                                        .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                            MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                                MACRO_CALL_MEMBER(Rendering::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
+                                MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
                                     DAT_ButtonCurrentlyInteracting::instance),
                                 DAT_ButtonX::instance, DAT_ButtonY::instance);
                             MACRO_CALL_MEMBER(
@@ -95,10 +95,9 @@ namespace UI {
                                 = &DAT_UIButtonDefinedData::instance
                                        .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
                             DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                            MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                                MACRO_CALL_MEMBER(Rendering::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                                    FALSE)
+                                MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(FALSE)
                                     + 9,
                                 DAT_ButtonX::instance, DAT_ButtonY::instance);
                         }
@@ -128,9 +127,9 @@ namespace UI {
                 if (neededByHoveredUnit) {
                     ButtonGmData* const buttonGmData
                         = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                    MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         (DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                        MACRO_CALL_MEMBER(Rendering::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
+                        MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
                             DAT_ButtonCurrentlyInteracting::instance)
                             + 287,
                         DAT_ButtonX::instance, DAT_ButtonY::instance);
@@ -147,9 +146,9 @@ namespace UI {
                     != 0) {
                     ButtonGmData* const buttonGmData
                         = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                    MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         (DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                        MACRO_CALL_MEMBER(Rendering::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
+                        MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
                             DAT_ButtonCurrentlyInteracting::instance),
                         DAT_ButtonX::instance, DAT_ButtonY::instance);
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
@@ -161,9 +160,9 @@ namespace UI {
                     ButtonGmData* const buttonGmData
                         = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
                     DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    MACRO_CALL_MEMBER(Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         (DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                        MACRO_CALL_MEMBER(Rendering::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(FALSE) + 9,
+                        MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(FALSE) + 9,
                         DAT_ButtonX::instance, DAT_ButtonY::instance);
                 }
                 DAT_CurrentButtonPictureInGm::instance

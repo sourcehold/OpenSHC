@@ -8,14 +8,14 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
@@ -65,7 +65,7 @@ namespace UI {
                             = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                            OpenSHC::Commands::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC);
+                            OpenSHC::Synchrony::GCT_UPDATE_LOBBY_FACE_BITMAPSPECIALTRANSMITLOGIC);
                         DAT_00b960f8::instance++;
                     }
                 }
@@ -178,40 +178,40 @@ namespace UI {
             // the mouse is not over the map
             if (DAT_ViewportRenderState::instance.viewportState.field_0x0 == 0) {
                 if (DAT_MouseState::instance.rightClickStart) {
-                    DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Commands::M_MAPPER_NULL;
+                    DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
                     DAT_GameCore::instance.field_0x15c = 0;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::storeXYAndResetMouseState, DAT_MouseState::ptr)();
                 return;
             }
             if (DAT_MouseState::instance.rightClickStart) {
-                if (DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_MOAT) {
-                    DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Commands::M_MAPPER_NULL;
+                if (DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_MOAT) {
+                    DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
                 }
                 DAT_GameCore::instance.field_0x15c = 0;
                 return;
             }
             if (DAT_MouseState::instance.rightClickStop
-                && DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Commands::M_MAPPER_MOAT
+                && DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_MOAT
                 && DAT_GameCore::instance.field_0x15c == 0) {
-                DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Commands::M_MAPPER_NULL;
+                DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
             }
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::noop1, DAT_TileMapState::ptr)(
                 DAT_ViewportRenderState::instance.viewportState.mouseFlatTile);
             if (!DAT_MouseState::instance.leftClickState) {
                 if (DAT_UnitsState::instance.unitCountOfSelection[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                     <= 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::processBuildingClickBonus,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::processBuildingClickBonus,
                         AlphaAndButtonSurfaceObj::ptr)(
                         DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID);
                 }
                 if (!DAT_MouseState::instance.draggingStopped) {
                     return;
                 }
-                if (DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_NULL) {
+                if (DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_NULL) {
                     return;
                 }
-            } else if (DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Commands::M_MAPPER_NULL) {
+            } else if (DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_NULL) {
                 // no mapper command: the click is handled below. This arm stays empty on purpose: written as
                 // `else if (command != M_MAPPER_NULL) { ... }` without it, the match is lost
             } else {
@@ -245,7 +245,7 @@ namespace UI {
             if (DAT_MouseState::instance.savedSelectionBoxState != 0) {
                 return;
             }
-            if (MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::selectUnitAndOpenStatusMenu,
+            if (MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::selectUnitAndOpenStatusMenu,
                     AlphaAndButtonSurfaceObj::ptr)(DAT_ViewportRenderState::instance.viewportState.mouseRayUnitID)) {
                 return;
             }
@@ -254,14 +254,13 @@ namespace UI {
             BOOLEnum selectedLast = FALSE;
             if ((int)(clickTime - DAT_ViewportRenderState::instance.viewportState.field_0x34) < 200) {
                 selectedLast = MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::selectUnitAndOpenStatusMenu,
+                    OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::selectUnitAndOpenStatusMenu,
                     AlphaAndButtonSurfaceObj::ptr)(DAT_ViewportRenderState::instance.viewportState.mouseRayLastUnitID);
             }
             if (selectedLast) {
                 return;
             }
-            if (MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
+            if (MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::openBuildingStatusMenuForBuildingID,
                     AlphaAndButtonSurfaceObj::ptr)(
                     DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID)) {
                 return;

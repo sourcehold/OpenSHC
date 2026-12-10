@@ -1,6 +1,6 @@
 #include "../MouseState.func.hpp"
 
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -35,7 +35,7 @@ namespace Input {
 
         if (!this->field_0x1bc) {
             int imageIndex = GMFirstPictureIndex::instance[16] + 37 + orientationVariant;
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 DE::SHCDE::GM_FLOATS, 38 + orientationVariant,
                 (this->storedScreenSpaceX - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2)
                     + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX,
@@ -47,7 +47,7 @@ namespace Input {
             int iconVariant = this->mouseBasedEvent == 1;
 
             int imageIndex = GMFirstPictureIndex::instance[16] + 35 + iconVariant;
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 DE::SHCDE::GM_FLOATS, 36 + iconVariant,
                 (this->storedScreenSpaceX - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2)
                     + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX,
@@ -62,7 +62,7 @@ namespace Input {
             }
 
             int imageIndex = GMFirstPictureIndex::instance[16] + 45 + iconVariant;
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 DE::SHCDE::GM_FLOATS, 46 + iconVariant,
                 (this->storedScreenSpaceX - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2)
                     + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX + 80,
@@ -77,7 +77,7 @@ namespace Input {
             }
 
             int imageIndex = GMFirstPictureIndex::instance[16] + 124 + iconVariant;
-            MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 DE::SHCDE::GM_FLOATS, 125 + iconVariant,
                 (this->storedScreenSpaceX - DAT_GMImageHeaders::instance.imh[imageIndex].width / 2)
                     + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX - 80,

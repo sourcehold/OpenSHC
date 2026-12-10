@@ -6,17 +6,17 @@
 #include "OpenSHC/Game/Skirmish/SkirmishLobbySetupStructure.func.hpp"
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/MenuItems/CustomScenarios.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/MainMenu.func.hpp"
 #include "OpenSHC/UI/MenuItems/SelectCrusade.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -47,7 +47,7 @@ namespace UI {
                         DAT_MouseState::instance.draggingStopped = TRUE;
                     }
                 } else {
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderGreatestLordScreen)();
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGreatestLordScreen)();
                 }
                 // in a campaign mission, leave 5 seconds after the first frame that gets here
                 BOOLEnum timedOut = FALSE;
@@ -136,7 +136,7 @@ namespace UI {
                                 OpenSHC::Game::Skirmish::SkirmishLobbySetupStructure_Func::restoreSkirmishLobbySetup,
                                 SEC_SkirmishLobbySetupStructure::ptr)();
                             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_HOST_SHARE_LOBBY_STATE);
+                                DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_HOST_SHARE_LOBBY_STATE);
                         }
                     }
                 } else if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {

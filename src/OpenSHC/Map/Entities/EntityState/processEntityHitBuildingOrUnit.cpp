@@ -6,13 +6,13 @@
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -34,9 +34,9 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
-        using Commands::MappersEnum;
         using DE::SHCDE::eSFX;
         using Game::GameMode2;
+        using Map::MappersEnum;
         using Map::Buildings::BuildingType;
         using Map::Buildings::BuildingTypeShort;
         using Map::Entities::EntityType;
@@ -137,7 +137,7 @@ namespace Map {
                         int stone;
                         int gold;
                         MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getBuildingCost,
-                            DAT_BuildingsState::ptr)(Commands::M_MAPPER_BRAZIER, &stone, &gold);
+                            DAT_BuildingsState::ptr)(Map::M_MAPPER_BRAZIER, &stone, &gold);
                         DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .startResources[15] += gold;
                     }
