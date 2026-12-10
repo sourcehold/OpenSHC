@@ -38,7 +38,8 @@ namespace Map {
                     }
                     return;
                 case Map::Units::UT_E_KNIGHT: {
-                    int const count = selectedCount;
+                    // volatile: a plain copy costs an extra move
+                    int const count = *(int volatile*)&selectedCount;
                     if (count == 1) {
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                             DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y,

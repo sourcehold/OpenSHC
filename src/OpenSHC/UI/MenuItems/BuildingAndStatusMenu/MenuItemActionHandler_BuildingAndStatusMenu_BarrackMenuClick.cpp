@@ -7,12 +7,12 @@
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Audio/SFX/ResourceLackSFX.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Units/EuroRecruitableState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_00df3374.hpp"
@@ -47,7 +47,7 @@ namespace UI {
                     != 0) {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = unitType;
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_RECRUIT_UNIT);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_RECRUIT_UNIT);
                     MACRO_CALL(OpenSHC::UI::Helpers_Func::SetEnoughGoldForRequestedUnitToTrueUnk)();
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
                         OpenSHC::Audio::SFX::SEID_BUTTON_CLICK_01);

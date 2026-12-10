@@ -1,9 +1,9 @@
 #include "../Rendering.func.hpp"
 
 #include "OpenSHC/UI/Credits.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 
@@ -35,12 +35,12 @@ void Rendering::RenderActiveCreditsElements()
         MACRO_CALL(OpenSHC::UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
     }
     if (INT_00ed27a4::instance == 1) {
-        MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderGfxHelperUnk)(DAT_00eb9af4::instance, 0, 0);
+        MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(DAT_00eb9af4::instance, 0, 0);
     }
     if (DAT_00eb0e40::instance == 5) {
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
-            DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX - 1,
-            DAT_WindowAndDirectDraw::instance.resolutionY - 1, (int)FLOAT_00eb0e2c::instance);
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+            0, 0, DAT_WindowAndDirectDraw::instance.resolutionX - 1, DAT_WindowAndDirectDraw::instance.resolutionY - 1,
+            (int)FLOAT_00eb0e2c::instance);
         FLOAT_00eb0e2c::instance -= FLOAT_Between1And5::instance * 0.5;
         if (FLOAT_00eb0e2c::instance < 16.0) {
             FLOAT_00eb0e2c::instance = 16.0;
@@ -70,9 +70,9 @@ void Rendering::RenderActiveCreditsElements()
                     gfxIndex = element.field_0x2c;
                 }
                 if (element.fadeMode == 0) {
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderGfxHelperUnk)(gfxIndex, element.x, element.y);
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(gfxIndex, element.x, element.y);
                 } else {
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderMenuGfxHelper)(
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderMenuGfxHelper)(
                         gfxIndex, element.x, element.y, (int)element.blendStrength);
                     if (element.fadeMode == 1) {
                         element.blendStrength -= FLOAT_Between1And5::instance * 0.5 * 2.0;
@@ -90,14 +90,13 @@ void Rendering::RenderActiveCreditsElements()
             } else if (element.type == 4) {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 if (element.fadeMode == 0) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
                         DAT_PencilRenderCore::ptr)(element.x + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth,
                         element.y + DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight, element.width,
                         element.height);
                 } else {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderedBoxWithCustomBlendedBackground,
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithCustomBlendedBackground,
                         DAT_PencilRenderCore::ptr)(element.x + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth,
                         element.y + DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight, element.width,
                         element.height, (int)element.blendStrength);
@@ -126,10 +125,10 @@ void Rendering::RenderActiveCreditsElements()
                     break;
                 }
                 if (element.fadeMode == 0) {
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::DrawLoadedMenuStringHelper)(element.xSpace, element.x,
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::DrawLoadedMenuStringHelper)(element.xSpace, element.x,
                         element.y, element.width, color, element.field_0x20, element.field_0x24);
                 } else {
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::DrawLoadedMenuStringHelperWithBlending)(element.xSpace,
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::DrawLoadedMenuStringHelperWithBlending)(element.xSpace,
                         element.x, element.y, element.width, color, element.field_0x20, element.field_0x24,
                         (int)element.blendStrength);
                     if (element.fadeMode == 1) {
@@ -154,17 +153,16 @@ void Rendering::RenderActiveCreditsElements()
                         >= element.y
                     && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
                         < element.height + element.y) {
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderGfxHelperUnk)(
-                        element.xSpace + 1, element.x, element.y);
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(element.xSpace + 1, element.x, element.y);
                 } else {
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderGfxHelperUnk)(element.xSpace, element.x, element.y);
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(element.xSpace, element.x, element.y);
                 }
             }
         }
     }
 
     if (DWORD_00eb9ac4::instance != 0) {
-        MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderTextPageProgressBar)();
+        MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderTextPageProgressBar)();
     }
     if (DAT_00eb0e40::instance == 0 || DAT_00eb0e40::instance == 5) {
         return;
@@ -172,8 +170,7 @@ void Rendering::RenderActiveCreditsElements()
 
     // Two calls (not one with locals): the original pushes the arguments in each branch.
     if (DAT_00eb0e40::instance >= 3) {
-        MACRO_CALL_MEMBER(
-            OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
             DAT_RenderRelatedX::instance + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth,
             DAT_RenderRelatedY::instance + DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight,
             DAT_RenderRelatedX::instance + DAT_00eb1234::instance - 1
@@ -182,9 +179,9 @@ void Rendering::RenderActiveCreditsElements()
                 + DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight,
             (int)FLOAT_00eb0e2c::instance);
     } else {
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
-            DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX - 1,
-            DAT_WindowAndDirectDraw::instance.resolutionY - 1, (int)FLOAT_00eb0e2c::instance);
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+            0, 0, DAT_WindowAndDirectDraw::instance.resolutionX - 1, DAT_WindowAndDirectDraw::instance.resolutionY - 1,
+            (int)FLOAT_00eb0e2c::instance);
     }
 
     if (DAT_00eb0e40::instance == 1 || DAT_00eb0e40::instance == 3) {

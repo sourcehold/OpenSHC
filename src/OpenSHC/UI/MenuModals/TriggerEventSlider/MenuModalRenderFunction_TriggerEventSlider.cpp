@@ -1,7 +1,7 @@
 #include "../TriggerEventSlider.func.hpp"
 
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 
@@ -26,10 +26,10 @@ namespace UI {
             if (textNumInGroup == 146) {
                 iconIndex = 2;
             }
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
                 OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup, x, y, width, height);
             if (iconIndex != -1) {
-                MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     DE::SHCDE::GM_INTERFACE_ICONS2, iconIndex + 128,
                     width / 2 + 8 + DAT_TextManagerObject::instance.currentXOffset_0x0 / 2 + x, y + 26);
             }

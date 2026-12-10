@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -34,16 +34,16 @@ namespace UI {
         {
             switch (button) {
             case -1:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::renderUpDownButtonUnk,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
                     DAT_PencilRenderCore::ptr)(0, 0);
                 break;
             case -2:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::renderUpDownButtonUnk,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
                     DAT_PencilRenderCore::ptr)(1, 0);
                 return;
             case -4:
                 if (DAT_TextEditorState::instance.helpSectionHistoryStack[0] != -1) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     if (!DAT_ButtonCurrentlyInteracting::instance) {
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextFromTextGroup,
@@ -62,7 +62,7 @@ namespace UI {
                 }
                 break;
             case -5:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                     AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 if (!DAT_ButtonCurrentlyInteracting::instance) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextFromTextGroup,
@@ -105,10 +105,9 @@ namespace UI {
                     DAT_TextManagerObject::instance.textColor = OpenSHC::Rendering::Colors::COL_000000;
                     DAT_PencilRenderCore::instance.otherColorUnk_0x0 = COL_WHITE::instance.shortValue;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                    DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                    DAT_PencilRenderCore::instance.otherColorUnk_0x0);
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                    DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonW::instance + DAT_ButtonX::instance,
+                    DAT_ButtonH::instance + DAT_ButtonY::instance, DAT_PencilRenderCore::instance.otherColorUnk_0x0);
                 switch (button) {
                 case -4:
                     // "Back"
@@ -221,10 +220,9 @@ namespace UI {
                 }
                 break;
             case 31:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                    DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                    COL_BLACK::instance.shortValue);
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                    DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonW::instance + DAT_ButtonX::instance,
+                    DAT_ButtonH::instance + DAT_ButtonY::instance, COL_BLACK::instance.shortValue);
                 switch (DAT_TextEditorState::instance.field_0x23970) {
                 case 1:
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
@@ -303,7 +301,7 @@ namespace UI {
                 }
                 switch (DAT_TextEditorState::instance.field_0x23970) {
                 case 1:
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         DAT_PencilRenderCore::instance.otherColorUnk_0x0);
@@ -315,7 +313,7 @@ namespace UI {
                         DAT_TextManagerObject::instance.textColor, 19, FALSE);
                     return;
                 case 2:
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         COL_BLACK::instance.shortValue);
@@ -329,7 +327,7 @@ namespace UI {
                     return;
                 case 3:
                 case 10:
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         COL_BLACK::instance.shortValue);
@@ -343,7 +341,7 @@ namespace UI {
                     return;
                 case 4:
                 case 14:
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         DAT_PencilRenderCore::instance.otherColorUnk_0x0);
@@ -355,13 +353,13 @@ namespace UI {
                         DAT_TextManagerObject::instance.textColor, 19, FALSE);
                     return;
                 default:
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         COL_BLACK::instance.shortValue);
                     return;
                 case 11:
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         DAT_PencilRenderCore::instance.otherColorUnk_0x0);
@@ -373,7 +371,7 @@ namespace UI {
                         DAT_TextManagerObject::instance.textColor, 19, FALSE);
                     return;
                 case 12:
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         DAT_PencilRenderCore::instance.otherColorUnk_0x0);
@@ -386,10 +384,9 @@ namespace UI {
                 }
                 break;
             case 33:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                    DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                    COL_BLACK::instance.shortValue);
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                    DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonW::instance + DAT_ButtonX::instance,
+                    DAT_ButtonH::instance + DAT_ButtonY::instance, COL_BLACK::instance.shortValue);
                 switch (DAT_TextEditorState::instance.field_0x23970) {
                 case 1:
                     if (DAT_TextEditorState::instance
@@ -415,7 +412,7 @@ namespace UI {
                         DAT_TextManagerObject::instance.textColor = OpenSHC::Rendering::Colors::COL_FFFFFF;
                         DAT_PencilRenderCore::instance.otherColorUnk_0x0 = COL_BLACK::instance.shortValue;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         DAT_PencilRenderCore::instance.otherColorUnk_0x0);
@@ -426,10 +423,9 @@ namespace UI {
                 }
                 break;
             case 34:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                    DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                    COL_BLACK::instance.shortValue);
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                    DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonW::instance + DAT_ButtonX::instance,
+                    DAT_ButtonH::instance + DAT_ButtonY::instance, COL_BLACK::instance.shortValue);
                 switch (DAT_TextEditorState::instance.field_0x23970) {
                 case 1:
                     if (DAT_TextEditorState::instance
@@ -455,7 +451,7 @@ namespace UI {
                         DAT_TextManagerObject::instance.textColor = OpenSHC::Rendering::Colors::COL_FFFFFF;
                         DAT_PencilRenderCore::instance.otherColorUnk_0x0 = COL_BLACK::instance.shortValue;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                         DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
                         DAT_PencilRenderCore::instance.otherColorUnk_0x0);
@@ -466,10 +462,9 @@ namespace UI {
                 }
                 break;
             case 35:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                    DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                    COL_BLACK::instance.shortValue);
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                    DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonW::instance + DAT_ButtonX::instance,
+                    DAT_ButtonH::instance + DAT_ButtonY::instance, COL_BLACK::instance.shortValue);
                 switch (DAT_TextEditorState::instance.field_0x23970) {
                 case 1:
                     if (DAT_TextEditorState::instance
@@ -486,10 +481,9 @@ namespace UI {
                 }
                 break;
             case 36:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                    DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonH::instance + DAT_ButtonY::instance,
-                    COL_BLACK::instance.shortValue);
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                    DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonW::instance + DAT_ButtonX::instance,
+                    DAT_ButtonH::instance + DAT_ButtonY::instance, COL_BLACK::instance.shortValue);
                 switch (DAT_TextEditorState::instance.field_0x23970) {
                 case 1:
                     if (DAT_TextEditorState::instance

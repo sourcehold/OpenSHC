@@ -1,8 +1,8 @@
 #include "../UnitsState.func.hpp"
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -31,7 +31,7 @@ namespace Map {
                         DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow = 1;
                         MACRO_CALL_MEMBER(
                             OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                            OpenSHC::Commands::GCT_TRIGGER_UNIT_SAME_TILE_LINKAGE_RECALCULATION);
+                            OpenSHC::Synchrony::GCT_TRIGGER_UNIT_SAME_TILE_LINKAGE_RECALCULATION);
                         return;
                     }
                 }
@@ -39,7 +39,7 @@ namespace Map {
             }
             DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow = 1;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Commands::GCT_TRIGGER_UNIT_SAME_TILE_LINKAGE_RECALCULATION);
+                OpenSHC::Synchrony::GCT_TRIGGER_UNIT_SAME_TILE_LINKAGE_RECALCULATION);
         }
 
     }

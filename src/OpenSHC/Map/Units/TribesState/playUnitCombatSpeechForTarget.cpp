@@ -31,6 +31,8 @@ namespace Map {
             case Map::Units::UT_A_SLINGER:
             case Map::Units::UT_A_HARCHER:
             case Map::Units::UT_A_FIRETHROWER: {
+                // fixme: range stays unassigned for any other type, as in the original, which then reads the
+                // unitID parameter's stack slot. The six types of this case group cover every way in.
                 int range;
                 if (unitType == Map::Units::UT_E_ARCHER) {
                     range = DAT_EntityDefinedData::instance
@@ -60,8 +62,6 @@ namespace Map {
                                 .EntityTypeArrayForProjectileRange[Map::Entities::ET_FIRETHROWER]
                         * DAT_EntityDefinedData::instance
                               .EntityTypeArrayForProjectileRange[Map::Entities::ET_FIRETHROWER];
-                } else {
-                    range = unitID;
                 }
                 int const otherX = DAT_UnitsState::instance.units[otherUnitID].x;
                 int const otherY = DAT_UnitsState::instance.units[otherUnitID].y;
@@ -94,7 +94,8 @@ namespace Map {
                 return;
             }
             case Map::Units::UT_E_KNIGHT: {
-                int const count = selectedCount;
+                // volatile: a plain copy costs an extra move
+                int const count = *(int volatile*)&selectedCount;
                 if (count == 1) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
@@ -140,7 +141,7 @@ namespace Map {
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
-                        20);
+                        DE::SHCDE::FX_ARMY_CHARGE);
                 }
                 return;
             case Map::Units::UT_E_SPEAR:
@@ -148,7 +149,7 @@ namespace Map {
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
-                        20);
+                        DE::SHCDE::FX_ARMY_CHARGE);
                 }
                 return;
             case Map::Units::UT_E_PIKE:
@@ -164,7 +165,7 @@ namespace Map {
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
-                        20);
+                        DE::SHCDE::FX_ARMY_CHARGE);
                 }
                 return;
             }
@@ -172,7 +173,7 @@ namespace Map {
                 if (tribeSize >= 15) {
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocationFullVolume, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[otherUnitID].x, DAT_UnitsState::instance.units[otherUnitID].y,
-                        20);
+                        DE::SHCDE::FX_ARMY_CHARGE);
                 }
                 return;
             default: {

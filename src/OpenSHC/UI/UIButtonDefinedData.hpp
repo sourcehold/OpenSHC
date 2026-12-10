@@ -8,12 +8,12 @@
 
 #pragma once
 
-#include "OpenSHC/UI/Rendering/ButtonGmData.hpp"
+#include "OpenSHC/UI/Drawing/ButtonGmData.hpp"
 
 namespace OpenSHC {
 namespace UI {
 
-    using OpenSHC::UI::Rendering::ButtonGmData;
+    using OpenSHC::UI::Drawing::ButtonGmData;
 
 #pragma pack(push, 1)
     // SIZE: 0x0000474C

@@ -3,8 +3,8 @@
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -42,14 +42,14 @@ namespace UI {
             int const cursorOffset = MACRO_CALL_MEMBER(
                 OpenSHC::Text::UserTextHandler_Func::getTextWidthUntilCurrentCursor, DAT_UserTextHandlerState::ptr)();
             DAT_ButtonCurrentlyInteracting::instance = FALSE;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                 AlphaAndButtonSurfaceObj::ptr)(-1, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // each case renders its own text (one call after the switch: quick_diff 0.9606 -> 0.9356)
             switch (box) {
             // boxes 0 to 7 show a text slot, with the cursor while it is typed into
             case 0: {
                 if (DAT_UserTextHandlerState::instance.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_15) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance + 4 + cursorOffset, DAT_ButtonY::instance + 2,
                         DAT_ButtonX::instance + 5 + cursorOffset, DAT_ButtonY::instance + DAT_ButtonH::instance - 4,
                         COL_DARK_LIME::instance.shortValue);
@@ -65,7 +65,7 @@ namespace UI {
             }
             case 1: {
                 if (DAT_UserTextHandlerState::instance.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_10) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance + 8 + cursorOffset, DAT_ButtonY::instance + 2,
                         DAT_ButtonX::instance + 9 + cursorOffset, DAT_ButtonY::instance + DAT_ButtonH::instance - 4,
                         COL_DARK_LIME::instance.shortValue);
@@ -80,7 +80,7 @@ namespace UI {
             }
             case 2: {
                 if (DAT_UserTextHandlerState::instance.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_11) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance + 8 + cursorOffset, DAT_ButtonY::instance + 2,
                         DAT_ButtonX::instance + 9 + cursorOffset, DAT_ButtonY::instance + DAT_ButtonH::instance - 4,
                         COL_DARK_LIME::instance.shortValue);
@@ -95,7 +95,7 @@ namespace UI {
             }
             case 3: {
                 if (DAT_UserTextHandlerState::instance.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_12) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance + 9 + cursorOffset, DAT_ButtonY::instance + 2,
                         DAT_ButtonX::instance + 10 + cursorOffset, DAT_ButtonY::instance + DAT_ButtonH::instance - 4,
                         COL_DARK_LIME::instance.shortValue);
@@ -135,7 +135,7 @@ namespace UI {
             }
             case 6: {
                 if (DAT_UserTextHandlerState::instance.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_14) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance + 4 + cursorOffset, DAT_ButtonY::instance + 2,
                         DAT_ButtonX::instance + 5 + cursorOffset, DAT_ButtonY::instance + DAT_ButtonH::instance - 4,
                         COL_DARK_LIME::instance.shortValue);
@@ -150,7 +150,7 @@ namespace UI {
             }
             case 7: {
                 if (DAT_UserTextHandlerState::instance.textArrayIndex == OpenSHC::Text::TAIT_UNKNOWN_12) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance + 9 + cursorOffset, DAT_ButtonY::instance + 2,
                         DAT_ButtonX::instance + 10 + cursorOffset, DAT_ButtonY::instance + DAT_ButtonH::instance - 4,
                         COL_DARK_LIME::instance.shortValue);

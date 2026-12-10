@@ -8,12 +8,12 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnumInt.hpp"
+#include "OpenSHC/Map/MappersEnumInt.hpp"
 
 namespace OpenSHC {
 namespace UI {
 
-    using OpenSHC::Commands::MappersEnumInt;
+    using OpenSHC::Map::MappersEnumInt;
 
 #pragma pack(push, 1)
     // SIZE: 0x00000018

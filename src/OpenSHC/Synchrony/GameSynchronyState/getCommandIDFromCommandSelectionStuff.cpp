@@ -1,7 +1,7 @@
 #include "../GameSynchronyState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Commands/GameCommandState.hpp"
+#include "OpenSHC/Synchrony/GameCommandState.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -21,7 +21,7 @@ namespace Synchrony {
         for (int command = this->gameCommandID; command < countof(this->DAT_GameCommandArray); ++command) {
             // The command is not processed yet, is to be processed, and its time has come.
             if (this->DAT_GameCommandArray[command].stateUnk != 0
-                && this->DAT_GameCommandArray[command].stateUnk < Commands::GCS_PROCESSED
+                && this->DAT_GameCommandArray[command].stateUnk < Synchrony::GCS_PROCESSED
                 && (int)this->DAT_GameCommandArray[command].time <= (int)DAT_GameCore::instance.mapTimeInTicks) {
                 this->protocolInvokerPlayerID
                     = MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::translateMultiplayerIDsIntoPlayerIDs, this)(

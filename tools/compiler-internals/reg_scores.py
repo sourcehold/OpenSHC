@@ -68,6 +68,7 @@ permutation in the reccmp diff.
 """
 
 import c2base
+import slot_probe
 import json
 import os
 import re
@@ -114,18 +115,8 @@ out.mkdir(parents=True, exist_ok=True)
 
 
 def compile_command():
-    cc = json.loads(common.read_text(common.BUILD_DIR / 'compile_commands.json'))
-    ours = [e for e in cc if 'OpenSHC.dll.dir' in e['command']
-            and '/src/OpenSHC/' in e['file'].replace('\\', '/')]
-    if not ours:
-        sys.exit('configure the build first: no OpenSHC.dll entry in compile_commands.json')
-    o = str(out).replace('\\', '/')
-    cmd = re.sub(r'/Fo\S+', lambda _m: '/Fo%s/r.obj' % o, ours[0]['command'])
-    # c2 only runs at compile time without /GL; with it, code generation moves to the link and no
-    # breakpoint is ever reached. The first compile_commands entry may be a /GL file.
-    cmd = cmd.replace(' /GL ', ' ')
-    cmd = re.sub(r'-c \S+$', lambda _m: '-c ' + src, cmd)
-    return cmd, ours[0]['directory']
+    # the plain compile, or for a /GL file the LTCG link (see slot_probe.compile_command)
+    return slot_probe.compile_command(src, 'r')
 
 
 def run(script_lines, tag):
