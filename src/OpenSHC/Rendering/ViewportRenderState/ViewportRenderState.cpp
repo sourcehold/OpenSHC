@@ -12,7 +12,7 @@ namespace Rendering {
         this->viewportState.viewportY = Enums::VC_TILE_ROW_PIXEL_HEIGHT;
         this->viewportState.previousMouseTile = -1;
 
-        DWORD now = timeGetTime();
+        DWORD const now = timeGetTime();
         this->animationFrame32PreviousTime = now;
         this->animationFrame16PreviousTime = now;
         this->slowAnimationPreviousTime = now;
