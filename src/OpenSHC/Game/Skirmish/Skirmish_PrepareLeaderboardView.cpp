@@ -1,3 +1,6 @@
+// disable deprecation warnings for strcpy
+#pragma warning(disable : 4996)
+
 #include "../Skirmish.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"

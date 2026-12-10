@@ -12,6 +12,7 @@
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Map/Units/Enums/TribeInitialMoveState.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -301,7 +302,8 @@ namespace UI {
                     DAT_TileMapState::instance.DAT_ClickedTileY, DAT_GameSynchronyState::instance.currentPlayerSlotID,
                     unitType, OpenSHC::Map::Units::UT_NONE, DAT_TileMapState::instance.unitPlacementCount, 0);
                 DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = OpenSHC::Map::Units::STBT_1;
-                DAT_TribesState::instance.tribes[tribeID].initialMoveOrderGiven = 1;
+                DAT_TribesState::instance.tribes[tribeID].initialMoveOrderGiven
+                    = OpenSHC::Map::Units::Enums::TIMS_GIVEN;
                 if (DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_PEOPLE_ENGINEERS_POTS) {
                     // the engineers with pots start with oil in them
                     for (int i = 0; i < DAT_TileMapState::instance.unitPlacementCount; ++i) {
