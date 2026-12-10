@@ -24,7 +24,6 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/AI/AIType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -32,6 +31,7 @@
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingPlacementFailState.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -291,7 +291,7 @@ namespace UI {
                 DAT_GameState::instance.playerDataArray[playerID].field_0x229c
                     = DAT_GameSynchronyState::instance.skirmishPoints;
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(
-                    playerID, x, y, Commands::M_MAPPER_KEEP2, 7, 15);
+                    playerID, x, y, Map::M_MAPPER_KEEP2, 7, 15);
                 int const height
                     = DAT_TileMapState::instance
                           .DefaultHeightLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x]
@@ -331,11 +331,11 @@ namespace UI {
                 int const aivID = DAT_GameState::instance.playerDataArray[playerID].aivID;
                 if (DAT_AIVState::instance.aivs[aivID].aivSubType == 0) {
                     MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(
-                        playerID, x, y, Commands::M_MAPPER_KEEP2, 7, 15);
+                        playerID, x, y, Map::M_MAPPER_KEEP2, 7, 15);
                 } else {
                     MACRO_CALL_MEMBER(AI::AIVState_Func::applyAIV, DAT_AIVState::ptr)(aivID, playerID);
                     MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID,
-                        DAT_AIVState::instance.keepX, DAT_AIVState::instance.keepY, Commands::M_MAPPER_KEEP2, 7,
+                        DAT_AIVState::instance.keepX, DAT_AIVState::instance.keepY, Map::M_MAPPER_KEEP2, 7,
                         DAT_AIVState::instance.aivs[aivID].keepOrientation);
                     int const keep = DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[0].id;
                     if (keep != 0) {
@@ -360,7 +360,7 @@ namespace UI {
                     DAT_TileMapState::instance.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
                     DAT_GameState::instance.mapAndTime.somePlayerID = playerID;
                     MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(
-                        playerID, keepPositions[5].x, keepPositions[5].y, Commands::M_MAPPER_KEEP2, 7, 15);
+                        playerID, keepPositions[5].x, keepPositions[5].y, Map::M_MAPPER_KEEP2, 7, 15);
                     int const tile = DAT_ViewportRenderState::instance.translationMatrix[keepPositions[5].y].addXgetTile
                         + keepPositions[5].x;
                     int const building = DAT_TileMapState::instance.BuildingLayer[tile];
