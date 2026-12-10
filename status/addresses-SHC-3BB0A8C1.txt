@@ -519,11 +519,11 @@ SHC_3BB0A8C1_0x00402BCC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00402BD0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402C50 | 0.0% | Pending
+SHC_3BB0A8C1_0x00402C50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00402DA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402E20 | 0.0% | Pending
+SHC_3BB0A8C1_0x00402E20 | 59.9% | register allocation: the original never enregisters height (adds 10 in its parameter slot) and keeps clearance in ebp, x in esi and this in ecx through the prologue; ours gives height ebp/ebx in every stepping loop, which shifts clearance, x and the step values and changes the tail merging of the two height-check arms in each loop
 
 SHC_3BB0A8C1_0x00403200 | 0.0% | Pending
 
@@ -543,9 +543,9 @@ SHC_3BB0A8C1_0x004039B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004039F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00403A20 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00403A20 | 100.0% | Reimplemented (counted: only float constant names and the CRT math helpers (_CIcos, _CIsin) differ)
 
-SHC_3BB0A8C1_0x00403FF0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00403FF0 | 100.0% | Reimplemented (counted: only float constant names and the CRT math helpers (_CIcos, _CIsin) differ)
 
 SHC_3BB0A8C1_0x004044E4 | 0.0% | Pending
 
@@ -1183,7 +1183,7 @@ SHC_3BB0A8C1_0x00404A10 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00404A70 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00404AE0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00404AE0 | 98.2% | entityID and the constant 1 swap edi/ebp; field-store scheduling: targetY store ahead of unitID_OR_seaGullID, mapTimeInTicks in eax (orig ecx), targetX store after heightDifference (orig right after unitID_OR_seaGullID), param_11 load late
 
 SHC_3BB0A8C1_0x00404B70 | 0.0% | Pending
 
@@ -1699,7 +1699,7 @@ SHC_3BB0A8C1_0x004054D5 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004054E0 | 100.0% | Pending
 
-SHC_3BB0A8C1_0x00405680 | 0.0% | Pending
+SHC_3BB0A8C1_0x00405680 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00405B70 | 100.0% | Reimplemented
 
@@ -2343,7 +2343,7 @@ SHC_3BB0A8C1_0x00406648 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00406650 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00406900 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00406900 | 99.1% | only stack slots differ: the two xyAreValid argument pairs (newMicro and old tile) swap frame slots
 
 SHC_3BB0A8C1_0x00406FD0 | 100.0% | Reimplemented
 
@@ -2351,7 +2351,7 @@ SHC_3BB0A8C1_0x00407130 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00407190 | 0.0% | Pending
+SHC_3BB0A8C1_0x00407190 | 90.9% | brazier building load: the original keeps building short (movzx ecx; test cx, cx; movsx ecx, cx), ours as int loads with movsx and swaps tile/building registers, but the short form costs the round-robin pick that keeps the brazier height arms apart; mov eax, edi / mov edi, ebx shuffle in the two debris loops; register rotation in the gate-house loop
 
 SHC_3BB0A8C1_0x00407570 | 0.0% | Pending
 
@@ -2449,7 +2449,7 @@ SHC_3BB0A8C1_0x004082A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004083A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004084A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004084A0 | 99.1% | only the x87 pops in the speed == 0 branch differ (fstp st(1)/st(3) against our st(4)/st(0))
 
 SHC_3BB0A8C1_0x00408770 | 100.0% | Reimplemented
 

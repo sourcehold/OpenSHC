@@ -499,6 +499,7 @@ src/OpenSHC/Map/Entities/EntityState/angleToRotationFrameIndex.cpp
 src/OpenSHC/Map/Entities/EntityState/updateProjectileHeightAndCollision.cpp
 src/OpenSHC/Map/Units/UpdateHealer.cpp
 src/OpenSHC/Map/Units/UpdateSpearman.cpp
+src/OpenSHC/Map/Entities/IgniteFireAtMiniTile.cpp
 src/OpenSHC/Map/Units/TroopValueState/collectArcherUnitsByLocation.cpp
 src/OpenSHC/Map/Units/TroopValueState/getPlayerNot1AndHasKeep.cpp
 src/OpenSHC/Map/Units/TroopValueState/getValueOfTroopType.cpp
