@@ -26,7 +26,7 @@ namespace UI {
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004381D0, &OpenSHC::UI::Actions::PlaceUnit)
         PlaceUnit;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int whichCastle), false, Address::SHC_3BB0A8C1_0x00441270,
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int* whichCastle), false, Address::SHC_3BB0A8C1_0x00441270,
             &OpenSHC::UI::Actions::LaunchSkirmishGame)
         LaunchSkirmishGame;
 

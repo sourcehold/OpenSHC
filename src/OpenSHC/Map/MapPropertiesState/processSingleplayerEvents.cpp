@@ -20,7 +20,6 @@
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -31,6 +30,7 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -71,7 +71,6 @@ namespace OpenSHC {
 namespace Map {
 
     using Audio::SFX::SoundEffectID;
-    using Commands::MappersEnum;
     using DE::SHCDE::eTextSections;
     using Game::GameMode;
     using Game::GameMode2;
@@ -105,6 +104,7 @@ namespace Map {
     using Game::ScenarioEvents::Enums::SET_WHEAT_DISEASE;
     using Game::ScenarioEvents::Enums::SET_WIN;
     using Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE;
+    using Map::MappersEnum;
     using Map::MapType2;
     using Map::Buildings::BuildingLogicalState;
     using Map::Buildings::BuildingType;
@@ -1080,8 +1080,7 @@ namespace Map {
                                                     MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView,
                                                         DAT_GameCore::ptr)(UI::Enums::MVT_BUILD_MENU, 0);
                                                 }
-                                                DAT_TileMapState::instance.currentMapperCommand
-                                                    = Commands::M_MAPPER_NULL;
+                                                DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
                                                 if (0 < DAT_UnitsState::instance.totalUnitsInSelection) {
                                                     MACRO_CALL_MEMBER(
                                                         Map::Units::UnitsState_Func::deselectAllUnitsOneByOne,
@@ -1188,7 +1187,7 @@ namespace Map {
                                                 MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView,
                                                     DAT_GameCore::ptr)(UI::Enums::MVT_BUILD_MENU, 0);
                                             }
-                                            DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
+                                            DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
                                             if (0 < DAT_UnitsState::instance.totalUnitsInSelection) {
                                                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectAllUnitsOneByOne,
                                                     DAT_UnitsState::ptr)();
@@ -1747,15 +1746,14 @@ namespace Map {
                                                     MACRO_CALL_MEMBER(
                                                         Map::Units::TribesState_Func::findRecentOrSignpostSpawnLocation,
                                                         DAT_TribesState::ptr)(&uStack_78, &uStack_7c);
-                                                    dVar14
-                                                        = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createAnimal,
-                                                            DAT_TribesState::ptr)(Commands::M_MAPPER_LION, uStack_78,
-                                                            uStack_7c,
-                                                            (int)((int)((uint)
-                                                                * (byte*)(DAT_ViewportRenderState::instance
-                                                                              .translationMatrix[uStack_7c]
-                                                                              .addXgetTile
-                                                                    + 0x1d32c38 + uStack_78))));
+                                                    dVar14 = MACRO_CALL_MEMBER(
+                                                        Map::Units::TribesState_Func::createAnimal,
+                                                        DAT_TribesState::ptr)(Map::M_MAPPER_LION, uStack_78, uStack_7c,
+                                                        (int)((int)((uint)
+                                                            * (byte*)(DAT_ViewportRenderState::instance
+                                                                          .translationMatrix[uStack_7c]
+                                                                          .addXgetTile
+                                                                + 0x1d32c38 + uStack_78))));
                                                     MACRO_CALL_MEMBER(UI::MinimapViewState_Func::setSpawnMoment,
                                                         DAT_MinimapViewState::ptr)(uStack_78, (int)((int)(uStack_7c)));
                                                     iVar18 = iVar18 + 1;

@@ -4,11 +4,11 @@
 
 #include "OpenSHC/Globals/DAT_00df5558.hpp"
 #include "OpenSHC/Globals/DAT_00df5560.hpp"
-#include "OpenSHC/Globals/DAT_00df5590.hpp"
 #include "OpenSHC/Globals/DAT_DisableTutorialRestrictions.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_TutorialCurrentStep.hpp"
+#include "OpenSHC/Globals/INT_00df5590.hpp"
 
 namespace OpenSHC {
 
@@ -54,11 +54,11 @@ BOOLEnum Game::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 17) {
-            if (actionParam == 3 && (int)DAT_00df5590::instance < 4) {
+            if (actionParam == 3 && (int)INT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 21) {
-            if (actionParam == 7 && (int)DAT_00df5590::instance < 4) {
+            if (actionParam == 7 && (int)INT_00df5590::instance < 4) {
                 return TRUE;
             }
         } else if (DAT_TutorialCurrentStep::instance == 24) {

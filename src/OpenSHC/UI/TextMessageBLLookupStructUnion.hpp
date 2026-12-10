@@ -8,14 +8,14 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/TextMessageBLLookupStructButtonTextEnumInt.hpp"
 #include "OpenSHC/UI/TextMessageBLLookupStructUnitsTextTypeInt.hpp"
 
 namespace OpenSHC {
 namespace UI {
 
-    using OpenSHC::Commands::MappersEnum;
+    using OpenSHC::Map::MappersEnum;
     using OpenSHC::UI::TextMessageBLLookupStructUnitsTextTypeInt;
     using OpenSHC::UI::Enums::TextMessageBLLookupStructButtonTextEnumInt;
 

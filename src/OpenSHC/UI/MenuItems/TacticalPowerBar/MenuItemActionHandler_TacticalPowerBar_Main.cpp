@@ -4,8 +4,8 @@
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -47,7 +47,7 @@ namespace UI {
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 5;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 0;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_ACTIVATE_TACTICAL_POWERS);
+                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_ACTIVATE_TACTICAL_POWERS);
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
                     OpenSHC::Audio::SFX::SEID_UNKNOWN_0x100);
                 return;

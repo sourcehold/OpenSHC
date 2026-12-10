@@ -6,10 +6,10 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -21,10 +21,10 @@
 namespace OpenSHC {
 namespace Game {
 
-    using Commands::GameCommandType;
     using Game::GameMode;
     using Game::GameMode2;
     using Game::TrailType;
+    using Synchrony::GameCommandType;
     using WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004C68D0
@@ -53,7 +53,7 @@ namespace Game {
         strcpy(DAT_GameSynchronyState::instance.DAT_PlayerNames[1],
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-            Commands::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+            Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
         for (i = 0; i < 9; i++) {
             DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[i] = 1;
         }
@@ -61,19 +61,19 @@ namespace Game {
         DAT_GameCore::instance.mapU4Int0 = 0;
         // the trail mission lists the AI of each player in turn; player 1 is the human
         for (i = 1; i < mission->numberOfPlayers; i++) {
-            DAT_GameSynchronyState::instance.currentAIArray[i + 1] = (&mission->player1AI)[i];
+            DAT_GameSynchronyState::instance.currentAIArray[i + 1] = mission->playerAI[i];
             MACRO_CALL(Synchrony_Func::ResetAiVariationArrayValue)(i + 1);
         }
         memset(DAT_GameSynchronyState::instance.playerPositionsArray, -10,
             sizeof(DAT_GameSynchronyState::instance.playerPositionsArray));
         for (i = 0; i < 8; i++) {
-            if ((&mission->position1)[i] != 0) {
-                DAT_GameSynchronyState::instance.playerPositionsArray[(&mission->position1)[i] - 1] = (char)i;
+            if (mission->positions[i] != 0) {
+                DAT_GameSynchronyState::instance.playerPositionsArray[mission->positions[i] - 1] = (char)i;
             }
         }
         int const players = mission->numberOfPlayers;
         for (i = 0; i < 8; i++) {
-            DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = (char)(&mission->team1)[i];
+            DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = (char)mission->teams[i];
             if (i >= players) {
                 DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = -1;
             }
@@ -86,19 +86,19 @@ namespace Game {
         int monthsPerYear = 12;
         if (DAT_GameCore::instance.currentTrailType == Game::TT_EXTREME) {
             DAT_GameCore::instance.extremeTrailProgress = skirmishTrailMission;
-            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)((int)&mission->aiv1);
+            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)(&mission->aiv1);
             startDateInMonths
                 = DAT_GameCore::instance.extremeTrailStartDatesInMonths[DAT_GameCore::instance.extremeTrailProgress];
             DAT_GameCore::instance.extremeTrailStartDateMonths = startDateInMonths;
         } else if (DAT_GameCore::instance.currentTrailType == Game::TT_WARCHEST) {
             DAT_GameCore::instance.warchestTrailProgress = skirmishTrailMission;
-            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)((int)&mission->aiv1);
+            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)(&mission->aiv1);
             startDateInMonths
                 = DAT_GameCore::instance.warchestTrailStartDatesInMonths[DAT_GameCore::instance.warchestTrailProgress];
             DAT_GameCore::instance.warchestTrailStartDateMonths = startDateInMonths;
         } else {
             DAT_GameCore::instance.skirmishTrailProgress = skirmishTrailMission;
-            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)((int)&mission->aiv1);
+            MACRO_CALL(UI::Actions_Func::LaunchSkirmishGame)(&mission->aiv1);
             startDateInMonths
                 = DAT_GameCore::instance.skirmishTrailStartDateInMonths[DAT_GameCore::instance.skirmishTrailProgress];
             DAT_GameCore::instance.skirmishTrailStartDateMonths = startDateInMonths;

@@ -1,0 +1,32 @@
+#include "../TribesState.func.hpp"
+
+#include "OpenSHC/OS.func.hpp"
+
+namespace OpenSHC {
+namespace Map {
+    namespace Units {
+
+        // Map versions below 169 store each tribe in 620 bytes: a 100-word unit bitmask, and the rest of the
+        // record (364 bytes) at offset 256.
+        // FUNCTION: STRONGHOLDCRUSADER 0x00523EF0
+        void TribesState::upgradeTribeArrayLayoutForMapVersion(
+            PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
+        {
+            if (receivedMapVersion != packagerMapVersion && receivedMapVersion < 169) {
+                for (int tribeIndex = countof(this->tribes) - 1; tribeIndex >= 0; --tribeIndex) {
+                    char* const oldRecord = (char*)this->tribes + tribeIndex * 620;
+                    Tribe* const tribe = &this->tribes[tribeIndex];
+                    if ((void*)tribe != oldRecord) {
+                        MACRO_CALL(OpenSHC::OS_Func::_memmove)(tribe, oldRecord, 620);
+                    }
+                    MACRO_CALL(OpenSHC::OS_Func::_memmove)(&tribe->field_0x1c8, oldRecord + 256, 364);
+                    for (int wordIndex = 100; wordIndex < countof(tribe->unitSelectionBitMasked); ++wordIndex) {
+                        tribe->unitSelectionBitMasked[wordIndex] = 0;
+                    }
+                }
+            }
+        }
+
+    }
+}
+}

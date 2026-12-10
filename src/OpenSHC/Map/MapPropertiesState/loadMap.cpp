@@ -1,7 +1,7 @@
 #include "../../Map.func.hpp"
 
 #include "OpenSHC/AI/AICState.func.hpp"
-#include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
+#include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/IO/FilePackager.func.hpp"
@@ -67,7 +67,7 @@ namespace Map {
         int const lady = DAT_GameState::instance.mapAndTime.unitLadyRelated;
         // a byte buffer: the original has a security cookie, and these two sit right under it
         char savedFields[8];
-        memcpy(savedFields, &DAT_GameState::instance.mapAndTime.field43_0xf0, sizeof(savedFields));
+        memcpy(savedFields, DAT_GameState::instance.mapAndTime.field_0xf0, sizeof(savedFields));
         MACRO_CALL_MEMBER(Game::GameStateStructures_Func::resetTeams, DAT_GameState::ptr)();
         MACRO_CALL_MEMBER(Map::TileMapState_Func::setupAllMapSections, DAT_TileMapState::ptr)();
         MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
@@ -106,7 +106,7 @@ namespace Map {
         for (int i = 0; i < 9; i++) {
             DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
         }
-        memcpy(&DAT_GameState::instance.mapAndTime.field43_0xf0, savedFields, sizeof(savedFields));
+        memcpy(DAT_GameState::instance.mapAndTime.field_0xf0, savedFields, sizeof(savedFields));
         DAT_GameSynchronyState::instance.currentPlayerSlotID = playerSlotID;
         DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerSlotID] = 1;
         for (int i = 1; i < 9; i++) {

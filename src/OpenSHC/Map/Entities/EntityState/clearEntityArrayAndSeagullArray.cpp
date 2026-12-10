@@ -1,6 +1,7 @@
 #include "../EntityState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map/Entities/Enums/EntityConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 
@@ -21,7 +22,7 @@ namespace Map {
                     sizeof(this->seagullArray[seagullID]), 0, &this->seagullArray[seagullID]);
             }
             this->maxEntityCount = 3000;
-            this->everyTenTicks = 25;
+            this->everyTenTicks = OpenSHC::Map::Entities::Enums::EC_POPUP_RESERVED;
         }
 
     }
