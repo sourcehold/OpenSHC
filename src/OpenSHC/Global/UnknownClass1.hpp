@@ -1,27 +1,29 @@
+/**
+  THIS FILE IS AUTO GENERATED
+  Communicate changes to the dev team (e.g. via a Pull Request).
+  Changes get lost otherwise.
+
+  path: 'OpenSHC/Global/UnknownClass1.hpp'
+*/
+
 #pragma once
 
 namespace OpenSHC {
 namespace Global {
 
 #pragma pack(push, 1)
+    // SIZE: 0x00000400
+    typedef struct UnknownClass1 {
 
-    // Placeholder for the unidentified class of UNK_UnknownClassLocation2. The original builds that global with an
-    // empty constructor and destroys it with an empty destructor, and nothing else uses it. The size is the gap to the
-    // next known global, so the real class may be smaller. SIZE: 0x00000400
-    class UnknownClass1 {
-    public:
-        undefined1 unknown[1024]; // 0x00000000 length: 1024
+        undefined1 padding_0x0[1024]; // 0x00000000 length: 1024
 
-    private:
-        UnknownClass1(UnknownClass1 const&);
-        void operator=(UnknownClass1 const&);
-
-    public:
+        // The original folds these into Init::Constructor_Empty and Global::DoNothing, so Ghidra has no
+        // functions in this namespace to generate them from; see UnknownClass1/UnknownClass1.cpp.
         UnknownClass1();
         ~UnknownClass1();
-    };
-
+    } UnknownClass1;
 #pragma pack(pop)
 
-}
-}
+    static_assert_cpp98_obj(sizeof(UnknownClass1) == 1024, UnknownClass1);
+} // namespace Global
+} // namespace OpenSHC
