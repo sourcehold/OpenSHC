@@ -28,7 +28,7 @@ namespace Map {
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x00497740
         BOOLEnum PathFindingState::findLinkageBasedPathOrWalkRadius(
-            uint x, uint y, int x2, int y2, int maxIterations, BOOLEnum continuePreviousSearch)
+            uint x, uint y, uint x2, uint y2, int maxIterations, BOOLEnum continuePreviousSearch)
         {
             if (x > 399 || y > 399 || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
                 return FALSE;
