@@ -1,8 +1,7 @@
-#include "../GameSynchronyState.func.hpp"
-
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Commands/GameCommandScheduling.hpp"
-#include "OpenSHC/Commands/GameCommandState.hpp"
+#include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
+#include "OpenSHC/Synchrony/GameCommandState.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -40,12 +39,12 @@ namespace Synchrony {
             this->DAT_CurrentGameCommandID = this->DAT_GameCommandArrayIndex;
             MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
                 1260, 0, &this->DAT_GameCommandArray[this->DAT_GameCommandArrayIndex].parameters);
-            this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Commands::GCS_UNPROCESSED;
+            this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Synchrony::GCS_UNPROCESSED;
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk = dxPlayerHandle;
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType = commandCategory;
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].time = time;
             this->DAT_CommandParameterOffset = 0;
-            this->DAT_CommandActionPlan = Commands::GCS_SCHEDULE_RECEIVED_COMMAND;
+            this->DAT_CommandActionPlan = Synchrony::GCS_SCHEDULE_RECEIVED_COMMAND;
             ((void (*)())DAT_ProtocolDefinedData::instance
                     .commandFunctions[this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType])();
             if (0 < (int)this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].time) {
@@ -58,7 +57,7 @@ namespace Synchrony {
             } else {
                 MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
                     this->DAT_CommandSize, address, (void*)this->DAT_GameCommandFixedParameterLocation);
-                Commands::GameCommand* command = &this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID];
+                Synchrony::GameCommand* command = &this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID];
                 this->protocolInvokerPlayerID
                     = MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::translateMultiplayerIDsIntoPlayerIDs, this)(
                         this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk);
@@ -68,7 +67,7 @@ namespace Synchrony {
                 this->DAT_GameCommandParam2 = 0;
                 this->DAT_GameCommandParam1 = 0;
                 this->DAT_GameCommandParam0 = 0;
-                this->DAT_CommandActionPlan = Commands::GCS_EXECUTE;
+                this->DAT_CommandActionPlan = Synchrony::GCS_EXECUTE;
                 this->DAT_CommandParameterOffset = 0;
                 ((void (*)())DAT_ProtocolDefinedData::instance.commandFunctions[command->commandType])();
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::clearGameCommandEntry, this)(

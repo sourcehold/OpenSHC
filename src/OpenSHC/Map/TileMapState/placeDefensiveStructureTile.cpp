@@ -3,8 +3,8 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Map/LogicHelpers/WallOwner.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Walls/WallConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -45,11 +45,11 @@ namespace Map {
         short command = mapper;
         this->DamageLayer[tile] = 0;
         this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
-        if (command == OpenSHC::Commands::M_MAPPER_WALL) {
+        if (command == OpenSHC::Map::M_MAPPER_WALL) {
             this->HeightLayer[tile] = this->DefaultHeightLayer[tile] + WALL_HIGH_HEIGHT;
-        } else if (command == OpenSHC::Commands::M_MAPPER_WOODWALL) {
+        } else if (command == OpenSHC::Map::M_MAPPER_WOODWALL) {
             this->HeightLayer[tile] = this->DefaultHeightLayer[tile] + WALL_LOW_HEIGHT;
-        } else if (command == OpenSHC::Commands::M_MAPPER_CRENAL) {
+        } else if (command == OpenSHC::Map::M_MAPPER_CRENAL) {
             this->LogicLayer[tile] |= L_CRENEL;
             this->HeightLayer[tile] += WALL_HIGH_CRENAL_HEIGHT;
             if ((x & 1) == 1 && (y & 1) == 0) {
@@ -57,7 +57,7 @@ namespace Map {
             } else if ((x & 1) == 0 && (y & 1) == 1) {
                 this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
             }
-        } else if (command == OpenSHC::Commands::M_MAPPER_CRENAL2) {
+        } else if (command == OpenSHC::Map::M_MAPPER_CRENAL2) {
             this->LogicLayer[tile] |= L_CRENEL;
             this->HeightLayer[tile] += WALL_LOW_CRENAL_HEIGHT;
             if ((x & 1) == 1 && (y & 1) == 0) {
@@ -65,19 +65,19 @@ namespace Map {
             } else if ((x & 1) == 0 && (y & 1) == 1) {
                 this->LogicLayer[tile] |= L_CRENEL_VARIATIONUnk;
             }
-        } else if (command == OpenSHC::Commands::M_MAPPER_STAIR1) {
+        } else if (command == OpenSHC::Map::M_MAPPER_STAIR1) {
             this->LogicLayer[tile] |= L_STAIRS;
             this->HeightLayer[tile] += 80;
-        } else if (command == OpenSHC::Commands::M_MAPPER_STAIR2) {
+        } else if (command == OpenSHC::Map::M_MAPPER_STAIR2) {
             this->LogicLayer[tile] |= L_STAIRS;
             this->HeightLayer[tile] += 64;
-        } else if (command == OpenSHC::Commands::M_MAPPER_STAIR3) {
+        } else if (command == OpenSHC::Map::M_MAPPER_STAIR3) {
             this->LogicLayer[tile] |= L_STAIRS;
             this->HeightLayer[tile] += 48;
-        } else if (command == OpenSHC::Commands::M_MAPPER_STAIR4) {
+        } else if (command == OpenSHC::Map::M_MAPPER_STAIR4) {
             this->LogicLayer[tile] |= L_STAIRS;
             this->HeightLayer[tile] += 32;
-        } else if (command == OpenSHC::Commands::M_MAPPER_STAIR5) {
+        } else if (command == OpenSHC::Map::M_MAPPER_STAIR5) {
             this->LogicLayer[tile] |= L_STAIRS;
             this->HeightLayer[tile] += 16;
         }
@@ -94,7 +94,7 @@ namespace Map {
                 DAT_LandscapeState::instance.trees[organism].state = 3;
             }
         }
-        if (command == OpenSHC::Commands::M_MAPPER_WOODWALL) {
+        if (command == OpenSHC::Map::M_MAPPER_WOODWALL) {
             this->LogicLayer[tile] |= L_UNKNOWN_WALL_RELATED;
         }
         this->WallOwnerLayer[tile] = (this->WallOwnerLayer[tile] & ~WO_OWNER_MASK) | (playerID - 1);
@@ -103,9 +103,9 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoat, this)(tile);
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
             DAT_PathFindingState::ptr)(7, x, y);
-        if (command != OpenSHC::Commands::M_MAPPER_STAIR1 && command != OpenSHC::Commands::M_MAPPER_STAIR2
-            && command != OpenSHC::Commands::M_MAPPER_STAIR3 && command != OpenSHC::Commands::M_MAPPER_STAIR4
-            && command != OpenSHC::Commands::M_MAPPER_STAIR5 && command != OpenSHC::Commands::M_MAPPER_STAIR6) {
+        if (command != OpenSHC::Map::M_MAPPER_STAIR1 && command != OpenSHC::Map::M_MAPPER_STAIR2
+            && command != OpenSHC::Map::M_MAPPER_STAIR3 && command != OpenSHC::Map::M_MAPPER_STAIR4
+            && command != OpenSHC::Map::M_MAPPER_STAIR5 && command != OpenSHC::Map::M_MAPPER_STAIR6) {
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processWallBuildingLoss,
                 DAT_BuildingsState::ptr)(playerID, 1, 0, 0);
         }

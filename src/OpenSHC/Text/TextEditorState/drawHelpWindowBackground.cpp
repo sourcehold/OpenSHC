@@ -1,6 +1,6 @@
 #include "../TextEditorState.func.hpp"
 
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/COL_DARK_CYAN_GREY.hpp"
@@ -22,21 +22,21 @@ namespace Text {
             DAT_PencilRenderCore::instance.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
         }
         if (this->isCustomTextMode) {
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawBoxWithRoundedEdges, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges, DAT_PencilRenderCore::ptr)(
                 this->dialogX, this->dialogY, this->dialogWidth + this->dialogX, this->dialogHeight + this->dialogY,
                 UI::Enums::RBERL_SLIGHT);
         } else if (!this->useAlternateHelpTab) {
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 this->dialogX, this->dialogY, this->dialogWidth + this->dialogX, this->dialogHeight + this->dialogY,
                 COL_BLACK::instance.shortValue);
         } else if (this->helpDialogVariant != 2) {
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 this->dialogX, this->dialogY, this->dialogWidth + this->dialogX, this->dialogHeight + this->dialogY,
                 COL_VERY_DARK_GREY::instance.shortValue);
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 this->dialogContentX, this->dialogContentY, this->dialogContentWidth + this->dialogContentX,
                 this->dialogContentHeight + this->dialogContentY, COL_BLACK::instance.shortValue);
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 this->dialogX, this->dialogY + this->dialogHeight, this->dialogWidth + this->dialogX,
                 this->dialogY + this->dialogHeight + 60, COL_DARK_CYAN_GREY::instance.shortValue);
         }

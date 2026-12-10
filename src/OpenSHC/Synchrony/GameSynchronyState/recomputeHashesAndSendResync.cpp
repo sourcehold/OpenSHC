@@ -1,9 +1,13 @@
 #include "../GameSynchronyState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/AI/AIV/AIVSpec.hpp"
+#include "OpenSHC/Map/ClimbData.hpp"
 #include "OpenSHC/Map/Entities/Entity.hpp"
-#include "OpenSHC/Map/Entities/Enums/EntityConstants.hpp"
+#include "OpenSHC/Map/Moat.hpp"
+#include "OpenSHC/Map/PitchDitch.hpp"
+#include "OpenSHC/Map/Units/Unit.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -18,15 +22,8 @@
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 
-#include "string.h"
-
 namespace OpenSHC {
 namespace Synchrony {
-
-    using Game::Player::PlayerData;
-    using Map::Buildings::Building;
-    using Map::Entities::Entity;
-    using Map::Units::Unit;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0048CC90
     void GameSynchronyState::recomputeHashesAndSendResync(int dontSendSyncCommand)
@@ -35,364 +32,354 @@ namespace Synchrony {
             return;
         }
         if (this->DAT_HashCountdown) {
-            this->DAT_HashCountdown -= 1;
+            this->DAT_HashCountdown = this->DAT_HashCountdown - 1;
             return;
         }
         this->HASH_HashTotal[this->currentPlayerSlotID] = 0;
         this->DAT_PlayerMatchTimes[this->currentPlayerSlotID] = DAT_GameCore::instance.mapTimeInTicks;
-
-        int unitsHash = 0;
-        for (int unitID = 0; unitID < 2500; ++unitID) {
-            Unit& unit = DAT_UnitsState::instance.units[unitID];
-            int const savedField420 = unit.field_0x420;
-            int const savedField41c = unit.field_0x41c;
-            unit.field_0x420 = 0;
-            unit.field_0x41c = 0;
-            int const unitHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                                     DAT_DirectionAlgorithmState::ptr)(1028, (int*)&unit.logicalState)
-                + (unit.animationLeapTicksTotal + unit.animationSpeed + unit.animationTicker);
-            unitsHash += unitHash;
-            this->HASH_Units[this->currentPlayerSlotID][unitID] = unitHash;
-            unit.field_0x41c = savedField41c;
-            unit.field_0x420 = savedField420;
+        // one hash variable for the whole function keeps each sum right after its call
+        uint hash;
+        int subTotal = 0;
+        for (int unit = 0; unit < countof(DAT_UnitsState::instance.units); unit = unit + 1) {
+            // two fields are left out of the hash
+            int const saved41c = DAT_UnitsState::instance.units[unit].field_0x41c;
+            int const saved420 = DAT_UnitsState::instance.units[unit].field_0x420;
+            DAT_UnitsState::instance.units[unit].field_0x420 = 0;
+            DAT_UnitsState::instance.units[unit].field_0x41c = 0;
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(1028, (int*)&DAT_UnitsState::instance.units[unit].logicalState);
+            hash += DAT_UnitsState::instance.units[unit].animationLeapTicksTotal
+                + DAT_UnitsState::instance.units[unit].animationSpeed
+                + DAT_UnitsState::instance.units[unit].animationTicker;
+            subTotal = subTotal + hash;
+            this->HASH_Units[this->currentPlayerSlotID][unit] = hash;
+            DAT_UnitsState::instance.units[unit].field_0x41c = saved41c;
+            DAT_UnitsState::instance.units[unit].field_0x420 = saved420;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[0] = unitsHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += unitsHash;
-
-        int buildingsHash = 0;
-        for (int buildingID = 0; buildingID < 2000; ++buildingID) {
-            Building& building = DAT_BuildingsState::instance.buildings[buildingID];
-            short const savedWheatFieldIndexToGrow = building.wheatFieldIndexToGrow;
-            building.wheatFieldIndexToGrow = 0;
-            int const buildingHash = building.animationIndex
-                + MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                    DAT_DirectionAlgorithmState::ptr)(604, (int*)&building.logicalState)
-                + building.extraAnimationFrame3 + building.extraAnimationFrame2 + building.extraAnimationFrame1
-                + building.campgroundVclock + building.animAdvanceThrottle;
-            building.wheatFieldIndexToGrow = savedWheatFieldIndexToGrow;
-            buildingsHash += buildingHash;
-            this->HASH_Buildings[this->currentPlayerSlotID][buildingID] = buildingHash;
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[0] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
+        for (int building = 0; building < countof(DAT_BuildingsState::instance.buildings); building = building + 1) {
+            int const wheatFieldIndexToGrow = DAT_BuildingsState::instance.buildings[building].wheatFieldIndexToGrow;
+            DAT_BuildingsState::instance.buildings[building].wheatFieldIndexToGrow = 0;
+            hash = MACRO_CALL_MEMBER(
+                Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
+                0x25c, (int*)&DAT_BuildingsState::instance.buildings[building].logicalState);
+            hash += DAT_BuildingsState::instance.buildings[building].animationIndex;
+            hash += DAT_BuildingsState::instance.buildings[building].extraAnimationFrame3
+                + DAT_BuildingsState::instance.buildings[building].extraAnimationFrame2
+                + DAT_BuildingsState::instance.buildings[building].extraAnimationFrame1
+                + DAT_BuildingsState::instance.buildings[building].campgroundVclock
+                + DAT_BuildingsState::instance.buildings[building].animAdvanceThrottle;
+            DAT_BuildingsState::instance.buildings[building].wheatFieldIndexToGrow = wheatFieldIndexToGrow;
+            subTotal = subTotal + hash;
+            this->HASH_Buildings[this->currentPlayerSlotID][building] = hash;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[1] = buildingsHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += buildingsHash;
-
-        int treesHash = 0;
-        for (int treeID = 0; treeID < 2000; ++treeID) {
-            int const treeHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(88, (int*)&DAT_LandscapeState::instance.trees[treeID].state);
-            treesHash += treeHash;
-            this->HASH_Trees[this->currentPlayerSlotID][treeID] = treeHash;
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[1] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
+        for (int tree = 0; tree < countof(DAT_LandscapeState::instance.trees); tree = tree + 1) {
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(88, (int*)&DAT_LandscapeState::instance.trees[tree].state);
+            subTotal = subTotal + hash;
+            this->HASH_Trees[this->currentPlayerSlotID][tree] = hash;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[2] = treesHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += treesHash;
-
-        int tribesHash = 0;
-        for (int tribeID = 0; tribeID < 1250; ++tribeID) {
-            int const tribeHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(816, &DAT_TribesState::instance.tribes[tribeID].owner);
-            tribesHash += tribeHash;
-            this->HASH_Tribes[this->currentPlayerSlotID][tribeID] = tribeHash;
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[2] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
+        for (int tribe = 0; tribe < countof(DAT_TribesState::instance.tribes); tribe = tribe + 1) {
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(816, &DAT_TribesState::instance.tribes[tribe].owner);
+            subTotal = subTotal + hash;
+            this->HASH_Tribes[this->currentPlayerSlotID][tribe] = hash;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[3] = tribesHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += tribesHash;
-
-        int playerDatasHash = 0;
-        for (int playerID = 0; playerID < 9; ++playerID) {
-            PlayerData& playerData = DAT_GameState::instance.playerDataArray[playerID];
-            int const savedAiCountdown5 = playerData.someAiCountdown5;
-            int const savedAiCountdown4 = playerData.someAiCountdown4;
-            int const savedAiCountdown6 = playerData.someAiCountdown6;
-            int const savedAiCountdown3 = playerData.someAiCountdown3;
-            int const savedIgnitionTime = playerData.ignitionTime;
-            playerData.ignitionTime = 0;
-            memset(&playerData.someAiCountdown3, 0, 16);
-            int const playerDataHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(14748, (int*)playerData.padding_0x58);
-            playerDatasHash += playerDataHash;
-            this->HASH_PlayerDatas[this->currentPlayerSlotID][playerID] = playerDataHash;
-            playerData.someAiCountdown4 = savedAiCountdown4;
-            playerData.someAiCountdown3 = savedAiCountdown3;
-            playerData.someAiCountdown5 = savedAiCountdown5;
-            playerData.someAiCountdown6 = savedAiCountdown6;
-            playerData.ignitionTime = savedIgnitionTime;
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[3] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
+        for (int player = 0; player < 9; player = player + 1) {
+            // four countdowns and the ignition time are left out of the hash
+            int const countdown3 = DAT_GameState::instance.playerDataArray[player].someAiCountdown3;
+            int const countdown4 = DAT_GameState::instance.playerDataArray[player].someAiCountdown4;
+            int const countdown5 = DAT_GameState::instance.playerDataArray[player].someAiCountdown5;
+            int const countdown6 = DAT_GameState::instance.playerDataArray[player].someAiCountdown6;
+            int const ignitionTime = DAT_GameState::instance.playerDataArray[player].ignitionTime;
+            DAT_GameState::instance.playerDataArray[player].ignitionTime = 0;
+            DAT_GameState::instance.playerDataArray[player].someAiCountdown6 = 0;
+            DAT_GameState::instance.playerDataArray[player].someAiCountdown5 = 0;
+            DAT_GameState::instance.playerDataArray[player].someAiCountdown4 = 0;
+            DAT_GameState::instance.playerDataArray[player].someAiCountdown3 = 0;
+            hash = MACRO_CALL_MEMBER(
+                Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
+                14748, (int*)DAT_GameState::instance.playerDataArray[player].padding_0x58);
+            subTotal = subTotal + hash;
+            this->HASH_PlayerDatas[this->currentPlayerSlotID][player] = hash;
+            DAT_GameState::instance.playerDataArray[player].someAiCountdown3 = countdown3;
+            DAT_GameState::instance.playerDataArray[player].someAiCountdown4 = countdown4;
+            DAT_GameState::instance.playerDataArray[player].someAiCountdown5 = countdown5;
+            DAT_GameState::instance.playerDataArray[player].someAiCountdown6 = countdown6;
+            DAT_GameState::instance.playerDataArray[player].ignitionTime = ignitionTime;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[4] = playerDatasHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += playerDatasHash;
-
-        byte* const syncedState = (byte*)&DAT_GameState::instance.mapAndTime.syncedStateBase;
-        int syncedStateHash = 0;
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[4] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
         int section;
-        for (section = 0; section < 18; ++section) {
-            int const sectionHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(14566, (int*)(syncedState + section * 14566));
-            syncedStateHash += sectionHash;
-            this->HASH_Section1023[this->currentPlayerSlotID][section] = sectionHash;
+        for (section = 0; section < 18; section = section + 1) {
+            hash = MACRO_CALL_MEMBER(
+                Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
+                14566, (int*)((int)&DAT_GameState::instance.mapAndTime.syncedStateBase + section * 14566));
+            subTotal = subTotal + hash;
+            this->HASH_Section1023[this->currentPlayerSlotID][section] = hash;
         }
-        int const lastSectionHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-            DAT_DirectionAlgorithmState::ptr)(16, (int*)(syncedState + section * 14566));
-        syncedStateHash += lastSectionHash;
-        this->HASH_Section1023[this->currentPlayerSlotID][section] = lastSectionHash;
-        int const mapExtraInfoHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-            DAT_DirectionAlgorithmState::ptr)(816, (int*)&DAT_AIVState::instance.mapExtraInfo);
-        syncedStateHash += mapExtraInfoHash;
-        this->HASH_Section1023[this->currentPlayerSlotID][19] = mapExtraInfoHash;
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[5] = syncedStateHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += syncedStateHash;
-
-        int tileMapHash = 0;
-        for (int chunk = 0; chunk < 128; ++chunk) {
-            int const logicHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, &DAT_TileMapState::instance.LogicLayer[chunk * 628]);
-            tileMapHash += logicHash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0].componentArray[chunk] = logicHash;
+        // the 16 bytes behind the last block
+        hash = MACRO_CALL_MEMBER(
+            Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
+            0x10, (int*)((int)&DAT_GameState::instance.mapAndTime.syncedStateBase + section * 14566));
+        subTotal = subTotal + hash;
+        this->HASH_Section1023[this->currentPlayerSlotID][section] = hash;
+        hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+            DAT_DirectionAlgorithmState::ptr)(0x330, (int*)&DAT_AIVState::instance.mapExtraInfo.totalWoodAvailable);
+        subTotal = subTotal + hash;
+        this->HASH_Section1023[this->currentPlayerSlotID][0x13] = hash;
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[5] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
+        // every tile layer is hashed in blocks of 0x9d0 bytes
+        for (int row = 0; row < 128; row = row + 1) {
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(2512, DAT_TileMapState::instance.LogicLayer + row * 0x274);
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0].componentArray[row] = hash;
         }
-        for (int chunk = 0; chunk < 64; ++chunk) {
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[1].componentArray[chunk] = 0;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[2].componentArray[chunk] = 0;
-            int const organismHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, (int*)&DAT_TileMapState::instance.OrganismLayer[chunk * 1256]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[3].componentArray[chunk] = organismHash;
-            tileMapHash += organismHash;
-            int const buildingHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, (int*)&DAT_TileMapState::instance.BuildingLayer[chunk * 1256]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[4].componentArray[chunk] = buildingHash;
-            tileMapHash += buildingHash;
-            int const unitHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, (int*)&DAT_TileMapState::instance.UnitLayer[chunk * 1256]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[5].componentArray[chunk] = unitHash;
-            tileMapHash += unitHash;
-            int const entityHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, (int*)&DAT_TileMapState::instance.EntityLayer[chunk * 1256]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[6].componentArray[chunk] = entityHash;
-            tileMapHash += entityHash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[7].componentArray[chunk] = 0;
-            int const pathConnectionHash = MACRO_CALL_MEMBER(
+        for (int row = 0; row < 64; row = row + 1) {
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[1].componentArray[row] = 0;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[2].componentArray[row] = 0;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.PathConnectionLayer[chunk * 1256]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[8].componentArray[chunk]
-                = pathConnectionHash;
-            tileMapHash += pathConnectionHash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[9].componentArray[chunk] = 0;
+                0x9d0, (int*)(DAT_TileMapState::instance.OrganismLayer + row * 0x4e8));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[3].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
+                Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
+                0x9d0, (int*)(DAT_TileMapState::instance.BuildingLayer + row * 0x4e8));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[4].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.UnitLayer + row * 0x4e8));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[5].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.EntityLayer + row * 0x4e8));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[6].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[7].componentArray[row] = 0;
+            hash = MACRO_CALL_MEMBER(
+                Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
+                0x9d0, (int*)(DAT_TileMapState::instance.PathConnectionLayer + row * 0x4e8));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[8].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[9].componentArray[row] = 0;
         }
-        for (int chunk = 0; chunk < 32; ++chunk) {
-            int const damageHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, (int*)&DAT_TileMapState::instance.DamageLayer[chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[10].componentArray[chunk] = damageHash;
-            tileMapHash += damageHash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[11].componentArray[chunk] = 0;
-            int const wallOwnerHash
-                = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeMaskedBitAccumulator,
-                    DAT_DirectionAlgorithmState::ptr)(
-                    2512, (uint*)&DAT_TileMapState::instance.WallOwnerLayer[chunk * 2512], 0x07070707);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[12].componentArray[chunk]
-                = wallOwnerHash;
-            tileMapHash += wallOwnerHash;
-            int const pathLinkageHash = MACRO_CALL_MEMBER(
+        for (int row = 0; row < 32; row = row + 1) {
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.DamageLayer + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[10].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0xb].componentArray[row] = 0;
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeMaskedBitAccumulator,
+                DAT_DirectionAlgorithmState::ptr)(
+                2512, (uint*)(DAT_TileMapState::instance.WallOwnerLayer + row * 0x9d0), 0x7070707);
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0xc].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.PathLinkageLayer[chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[13].componentArray[chunk]
-                = pathLinkageHash;
-            tileMapHash += pathLinkageHash;
-            int const occupancyHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, (int*)&DAT_TileMapState::instance.OccupancyLayer[chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[14].componentArray[chunk]
-                = occupancyHash;
-            tileMapHash += occupancyHash;
-            int const heightHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, (int*)&DAT_TileMapState::instance.HeightLayer[chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[15].componentArray[chunk] = heightHash;
-            tileMapHash += heightHash;
-            int const aiInfoHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, (int*)&DAT_TileMapState::instance.AIInfoLayer[chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[16].componentArray[chunk] = aiInfoHash;
-            tileMapHash += aiInfoHash;
-            int const aiZoneHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, (int*)&DAT_TileMapState::instance.AIZoneLayer[chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[17].componentArray[chunk] = aiZoneHash;
-            tileMapHash += aiZoneHash;
-            int const tileMap1104Hash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.PathLinkageLayer + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0xd].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.SEC_TileMap1104[chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[18].componentArray[chunk]
-                = tileMap1104Hash;
-            tileMapHash += tileMap1104Hash;
-            int const unitDeathHash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.OccupancyLayer + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0xe].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.HeightLayer + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0xf].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.AIInfoLayer + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x10].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.AIZoneLayer + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x11].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.unitDeathHeatMap[chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[19].componentArray[chunk]
-                = unitDeathHash;
-            tileMapHash += unitDeathHash;
-            int const pathfindingCost0Hash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_TileMap1104 + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x12].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[0][chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[20].componentArray[chunk]
-                = pathfindingCost0Hash;
-            tileMapHash += pathfindingCost0Hash;
-            int const pathfindingCost1Hash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.unitDeathHeatMap + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x13].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[1][chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[21].componentArray[chunk]
-                = pathfindingCost1Hash;
-            tileMapHash += pathfindingCost1Hash;
-            int const pathfindingCost2Hash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[0] + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x14].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[2][chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[22].componentArray[chunk]
-                = pathfindingCost2Hash;
-            tileMapHash += pathfindingCost2Hash;
-            int const pathfindingCost3Hash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[1] + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x15].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[3][chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[23].componentArray[chunk]
-                = pathfindingCost3Hash;
-            tileMapHash += pathfindingCost3Hash;
-            int const pathfindingCost4Hash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[2] + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x16].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[4][chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[24].componentArray[chunk]
-                = pathfindingCost4Hash;
-            tileMapHash += pathfindingCost4Hash;
-            int const pathfindingCost5Hash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[3] + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x17].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[5][chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[25].componentArray[chunk]
-                = pathfindingCost5Hash;
-            tileMapHash += pathfindingCost5Hash;
-            int const pathfindingCost6Hash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[4] + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x18].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[6][chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[26].componentArray[chunk]
-                = pathfindingCost6Hash;
-            tileMapHash += pathfindingCost6Hash;
-            int const pathfindingCost7Hash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[5] + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x19].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[7][chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[27].componentArray[chunk]
-                = pathfindingCost7Hash;
-            tileMapHash += pathfindingCost7Hash;
-            int const pathfindingCost8Hash = MACRO_CALL_MEMBER(
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[6] + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x1a].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                2512, (int*)&DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[8][chunk * 2512]);
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[28].componentArray[chunk]
-                = pathfindingCost8Hash;
-            tileMapHash += pathfindingCost8Hash;
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[7] + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x1b].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(
+                Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
+                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[8] + row * 0x9d0));
+            subTotal = subTotal + hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x1c].componentArray[row] = hash;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[6] = tileMapHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += tileMapHash;
-
-        int entitiesHash = 0;
-        for (int entityID = Map::Entities::Enums::EC_POPUP_RESERVED; entityID < 3000; ++entityID) {
-            Entity& entity = DAT_EntityState::instance.entityArray[entityID];
-            int const savedScreenDirection = entity.screenDirection;
-            int const savedX1 = entity.x1;
-            int const savedY1 = entity.y1;
-            int const savedOriginX = entity.originX;
-            int const savedOriginY = entity.originY;
-            int const savedImageID = entity.imageID;
-            int const savedGraphicType2 = entity.graphicType2;
-            int const savedOverlayGmID = entity.overlayGmID;
-            int const savedOverlayGmPictureIndex = entity.overlayGmPictureIndex;
-            int const savedDisplayValue = entity.displayValue;
-            int const savedOverlayOffsetX = entity.overlayOffsetX;
-            int const savedOverlayOffsetY = entity.overlayOffsetY;
-            int const savedDisplayValueOffsetX = entity.displayValueOffsetX;
-            int const savedDisplayValueOffsetY = entity.displayValueOffsetY;
-            entity.screenDirection = 0;
-            entity.x1 = 0;
-            entity.y1 = 0;
-            entity.originX = 0;
-            entity.originY = 0;
-            entity.graphicType2 = 0;
-            entity.imageID = 0;
-            entity.displayValueOffsetY = 0;
-            entity.displayValueOffsetX = 0;
-            entity.overlayOffsetY = 0;
-            entity.overlayOffsetX = 0;
-            entity.displayValue = 0;
-            entity.overlayGmPictureIndex = 0;
-            entity.overlayGmID = 0;
-            int const entityHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(sizeof(Entity), (int*)&entity);
-            entity.screenDirection = savedScreenDirection;
-            entity.x1 = savedX1;
-            entity.y1 = savedY1;
-            entity.originX = savedOriginX;
-            entity.originY = savedOriginY;
-            entity.graphicType2 = savedGraphicType2;
-            entity.imageID = savedImageID;
-            entity.overlayGmID = savedOverlayGmID;
-            entitiesHash += entityHash;
-            entity.displayValue = savedDisplayValue;
-            entity.overlayGmPictureIndex = savedOverlayGmPictureIndex;
-            entity.displayValueOffsetX = savedDisplayValueOffsetX;
-            entity.overlayOffsetX = savedOverlayOffsetX;
-            entity.displayValueOffsetY = savedDisplayValueOffsetY;
-            entity.overlayOffsetY = savedOverlayOffsetY;
-            this->HASH_Entities[this->currentPlayerSlotID][entityID] = entityHash;
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[6] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
+        for (int entity = 25; entity < 3000; entity = entity + 1) {
+            // the display state is left out of the hash; save and restore order and widths are the original's
+            int const screenDirection = DAT_EntityState::instance.entityArray[entity].screenDirection;
+            int const x1 = DAT_EntityState::instance.entityArray[entity].x1;
+            int const y1 = DAT_EntityState::instance.entityArray[entity].y1;
+            int const originX = DAT_EntityState::instance.entityArray[entity].originX;
+            int const originY = DAT_EntityState::instance.entityArray[entity].originY;
+            int const graphicType2 = DAT_EntityState::instance.entityArray[entity].graphicType2;
+            int const imageID = DAT_EntityState::instance.entityArray[entity].imageID;
+            short const overlayGmID = DAT_EntityState::instance.entityArray[entity].overlayGmID;
+            short const overlayGmPictureIndex = DAT_EntityState::instance.entityArray[entity].overlayGmPictureIndex;
+            int const displayValue = DAT_EntityState::instance.entityArray[entity].displayValue;
+            short const overlayOffsetX = DAT_EntityState::instance.entityArray[entity].overlayOffsetX;
+            short const displayValueOffsetX = DAT_EntityState::instance.entityArray[entity].displayValueOffsetX;
+            short const overlayOffsetY = DAT_EntityState::instance.entityArray[entity].overlayOffsetY;
+            short const displayValueOffsetY = DAT_EntityState::instance.entityArray[entity].displayValueOffsetY;
+            DAT_EntityState::instance.entityArray[entity].screenDirection = 0;
+            DAT_EntityState::instance.entityArray[entity].x1 = 0;
+            DAT_EntityState::instance.entityArray[entity].y1 = 0;
+            DAT_EntityState::instance.entityArray[entity].originX = 0;
+            DAT_EntityState::instance.entityArray[entity].originY = 0;
+            DAT_EntityState::instance.entityArray[entity].graphicType2 = 0;
+            DAT_EntityState::instance.entityArray[entity].imageID = 0;
+            DAT_EntityState::instance.entityArray[entity].displayValueOffsetY = 0;
+            DAT_EntityState::instance.entityArray[entity].displayValueOffsetX = 0;
+            DAT_EntityState::instance.entityArray[entity].overlayOffsetY = 0;
+            DAT_EntityState::instance.entityArray[entity].overlayOffsetX = 0;
+            DAT_EntityState::instance.entityArray[entity].displayValue = 0;
+            DAT_EntityState::instance.entityArray[entity].overlayGmPictureIndex = 0;
+            DAT_EntityState::instance.entityArray[entity].overlayGmID = 0;
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(0xe8, (int*)&DAT_EntityState::instance.entityArray[entity]);
+            DAT_EntityState::instance.entityArray[entity].screenDirection = screenDirection;
+            DAT_EntityState::instance.entityArray[entity].x1 = x1;
+            DAT_EntityState::instance.entityArray[entity].y1 = y1;
+            DAT_EntityState::instance.entityArray[entity].originX = originX;
+            DAT_EntityState::instance.entityArray[entity].originY = originY;
+            DAT_EntityState::instance.entityArray[entity].graphicType2 = graphicType2;
+            DAT_EntityState::instance.entityArray[entity].imageID = imageID;
+            DAT_EntityState::instance.entityArray[entity].overlayGmID = overlayGmID;
+            subTotal = subTotal + hash;
+            DAT_EntityState::instance.entityArray[entity].overlayGmPictureIndex = overlayGmPictureIndex;
+            DAT_EntityState::instance.entityArray[entity].displayValue = displayValue;
+            DAT_EntityState::instance.entityArray[entity].overlayOffsetX = overlayOffsetX;
+            DAT_EntityState::instance.entityArray[entity].displayValueOffsetX = displayValueOffsetX;
+            DAT_EntityState::instance.entityArray[entity].overlayOffsetY = overlayOffsetY;
+            DAT_EntityState::instance.entityArray[entity].displayValueOffsetY = displayValueOffsetY;
+            this->HASH_Entities[this->currentPlayerSlotID][entity] = hash;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[7] = entitiesHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += entitiesHash;
-
-        int moatsHash = 0;
-        for (int moat = 0; moat < 16000; moat += 100) {
-            int const moatChunkHash = MACRO_CALL_MEMBER(
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[7] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
+        // the moats are hashed in blocks of 100 (the block number is an unsigned division in the original)
+        for (int moat = 0; moat < countof(DAT_TileMapState::instance.moats); moat += 100) {
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(1600, (int*)&DAT_TileMapState::instance.moats[moat]);
+            subTotal = subTotal + hash;
+            this->HASH_Moats[this->currentPlayerSlotID][(uint)moat / 100] = hash;
+        }
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[8] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
+        for (int climb = 0; climb < countof(DAT_PathFindingState::instance.climbData); climb = climb + 1) {
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                100 * sizeof(Map::Moat), (int*)&DAT_TileMapState::instance.moats[moat]);
-            moatsHash += moatChunkHash;
-            this->HASH_Moats[this->currentPlayerSlotID][moat / 100u] = moatChunkHash;
+                516, (int*)&DAT_PathFindingState::instance.climbData[climb].canBeUsed);
+            subTotal = subTotal + hash;
+            this->HASH_ClimbData[this->currentPlayerSlotID][climb] = hash;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[8] = moatsHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += moatsHash;
-
-        int climbDataHash = 0;
-        for (int climbID = 0; climbID < 200; ++climbID) {
-            int const climbHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(516, (int*)&DAT_PathFindingState::instance.climbData[climbID]);
-            climbDataHash += climbHash;
-            this->HASH_ClimbData[this->currentPlayerSlotID][climbID] = climbHash;
-        }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[9] = climbDataHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += climbDataHash;
-
-        int pitchDitchesHash = 0;
-        for (int pitchDitch = 0; pitchDitch < 4000; pitchDitch += 100) {
-            int const pitchDitchChunkHash = MACRO_CALL_MEMBER(
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[9] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
+        // the pitch ditches are hashed in blocks of 100
+        for (int pitchDitch = 0; pitchDitch < countof(DAT_TileMapState::instance.pitchDitches); pitchDitch += 100) {
+            hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                100 * sizeof(Map::PitchDitch), (int*)&DAT_TileMapState::instance.pitchDitches[pitchDitch]);
-            pitchDitchesHash += pitchDitchChunkHash;
-            this->HASH_PitchDitches[this->currentPlayerSlotID][pitchDitch / 100u] = pitchDitchChunkHash;
+                2000, (int*)&DAT_TileMapState::instance.pitchDitches[pitchDitch].tile);
+            subTotal = subTotal + hash;
+            this->HASH_PitchDitches[this->currentPlayerSlotID][(uint)pitchDitch / 100] = hash;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[10] = pitchDitchesHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += pitchDitchesHash;
-
-        for (int i = 0; i < 40; ++i) {
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[10] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        for (int i = 0; i < 40; i = i + 1) {
             this->HASH_Unknown2[this->currentPlayerSlotID][i] = 0;
         }
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[11] = 0;
-
-        int aivsHash = 0;
-        for (int aivID = 0; aivID < 9; ++aivID) {
-            int const aivHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(28056, (int*)&DAT_AIVState::instance.aivs[aivID]);
-            aivsHash += aivHash;
-            this->HASH_AIVS[this->currentPlayerSlotID][aivID] = aivHash;
+        subTotal = 0;
+        for (int aiv = 0; aiv < 9; aiv = aiv + 1) {
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(28056, (int*)&DAT_AIVState::instance.aivs[aiv].playerID);
+            subTotal = subTotal + hash;
+            this->HASH_AIVS[this->currentPlayerSlotID][aiv] = hash;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[12] = aivsHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += aivsHash;
-
-        int heatMapsHash = 0;
-        for (int heatMapRow = 0; heatMapRow < 80; ++heatMapRow) {
-            int const heatMapRowHash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(3840, (int*)DAT_AIVState::instance.heatMaps[heatMapRow]);
-            heatMapsHash += heatMapRowHash;
-            this->HASH_HeatMaps[this->currentPlayerSlotID][heatMapRow] = heatMapRowHash;
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[12] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
+        subTotal = 0;
+        for (int column = 0; column < 80; column = column + 1) {
+            // fixme: it is wasteful to network latency to send the heatmap because it is a derivative of the map
+            // state, as long as the map and tree state is correct, this is unnecessary
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(3840, (int*)DAT_AIVState::instance.heatMaps[column]);
+            subTotal = subTotal + hash;
+            this->HASH_HeatMaps[this->currentPlayerSlotID][column] = hash;
         }
-        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[13] = heatMapsHash;
-        this->HASH_HashTotal[this->currentPlayerSlotID] += heatMapsHash;
-
+        this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[13] = subTotal;
+        this->HASH_HashTotal[this->currentPlayerSlotID] = this->HASH_HashTotal[this->currentPlayerSlotID] + subTotal;
         if (!dontSendSyncCommand) {
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Commands::GCT_ANNOUNCE_PLAYER_INFORMATION_AVAILABLE_AIVSSPECIALTRANSMITLOGIC);
+                Synchrony::GCT_ANNOUNCE_PLAYER_INFORMATION_AVAILABLE_AIVSSPECIALTRANSMITLOGIC);
         }
     }
 

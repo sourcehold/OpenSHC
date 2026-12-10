@@ -1,7 +1,7 @@
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/UI/MenuItems/BuildMenu.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonUnknownZero.hpp"
@@ -12,7 +12,7 @@ namespace UI {
     namespace MenuItems {
         namespace BuildMenu {
 
-            using OpenSHC::Commands::MappersEnum;
+            using OpenSHC::Map::MappersEnum;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
             // FUNCTION: STRONGHOLDCRUSADER 0x004668F0

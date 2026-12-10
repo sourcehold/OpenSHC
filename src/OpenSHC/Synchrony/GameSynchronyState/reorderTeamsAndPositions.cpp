@@ -1,7 +1,6 @@
-#include "../GameSynchronyState.func.hpp"
-
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 
@@ -98,9 +97,9 @@ namespace Synchrony {
         if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
             && DAT_GameSynchronyState::instance.isHost) {
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                (Commands::GameCommandType)110);
+                (Synchrony::GameCommandType)110);
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Commands::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
+                Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
         }
         return TRUE;
     }

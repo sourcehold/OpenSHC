@@ -1,8 +1,7 @@
-#include "../GameSynchronyState.func.hpp"
-
+#include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
@@ -24,7 +23,7 @@ namespace Synchrony {
             this->chatMessageRenderIndex = renderIndex;
         }
         int linesRendered = 0;
-        MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::setScreenMenuSurfaceHeightRange,
+        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRange,
             DAT_TextureRenderCoreObject::ptr)(yPos - 72, yPos + 18);
         DAT_TextManagerObject::instance.field_0x34 = 17;
         messagesBack = 0;
@@ -68,7 +67,7 @@ namespace Synchrony {
             yPos -= 17;
         } while (linesRendered < 5 && ++messagesBack < 5);
         DAT_TextManagerObject::instance.field_0x34 = 0;
-        MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
+        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
             DAT_TextureRenderCoreObject::ptr)();
     }
 

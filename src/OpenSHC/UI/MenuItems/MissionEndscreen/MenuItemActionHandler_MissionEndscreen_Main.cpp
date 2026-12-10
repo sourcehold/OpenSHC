@@ -1,6 +1,6 @@
 #include "../MissionEndscreen.func.hpp"
 
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 
@@ -26,7 +26,7 @@ namespace UI {
             switch (buttonID) {
             case -1:
                 if (CHAR_00eb0e44::instance != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX,
                         DAT_WindowAndDirectDraw::instance.resolutionY, COL_BLACK::instance.shortValue);
                     CHAR_00eb0e44::instance = 0;

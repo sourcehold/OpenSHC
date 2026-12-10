@@ -3,9 +3,9 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/Commands/GameCommandParameterLocation.hpp"
-#include "OpenSHC/Commands/GameCommandParameterReadWrite.hpp"
-#include "OpenSHC/Commands/GameCommandScheduling.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
+#include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
@@ -24,39 +24,39 @@ namespace Synchrony {
         DAT_GameSynchronyState::instance.DAT_CommandSize = 14570;
         // parts 0 to 17 are the map and time state from syncedStateBase on, part 18 is its last 16 bytes and part 19
         // is the AIV state's map info
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Commands::GCS_SCHEDULE_AND_SEND) {
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Commands::GCS_EXECUTE;
+        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
                 DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam0, 4,
-                OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             if (DAT_GameSynchronyState::instance.DAT_GameCommandParam0 < 18) {
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
                     DAT_GameSynchronyState::ptr)((char*)&DAT_GameState::instance.mapAndTime.syncedStateBase
                         + DAT_GameSynchronyState::instance.DAT_GameCommandParam0 * 14566,
-                    14566, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                    OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+                    14566, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             } else if (DAT_GameSynchronyState::instance.DAT_GameCommandParam0 == 18) {
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
                     DAT_GameSynchronyState::ptr)((char*)&DAT_GameState::instance.mapAndTime.syncedStateBase
                         + DAT_GameSynchronyState::instance.DAT_GameCommandParam0 * 14566,
-                    16, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                    OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+                    16, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             } else if (DAT_GameSynchronyState::instance.DAT_GameCommandParam0 == 19) {
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
                     DAT_GameSynchronyState::ptr)(&DAT_AIVState::instance.mapExtraInfo,
-                    sizeof(DAT_AIVState::instance.mapExtraInfo), OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                    OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+                    sizeof(DAT_AIVState::instance.mapExtraInfo), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                    OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             }
             return;
         }
         // only the clients take the host's copy
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Commands::GCS_EXECUTE
+        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE
             || DAT_GameSynchronyState::instance.isHost) {
             return;
         }
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
             DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam0, 4,
-            OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         // the text names the part by its offset in the map and time state; nothing reads it
         char partName[1000];
         if (DAT_GameSynchronyState::instance.DAT_GameCommandParam0 < 18) {

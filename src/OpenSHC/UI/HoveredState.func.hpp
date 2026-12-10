@@ -2,13 +2,13 @@
   path: 'OpenSHC/UI/HoveredState.func.hpp'
 */
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/HoveredState.hpp"
 namespace OpenSHC {
 namespace UI {
     namespace HoveredState_Func {
 
-        using OpenSHC::Commands::MappersEnum;
+        using OpenSHC::Map::MappersEnum;
 
         // Constructor
 

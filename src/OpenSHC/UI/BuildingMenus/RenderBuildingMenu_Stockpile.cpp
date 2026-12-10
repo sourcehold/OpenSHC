@@ -4,7 +4,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
@@ -62,9 +62,9 @@ namespace UI {
             int amount = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                              .currentResources[DAT_StockpileMenuResourceTypes::instance[i]];
             // Render resource image
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                DAT_StockpileMenuResourceIcons::instance[i], DAT_StockpileIconsPositionNudges::instance[i].x + x,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, DAT_StockpileMenuResourceIcons::instance[i],
+                DAT_StockpileIconsPositionNudges::instance[i].x + x,
                 DAT_StockpileIconsPositionNudges::instance[i].y + iconsY);
             if (DAT_MouseState::instance.leftClickStart != 0) {
                 int image = DAT_StockpileMenuResourceIcons::instance[i] + GMFirstPictureIndex::instance[46] - 1;
