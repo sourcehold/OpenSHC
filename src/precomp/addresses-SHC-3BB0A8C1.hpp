@@ -816,7 +816,7 @@ enum {
     // location: OpenSHC/Map/Entities/EntityState
     // type: function
     SHC_3BB0A8C1_0x00402BD0 = 0x00402BD0,
-    // label: math_atan_1
+    // label: computeLaunchAngle
     // location: OpenSHC/Map/Entities/EntityState
     // type: function
     SHC_3BB0A8C1_0x00402C50 = 0x00402C50,

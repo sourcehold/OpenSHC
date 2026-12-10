@@ -15,7 +15,7 @@ namespace Map {
           tan(angle) = (v^2 +- sqrt(v^4 - g * (g * d^2 + 2 * h * v^2))) / (g * d), of which the flatter one is used.
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x00402C50
-        int EntityState::math_atan_1(int entityType, double speed, int distance, int heightDifference)
+        int EntityState::computeLaunchAngle(int entityType, double speed, int distance, int heightDifference)
         {
             double const gravity = 9.812;
             double const gravitySquared = 96.275344;
