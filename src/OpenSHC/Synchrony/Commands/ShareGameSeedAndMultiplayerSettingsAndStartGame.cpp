@@ -4,9 +4,9 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
-#include "OpenSHC/Commands/GameCommandParameterLocation.hpp"
-#include "OpenSHC/Commands/GameCommandParameterReadWrite.hpp"
-#include "OpenSHC/Commands/GameCommandScheduling.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
+#include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MenuTextInputState.hpp"
@@ -25,16 +25,16 @@ namespace Synchrony {
         DAT_GameSynchronyState::instance.DAT_CommandSize = 2012;
         DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
             .time = 0;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Commands::GCS_SCHEDULE_AND_SEND) {
+        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
                 DAT_GameSynchronyState::ptr)(&SEC_RNG::instance.seed, 4,
-                OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
                 DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes, 4,
-                OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
                 DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.skirmishGameSpeedLevel, 4,
-                OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             // the map index sum is relative + scroll offset here (the other order loses the match)
             MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
                 DAT_WideCharMultiByteState::ptr)(wideMapName,
@@ -44,26 +44,26 @@ namespace Synchrony {
                             + DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset]),
                 1000);
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(wideMapName, 2000, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                OpenSHC::Commands::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Commands::GCS_EXECUTE;
+                DAT_GameSynchronyState::ptr)(wideMapName, 2000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Commands::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&SEC_RNG::instance.seed, 4, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-            OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+            DAT_GameSynchronyState::ptr)(&SEC_RNG::instance.seed, 4,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
             DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes, 4,
-            OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
             DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.skirmishGameSpeedLevel, 4,
-            OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(wideMapName, 2000, OpenSHC::Commands::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-            OpenSHC::Commands::GCPRW_DESERIALIZE_FROM_PARAM1);
+            DAT_GameSynchronyState::ptr)(wideMapName, 2000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
             DAT_WideCharMultiByteState::ptr)(DAT_GameSynchronyState::instance.mapName, wideMapName, 1000);
         MACRO_CALL_MEMBER(

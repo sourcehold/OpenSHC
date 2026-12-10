@@ -3,9 +3,9 @@
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
@@ -38,7 +38,7 @@ namespace UI {
                 DAT_MapEditorProperties_ClickedButton::instance = 0;
                 DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
                 // "frontend_builder2.tgx"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                     DAT_TextureRenderCoreObject::ptr)(s_frontend_builder2_tgx_005a206c);
                 if (DAT_GameCore::instance.U2_mapType_singleOrMulti != 0) {
                     // count the players with a first building and clear every player's start goods and the map's

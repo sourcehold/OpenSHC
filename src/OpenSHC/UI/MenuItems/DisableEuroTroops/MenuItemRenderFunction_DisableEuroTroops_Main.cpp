@@ -1,9 +1,9 @@
 #include "../DisableEuroTroops.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -40,7 +40,7 @@ namespace UI {
                     DAT_ButtonX::instance += 8;
                 }
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 45,
                     DAT_ButtonX::instance + 9, DAT_ButtonY::instance + 3, 12);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -49,7 +49,7 @@ namespace UI {
             if (troopIndex != -3) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                 AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // the position in each path, which MSVC hoists the way the original does (above the if: 100.0% -> 98.4%)
             if (!DAT_ButtonCurrentlyInteracting::instance) {

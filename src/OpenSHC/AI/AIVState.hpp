@@ -13,8 +13,8 @@
 #include "OpenSHC/AI/AIV/AIVBuildingType2.hpp"
 #include "OpenSHC/AI/AIV/AIVBuildingType2Short.hpp"
 #include "OpenSHC/AI/AIV/AIVSpec.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Map/HeatMap.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {
@@ -25,8 +25,8 @@ namespace AI {
     using OpenSHC::AI::AIV::AIVBuildingType2;
     using OpenSHC::AI::AIV::AIVBuildingType2Short;
     using OpenSHC::AI::AIV::AIVSpec;
-    using OpenSHC::Commands::MappersEnum;
     using OpenSHC::Map::HeatMap;
+    using OpenSHC::Map::MappersEnum;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
 #pragma pack(push, 1)

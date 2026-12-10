@@ -1,9 +1,9 @@
 #include "../General.func.hpp"
 
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -35,7 +35,7 @@ namespace UI {
             int const buttonX = DAT_ButtonX::instance;
             int const buttonY = DAT_ButtonY::instance;
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderedBoxWithCustomBlendedBackground,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithCustomBlendedBackground,
                 DAT_PencilRenderCore::ptr)(
                 buttonX - 108, buttonY - 108, 216, 216, DAT_ButtonBackgroundBlendStrength::instance);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -60,19 +60,19 @@ namespace UI {
                     // -10 marks a free position
                     if (player == -10) {
                         if (INT_00b95950::instance == position) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 211,
                                 keepX - 103 + buttonX,
                                 DAT_GameCore::instance.keepPositions[position].y - 107 + buttonY);
                         } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, 220,
                                 keepX - 103 + buttonX,
                                 DAT_GameCore::instance.keepPositions[position].y - 107 + buttonY);
                         }
                     } else {
                         if (DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[player + 1] > 0) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
                                 DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[player + 1] * 2 + 492,
                                 keepX - 96 + buttonX, DAT_GameCore::instance.keepPositions[position].y - 100 + buttonY,
@@ -85,22 +85,22 @@ namespace UI {
                             int const drawY = DAT_GameCore::instance.keepPositions[position].y - 116 + buttonY;
                             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerIndex + 1] != -1) {
                                 // Render Player portrait
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(
                                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, playerIndex + 719, drawX, drawY);
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderFacesSmallUnk,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderFacesSmallUnk,
                                     DAT_TextureRenderCoreObject::ptr)(
                                     DAT_GameSynchronyState::instance.playerPositionsArray[position] + 20, drawX + 2,
                                     drawY + 2);
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox,
                                     DAT_PencilRenderCore::ptr)(
                                     drawX, drawY, drawX + 35, drawY + 35, COL_BLACK::instance.shortValue);
                             } else if (DAT_GameSynchronyState::instance.currentAIArray[playerIndex + 1] != 0) {
                                 // Render AI portrait
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(
                                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, playerIndex + 719, drawX, drawY);
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                                     DAT_GameSynchronyState::instance.currentAIArray
                                             [DAT_GameSynchronyState::instance.playerPositionsArray[position] + 1]
@@ -108,13 +108,13 @@ namespace UI {
                                     drawX, drawY);
                             }
                         } else if (INT_00b95950::instance == position) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3,
                                 DAT_GameSynchronyState::instance.playerPositionsArray[position] + 212,
                                 DAT_GameCore::instance.keepPositions[position].x - 103 + buttonX,
                                 DAT_GameCore::instance.keepPositions[position].y - 107 + buttonY);
                         } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                                 DAT_GameSynchronyState::instance.playerPositionsArray[position] + 470,
                                 DAT_GameCore::instance.keepPositions[position].x - 103 + buttonX,
@@ -127,7 +127,7 @@ namespace UI {
                 if (INT_00b95960::instance >= 0) {
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                         INT_00b95960::instance + 470, DAT_MouseState::instance.screenSpaceX - 5,
                         DAT_MouseState::instance.screenSpaceY - 7);

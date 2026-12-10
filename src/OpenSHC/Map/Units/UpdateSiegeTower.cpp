@@ -8,8 +8,8 @@
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
@@ -33,8 +33,8 @@
 namespace OpenSHC {
 namespace Map {
 
-    using OpenSHC::Commands::MappersEnum;
     using OpenSHC::Game::GameMode;
+    using OpenSHC::Map::MappersEnum;
     using OpenSHC::Map::Units::UnitInstructionType;
     using OpenSHC::Map::Units::UnitLogicState;
     using OpenSHC::Map::Units::UnitType;
@@ -651,7 +651,7 @@ namespace Map {
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(owner,
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x - 1,
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y - 1,
-                OpenSHC::Commands::M_MAPPER_SIEGE_TOWER_BASE, 3, 15);
+                OpenSHC::Map::M_MAPPER_SIEGE_TOWER_BASE, 3, 15);
             int towerBase = DAT_TileMapState::instance.placedBuildingID;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1 = (short)towerBase;
             DAT_BuildingsState::instance.buildings[towerBase].unitRefID = (short)DAT_CurrentUnitSlotID::instance;

@@ -90,7 +90,7 @@ namespace Map {
             short field_0x288; // 0x00000288 length: 2
             short unknownBool02; // 0x0000028A length: 2
             short unknownBool01; // 0x0000028C length: 2
-            ushort countdown; // 0x0000028E length: 2
+            short countdown; // 0x0000028E length: 2
             short someUnitArrayIndex; // 0x00000290 length: 2
             short someIndex; // 0x00000292 length: 2
             short attackWave; // 0x00000294 length: 2

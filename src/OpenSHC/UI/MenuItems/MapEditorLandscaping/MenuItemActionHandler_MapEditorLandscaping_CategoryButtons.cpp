@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -29,9 +29,9 @@ namespace UI {
                     return;
                 }
                 // On a multiplayer map the feature tab opens its multiplayer version.
-                if (category == Commands::M_MAPPER_SUB_MODE_FEATURE
+                if (category == Map::M_MAPPER_SUB_MODE_FEATURE
                     && DAT_GameCore::instance.U2_mapType_singleOrMulti >= 1) {
-                    category = Commands::M_MAPPER_SUB_MODE_FEATURE_MP;
+                    category = Map::M_MAPPER_SUB_MODE_FEATURE_MP;
                 }
                 if (DAT_GameCore::instance.currentMenuViewType == Enums::MVT_MAP_EDITOR_LANDSCAPING
                     && category == DAT_GameCore::instance.activeMenuTab.buildMenuTab) {
@@ -40,7 +40,7 @@ namespace UI {
                 DAT_GameCore::instance.landscapingmenuMenuTabToSwitchTo.buildMenuTab = category;
                 MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
                     Enums::MVT_MAP_EDITOR_LANDSCAPING, 0);
-                DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
+                DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
                 DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
                 DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 1;
             }
