@@ -1127,7 +1127,7 @@ PUBLIC ?instance@?$Extern@$$BY0DOM@E$0CBKOHOM@@StructResolver@@2PAEA
 
 PUBLIC ?instance@?$Extern@VViewportRenderState@Rendering@OpenSHC@@$0CBKOLNI@@StructResolver@@2VViewportRenderState@Rendering@OpenSHC@@A
 
-PUBLIC ?instance@?$Extern@$$BY0CHCA@E$0CDENLOA@@StructResolver@@2PAEA
+PUBLIC ?instance@?$Extern@VUnusedClass1@Global@OpenSHC@@$0CDENLOA@@StructResolver@@2VUnusedClass1@Global@OpenSHC@@A
 
 PUBLIC ?instance@?$Extern@VEntityState@Entities@Map@OpenSHC@@$0CDFADAA@@StructResolver@@2VEntityState@Entities@Map@OpenSHC@@A
 
@@ -1135,7 +1135,7 @@ PUBLIC ?instance@?$Extern@VAICState@AI@OpenSHC@@$0CDPMIOI@@StructResolver@@2VAIC
 
 PUBLIC ?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0CEADGHI@@StructResolver@@2VMenuModalComposition@UI@OpenSHC@@A
 
-PUBLIC ?instance@?$Extern@$$BY0EAA@E$0CEADGPI@@StructResolver@@2PAEA
+PUBLIC ?instance@?$Extern@VUnknownClass1@Global@OpenSHC@@$0CEADGPI@@StructResolver@@2VUnknownClass1@Global@OpenSHC@@A
 
 PUBLIC ?instance@?$Extern@VTextEditorState@Text@OpenSHC@@$0CEADKPI@@StructResolver@@2VTextEditorState@Text@OpenSHC@@A
 
@@ -2818,7 +2818,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@VViewportRenderState@Rendering@OpenSHC@@$0CBKOLNI@@StructResolver@@2VViewportRenderState@Rendering@OpenSHC@@A EQU 021AEBD8h
 
-?instance@?$Extern@$$BY0CHCA@E$0CDENLOA@@StructResolver@@2PAEA EQU 0234DBE0h
+?instance@?$Extern@VUnusedClass1@Global@OpenSHC@@$0CDENLOA@@StructResolver@@2VUnusedClass1@Global@OpenSHC@@A EQU 0234DBE0h
 
 ?instance@?$Extern@VEntityState@Entities@Map@OpenSHC@@$0CDFADAA@@StructResolver@@2VEntityState@Entities@Map@OpenSHC@@A EQU 02350300h
 
@@ -2826,7 +2826,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0CEADGHI@@StructResolver@@2VMenuModalComposition@UI@OpenSHC@@A EQU 02403678h
 
-?instance@?$Extern@$$BY0EAA@E$0CEADGPI@@StructResolver@@2PAEA EQU 024036F8h
+?instance@?$Extern@VUnknownClass1@Global@OpenSHC@@$0CEADGPI@@StructResolver@@2VUnknownClass1@Global@OpenSHC@@A EQU 024036F8h
 
 ?instance@?$Extern@VTextEditorState@Text@OpenSHC@@$0CEADKPI@@StructResolver@@2VTextEditorState@Text@OpenSHC@@A EQU 02403AF8h
 
