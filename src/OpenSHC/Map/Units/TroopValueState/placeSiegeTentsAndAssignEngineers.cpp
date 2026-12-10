@@ -33,6 +33,8 @@ namespace Map {
             }
             int engineerTotal = 0;
             DAT_TroopValueState::instance.attackInfo.createTribeAmount = 0;
+            // slots 0-4 of the siege tables are the tents: catapult, trebuchet, battering ram, siege tower and
+            // portable shield; slots 5-7 are empty
             for (int k = 0; k <= 4; k++) {
                 MappersEnum const buildingType = DAT_AttackInfoDefinedData::instance.field_0xc8[k];
                 int const engineers = INT_ARRAY_00b4d0f0::instance[k];
@@ -52,6 +54,7 @@ namespace Map {
                     }
                 }
             }
+            // slot 8 is the fire ballista
             int const count = DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[attackWave][8];
             MappersEnum const buildingType = DAT_AttackInfoDefinedData::instance.field_0xc8[8];
             int const engineers = INT_ARRAY_00b4d0f0::instance[8];
@@ -105,6 +108,7 @@ namespace Map {
                 if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                     return;
                 }
+                // as one for-loop over the units (bound tested first or last) this drops to 0.91-0.99 in quick_diff
                 for (;;) {
                     if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
                         && DAT_UnitsState::instance.units[unitID].owner == owner

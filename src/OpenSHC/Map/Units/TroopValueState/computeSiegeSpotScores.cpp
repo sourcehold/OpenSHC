@@ -73,6 +73,7 @@ namespace Map {
             }
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].scale2;
                 ++i) {
+                // as an if-else this changes the register allocation of the cost-map index
                 DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].scaleValuesArray[i].score
                     = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance.attackInfo
                               .playerInfo[attackingPlayerID - 1]
@@ -126,14 +127,29 @@ namespace Map {
                             .gateValuesArray[i]
                             .tile];
                 if (DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].field22_0x3ea4 > 10) {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score
-                        = cost > 20 ? Map::Enums::SSS_UNUSABLE : 0;
+                    if (cost > 20) {
+                        DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
+                            .gateValuesArray[i]
+                            .score = Map::Enums::SSS_UNUSABLE;
+                    } else {
+                        DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
+                            .gateValuesArray[i]
+                            .score = 0;
+                    }
                 } else {
-                    DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].gateValuesArray[i].score
-                        = cost > 10 ? Map::Enums::SSS_UNUSABLE : 0;
+                    if (cost > 10) {
+                        DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
+                            .gateValuesArray[i]
+                            .score = Map::Enums::SSS_UNUSABLE;
+                    } else {
+                        DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1]
+                            .gateValuesArray[i]
+                            .score = 0;
+                    }
                 }
             }
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].wide2; ++i) {
+                // as an if-else this changes the register allocation of the cost-map index
                 DAT_TroopValueState::instance.attackInfo.playerInfo[attackingPlayerID - 1].wideValuesArray[i].score
                     = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[DAT_TroopValueState::instance.attackInfo
                               .playerInfo[attackingPlayerID - 1]

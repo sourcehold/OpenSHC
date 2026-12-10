@@ -32,10 +32,10 @@ namespace Map {
             uint y1;
             uint x1;
             int _playerID = DAT_TroopValueState::instance.attackInfo.pitchRelatedPlayerID;
-            uint _keep = DAT_GameState::instance.playerDataArray[_playerID]
-                             .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
-                             .id;
-            if (0 < (int)_keep) {
+            int const _keep = DAT_GameState::instance.playerDataArray[_playerID]
+                                  .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                  .id;
+            if (_keep > 0) {
                 BuildingTypeShort _buildingType = DAT_BuildingsState::instance.buildings[_keep].buildingType;
                 if (_buildingType == Map::Buildings::BT_MANORHOUSE) {
                     x1 = DAT_BuildingsState::instance.buildings[_keep].x + 3;

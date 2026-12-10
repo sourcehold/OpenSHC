@@ -25,7 +25,6 @@ namespace Map {
     namespace Units {
 
         using Map::Buildings::BuildingTypeShort;
-        using Map::Units::Behavior::UnitStanceEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D7F0
         void TroopValueState::updateTribeBehaviorBasedOnBehaviorType(int tribeID)
@@ -351,8 +350,11 @@ namespace Map {
                     && updateCounter >= DAT_TribesState::instance.tribes[tribeID].someUpdateUpperLimit) {
                     DAT_TribesState::instance.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                     DAT_TribesState::instance.tribes[tribeID].someUpdateUpperLimit = 0;
-                    DAT_TribesState::instance.tribes[tribeID].unitStance
-                        = (UnitStanceEnum)(DAT_TroopValueState::instance.attackInfo.attackWaveRetargetCount > 2);
+                    if (DAT_TroopValueState::instance.attackInfo.attackWaveRetargetCount > 2) {
+                        DAT_TribesState::instance.tribes[tribeID].unitStance = Map::Units::Behavior::USE_DEFENSIVE;
+                    } else {
+                        DAT_TribesState::instance.tribes[tribeID].unitStance = Map::Units::Behavior::USE_STAND_GROUND;
+                    }
                     if (DAT_TribesState::instance.tribes[tribeID].countdown2 <= 0) {
                         MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::claimArcherAttackPoint, this)(tribeID);
                     }

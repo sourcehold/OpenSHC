@@ -22,41 +22,41 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BF70
         BOOLEnum TroopValueState::giveLightPitchInstructionToUnitClosestToPitch(int tile)
         {
-            BOOLEnum isAIPlayerWithKeep;
-            int _shot;
             int _ditchID
                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getPitchDitchIDForTile, DAT_TileMapState::ptr)(tile);
             int _minUnitID = 0;
             int _minDistance = 100000000;
-            int _unitID = 1;
-            if (1 < DAT_UnitsState::instance.maxUnitCount) {
-                Unit* _pUnit = &DAT_UnitsState::instance.units[1];
-                for (; _unitID < DAT_UnitsState::instance.maxUnitCount; _unitID++, _pUnit++) {
-                    if (_pUnit->logicalState != Map::Units::ULS_INVISIBLE
-                        && (isAIPlayerWithKeep = MACRO_CALL_MEMBER(
-                                Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(_pUnit->owner),
-                            isAIPlayerWithKeep)
-                        && (_pUnit->unitType == Map::Units::UT_E_ARCHER
-                            || (_pUnit->unitType == Map::Units::UT_A_ARCHER))
-                        && !_pUnit->dying && _pUnit->field_0x40d
-                        && _pUnit->targetingType != Map::Units::UIT_LIGHT_PITCH) {
-                        int const _ditchY = DAT_TileMapState::instance.pitchDitches[_ditchID].y;
-                        int const _ditchX = DAT_TileMapState::instance.pitchDitches[_ditchID].x;
-                        int const _unitY = _ditchY - _pUnit->y;
-                        int const _unitX = _ditchX - _pUnit->x;
-                        int _distancePyth = _unitX * _unitX + _unitY * _unitY;
-                        if (_distancePyth <= 2500
-                            && (_shot = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::arrowShootingRelated,
-                                    DAT_EntityState::ptr)(_pUnit->microXPosition, _pUnit->microYPosition,
-                                    _pUnit->buildingHeight + 30 + _pUnit->terrainOrClimbHeight, _ditchX * 8 + 4,
-                                    _ditchY * 8 + 4,
-                                    DAT_TileMapState::instance
-                                        .HeightLayer[DAT_TileMapState::instance.pitchDitches[_ditchID].tile]),
-                                0 < _shot)
-                            && _distancePyth < _minDistance) {
-                            _minDistance = _distancePyth;
-                            _minUnitID = _unitID;
-                        }
+            for (int _unitID = 1; _unitID < DAT_UnitsState::instance.maxUnitCount; _unitID++) {
+                if (DAT_UnitsState::instance.units[_unitID].logicalState == Map::Units::ULS_INVISIBLE) {
+                    continue;
+                }
+                if (!MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
+                        DAT_UnitsState::instance.units[_unitID].owner)) {
+                    continue;
+                }
+                if ((DAT_UnitsState::instance.units[_unitID].unitType == Map::Units::UT_E_ARCHER
+                        || DAT_UnitsState::instance.units[_unitID].unitType == Map::Units::UT_A_ARCHER)
+                    && !DAT_UnitsState::instance.units[_unitID].dying
+                    && DAT_UnitsState::instance.units[_unitID].field_0x40d
+                    && DAT_UnitsState::instance.units[_unitID].targetingType != Map::Units::UIT_LIGHT_PITCH) {
+                    int const _ditchY = DAT_TileMapState::instance.pitchDitches[_ditchID].y;
+                    int const _ditchX = DAT_TileMapState::instance.pitchDitches[_ditchID].x;
+                    int const _unitY = _ditchY - DAT_UnitsState::instance.units[_unitID].y;
+                    int const _unitX = _ditchX - DAT_UnitsState::instance.units[_unitID].x;
+                    int _distancePyth = _unitX * _unitX + _unitY * _unitY;
+                    if (_distancePyth > 2500) {
+                        continue;
+                    }
+                    int const _shot = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::arrowShootingRelated,
+                        DAT_EntityState::ptr)(DAT_UnitsState::instance.units[_unitID].microXPosition,
+                        DAT_UnitsState::instance.units[_unitID].microYPosition,
+                        DAT_UnitsState::instance.units[_unitID].buildingHeight + 30
+                            + DAT_UnitsState::instance.units[_unitID].terrainOrClimbHeight,
+                        _ditchX * 8 + 4, _ditchY * 8 + 4,
+                        DAT_TileMapState::instance.HeightLayer[DAT_TileMapState::instance.pitchDitches[_ditchID].tile]);
+                    if (0 < _shot && _distancePyth < _minDistance) {
+                        _minDistance = _distancePyth;
+                        _minUnitID = _unitID;
                     }
                 }
             }
