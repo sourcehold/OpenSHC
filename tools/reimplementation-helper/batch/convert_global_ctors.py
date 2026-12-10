@@ -137,6 +137,14 @@ def embedding_headers(cls):
     return [p for p in find_one(r'.*\.hpp$', SRC) if os.path.basename(p) != cls + '.hpp' and member.search(read(p))]
 
 
+def synthetic(addr, name):
+    """A SYNTHETIC marker; reccmp reads the name from the next line only, so clang-format must not wrap it."""
+    marker = "// SYNTHETIC: STRONGHOLDCRUSADER 0x%08X\n// `%s'\n" % (addr, name)
+    if len("// `%s'" % name) > 120:
+        marker = '// clang-format off\n' + marker + '// clang-format on\n'
+    return '\n' + marker
+
+
 def remove_declarations(ns_base, names):
     """Remove `void __cdecl NAME();` from NS.hpp and its MACRO_FUNCTION_RESOLVER from NS.func.hpp."""
     for path, pattern, repl in (
@@ -148,6 +156,7 @@ def remove_declarations(ns_base, names):
             if k != 1:
                 die('expected one declaration of %s in %s, found %d' % (n, path, k))
         write(path, s)
+        common.format_file(path)
 
 
 # --- the conversion -----------------------------------------------------------------------------------------------
@@ -237,6 +246,7 @@ def main():
             if k != 1:
                 die('expected one resolver for %s in %s' % (n, func_hpp))
         write(func_hpp, s)
+        common.format_file(func_hpp)
 
     # 4. the constructor definitions
     touched = []
@@ -270,10 +280,9 @@ def main():
         out += 'template <>\n%s StructResolver::Instance<%s, Address::SHC_3BB0A8C1_0x%08X>::instance(%s);\n' % (
             full, full, i['gaddr'], args)
         inst = "StructResolver::Instance<%s,%d>::instance" % (full, i['gaddr'])
-        out += "\n// SYNTHETIC: STRONGHOLDCRUSADER 0x%08X\n// `dynamic initializer for '%s''\n" % (i['init'], inst)
+        out += synthetic(i['init'], "dynamic initializer for '%s'" % inst)
         if has_dtor:
-            out += "\n// SYNTHETIC: STRONGHOLDCRUSADER 0x%08X\n// `dynamic atexit destructor for '%s''\n" % (
-                i['dtor_addr'], inst)
+            out += synthetic(i['dtor_addr'], "dynamic atexit destructor for '%s'" % inst)
             removed_meta.append((i['dtor_dir'], i['dtor']))
         write(i['path'], out)
     remove_declarations(os.path.join(SRC, 'Global', 'Init'), [i['name'] for i in inits])
