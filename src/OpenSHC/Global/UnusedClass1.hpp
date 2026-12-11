@@ -17,6 +17,10 @@ namespace Global {
 
         undefined1 padding_0x0[10016]; // 0x00000000 length: 10016
 
+        // The original folds these into Init::Constructor_Empty and Global::DoNothing, so Ghidra has no
+        // functions in this namespace to generate them from; see UnusedClass1/UnusedClass1.cpp.
+        UnusedClass1();
+        ~UnusedClass1();
     } UnusedClass1;
 #pragma pack(pop)
 

@@ -497,10 +497,6 @@ namespace Meta_Func {
     Destructor_MenuModal_DebugDataAivStateUnk;
 
     MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D4D0, &OpenSHC::Meta::Destructor_0059d4d0)
-    Destructor_0059d4d0;
-
-    MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D4E0, &OpenSHC::Meta::Destructor_WindowAndDirectDraw)
     Destructor_WindowAndDirectDraw;
 
@@ -535,10 +531,6 @@ namespace Meta_Func {
     MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D560, &OpenSHC::Meta::Destructor_0059d560)
     Destructor_0059d560;
-
-    MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D570, &OpenSHC::Meta::Destructor_0059d570)
-    Destructor_0059d570;
 
     MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D580, &OpenSHC::Meta::Destructor_0059d580)

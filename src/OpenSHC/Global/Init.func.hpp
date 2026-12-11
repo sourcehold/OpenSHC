@@ -1041,10 +1041,6 @@ namespace Global {
             &OpenSHC::Global::Init::CreatePeopleLeftToPlaceDisplayElement)
         CreatePeopleLeftToPlaceDisplayElement;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C700,
-            &OpenSHC::Global::Init::Constructor_UnknownClass1)
-        Constructor_UnknownClass1;
-
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C720,
             &OpenSHC::Global::Init::Constructor_WindowAndDirectDraw)
         Constructor_WindowAndDirectDraw;
@@ -1080,10 +1076,6 @@ namespace Global {
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C820,
             &OpenSHC::Global::Init::Constructor_TextManagerObj)
         Constructor_TextManagerObj;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C840,
-            &OpenSHC::Global::Init::Constructor_UnusedClass1Unk)
-        Constructor_UnusedClass1Unk;
 
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C860, &OpenSHC::Global::Init::Constructor_RNGState)
