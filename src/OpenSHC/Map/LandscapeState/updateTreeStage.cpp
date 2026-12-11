@@ -1,12 +1,10 @@
-#include "../LandscapeState.func.hpp"
+#include "../../Map.func.hpp"
 
+#include "OpenSHC/Map/LandscapeState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
-#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
-#include "OpenSHC/Map/Trees/TreeStateEnum.hpp"
-#include "OpenSHC/Map/Trees/TreeType.hpp"
 #include "OpenSHC/Map/Trees/TreeTypeShort.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -23,8 +21,14 @@
 namespace OpenSHC {
 namespace Map {
 
+    using Game::GameMode;
+    using Map::Trees::TreeTypeShort;
+    using UI::Enums::DisplayElementID;
+    using UI::Enums::MenuViewType;
+    using WindowsHelper::Enums::BOOLEnum;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3960
-    void LandscapeState::updateTreeStage(uint treeID, uint stageSlot)
+    void LandscapeState::updateTreeStage(uint treeID, uint rng)
     {
         if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
             if (DAT_GameCore::instance.isTimeHalted) {
@@ -35,19 +39,17 @@ namespace Map {
                 return;
             }
         }
-        // updateTrees draws one random slot (0 to 63) every eighth tick; a tree only advances in its own slot
-        if ((this->trees[treeID].rng1 & 0x3fU) != stageSlot) {
+        if ((this->trees[treeID].rng1 & 0x3fU) != rng) {
             return;
         }
         int const treeType = this->trees[treeID].treeType;
-        // the shrubs and the apple tree do not advance their stage here
-        if (treeType >= Trees::TT_SHRUB_NEEDLE_PALM_A && treeType <= Trees::TT_SHRUB_PRICKLYPEAR) {
+        if (treeType >= 5 && treeType <= 19) {
             return;
         }
         if (this->trees[treeID].zeroUpTo2 != 0) {
             return;
         }
-        if (this->trees[treeID].stageRelated1 < this->trees[treeID].stageRelated2) {
+        if (this->trees[treeID].stageRelated1 < (short)this->trees[treeID].stageRelated2) {
             return;
         }
         if (!this->field_0x4) {
@@ -56,21 +58,21 @@ namespace Map {
         if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
             return;
         }
-        this->trees[treeID].stageTracker++;
+        this->trees[treeID].stageTracker = this->trees[treeID].stageTracker + 1;
         if (this->trees[treeID].stageTracker
             < DAT_OrganismDefinedData::instance.TreeStageLevels[treeType][this->trees[treeID].stage + 1]) {
             return;
         }
-        this->trees[treeID].stage++;
+        this->trees[treeID].stage = this->trees[treeID].stage + 1;
         MACRO_CALL_MEMBER(Map::LandscapeState_Func::setTreeStageRelatedValues, this)(treeID, this->trees[treeID].stage);
         if (this->trees[treeID].stage >= 6) {
-            this->trees[treeID].state = Trees::TSE_TO_BE_REMOVED;
+            this->trees[treeID].state = 3;
             return;
         }
         if (this->trees[treeID].stage < 4) {
             return;
         }
-        DAT_GameState::instance.mapAndTime.treeSpreadCounter++;
+        DAT_GameState::instance.mapAndTime.treeSpreadCounter = DAT_GameState::instance.mapAndTime.treeSpreadCounter + 1;
         if (DAT_GameState::instance.mapAndTime.treeSpreadCounter
             > DAT_GameState::instance.mapAndTime.treeSpreadInterval) {
             DAT_GameState::instance.mapAndTime.treeSpreadCounter = 0;
@@ -83,7 +85,8 @@ namespace Map {
         this->trees[treeID].stageTracker
             = DAT_OrganismDefinedData::instance.TreeStageLevels[this->trees[treeID].treeType][3];
         this->trees[treeID].stage = 3;
-        DAT_GameState::instance.mapAndTime.newOrganismsValue2++;
+        DAT_GameState::instance.mapAndTime.newOrganismsValue2
+            = DAT_GameState::instance.mapAndTime.newOrganismsValue2 + 1;
         if (!MACRO_CALL_MEMBER(Map::LandscapeState_Func::setupBabyTreeLocation, this)(
                 treeID, this->trees[treeID].treeType, this->trees[treeID].xPosition, this->trees[treeID].yPosition)) {
             return;
@@ -93,14 +96,15 @@ namespace Map {
         int const newTreeID = MACRO_CALL_MEMBER(Map::LandscapeState_Func::createTree, DAT_LandscapeState::ptr)(
             DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY,
             (TreeType)this->trees[treeID].treeType, size, 0, 0, 0);
-        DAT_TileMapState::instance.LogicLayer[DAT_PathFindingState::instance.ALG_ResultTile] |= LogicHelpers::L_TREE;
-        DAT_TileMapState::instance.OrganismLayer[DAT_PathFindingState::instance.ALG_ResultTile] = newTreeID;
+        DAT_TileMapState::instance.LogicLayer[DAT_PathFindingState::instance.ALG_ResultTile]
+            = DAT_TileMapState::instance.LogicLayer[DAT_PathFindingState::instance.ALG_ResultTile] | 0x1000;
+        DAT_TileMapState::instance.OrganismLayer[DAT_PathFindingState::instance.ALG_ResultTile] = (short)newTreeID;
         MACRO_CALL_MEMBER(Map::TileMapState_Func::applyTreeBrushToLogicalLayer, DAT_TileMapState::ptr)(newTreeID, 0);
         MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
             DAT_PathFindingState::ptr)(this->trees[newTreeID].yPosition, this->trees[newTreeID].tile);
-        DAT_GameState::instance.mapAndTime.newOrganisms++;
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = TRUE;
+        DAT_GameState::instance.mapAndTime.newOrganisms = DAT_GameState::instance.mapAndTime.newOrganisms + 1;
+        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
     }
 
-} // namespace Map
-} // namespace OpenSHC
+}
+}

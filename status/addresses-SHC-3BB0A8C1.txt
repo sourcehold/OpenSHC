@@ -38317,7 +38317,7 @@ SHC_3BB0A8C1_0x004F1C50 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004F1C60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F1CE0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F1CE0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F1FDC | 0.0% | Pending
 
@@ -38571,7 +38571,7 @@ SHC_3BB0A8C1_0x004F3080 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F30D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F3150 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F3150 | 98.3% | Register allocation of two loads
 
 SHC_3BB0A8C1_0x004F3180 | 0.0% | Pending
 
@@ -49235,7 +49235,7 @@ SHC_3BB0A8C1_0x0052B9E8 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052B9F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052BA10 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052BA10 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052BB40 | 0.0% | Pending
 
@@ -49251,7 +49251,7 @@ SHC_3BB0A8C1_0x0052C810 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052C870 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052CAB0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052CAB0 | 99.1% | tileY lea scheduled after the field_0x3c store and tileX computed first; register allocation of cellX/cellY there
 
 SHC_3BB0A8C1_0x0052CBB0 | 0.0% | Pending
 
@@ -49299,7 +49299,7 @@ SHC_3BB0A8C1_0x0052DF60 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052E020 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052E120 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052E120 | 86.9% | Binary-map base folded into the y*400 induction variable (original keeps it as the cmp displacement)
 
 SHC_3BB0A8C1_0x0052E1A0 | 0.0% | Pending
 
