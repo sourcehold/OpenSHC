@@ -88,11 +88,9 @@ namespace Text {
         void operator=(TextEditorState const&);
 
     public:
-        TextEditorState() {};
-        ~TextEditorState() {};
+        ~TextEditorState();
 
-        // Constructor
-        TextEditorState* Constructor_TextEditorState();
+        TextEditorState();
 
         void setHelpWindowBounds(int x, int y, int width, int height);
 

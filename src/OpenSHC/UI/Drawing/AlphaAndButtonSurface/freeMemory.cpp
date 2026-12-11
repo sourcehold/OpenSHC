@@ -6,7 +6,7 @@ namespace UI {
     namespace Drawing {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0045D0B0
-        void AlphaAndButtonSurface::freeMemory()
+        AlphaAndButtonSurface::~AlphaAndButtonSurface()
         {
             if (this->surfacePtr != NULL) {
                 MACRO_CALL(OpenSHC::OS_Func::_free_base)(this->surfacePtr);

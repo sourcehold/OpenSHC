@@ -45,11 +45,9 @@ namespace Map {
             void operator=(EntityState const&);
 
         public:
-            EntityState() {};
-            ~EntityState() {};
+            ~EntityState();
 
-            // Constructor
-            EntityState* Constructor_EntityState();
+            EntityState();
 
             void clearEntityArrayAndSeagullArray();
 

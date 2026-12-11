@@ -33,15 +33,11 @@ namespace UI {
             void operator=(AlphaAndButtonSurface const&);
 
         public:
-            AlphaAndButtonSurface() {};
-            ~AlphaAndButtonSurface() {};
-
-            // Constructor
-            AlphaAndButtonSurface* Constructor_AlphaAndButtonSurface();
+            AlphaAndButtonSurface();
 
             void renderNonInteractingButtonBackground(int blendStrength);
 
-            void freeMemory();
+            ~AlphaAndButtonSurface();
 
             void prepareButtonAndAlphaSurface();
 

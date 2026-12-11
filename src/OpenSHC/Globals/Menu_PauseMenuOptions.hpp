@@ -11,7 +11,7 @@
 #include "OpenSHC/UI/Menu.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B96A28
-// StructResolver::Instance<OpenSHC::UI::Menu,12151336>::instance
+// StructResolver::ConstructedInstance<OpenSHC::UI::Menu,12151336>::instance
 
 namespace OpenSHC {
 
@@ -21,3 +21,8 @@ MACRO_STRUCT_RESOLVER(Menu, false, Address::SHC_3BB0A8C1_0x00B96A28) Menu_PauseM
 } // namespace OpenSHC
 
 MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B96A28);
+
+// Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.
+template <>
+struct StructResolver::Instance<OpenSHC::UI::Menu, Address::SHC_3BB0A8C1_0x00B96A28>
+    : StructResolver::ConstructedInstance<OpenSHC::UI::Menu, Address::SHC_3BB0A8C1_0x00B96A28> {};

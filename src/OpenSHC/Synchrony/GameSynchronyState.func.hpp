@@ -23,10 +23,6 @@ namespace Synchrony {
 
         // Constructor
 
-        MACRO_FUNCTION_RESOLVER(GameSynchronyState* (GameSynchronyState::*)(), false, Address::SHC_3BB0A8C1_0x0048C150,
-            &GameSynchronyState::Constructor_GameSynchronyState)
-        Constructor_GameSynchronyState;
-
         MACRO_FUNCTION_RESOLVER(BOOLEnum (GameSynchronyState::*)(int), false, Address::SHC_3BB0A8C1_0x004010B0,
             &GameSynchronyState::isAIPlayer)
         isAIPlayer;

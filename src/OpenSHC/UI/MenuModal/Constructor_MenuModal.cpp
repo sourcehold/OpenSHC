@@ -6,8 +6,8 @@ namespace OpenSHC {
 namespace UI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004A9E00
-    MenuModal* MenuModal::Constructor_MenuModal(MenuModalType menuModalId, int xPos, int yPos, int width, int height,
-        int borderStyle, int backgroundColourIndex, MenuModalRenderFunction* renderFunctionPtr, Menu* menuPtr)
+    MenuModal::MenuModal(MenuModalType menuModalId, int xPos, int yPos, int width, int height, int borderStyle,
+        int backgroundColourIndex, MenuModalRenderFunction* renderFunctionPtr, Menu* menuPtr)
     {
         this->menuModalID = menuModalId;
         this->x = xPos;
@@ -20,7 +20,6 @@ namespace UI {
         this->pointerToMenu = menuPtr;
         this->pointerToNextModalMenu = DAT_ModalMenuArrayPointerToStackTop::instance;
         DAT_ModalMenuArrayPointerToStackTop::instance = this;
-        return this;
     }
 
 }

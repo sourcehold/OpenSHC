@@ -21,6 +21,7 @@ Tutorials
 - :doc:`Reimplementation tutorial 2: function calls <wiki/tutorials/reimplementation-tutorial-2>`
 - :doc:`Reimplementation tutorial 3: arrays and fields <wiki/tutorials/reimplementation-tutorial-3>`
 - :doc:`Reimplementation tutorial 4: debugging and logging <wiki/tutorials/reimplementation-tutorial-4>`
+- :doc:`Real constructors for global objects <wiki/tutorials/global-constructors-tutorial>`
 
 Obtaining Function decompilations
 ------------------------------------

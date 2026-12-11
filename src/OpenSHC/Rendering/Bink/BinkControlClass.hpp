@@ -51,7 +51,6 @@ namespace Rendering {
 
         public:
             BinkControlClass() {};
-            ~BinkControlClass() {};
 
             void zeroBinkPtrAndLoadBinkSoundSystem(HDIGDRIVER drvrPtr);
 
@@ -68,7 +67,7 @@ namespace Rendering {
 
             void processBinkFrames();
 
-            void Destructor_BinkControlClass();
+            ~BinkControlClass();
         };
 
         static_assert_cpp98_obj(sizeof(BinkControlClass) == 96, BinkControlClass);

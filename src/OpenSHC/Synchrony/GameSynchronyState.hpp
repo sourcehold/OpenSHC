@@ -358,11 +358,9 @@ namespace Synchrony {
         void operator=(GameSynchronyState const&);
 
     public:
-        GameSynchronyState() {};
-        ~GameSynchronyState() {};
+        ~GameSynchronyState();
 
-        // Constructor
-        GameSynchronyState* Constructor_GameSynchronyState();
+        GameSynchronyState();
 
         BOOLEnum isAIPlayer(int playerID);
 

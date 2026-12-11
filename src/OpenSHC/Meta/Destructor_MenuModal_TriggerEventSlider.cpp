@@ -1,8 +1,0 @@
-#include "../Meta.func.hpp"
-
-namespace OpenSHC {
-
-// FUNCTION: STRONGHOLDCRUSADER 0x0059D3E0
-void Meta::Destructor_MenuModal_TriggerEventSlider() {}
-
-}

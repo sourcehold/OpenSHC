@@ -31,10 +31,6 @@ namespace Map {
 
             // Constructor
 
-            MACRO_FUNCTION_RESOLVER(TribesState* (TribesState::*)(), false, Address::SHC_3BB0A8C1_0x00521180,
-                &TribesState::Constructor_TribesState)
-            Constructor_TribesState;
-
             MACRO_FUNCTION_RESOLVER(void (TribesState::*)(int, uint, uint, int, int), false,
                 Address::SHC_3BB0A8C1_0x004B7700, &TribesState::giveUnitSelectionMoveInstructionNoMatchedSpeed)
             giveUnitSelectionMoveInstructionNoMatchedSpeed;

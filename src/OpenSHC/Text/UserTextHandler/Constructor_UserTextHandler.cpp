@@ -9,7 +9,7 @@ namespace OpenSHC {
 namespace Text {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004694A0
-    UserTextHandler* UserTextHandler::Constructor_UserTextHandler()
+    UserTextHandler::UserTextHandler()
     {
         this->returnPressed = FALSE;
         this->textArrayIndex = TAIT_NINE__FILTER_B;
@@ -95,8 +95,11 @@ namespace Text {
         this->textContentLengthArray[15] = strlen(this->textArray[15]);
 
         this->allowUserTextInput = FALSE;
-        return this;
     }
+
+    // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).
+    // FUNCTION: STRONGHOLDCRUSADER 0x00469F10 FOLDED
+    UserTextHandler::~UserTextHandler() {}
 
 }
 }

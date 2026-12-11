@@ -46,11 +46,9 @@ namespace IO {
         void operator=(BitMapState const&);
 
     public:
-        BitMapState() {};
-        ~BitMapState() {};
+        ~BitMapState();
 
-        // Constructor
-        BitMapState* Constructor_BitMapState();
+        BitMapState();
 
         void readBitmapFace(uchar* surface, int x, int y, int faceIndex);
 

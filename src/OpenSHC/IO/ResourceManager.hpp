@@ -59,11 +59,9 @@ namespace IO {
         void operator=(ResourceManager const&);
 
     public:
-        ResourceManager() {};
-        ~ResourceManager() {};
+        ~ResourceManager();
 
-        // Constructor
-        ResourceManager* Constructor_ResourceManager();
+        ResourceManager();
 
         void loadMapMetaByID(dword id);
 

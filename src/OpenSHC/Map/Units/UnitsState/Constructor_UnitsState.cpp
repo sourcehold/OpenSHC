@@ -9,7 +9,7 @@ namespace Map {
         using OpenSHC::Map::Units::UnitsState;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0053B8B0
-        UnitsState* UnitsState::Constructor_UnitsState()
+        UnitsState::UnitsState()
         {
             this->creationTime = timeGetTime();
             MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::clearAllUnits, this)();
@@ -17,9 +17,13 @@ namespace Map {
             this->unknownInitially0_01 = 0;
             this->lostChimps = 0;
             this->maxUnitCount = 2500;
-            return this;
         }
 
+        // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).
+        // FUNCTION: STRONGHOLDCRUSADER 0x00469F10 FOLDED
+        UnitsState::~UnitsState() {}
+
     }
+
 }
 }
