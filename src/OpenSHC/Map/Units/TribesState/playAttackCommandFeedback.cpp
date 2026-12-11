@@ -16,8 +16,7 @@ namespace Map {
         void TribesState::playAttackCommandFeedback(int tribeID)
         {
             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionContainsCombatUnit, DAT_UnitsState::ptr)(1);
-            // volatile: a plain copy is read before the first call or costs an extra move
-            int const selectionTribeID = *(int volatile*)&tribeID;
+            int const selectionTribeID = tribeID;
             UnitType unitType = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getMajoritySelectedUnitType, this)(
                 selectionTribeID, &tribeID);
             if (unitType == Map::Units::UT_S_BATTERINGRAM || unitType == Map::Units::UT_S_CATAPULT

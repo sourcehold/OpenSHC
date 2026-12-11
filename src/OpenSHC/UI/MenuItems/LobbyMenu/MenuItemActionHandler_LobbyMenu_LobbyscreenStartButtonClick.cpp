@@ -271,8 +271,8 @@ namespace UI {
                 INT_00b95960::instance = -1;
                 break;
             case 105:
-                mapIndex = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset
-                    + DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected;
+                mapIndex = DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected
+                    + DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0
                     = DAT_MenuTextInputState::instance.DAT_ArrayOfMapIndices[mapIndex];
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
