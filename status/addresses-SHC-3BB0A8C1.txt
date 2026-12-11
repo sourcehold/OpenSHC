@@ -22407,7 +22407,7 @@ SHC_3BB0A8C1_0x0047FB50 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0047FBA0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0047FD50 | 0.0% | Pending
+SHC_3BB0A8C1_0x0047FD50 | 90.1% | name width declared at its loop, which gives it edi as in the original; left: player and name length swap ebx and ebp (ebp is pinned by player at ChoosePhysReg, cost 1600 against 301), and one push scheduled two instructions later in the label arm
 
 SHC_3BB0A8C1_0x0047FEA0 | 0.0% | Pending
 
