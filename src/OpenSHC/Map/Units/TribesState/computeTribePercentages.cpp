@@ -35,6 +35,10 @@ namespace Map {
             this->tribes[tribeID].field_0x2a0 = 0;
             this->tribes[tribeID].percentageSomething = 0;
             this->tribes[tribeID].movementSpeed = DAT_UnitsState::instance.units[targetUnitID].movementSpeed;
+            // The original keeps `this` in a stack slot and reloads it for the two calls below. Written with a plain
+            // `this` at both, it gets a register and the loop index loses ebp (58.6%), so the pointer lives in a local
+            // that is read back through a volatile cast.
+            TribesState* self = this;
             int countState7c = 0;
             int countShooting = 0;
             int countAttacking = 0;
@@ -42,8 +46,9 @@ namespace Map {
             int countDying = 0;
             this->tribes[tribeID].unitType = DAT_UnitsState::instance.units[targetUnitID].unitType;
             for (int i = 0; i < this->tribes[tribeID].size;) {
+                TribesState* const tribes = *(TribesState* volatile*)&self;
                 int const unitID
-                    = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe, this)(tribeID, i);
+                    = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe, tribes)(tribeID, i);
                 ++i;
                 if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_NORMAL) {
                     continue;
@@ -51,8 +56,8 @@ namespace Map {
                 if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::isComputerManagedNonPeasant, DAT_UnitsState::ptr)(
                         unitID)
                     != FALSE) {
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
-                        unitID, tribeID);
+                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe,
+                        *(TribesState* volatile*)&self)(unitID, tribeID);
                     continue;
                 }
                 if (DAT_UnitsState::instance.units[unitID].dying != 0) {

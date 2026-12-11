@@ -46969,7 +46969,7 @@ SHC_3BB0A8C1_0x00526D50 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00526F00 | 90.3% | Register allocation: this and index swap edi/ebp (reg_scores tie)
 
-SHC_3BB0A8C1_0x005270F0 | 96.7% | Register allocation: the original makes the removeUnitFromTribe call through this (reloaded from its stack slot); written that way, this gets a register and the loop index loses ebp (58.6)
+SHC_3BB0A8C1_0x005270F0 | 97.7% | Asm differs: this now lives in a stack slot and is reloaded for both calls as in the original (it was the global pointer at removeUnitFromTribe); left is the order of two loads at the loop head, the original loads this before the tribe ID (scheduler, SchSelectInstrs), and loop padding
 
 SHC_3BB0A8C1_0x00527330 | 88.0% | written `<= 0` the unit-state chain matches instruction for instruction, but the changed branch weights rank _tribeUnitIndex (key 94) above _tribeID (92) and swap edi/ebx, so `< 1` stays (`cmp edx, 1; jl` for `test edx, edx; jle`); the time check's int copy is coloured eax where the original keeps the short in eax and the int in ecx
 
