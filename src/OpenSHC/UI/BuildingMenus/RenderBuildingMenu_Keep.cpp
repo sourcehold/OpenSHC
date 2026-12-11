@@ -4,9 +4,9 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Synchrony/Commands.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -110,7 +110,8 @@ namespace UI {
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_KEEP, iVar3 * 2 + -0x50),
-                DAT_MenuHandlerState::instance.x + 0x19, DAT_MenuHandlerState::instance.y + 0x1d3, OpenSHC::Text::TTA_LEFT, 0, 0x10, FALSE, 0);
+                DAT_MenuHandlerState::instance.x + 0x19, DAT_MenuHandlerState::instance.y + 0x1d3,
+                OpenSHC::Text::TTA_LEFT, 0, 0x10, FALSE, 0);
         }
         _displayNumber = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                              .taxesSliderUI;
@@ -130,8 +131,8 @@ namespace UI {
                 DAT_GameState::instance.playerDataArray[iVar4].currentPopulation,
                 DAT_MenuHandlerState::instance.x + 300, DAT_MenuHandlerState::instance.y + 0x1e3,
                 OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE, 0);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7f,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7f,
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + 0x136 + DAT_MenuHandlerState::instance.x,
                 DAT_MenuHandlerState::instance.y + 0x1db);
             DAT_TextManagerObject::instance.currentXOffset_0x0 = DAT_TextManagerObject::instance.currentXOffset_0x0
@@ -147,8 +148,8 @@ namespace UI {
                     DAT_GameState::instance.playerDataArray[iVar4].currentPopulation);
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                 _displayNumber, iVar3, _xPos, OpenSHC::Text::TTA_LEFT, 0, 0x12, TRUE, 0);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7c,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7c,
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + 0x154 + DAT_MenuHandlerState::instance.x,
                 DAT_MenuHandlerState::instance.y + 0x1e1);
         } else {
@@ -160,8 +161,8 @@ namespace UI {
                 DAT_GameState::instance.playerDataArray[iVar4].currentPopulation,
                 DAT_MenuHandlerState::instance.x + 300, DAT_MenuHandlerState::instance.y + 0x1e3,
                 OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE, 0);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7f,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7f,
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + 0x136 + DAT_MenuHandlerState::instance.x,
                 DAT_MenuHandlerState::instance.y + 0x1db);
             DAT_TextManagerObject::instance.currentXOffset_0x0 = DAT_TextManagerObject::instance.currentXOffset_0x0
@@ -176,8 +177,8 @@ namespace UI {
                 DAT_GameState::instance.playerDataArray[iVar4].currentPopulation);
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                 -_displayNumber, iVar3, _xPos, OpenSHC::Text::TTA_LEFT, 0, 0x12, TRUE, 0);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7c,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x7c,
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + 0x154 + DAT_MenuHandlerState::instance.x,
                 DAT_MenuHandlerState::instance.y + 0x1e1);
         }

@@ -1,8 +1,8 @@
 #include "../StatusMenus.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/Units/UnitTypeInt.hpp"

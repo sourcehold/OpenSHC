@@ -6,8 +6,8 @@
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
-#include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
@@ -106,12 +106,10 @@ namespace Rendering {
                     DE::SHCDE::GM_INTERFACE_ICONS2, this->currentMessageUnknownValue2_0xd4 + 546, x - textWidth - 80,
                     y - nameHeight - 48);
                 if (!aiCharacter) {
-                    MACRO_CALL_MEMBER(
-                        UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         DE::SHCDE::GM_INTERFACE_ICONS2, 539, x - textWidth - 80, y - nameHeight - 48);
                 } else {
-                    MACRO_CALL_MEMBER(
-                        UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         DE::SHCDE::GM_INTERFACE_ICONS2, aiCharacter + 522, x - textWidth - 80, y - nameHeight - 48);
                 }
                 textWidth = savedTextWidth;

@@ -1,8 +1,8 @@
 #include "../CampaignUnk.func.hpp"
 
 #include "OpenSHC/Rendering.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Helpers.func.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_00ec02f4.hpp"

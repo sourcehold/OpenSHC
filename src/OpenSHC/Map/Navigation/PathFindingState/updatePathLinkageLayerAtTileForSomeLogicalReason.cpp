@@ -29,7 +29,8 @@ namespace Map {
                 iVar3 = (*(int (*)[8])(_ptrY + -1))[0] + iVar2;
                 if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
                     && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 4]) == 0) {
+                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 4])
+                        == 0) {
                         uVar4 = uVar5 % 8;
                         DAT_TileMapState::instance.PathLinkageLayer[iVar3]
                             = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
@@ -44,7 +45,8 @@ namespace Map {
                 iVar3 = *_ptrY + iVar2;
                 if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
                     && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 3]) == 0) {
+                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 3])
+                        == 0) {
                         uVar4 = (uVar5 + 1) % 8;
                         DAT_TileMapState::instance.PathLinkageLayer[iVar3]
                             = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
@@ -59,7 +61,8 @@ namespace Map {
                 iVar3 = _ptrY[1] + iVar2;
                 if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
                     && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 2]) == 0) {
+                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 2])
+                        == 0) {
                         uVar4 = (uVar5 + 2) % 8;
                         DAT_TileMapState::instance.PathLinkageLayer[iVar3]
                             = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
@@ -74,7 +77,8 @@ namespace Map {
                 iVar3 = _ptrY[2] + iVar2;
                 if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
                     && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 1]) == 0) {
+                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 1])
+                        == 0) {
                         uVar4 = (uVar5 + 3) % 8;
                         DAT_TileMapState::instance.PathLinkageLayer[iVar3]
                             = DAT_TileMapState::instance.PathLinkageLayer[iVar3]

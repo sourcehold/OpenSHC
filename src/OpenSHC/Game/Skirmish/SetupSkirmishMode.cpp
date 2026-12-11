@@ -6,10 +6,10 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
-#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -21,10 +21,10 @@
 namespace OpenSHC {
 namespace Game {
 
-    using Synchrony::GameCommandType;
     using Game::GameMode;
     using Game::GameMode2;
     using Game::TrailType;
+    using Synchrony::GameCommandType;
     using WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004C68D0
