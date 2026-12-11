@@ -13475,7 +13475,7 @@ SHC_3BB0A8C1_0x0043C160 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043C1A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0043C1E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0043C1E0 | 89.1% | wife-type text as a switch (the original's arm order); left: the husband type store is scheduled before the wife's load in the original, and edx/esi naming in that block
 
 SHC_3BB0A8C1_0x0043C6A0 | 100.0% | Reimplemented, identical code; the loop-end compare (one past the table) is the next global's symbol in the original, unnamed in ours
 
