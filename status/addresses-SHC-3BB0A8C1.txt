@@ -37923,9 +37923,9 @@ SHC_3BB0A8C1_0x004ED0A4 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004ED0A8 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004ED0B0 | 97.2% | Register allocation differs
+SHC_3BB0A8C1_0x004ED0B0 | 97.2% | lea order of the loop base pointers
 
-SHC_3BB0A8C1_0x004ED240 | 100.0% | Reimplemented (counted: only the address label of the aics[aiType - 1] operand differs)
+SHC_3BB0A8C1_0x004ED240 | 100.0% | Reimplemented, byte-identical; reccmp symbolizes the aics[aiType - 1] displacement (DAT_AICState::instance - 0x2a4) differently
 
 SHC_3BB0A8C1_0x004ED300 | 100.0% | Reimplemented
 
@@ -37955,7 +37955,7 @@ SHC_3BB0A8C1_0x004EEBD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004EECC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004EEE10 | 99.3% | Register allocation differs
+SHC_3BB0A8C1_0x004EEE10 | 99.3% | loop-head reload order
 
 SHC_3BB0A8C1_0x004EEEC0 | 0.0% | Pending
 
@@ -37963,7 +37963,7 @@ SHC_3BB0A8C1_0x004EEF20 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004EF090 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004EF0D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004EF0D0 | 93.0% | orig spills y in loop 1
 
 SHC_3BB0A8C1_0x004EF130 | 0.0% | Pending
 
@@ -37991,7 +37991,7 @@ SHC_3BB0A8C1_0x004EFE30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004EFED0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F0060 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F0060 | 53.6% | allocator: stockpiles in ebx
 
 SHC_3BB0A8C1_0x004F0690 | 0.0% | Pending
 
@@ -38005,7 +38005,7 @@ SHC_3BB0A8C1_0x004F13F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F14F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F15C0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F15C0 | 99.0% | stepIncrement store schedule
 
 SHC_3BB0A8C1_0x004F1860 | 100.0% | Reimplemented
 
