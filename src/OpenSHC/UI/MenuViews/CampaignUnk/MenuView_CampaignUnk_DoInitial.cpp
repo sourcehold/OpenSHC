@@ -1,7 +1,7 @@
 #include "../CampaignUnk.func.hpp"
 
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_MenuHandlerState.hpp"
@@ -22,7 +22,7 @@ namespace UI {
             DAT_MenuHandlerState::instance.x = borderWidth;
             DAT_MenuHandlerState::instance.y = borderHeight;
             MACRO_CALL(UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
-            MACRO_CALL(UI::Rendering_Func::DrawOuterMenuBorder)();
+            MACRO_CALL(UI::Drawing_Func::DrawOuterMenuBorder)();
         }
 
     }

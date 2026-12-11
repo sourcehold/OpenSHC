@@ -40,7 +40,7 @@ namespace Game {
             DAT_TileMapState::instance.unknownBrushRelated = (int)DAT_TileMapState::instance.editorActiveBrush >> 1;
             if (this->landscapingmenuMenuTabToSwitchTo.buildMenuTab != UI::Enums::BMTT_MENU_HIDDEN
                 && this->activeMenuTab.buildMenuTab != UI::Enums::BMTT_MENU_HIDDEN) {
-                DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
+                DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
             }
             break;
         case UI::Enums::MVT_BUILD_MENU:

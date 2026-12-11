@@ -1,11 +1,11 @@
 #include "../MapEditorProperties.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/Rendering/ButtonGmData.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
@@ -96,11 +96,11 @@ namespace UI {
                     // written out per pair, as the binary has them (a ButtonGmData local: quick_diff 0.9612 -> 0.7131)
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
                                                               .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                                                               .gmId_0x0,
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
                             &DAT_UIButtonDefinedData::instance
                                 .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(
                             DAT_ButtonCurrentlyInteracting::instance)
@@ -140,11 +140,11 @@ namespace UI {
                     // written out again, as the binary has it
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
                                                               .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                                                               .gmId_0x0,
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
                             &DAT_UIButtonDefinedData::instance
                                 .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(
                             DAT_ButtonCurrentlyInteracting::instance)
@@ -170,17 +170,17 @@ namespace UI {
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     // two calls (one with button != -1: 100.0% -> 89.1%)
                     if (button == -1) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::renderUpDownButtonUnk,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
                             DAT_PencilRenderCore::ptr)(0, 0);
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::renderUpDownButtonUnk,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
                             DAT_PencilRenderCore::ptr)(1, 0);
                     }
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                     AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // two calls, one per colour (one call with a colour local: 100.0% -> 67.3%)
                 if (DAT_ButtonCurrentlyInteracting::instance) {

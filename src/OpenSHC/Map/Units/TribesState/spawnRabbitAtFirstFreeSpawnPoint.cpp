@@ -1,9 +1,9 @@
 #include "../TribesState.func.hpp"
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -47,7 +47,7 @@ namespace Map {
                                 | LogicHelpers::L_MOAT))
                         == 0) {
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createAnimal, this)(
-                            Commands::M_MAPPER_RABBIT, x, y, DAT_TileMapState::instance.HeightLayer[_tile]);
+                            Map::M_MAPPER_RABBIT, x, y, DAT_TileMapState::instance.HeightLayer[_tile]);
                         this->unknownX_01 = x;
                         this->unknownY_01 = y;
                         return;

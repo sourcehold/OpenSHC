@@ -4,8 +4,8 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -105,7 +105,7 @@ namespace UI {
             DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_RIVER;
             DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = 32;
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Commands::GCT_SET_TERRAIN);
+                Synchrony::GCT_SET_TERRAIN);
         }
     }
 

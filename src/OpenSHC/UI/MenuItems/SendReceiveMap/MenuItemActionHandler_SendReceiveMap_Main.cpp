@@ -7,8 +7,8 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-macros.hpp"
 
@@ -63,7 +63,7 @@ namespace UI {
                             = DAT_GameSynchronyState::instance.mapSendingFileSize;
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = player;
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_RECEIVE_SENT_MAPPARTUnk);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_RECEIVE_SENT_MAPPARTUnk);
                     }
                 }
                 return;
@@ -83,7 +83,7 @@ namespace UI {
                     DAT_GameSynchronyState::instance.FILEPTR_ReceivedMapFile = NULL;
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 1;
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UNKNOWN_107);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_107);
                 }
                 DAT_GameSynchronyState::instance.DAT_MapFileReceivingState = 0;
             }

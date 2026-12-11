@@ -1,8 +1,8 @@
 #include "../GameSynchronyState.func.hpp"
 
 #include "OpenSHC/Game/GameCore.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -24,7 +24,7 @@ namespace Synchrony {
             return;
         }
         if (this->shouldSendAnnouncementUnk) {
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, this)(Commands::GCT_UNKNOWN_93);
+            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, this)(Synchrony::GCT_UNKNOWN_93);
             this->shouldSendAnnouncementUnk = FALSE;
         }
         if ((!this->syncStatus) && (!this->saveRelated)) {
@@ -49,7 +49,7 @@ namespace Synchrony {
                                 this->DAT_GameCommandParam0 = player;
                                 this->laggingPlayerIDUnk = player;
                                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, this)(
-                                    Commands::GCT_UNKNOWN_98);
+                                    Synchrony::GCT_UNKNOWN_98);
                             }
                             if (60000 < (int)(now - this->connectionLagInfoArray[player].time)) {
                                 this->kickDueToLagStatusUnk = 62;
