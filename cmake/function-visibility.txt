@@ -486,6 +486,10 @@ OpenSHC::Map::Units::TroopValueState::collectArcherUnitsByLocation
     OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
 OpenSHC::Map::Units::TroopValueState::recountTotalTroopValue
     OpenSHC::Map::Units::TroopValueState::getValueOfTroopType
+OpenSHC::Map::Units::TribesState::computeTribePercentages
+    OpenSHC::Map::Units::TribesState::getSpecificUnitFromTribe
+    OpenSHC::Map::Units::TribesState::removeUnitFromTribe
+    OpenSHC::Map::Units::UnitsState::isComputerManagedNonPeasant
 OpenSHC::Map::Units::UpdateMonk
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateChicken

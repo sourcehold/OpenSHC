@@ -22,8 +22,6 @@ namespace Map {
         {
             int index = 0;
             BOOLEnum noneCommanded;
-            // the separate TRUE stores in both arms, and the do-while, are what match: a plain for-loop drops
-            // quick_diff 0.90 -> 0.86, a single initialisation 0.90 -> 0.82
             if (this->tribes[tribeID].size <= 0) {
                 noneCommanded = TRUE;
             } else {

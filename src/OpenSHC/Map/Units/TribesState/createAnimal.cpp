@@ -20,6 +20,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        using AI::Tribes::AITribeType;
         using Map::MappersEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00525BA0
@@ -50,28 +51,28 @@ namespace Map {
                 if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
-                this->tribes[tribeID].tribeType = AI::Tribes::AITT_DEER;
+                this->tribes[tribeID].tribeType = AI::Tribes::AITT_SWORDSMEN | AI::Tribes::AITT_SPEARMEN;
                 unitType = Map::Units::UT_ANTELOPESHDEER;
                 animalCount = (SEC_RNG::instance.currentNumber2 & 3) + 9;
             } else if (animalType == Map::M_MAPPER_LION) {
                 if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
-                this->tribes[tribeID].tribeType = AI::Tribes::AITT_LION;
+                this->tribes[tribeID].tribeType = AI::Tribes::AITT_SWORDSMEN | AI::Tribes::AITT_PIKEMEN;
                 unitType = Map::Units::UT_LIONSHWOLF;
                 animalCount = (SEC_RNG::instance.currentNumber2 & 1) + 3;
             } else if (animalType == Map::M_MAPPER_RABBIT) {
                 if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
-                this->tribes[tribeID].tribeType = AI::Tribes::AITT_RABBIT;
+                this->tribes[tribeID].tribeType = AI::Tribes::AITT_SWORDSMEN | AI::Tribes::AITT_CROSSBOWMEN;
                 unitType = Map::Units::UT_RABBIT;
                 animalCount = (SEC_RNG::instance.currentNumber2 & 7) + 14;
             } else if (animalType == Map::M_MAPPER_CAMEL) {
                 if (DAT_TileMapState::instance.LogicLayer[logicTile] & blockingTerrain) {
                     return 0;
                 }
-                this->tribes[tribeID].tribeType = AI::Tribes::AITT_CAMEL;
+                this->tribes[tribeID].tribeType = 16;
                 unitType = Map::Units::UT_CAMELSHBEAR;
                 animalCount = (SEC_RNG::instance.currentNumber2 & 3) + 2;
             } else {
