@@ -36391,7 +36391,7 @@ SHC_3BB0A8C1_0x004E1F50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E1FA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2050 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E2050 | 45.2% | kind 0.913/delta 3: orientation 6 inner2 counter merged into x by us (original keeps its own spilled counter, trip count still 201), orientation 4 exit values of column/rowBase not folded (original tail uses y=0 and lea -1, add -1), reg alloc (this in ebp, orientation 6 first loop registers renamed)
 
 SHC_3BB0A8C1_0x004E21E0 | 0.0% | Pending
 
@@ -36503,7 +36503,7 @@ SHC_3BB0A8C1_0x004E3869 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E3870 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E3980 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E3980 | 86.0% | remaining: the health-bar type checks reload buildingType for every compare where we keep it in a register, and the health image /10 is computed before the offset switch; armory goods offsets are added after the image-header terms (operand association); a few spots keep 0 in a register where the original uses an immediate
 
 SHC_3BB0A8C1_0x004E46C0 | 0.0% | Pending
 
@@ -36887,7 +36887,7 @@ SHC_3BB0A8C1_0x004E5DD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E5E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E5ED0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E5ED0 | 96.1% | isZoomedOutUnk is read into a local at the top and re-read after the height call (the original carries it in ecx across the probe loop's back edge); remaining: the original re-reads the field before the loop where our top local is spilled to the stack (a second read is merged by CSE, and the alias/fresh-local forms that avoid the merge move the zero register from edx to edi), plus an eax/ecx swap in the neighbour-direction index (local, operand-order and row-local forms compile identically)
 
 SHC_3BB0A8C1_0x004E6308 | 0.0% | Pending
 
@@ -36981,13 +36981,13 @@ SHC_3BB0A8C1_0x004E6410 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E64D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E66F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E66F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E7800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E7810 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E7810 | 89.9% | the health-bar arms share one more push before the call than the original (it pushes barX in each arm); unit owner is loaded above the lord test in the original; rest is register naming
 
 SHC_3BB0A8C1_0x004E78D0 | 0.0% | Pending
 
@@ -37217,7 +37217,7 @@ SHC_3BB0A8C1_0x004E8429 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004E842A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004E8430 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E8430 | 78.9% | kind 0.955/delta 9 (sub-tile index as subX * 2 + subY * 16 like the original; windowY read once into a local in the zoomed-out probe arm); round-3 search (140 permutations, best quick_diff 0.8107): the original spills windowY/windowX to the stack and keeps mouseY in ebp, and holds a zero in ecx across the minimap branch; register allocation
 
 SHC_3BB0A8C1_0x004E8BFC | 0.0% | Pending
 
@@ -37341,7 +37341,7 @@ SHC_3BB0A8C1_0x004E8CA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E8CC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E8CF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E8CF0 | 52.5% | kind 0.900/delta 53: building mouse-ray magenta test as != with the building ID stored first, tile and offsets read before the orientation chain, wall-cost number drawn with one renderNumber2 per game-mode arm (MSVC hoists the common pushes), siege status overlays read cursorOverlayAnimationFrame into a local before the unit-type switch, entity loop batches after the switch on a render flag (the late tail merge keeps the batch copy of the latch, which then moves up), LT25 loop as a do/while with a continue, rock lookups as rocks[organism - 2000], compare constants as the original spells them (>= 16/511/127/255/10/80/51, <= 2400/160/0, >= 0), health bar drawn with one renderGM per arm (MSVC merges the calls), rotated linkage value tested >= 256, BuildingRenderSomeTypeArray tested >= 0, tree/rock and gate-height arms and the first magenta test in the original order; remaining: the original keeps mapOrientation in esi across the column body and merges the three rotateByteLeft calls, a zero held in edi for the whole function, the dairy/hunter 1/0 flag; the other three magenta tests and the refreshRelatedOne / local_2c arms stay as they are (flipping them grows delta); the COL_MAGENTA tests keep the (ushort) cast (a magenta with bit 15 set would otherwise never match)
 
 SHC_3BB0A8C1_0x004E9000 | 0.0% | Pending
 
