@@ -16275,7 +16275,7 @@ SHC_3BB0A8C1_0x004476AC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004476AD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004476B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004476B0 | 84.6% | needed gets a higher colouring key than employees (18 vs 16) and takes eax, so employees/needed swap eax/edx; with equal registers in both needed arms the ButtonX/ButtonY loads are head-merged (delta 4)
 
 SHC_3BB0A8C1_0x004479F8 | 0.0% | Pending
 
@@ -32105,9 +32105,9 @@ SHC_3BB0A8C1_0x004BFE12 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BFE13 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BFE20 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BFE20 | 84.0% | we tail-merge the 0x13 arm into the identical 0x25 tail, the original keeps its own call sequence; break/if forms and case order score lower
 
-SHC_3BB0A8C1_0x004BFFA0 | 87.6% | Register allocation differs
+SHC_3BB0A8C1_0x004BFFA0 | 87.6% | the original pushes 0, 0, 0x12 before the branch and the colour as an immediate in each arm; ours keeps the colour in edx. Duplicating the call per arm, a ternary colour or month locals all score lower
 
 SHC_3BB0A8C1_0x004C0040 | 100.0% | Reimplemented, only the atol call target differs
 
@@ -33245,7 +33245,7 @@ SHC_3BB0A8C1_0x004C1760 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1764 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C1770 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C1770 | 95.9% | jmp displacement to the tail-called clearAnyOtherModalDialogs differs; HeightLayer read is symbolised on our side only; loop-top alignment pad
 
 SHC_3BB0A8C1_0x004C1A7B | 0.0% | Pending
 
@@ -38629,7 +38629,7 @@ SHC_3BB0A8C1_0x004F4180 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004F4270 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004F4290 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F4290 | 85.1% | the thumb hit-test calls: MSVC hoists the x/y sums above the slider/scrollbar branch where the original only shares the menuPointer load; register allocation follows (lowest kept in ebx, not spilled)
 
 SHC_3BB0A8C1_0x004F49D0 | 100.0% | Reimplemented
 
