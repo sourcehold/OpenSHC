@@ -3,13 +3,13 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/Location/Point8ShortXY.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_EntityState.hpp"
@@ -25,9 +25,9 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        using OpenSHC::Commands::MappersEnum;
         using OpenSHC::Game::GameMode2;
         using OpenSHC::Game::Resources::RT_GOLD;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
         using OpenSHC::Map::Location::Point8ShortXY;
         using OpenSHC::Map::LogicHelpers::L_BORDER;
@@ -96,8 +96,7 @@ namespace Map {
                                 int stoneCost = 0;
                                 int goldCost = 0;
                                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingCost,
-                                    DAT_BuildingsState::ptr)(
-                                    OpenSHC::Commands::M_MAPPER_BRAZIER, &stoneCost, &goldCost);
+                                    DAT_BuildingsState::ptr)(OpenSHC::Map::M_MAPPER_BRAZIER, &stoneCost, &goldCost);
                                 DAT_GameState::instance
                                     .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                     .startResources[RT_GOLD] += goldCost;

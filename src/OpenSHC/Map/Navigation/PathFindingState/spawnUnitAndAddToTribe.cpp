@@ -16,7 +16,7 @@ namespace Map {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004A67D0
         void PathFindingState::spawnUnitAndAddToTribe(
-            int playerID, int displayColor, int count, UnitType unitType, undefined4 tribeID)
+            int playerID, int displayColor, int count, UnitType unitType, int tribeID)
         {
             this->calculations += 1;
             int lastTile = -1;
