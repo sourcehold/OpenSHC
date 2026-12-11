@@ -1,6 +1,6 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 

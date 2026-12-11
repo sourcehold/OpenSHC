@@ -8,13 +8,13 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 
 namespace OpenSHC {
 namespace AI {
     namespace Siege {
 
-        using OpenSHC::Commands::MappersEnum;
+        using OpenSHC::Map::MappersEnum;
 
 #pragma pack(push, 1)
         // SIZE: 0x00000008

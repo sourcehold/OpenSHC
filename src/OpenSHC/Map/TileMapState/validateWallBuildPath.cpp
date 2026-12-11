@@ -79,7 +79,7 @@ namespace Map {
 
         this->DAT_SomeTile = DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile + x1;
         this->DAT_SomeY = y1;
-        if (command == OpenSHC::Commands::M_MAPPER_STAIR) {
+        if (command == OpenSHC::Map::M_MAPPER_STAIR) {
             if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isTileEnclosedByWallsOrGates, this)(
                     this->DAT_SomeTile, y1)
                 == FALSE) {
@@ -93,7 +93,7 @@ namespace Map {
             }
             budget = height;
             overshoot = 2;
-        } else if (command == OpenSHC::Commands::M_MAPPER_CRENAL
+        } else if (command == OpenSHC::Map::M_MAPPER_CRENAL
             && MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isTileEnclosedByWalls, this)(this->DAT_SomeTile, y1)
                 == FALSE) {
             this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_19;
@@ -204,12 +204,12 @@ namespace Map {
                 this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_21;
                 return;
             }
-            if (command == OpenSHC::Commands::M_MAPPER_CRENAL) {
+            if (command == OpenSHC::Map::M_MAPPER_CRENAL) {
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isTileEnclosedByWalls, this)(tile, y) == FALSE) {
                     this->buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_19;
                     return;
                 }
-            } else if (command == OpenSHC::Commands::M_MAPPER_STAIR
+            } else if (command == OpenSHC::Map::M_MAPPER_STAIR
                 && (budget <= 16 || (this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0)) {
                 break;
             }
@@ -222,7 +222,7 @@ namespace Map {
             if (y < y2) {
                 stepY = downY;
             }
-            if (command == OpenSHC::Commands::M_MAPPER_STAIR) {
+            if (command == OpenSHC::Map::M_MAPPER_STAIR) {
                 if (stepX > stepY) {
                     if (x >= x2) {
                         leftX -= 1;

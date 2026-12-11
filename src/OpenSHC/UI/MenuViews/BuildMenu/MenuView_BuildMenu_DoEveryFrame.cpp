@@ -1,10 +1,10 @@
 #include "../BuildMenu.func.hpp"
 
 #include "OpenSHC/UI/DisplayElements.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuHandlerState.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -42,33 +42,33 @@ namespace UI {
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_640x480) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 2,
                             DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 472);
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                             DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
                             DAT_MenuHandlerState::instance.y + 406, DAT_MenuHandlerState::instance.x + 799,
                             DAT_MenuHandlerState::instance.y + 471, COL_MAGENTA::instance.shortValue);
                         if (DAT_GameCore::instance.activeMenuTab.buildMenuTab == OpenSHC::UI::Enums::BMTT_SOLDIERS) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 5,
                                 DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 445);
                         } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 1,
                                 DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 450);
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setRenderingRect,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRect,
                                 DAT_TextureRenderCoreObject::ptr)(DAT_MenuHandlerState::instance.x + 17,
                                 DAT_MenuHandlerState::instance.y + 473, DAT_MenuHandlerState::instance.x + 513,
                                 DAT_MenuHandlerState::instance.y + 576);
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_BUTTONS, 7,
                                 DAT_MenuHandlerState::instance.x
                                     - DAT_MenuHandlerState::instance.buildMenuBackgroundLeftShift_0x24 + 17,
                                 DAT_MenuHandlerState::instance.y + 473);
                             MACRO_CALL_MEMBER(
-                                OpenSHC::UI::Rendering::TextureRenderCore_Func::setRenderingRectToGameResolution,
+                                OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRectToGameResolution,
                                 DAT_TextureRenderCoreObject::ptr)();
                         }
                     }
