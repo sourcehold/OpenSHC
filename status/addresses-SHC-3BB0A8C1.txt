@@ -61251,7 +61251,7 @@ SHC_3BB0A8C1_0x00545D30 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00545F00 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x005464F0 | 99.1% | 99.1 with or without OPENSHC_FUNCTION_VISIBILITY_UNITS, with its reimplemented callees from main in the build; two register choices differ: the random facing byte (dx against cx) and one frame-table index
+SHC_3BB0A8C1_0x005464F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00546BA0 | 0.0% | Pending
 

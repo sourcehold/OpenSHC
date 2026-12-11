@@ -59,7 +59,7 @@ namespace Map {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber = 1;
                 return;
             }
-            int building;
+            int building = 0;
             switch (SEC_RNG::instance.currentNumber2 & 0xf) {
             case 0:
                 building = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::pickARandomBuildingOfType,
@@ -88,15 +88,13 @@ namespace Map {
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                         = OpenSHC::Map::Units::States::US_UNKNOWN_120;
                 }
-                building = 0;
                 break;
             default:
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                     = OpenSHC::Map::Units::States::US_IDLEUnk;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].facingDirection
                     = (char)((SEC_RNG::instance.currentNumber2 >> 8) & 7);
-                MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-                return;
+                break;
             }
             if (building != 0
                 && MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingIsAccessible,
