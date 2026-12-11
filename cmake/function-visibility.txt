@@ -486,6 +486,10 @@ OpenSHC::Map::Units::TroopValueState::collectArcherUnitsByLocation
     OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
 OpenSHC::Map::Units::TroopValueState::recountTotalTroopValue
     OpenSHC::Map::Units::TroopValueState::getValueOfTroopType
+OpenSHC::Rendering::ProcessCreditsScriptCommands
+    OpenSHC::UI::Credits::InsertElementIntoAnArrayAt_ec0348
+    OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_3
+    OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_2
 OpenSHC::Map::Units::UpdateMonk
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateChicken
