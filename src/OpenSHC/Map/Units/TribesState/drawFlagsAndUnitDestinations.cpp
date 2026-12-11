@@ -37,6 +37,10 @@ namespace Map {
             short (*rallyPoint)[2];
             int tile;
             short isRallying;
+            // The original keeps `this` in a stack slot and reloads it for the getSpecificUnitFromTribe call. A plain
+            // `this` there takes a register from the unit index, so the pointer lives in a local that is read back
+            // through a volatile cast.
+            TribesState* self = this;
             isRallying = this->tribes[tribeID].isRallyingUnk;
             /*
               Three nested tests, not one chain: the original has three separate forward
@@ -68,8 +72,8 @@ namespace Map {
             int index = 0;
             if (0 < this->tribes[tribeID].size) {
                 do {
-                    unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe, this)(
-                        tribeID, index);
+                    unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe,
+                        *(TribesState* volatile*)&self)(tribeID, index);
                     index++;
                     if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
                         && DAT_UnitsState::instance.units[unitID].dying == 0
@@ -174,23 +178,25 @@ namespace Map {
                         } else if (targetingType == Map::Units::UIT_ATTACK_BUILDING) {
                             short const buildingID
                                 = DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID;
+                            int const buildingIndex = buildingID;
                             if ((buildingID)
-                                && (DAT_BuildingsState::instance.buildings[buildingID].uid
+                                && (DAT_BuildingsState::instance.buildings[buildingIndex].uid
                                     == DAT_UnitsState::instance.units[unitID]
                                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
-                                DAT_BuildingsState::instance.buildings[buildingID].targetMarker = 1;
+                                DAT_BuildingsState::instance.buildings[buildingIndex].targetMarker = 1;
                             }
                         } else if (targetingType == Map::Units::UIT_LIGHT_PITCH) {
                             short const pitchDitchID
                                 = DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID;
+                            int const pitchDitchIndex = pitchDitchID;
                             if ((pitchDitchID)
-                                && (DAT_TileMapState::instance.pitchDitches[pitchDitchID].uid
+                                && (DAT_TileMapState::instance.pitchDitches[pitchDitchIndex].uid
                                     == DAT_UnitsState::instance.units[unitID]
                                         .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
                                 DAT_TileMapState::instance
-                                    .MiscDisplayLayer[DAT_TileMapState::instance.pitchDitches[pitchDitchID].tile]
-                                    = DAT_TileMapState::instance
-                                          .MiscDisplayLayer[DAT_TileMapState::instance.pitchDitches[pitchDitchID].tile]
+                                    .MiscDisplayLayer[DAT_TileMapState::instance.pitchDitches[pitchDitchIndex].tile]
+                                    = DAT_TileMapState::instance.MiscDisplayLayer
+                                          [DAT_TileMapState::instance.pitchDitches[pitchDitchIndex].tile]
                                     | 0x4000;
                             }
                         } else {
