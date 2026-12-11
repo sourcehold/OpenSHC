@@ -24695,7 +24695,7 @@ SHC_3BB0A8C1_0x0049D970 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049DB30 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049DDC0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049DDC0 | 94.0% | Two stack slots exchanged: the original has the current tile at esp+0x14 and the this spill at esp+0x18, ours the reverse; both elements have weight 5 (slot_probe.py), so the order is the QSortColors tie between them; declaration order, queue position, tile scope and the exit-check forms measured without moving it. Everything else is identical
 
 SHC_3BB0A8C1_0x0049E0D0 | 0.0% | Pending
 
