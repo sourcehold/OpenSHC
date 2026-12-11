@@ -1,16 +1,16 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
-#include "OpenSHC/Map/Enums/TribeState.hpp"
-#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -24,7 +24,13 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        using AI::Tribes::AITribeType;
+        using Map::Buildings::BuildingType;
         using Map::Buildings::BuildingTypeShort;
+        using Map::Units::UnitLogicState;
+        using Map::Units::UnitType;
+        using Map::Units::Instructions::UnitMatchSpeedEnum;
+        using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C800
         void TroopValueState::commandUnitsToMoveToKeep()
@@ -32,33 +38,33 @@ namespace Map {
             uint y1;
             uint x1;
             int _playerID = DAT_TroopValueState::instance.attackInfo.pitchRelatedPlayerID;
-            int const _keep = DAT_GameState::instance.playerDataArray[_playerID]
-                                  .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
-                                  .id;
-            if (_keep > 0) {
+            uint _keep = DAT_GameState::instance.playerDataArray[_playerID]
+                             .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                             .id;
+            if (0 < (int)_keep) {
                 BuildingTypeShort _buildingType = DAT_BuildingsState::instance.buildings[_keep].buildingType;
                 if (_buildingType == Map::Buildings::BT_MANORHOUSE) {
-                    x1 = DAT_BuildingsState::instance.buildings[_keep].x + 3;
-                    y1 = DAT_BuildingsState::instance.buildings[_keep].y + 8;
+                    x1 = (int)(short)DAT_BuildingsState::instance.buildings[_keep].x + 3;
+                    y1 = (int)(short)DAT_BuildingsState::instance.buildings[_keep].y + 8;
                 } else if (_buildingType == Map::Buildings::BT_STONEKEEP) {
-                    x1 = DAT_BuildingsState::instance.buildings[_keep].x + 3;
-                    y1 = DAT_BuildingsState::instance.buildings[_keep].y + 3;
+                    x1 = (int)(short)DAT_BuildingsState::instance.buildings[_keep].x + 3;
+                    y1 = (int)(short)DAT_BuildingsState::instance.buildings[_keep].y + 3;
                 } else if (_buildingType == Map::Buildings::BT_STRONGHOLD) {
-                    x1 = DAT_BuildingsState::instance.buildings[_keep].x + 3;
-                    y1 = DAT_BuildingsState::instance.buildings[_keep].y + 3;
+                    x1 = (int)(short)DAT_BuildingsState::instance.buildings[_keep].x + 3;
+                    y1 = (int)(short)DAT_BuildingsState::instance.buildings[_keep].y + 3;
                 } else if (_buildingType == Map::Buildings::BT_KEEPFOUR) {
-                    x1 = DAT_BuildingsState::instance.buildings[_keep].x + 4;
-                    y1 = DAT_BuildingsState::instance.buildings[_keep].y + 4;
+                    x1 = (int)(short)DAT_BuildingsState::instance.buildings[_keep].x + 4;
+                    y1 = (int)(short)DAT_BuildingsState::instance.buildings[_keep].y + 4;
                 } else if (_buildingType == Map::Buildings::BT_KEEPFIVE) {
-                    x1 = DAT_BuildingsState::instance.buildings[_keep].x + 5;
-                    y1 = DAT_BuildingsState::instance.buildings[_keep].y + 5;
+                    x1 = (int)(short)DAT_BuildingsState::instance.buildings[_keep].x + 5;
+                    y1 = (int)(short)DAT_BuildingsState::instance.buildings[_keep].y + 5;
                 } else {
                     return;
                 }
-                int const _swordsTribe = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe,
-                    DAT_TribesState::ptr)(DAT_TroopValueState::instance.attackInfo.pitchRelatedPlayerID, 0);
+                int _swordsTribe = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(
+                    DAT_TroopValueState::instance.attackInfo.pitchRelatedPlayerID, 0);
                 DAT_TribesState::instance.tribes[_swordsTribe].tribeType = AI::Tribes::AITT_SWORDSMEN;
-                int const _archersTribe
+                int _archersTribe
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(_playerID, 0);
                 DAT_TribesState::instance.tribes[_archersTribe].tribeType = AI::Tribes::AITT_ARCHERS;
                 for (int unitID = 1; unitID < DAT_UnitsState::instance.maxUnitCount; ++unitID) {
@@ -77,7 +83,7 @@ namespace Map {
                             continue;
                         }
                         if (DAT_TileMapState::instance.LogicLayer[DAT_UnitsState::instance.units[unitID].tile]
-                            & (Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE | Map::LogicHelpers::L_WALL_OR_GATEHOUSE)) {
+                            & 0x10000100U) {
                             continue;
                         }
                     }
@@ -98,13 +104,13 @@ namespace Map {
                     }
                 }
                 if (DAT_TribesState::instance.tribes[_swordsTribe].size <= 0) {
-                    DAT_TribesState::instance.tribes[_swordsTribe].tribeState = Map::Enums::TS_DISBANDED;
+                    DAT_TribesState::instance.tribes[_swordsTribe].tribeState = 3;
                 } else {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
                         _swordsTribe, x1, y1 + 1, 0, 0, Map::Units::Instructions::UMSE_0);
                 }
                 if (DAT_TribesState::instance.tribes[_archersTribe].size <= 0) {
-                    DAT_TribesState::instance.tribes[_archersTribe].tribeState = Map::Enums::TS_DISBANDED;
+                    DAT_TribesState::instance.tribes[_archersTribe].tribeState = 3;
                 } else {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
                         _archersTribe, x1, y1, 0, 0, Map::Units::Instructions::UMSE_0);

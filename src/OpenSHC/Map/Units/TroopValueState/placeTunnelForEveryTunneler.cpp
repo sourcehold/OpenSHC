@@ -1,5 +1,6 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -18,10 +19,17 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        using AI::Tribes::AITribeType;
+        using Game::GameMode2;
+        using Map::MapType2;
+        using Map::Units::SomeTribeBehaviorType;
+        using Map::Units::UnitLogicState;
+        using Map::Units::UnitType;
+
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BA30
         void TroopValueState::placeTunnelForEveryTunneler(int attackWave)
         {
-            int _playerID = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackWave];
+            int _playerID = (char)DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackWave];
             int _nTunnelers = 0;
             if (!_playerID) {
                 _playerID = 2;
@@ -40,14 +48,15 @@ namespace Map {
             }
             int _tribeID = 1;
             DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = 0;
-            for (; _tribeID < countof(DAT_TribesState::instance.tribes); ++_tribeID) {
+            for (; _tribeID < 1250; ++_tribeID) {
                 if (DAT_TribesState::instance.tribes[_tribeID].tribeState
                     && DAT_TribesState::instance.tribes[_tribeID].owner == _playerID
                     && DAT_TribesState::instance.tribes[_tribeID].attackWave == attackWave
                     && DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_TUNNELERS) {
                     DAT_TroopValueState::instance.attackInfo
                         .tribeIDArray[DAT_TroopValueState::instance.attackInfo.tribeIDArraySize] = _tribeID;
-                    DAT_TroopValueState::instance.attackInfo.tribeIDArraySize++;
+                    DAT_TroopValueState::instance.attackInfo.tribeIDArraySize
+                        = DAT_TroopValueState::instance.attackInfo.tribeIDArraySize + 1;
                 }
             }
             if (!DAT_TroopValueState::instance.attackInfo.tribeIDArraySize) {
@@ -55,7 +64,7 @@ namespace Map {
             }
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize; ++i) {
                 _tribeID = DAT_TroopValueState::instance.attackInfo.tribeIDArray[i];
-                for (; DAT_TribesState::instance.tribes[_tribeID].size;) {
+                while (DAT_TribesState::instance.tribes[_tribeID].size) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::popUnitFromTribe, DAT_TribesState::ptr)(_tribeID);
                 }
             }
@@ -73,11 +82,11 @@ namespace Map {
                 if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                     return;
                 }
-                for (; !(DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                         && DAT_UnitsState::instance.units[unitID].owner == _playerID
-                         && !DAT_UnitsState::instance.units[unitID].dying
-                         && DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_TUNNELER
-                         && !DAT_UnitsState::instance.units[unitID].tribeID);) {
+                while (!(DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
+                    && DAT_UnitsState::instance.units[unitID].owner == _playerID
+                    && !DAT_UnitsState::instance.units[unitID].dying
+                    && DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_TUNNELER
+                    && !DAT_UnitsState::instance.units[unitID].tribeID)) {
                     ++unitID;
                     if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                         return;
