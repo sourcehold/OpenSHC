@@ -46961,7 +46961,7 @@ SHC_3BB0A8C1_0x005262A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00526370 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005263A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005263A0 | 53.8% | Asm differs: the original stores this to a stack slot at entry and reloads it, ours keeps it in edi, and the slots and registers of the locals follow from that; reading this back from a local through a volatile cast (the form that works in computeTribePercentages) does not change the picture here (quick_diff 0.50-0.55)
 
 SHC_3BB0A8C1_0x005266F0 | 0.0% | Pending
 
