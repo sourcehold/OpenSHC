@@ -4,8 +4,8 @@
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuHandlerState.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/DAT_BottomLeftTextDisplayState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -72,7 +72,7 @@ namespace Game {
             MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
                 DAT_BottomLeftTextDisplayState::ptr)(0, 0, 0, 0, 50, 0);
             MACRO_CALL_MEMBER(
-                UI::Rendering::TextureRenderCore_Func::setActiveMenuTabIndexToZero, DAT_TextureRenderCoreObject::ptr)();
+                UI::Drawing::TextureRenderCore_Func::setActiveMenuTabIndexToZero, DAT_TextureRenderCoreObject::ptr)();
             this->menuSwitchDelay = -1;
             if (this->currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
                 DAT_GameCore::instance.currentlyInGameUnk_0xa4 = TRUE;

@@ -38,7 +38,7 @@ namespace Map {
                 int const tentPointX = DAT_TroopValueState::instance.attackInfo.tentPointsValues[tentPointIndex].x;
                 DAT_TribesState::instance.tribes[tribeID].siegeIndexValue1 = tentPointIndex;
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(
-                    playerID, tentPointX - 1, tentPointY - 1, Commands::M_MAPPER_TUNNEL_CONSTRUCTION, 3, 15);
+                    playerID, tentPointX - 1, tentPointY - 1, Map::M_MAPPER_TUNNEL_CONSTRUCTION, 3, 15);
                 int const buildingID = DAT_TileMapState::instance.placedBuildingID;
                 if (buildingID <= 0) {
                     return 0;

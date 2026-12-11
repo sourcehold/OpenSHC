@@ -1,8 +1,8 @@
 #include "../RankingGames.func.hpp"
 
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 
@@ -37,10 +37,10 @@ namespace UI {
                 }
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, picture, DAT_ButtonX::instance, DAT_ButtonY::instance);
                 // a frame from one pixel above and left of the arrow to 20 pixels below and right of it
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox,
                     DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance - 1, DAT_ButtonY::instance - 1,
                     DAT_ButtonX::instance + 20, DAT_ButtonY::instance + 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
                 return;
@@ -68,7 +68,7 @@ namespace UI {
                         = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                               .pictureInGm_0x4
                         + 2;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
                                                               .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                                                               .gmId_0x0,

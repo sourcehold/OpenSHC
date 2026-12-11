@@ -4,7 +4,7 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -73,7 +73,7 @@ namespace UI {
                                 // 0: the typed text (the taunt buttons store the taunt's number, 1 to 20)
                                 DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 0;
                                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_TAUNT_OR_CHAT);
+                                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_TAUNT_OR_CHAT);
                                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                                     DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                                 break;

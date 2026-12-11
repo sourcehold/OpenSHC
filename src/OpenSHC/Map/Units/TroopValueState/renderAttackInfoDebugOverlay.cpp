@@ -3,6 +3,7 @@
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -169,16 +170,16 @@ namespace Map {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 textBuffer, column1X, y + 160, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             MACRO_CALL(OS_Func::_sprintf)(textBuffer, s_ai_troops__A_d_X_d_S_d_P_d_M_005ab988,
-                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_A,
-                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_X,
-                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_S,
-                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_P,
-                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_M,
-                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_S2,
-                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_K,
-                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_L,
-                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_E,
-                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType.aiTroops_T);
+                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_ARCHERS],
+                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_CROSSBOWMEN],
+                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_SPEARMEN],
+                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_PIKEMEN],
+                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_MACEMEN],
+                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_SWORDSMEN],
+                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_KNIGHTS],
+                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_LADDERMEN],
+                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_ENGINEERS],
+                DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_TUNNELERS]);
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 textBuffer, column1X, y + 176, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 18, FALSE, 0);
             MACRO_CALL(OS_Func::_sprintf)(textBuffer, s_killed_d_lost_d_AI_troops_d_005ab968,

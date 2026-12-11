@@ -1,6 +1,6 @@
 #include "../VideoOptions.func.hpp"
 
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
@@ -13,9 +13,9 @@ namespace UI {
         void VideoOptions::MenuModalRenderFunction_VideoOptions(int x, int y, int width, int height)
         {
             // "Video Options"
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
                 OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 4, x, y, width, height);
-            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
                 x + 102, y + 213, x + 178, y + 252, 16);
         }
 
