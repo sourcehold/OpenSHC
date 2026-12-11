@@ -25865,7 +25865,7 @@ SHC_3BB0A8C1_0x004AE010 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AE070 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004AE0F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004AE0F0 | 44.1% | Not register allocation only: 23 instructions short (425 against 448). The original keeps the entry count in ebx and one stepped pointer per entry field in the three collection loops (player pointer in memory, value and tie breaker in esi/edi), and 0 in ebp only around the selection loop (xor ebp, ebp after each collection loop); ours keeps 0 in ebx for the whole function (cmp reg, ebx where the original tests or uses an immediate) and the count in memory. Three stepped field pointers, a reference and a pointer to the entry compile to the same single pointer
 
 SHC_3BB0A8C1_0x004AE4F0 | 0.0% | Pending
 
