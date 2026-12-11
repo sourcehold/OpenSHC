@@ -4,7 +4,7 @@
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -47,7 +47,7 @@ namespace UI {
             DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[slot] = 1;
             DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = slot;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Commands::GCT_UNKNOWN_112);
+                OpenSHC::Synchrony::GCT_UNKNOWN_112);
             DAT_GameSynchronyState::instance.reparseMaps = TRUE;
             // message 22: the lord's line when he is added to the lobby
             MACRO_CALL(OpenSHC::UI::Helpers_Func::PlayAMessageFromAI)(

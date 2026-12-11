@@ -8,15 +8,15 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeInt.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitTypeInt.hpp"
 
 namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using OpenSHC::Commands::MappersEnum;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::Map::Buildings::BuildingTypeInt;
         using OpenSHC::Map::Units::UnitTypeInt;
 

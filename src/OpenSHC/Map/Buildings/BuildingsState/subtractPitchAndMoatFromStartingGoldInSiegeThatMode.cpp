@@ -1,6 +1,6 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -11,8 +11,8 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
-        using OpenSHC::Commands::MappersEnum;
         using OpenSHC::Game::GameMode2;
+        using OpenSHC::Map::MappersEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C9F0
         void BuildingsState::subtractPitchAndMoatFromStartingGoldInSiegeThatMode()
@@ -32,13 +32,13 @@ namespace Map {
             int stone;
             int gold;
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingCost, this)(
-                OpenSHC::Commands::M_MAPPER_MOAT, &stone, &gold);
+                OpenSHC::Map::M_MAPPER_MOAT, &stone, &gold);
             int moatTileCount = DAT_TileMapState::instance.moatTileCount;
             int playerID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
             DAT_GameState::instance.playerDataArray[playerID].startResources[OpenSHC::Game::Resources::RT_GOLD]
                 -= (moatTileCount - DAT_GameState::instance.playerDataArray[playerID].moatTileCount) * gold;
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingCost, this)(
-                OpenSHC::Commands::M_MAPPER_PITCH_DITCH, &stone, &gold);
+                OpenSHC::Map::M_MAPPER_PITCH_DITCH, &stone, &gold);
             DAT_GameState::instance.playerDataArray[playerID].startResources[OpenSHC::Game::Resources::RT_GOLD]
                 -= (pitchDitchCount - DAT_GameState::instance.playerDataArray[playerID].pitchDitchTileCount) * gold;
             DAT_GameState::instance.playerDataArray[playerID].pitchDitchTileCount = pitchDitchCount;

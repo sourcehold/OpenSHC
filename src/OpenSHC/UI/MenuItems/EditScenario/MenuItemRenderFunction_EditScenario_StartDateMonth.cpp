@@ -1,7 +1,7 @@
 #include "../EditScenario.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -23,7 +23,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004BAC20
             void MenuItemRenderFunction_EditScenario_StartDateMonth(int param_1, ...)
             {
-                MACRO_CALL_MEMBER(Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                MACRO_CALL_MEMBER(Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                     AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // One call per colour (one call with a colour local: quick_diff 0.9062 -> 0.5373)
                 // y, x, then the month, in each branch (once, before the test: quick_diff 0.9062 -> 0.8438)
