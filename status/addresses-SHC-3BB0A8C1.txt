@@ -25271,7 +25271,7 @@ SHC_3BB0A8C1_0x004A5F60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A5F90 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A6010 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A6010 | 98.6% | The arc count loads the low byte of currentDistance with movsx in the original, movzx in ours (a late peephole turns our mov al + and into movzx), which also moves its store behind the arc row lea; two dozen spellings of the count measured (casts, char lvalue, ternary, if, modulo, locals)
 
 SHC_3BB0A8C1_0x004A6120 | 0.0% | Pending
 
