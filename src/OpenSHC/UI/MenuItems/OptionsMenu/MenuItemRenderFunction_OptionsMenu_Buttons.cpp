@@ -1,7 +1,7 @@
 #include "../OptionsMenu.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -54,7 +54,7 @@ namespace UI {
                             || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL)
                         && (button == 2 || button == 39 || button == 3))) {
                     DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                         AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     // in locals as below (inlined, two pushes move ahead of this arithmetic and it loses the match)
                     int const textY = DAT_ButtonY::instance + 7;
@@ -74,7 +74,7 @@ namespace UI {
                         || DAT_GameSynchronyState::instance.currentGameMode
                             == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER)) {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderNonInteractingButtonBackground,
+                        OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderNonInteractingButtonBackground,
                         AlphaAndButtonSurfaceObj::ptr)(0);
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
                         OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 44, DAT_ButtonW::instance / 2 + DAT_ButtonX::instance,
@@ -84,7 +84,7 @@ namespace UI {
                 }
             }
             // enabled
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                 AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             int const textY = DAT_ButtonY::instance + 7;
             int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
