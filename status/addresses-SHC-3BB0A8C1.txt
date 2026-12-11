@@ -26891,7 +26891,7 @@ SHC_3BB0A8C1_0x004B58D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B5A20 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004B5F70 | 0.0% | Pending
+SHC_3BB0A8C1_0x004B5F70 | 96.7% | The column start's register: the original subtracts ebx from a copy of itself and takes the third use from the stack, ours reloads the value into edx for all three; and the order of two spills at the row loop's end
 
 SHC_3BB0A8C1_0x004B61F0 | 100.0% | Reimplemented
 
