@@ -16971,7 +16971,7 @@ SHC_3BB0A8C1_0x00453600 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00453B00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00454080 | 0.0% | Pending
+SHC_3BB0A8C1_0x00454080 | 93.0% | C++ head before the handwritten asm: the top clip takes the row count into a local (stored back to the global once) and a separate clippedRows value assigned to skip last, which gives the original's esi/ecx/edx for skip/nextSkip/rows; remaining: the bottom clip, where the original loads the surface end into edi before the compare and reloads drawY from its stack home (379 instructions against 380); an end local, a volatile drawY read and both together measure lower; the asm block matches
 
 SHC_3BB0A8C1_0x00454620 | 100.0% | Reimplemented
 
