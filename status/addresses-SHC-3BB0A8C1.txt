@@ -61229,7 +61229,7 @@ SHC_3BB0A8C1_0x00542D04 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00542D05 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00542D10 | 0.0% | Pending
+SHC_3BB0A8C1_0x00542D10 | 58.4% | 58.4 with or without OPENSHC_FUNCTION_VISIBILITY_UNITS; 0 and -1 both need ebx (byte uses, live across calls): ours colours 0 first (key -9 against -31), so -1 takes ebp and the slot ID gets no register; the original colours -1 (ebx) and the slot ID (ebp) first, writes the byte zeros as immediates and splits 0 into ebx/edx/eax pieces (Color: HandleCurrUncolorable, CmdSpillImmedBytes)
 
 SHC_3BB0A8C1_0x00543340 | 100.0% | Reimplemented
 
