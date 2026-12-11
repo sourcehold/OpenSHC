@@ -18037,7 +18037,7 @@ SHC_3BB0A8C1_0x0045B3E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045B460 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045B4A0 | 68.7% | increment kept in a local as the original does, but the loop pointer is based at popularity instead of vclockIncrement (every displacement off by 0x10); y/x campground entry loads ordered differently
+SHC_3BB0A8C1_0x0045B4A0 | 91.0% | The campground x is loaded into ecx before the vclock store where the original loads it into eax after pushing the terrain height; seven orders and spellings of the x/y reads are no better
 
 SHC_3BB0A8C1_0x0045B6B0 | 100.0% | Reimplemented
 

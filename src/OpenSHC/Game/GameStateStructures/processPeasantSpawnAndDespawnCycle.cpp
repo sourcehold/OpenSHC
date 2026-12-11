@@ -48,23 +48,23 @@ namespace Game {
                 && DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY) {
                 continue;
             }
-            int clockIncrement;
             if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY) {
-                clockIncrement
+                this->playerDataArray[playerID].vclockIncrement
                     = DAT_TroopDefinedData::instance
                           .PeasantSpawnClockIncrementSkirmish[this->playerDataArray[playerID].popularity / 500];
             } else {
-                int popularityIndex = this->playerDataArray[playerID].popularity / 500;
                 if (this->playerDataArray[playerID].currentPopulation > 100) {
-                    clockIncrement = DAT_TroopDefinedData::instance
-                                         .PeasantSpawnClockIncrementSolitaryPopMoreThan100[popularityIndex];
+                    this->playerDataArray[playerID].vclockIncrement
+                        = DAT_TroopDefinedData::instance.PeasantSpawnClockIncrementSolitaryPopMoreThan100
+                              [this->playerDataArray[playerID].popularity / 500];
                 } else {
-                    clockIncrement = DAT_TroopDefinedData::instance
-                                         .PeasantSpawnClockIncrementSolitaryPopLessThan101[popularityIndex];
+                    this->playerDataArray[playerID].vclockIncrement
+                        = DAT_TroopDefinedData::instance.PeasantSpawnClockIncrementSolitaryPopLessThan101
+                              [this->playerDataArray[playerID].popularity / 500];
                 }
             }
-            this->playerDataArray[playerID].vclockIncrement = clockIncrement;
-            this->playerDataArray[playerID].vclock = clockIncrement + this->playerDataArray[playerID].vclock;
+            this->playerDataArray[playerID].vclock
+                = this->playerDataArray[playerID].vclockIncrement + this->playerDataArray[playerID].vclock;
             if (this->playerDataArray[playerID].vclock >= 4000) {
                 this->playerDataArray[playerID].vclock = 4000;
             } else if (this->playerDataArray[playerID].vclock < 0) {
@@ -84,8 +84,8 @@ namespace Game {
                 if (this->playerDataArray[playerID].currentPopulation < this->playerDataArray[playerID].populationCap
                     && this->playerDataArray[playerID].availablePeasantsOrHousedPeasants < 24) {
                     // Havent reached peasant limit.
-                    int y = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].yEntry;
                     int x = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].xEntry;
+                    int y = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].yEntry;
                     this->playerDataArray[playerID].vclock = 2000;
                     int peasantUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
                         playerID, playerID, x * 8, y * 8,
