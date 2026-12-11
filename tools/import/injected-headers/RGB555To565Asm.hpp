@@ -1,7 +1,7 @@
 /**
   HAND WRITTEN - not generated.
 
-  path: 'OpenSHC/UI/Rendering/TextureRenderCore/RGB555To565Asm.hpp'
+  path: 'OpenSHC/UI/Drawing/TextureRenderCore/RGB555To565Asm.hpp'
 
   Converting RGB555 pixels to RGB565 in place is handwritten assembly in the original, and it is a
   MACRO: the identical instruction stream appears, never as a call, as the whole loop in

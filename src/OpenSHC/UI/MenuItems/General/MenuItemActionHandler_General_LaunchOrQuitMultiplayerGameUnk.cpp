@@ -15,15 +15,14 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/UI/MenuItems/CustomScenarios.func.hpp"
 #include "OpenSHC/UI/MenuItems/HistoricCampaignSelect.func.hpp"
 #include "OpenSHC/UI/MenuItems/MainMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/WindowAndDirectDraw.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/DE/SHCDE/eMusicIDs.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -31,6 +30,7 @@
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/string-macros.hpp"
@@ -106,12 +106,12 @@ namespace UI {
                             UI::MenuModalComposition_Func::renderMenuModal, DAT_MenuModalComposition1::ptr)();
                         DAT_WindowAndDirectDraw::instance.pendingBltMode = 1;
                         MACRO_CALL_MEMBER(
-                            UI::Rendering::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(0);
+                            UI::Drawing::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(0);
                         // "auto_backup_map.map"
                         MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
                             IO::FRT_MAPS, STR_AUTOBACKUPMAP);
                         FilePackagerObj::instance.loadAndSaveBarFunc
-                            = MACRO_CALL(UI::Rendering_Func::RenderLoadAndSaveBar);
+                            = MACRO_CALL(UI::Drawing_Func::RenderLoadAndSaveBar);
                         MACRO_CALL_MEMBER(IO::FilePackager_Func::readMapOrSavFile, FilePackagerObj::ptr)(
                             DAT_MapDefinedData::instance.MapSectionAddressArray);
                         MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareMap, DAT_TileMapState::ptr)();
@@ -199,7 +199,7 @@ namespace UI {
                                 DAT_GameSynchronyState::ptr)();
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = 0;
                         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(Commands::GCT_SAVE);
+                            DAT_GameSynchronyState::ptr)(Synchrony::GCT_SAVE);
                         MACRO_CALL_MEMBER(
                             UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, DAT_MenuTextInputState::ptr)();
                     } else {
@@ -264,7 +264,7 @@ namespace UI {
                         if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk) {
                             DAT_GameCore::instance.currentMenuViewType = UI::Enums::MVT_UNKNOWN_49_DOES_NOTHINGUnk;
                             MACRO_CALL(Map_Func::ResetSomeValuesFunctionUnk)();
-                            MACRO_CALL_MEMBER(UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox,
                                 DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX,
                                 DAT_WindowAndDirectDraw::instance.resolutionY, COL_BLACK::instance.shortValue);
                             MACRO_CALL(UI::Actions_Func::LaunchSinglePlayerGameUnk)(1);
@@ -301,7 +301,7 @@ namespace UI {
                         IO::FRT_MAPS, DAT_GameSynchronyState::instance.unknownMapName_01);
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Commands::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
+                        Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
                     MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::popModalDialog, DAT_MenuTextInputState::ptr)();
                     break;
                 default:
@@ -313,7 +313,7 @@ namespace UI {
                 if (DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter == 2000) {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 1;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Commands::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
+                        Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
                 }
                 if (DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter == 47) {
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]

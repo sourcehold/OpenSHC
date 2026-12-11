@@ -2,9 +2,9 @@
   path: 'OpenSHC/Map/LandscapeState.func.hpp'
 */
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 #include "OpenSHC/Map/LandscapeState.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Rocks/Enums/RockType.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -12,8 +12,8 @@ namespace OpenSHC {
 namespace Map {
     namespace LandscapeState_Func {
 
-        using OpenSHC::Commands::MappersEnum;
         using OpenSHC::IO::PackagedFileMagicNum;
+        using OpenSHC::Map::MappersEnum;
         using OpenSHC::Map::Rocks::Enums::RockType;
         using OpenSHC::Map::Trees::TreeType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
@@ -21,8 +21,8 @@ namespace Map {
         // Constructor
 
         MACRO_FUNCTION_RESOLVER(LandscapeState* (LandscapeState::*)(), false, Address::SHC_3BB0A8C1_0x004F3930,
-            &LandscapeState::Construct_LandscapeState)
-        Construct_LandscapeState;
+            &LandscapeState::Constructor_LandscapeState)
+        Constructor_LandscapeState;
 
         MACRO_FUNCTION_RESOLVER(TreeType (LandscapeState::*)(MappersEnum), false, Address::SHC_3BB0A8C1_0x004F1A60,
             &LandscapeState::mapUITreeTypeToLogicalTreeType)
@@ -36,8 +36,7 @@ namespace Map {
             void (LandscapeState::*)(), false, Address::SHC_3BB0A8C1_0x004F1C60, &LandscapeState::clearRocksAndTrees)
         clearRocksAndTrees;
 
-        MACRO_FUNCTION_RESOLVER(
-            int (LandscapeState::*)(undefined4, undefined4, TreeType, undefined4, int, undefined4, int), false,
+        MACRO_FUNCTION_RESOLVER(int (LandscapeState::*)(int, int, TreeType, short, int, short, int), false,
             Address::SHC_3BB0A8C1_0x004F1CE0, &LandscapeState::createTree)
         createTree;
 

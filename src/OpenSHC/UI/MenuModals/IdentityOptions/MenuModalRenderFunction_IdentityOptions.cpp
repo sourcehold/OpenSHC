@@ -1,8 +1,8 @@
 #include "../IdentityOptions.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -28,7 +28,7 @@ namespace UI {
                 TIME_IdentityOptions::instance = timeGetTime();
             }
             // "Set-up Identity"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
                 DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 45, x, y, width, height);
             int const xPos = x + 310;
             // "Crusader or Arabic Lord"
@@ -48,12 +48,12 @@ namespace UI {
             DAT_RenderedUnitOwner::instance = 1;
             if (DAT_CurrentlyRenderedSpriteID::instance == OpenSHC::DE::SHCDE::GM_BODY_LORD) {
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     OpenSHC::DE::SHCDE::GM_BODY_LORD, animFrame * 8 + 131, x + 115, y + 75);
             }
             if (DAT_CurrentlyRenderedSpriteID::instance == OpenSHC::DE::SHCDE::GM_BODY_ARABIC_LORD) {
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                     OpenSHC::DE::SHCDE::GM_BODY_ARABIC_LORD, animFrame * 8 + 5, x + 120, y + 75);
             }
         }

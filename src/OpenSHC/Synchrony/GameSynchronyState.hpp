@@ -8,13 +8,13 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/GameCommand.hpp"
-#include "OpenSHC/Commands/GameCommandParameterLocation.hpp"
-#include "OpenSHC/Commands/GameCommandParameterReadWrite.hpp"
-#include "OpenSHC/Commands/GameCommandSchedulingInt.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameModeInt.hpp"
 #include "OpenSHC/Game/Skirmish/SkirmishStatistics.hpp"
+#include "OpenSHC/Synchrony/GameCommand.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
+#include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
+#include "OpenSHC/Synchrony/GameCommandSchedulingInt.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/Synchrony/HashContainer.hpp"
 #include "OpenSHC/Synchrony/HashDataContainer.hpp"
 #include "OpenSHC/Synchrony/Networking/ChatEvent.hpp"
@@ -37,13 +37,13 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    using OpenSHC::Commands::GameCommand;
-    using OpenSHC::Commands::GameCommandParameterLocation;
-    using OpenSHC::Commands::GameCommandParameterReadWrite;
-    using OpenSHC::Commands::GameCommandSchedulingInt;
-    using OpenSHC::Commands::GameCommandType;
     using OpenSHC::Game::GameModeInt;
     using OpenSHC::Game::Skirmish::SkirmishStatistics;
+    using OpenSHC::Synchrony::GameCommand;
+    using OpenSHC::Synchrony::GameCommandParameterLocation;
+    using OpenSHC::Synchrony::GameCommandParameterReadWrite;
+    using OpenSHC::Synchrony::GameCommandSchedulingInt;
+    using OpenSHC::Synchrony::GameCommandType;
     using OpenSHC::Synchrony::HashContainer;
     using OpenSHC::Synchrony::HashDataContainer;
     using OpenSHC::Synchrony::Networking::ChatEvent;

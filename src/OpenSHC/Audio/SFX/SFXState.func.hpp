@@ -26,8 +26,8 @@ namespace Audio {
             Constructor_SFXState;
 
             MACRO_FUNCTION_RESOLVER(
-                void (SFXState::*)(), false, Address::SHC_3BB0A8C1_0x00449B20, &SFXState::freeMemoryAt)
-            freeMemoryAt;
+                void (SFXState::*)(), false, Address::SHC_3BB0A8C1_0x00449B20, &SFXState::Destructor_SFXState)
+            Destructor_SFXState;
 
             MACRO_FUNCTION_RESOLVER(
                 void (SFXState::*)(char*), false, Address::SHC_3BB0A8C1_0x00449B30, &SFXState::loadWavSounds)

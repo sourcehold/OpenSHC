@@ -1,8 +1,8 @@
 #include "../GreatestLord.func.hpp"
 
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/ButtonGmData.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"
@@ -30,18 +30,18 @@ namespace UI {
                     pictureOffset = 1;
                 }
                 DAT_ButtonCurrentlyInteracting::instance = TRUE;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
                                                           .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                                                           .gmId_0x0,
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
                         &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(
                         TRUE)
                         + pictureOffset,
                     DAT_ButtonX::instance, DAT_ButtonY::instance);
                 return;
             }
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderButtonImageWithBlending)();
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderButtonImageWithBlending)();
         }
 
     }
