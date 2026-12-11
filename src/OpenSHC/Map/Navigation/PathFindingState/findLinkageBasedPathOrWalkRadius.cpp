@@ -30,62 +30,66 @@ namespace Map {
         BOOLEnum PathFindingState::findLinkageBasedPathOrWalkRadius(
             uint x, uint y, uint x2, uint y2, int maxIterations, BOOLEnum continuePreviousSearch)
         {
-            if (x > 399 || y > 399 || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
-                return FALSE;
-            }
-            // an unreachable target caps the search at 500 steps
-            if (x2 != -1
-                && ((uint)x2 > 399 || (uint)y2 > 399
-                    || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * 400 + x2] == 0)
-                && maxIterations > 500) {
-                maxIterations = 500;
-            }
-            if (continuePreviousSearch == FALSE) {
-                this->searchGeneration++;
-                if (this->searchGeneration > 32000) {
-                    this->searchGeneration = 1;
-                    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        0x27420, 0, DAT_TileMapState::instance.WalkLayer);
-                }
-                this->searchQueue.writeIndex = 1;
-                this->searchQueue.readIndex = 0;
-                this->searchQueue.depth = 0;
-            }
-            /*
-              From here to the return the original is handwritten assembly in the hand of
-              LinkageNeighbourAsm.hpp, including the loop head: the queue indices are locals (the
-              compiler gives them the stack slots of the parameters that are dead by then), every
-              layer base is reloaded from its local before each use, the row position is zero-extended
-              with "mov eax, 0 / mov ax" and the distance is kept in bx. Only the local set-up before
-              the loop and the write-back after it are C.
-             */
-            short* _yQueue = this->searchQueue.yQueue;
-            int* _tilesQueue = this->searchQueue.tilesQueue;
-            short* _certainPath = DAT_TileMapState::instance.CertainPathLayer;
-            short* _walkLayer = DAT_TileMapState::instance.WalkLayer;
-            uchar* _linkage = DAT_TileMapState::instance.PathLinkageLayer;
-            int* _dirMatrix = &DAT_TileMapState::instance.directionTranslationMatrix[0][0];
-            int _cY;
-            int _tile;
-            int _cCardinalDistance;
-            int _result;
-            int _writeIndex = this->searchQueue.writeIndex;
-            int _readIndex = this->searchQueue.readIndex;
-            uint _curGen = (ushort)this->searchGeneration;
-            int _depth = this->searchQueue.depth;
-            int _target;
-            _cCardinalDistance = 0;
-            this->searchQueue.yQueue[0] = (short)y;
-            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]] = 1;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            _result = 0;
-            if (x2 == -1) {
-                _target = 0;
+            // An else-if chain with empty arms keeps the single early return inline behind the three
+            // tests like the original; guards with their own returns place it at the end of the function.
+            if (x > 399) {
+            } else if (y > 399) {
+            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
             } else {
-                _target = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
-            }
-            // clang-format off
+                // an unreachable target caps the search at 500 steps
+                if (x2 != -1
+                    && ((uint)x2 > 399 || (uint)y2 > 399
+                        || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * 400 + x2] == 0)
+                    && maxIterations > 500) {
+                    maxIterations = 500;
+                }
+                if (continuePreviousSearch == FALSE) {
+                    this->searchGeneration++;
+                    if (this->searchGeneration > 32000) {
+                        this->searchGeneration = 1;
+                        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue,
+                            DAT_LowLevelMemory::ptr)(0x27420, 0, DAT_TileMapState::instance.WalkLayer);
+                    }
+                    this->searchQueue.writeIndex = 1;
+                    this->searchQueue.readIndex = 0;
+                    this->searchQueue.depth = 0;
+                }
+                /*
+                  From here to the return the original is handwritten assembly in the hand of
+                  LinkageNeighbourAsm.hpp, including the loop head: the queue indices are locals (the
+                  compiler gives them the stack slots of the parameters that are dead by then), every
+                  layer base is reloaded from its local before each use, the row position is zero-extended
+                  with "mov eax, 0 / mov ax" and the distance is kept in bx. Only the local set-up before
+                  the loop and the write-back after it are C.
+                 */
+                short* _yQueue = this->searchQueue.yQueue;
+                int* _tilesQueue = this->searchQueue.tilesQueue;
+                short* _certainPath = DAT_TileMapState::instance.CertainPathLayer;
+                short* _walkLayer = DAT_TileMapState::instance.WalkLayer;
+                uchar* _linkage = DAT_TileMapState::instance.PathLinkageLayer;
+                int* _dirMatrix = &DAT_TileMapState::instance.directionTranslationMatrix[0][0];
+                int _cY;
+                int _tile;
+                int _cCardinalDistance;
+                int _result;
+                int _writeIndex = this->searchQueue.writeIndex;
+                int _readIndex = this->searchQueue.readIndex;
+                uint _curGen = (ushort)this->searchGeneration;
+                int _depth = this->searchQueue.depth;
+                int _target;
+                _cCardinalDistance = 0;
+                this->searchQueue.yQueue[0] = (short)y;
+                this->searchQueue.tilesQueue[0]
+                    = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+                DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]] = 1;
+                _result = 0;
+                DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+                if (x2 == -1) {
+                    _target = 0;
+                } else {
+                    _target = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
+                }
+                // clang-format off
             __asm {
             flr_loop:
                 mov ecx, _readIndex
@@ -140,11 +144,13 @@ namespace Map {
                 mov dword ptr _result, 1
             flr_exit:
             }
-            // clang-format on
-            this->searchQueue.writeIndex = _writeIndex;
-            this->searchQueue.readIndex = _readIndex;
-            this->searchQueue.depth = _depth;
-            return (BOOLEnum)_result;
+                // clang-format on
+                this->searchQueue.writeIndex = _writeIndex;
+                this->searchQueue.readIndex = _readIndex;
+                this->searchQueue.depth = _depth;
+                return (BOOLEnum)_result;
+            }
+            return FALSE;
         }
 
     }
