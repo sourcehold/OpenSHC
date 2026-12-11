@@ -8,10 +8,10 @@
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -58,7 +58,7 @@ namespace UI {
                         OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
                 DAT_GameSynchronyState::instance.currentPlayerSlotID = 0;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
                 for (int slot = 0; slot < countof(DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue);
                     ++slot) {
                     DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[slot] = 1;

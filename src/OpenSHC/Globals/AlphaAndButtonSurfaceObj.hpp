@@ -8,14 +8,14 @@
 
 #pragma once
 
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00F2C7BC
-// StructResolver::Instance<OpenSHC::UI::Rendering::AlphaAndButtonSurface,15910844>::instance
+// StructResolver::Instance<OpenSHC::UI::Drawing::AlphaAndButtonSurface,15910844>::instance
 
 namespace OpenSHC {
 
-using OpenSHC::UI::Rendering::AlphaAndButtonSurface;
+using OpenSHC::UI::Drawing::AlphaAndButtonSurface;
 
 MACRO_STRUCT_RESOLVER(AlphaAndButtonSurface, false, Address::SHC_3BB0A8C1_0x00F2C7BC) AlphaAndButtonSurfaceObj;
 } // namespace OpenSHC

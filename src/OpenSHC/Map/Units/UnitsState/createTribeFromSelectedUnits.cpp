@@ -3,8 +3,8 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentUnitSlotID.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -41,7 +41,7 @@ namespace Map {
             DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = tribeID;
             DAT_TribesState::instance.DAT_CurrentTribeID = tribeID;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Commands::GCT_UNITS_SELECT);
+                OpenSHC::Synchrony::GCT_UNITS_SELECT);
             return _selectedCount;
         }
 

@@ -9,13 +9,13 @@
 #include "OpenSHC/Map/WallAndPitchState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -207,33 +207,32 @@ namespace Map {
         switch (shortType) {
         case OpenSHC::Map::Buildings::BT_UNKNOWN1:
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::stampBuildingOntoTileMap, this)(playerID, x, y,
-                buildingType, command - OpenSHC::Commands::M_MAPPER_UNKNOWN_248, buildingSize, buildingOrientation,
+                buildingType, command - OpenSHC::Map::M_MAPPER_UNKNOWN_248, buildingSize, buildingOrientation,
                 averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_GARDEN:
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placePositiveFearfactor, this)(playerID, x, y,
-                buildingType, command - OpenSHC::Commands::M_MAPPER_GARDEN1, buildingSize, buildingOrientation,
+                buildingType, command - OpenSHC::Map::M_MAPPER_GARDEN1, buildingSize, buildingOrientation,
                 averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_CESSPIT:
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placePositiveFearfactor, this)(playerID, x, y,
-                buildingType, command - OpenSHC::Commands::M_MAPPER_CESS_PIT1, buildingSize, buildingOrientation,
+                buildingType, command - OpenSHC::Map::M_MAPPER_CESS_PIT1, buildingSize, buildingOrientation,
                 averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_STATUE:
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placePositiveFearfactor, this)(playerID, x, y,
-                buildingType, command - OpenSHC::Commands::M_MAPPER_STATUE1, buildingSize, buildingOrientation,
+                buildingType, command - OpenSHC::Map::M_MAPPER_STATUE1, buildingSize, buildingOrientation,
                 averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_SHRINE:
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placePositiveFearfactor, this)(playerID, x, y,
-                buildingType, command - OpenSHC::Commands::M_MAPPER_SHRINE1, buildingSize, buildingOrientation,
+                buildingType, command - OpenSHC::Map::M_MAPPER_SHRINE1, buildingSize, buildingOrientation,
                 averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_POND:
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placePositiveFearfactor, this)(playerID, x, y,
-                buildingType, command - OpenSHC::Commands::M_MAPPER_POND1, buildingSize, buildingOrientation,
-                averageHeight);
+                buildingType, command - OpenSHC::Map::M_MAPPER_POND1, buildingSize, buildingOrientation, averageHeight);
             break;
         case OpenSHC::Map::Buildings::BT_STOCKPILE:
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeStockpile, this)(

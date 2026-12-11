@@ -5,8 +5,8 @@
 
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -75,7 +75,7 @@ namespace Synchrony {
                 MACRO_CALL_MEMBER(Text::UserTextHandler_Func::setTextEntryAndUpdateCursor,
                     DAT_UserTextHandlerState::ptr)(4, oldVersionText);
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_TAUNT_OR_CHAT);
+                    Synchrony::GCT_TAUNT_OR_CHAT);
                 MACRO_CALL_MEMBER(Text::UserTextHandler_Func::setTextEntryAndUpdateCursor,
                     DAT_UserTextHandlerState::ptr)(4, currentText);
                 for (int receiver = 0; receiver < 9; ++receiver) {
@@ -88,7 +88,7 @@ namespace Synchrony {
                 DAT_GameSynchronyState::instance
                     .DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
+                    Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
             }
         }
     }

@@ -5,11 +5,11 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_BottomLeftTextDisplayState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -33,10 +33,10 @@ namespace UI {
                 return;
             }
             // only for the wall, wooden wall, stairs and crenel tools
-            if (DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_WALL
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_WOODWALL
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_STAIR
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_CRENAL) {
+            if (DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_WALL
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_WOODWALL
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_STAIR
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_CRENAL) {
                 return;
             }
             if (!DAT_ViewportRenderState::instance.viewportState.field_0x0) {
@@ -103,7 +103,7 @@ namespace UI {
             DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = DAT_TileMapState::instance.currentMapperCommand;
             DAT_GameSynchronyState::instance.DAT_GameCommandParam5 = DAT_TileMapState::instance.constructionTileCount;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Commands::GCT_PLACE_WALL);
+                OpenSHC::Synchrony::GCT_PLACE_WALL);
         }
 
     }

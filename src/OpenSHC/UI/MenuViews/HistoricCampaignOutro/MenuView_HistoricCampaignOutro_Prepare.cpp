@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -27,22 +27,22 @@ namespace UI {
             switch (DAT_GameCore::instance.historicCampaignNumber) {
             case 1:
                 // "c1pic.tgx"
-                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
+                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                     DAT_TextureRenderCoreObject::ptr)(s_c1pic_tgx_005ab0ec);
                 break;
             case 2:
                 // "c2pic.tgx"
-                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
+                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                     DAT_TextureRenderCoreObject::ptr)(s_c2pic_tgx_005ab0e0);
                 break;
             case 3:
                 // "c3pic.tgx"
-                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
+                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                     DAT_TextureRenderCoreObject::ptr)(s_c3pic_tgx_005ab0d4);
                 break;
             case 4:
                 // "c4pic.tgx"
-                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
+                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                     DAT_TextureRenderCoreObject::ptr)(s_c4pic_tgx_005ab0c8);
                 break;
             }

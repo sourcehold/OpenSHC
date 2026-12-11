@@ -6,9 +6,9 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/Resources/ResourceTypeMin1.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -91,7 +91,7 @@ namespace UI {
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 3;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = playerID;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
                 return;
             }
             // confirm, once a good and an amount are chosen
@@ -122,7 +122,7 @@ namespace UI {
                             DAT_GameSynchronyState::instance.DAT_GameCommandParam4
                                 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+                                DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
                         }
                     } else {
                         int const space = MACRO_CALL_MEMBER(
@@ -205,7 +205,7 @@ namespace UI {
                             DAT_GameSynchronyState::instance.DAT_GameCommandParam4
                                 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+                                DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
                         }
                     }
                     DAT_MenuModalComposition1::instance.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
@@ -248,7 +248,7 @@ namespace UI {
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4
                     = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                     DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 return;

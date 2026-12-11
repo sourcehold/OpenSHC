@@ -3,7 +3,7 @@
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960dc.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -49,7 +49,7 @@ namespace UI {
                 }
             }
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Commands::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
+                OpenSHC::Synchrony::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
         }
 
     }
