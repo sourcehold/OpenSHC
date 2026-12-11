@@ -36259,7 +36259,7 @@ SHC_3BB0A8C1_0x004DC9E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DCC70 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DCC90 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DCC90 | 98.2% | The original computes the mission's row once and copies it into the loop pointer (mov edx, esi); ours computes the loop base a second time (strength reduction distributes the row index). Through a row pointer the unrolled loop anchors on the next row instead
 
 SHC_3BB0A8C1_0x004DD0C0 | 100.0% | Reimplemented
 
