@@ -108,13 +108,11 @@ src/OpenSHC/Map/Buildings/UpdateQuarry.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/countPlayerResources.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/hasBuildingEntranceFlagForOrientation.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/hasBuildingExitFlagForOrientation.cpp
-src/OpenSHC/Map/Buildings/BuildingsState/updateBuildingAreaTileGraphics.cpp
 src/OpenSHC/Map/Buildings/UpdateBadBuildingDunkingStool.cpp
 src/OpenSHC/Map/Buildings/UpdateBadBuildingStocks.cpp
 src/OpenSHC/Map/Buildings/UpdateCatapultBuilding.cpp
 src/OpenSHC/Map/Buildings/UpdateDairyFarm.cpp
 src/OpenSHC/Map/Buildings/UpdateDogCage.cpp
-src/OpenSHC/Map/Buildings/UpdateDrawBridge.cpp
 src/OpenSHC/Map/Buildings/UpdateGateHouseLarge.cpp
 src/OpenSHC/Map/Buildings/UpdateGateHouseSmall.cpp
 src/OpenSHC/Map/Buildings/UpdateKillingPit.cpp
@@ -170,7 +168,6 @@ src/OpenSHC/Map/TileMapState/getWallFlagForOrientedDirection.cpp
 src/OpenSHC/Map/TileMapState/placeKeep.cpp
 src/OpenSHC/Map/TileMapState/updatePathLinkagesForBuilding.cpp
 src/OpenSHC/Map/TileMapState/resetTileAndClearMoat.cpp
-src/OpenSHC/Map/TileMapState/setupAllMapSections.cpp
 src/OpenSHC/Map/TileMapState/setupLogicalMapBorders.cpp
 src/OpenSHC/Map/TileMapState/updateShowHiLayerOrResetChangedLayer.cpp
 src/OpenSHC/Map/TileMapState/validateWallBuildPath.cpp
