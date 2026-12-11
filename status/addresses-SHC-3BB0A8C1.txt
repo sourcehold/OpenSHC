@@ -36391,7 +36391,7 @@ SHC_3BB0A8C1_0x004E1F50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E1FA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E2050 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E2050 | 46.7% | orientation loops rewritten as plain x/y walks over tileGrid[y * 400 + x] with the start coordinates updated at the end of each row pair: orientations 4 and 2 now compile like the original (same induction variables, the (next - start) terms come from MSVC rebasing same-step induction variables on one of them), this is in ebp; remaining: the original materialises row 400 late (mov edx, 0x190; lea) where ours folds it (26 loop forms all fold), orientation 0's second row loop counts with an early sub and test/jge where ours is rebased on y, orientation 6 rebases n and y on x where ours rebases x on n, orientation 4 adds (column + y) + i where ours adds (y + i) + column and its last row folds column to -1
 
 SHC_3BB0A8C1_0x004E21E0 | 0.0% | Pending
 
