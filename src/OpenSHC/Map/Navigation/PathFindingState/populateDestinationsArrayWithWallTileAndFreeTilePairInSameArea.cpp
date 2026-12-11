@@ -33,19 +33,9 @@ namespace Map {
         void PathFindingState::populateDestinationsArrayWithWallTileAndFreeTilePairInSameArea(
             int tile, int maxDestinations, dword area, int playerID)
         {
-            int* _pDestination;
-            XYPair* _offset;
-            int _candidate;
-            int _dIndex;
-            int _tileY;
-            int _tileX;
-            int _tile2;
-            uint _tile;
-            int _x;
-            int _y;
-            _tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-            _tileX = tile - DAT_ViewportRenderState::instance.translationMatrix[_tileY].addXgetTile;
-            _dIndex = 0;
+            int const _tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
+            int const _tileX = tile - DAT_ViewportRenderState::instance.translationMatrix[_tileY].addXgetTile;
+            int _dIndex = 0;
             this->searchGeneration++;
             if (this->searchGeneration > 32000) {
                 this->searchGeneration = 1;
@@ -67,30 +57,28 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[tile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
+                // the original reuses the tile parameter for the tile being visited, here and in the second pass (it
+                // lives in the parameter's stack slot)
+                tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if ((uint)tile > MC_MAP_TILES_COUNT_MIN_1) {
                     break;
                 }
-                _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
-                _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
+                int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[tile];
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT || this->searchQueue.currentDistance > 10) {
                     break;
                 }
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; ++_direction) {
-                    _candidate = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
+                    int const _candidate = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + tile;
                     if (DAT_TileMapState::instance.WalkLayer[_candidate] != this->searchGeneration
                         && (area == DAT_TileMapState::instance.PathConnectionLayer[_candidate]
                             || MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                      calculateCanPlayerUnitsNavigateToAreaFromArea,
-                                   DAT_PathFindingState::ptr)(playerID, area,
-                                   (dword)((
-                                       int)((int)(short)DAT_TileMapState::instance.PathConnectionLayer[_candidate])),
-                                   0)
+                                   DAT_PathFindingState::ptr)(
+                                   playerID, area, DAT_TileMapState::instance.PathConnectionLayer[_candidate], 0)
                                 != 0)) {
-                        /*
-                          queue tiles in area that are navigatible by this player without climbing
-                         */
+                        // queue tiles in the area, or in one the player reaches without climbing
                         DAT_TileMapState::instance.CertainPathLayer[_candidate]
                             = (short)this->searchQueue.currentDistance + 1;
                         DAT_TileMapState::instance.WalkLayer[_candidate] = (short)this->searchGeneration;
@@ -115,36 +103,35 @@ namespace Map {
                     this->searchQueue.readIndex = 0;
                 }
             }
+            // free tiles next to an enemy wall first
             this->searchQueue.readIndex = 0;
-            if (0 < (int)this->searchQueue.writeIndex) {
-                _pDestination = &this->searchQueue.destinationsArray[0].tile2OrAHelper;
+            if (this->searchQueue.writeIndex > 0) {
+                int* _pDestination = &this->searchQueue.destinationsArray[0].tile2OrAHelper;
                 do {
-                    _tile2 = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                    /*
-                      no wall tower gatehouse crenel nor keep
-                     */
-                    if ((DAT_TileMapState::instance.LogicLayer[_tile2]
+                    tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                    // no wall, tower, gatehouse, crenel or keep
+                    if ((DAT_TileMapState::instance.LogicLayer[tile]
                             & (L_WALL_OR_GATEHOUSE | L_CRENEL | L_KEEP_NON_MANOR_HOUSE))
                         == 0) {
                         int const _wallY = this->searchQueue.yQueue[this->searchQueue.readIndex];
                         int const _wallX = this->searchQueue.xQueue[this->searchQueue.readIndex];
-                        _offset = DAT_ClimbLogicDefinedData::instance.CardinalHorizontalFirstSearchOrder;
+                        // walking the offsets by pointer (not by index) is what adds offset.x before _wallX, as in
+                        // the original
+                        XYPair const* _offset = DAT_ClimbLogicDefinedData::instance.CardinalHorizontalFirstSearchOrder;
                         do {
-                            int _candidate2
+                            int const _candidate2
                                 = DAT_ViewportRenderState::instance.translationMatrix[_offset->y + _wallY].addXgetTile
                                 + _offset->x + _wallX;
+                            // an enemy wall, tower, gatehouse or crenel
                             if ((DAT_TileMapState::instance.LogicLayer[_candidate2] & (L_WALL_OR_GATEHOUSE | L_CRENEL))
                                     != 0
                                 && (DAT_TileMapState::instance.LogicLayer[_candidate2] & L_CRENEL_VARIATIONUnk) == 0
                                 && (DAT_TileMapState::instance.WallOwnerLayer[_candidate2] & WO_OWNER_MASK) + 1
                                     != playerID) {
-                                /*
-                                  candidate 2 is wall tower gatehouse, or crenel (variation)
-                                 */
                                 if (_candidate2 != 0) {
                                     *_pDestination = _candidate2;
                                     _dIndex++;
-                                    ((PathHelper12*)(_pDestination - 1))->tile1 = _tile2;
+                                    _pDestination[-1] = tile;
                                     _pDestination += 3;
                                     if (_dIndex >= maxDestinations) {
                                         return;
@@ -158,7 +145,7 @@ namespace Map {
                             < (int)&DAT_ClimbLogicDefinedData::instance.CardinalHorizontalFirstSearchOrder[4]);
                     }
                     this->searchQueue.readIndex++;
-                } while ((int)this->searchQueue.readIndex < (int)this->searchQueue.writeIndex);
+                } while (this->searchQueue.readIndex < this->searchQueue.writeIndex);
             }
             for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;
                 this->searchQueue.readIndex++) {
@@ -177,8 +164,7 @@ namespace Map {
                 }
             }
             this->searchQueue.destinationsArray[_dIndex].tile1 = 0;
-            ((PathFindingStatePartB*)(this->climbData + 200))->destinationsArray[_dIndex].tile2OrAHelper = 0;
-            return;
+            this->searchQueue.destinationsArray[_dIndex].tile2OrAHelper = 0;
         }
 
     }
