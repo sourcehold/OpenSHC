@@ -24367,7 +24367,7 @@ SHC_3BB0A8C1_0x00497690 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00497740 | 99.3% | One instruction differs: the original stores the asm block's distance local with an immediate 0 while result and target share a zero register, ours stores all three from the register; int, short, long, volatile and three positions of the store measured
 
-SHC_3BB0A8C1_0x00497B80 | 96.7% | early-return epilogue placement, one zero store
+SHC_3BB0A8C1_0x00497B80 | 99.4% | One instruction differs: the original stores the asm block's distance local with an immediate 0 while result and target share a zero register, ours stores all three from the register; int, short, long, volatile and three positions of the store measured
 
 SHC_3BB0A8C1_0x00498020 | 100.0% | Reimplemented
 
