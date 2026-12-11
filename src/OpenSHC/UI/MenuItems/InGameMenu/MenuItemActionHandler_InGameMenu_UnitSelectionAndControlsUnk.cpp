@@ -15,8 +15,6 @@
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -25,10 +23,12 @@
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/Map/Units/UnitTypeShort.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
@@ -286,7 +286,7 @@ namespace UI {
                 && (!DAT_MinimapViewState::instance.minimapClickEnabled)) {
                 return;
             }
-            if (DAT_TileMapState::instance.currentMapperCommand != Commands::M_MAPPER_NULL) {
+            if (DAT_TileMapState::instance.currentMapperCommand != Map::M_MAPPER_NULL) {
                 return;
             }
             if (DAT_MouseState::instance.rightClickStart) {
@@ -464,7 +464,7 @@ namespace UI {
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam2
                             = DAT_GameSynchronyState::instance.currentPlayerSlotID;
                         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(Commands::GCT_ACTIVATE_TACTICAL_POWERS);
+                            DAT_GameSynchronyState::ptr)(Synchrony::GCT_ACTIVATE_TACTICAL_POWERS);
                         DAT_TileMapState::instance.shiftRelated0or3 = 0;
                     } else {
                         switch (DAT_TileMapState::instance.activeTacticalPower) {
@@ -559,7 +559,7 @@ namespace UI {
                                 clickedUnitID);
                             DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = clickedUnitID;
                             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)(Commands::GCT_UNIT_DESELECT);
+                                DAT_GameSynchronyState::ptr)(Synchrony::GCT_UNIT_DESELECT);
                             MACRO_CALL_MEMBER(Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
                         } else {
                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getFirstSelectedUnitID, DAT_UnitsState::ptr)(
