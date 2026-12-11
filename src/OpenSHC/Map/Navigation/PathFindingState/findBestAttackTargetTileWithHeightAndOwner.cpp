@@ -21,15 +21,6 @@ namespace Map {
         using OpenSHC::Game::GameMode;
 
         /*
-          WARNING: Enum "DPSEND_EnumInt": Some values do not have unique names
-         */
-        /*
-          WARNING: Enum "DPERRInt": Some values do not have unique names
-         */
-        /*
-          WARNING: Enum "MappersEnum": Some values do not have unique names
-         */
-        /*
           BFS from (param_2, param_3) up to distance param_1, scoring enemy buildings and walls owned by   player
           param_7. Buildings score higher for defensive structures (0x400 flag), distance, and fire   state. Walls are
           scored by high difference from base terrain. The best-scoring tileUnk coordinates   are written to
@@ -63,7 +54,7 @@ namespace Map {
             _bestX = -1;
             _bestY = -1;
             _bestTile = 0xffffffff;
-            this->calculations = this->calculations + 1;
+            this->calculations++;
             _bestScore = 1000000;
             this->ALG_TargetTile = 0;
             this->ALG_TargetY = 0;
@@ -72,7 +63,7 @@ namespace Map {
                 || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[param_3 * 400 + param_2] == '\0') {
                 return;
             }
-            this->searchGeneration = this->searchGeneration + 1;
+            this->searchGeneration++;
             if (32000 < this->searchGeneration) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
@@ -88,18 +79,15 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[_tile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             _startHeight = (int)DAT_TileMapState::instance.HeightLayer[_tile];
-            if (this->searchQueue.readIndex == this->searchQueue.writeIndex) {
-                return;
-            }
-            do {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile > 0x13a0f)
                     break;
-                _y = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
                 _x = (int)this->searchQueue.xQueue[this->searchQueue.readIndex];
+                _y = (int)this->searchQueue.yQueue[this->searchQueue.readIndex];
                 _logic = DAT_TileMapState::instance.LogicLayer[_tile];
-                this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[_tile];
                 _zoneDistance = (uint)DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[param_7][_tile];
+                this->searchQueue.currentDistance = (int)DAT_TileMapState::instance.CertainPathLayer[_tile];
                 if ((int)this->searchQueue.currentDistance > param_1) {
                     this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
                     if (0x13a10 <= (int)this->searchQueue.readIndex) {
@@ -110,7 +98,6 @@ namespace Map {
                 if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY && param_6 >= 8) {
                     _zoneDistance = 1;
                 }
-                BOOLEnum scored = FALSE;
                 if ((_logic & 2) == 0) {
                     if ((_logic & 0x10100) != 0 && _zoneDistance != 0 && (int)_zoneDistance < param_8) {
                         /*
@@ -126,7 +113,17 @@ namespace Map {
                             } else {
                                 _score = (int)this->searchQueue.currentDistance * 100 + _heightDiff;
                             }
-                            scored = TRUE;
+                            // the original writes this test out in both arms (merged after the stack slots are laid
+                            // out, which is what orders bestScore's slot)
+                            if (_score < _bestScore
+                                && MACRO_CALL(OpenSHC::Map::Navigation_Func::CalcApproxEuclideanDistance)(
+                                       param_2, _x, param_3, _y)
+                                    <= param_1) {
+                                _bestScore = _score;
+                                _bestX = _x;
+                                _bestY = _y;
+                                _bestTile = _tile;
+                            }
                         }
                     } else if ((_logic & 0x10000400) != 0 && _zoneDistance != 0 && (int)_zoneDistance < param_8
                         && (_buildingID = (int)DAT_TileMapState::instance.BuildingLayer[_tile], _buildingID != 0)
@@ -154,25 +151,22 @@ namespace Map {
                         } else {
                             _score = (int)this->searchQueue.currentDistance * _base;
                         }
-                        scored = TRUE;
-                    }
-                    if (scored) {
                         if (_score < _bestScore
                             && MACRO_CALL(OpenSHC::Map::Navigation_Func::CalcApproxEuclideanDistance)(
                                    param_2, _x, param_3, _y)
                                 <= param_1) {
-                            _bestTile = _tile;
-                            _bestY = _y;
-                            _bestX = _x;
                             _bestScore = _score;
+                            _bestX = _x;
+                            _bestY = _y;
+                            _bestTile = _tile;
                         }
                     }
                 }
-                _pArc = DAT_ClimbLogicDefinedData::instance.field_0x13c[param_4];
                 /*
                   expand along the arc: 1 direction on even distances, 3 on odd ones
                  */
                 _count = ((signed char)this->searchQueue.currentDistance & 1) * 2 | 1;
+                _pArc = DAT_ClimbLogicDefinedData::instance.field_0x13c[param_4];
                 do {
                     _direction = *_pArc;
                     _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
@@ -213,7 +207,7 @@ namespace Map {
                                   .short_.yOffset
                             + (short)_y;
                         this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
-                        this->searchQueue.writeIndex = this->searchQueue.writeIndex + 1;
+                        this->searchQueue.writeIndex++;
                         if (0x13a10 <= (int)this->searchQueue.writeIndex) {
                             this->searchQueue.writeIndex = 0;
                         }
@@ -225,13 +219,12 @@ namespace Map {
                 if (0x13a10 <= (int)this->searchQueue.readIndex) {
                     this->searchQueue.readIndex = 0;
                 }
-            } while (this->searchQueue.readIndex != this->searchQueue.writeIndex);
+            }
             if (_bestX != -1) {
                 this->ALG_TargetX = _bestX;
-                this->ALG_TargetTile = _bestTile;
                 this->ALG_TargetY = _bestY;
+                this->ALG_TargetTile = _bestTile;
             }
-            return;
         }
 
     }
