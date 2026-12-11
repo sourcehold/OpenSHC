@@ -72,7 +72,7 @@ namespace Map {
                 this->entityArray[entityID].clearanceStepsRemaining = this->lineOfSightClearanceSteps;
                 short const distance = distanceRaw;
                 this->entityArray[entityID].startingAngle = MACRO_CALL_MEMBER(
-                    Map::Entities::EntityState_Func::math_atan_1, this)(this->entityArray[entityID].entityType,
+                    Map::Entities::EntityState_Func::computeLaunchAngle, this)(this->entityArray[entityID].entityType,
                     this->entityArray[entityID].velocityUnk, distance, this->entityArray[entityID].heightDifference);
             } else if (curveType == Enums::PCT_SOLVE_VELOCITY) {
                 int const distanceRaw = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::computeLineOfSightDistance,
@@ -134,7 +134,7 @@ namespace Map {
                     this->entityArray[entityID].velocityUnk = 125;
                 }
                 this->entityArray[entityID].startingAngle = MACRO_CALL_MEMBER(
-                    Map::Entities::EntityState_Func::math_atan_1, this)(this->entityArray[entityID].entityType,
+                    Map::Entities::EntityState_Func::computeLaunchAngle, this)(this->entityArray[entityID].entityType,
                     this->entityArray[entityID].velocityUnk, distance, this->entityArray[entityID].heightDifference);
             } else if (curveType == Enums::PCT_NONE || curveType == Enums::PCT_RISING) {
                 return;

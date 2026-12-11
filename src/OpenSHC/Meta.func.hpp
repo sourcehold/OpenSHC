@@ -541,8 +541,8 @@ namespace Meta_Func {
     Destructor_0059d590;
 
     MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D5A0, &OpenSHC::Meta::Destructor_GameCoreAndRendering)
-    Destructor_GameCoreAndRendering;
+        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D5A0, &OpenSHC::Meta::Destructor_GameCore)
+    Destructor_GameCore;
 
     MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D5B0, &OpenSHC::Meta::Destructor_0059d5b0)
@@ -577,8 +577,8 @@ namespace Meta_Func {
     Destructor_TextureRenderingCore;
 
     MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D630, &OpenSHC::Meta::Destructor_0059d630)
-    Destructor_0059d630;
+        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D630, &OpenSHC::Meta::Destructor_SFXState)
+    Destructor_SFXState;
 
     MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059D640, &OpenSHC::Meta::Destructor_AlphaAndButtonSurface)

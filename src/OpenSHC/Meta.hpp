@@ -275,7 +275,7 @@ namespace Meta {
 
     void __cdecl Destructor_0059d590();
 
-    void __cdecl Destructor_GameCoreAndRendering();
+    void __cdecl Destructor_GameCore();
 
     void __cdecl Destructor_0059d5b0();
 
@@ -293,7 +293,7 @@ namespace Meta {
 
     void __cdecl Destructor_TextureRenderingCore();
 
-    void __cdecl Destructor_0059d630();
+    void __cdecl Destructor_SFXState();
 
     void __cdecl Destructor_AlphaAndButtonSurface();
 

@@ -58,7 +58,7 @@ namespace Map {
         ~LandscapeState() {};
 
         // Constructor
-        LandscapeState* Construct_LandscapeState();
+        LandscapeState* Constructor_LandscapeState();
 
         TreeType mapUITreeTypeToLogicalTreeType(MappersEnum mapperType);
 
