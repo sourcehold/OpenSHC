@@ -42,6 +42,6 @@ namespace UI {
                 right, top, right, lower, COL_VERY_SOFT_YELLOW::instance.shortValue);
         }
 
-    } // namespace MenuItems
-} // namespace UI
-} // namespace OpenSHC
+    }
+}
+}
