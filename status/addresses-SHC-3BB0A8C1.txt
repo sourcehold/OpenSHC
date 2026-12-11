@@ -61229,7 +61229,7 @@ SHC_3BB0A8C1_0x00542D04 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00542D05 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00542D10 | 0.0% | Pending
+SHC_3BB0A8C1_0x00542D10 | 54.5% | worker-state test written as an if chain (/GL kind 0.9475 -> 0.9503, delta 18 -> 14; raw 58.0 -> 54.5); register allocation differs: the original keeps the slot ID in ebp, zero in ebx then edx, and -1 in ebx; ours keeps zero in ebx throughout and -1 in ebp
 
 SHC_3BB0A8C1_0x00543340 | 100.0% | Reimplemented
 
@@ -61237,7 +61237,7 @@ SHC_3BB0A8C1_0x00543B80 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00543DC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00544750 | 0.0% | Pending
+SHC_3BB0A8C1_0x00544750 | 84.2% | register allocation differs: the original keeps the owner in ebp and reloads the slot ID from memory; ours keeps the slot ID in ebp
 
 SHC_3BB0A8C1_0x005451A0 | 0.0% | Pending
 
@@ -63723,7 +63723,7 @@ SHC_3BB0A8C1_0x005606FC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x005606FD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00560700 | 0.0% | Pending
+SHC_3BB0A8C1_0x00560700 | 98.7% | 98.7 with OPENSHC_FUNCTION_VISIBILITY_UNITS on; register choices only: the constants 1 and 0 of the walking state swap eax and ecx, and one dead lea after the moat countdown targets eax instead of esi
 
 SHC_3BB0A8C1_0x00561B3C | 0.0% | Pending
 
@@ -65461,7 +65461,7 @@ SHC_3BB0A8C1_0x0056B0E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0056B970 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0056C560 | 0.0% | Pending
+SHC_3BB0A8C1_0x0056C560 | 77.1% | register allocation differs: the original keeps owner in edx and building in ebx at the top and never enregisters currentGameMode (ours holds it in edx); 0 and 1 held in ebp/edi in the wall-attack arm; the two hurt-SFX calls share one tail
 
 SHC_3BB0A8C1_0x0056DAC0 | 0.0% | Pending
 
