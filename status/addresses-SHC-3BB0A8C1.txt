@@ -6509,7 +6509,7 @@ SHC_3BB0A8C1_0x00421A40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00421BE0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00421D70 | 91.1% | building branch: the original keeps the building address in ecx and spills iron and pitch, we spill the address
+SHC_3BB0A8C1_0x00421D70 | 92.4% | building branch: same instructions in the same order, but the original holds the address of the building type in ecx and spills the iron and pitch shares, ours spills that address and holds the wood share in ecx
 
 SHC_3BB0A8C1_0x00422230 | 100.0% | Reimplemented
 
