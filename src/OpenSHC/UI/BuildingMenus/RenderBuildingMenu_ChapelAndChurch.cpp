@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
@@ -123,7 +123,7 @@ namespace UI {
             }
             if (DAT_00b9843c::instance) {
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
+                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
                     1, DAT_MenuHandlerState::instance.x + 371, DAT_MenuHandlerState::instance.y + 480);
                 if (DAT_WifeUnitType::instance != OpenSHC::Map::Units::UT_BREWER) {
                     if (DAT_WifeUnitType::instance == OpenSHC::Map::Units::UT_TANNER) {
@@ -151,13 +151,13 @@ namespace UI {
                 DAT_CurrentlyRenderedSpriteID::instance = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Units::UnitsState_Func::getPeasantGmID, DAT_UnitsState::ptr)(DAT_HusbandID::instance);
                 DAT_RenderedUnitOwner::instance = 0;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID::instance,
                     3, DAT_MenuHandlerState::instance.x + 130, DAT_MenuHandlerState::instance.y + 452);
                 DAT_CurrentlyRenderedSpriteID::instance = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Units::UnitsState_Func::getPeasantGmID, DAT_UnitsState::ptr)(DAT_WifeID::instance);
                 DAT_RenderedUnitOwner::instance = 0;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_CurrentlyRenderedSpriteID::instance,
                     3, DAT_MenuHandlerState::instance.x + 145, DAT_MenuHandlerState::instance.y + 477);
                 // the names of the two

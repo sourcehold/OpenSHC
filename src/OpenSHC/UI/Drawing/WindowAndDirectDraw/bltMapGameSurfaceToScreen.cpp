@@ -4,7 +4,7 @@
 
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004706E0
         void WindowAndDirectDraw::bltMapGameSurfaceToScreen(
@@ -40,8 +40,8 @@ namespace UI {
                 destinationRect.right = this->gameResolutionX;
                 destinationRect.bottom = this->gameResolutionY;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk,
-                this)(&destinationRect, &sourceRect);
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
+                &destinationRect, &sourceRect);
             this->directDrawBackbufferSurfacePointer->Blt(
                 &destinationRect, this->directDrawOffscreenSurfacePointer_mapGame, &sourceRect, DDBLT_WAIT, NULL);
             // compared with TRUE, though the same field is tested for truth above: the original compares with 1 here

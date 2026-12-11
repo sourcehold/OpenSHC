@@ -10,7 +10,7 @@
 
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00470040
         void WindowAndDirectDraw::renderBltAndFlip(int request)
@@ -68,7 +68,7 @@ namespace UI {
                 } else {
                     destinationRect = this->clientOnScreenCoords;
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
+                        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
@@ -91,7 +91,7 @@ namespace UI {
                 destinationRect.top = this->clientOnScreenCoords.top;
                 destinationRect.bottom
                     = this->clientOnScreenCoords.top - menuBarHeight + DAT_WindowAndDirectDraw::instance.resolutionY;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk,
                     this)(&destinationRect, &sourceRect);
                 this->directDrawBackbufferSurfacePointer->Blt(
                     &destinationRect, this->directDrawOffscreenSurfacePointer_mapGame, &sourceRect, DDBLT_WAIT, NULL);
@@ -111,7 +111,7 @@ namespace UI {
                     destinationRect.bottom
                         = DAT_WindowAndDirectDraw::instance.resolutionY + this->clientOnScreenCoords.top;
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
+                        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
@@ -125,7 +125,7 @@ namespace UI {
                     destinationRect.right = DAT_MenuHandlerState::instance.x + this->clientOnScreenCoords.left + 697;
                     destinationRect.bottom = DAT_MenuHandlerState::instance.y + this->clientOnScreenCoords.top + 591;
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
+                        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
@@ -139,7 +139,7 @@ namespace UI {
                     destinationRect.right = DAT_MenuHandlerState::instance.x + this->clientOnScreenCoords.left + 792;
                     destinationRect.bottom = DAT_MenuHandlerState::instance.y + this->clientOnScreenCoords.top + 592;
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
+                        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
@@ -163,7 +163,7 @@ namespace UI {
                     destinationRect.bottom
                         = DAT_WindowAndDirectDraw::instance.resolutionY + this->clientOnScreenCoords.top;
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
+                        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
@@ -177,7 +177,7 @@ namespace UI {
                     destinationRect.right = DAT_MenuHandlerState::instance.x + this->clientOnScreenCoords.left + 697;
                     destinationRect.bottom = DAT_MenuHandlerState::instance.y + this->clientOnScreenCoords.top + 591;
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
+                        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
@@ -191,7 +191,7 @@ namespace UI {
                     destinationRect.right = DAT_MenuHandlerState::instance.x + this->clientOnScreenCoords.left + 792;
                     destinationRect.bottom = DAT_MenuHandlerState::instance.y + this->clientOnScreenCoords.top + 592;
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
+                        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
                         &destinationRect, &sourceRect);
                     this->directDrawBackbufferSurfacePointer->Blt(&destinationRect,
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);

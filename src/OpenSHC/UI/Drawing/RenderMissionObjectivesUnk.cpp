@@ -1,10 +1,10 @@
-#include "../Rendering.func.hpp"
+#include "../Drawing.func.hpp"
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -36,7 +36,7 @@ namespace OpenSHC {
 namespace UI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004D76A0
-    int Rendering::RenderMissionObjectivesUnk()
+    int Drawing::RenderMissionObjectivesUnk()
     {
         int y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100;
         int value = 0;
@@ -318,11 +318,11 @@ namespace UI {
                 // tick box: done or not
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 if (INT_ARRAY_00ed3070::instance[objective] != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_BUTTONS, 6,
                         DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + boxX, y - 25);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_BUTTONS, 5,
                         DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + boxX, y);
                 }
@@ -349,23 +349,23 @@ namespace UI {
                         + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40;
                 }
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                     DAT_TextureRenderCoreObject::ptr)(
                     OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 2, barX + 2, y + 1, 24);
                 if (done > total) {
                     done = total;
                 }
                 if (done != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setRenderingRect,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRect,
                         DAT_TextureRenderCoreObject::ptr)(
                         0, 0, done * 250 / total + barX + 2, DAT_WindowAndDirectDraw::instance.resolutionY);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
                         DAT_TextureRenderCoreObject::ptr)(
                         OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 4, barX + 2, y + 1);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setRenderingRectToGameResolution,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRectToGameResolution,
                         DAT_TextureRenderCoreObject::ptr)();
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 1, barX, y - 1,
                     OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 3, 0);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -423,24 +423,24 @@ namespace UI {
                     }
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(
                         OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 2, barX + 2, y + 1, 24);
                     if (elapsed > total) {
                         elapsed = total;
                     }
                     if (elapsed != 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setRenderingRect,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRect,
                             DAT_TextureRenderCoreObject::ptr)(
                             0, 0, elapsed * 250 / total + barX + 2, DAT_WindowAndDirectDraw::instance.resolutionY);
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawTgxGmOnFlaggedSurface,
                             DAT_TextureRenderCoreObject::ptr)(
                             OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 4, barX + 2, y + 1);
                         MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Rendering::TextureRenderCore_Func::setRenderingRectToGameResolution,
+                            OpenSHC::UI::Drawing::TextureRenderCore_Func::setRenderingRectToGameResolution,
                             DAT_TextureRenderCoreObject::ptr)();
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 1, barX,
                         y - 1, OpenSHC::IO::Graphics::GID_INTERFACE_SLIDER_BAR, 3, 0);
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
@@ -467,7 +467,7 @@ namespace UI {
         // the visible height in a value of its own (rounded in place, the registers rotate and lose the match)
         int const visible = 377 - offset;
         int const pageHeight = visible + 22 - (visible + 22) % 23;
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setScreenMenuSurfaceHeightRange,
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRange,
             DAT_TextureRenderCoreObject::ptr)(DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + offset + 45,
             DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + pageHeight + offset + 45);
         if (!DAT_GameCore::instance.descriptionUseStringTable) {
@@ -503,7 +503,7 @@ namespace UI {
                     + 50,
                 720, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, 0);
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
             DAT_TextureRenderCoreObject::ptr)();
         return y;
     }

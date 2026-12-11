@@ -8,8 +8,8 @@
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -44,7 +44,7 @@ namespace UI {
                     DAT_GameSynchronyState::instance
                         .DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState::instance.currentPlayerSlotID] ^= 1;
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS);
                 }
                 return;
             }
@@ -133,7 +133,7 @@ namespace UI {
                 if (!DAT_GameSynchronyState::instance.slotActionPending[playerID]) {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = playerID;
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UNKNOWN_85);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_85);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::scheduleSFXVariation, DAT_SFXState::ptr)(
                         OpenSHC::Audio::SFX::SEID_UNKNOWN_0x60, 2);
                     DAT_GameSynchronyState::instance.slotActionPending[playerID] = 1;
@@ -154,7 +154,7 @@ namespace UI {
             if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = playerID;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_HOST_REMOVE_PLAYER_BY_SLOT);
+                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_HOST_REMOVE_PLAYER_BY_SLOT);
             }
         }
 

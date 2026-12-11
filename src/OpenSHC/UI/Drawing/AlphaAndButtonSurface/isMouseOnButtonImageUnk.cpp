@@ -1,7 +1,7 @@
 #include "../AlphaAndButtonSurface.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -19,7 +19,7 @@
 
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -39,7 +39,7 @@ namespace UI {
                     COL_MAGENTA::instance.shortValue, surface);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                     = OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
                                                           .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
                                                           .gmId_0x0,
@@ -64,10 +64,10 @@ namespace UI {
                 COL_MAGENTA::instance.shortValue, this->surfacePtr);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                 = OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
-                                                      .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                                      .alphaGmIdUnk_0xc,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
+                    .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
+                    .alphaGmIdUnk_0xc,
                 DAT_CurrentButtonPictureInGm::instance, 0, 0);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             ushort const pixel

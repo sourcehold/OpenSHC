@@ -15,7 +15,7 @@
 
 namespace OpenSHC {
 namespace UI {
-    namespace Rendering {
+    namespace Drawing {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00479540
         void WindowAndDirectDraw::takeScreenshot(int screenshotNumber)
@@ -41,7 +41,7 @@ namespace UI {
             }
 
             MACRO_CALL_MEMBER(
-                OpenSHC::UI::Rendering::WindowAndDirectDraw_Func::bltMapGameSurfaceToScreenMenuSurfaceComplete, this)();
+                OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::bltMapGameSurfaceToScreenMenuSurfaceComplete, this)();
 
             BITMAPFILEHEADER fileHeader;
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
