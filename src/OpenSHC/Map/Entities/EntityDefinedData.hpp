@@ -36,12 +36,12 @@ namespace Map {
             char FireAnimationFrames2[16]; // 0x00000260 length: 16
             int field_0x270[15]; // 0x00000270 length: 60
             int field_0x2ac[35]; // 0x000002AC length: 140
-            byte FireAnimationFrames3[28]; // 0x00000338 length: 28
+            char FireAnimationFrames3[28]; // 0x00000338 length: 28
             uint EntityTypeArrayForProjectileRange[38]; // 0x00000354 length: 152
             undefined1 padding_0x3ec[28]; // 0x000003EC length: 28
             char FireAnimationFrames4[28]; // 0x00000408 length: 28
             ProjectileCurveTypeInt EntityArrayCurveTypeForProjectileType[45]; // 0x00000424 length: 180
-            byte FireAnimationFrames5[28]; // 0x000004D8 length: 28
+            char FireAnimationFrames5[28]; // 0x000004D8 length: 28
             int EntityArrayProjectileVelocityForProjectileType[45]; // 0x000004F4 length: 180
             char FireAnimationFrames6[28]; // 0x000005A8 length: 28
             float ProjectileGravityPerEntityType[46]; // 0x000005C4 length: 184

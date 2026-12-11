@@ -7,10 +7,10 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/States/UnitState_Tunneler.hpp"
@@ -632,7 +632,7 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(owner,
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].attackAtTileX,
                     DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].attackAtTileY,
-                    OpenSHC::Commands::M_MAPPER_TUNNEL, 3, 15);
+                    OpenSHC::Map::M_MAPPER_TUNNEL, 3, 15);
                 building = DAT_TileMapState::instance.placedBuildingID;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1 = building;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingUID

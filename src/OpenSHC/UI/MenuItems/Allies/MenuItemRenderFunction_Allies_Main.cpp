@@ -2,9 +2,9 @@
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -65,7 +65,7 @@ namespace UI {
                             == player)
                     || DAT_GameState::instance.playerDataArray[player].isNotNervousByEnemyTroopValue) {
                     DAT_ButtonUnknownZero::instance = FALSE;
-                    MACRO_CALL(OpenSHC::UI::Rendering_Func::RenderButtonImageWithBlending)();
+                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderButtonImageWithBlending)();
                     return;
                 }
                 DAT_ButtonUnknownZero::instance = TRUE;
@@ -105,56 +105,55 @@ namespace UI {
                     // the selected ally's portrait is drawn plain, the others blended
                     // a call in each arm (one call with the picture's number in a local loses the match)
                     if (index == DAT_LastTeamMemberIndex::instance) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, button + 546,
                             DAT_ButtonX::instance, DAT_ButtonY::instance);
                         if (ai == 0) {
                             if (DAT_GameCore::instance.lordIcons[button] == 0) {
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 539,
                                     DAT_ButtonX::instance, DAT_ButtonY::instance);
                             } else if (DAT_GameCore::instance.lordIcons[button] == 1) {
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 540,
                                     DAT_ButtonX::instance, DAT_ButtonY::instance);
                             } else if (DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[button + 19] > 0) {
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 541,
                                     DAT_ButtonX::instance, DAT_ButtonY::instance);
-                                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawBitmapFace,
+                                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawBitmapFace,
                                     DAT_TextureRenderCoreObject::ptr)(
                                     button + 19, DAT_ButtonX::instance + 4, DAT_ButtonY::instance + 4);
                             }
                         } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, ai + 522,
                                 DAT_ButtonX::instance, DAT_ButtonY::instance);
                         }
                     } else if (ai == 0) {
                         if (DAT_GameCore::instance.lordIcons[button] == 0) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 539,
                                 DAT_ButtonX::instance, DAT_ButtonY::instance, 12);
                         } else if (DAT_GameCore::instance.lordIcons[button] == 1) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 540,
                                 DAT_ButtonX::instance, DAT_ButtonY::instance, 12);
                         } else if (DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[button + 19] > 0) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 541,
                                 DAT_ButtonX::instance, DAT_ButtonY::instance, 12);
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::UI::Rendering::TextureRenderCore_Func::drawBitmapFaceWithBlendUnk,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawBitmapFaceWithBlendUnk,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 button + 19, DAT_ButtonX::instance + 4, DAT_ButtonY::instance + 4, 12);
                         }
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, ai + 522,
                             DAT_ButtonX::instance, DAT_ButtonY::instance, 12);
                     }
                     if (index == DAT_LastTeamMemberIndex::instance) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 514,
                             DAT_ButtonX::instance - 6, DAT_ButtonY::instance - 6,
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 513, 0);
@@ -173,25 +172,25 @@ namespace UI {
                     // counted from wood on, in a statement of its own (inside the test the match is lost)
                     resource -= OpenSHC::Game::Resources::RT_WOOD;
                     if (resource >= 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
                             resource + 580, DAT_ButtonX::instance + 60, DAT_ButtonY::instance - 12,
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 603, blend);
                     }
                     if (DAT_GameState::instance.playerDataArray[button].isNotNervousByEnemyTroopValue) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
                             DAT_00df42b0::instance + 578, DAT_ButtonX::instance + 60, DAT_ButtonY::instance + 60,
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 603, blend);
                     }
                     if (DAT_GameState::instance.playerDataArray[button].requestStateUnk == 1) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 576,
                             DAT_ButtonX::instance - 15, DAT_ButtonY::instance + 57,
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 577, blend);
                     }
                     if (DAT_GameState::instance.playerDataArray[button].requestStateUnk == 2) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 604,
                             DAT_ButtonX::instance - 15, DAT_ButtonY::instance + 57,
                             OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 605, blend);
@@ -225,14 +224,14 @@ namespace UI {
                                 picture = row + 1;
                             }
                         }
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, picture,
                             columnX + buttonX, buttonY + rowY, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
                             picture + 3, 0);
                     }
                 }
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+                    OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
                     buttonX + 24, buttonY + 24, buttonX + 623, DAT_ButtonH::instance + buttonY - 25, 20);
                 // button takes the ally's player ID here too, as above
                 button = DAT_SomeTeamMemberPlayerIDArray::instance[DAT_LastTeamMemberIndex::instance];
@@ -286,7 +285,7 @@ namespace UI {
                         DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .goodsRequestAmountByPlayer[button],
                         x + 5, y, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithAlphaMask,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, resource + 580,
                         DAT_TextManagerObject::instance.currentXOffset_0x0 + x + 10, y - 8,
                         OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 603, 0);
@@ -326,23 +325,23 @@ namespace UI {
                         if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray
                                 [DAT_GameState::instance.playerDataArray[button].requestedAttackTargetUnk]
                             != -1) {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                                 DAT_GameState::instance.playerDataArray[button].requestedAttackTargetUnk + 718, iconX,
                                 iconY);
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderFacesSmallUnk,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderFacesSmallUnk,
                                 DAT_TextureRenderCoreObject::ptr)(
                                 DAT_GameState::instance.playerDataArray[button].requestedAttackTargetUnk + 19,
                                 iconX + 2, iconY + 2);
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox,
-                                DAT_PencilRenderCore::ptr)(
+                            MACRO_CALL_MEMBER(
+                                OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                                 iconX, iconY, iconX + 35, iconY + 35, COL_BLACK::instance.shortValue);
                         } else {
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                                 DAT_GameState::instance.playerDataArray[button].requestedAttackTargetUnk + 718, iconX,
                                 iconY);
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                                 DAT_GameSynchronyState::instance.currentAIArray
                                         [DAT_GameState::instance.playerDataArray[button].requestedAttackTargetUnk]
@@ -381,22 +380,22 @@ namespace UI {
                 if (DAT_GameSynchronyState::instance
                         .currentPlayerFullIDArray[DAT_GameState::instance.playerDataArray[own].requestedAttackTargetUnk]
                     != -1) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                         DAT_GameState::instance.playerDataArray[own].requestedAttackTargetUnk + 718, iconX, iconY);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderFacesSmallUnk,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderFacesSmallUnk,
                         DAT_TextureRenderCoreObject::ptr)(
                         DAT_GameState::instance.playerDataArray[own].requestedAttackTargetUnk + 19, iconX + 2,
                         iconY + 2);
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                        OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                         iconX, iconY, iconX + 35, iconY + 35, COL_BLACK::instance.shortValue);
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                     DAT_GameState::instance.playerDataArray[own].requestedAttackTargetUnk + 718, iconX, iconY);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
                     DAT_GameSynchronyState::instance
                             .currentAIArray[DAT_GameState::instance.playerDataArray[own].requestedAttackTargetUnk]
@@ -406,7 +405,7 @@ namespace UI {
             }
             // above 19, and -1: a plain button (moved before the portraits, the match is lost)
             MACRO_CALL(
-                OpenSHC::UI::Rendering_Func::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk)();
+                OpenSHC::UI::Drawing_Func::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk)();
             if (!DAT_ButtonCurrentlyInteracting::instance) {
                 return;
             }

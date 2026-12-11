@@ -1,5 +1,5 @@
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuItems/SaveLoadMap.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonH.hpp"
@@ -18,7 +18,7 @@ namespace UI {
             void MenuItemRenderFunction_SaveLoadMap_Scrollbar(
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOLEnum isDragged)
             {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawScrollbar,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawScrollbar,
                     DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonH::instance,
                     thumbYPos, isDragged, thumbHeight, 0);
             }

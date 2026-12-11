@@ -8,13 +8,13 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/HoveredStateElement.hpp"
 
 namespace OpenSHC {
 namespace UI {
 
-    using OpenSHC::Commands::MappersEnum;
+    using OpenSHC::Map::MappersEnum;
     using OpenSHC::UI::HoveredStateElement;
 
 #pragma pack(push, 1)

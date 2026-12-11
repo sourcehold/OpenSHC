@@ -1,7 +1,7 @@
 #include "../OverlaySlider.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -24,7 +24,7 @@ namespace UI {
         void OverlaySlider::MenuItemRenderFunction_OverlaySlider_Slider(
             int slider, int thumbYPos, int value, int thumbHeight, BOOL isDragged)
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                 DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
                 DAT_ButtonX::instance + DAT_ButtonW::instance, DAT_ButtonY::instance + DAT_ButtonH::instance, 12);
             // the slider's title, drawn under the thumb
@@ -40,13 +40,13 @@ namespace UI {
                     textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 19, FALSE, 0);
             }
             if (!isDragged) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance + thumbYPos, DAT_ButtonY::instance,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                    DAT_ButtonX::instance + thumbYPos, DAT_ButtonY::instance,
                     DAT_ButtonX::instance + thumbYPos + thumbHeight, DAT_ButtonY::instance + DAT_ButtonH::instance,
                     COL_GREYISH_YELLOW::instance.shortValue);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance + thumbYPos, DAT_ButtonY::instance,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+                    DAT_ButtonX::instance + thumbYPos, DAT_ButtonY::instance,
                     DAT_ButtonX::instance + thumbYPos + thumbHeight, DAT_ButtonY::instance + DAT_ButtonH::instance,
                     COL_DARK_LIME::instance.shortValue);
             }

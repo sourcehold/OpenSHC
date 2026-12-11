@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
@@ -47,7 +47,7 @@ namespace UI {
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_INN, 0),
             xOrFontSize, yOrBonus, alignment, color, fontSizeOrBlendStrength, keepOffsetX, blendStrength);
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
             OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 169, DAT_MenuHandlerState::instance.x + 180,
             DAT_MenuHandlerState::instance.y + 465);
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -128,7 +128,7 @@ namespace UI {
         } else {
             yOrBonus = buildingIDOrAleCoverage < 100 ? 150 : 200;
         }
-        MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+        MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
             DAT_TextManagerObject::instance.currentXOffset_0x0 + 214 + DAT_MenuHandlerState::instance.x,
             DAT_MenuHandlerState::instance.y + 507, yOrBonus, TRUE);
         if (buildingIDOrAleCoverage < 25) {

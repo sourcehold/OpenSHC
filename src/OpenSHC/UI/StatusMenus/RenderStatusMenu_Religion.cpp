@@ -1,8 +1,8 @@
 #include "../StatusMenus.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -28,7 +28,7 @@ namespace UI {
             DAT_00b98448::instance = 0;
         }
         MACRO_CALL_MEMBER(
-            OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
+            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(
             1, DAT_MenuHandlerState::instance.x + 14, DAT_MenuHandlerState::instance.y + 489);
         // the title position is computed before the draw-buffer store, as the original orders it
         int const titleY = DAT_MenuHandlerState::instance.y + 467;
@@ -39,7 +39,7 @@ namespace UI {
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 8),
             titleX, titleY, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx,
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx,
             DAT_TextureRenderCoreObject::ptr)(0, x + 120, y + 50);
         // "Total priests"
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
@@ -79,7 +79,7 @@ namespace UI {
         } else {
             effect = 200;
         }
-        MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+        MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
             DAT_TextManagerObject::instance.currentXOffset_0x0 + 240 + x, y + 82, effect, TRUE);
         int const blessedNow
             = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -152,7 +152,7 @@ namespace UI {
             bonus += 50;
         }
         if (bonus != 0) {
-            MACRO_CALL(OpenSHC::UI::Rendering_Func::TransformAndRenderPercentage)(
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
                 DAT_TextManagerObject::instance.currentXOffset_0x0 + 250 + x, y + 140, bonus, TRUE);
         }
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;

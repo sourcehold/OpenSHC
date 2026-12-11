@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "WinDef.h"
@@ -17,7 +17,7 @@ namespace UI {
     namespace MenuItems {
         namespace General {
 
-            using OpenSHC::Commands::MappersEnum;
+            using OpenSHC::Map::MappersEnum;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
             void __cdecl MenuItemRenderFunction_General_MenuMiniMap(int param_1, ...);

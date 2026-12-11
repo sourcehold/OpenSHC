@@ -1,8 +1,8 @@
 #include "../GameSynchronyState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Commands/GameCommandScheduling.hpp"
-#include "OpenSHC/Commands/GameCommandState.hpp"
+#include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
+#include "OpenSHC/Synchrony/GameCommandState.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -11,8 +11,8 @@
 namespace OpenSHC {
 namespace Synchrony {
 
-    using Commands::GameCommandScheduling;
-    using Commands::GameCommandState;
+    using Synchrony::GameCommandScheduling;
+    using Synchrony::GameCommandState;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00489100
     void GameSynchronyState::queueCommand(GameCommandType commandType)
@@ -23,7 +23,7 @@ namespace Synchrony {
         // 1260 bytes the original clears. Needs the parameter block typed in Ghidra.
         MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
             1260, '\0', &this->DAT_GameCommandArray[this->DAT_GameCommandArrayIndex].parameters);
-        this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Commands::GCS_UNPROCESSED;
+        this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Synchrony::GCS_UNPROCESSED;
         this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk = this->DPLAYX_PlayerHandle;
         this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType = commandType;
         // a signed compare, though mapTimeInTicks is a uint
@@ -34,7 +34,7 @@ namespace Synchrony {
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].time
                 = this->commandDelay + this->mapTimeInTicksSinglePlayer;
         }
-        this->DAT_CommandActionPlan = Commands::GCS_SCHEDULE_AND_SEND;
+        this->DAT_CommandActionPlan = Synchrony::GCS_SCHEDULE_AND_SEND;
         this->DAT_PlayerIDReceiver = 0;
         this->DAT_CommandParameterOffset = 0;
         // Calls the callback function for a specific command. See "GameCommandType" for possible
@@ -56,7 +56,7 @@ namespace Synchrony {
             // game state (gold, buildings, units, ...) but operates on a meta level
             MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::transmitCommand, this)(commandType, _time,
                 (char*)this->DAT_GameCommandFixedParameterLocation, this->DAT_CommandSize, this->DAT_PlayerIDReceiver);
-            if (this->DAT_CommandActionPlan == Commands::GCS_EXECUTE) {
+            if (this->DAT_CommandActionPlan == Synchrony::GCS_EXECUTE) {
                 this->DAT_GameCommandParam5 = 0;
                 this->DAT_GameCommandParam4 = 0;
                 this->DAT_GameCommandParam3 = 0;

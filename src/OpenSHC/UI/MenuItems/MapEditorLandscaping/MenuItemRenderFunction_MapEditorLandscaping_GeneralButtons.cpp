@@ -1,10 +1,10 @@
 #include "../MapEditorLandscaping.func.hpp"
 
-#include "OpenSHC/UI/Rendering/ButtonGmData.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonBlendStrength.hpp"
@@ -31,7 +31,7 @@ namespace UI {
                 if (DAT_ButtonCurrentlyInteracting::instance) {
                     frame = 1;
                 }
-                if (mapper >= Commands::M_MAPPER_SUB_MODE_HEIGHT && mapper <= Commands::M_MAPPER_SUB_MODE_FEATURE) {
+                if (mapper >= Map::M_MAPPER_SUB_MODE_HEIGHT && mapper <= Map::M_MAPPER_SUB_MODE_FEATURE) {
                     // The sub-mode tabs: the open one shows its third picture.
                     if (DAT_GameCore::instance.activeMenuTab.buildMenuTab == mapper) {
                         frame = 2;
@@ -39,7 +39,7 @@ namespace UI {
                 } else {
                     frame = 0;
                     switch (mapper) {
-                    case Commands::M_MAPPER_AREA:
+                    case Map::M_MAPPER_AREA:
                         // The brush size, 1 to 7, three pictures each.
                         if (DAT_TileMapState::instance.editorActiveBrush > 7
                             || DAT_TileMapState::instance.editorActiveBrush < 1) {
@@ -47,10 +47,10 @@ namespace UI {
                         }
                         frame = DAT_TileMapState::instance.editorActiveBrush * 3 - 3;
                         break;
-                    case Commands::M_MAPPER_TOMAIN:
+                    case Map::M_MAPPER_TOMAIN:
                         // back to the main menu: never the current tool, so only hovering changes its picture
                         break;
-                    case Commands::M_MAPPER_SNAP_TO:
+                    case Map::M_MAPPER_SNAP_TO:
                         // each snap mode has its own three pictures: mode 1 first, then the others, then mode 0
                         if (DAT_TileMapState::instance.editorSnapToMode == 0) {
                             frame = 6;
@@ -58,7 +58,7 @@ namespace UI {
                             frame = 3;
                         }
                         break;
-                    case Commands::M_MAPPER_AREA_BACK:
+                    case Map::M_MAPPER_AREA_BACK:
                         // the area tool's back button draws nothing here
                         return;
                     default:
@@ -83,12 +83,11 @@ namespace UI {
                     ButtonGmData* const buttonGmData
                         = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
                     // the call in each arm: one call shared by both arms measures 82.5
-                    int const picture
-                        = MACRO_CALL_MEMBER(
-                              OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(FALSE)
+                    int const picture = MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
+                                            buttonGmData)(FALSE)
                         + frame;
                     if (DAT_ButtonBlendStrength::instance != 32) {
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGMWithBlending,
+                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)((OpenSHC::IO::Graphics::GmID)buttonGmData->gmId_0x0,
                             picture, DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonBlendStrength::instance);
                     }
@@ -99,10 +98,10 @@ namespace UI {
                 }
                 ButtonGmData* const buttonGmData
                     = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                int const picture = MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::ButtonGmData_Func::getPictureNumberInGm,
+                int const picture = MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
                                         buttonGmData)(FALSE)
                     + frame;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                     DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)buttonGmData->gmId_0x0, picture,
                     DAT_ButtonX::instance, DAT_ButtonY::instance);
                 // the render target first: the picture first loses the match

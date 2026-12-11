@@ -352,7 +352,7 @@ def write_patches(output_dir: pathlib.Path):
     (pathlib.Path(__file__).parent / "injected-headers" / "LinkageNeighbourAsm.hpp").read_bytes()
   )
 
-  (output_dir / "OpenSHC/UI/Rendering/TextureRenderCore/" / "RGB555To565Asm.hpp").write_bytes(
+  (output_dir / "OpenSHC/UI/Drawing/TextureRenderCore/" / "RGB555To565Asm.hpp").write_bytes(
     (pathlib.Path(__file__).parent / "injected-headers" / "RGB555To565Asm.hpp").read_bytes()
   )
 
@@ -362,6 +362,10 @@ def write_patches(output_dir: pathlib.Path):
 
   (output_dir / "OpenSHC/Map/TileMapState/" / "NeighbourFlagsGlobalAsm.hpp").write_bytes(
     (pathlib.Path(__file__).parent / "injected-headers" / "NeighbourFlagsGlobalAsm.hpp").read_bytes()
+  )
+
+  (output_dir / "OpenSHC/Map/Units/" / "TroopValueState.asm.hpp").write_bytes(
+    (pathlib.Path(__file__).parent / "injected-headers" / "TroopValueState.asm.hpp").read_bytes()
   )
 
 if not args.dry_run:
