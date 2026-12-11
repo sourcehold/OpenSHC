@@ -27095,7 +27095,7 @@ SHC_3BB0A8C1_0x004B7AB0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B7AF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B7C90 | 0.0% | Pending
+SHC_3BB0A8C1_0x004B7C90 | 86.7% | The message's text width is saved, the variable reused for the sender's name and restored, as the original's one spill slot shows; the text pointer of the first measuring call sits in a local, which lets both arms share the call's argument pushes like the original (81.7 -> 86.7); remaining: in the third call of each arm the original loads x into ecx and the text into edx before the pushes where ours loads them late into eax/edx (RegAssign rotation); locals for the text, the x or the y argument of that call compile identically
 
 SHC_3BB0A8C1_0x004B7F60 | 100.0% | Reimplemented
 
