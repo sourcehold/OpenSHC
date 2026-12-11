@@ -36277,7 +36277,7 @@ SHC_3BB0A8C1_0x004DE300 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DFB90 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DFB90 | 98.4% | The custom games filter block (DAT_00ed27a0 == 0x1f): the original keeps x in ecx and reads the height into eax between the pushes, shares the last call from push 0x11 on and hoists only the width load and two pushes; ours hoists the whole argument run and has x in eax for the last call (1052 against 1051 instructions)
 
 SHC_3BB0A8C1_0x004E0A50 | 0.0% | Pending
 
