@@ -182,6 +182,7 @@ src/OpenSHC/UI/DisplayElements/GetIfDisplayElementStateNotZero.cpp
 src/OpenSHC/UI/DisplayElements/FindDisplayElementWithID.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/aiFindBuildingToAttack.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/computeBuildingEntranceFlagsForOrientations.cpp
+src/OpenSHC/Map/Buildings/BuildingsState/determineBuildingEntranceFromCustomArea.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/determineBuildingEntranceFromKeepArea.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/resolveBuildingEntryAccessibility.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/sortBuildingIDsNeedPeasantsQueue.cpp

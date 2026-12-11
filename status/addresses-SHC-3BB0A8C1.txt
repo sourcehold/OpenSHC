@@ -6089,7 +6089,7 @@ SHC_3BB0A8C1_0x0041B11E | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0041B190 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0041B2B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0041B2B0 | 98.2% | tile sum reassociated
 
 SHC_3BB0A8C1_0x0041B6A0 | 0.0% | Pending
 
@@ -6233,7 +6233,7 @@ SHC_3BB0A8C1_0x00420A30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00420BF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00420D20 | 0.0% | Pending
+SHC_3BB0A8C1_0x00420D20 | 93.0% | outpost case kept inline (the original outlines it after the return); the rest is jump displacements
 
 SHC_3BB0A8C1_0x004217B0 | 0.0% | Pending
 
@@ -6509,7 +6509,7 @@ SHC_3BB0A8C1_0x00421A40 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00421BE0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00421D70 | 0.0% | Pending
+SHC_3BB0A8C1_0x00421D70 | 92.4% | building branch: same instructions in the same order, but the original holds the address of the building type in ecx and spills the iron and pitch shares, ours spills that address and holds the wood share in ecx
 
 SHC_3BB0A8C1_0x00422230 | 100.0% | Reimplemented
 
