@@ -36267,7 +36267,7 @@ SHC_3BB0A8C1_0x004DD100 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD300 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DD350 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DD350 | 90.7% | The objectives offset is built as -0x1e - borderHeight + bottom in the original; without the local ours builds the same three instructions but in edx for ecx, which rotates the scratch registers up to the hint loop (quick_diff 0.884 against 0.935 with the local). The TextManager load is hoisted out of the hint-revealed branch
 
 SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
