@@ -16275,7 +16275,7 @@ SHC_3BB0A8C1_0x004476AC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004476AD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004476B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004476B0 | 89.0% | the original emits two renderText2 calls for the needed branch (3 / needed+4) with only their four constant pushes hoisted and an epilogue of its own. Written as two calls ChoosePhysReg serves needed (key 18) before employees (16) and gives it eax; both arms then get the same scratch registers and FgTryHeadMerge hoists their loads too (84.6)
 
 SHC_3BB0A8C1_0x004479F8 | 0.0% | Pending
 
