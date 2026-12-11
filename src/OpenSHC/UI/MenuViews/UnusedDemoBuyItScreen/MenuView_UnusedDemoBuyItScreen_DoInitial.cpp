@@ -1,7 +1,7 @@
 #include "../UnusedDemoBuyItScreen.func.hpp"
 
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
@@ -18,7 +18,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00426600
         void UnusedDemoBuyItScreen::MenuView_UnusedDemoBuyItScreen_DoInitial()
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0,
                 0, DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
                 COL_BLACK::instance.shortValue);
             // the picture and the menu sit 24 pixels further right at 800x600
@@ -28,7 +28,7 @@ namespace UI {
                 offset = 24;
                 INT_00b960e0::instance = 24;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
                 DAT_TextureRenderCoreObject::ptr)(0,
                 (DAT_WindowAndDirectDraw::instance.resolutionX
                     - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)

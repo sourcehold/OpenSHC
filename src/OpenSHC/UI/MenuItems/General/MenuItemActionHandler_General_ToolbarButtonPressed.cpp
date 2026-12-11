@@ -14,14 +14,14 @@
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Audio/SFX/ResourceLackSFX.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
 #include "OpenSHC/Globals/DAT_00b96110.hpp"
@@ -42,7 +42,7 @@ namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
 
-        using OpenSHC::Commands::MappersEnum;
+        using OpenSHC::Map::MappersEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00444410
         void General::MenuItemActionHandler_General_ToolbarButtonPressed(MappersEnum buttonID)
@@ -88,40 +88,40 @@ namespace UI {
             DAT_00b96110::instance = 0;
             // cases in the original's block order, for the match
             switch (buttonID) {
-            case OpenSHC::Commands::M_MAPPER_WALL:
-            case OpenSHC::Commands::M_MAPPER_CRENAL:
-            case OpenSHC::Commands::M_MAPPER_STAIR:
-            case OpenSHC::Commands::M_MAPPER_WOODWALL:
+            case OpenSHC::Map::M_MAPPER_WALL:
+            case OpenSHC::Map::M_MAPPER_CRENAL:
+            case OpenSHC::Map::M_MAPPER_STAIR:
+            case OpenSHC::Map::M_MAPPER_WOODWALL:
                 if (MACRO_CALL_MEMBER(
                         OpenSHC::Game::GameStateStructures_Func::getWallTilesThatCanBeBuilt, DAT_GameState::ptr)(
                         DAT_GameSynchronyState::instance.currentPlayerSlotID, OpenSHC::Game::Resources::RT_STONE)
                     == 0) {
                     MACRO_CALL_MEMBER(OpenSHC::Audio::MissingResourceState_Func::playResourceLackSFX,
                         DAT_MissingResourceState::ptr)(1, OpenSHC::Audio::SFX::RLSFX_STONE);
-                    DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Commands::M_MAPPER_NULL;
+                    DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
                     return;
                 }
                 break;
-            case OpenSHC::Commands::M_MAPPER_DELETE:
+            case OpenSHC::Map::M_MAPPER_DELETE:
                 DAT_TileMapState::instance.placementOnWall = 0;
                 break;
-            case OpenSHC::Commands::M_MAPPER_MOAT:
+            case OpenSHC::Map::M_MAPPER_MOAT:
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR
                     || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
-                    buttonID = OpenSHC::Commands::M_MAPPER_DUGMOAT;
+                    buttonID = OpenSHC::Map::M_MAPPER_DUGMOAT;
                 }
                 break;
-            case OpenSHC::Commands::M_MAPPER_ANTIMOAT:
+            case OpenSHC::Map::M_MAPPER_ANTIMOAT:
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR
                     || DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT) {
-                    buttonID = OpenSHC::Commands::M_MAPPER_UNDUGMOAT;
+                    buttonID = OpenSHC::Map::M_MAPPER_UNDUGMOAT;
                 }
                 break;
-            case OpenSHC::Commands::M_MAPPER_TOTEST:
+            case OpenSHC::Map::M_MAPPER_TOTEST:
                 MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
                     OpenSHC::UI::Enums::MVT_MAP_EDITOR_LANDSCAPING, 0);
                 return;
-            case OpenSHC::Commands::M_MAPPER_PATROL:
+            case OpenSHC::Map::M_MAPPER_PATROL:
                 if (MACRO_CALL_MEMBER(
                         OpenSHC::Map::Units::UnitsState_Func::getUnitTypeOfFirstSelectedUnit, DAT_UnitsState::ptr)()
                     == OpenSHC::Map::Units::UT_INVALID) {
@@ -136,7 +136,7 @@ namespace UI {
                 DAT_TribesState::instance.rallyCount = 1;
                 return;
             // each building case has its own copy; MSVC merges them into the first, as the original has it
-            case OpenSHC::Commands::M_MAPPER_GRANARY: {
+            case OpenSHC::Map::M_MAPPER_GRANARY: {
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::validateBuildingCategoryReference, DAT_GameState::ptr)(
                     DAT_GameSynchronyState::instance.currentPlayerSlotID, OpenSHC::Game::Player::Enums::BEIE_GRANARY);
@@ -154,7 +154,7 @@ namespace UI {
                 }
                 break;
             }
-            case OpenSHC::Commands::M_MAPPER_STORES: {
+            case OpenSHC::Map::M_MAPPER_STORES: {
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::validateBuildingCategoryReference, DAT_GameState::ptr)(
                     DAT_GameSynchronyState::instance.currentPlayerSlotID, OpenSHC::Game::Player::Enums::BEIE_STOCKPILE);
@@ -172,7 +172,7 @@ namespace UI {
                 }
                 break;
             }
-            case OpenSHC::Commands::M_MAPPER_ARMOURY: {
+            case OpenSHC::Map::M_MAPPER_ARMOURY: {
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::validateBuildingCategoryReference, DAT_GameState::ptr)(
                     DAT_GameSynchronyState::instance.currentPlayerSlotID, OpenSHC::Game::Player::Enums::BEIE_ARMORY);
@@ -190,7 +190,7 @@ namespace UI {
                 }
                 break;
             }
-            case OpenSHC::Commands::M_MAPPER_BARRACKS_EURO: {
+            case OpenSHC::Map::M_MAPPER_BARRACKS_EURO: {
                 MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::validateBuildingCategoryReference,
                     DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID,
                     OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST);
@@ -208,7 +208,7 @@ namespace UI {
                 }
                 break;
             }
-            case OpenSHC::Commands::M_MAPPER_BARRACKS_ARAB: {
+            case OpenSHC::Map::M_MAPPER_BARRACKS_ARAB: {
                 MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::validateBuildingCategoryReference, DAT_GameState::ptr)(
                     DAT_GameSynchronyState::instance.currentPlayerSlotID, OpenSHC::Game::Player::Enums::BEIE_BARRACKS);
@@ -226,7 +226,7 @@ namespace UI {
                 }
                 break;
             }
-            case OpenSHC::Commands::M_MAPPER_ENGINEERS_GUILD: {
+            case OpenSHC::Map::M_MAPPER_ENGINEERS_GUILD: {
                 MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::validateBuildingCategoryReference,
                     DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID,
                     OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD);
@@ -244,7 +244,7 @@ namespace UI {
                 }
                 break;
             }
-            case OpenSHC::Commands::M_MAPPER_TUNNELERS_GUILD: {
+            case OpenSHC::Map::M_MAPPER_TUNNELERS_GUILD: {
                 MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::validateBuildingCategoryReference,
                     DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID,
                     OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD);
@@ -262,7 +262,7 @@ namespace UI {
                 }
                 break;
             }
-            case OpenSHC::Commands::M_MAPPER_TRADEPOST: {
+            case OpenSHC::Map::M_MAPPER_TRADEPOST: {
                 MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::validateBuildingCategoryReference,
                     DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID,
                     OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE);
@@ -280,11 +280,11 @@ namespace UI {
                 }
                 break;
             }
-            case OpenSHC::Commands::M_MAPPER_HEADS:
+            case OpenSHC::Map::M_MAPPER_HEADS:
                 DAT_TileMapState::instance.decorationVariantIndex = SEC_RNG::instance.currentNumber1 % 7;
                 MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
                 break;
-            case OpenSHC::Commands::M_MAPPER_TUNNEL_CONSTRUCTION:
+            case OpenSHC::Map::M_MAPPER_TUNNEL_CONSTRUCTION:
                 if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getTunnelerIDOnlyIfFirstSelected,
                         DAT_UnitsState::ptr)()) {
                     DAT_StopHandlingMenuItems::instance = 0;
@@ -292,43 +292,43 @@ namespace UI {
                 }
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTribesPatrolButtonPressed)(FALSE);
                 break;
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1A:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1B:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1C:
-            case OpenSHC::Commands::M_MAPPER_GATE_WOOD1D:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1A:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1B:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1C:
+            case OpenSHC::Map::M_MAPPER_GATE_WOOD1D:
                 buttonID = (MappersEnum)((DAT_TileMapState::instance.mapOrientation / 2
-                                             - OpenSHC::Commands::M_MAPPER_GATE_WOOD1A + buttonID)
+                                             - OpenSHC::Map::M_MAPPER_GATE_WOOD1A + buttonID)
                         % 4
-                    + OpenSHC::Commands::M_MAPPER_GATE_WOOD1A);
+                    + OpenSHC::Map::M_MAPPER_GATE_WOOD1A);
                 break;
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE1A:
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE1B:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE1A:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE1B:
                 buttonID = (MappersEnum)(((DAT_TileMapState::instance.mapOrientation / 2 + buttonID) & 1)
-                    + OpenSHC::Commands::M_MAPPER_GATE_STONE1A);
+                    + OpenSHC::Map::M_MAPPER_GATE_STONE1A);
                 break;
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE2A:
-            case OpenSHC::Commands::M_MAPPER_GATE_STONE2B:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE2A:
+            case OpenSHC::Map::M_MAPPER_GATE_STONE2B:
                 buttonID = (MappersEnum)(((DAT_TileMapState::instance.mapOrientation / 2 + buttonID) & 1)
-                    + OpenSHC::Commands::M_MAPPER_GATE_STONE2A);
+                    + OpenSHC::Map::M_MAPPER_GATE_STONE2A);
                 break;
-            case OpenSHC::Commands::M_MAPPER_STANCE_STAND:
+            case OpenSHC::Map::M_MAPPER_STANCE_STAND:
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::queueUnitStance, DAT_TribesState::ptr)(
                     DAT_TribesState::instance.DAT_CurrentTribeID, 0);
                 return;
-            case OpenSHC::Commands::M_MAPPER_STANCE_DEFENSIVE:
+            case OpenSHC::Map::M_MAPPER_STANCE_DEFENSIVE:
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::queueUnitStance, DAT_TribesState::ptr)(
                     DAT_TribesState::instance.DAT_CurrentTribeID, 1);
                 return;
-            case OpenSHC::Commands::M_MAPPER_STANCE_AGGRESSIVE:
+            case OpenSHC::Map::M_MAPPER_STANCE_AGGRESSIVE:
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::queueUnitStance, DAT_TribesState::ptr)(
                     DAT_TribesState::instance.DAT_CurrentTribeID, 2);
                 return;
-            case OpenSHC::Commands::M_MAPPER_CATAPULT:
-            case OpenSHC::Commands::M_MAPPER_TREBUCHET:
-            case OpenSHC::Commands::M_MAPPER_SIEGE_TOWER:
-            case OpenSHC::Commands::M_MAPPER_BATTERING_RAM:
-            case OpenSHC::Commands::M_MAPPER_PORTABLE_SHIELD:
-            case OpenSHC::Commands::M_MAPPER_ARAB_BALLISTA:
+            case OpenSHC::Map::M_MAPPER_CATAPULT:
+            case OpenSHC::Map::M_MAPPER_TREBUCHET:
+            case OpenSHC::Map::M_MAPPER_SIEGE_TOWER:
+            case OpenSHC::Map::M_MAPPER_BATTERING_RAM:
+            case OpenSHC::Map::M_MAPPER_PORTABLE_SHIELD:
+            case OpenSHC::Map::M_MAPPER_ARAB_BALLISTA:
                 if (MACRO_CALL_MEMBER(
                         OpenSHC::Map::Units::UnitsState_Func::returnFirstSelectedEngineer, DAT_UnitsState::ptr)()) {
                     MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTribesPatrolButtonPressed)(FALSE);
@@ -336,7 +336,7 @@ namespace UI {
                 }
                 DAT_StopHandlingMenuItems::instance = 0;
                 return;
-            case OpenSHC::Commands::M_MAPPER_ENGINEER_BUILD:
+            case OpenSHC::Map::M_MAPPER_ENGINEER_BUILD:
                 if (!MACRO_CALL_MEMBER(
                         OpenSHC::Map::Units::UnitsState_Func::returnFirstSelectedEngineer, DAT_UnitsState::ptr)()) {
                     int const siegeEngines
@@ -360,7 +360,7 @@ namespace UI {
                             = DAT_UnitsState::instance.unitIDSelectedCatapultOrTrebuchet;
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 0;
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UNKNOWN_86);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_86);
                         return;
                     }
                     if (siegeEngines == 2) {
@@ -368,14 +368,14 @@ namespace UI {
                             = DAT_TribesState::instance.DAT_CurrentTribeID;
                         DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 1;
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_UNKNOWN_86);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_86);
                         return;
                     }
                 }
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTribesPatrolButtonPressed)(FALSE);
                 DAT_UnitsState::instance.hasEngineerSelected = TRUE;
                 return;
-            case OpenSHC::Commands::M_MAPPER_BUILD_BACK:
+            case OpenSHC::Map::M_MAPPER_BUILD_BACK:
                 DAT_UnitsState::instance.hasEngineerSelected = FALSE;
                 return;
             }
@@ -390,31 +390,29 @@ namespace UI {
             DAT_TileMapState::instance.unitPlacementCount = 1;
             MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
                 OpenSHC::Audio::SFX::SEID_UNKNOWN_0x87);
-            if (buttonID != OpenSHC::Commands::M_MAPPER_CATAPULT
-                && buttonID != OpenSHC::Commands::M_MAPPER_ARAB_BALLISTA
-                && buttonID != OpenSHC::Commands::M_MAPPER_TREBUCHET
-                && buttonID != OpenSHC::Commands::M_MAPPER_SIEGE_TOWER
-                && buttonID != OpenSHC::Commands::M_MAPPER_BATTERING_RAM
-                && buttonID != OpenSHC::Commands::M_MAPPER_PORTABLE_SHIELD
-                && buttonID != OpenSHC::Commands::M_MAPPER_TUNNEL_CONSTRUCTION
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINT1
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINT2
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINT3
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINT4
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINT5
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINT6
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINT7
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM1
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM2
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM3
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM4
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM5
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM6
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTM7
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTE1
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTE2
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTT1
-                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Commands::M_MAPPER_PLACE_ASSEMBLY_POINTK1
+            if (buttonID != OpenSHC::Map::M_MAPPER_CATAPULT && buttonID != OpenSHC::Map::M_MAPPER_ARAB_BALLISTA
+                && buttonID != OpenSHC::Map::M_MAPPER_TREBUCHET && buttonID != OpenSHC::Map::M_MAPPER_SIEGE_TOWER
+                && buttonID != OpenSHC::Map::M_MAPPER_BATTERING_RAM
+                && buttonID != OpenSHC::Map::M_MAPPER_PORTABLE_SHIELD
+                && buttonID != OpenSHC::Map::M_MAPPER_TUNNEL_CONSTRUCTION
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINT1
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINT2
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINT3
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINT4
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINT5
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINT6
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINT7
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTM1
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTM2
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTM3
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTM4
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTM5
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTM6
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTM7
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTE1
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTE2
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTT1
+                && DAT_TileMapState::instance.currentMapperCommand != OpenSHC::Map::M_MAPPER_PLACE_ASSEMBLY_POINTK1
                 && DAT_GameCore::instance.activeMenuTab.tabType != DAT_GameCore::instance.field_0x30) {
                 DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.tabType = DAT_GameCore::instance.field_0x30;
                 MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(

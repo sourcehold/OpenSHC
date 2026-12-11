@@ -1,6 +1,6 @@
 #include "../EnterTitleOnGameStart.func.hpp"
 
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 
 #include "OpenSHC/Globals/DAT_PencilRenderCore.hpp"
@@ -14,7 +14,7 @@ namespace UI {
             void MenuModalRenderFunction_EnterTitleOnGameStart(int x, int y, int width, int height)
             {
                 // "Enter Your Title"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
                     DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 6, x, y, width, height);
             }
 

@@ -11,12 +11,12 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/UI/MenuItems/MapEditorLandscaping.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/Map/MapLockState.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -91,7 +91,7 @@ namespace UI {
                 // case 4 goes on into case 6
             case 6:
                 INT_00b95f68::instance = TRUE;
-                DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Commands::M_MAPPER_NULL;
+                DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
                 DAT_GameCore::instance.gameMode_2 = OpenSHC::Game::GM_SIEGE_THAT;
                 DAT_GameCore::instance.missionNumber1to20 = 27;
                 MACRO_CALL_MEMBER(
@@ -102,7 +102,7 @@ namespace UI {
                 DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
                 DAT_GameCore::instance.missionNumber1to20 = 31;
                 MACRO_CALL(OpenSHC::UI::MenuItems::MapEditorLandscaping_Func::
-                        MenuItemActionHandler_MapEditorLandscaping_GeneralButtons)(OpenSHC::Commands::M_MAPPER_TOMAIN);
+                        MenuItemActionHandler_MapEditorLandscaping_GeneralButtons)(OpenSHC::Map::M_MAPPER_TOMAIN);
                 INT_00b960ec::instance = TRUE;
                 break;
             case 2:

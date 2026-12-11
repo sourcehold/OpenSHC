@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/MenuItems/General.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -18,7 +18,7 @@ namespace UI {
     namespace MenuItems {
         namespace General_Func {
 
-            using OpenSHC::Commands::MappersEnum;
+            using OpenSHC::Map::MappersEnum;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00428150,

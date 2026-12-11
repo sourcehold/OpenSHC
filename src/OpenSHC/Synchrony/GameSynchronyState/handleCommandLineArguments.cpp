@@ -9,8 +9,8 @@
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -161,7 +161,7 @@ namespace Synchrony {
                     Synchrony::GameSynchronyState_Func::waitForMultiplayerHost, DAT_GameSynchronyState::ptr)();
                 MACRO_CALL_MEMBER(Game::GameStateStructures_Func::resetTeams, DAT_GameState::ptr)();
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+                    Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
             } else {
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::disconnectDPlay, this)();
             }

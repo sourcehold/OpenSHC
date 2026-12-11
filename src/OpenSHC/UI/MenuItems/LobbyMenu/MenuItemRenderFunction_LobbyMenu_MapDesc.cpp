@@ -3,9 +3,9 @@
 #include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -47,30 +47,23 @@ namespace UI {
                 int const bottom = DAT_ButtonH::instance + y + 122;
                 // written the long way round, as the original computes them (for the texts it is the strength itself)
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+                    OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
                     left, top, right - 20, bottom, (DAT_ButtonBackgroundBlendStrength::instance - 32) * 16 / 32 + 32);
                 // the lines only once the menu is fully blended in: the outline, then the column and its two squares
                 if (DAT_ButtonBackgroundBlendStrength::instance == 0) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         left - 1, top - 1, right + 1, top - 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         left - 1, bottom + 1, right + 1, bottom + 1, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         left - 1, top, left - 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         right + 1, top, right + 1, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         right - 20, top, right - 20, bottom, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         right - 20, top + 20, right, top + 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                         right - 20, bottom - 20, right, bottom - 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
                 }
             }
@@ -78,7 +71,7 @@ namespace UI {
                 || DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected == -1) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::setScreenMenuSurfaceHeightRange,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRange,
                 DAT_TextureRenderCoreObject::ptr)(y + 7, DAT_ButtonH::instance + y + 121);
             // the host shows the selected map, a guest the map the host chose. The lookup and the title are written in
             // both arms, and the title's x at each use: written once, or x - 100 in a local, the match is lost
@@ -131,7 +124,7 @@ namespace UI {
                     DAT_ButtonW::instance + 170, OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Rendering::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
+                    OpenSHC::UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
                     DAT_TextureRenderCoreObject::ptr)();
                 return;
             }
@@ -142,8 +135,7 @@ namespace UI {
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 19,
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Rendering::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
                 DAT_TextureRenderCoreObject::ptr)();
         }
 
