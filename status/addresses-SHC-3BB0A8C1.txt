@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 0.0% | Pending
+SHC_3BB0A8C1_0x00527C80 | 61.6% | Asm differs: 2276 instructions against 2157. The original takes the tribe base once (lea ebp, [eax + ecx] at 0x527c93) because tribeID is address-taken (crew pointer, disband price); our 74 subscripts re-derive it after every store. Caching it as a shifted TribesState* gets 2155 instructions but scores 55.1. UIT_MAN_SIEGE_EQUIPMENT is emitted after our epilogue, inline in the original. Fixed: UIT_DISBAND read the loop bound and the owner through tribeID after getPriceForDisbandedUnitType had written the price into it
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
