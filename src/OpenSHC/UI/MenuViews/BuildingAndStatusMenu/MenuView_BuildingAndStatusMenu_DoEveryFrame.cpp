@@ -1,9 +1,9 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
 #include "OpenSHC/UI/BuildingMenus.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/StatusMenus.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eInBuildingModes.hpp"
@@ -32,36 +32,36 @@ namespace UI {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_640x480) {
                     MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                         OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 3, 0, DAT_MenuHandlerState::instance.y + 472);
                 } else if (DAT_GameCore::instance.activeMenuTab.tabType
                     == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
                         DAT_MenuHandlerState::instance.y + 405, DAT_MenuHandlerState::instance.x + 799,
                         DAT_MenuHandlerState::instance.y + 471, COL_MAGENTA::instance.shortValue);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 4,
                         DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 405);
                 } else if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
                         DAT_MenuHandlerState::instance.y + 405, DAT_MenuHandlerState::instance.x + 799,
                         DAT_MenuHandlerState::instance.y + 471, COL_MAGENTA::instance.shortValue);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 6,
                         DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 405);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(DAT_MenuHandlerState::instance.x,
                         DAT_MenuHandlerState::instance.y + 406, DAT_MenuHandlerState::instance.x + 799,
                         DAT_MenuHandlerState::instance.y + 471, COL_MAGENTA::instance.shortValue);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_PANELS, 2,
                         DAT_MenuHandlerState::instance.x, DAT_MenuHandlerState::instance.y + 441);
                 }
                 if (DAT_00b96108::instance != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderLoadedGfx,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx,
                         DAT_TextureRenderCoreObject::ptr)(
                         0, DAT_MenuHandlerState::instance.x + 14, DAT_MenuHandlerState::instance.y + 489);
                 }
