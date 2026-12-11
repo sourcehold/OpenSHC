@@ -46361,7 +46361,7 @@ SHC_3BB0A8C1_0x0051FA70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051FB80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051FB90 | 0.0% | Pending
+SHC_3BB0A8C1_0x0051FB90 | 96.7% | Asm differs: the original loads the constant 1 into esi before the counter test and calls the fill right after zeroing the counter; ours loads 1 after the fill and zeroes the eleven counts first. With the fill written first the stores match but the constant and the tribe pointer swap esi/edi (quick_diff 0.82 against 0.97); the result does not depend on the TU symbol count (shift_sweep, 64 shifts)
 
 SHC_3BB0A8C1_0x0051FE80 | 100.0% | Reimplemented
 
