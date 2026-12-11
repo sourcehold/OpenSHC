@@ -65461,7 +65461,7 @@ SHC_3BB0A8C1_0x0056B0E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0056B970 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0056C560 | 0.0% | Pending
+SHC_3BB0A8C1_0x0056C560 | 78.2% | 78.2 with or without OPENSHC_FUNCTION_VISIBILITY_UNITS; the original loads workplaceBuildingID_1 into ebx at the top (dead in the final code) and keeps the owner in edx, so currentGameMode is compared in memory; ours has the owner in ebx and caches currentGameMode in edx, and the two hurt-SFX calls are not merged behind their first push
 
 SHC_3BB0A8C1_0x0056DAC0 | 0.0% | Pending
 
