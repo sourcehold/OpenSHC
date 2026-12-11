@@ -1,7 +1,7 @@
 #include "../NewEventAction.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -19,7 +19,7 @@ namespace UI {
         void NewEventAction::MenuModalRenderFunction_NewEventAction(int x, int y, int width, int height)
         {
             // "Event Actions"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawHeaderTextBanner,
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
                 DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 103, x, y, width, height);
             // the actions that repeat label their two fields
             switch (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]

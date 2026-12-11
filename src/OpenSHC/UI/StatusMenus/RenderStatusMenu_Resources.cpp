@@ -1,7 +1,7 @@
 #include "../StatusMenus.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -38,9 +38,8 @@ namespace UI {
             int const amount
                 = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                       .currentResources[DAT_StockpileMenuResourceTypes::instance[good]];
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::renderGM,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                DAT_StockpileMenuResourceIcons::instance[good],
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, DAT_StockpileMenuResourceIcons::instance[good],
                 DAT_StockpileIconsPositionNudges::instance[good].x + iconX,
                 DAT_StockpileIconsPositionNudges::instance[good].y + top);
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(

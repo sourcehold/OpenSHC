@@ -2,12 +2,12 @@
   path: 'OpenSHC/Map/Buildings/BuildingsState.func.hpp'
 */
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.hpp"
 #include "OpenSHC/Map/Buildings/Enums/BuildingEntranceSearchResult.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
@@ -15,9 +15,9 @@ namespace Map {
     namespace Buildings {
         namespace BuildingsState_Func {
 
-            using OpenSHC::Commands::MappersEnum;
             using OpenSHC::Game::Resources::ResourceType;
             using OpenSHC::IO::PackagedFileMagicNum;
+            using OpenSHC::Map::MappersEnum;
             using OpenSHC::Map::Buildings::BuildingType;
             using OpenSHC::Map::Buildings::Enums::BuildingEntranceSearchResult;
             using OpenSHC::Map::Units::UnitType;

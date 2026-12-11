@@ -5,9 +5,9 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -49,7 +49,7 @@ namespace UI {
                         = DAT_BuildingsState::instance.menuSelectedBuildingID;
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = unitType;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Commands::GCT_RECRUIT_UNIT);
+                        Synchrony::GCT_RECRUIT_UNIT);
                     MACRO_CALL(Helpers_Func::CheckIfEnoughGoldForLadderman)();
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
                         Audio::SFX::SEID_BUTTON_CLICK_01);

@@ -1,7 +1,7 @@
 #include "../BinkControlClass.func.hpp"
 
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Rendering/Bink/UnsortedBinkFlag.hpp"
 #include "OpenSHC/UI/Menu.hpp"
@@ -70,7 +70,7 @@ namespace Rendering {
                     menu->yPosition = menuBorderHeight;
                     DAT_MenuHandlerState::instance.y = menuBorderHeight;
                     DAT_MenuHandlerState::instance.x = menuBorderWidth;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox,
+                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
                         DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX,
                         DAT_WindowAndDirectDraw::instance.resolutionY, COL_BLACK::instance.shortValue);
                 }

@@ -1,6 +1,6 @@
 #include "../AICState.func.hpp"
 
-#include "OpenSHC/Commands/MappersEnum.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 
@@ -8,9 +8,9 @@ namespace OpenSHC {
 namespace AI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB5B0
-    BOOLEnum AICState::shouldNotBeBuildingHovel(int playerID, Commands::MappersEnum mapper)
+    BOOLEnum AICState::shouldNotBeBuildingHovel(int playerID, Map::MappersEnum mapper)
     {
-        if (mapper != Commands::M_MAPPER_HOVEL) {
+        if (mapper != Map::M_MAPPER_HOVEL) {
             return FALSE;
         }
 

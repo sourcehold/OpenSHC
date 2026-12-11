@@ -42,7 +42,7 @@ namespace Game {
             int field_0x80[10]; // 0x00000080 length: 40
             int hitsDealtToPlayerArray[9]; // 0x000000A8 length: 36
             int emenyHitArray[9]; // 0x000000CC length: 36
-            int field_0xf0[2]; // 0x000000F0 length: 8
+            char hintRevealed[8]; // 0x000000F0 length: 8
             int multiplayerUnitSameTileLinkageTimeWindow; // 0x000000F8 length: 4
             dword gameOverTime; // 0x000000FC length: 4
             int drunkenManStatus; // 0x00000100 length: 4

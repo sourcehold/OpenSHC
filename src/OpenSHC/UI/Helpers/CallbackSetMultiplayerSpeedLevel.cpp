@@ -4,8 +4,8 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -19,7 +19,7 @@ namespace UI {
     void Helpers::CallbackSetMultiplayerSpeedLevel()
     {
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-            Commands::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
+            Synchrony::GCT_CHANGE_GAME_INTENSITY_OR_BALANCE);
         DAT_GameSynchronyState::instance.field_0x1072e8 = -1;
         DAT_GameSynchronyState::instance.field_0x1072ec = -1;
         // "Game Speed"
@@ -37,7 +37,7 @@ namespace UI {
             .DAT_ChatMessageReceiverArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 0;
         DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = 10000;
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-            Commands::GCT_TAUNT_OR_CHAT);
+            Synchrony::GCT_TAUNT_OR_CHAT);
         MACRO_CALL_MEMBER(Text::UserTextHandler_Func::clearEntry, DAT_UserTextHandlerState::ptr)(
             DAT_UserTextHandlerState::instance.textArrayIndex);
     }

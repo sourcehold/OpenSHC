@@ -1053,7 +1053,7 @@ PUBLIC ?instance@?$Extern@VMenuHandlerState@UI@OpenSHC@@$0PCLDJA@@StructResolver
 
 PUBLIC ?instance@?$Extern@VFilePackager@IO@OpenSHC@@$0PCLDNA@@StructResolver@@2VFilePackager@IO@OpenSHC@@A
 
-PUBLIC ?instance@?$Extern@VAlphaAndButtonSurface@Rendering@UI@OpenSHC@@$0PCMHLM@@StructResolver@@2VAlphaAndButtonSurface@Rendering@UI@OpenSHC@@A
+PUBLIC ?instance@?$Extern@VAlphaAndButtonSurface@Drawing@UI@OpenSHC@@$0PCMHLM@@StructResolver@@2VAlphaAndButtonSurface@Drawing@UI@OpenSHC@@A
 
 PUBLIC ?instance@?$Extern@VHoveredState@UI@OpenSHC@@$0PCMHNA@@StructResolver@@2VHoveredState@UI@OpenSHC@@A
 
@@ -1063,7 +1063,7 @@ PUBLIC ?instance@?$Extern@VDecoderState@IO@OpenSHC@@$0PCMMCE@@StructResolver@@2V
 
 PUBLIC ?instance@?$Extern@VLandscapeState@Map@OpenSHC@@$0PCMMDI@@StructResolver@@2VLandscapeState@Map@OpenSHC@@A
 
-PUBLIC ?instance@?$Extern@VWindowAndDirectDraw@Rendering@UI@OpenSHC@@$0PJIDDI@@StructResolver@@2VWindowAndDirectDraw@Rendering@UI@OpenSHC@@A
+PUBLIC ?instance@?$Extern@VWindowAndDirectDraw@Drawing@UI@OpenSHC@@$0PJIDDI@@StructResolver@@2VWindowAndDirectDraw@Drawing@UI@OpenSHC@@A
 
 PUBLIC ?instance@?$Extern@VBuildingsState@Buildings@Map@OpenSHC@@$0PJIFCA@@StructResolver@@2VBuildingsState@Buildings@Map@OpenSHC@@A
 
@@ -1101,7 +1101,7 @@ PUBLIC ?instance@?$Extern@VTroopValueState@Units@Map@OpenSHC@@$0BHGDDEI@@StructR
 
 PUBLIC ?instance@?$Extern@VAIVState@AI@OpenSHC@@$0BIGGKLA@@StructResolver@@2VAIVState@AI@OpenSHC@@A
 
-PUBLIC ?instance@?$Extern@VPencilRenderCore@Rendering@UI@OpenSHC@@$0BJBNHCA@@StructResolver@@2VPencilRenderCore@Rendering@UI@OpenSHC@@A
+PUBLIC ?instance@?$Extern@VPencilRenderCore@Drawing@UI@OpenSHC@@$0BJBNHCA@@StructResolver@@2VPencilRenderCore@Drawing@UI@OpenSHC@@A
 
 PUBLIC ?instance@?$Extern@VGameSynchronyState@Synchrony@OpenSHC@@$0BJBNHGI@@StructResolver@@2VGameSynchronyState@Synchrony@OpenSHC@@A
 
@@ -1117,7 +1117,7 @@ PUBLIC ?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0BPOHMJA@@StructRes
 
 PUBLIC ?instance@?$Extern@VGameCore@Game@OpenSHC@@$0BPOHNBA@@StructResolver@@2VGameCore@Game@OpenSHC@@A
 
-PUBLIC ?instance@?$Extern@VTextureRenderCore@Rendering@UI@OpenSHC@@$0BPOKAJA@@StructResolver@@2VTextureRenderCore@Rendering@UI@OpenSHC@@A
+PUBLIC ?instance@?$Extern@VTextureRenderCore@Drawing@UI@OpenSHC@@$0BPOKAJA@@StructResolver@@2VTextureRenderCore@Drawing@UI@OpenSHC@@A
 
 PUBLIC ?instance@?$Extern@VBinkControlClass@Bink@Rendering@OpenSHC@@$0CBFHFBI@@StructResolver@@2VBinkControlClass@Bink@Rendering@OpenSHC@@A
 
@@ -1127,7 +1127,7 @@ PUBLIC ?instance@?$Extern@$$BY0DOM@E$0CBKOHOM@@StructResolver@@2PAEA
 
 PUBLIC ?instance@?$Extern@VViewportRenderState@Rendering@OpenSHC@@$0CBKOLNI@@StructResolver@@2VViewportRenderState@Rendering@OpenSHC@@A
 
-PUBLIC ?instance@?$Extern@$$BY0CHCA@E$0CDENLOA@@StructResolver@@2PAEA
+PUBLIC ?instance@?$Extern@UUnusedClass1@Global@OpenSHC@@$0CDENLOA@@StructResolver@@2UUnusedClass1@Global@OpenSHC@@A
 
 PUBLIC ?instance@?$Extern@VEntityState@Entities@Map@OpenSHC@@$0CDFADAA@@StructResolver@@2VEntityState@Entities@Map@OpenSHC@@A
 
@@ -1135,7 +1135,7 @@ PUBLIC ?instance@?$Extern@VAICState@AI@OpenSHC@@$0CDPMIOI@@StructResolver@@2VAIC
 
 PUBLIC ?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0CEADGHI@@StructResolver@@2VMenuModalComposition@UI@OpenSHC@@A
 
-PUBLIC ?instance@?$Extern@$$BY0EAA@E$0CEADGPI@@StructResolver@@2PAEA
+PUBLIC ?instance@?$Extern@UUnknownClass1@Global@OpenSHC@@$0CEADGPI@@StructResolver@@2UUnknownClass1@Global@OpenSHC@@A
 
 PUBLIC ?instance@?$Extern@VTextEditorState@Text@OpenSHC@@$0CEADKPI@@StructResolver@@2VTextEditorState@Text@OpenSHC@@A
 
@@ -1417,7 +1417,7 @@ PUBLIC ?instance@?$Extern@I$0NPFFII@@StructResolver@@2IA
 
 PUBLIC ?instance@?$Extern@I$0NPFFIM@@StructResolver@@2IA
 
-PUBLIC ?instance@?$Extern@I$0NPFFJA@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0NPFFJA@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@$$BY0CA@H$0NPFFJI@@StructResolver@@2PAHA
 
@@ -2744,7 +2744,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@VFilePackager@IO@OpenSHC@@$0PCLDNA@@StructResolver@@2VFilePackager@IO@OpenSHC@@A EQU 00F2B3D0h
 
-?instance@?$Extern@VAlphaAndButtonSurface@Rendering@UI@OpenSHC@@$0PCMHLM@@StructResolver@@2VAlphaAndButtonSurface@Rendering@UI@OpenSHC@@A EQU 00F2C7BCh
+?instance@?$Extern@VAlphaAndButtonSurface@Drawing@UI@OpenSHC@@$0PCMHLM@@StructResolver@@2VAlphaAndButtonSurface@Drawing@UI@OpenSHC@@A EQU 00F2C7BCh
 
 ?instance@?$Extern@VHoveredState@UI@OpenSHC@@$0PCMHNA@@StructResolver@@2VHoveredState@UI@OpenSHC@@A EQU 00F2C7D0h
 
@@ -2754,7 +2754,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@VLandscapeState@Map@OpenSHC@@$0PCMMDI@@StructResolver@@2VLandscapeState@Map@OpenSHC@@A EQU 00F2CC38h
 
-?instance@?$Extern@VWindowAndDirectDraw@Rendering@UI@OpenSHC@@$0PJIDDI@@StructResolver@@2VWindowAndDirectDraw@Rendering@UI@OpenSHC@@A EQU 00F98338h
+?instance@?$Extern@VWindowAndDirectDraw@Drawing@UI@OpenSHC@@$0PJIDDI@@StructResolver@@2VWindowAndDirectDraw@Drawing@UI@OpenSHC@@A EQU 00F98338h
 
 ?instance@?$Extern@VBuildingsState@Buildings@Map@OpenSHC@@$0PJIFCA@@StructResolver@@2VBuildingsState@Buildings@Map@OpenSHC@@A EQU 00F98520h
 
@@ -2792,7 +2792,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@VAIVState@AI@OpenSHC@@$0BIGGKLA@@StructResolver@@2VAIVState@AI@OpenSHC@@A EQU 01866AB0h
 
-?instance@?$Extern@VPencilRenderCore@Rendering@UI@OpenSHC@@$0BJBNHCA@@StructResolver@@2VPencilRenderCore@Rendering@UI@OpenSHC@@A EQU 0191D720h
+?instance@?$Extern@VPencilRenderCore@Drawing@UI@OpenSHC@@$0BJBNHCA@@StructResolver@@2VPencilRenderCore@Drawing@UI@OpenSHC@@A EQU 0191D720h
 
 ?instance@?$Extern@VGameSynchronyState@Synchrony@OpenSHC@@$0BJBNHGI@@StructResolver@@2VGameSynchronyState@Synchrony@OpenSHC@@A EQU 0191D768h
 
@@ -2808,7 +2808,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@VGameCore@Game@OpenSHC@@$0BPOHNBA@@StructResolver@@2VGameCore@Game@OpenSHC@@A EQU 01FE7D10h
 
-?instance@?$Extern@VTextureRenderCore@Rendering@UI@OpenSHC@@$0BPOKAJA@@StructResolver@@2VTextureRenderCore@Rendering@UI@OpenSHC@@A EQU 01FEA090h
+?instance@?$Extern@VTextureRenderCore@Drawing@UI@OpenSHC@@$0BPOKAJA@@StructResolver@@2VTextureRenderCore@Drawing@UI@OpenSHC@@A EQU 01FEA090h
 
 ?instance@?$Extern@VBinkControlClass@Bink@Rendering@OpenSHC@@$0CBFHFBI@@StructResolver@@2VBinkControlClass@Bink@Rendering@OpenSHC@@A EQU 02157518h
 
@@ -2818,7 +2818,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@VViewportRenderState@Rendering@OpenSHC@@$0CBKOLNI@@StructResolver@@2VViewportRenderState@Rendering@OpenSHC@@A EQU 021AEBD8h
 
-?instance@?$Extern@$$BY0CHCA@E$0CDENLOA@@StructResolver@@2PAEA EQU 0234DBE0h
+?instance@?$Extern@UUnusedClass1@Global@OpenSHC@@$0CDENLOA@@StructResolver@@2UUnusedClass1@Global@OpenSHC@@A EQU 0234DBE0h
 
 ?instance@?$Extern@VEntityState@Entities@Map@OpenSHC@@$0CDFADAA@@StructResolver@@2VEntityState@Entities@Map@OpenSHC@@A EQU 02350300h
 
@@ -2826,7 +2826,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@VMenuModalComposition@UI@OpenSHC@@$0CEADGHI@@StructResolver@@2VMenuModalComposition@UI@OpenSHC@@A EQU 02403678h
 
-?instance@?$Extern@$$BY0EAA@E$0CEADGPI@@StructResolver@@2PAEA EQU 024036F8h
+?instance@?$Extern@UUnknownClass1@Global@OpenSHC@@$0CEADGPI@@StructResolver@@2UUnknownClass1@Global@OpenSHC@@A EQU 024036F8h
 
 ?instance@?$Extern@VTextEditorState@Text@OpenSHC@@$0CEADKPI@@StructResolver@@2VTextEditorState@Text@OpenSHC@@A EQU 02403AF8h
 
@@ -3108,7 +3108,7 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@I$0NPFFIM@@StructResolver@@2IA EQU 00DF558Ch
 
-?instance@?$Extern@I$0NPFFJA@@StructResolver@@2IA EQU 00DF5590h
+?instance@?$Extern@H$0NPFFJA@@StructResolver@@2HA EQU 00DF5590h
 
 ?instance@?$Extern@$$BY0CA@H$0NPFFJI@@StructResolver@@2PAHA EQU 00DF5598h
 
