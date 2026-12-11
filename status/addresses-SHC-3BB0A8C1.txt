@@ -13685,7 +13685,7 @@ SHC_3BB0A8C1_0x004410D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00441140 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00441270 | 0.0% | Pending
+SHC_3BB0A8C1_0x00441270 | 62.0% | Frame equal (map file name buffer of 1008 bytes at the original's offset); the menu view switch as two calls (the original pushes the delay in each arm), the tech level test as <= 2, the AIV keep fallback after the AIV arm, the first loop's counter declared at the top and the saves in the original's order. Left: the original keeps the constant 1 in ebx until the AI keep loop and spills the trail type to a stack slot; ours gives ebx to the trail type at the first save (re-reading the global for either test pair or dropping the early counter does not move it), and the loop pointers and constants downstream follow
 
 SHC_3BB0A8C1_0x00441D00 | 0.0% | Pending
 
