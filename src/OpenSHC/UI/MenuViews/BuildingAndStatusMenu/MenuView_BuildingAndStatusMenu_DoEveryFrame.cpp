@@ -26,6 +26,13 @@ namespace UI {
     namespace MenuViews {
         namespace BuildingAndStatusMenu {
 
+            namespace {
+                __declspec(noinline) void RenderBuildingMenu_RecruitingBuilding_Mercpost()
+                {
+                    MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_RecruitingBuilding)();
+                }
+            }
+
             // FUNCTION: STRONGHOLDCRUSADER 0x004494E0
             void MenuView_BuildingAndStatusMenu_DoEveryFrame()
             {
@@ -68,8 +75,10 @@ namespace UI {
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 switch (DAT_GameCore::instance.activeMenuTab.inBuildingTab) {
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_BARRACKS:
-                case OpenSHC::DE::SHCDE::IBM_INSIDE_MERCPOST:
                     MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_RecruitingBuilding)();
+                    break;
+                case OpenSHC::DE::SHCDE::IBM_INSIDE_MERCPOST:
+                    RenderBuildingMenu_RecruitingBuilding_Mercpost();
                     break;
                 case OpenSHC::DE::SHCDE::IBM_INSIDE_KEEP:
                     MACRO_CALL(OpenSHC::UI::BuildingMenus_Func::RenderBuildingMenu_Keep)();
