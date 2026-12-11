@@ -6,14 +6,14 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Map/Enums/EditorAffectType.hpp"
 #include "OpenSHC/Map/Enums/LoweredViewTransition.hpp"
 #include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/Enums/MapOrientationInt.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -74,7 +74,7 @@ namespace UI {
                 MACRO_CALL(DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
                     Enums::DEID_PEOPLE_LEFT_TO_PLACE, 0);
             }
-            if (DAT_TileMapState::instance.currentMapperCommand == Commands::M_MAPPER_RIPPLE) {
+            if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_RIPPLE) {
                 MACRO_CALL(Helpers_Func::HandleWallTerrainMouseDrag)();
                 return;
             }
@@ -85,7 +85,7 @@ namespace UI {
             // a right click ends: the mapper command goes, unless the click was one of the events handled above
             if (DAT_MouseState::instance.rightClickStop) {
                 if (INT_00b9844c::instance == 0) {
-                    DAT_TileMapState::instance.currentMapperCommand = Commands::M_MAPPER_NULL;
+                    DAT_TileMapState::instance.currentMapperCommand = Map::M_MAPPER_NULL;
                     return;
                 }
                 INT_00b9844c::instance = 0;
@@ -96,12 +96,12 @@ namespace UI {
                     OpenSHC::Rendering::ViewportRenderState_Func::setupMouseTileXY, DAT_ViewportRenderState::ptr)();
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::noop1, DAT_TileMapState::ptr)(
                     DAT_ViewportRenderState::instance.viewportState.mouseFlatTile);
-                if (DAT_TileMapState::instance.currentMapperCommand != Commands::M_MAPPER_BIGROCK1
-                    && DAT_TileMapState::instance.currentMapperCommand != Commands::M_MAPPER_BIGROCK2
-                    && DAT_TileMapState::instance.currentMapperCommand != Commands::M_MAPPER_BIGROCK3
-                    && DAT_TileMapState::instance.currentMapperCommand != Commands::M_MAPPER_BIGROCK4
-                    && DAT_TileMapState::instance.currentMapperCommand != Commands::M_MAPPER_BIGROCK5) {
-                    if (DAT_TileMapState::instance.currentMapperCommand == Commands::M_MAPPER_NULL) {
+                if (DAT_TileMapState::instance.currentMapperCommand != Map::M_MAPPER_BIGROCK1
+                    && DAT_TileMapState::instance.currentMapperCommand != Map::M_MAPPER_BIGROCK2
+                    && DAT_TileMapState::instance.currentMapperCommand != Map::M_MAPPER_BIGROCK3
+                    && DAT_TileMapState::instance.currentMapperCommand != Map::M_MAPPER_BIGROCK4
+                    && DAT_TileMapState::instance.currentMapperCommand != Map::M_MAPPER_BIGROCK5) {
+                    if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_NULL) {
                         return;
                     }
                     MACRO_CALL_MEMBER(Map::TileMapState_Func::renderPreviewMapperWithBrush, DAT_TileMapState::ptr)(
@@ -170,342 +170,342 @@ namespace UI {
             // the field, not a local (a local loses the match)
             switch (DAT_TileMapState::instance.currentMapperCommand) {
             // every case in full; the compiler shares the tails by itself
-            case Commands::M_MAPPER_DELETE:
+            case Map::M_MAPPER_DELETE:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_UNIT_ERASE);
+                    Synchrony::GCT_UNIT_ERASE);
                 return;
-            case Commands::M_MAPPER_RAISE:
+            case Map::M_MAPPER_RAISE:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 1;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_RAISE_LAND);
+                    Synchrony::GCT_RAISE_LAND);
                 return;
-            case Commands::M_MAPPER_MOUNTAIN:
+            case Map::M_MAPPER_MOUNTAIN:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = 5;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_RAISE_LAND2Unk);
+                    Synchrony::GCT_RAISE_LAND2Unk);
                 return;
-            case Commands::M_MAPPER_HILL:
+            case Map::M_MAPPER_HILL:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = 3;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_RAISE_LAND2Unk);
+                    Synchrony::GCT_RAISE_LAND2Unk);
                 return;
-            case Commands::M_MAPPER_LOWER:
+            case Map::M_MAPPER_LOWER:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = -1;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_RAISE_LAND);
+                    Synchrony::GCT_RAISE_LAND);
                 return;
-            case Commands::M_MAPPER_LAND:
+            case Map::M_MAPPER_LAND:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_LAND);
+                    Synchrony::GCT_SET_LAND);
                 return;
-            case Commands::M_MAPPER_SEA:
+            case Map::M_MAPPER_SEA:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_SEA;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_NONE;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_BEACH:
+            case Map::M_MAPPER_BEACH:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_NONE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_BEACH;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_EQUALISE:
+            case Map::M_MAPPER_EQUALISE:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 1;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_TERRAIN_EQUALIZE);
+                    Synchrony::GCT_TERRAIN_EQUALIZE);
                 return;
-            case Commands::M_MAPPER_PLAIN1:
+            case Map::M_MAPPER_PLAIN1:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L2_PLATEAU_MEDIUM;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_CREATE_PLATEAU);
+                    Synchrony::GCT_CREATE_PLATEAU);
                 return;
-            case Commands::M_MAPPER_PLAIN2:
+            case Map::M_MAPPER_PLAIN2:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L2_PLATEAU_HIGH;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_CREATE_PLATEAU);
+                    Synchrony::GCT_CREATE_PLATEAU);
                 return;
-            case Commands::M_MAPPER_MIN:
-            case Commands::M_MAPPER_MAX:
+            case Map::M_MAPPER_MIN:
+            case Map::M_MAPPER_MAX:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = DAT_TileMapState::instance.mapperMax;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_TERRAIN_MIN_MAX);
+                    Synchrony::GCT_TERRAIN_MIN_MAX);
                 return;
             // rockFlagStartNumber counts on with every rock placed and starts again after 3
-            case Commands::M_MAPPER_BIGROCK1:
-            case Commands::M_MAPPER_BIGROCK2:
-            case Commands::M_MAPPER_BIGROCK3:
-            case Commands::M_MAPPER_BIGROCK4:
-            case Commands::M_MAPPER_BIGROCK5:
+            case Map::M_MAPPER_BIGROCK1:
+            case Map::M_MAPPER_BIGROCK2:
+            case Map::M_MAPPER_BIGROCK3:
+            case Map::M_MAPPER_BIGROCK4:
+            case Map::M_MAPPER_BIGROCK5:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_BIGROCKS;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Map::M_MAPPER_BIGROCKS;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = DAT_TileMapState::instance.rockFlagStartNumber
                     + DAT_TileMapState::instance.unknownBrushRelated * 4;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_PLACE_TREE_OR_ROCKUnk);
+                    Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
                 ++DAT_TileMapState::instance.rockFlagStartNumber;
                 if ((int)DAT_TileMapState::instance.rockFlagStartNumber >= 4) {
                     DAT_TileMapState::instance.rockFlagStartNumber = 0;
                 }
                 return;
-            case Commands::M_MAPPER_ROCKY:
+            case Map::M_MAPPER_ROCKY:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_ROCKY;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_NONE;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_STONES:
+            case Map::M_MAPPER_STONES:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_NONE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
             // param 4 is the river's kind: 0 river, 16 foam, 32 ripple; a ripple takes the brush size 1 (a ripple
             // is handed to HandleWallTerrainMouseDrag above, so its arm here is not reached)
-            case Commands::M_MAPPER_RIVER:
-            case Commands::M_MAPPER_FOAM:
-            case Commands::M_MAPPER_RIPPLE:
+            case Map::M_MAPPER_RIVER:
+            case Map::M_MAPPER_FOAM:
+            case Map::M_MAPPER_RIPPLE:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_RIVER;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = 0;
-                if (DAT_TileMapState::instance.currentMapperCommand == Commands::M_MAPPER_FOAM) {
+                if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_FOAM) {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = 16;
                 }
-                if (DAT_TileMapState::instance.currentMapperCommand == Commands::M_MAPPER_RIPPLE) {
+                if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_RIPPLE) {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = 32;
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = 1;
                 }
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_FORD:
+            case Map::M_MAPPER_FORD:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_FORD;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_NONE;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_BOULDERS:
+            case Map::M_MAPPER_BOULDERS:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_BOULDERS;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_NONE;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_PEBBLES:
+            case Map::M_MAPPER_PEBBLES:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_PEBBLES;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_NONE;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_IRON:
+            case Map::M_MAPPER_IRON:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_IRON;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_NONE;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_OIL:
+            case Map::M_MAPPER_OIL:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_OIL;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_NONE;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_MARSH:
+            case Map::M_MAPPER_MARSH:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_MARSH;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_NONE;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_DUGMOAT:
+            case Map::M_MAPPER_DUGMOAT:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_MOAT;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_EARTH_AND_STONES;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_UNDUGMOAT:
+            case Map::M_MAPPER_UNDUGMOAT:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_MOAT;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_MOAT_UNDUG;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_DIRT:
+            case Map::M_MAPPER_DIRT:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_NONE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_EARTH_AND_STONES;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_GRASS:
+            case Map::M_MAPPER_GRASS:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_NONE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_OASIS_GRASS;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
-            case Commands::M_MAPPER_SCRUB:
+            case Map::M_MAPPER_SCRUB:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_NONE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_SCRUB;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
             // a tree's, a shrub's and an animal's kind is its mapper value
-            case Commands::M_MAPPER_TREE_OLIVE:
+            case Map::M_MAPPER_TREE_OLIVE:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_TREE_OLIVE;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Map::M_MAPPER_TREE_OLIVE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_PLACE_TREE_OR_ROCKUnk);
+                    Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
                 return;
-            case Commands::M_MAPPER_TREE_DATE:
+            case Map::M_MAPPER_TREE_DATE:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_TREE_DATE;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Map::M_MAPPER_TREE_DATE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_PLACE_TREE_OR_ROCKUnk);
+                    Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
                 return;
-            case Commands::M_MAPPER_SHRUB_NEEDLE_PALM_A:
-            case Commands::M_MAPPER_SHRUB_NEEDLE_PALM_B:
-            case Commands::M_MAPPER_SHRUB_NEEDLE_PALM_C:
-            case Commands::M_MAPPER_SHRUB_NEEDLE_PALM_D:
-            case Commands::M_MAPPER_SHRUB_NEEDLE_PALM_E:
-            case Commands::M_MAPPER_SHRUB_PYGMY_A:
-            case Commands::M_MAPPER_SHRUB_PYGMY_B:
-            case Commands::M_MAPPER_SHRUB_PYGMY_C:
-            case Commands::M_MAPPER_SHRUB_PYGMY_D:
-            case Commands::M_MAPPER_SHRUB_PYGMY_E:
-            case Commands::M_MAPPER_SHRUB_PIPE_CACTUS:
-            case Commands::M_MAPPER_SHRUB_SUCCULENT:
-            case Commands::M_MAPPER_SHRUB_CYCAD:
-            case Commands::M_MAPPER_SHRUB_PRICKLYPEAR:
+            case Map::M_MAPPER_SHRUB_NEEDLE_PALM_A:
+            case Map::M_MAPPER_SHRUB_NEEDLE_PALM_B:
+            case Map::M_MAPPER_SHRUB_NEEDLE_PALM_C:
+            case Map::M_MAPPER_SHRUB_NEEDLE_PALM_D:
+            case Map::M_MAPPER_SHRUB_NEEDLE_PALM_E:
+            case Map::M_MAPPER_SHRUB_PYGMY_A:
+            case Map::M_MAPPER_SHRUB_PYGMY_B:
+            case Map::M_MAPPER_SHRUB_PYGMY_C:
+            case Map::M_MAPPER_SHRUB_PYGMY_D:
+            case Map::M_MAPPER_SHRUB_PYGMY_E:
+            case Map::M_MAPPER_SHRUB_PIPE_CACTUS:
+            case Map::M_MAPPER_SHRUB_SUCCULENT:
+            case Map::M_MAPPER_SHRUB_CYCAD:
+            case Map::M_MAPPER_SHRUB_PRICKLYPEAR:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2
                     = DAT_TileMapState::instance.currentMapperCommand;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_PLACE_TREE_OR_ROCKUnk);
+                    Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
                 return;
-            case Commands::M_MAPPER_TREE_COCONUT:
+            case Map::M_MAPPER_TREE_COCONUT:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_TREE_COCONUT;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Map::M_MAPPER_TREE_COCONUT;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_PLACE_TREE_OR_ROCKUnk);
+                    Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
                 return;
-            case Commands::M_MAPPER_TREE_CHERRY:
+            case Map::M_MAPPER_TREE_CHERRY:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Commands::M_MAPPER_TREE_CHERRY;
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = Map::M_MAPPER_TREE_CHERRY;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 0;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_PLACE_TREE_OR_ROCKUnk);
+                    Synchrony::GCT_PLACE_TREE_OR_ROCKUnk);
                 return;
-            case Commands::M_MAPPER_DEER:
-            case Commands::M_MAPPER_LION:
-            case Commands::M_MAPPER_RABBIT:
-            case Commands::M_MAPPER_CAMEL:
-            case Commands::M_MAPPER_CROW_SEAGULL:
-            case Commands::M_MAPPER_SEAGULL:
+            case Map::M_MAPPER_DEER:
+            case Map::M_MAPPER_LION:
+            case Map::M_MAPPER_RABBIT:
+            case Map::M_MAPPER_CAMEL:
+            case Map::M_MAPPER_CROW_SEAGULL:
+            case Map::M_MAPPER_SEAGULL:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2
                     = DAT_TileMapState::instance.currentMapperCommand;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_CREATE_ANIMAL);
+                    Synchrony::GCT_CREATE_ANIMAL);
                 return;
-            case Commands::M_MAPPER_DUNES:
+            case Map::M_MAPPER_DUNES:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_NONE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = Map::LogicHelpers::L2_STONES_OR_DRIVEN_SANDUnk;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
             // stored as -128: the thick scrub's 128 as a signed char
-            case Commands::M_MAPPER_SCRUBGRASS:
+            case Map::M_MAPPER_SCRUBGRASS:
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = x;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = y;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = DAT_TileMapState::instance.editorActiveBrush;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_NONE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = (char)Map::LogicHelpers::L2_THICK_SCRUB;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Commands::GCT_SET_TERRAIN);
+                    Synchrony::GCT_SET_TERRAIN);
                 return;
             }
         }
