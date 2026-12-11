@@ -46861,7 +46861,7 @@ SHC_3BB0A8C1_0x005237F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00523920 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00523A30 | 0.0% | Pending
+SHC_3BB0A8C1_0x00523A30 | 94.7% | Asm differs: this now lives in a stack slot (frame 8 as in the original) and the building and pitch IDs are widened before their tests; left: the slots of this and the unit index are swapped, the original also reloads this in the loop preheader (the allocator's own split of a spilled this, which a local cannot reproduce), the owner compare has its operands the other way round and the flag-frame sum adds the index before y (no order of the four terms changes it)
 
 SHC_3BB0A8C1_0x00523B00 | 0.0% | Pending
 
