@@ -25465,7 +25465,7 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A97D0 | 47.9% | Not register-allocation-only (7 instructions of different kind): the original keeps curY and isWalkableArea in parameter stack slots, isClimbable in ebp and the constants 0x100 and 1 in edi; ours enregisters curY (ebp) and isWalkableArea (edi), spills isClimbable and uses immediates (GlobalRegAlloc candidate order); reusing the parameters explicitly for curY, next, distance and isWalkableArea measured equal or worse
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 
