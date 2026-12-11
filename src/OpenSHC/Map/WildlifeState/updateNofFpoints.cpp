@@ -45,7 +45,9 @@ namespace Map {
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][1] = 0;
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][0] = 0;
         }
-        for (int y = 5, gridY = 0; y < 405; y += 10, gridY++) {
+        for (int gridY = 0, y = 5; y < 405; y += 10, gridY++) {
+            // named outside the x loop: written inline, the map's address is folded into this induction variable
+            int const rowIndex = y * 400;
             for (int gridX = 0; gridX < 40; gridX++) {
                 int const x = gridX * 10 + 5;
                 if (!this->grid[gridX][gridY].field_0x6c || this->grid[gridX][gridY].firstMember <= 0) {
@@ -55,7 +57,7 @@ namespace Map {
                     = (short)DAT_TileMapState::instance
                           .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
                 if (separateAreaID != areaID || x < 0 || x > 399 || y < 0 || y > 399
-                    || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == '\0') {
+                    || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[rowIndex + x] == '\0') {
                     continue;
                 }
                 DAT_TroopValueState::instance.attackInfo
