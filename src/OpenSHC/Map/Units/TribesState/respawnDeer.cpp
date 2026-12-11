@@ -2,11 +2,11 @@
 
 #include "OpenSHC/Map/LandscapeState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -63,7 +63,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(Map::LandscapeState_Func::removeTree, DAT_LandscapeState::ptr)(organismID);
                 }
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createAnimal, this)(
-                    Commands::M_MAPPER_DEER, x, y, DAT_TileMapState::instance.HeightLayer[tile]);
+                    Map::M_MAPPER_DEER, x, y, DAT_TileMapState::instance.HeightLayer[tile]);
                 return;
             }
         }

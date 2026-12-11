@@ -1,6 +1,6 @@
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuViews/CrusadeMissionIntro.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_MissionDefinedData.hpp"
@@ -17,7 +17,7 @@ namespace UI {
             {
                 DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
                 // "skirmish_background.tgx"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::TextureRenderCore_Func::loadGfxFile,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                     DAT_TextureRenderCoreObject::ptr)(s_skirmish_background_tgx_005aaf8c);
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();
                 INT_00eb9ae8::instance = 0;

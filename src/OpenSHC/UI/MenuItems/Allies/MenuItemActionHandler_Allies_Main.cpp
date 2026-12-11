@@ -3,8 +3,8 @@
 #include "OpenSHC/Game/Skirmish.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
 #include "OpenSHC/Globals/DAT_00df4284.hpp"
@@ -81,7 +81,7 @@ namespace UI {
             DAT_GameSynchronyState::instance.DAT_GameCommandParam4
                 = DAT_GameSynchronyState::instance.currentPlayerSlotID;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Commands::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+                OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
         }
 
     }

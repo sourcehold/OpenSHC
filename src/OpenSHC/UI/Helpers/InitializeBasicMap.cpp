@@ -7,8 +7,8 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -31,7 +31,7 @@ namespace UI {
         DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
         DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
         // "frontend_builder2.tgx"
-        MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
+        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
             s_frontend_builder2_tgx_005a206c);
         MACRO_CALL_MEMBER(Game::GameStateStructures_Func::clearMapAndTimeAndPlayerData, DAT_GameState::ptr)();
         MACRO_CALL_MEMBER(Game::GameStateStructures_Func::clearSignpostData, DAT_GameState::ptr)();

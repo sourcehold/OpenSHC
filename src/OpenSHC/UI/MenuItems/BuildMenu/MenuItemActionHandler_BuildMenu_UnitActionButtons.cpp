@@ -4,9 +4,9 @@
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -97,7 +97,7 @@ namespace UI {
                     if (MACRO_CALL_MEMBER(
                             Map::Units::UnitsState_Func::selectionContainsTunnelersOnly, DAT_UnitsState::ptr)()) {
                         MACRO_CALL(General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                            Commands::M_MAPPER_TUNNEL_CONSTRUCTION);
+                            Map::M_MAPPER_TUNNEL_CONSTRUCTION);
                         return;
                     }
                     UnitType const unitType = MACRO_CALL_MEMBER(

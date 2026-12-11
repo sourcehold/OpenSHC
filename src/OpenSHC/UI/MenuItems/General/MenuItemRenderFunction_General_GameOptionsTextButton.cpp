@@ -1,7 +1,7 @@
 #include "../General.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/AlphaAndButtonSurface.func.hpp"
+#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -22,7 +22,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004934F0
             void MenuItemRenderFunction_General_GameOptionsTextButton(int textIndex, ...)
             {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::AlphaAndButtonSurface_Func::renderBasicButton,
+                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                     AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // one call and position per path, which MSVC merges (colour local: 100.0% -> 62.5%; x, y above: 97.2%)
                 if (!DAT_ButtonCurrentlyInteracting::instance) {
