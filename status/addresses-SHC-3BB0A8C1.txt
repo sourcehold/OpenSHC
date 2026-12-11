@@ -15485,7 +15485,7 @@ SHC_3BB0A8C1_0x004451BD | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004451BE | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004451C0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004451C0 | 69.0% | Rebuilt block by block from the listing: the mangonel/ballista and the five assembly point arms are separate copies, the flag and brazier arms share two locals (the original keeps the flag's frame, animation and height in the brazier's cost slots), two-call previews, the keep switch, the gate rotation chain and the three terrain queue calls as in the original. Left: which constants get registers (the original keeps 0 then 1 in ebx and 0 in ebp, ours 2 and 0), the final switch's decision tree (original root 324 with tables 66..177, 301..322 and 325..358; ours one table 175..358), the keep switch's default block placement, and the heads arm's tail call to nextRandomNumber1
 
 SHC_3BB0A8C1_0x0044544B | 0.0% | Pending
 
