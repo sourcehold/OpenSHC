@@ -44,8 +44,8 @@ namespace Map {
                 if (writeIndex >= 999) {
                     return;
                 }
-                y = queue.ys[readIndex];
                 x = queue.xs[readIndex];
+                y = queue.ys[readIndex];
                 DAT_TileMapState::instance.CertainPathLayer[tile] = (short)marker;
                 for (int direction = 0; direction < CD_UPPER_LIMIT; direction++) {
                     uint const candidate = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tile;
@@ -53,11 +53,12 @@ namespace Map {
                         budget--;
                         continue;
                     }
-                    short const certainPath = DAT_TileMapState::instance.CertainPathLayer[candidate];
-                    if (certainPath == marker) {
+                    // through a pointer the element is read once and kept (a short local is read from the layer again
+                    // for the second test, which costs the register y lives in)
+                    short* const pCertain = &DAT_TileMapState::instance.CertainPathLayer[candidate];
+                    if (*pCertain == marker) {
                         budget--;
-                    } else if (certainPath > 0) {
-                        DAT_TileMapState::instance.CertainPathLayer[candidate] = (short)marker;
+                    } else if (*pCertain > 0) {
                         queue.tiles[writeIndex] = candidate;
                         queue.xs[writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction]
@@ -68,6 +69,7 @@ namespace Map {
                                   .int_.yOffset
                             + y;
                         writeIndex++;
+                        *pCertain = (short)marker;
                         if (writeIndex >= 1000) {
                             writeIndex = 0;
                         }
