@@ -15,11 +15,11 @@
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
-#include "OpenSHC/Commands/MappersEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
+#include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
@@ -123,7 +123,7 @@ namespace UI {
                                 == DAT_GameSynchronyState::instance.currentPlayerSlotID))) {
                     MACRO_CALL(
                         OpenSHC::UI::MenuItems::General_Func::MenuItemActionHandler_General_ToolbarButtonPressed)(
-                        OpenSHC::Commands::M_MAPPER_DELETE);
+                        OpenSHC::Map::M_MAPPER_DELETE);
                 }
             } else if (buttonID == -5) {
                 if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -196,7 +196,7 @@ namespace UI {
                                     = DAT_TileMapState::instance.editorActiveBrush;
                                 MACRO_CALL(OpenSHC::UI::MenuItems::MapEditorLandscaping_Func::
                                         MenuItemActionHandler_MapEditorLandscaping_GeneralButtons)(
-                                    OpenSHC::Commands::M_MAPPER_TOMAIN);
+                                    OpenSHC::Map::M_MAPPER_TOMAIN);
                             } else if (buttonID == -102) {
                                 DAT_TileMapState::instance.editorActiveBrush
                                     = DAT_TileMapState::instance.savedEditorActiveBrush;
@@ -208,7 +208,7 @@ namespace UI {
                                     DAT_UnitsState::ptr)();
                                 MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
                                         MenuItemActionHandler_General_ToolbarButtonPressed)(
-                                    OpenSHC::Commands::M_MAPPER_TOTEST);
+                                    OpenSHC::Map::M_MAPPER_TOTEST);
                             }
                         }
                     } else if (buttonID >= OpenSHC::UI::Enums::BASMTT_STATUS_OVERVIEW
@@ -245,7 +245,7 @@ namespace UI {
                                 OpenSHC::UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO)) {
                             statusTab = OpenSHC::UI::Enums::BASMTT_STATUS_ARMY;
                         }
-                        DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Commands::M_MAPPER_NULL;
+                        DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
                         if (DAT_UnitsState::instance
                                 .unitCountOfSelection[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             > 0) {
@@ -274,7 +274,7 @@ namespace UI {
                         }
                     } else if (DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILD_MENU
                         || buttonID != DAT_GameCore::instance.activeMenuTab.buildMenuTab) {
-                        DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Commands::M_MAPPER_NULL;
+                        DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_NULL;
                         if (DAT_UnitsState::instance
                                 .unitCountOfSelection[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             > 0) {

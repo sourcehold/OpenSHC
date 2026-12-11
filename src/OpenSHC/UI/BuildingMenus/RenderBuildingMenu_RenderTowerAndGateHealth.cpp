@@ -2,7 +2,7 @@
 
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
-#include "OpenSHC/UI/Rendering/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/IO/Helpers/ColorUnion.hpp"
 #include "OpenSHC/Map/Buildings/Building.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -38,15 +38,15 @@ namespace UI {
         }
         int left = DAT_MenuHandlerState::instance.x + 470;
         int top = DAT_MenuHandlerState::instance.y + 467;
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
             left, top, left + 51, top + 11, COL_BLACK::instance.shortValue);
         int innerBottom = top + 10;
         int innerTop = top + 1;
         int innerLeft = left + 1;
-        MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
             innerLeft, innerTop, left + 50, innerBottom, COL_RED::instance.shortValue);
         if (percent >= 2) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Rendering::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 innerLeft, innerTop, (percent >> 1) + left, innerBottom, healthColor.shortValue);
         }
         char text[16];

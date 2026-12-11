@@ -1,6 +1,6 @@
 #include "../TextEditorState.func.hpp"
 
-#include "OpenSHC/UI/Rendering/WindowAndDirectDraw.func.hpp"
+#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TextEditorState.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
@@ -17,7 +17,7 @@ namespace Text {
         if (this->savedMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING
             || this->savedMenuViewType == UI::Enums::MVT_BUILD_MENU
             || this->savedMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
-            MACRO_CALL_MEMBER(UI::Rendering::WindowAndDirectDraw_Func::bltMapGameSurfaceToScreenMenuSurfaceComplete,
+            MACRO_CALL_MEMBER(UI::Drawing::WindowAndDirectDraw_Func::bltMapGameSurfaceToScreenMenuSurfaceComplete,
                 DAT_WindowAndDirectDraw::ptr)();
         }
         DAT_TextEditorState::instance.field_0x23960 = FALSE;

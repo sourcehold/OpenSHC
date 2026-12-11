@@ -1,7 +1,7 @@
 #include "../LobbyMenu.func.hpp"
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/Commands/GameCommandType.hpp"
+#include "OpenSHC/Synchrony/GameCommandType.hpp"
 
 #include "OpenSHC/Globals/DAT_00b960dc.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -32,7 +32,7 @@ namespace UI {
                 DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset = *currentValue;
                 if (DAT_GameSynchronyState::instance.isHost) {
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_CHANGE_MAP_SELECTION);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
                 }
                 return;
             case 4:
@@ -44,7 +44,7 @@ namespace UI {
                 *currentValue = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
                 if (DAT_GameSynchronyState::instance.isHost) {
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_CHANGE_MAP_SELECTION);
+                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
                 }
                 return;
             case 7:
@@ -55,7 +55,7 @@ namespace UI {
                     --DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
                     if (DAT_GameSynchronyState::instance.isHost) {
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_CHANGE_MAP_SELECTION);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
                     }
                 }
                 *currentValue = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
@@ -66,7 +66,7 @@ namespace UI {
                     ++DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
                     if (DAT_GameSynchronyState::instance.isHost) {
                         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Commands::GCT_CHANGE_MAP_SELECTION);
+                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_CHANGE_MAP_SELECTION);
                     }
                 }
                 *currentValue = DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;

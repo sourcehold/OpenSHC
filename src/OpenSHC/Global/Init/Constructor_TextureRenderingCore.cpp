@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Meta.func.hpp"
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/UI/Rendering/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 
@@ -12,7 +12,7 @@ namespace Global {
     // FUNCTION: STRONGHOLDCRUSADER 0x0059C9A0
     void Init::Constructor_TextureRenderingCore()
     {
-        MACRO_CALL_MEMBER(UI::Rendering::TextureRenderCore_Func::Constructor_TextureRenderCore,
+        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::Constructor_TextureRenderCore,
             DAT_TextureRenderCoreObject::ptr)(68100000, 18250000, 0);
         MACRO_CALL(OS_Func::_atexit)(Meta_Func::Destructor_TextureRenderingCore::get());
     }

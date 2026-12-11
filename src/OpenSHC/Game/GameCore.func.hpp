@@ -19,8 +19,8 @@ namespace Game {
         Constructor_GameCore;
 
         MACRO_FUNCTION_RESOLVER(
-            void (GameCore::*)(), false, Address::SHC_3BB0A8C1_0x0046B2F0, &GameCore::setViewOnExitUnk)
-        setViewOnExitUnk;
+            void (GameCore::*)(), false, Address::SHC_3BB0A8C1_0x0046B2F0, &GameCore::Destructor_GameCore)
+        Destructor_GameCore;
 
         MACRO_FUNCTION_RESOLVER(
             void (GameCore::*)(), false, Address::SHC_3BB0A8C1_0x0046B300, &GameCore::setTabToSwitchTo)
