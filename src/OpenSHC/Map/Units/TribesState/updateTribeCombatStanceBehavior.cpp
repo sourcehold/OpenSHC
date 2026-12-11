@@ -101,7 +101,7 @@ namespace Map {
                                     if ((this->tribes[tribeID].unknownAttackRelatedUpdateCounter == 0)
                                         && (this->tribes[tribeID].aggressiveStanceCounter == 0x3b)) {
                                         index = 0;
-                                        if (this->tribes[tribeID].size <= 0)
+                                        if (this->tribes[tribeID].size < 1)
                                             goto attackEnemyUnit;
                                         goto checkIdleMeleeUnits;
                                     }
