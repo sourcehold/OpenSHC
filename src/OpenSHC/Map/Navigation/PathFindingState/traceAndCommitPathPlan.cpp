@@ -2,9 +2,6 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
-#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
-#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
-#include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -18,109 +15,90 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        using namespace OpenSHC::Map::LogicHelpers;
-        using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
-
         /*
-          Walks back from (x2, y2) to (x, y) over the distances a search left in CertainPathLayer and stores the
-          directions of the steps in the path plan, two to a byte. traceMode says which steps are allowed:
-          0 any, 1 only along the PathLinkageLayer, 2 also into and out of a moat (used when climbing is illegal),
-          3 also between neighbours outside buildings on the same wall level (used for assassins).
-          If no step is found the linkage layers are rebuilt.
+          WARNING: Enum "MappersEnum": Some values do not have unique names
+         */
+        /*
+          decompilerscript: committed: 2025-01-30 21:57:43.216000
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x004A97D0
-        void PathFindingState::traceAndCommitPathPlan(uint x, uint y, uint x2, uint y2, int traceMode)
+        void PathFindingState::traceAndCommitPathPlan(uint ySpace, uint y, uint x2, uint y2, int param_5)
         {
-            if (x <= MC_MAP_XY_LIMIT_INCLUSIVE && y <= MC_MAP_XY_LIMIT_INCLUSIVE
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0
-                && x2 <= MC_MAP_XY_LIMIT_INCLUSIVE && y2 <= MC_MAP_XY_LIMIT_INCLUSIVE
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] != 0) {
+            if (ySpace <= 399 && y <= 399
+                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + ySpace] != '\0' && x2 <= 399
+                && y2 <= 399 && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * 400 + x2] != '\0') {
                 int curY = y2;
                 int next = 0;
-                int tile = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
-                int generation = DAT_TileMapState::instance.WalkLayer[tile];
-                int start = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-                int distance = DAT_TileMapState::instance.CertainPathLayer[tile];
+                int tileUnk = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
+                int distance = DAT_TileMapState::instance.CertainPathLayer[tileUnk];
+                int start = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
+                int generation = DAT_TileMapState::instance.WalkLayer[tileUnk];
                 DAT_PathFindingState::instance.field_0x94 = 0;
-                // guard and do-while: the plan index is only tested after a step
-                if (tile != start) {
+                if (tileUnk != start) {
                     do {
-                        uint const logic = DAT_TileMapState::instance.LogicLayer[tile];
-                        uint const isWall = logic & L_WALL_OR_GATEHOUSE;
-                        int best = CD_UPPER_LIMIT;
-                        uint const isMoat = logic & L_MOAT;
-                        for (int dir = 0; dir < CD_UPPER_LIMIT; dir++) {
-                            if (traceMode == 1) {
+                        uint logic = DAT_TileMapState::instance.LogicLayer[tileUnk];
+                        uint isClimbable = logic & 0x40000000;
+                        uint isWalkableArea = logic & 0x100;
+                        int best = 8;
+                        for (int dir = 0; dir < 8; dir++) {
+                            if (param_5 == 1) {
                                 if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir]
-                                        & DAT_TileMapState::instance.PathLinkageLayer[tile])
+                                        & DAT_TileMapState::instance.PathLinkageLayer[tileUnk])
                                     == 0)
                                     continue;
-                            } else if (traceMode == 2) {
+                            } else if (param_5 == 2) {
                                 if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir]
-                                        & DAT_TileMapState::instance.PathLinkageLayer[tile])
+                                        & DAT_TileMapState::instance.PathLinkageLayer[tileUnk])
                                     == 0) {
-                                    int neighbour
-                                        = DAT_TileMapState::instance.directionTranslationMatrix[curY][dir] + tile;
-                                    if (isMoat) {
-                                        if ((DAT_TileMapState::instance.LogicLayer[neighbour]
-                                                & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE
-                                                    | L_RIVER | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP
-                                                    | L_FARM_FIELD_DAIRY))
-                                            != 0) {
+                                    int n = DAT_TileMapState::instance.directionTranslationMatrix[curY][dir] + tileUnk;
+                                    if (isClimbable != 0) {
+                                        if ((DAT_TileMapState::instance.LogicLayer[n] & 0xa5014b1) != 0)
                                             continue;
-                                        }
-                                        int const neighbourHeight = DAT_TileMapState::instance.HeightLayer[neighbour];
-                                        int const height = DAT_TileMapState::instance.HeightLayer[tile];
-                                        if (height > neighbourHeight + 16) {
+                                        int heightN = DAT_TileMapState::instance.HeightLayer[n];
+                                        int high = DAT_TileMapState::instance.HeightLayer[tileUnk];
+                                        if (high > heightN + 0x10)
                                             continue;
-                                        }
-                                        if (height < neighbourHeight - 16) {
+                                        if (high < heightN - 0x10)
                                             continue;
-                                        }
-                                    } else if ((DAT_TileMapState::instance.LogicLayer[neighbour] & L_MOAT) == 0) {
+                                    } else if ((DAT_TileMapState::instance.LogicLayer[n] & 0x40000000) == 0) {
                                         continue;
                                     }
                                 }
-                            } else if (traceMode == 3) {
+                            } else if (param_5 == 3) {
                                 if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir]
-                                        & DAT_TileMapState::instance.PathLinkageLayer[tile])
+                                        & DAT_TileMapState::instance.PathLinkageLayer[tileUnk])
                                     == 0) {
-                                    if ((dir & 1) != 0) {
+                                    if ((dir & 1) != 0)
                                         continue;
-                                    }
-                                    int neighbour
-                                        = DAT_TileMapState::instance.directionTranslationMatrix[curY][dir] + tile;
-                                    int const building = DAT_TileMapState::instance.BuildingLayer[tile];
-                                    if (building != 0) {
+                                    int n = DAT_TileMapState::instance.directionTranslationMatrix[curY][dir] + tileUnk;
+                                    int const building = DAT_TileMapState::instance.BuildingLayer[tileUnk];
+                                    if (building != 0)
                                         continue;
-                                    }
-                                    if (DAT_TileMapState::instance.BuildingLayer[neighbour] != building) {
+                                    if (DAT_TileMapState::instance.BuildingLayer[n] != building)
                                         continue;
-                                    }
-                                    if (!isWall) {
-                                        if ((DAT_TileMapState::instance.LogicLayer[neighbour] & L_WALL_OR_GATEHOUSE)
-                                            == 0) {
+                                    if (isWalkableArea == 0) {
+                                        if ((DAT_TileMapState::instance.LogicLayer[n] & 0x100) == 0)
                                             continue;
-                                        }
-                                    } else if ((DAT_TileMapState::instance.LogicLayer[neighbour] & L_WALL_OR_GATEHOUSE)
-                                        != 0) {
+                                    } else if ((DAT_TileMapState::instance.LogicLayer[n] & 0x100) != 0) {
                                         continue;
                                     }
                                 }
                             }
-                            int neighbour = DAT_TileMapState::instance.directionTranslationMatrix[curY][dir] + tile;
-                            if (DAT_TileMapState::instance.WalkLayer[neighbour] == generation) {
-                                int const neighbourDistance = DAT_TileMapState::instance.CertainPathLayer[neighbour];
-                                if (neighbourDistance >= distance - 2 && neighbourDistance < distance) {
-                                    next = neighbour;
-                                    distance = neighbourDistance;
+                            int n = DAT_TileMapState::instance.directionTranslationMatrix[curY][dir] + tileUnk;
+                            if (DAT_TileMapState::instance.WalkLayer[n] == generation) {
+                                int d = DAT_TileMapState::instance.CertainPathLayer[n];
+                                if (d >= distance - 2 && d < distance) {
+                                    next = n;
+                                    distance = d;
                                     best = dir;
                                 }
                             }
                         }
-                        if (best == CD_UPPER_LIMIT) {
-                            // no step back found: count it and rebuild the linkage layers
-                            this->DAT_lWys++;
+                        if (best == 8) {
+                            /*
+                              I guess this increment means "total recomputes of the path linkage layer"
+                             */
+                            this->DAT_lWys = this->DAT_lWys + 1;
                             this->searchQueue.pathPlanIndex = 0;
                             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                   updatePathLinkageLayerForEachBuildingAtEachTile,
@@ -132,40 +110,45 @@ namespace Map {
                                 DAT_BuildingsState::ptr)();
                             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                   updatePathLinkageLayerAtTileForSomeLogicalReason,
-                                this)(tile, curY);
+                                this)(tileUnk, curY);
                             return;
                         }
-                        tile = next;
-                        curY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
-                        int const building = DAT_TileMapState::instance.BuildingLayer[tile];
-                        if ((DAT_TileMapState::instance.LogicLayer[tile]
-                                & (L_WALL_OR_GATEHOUSE | L_KEEP_NON_MANOR_HOUSE))
-                                != 0
-                            && (DAT_TileMapState::instance.LogicLayer[tile] & L_STOCKPILEUnk) == 0
-                            && (building == 0
-                                || DAT_BuildingDefinedData::instance.BuildingIsGateHouseArray
-                                        [(short)DAT_BuildingsState::instance.buildings[building].buildingType]
-                                    == 0)) {
-                            DAT_PathFindingState::instance.field_0x94++;
+                        tileUnk = next;
+                        curY = curY
+                            + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
+                        if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & 0x10000100) != 0) {
+                            int building = DAT_TileMapState::instance.BuildingLayer[tileUnk];
+                            if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & 2) == 0
+                                && (building == 0
+                                    || DAT_BuildingDefinedData::instance.BuildingIsGateHouseArray
+                                            [(short)DAT_BuildingsState::instance.buildings[building].buildingType]
+                                        == 0)) {
+                                DAT_PathFindingState::instance.field_0x94
+                                    = DAT_PathFindingState::instance.field_0x94 + 1;
+                            }
                         }
-                        // the plan stores the direction from the next tile back towards this one, the opposite of best
-                        best += 4;
-                        if (best > CD_UPPER_LIMIT - 1) {
-                            best -= CD_UPPER_LIMIT;
+                        best = best + 4;
+                        if (best > 7) {
+                            best = best - 8;
                         }
+                        /*
+                          commit path plan
+                         */
                         if ((this->searchQueue.pathPlanIndex & 1) == 0) {
-                            // even steps go into the low nibble
-                            this->searchQueue.ptrPathPlan[this->searchQueue.pathPlanIndex / 2] = (byte)best;
+                            this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2] = (byte)best;
                         } else {
-                            // odd steps go into the high nibble
-                            this->searchQueue.ptrPathPlan[this->searchQueue.pathPlanIndex / 2] &= 0xf;
-                            this->searchQueue.ptrPathPlan[this->searchQueue.pathPlanIndex / 2] += best * 16;
+                            this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2]
+                                = this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2] & 0xf;
+                            this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2]
+                                = this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2]
+                                + (byte)best * '\x10';
                         }
-                        this->searchQueue.pathPlanIndex++;
-                    } while (this->searchQueue.pathPlanIndex < 800 && tile != start);
+                        this->searchQueue.pathPlanIndex = this->searchQueue.pathPlanIndex + 1;
+                    } while ((int)this->searchQueue.pathPlanIndex < 800 && tileUnk != start);
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::reverseCurrentPathPlan, this)();
             }
+            return;
         }
 
     }

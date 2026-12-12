@@ -24353,11 +24353,11 @@ SHC_3BB0A8C1_0x00496EA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496EC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00496F90 | 0.0% | Pending
+SHC_3BB0A8C1_0x00496F90 | 82.5% | index/distance registers swapped in the loop
 
-SHC_3BB0A8C1_0x00497080 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497080 | 93.2% | Register allocation differs
 
-SHC_3BB0A8C1_0x00497180 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497180 | 97.1% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x00497280 | 100.0% | Reimplemented
 
@@ -24393,7 +24393,7 @@ SHC_3BB0A8C1_0x004999C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00499DC0 | 67.1% | signed modulo and signed byte
 
-SHC_3BB0A8C1_0x00499FA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00499FA0 | 92.9% | the original reloads the translation row of the gate for the second tile pair in the horizontal-gate arm (row kept live); ours keeps the loaded row start
 
 SHC_3BB0A8C1_0x0049A1C0 | 100.0% | Reimplemented
 
@@ -24413,7 +24413,7 @@ SHC_3BB0A8C1_0x0049AAD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049AC80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049AF50 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049AF50 | 78.3% | plain loop nest, alloc
 
 SHC_3BB0A8C1_0x0049B000 | 0.0% | Pending
 
@@ -24423,7 +24423,7 @@ SHC_3BB0A8C1_0x0049B1D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049B2B0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049B5B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049B5B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049B6B0 | 0.0% | Pending
 
@@ -24441,7 +24441,7 @@ SHC_3BB0A8C1_0x0049BCD0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049BD40 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049BE60 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049BE60 | 99.1% | Identical code (normalized 100%); only the _chkstk call target differs
 
 SHC_3BB0A8C1_0x0049C020 | 100.0% | Reimplemented
 
@@ -24693,7 +24693,7 @@ SHC_3BB0A8C1_0x0049D880 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049D970 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049DB30 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049DB30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049DDC0 | 94.0% | Two stack slots exchanged: the original has the current tile at esp+0x14 and the this spill at esp+0x18, ours the reverse; both elements have weight 5 (slot_probe.py), so the order is the QSortColors tie between them; declaration order, queue position, tile scope and the exit-check forms measured without moving it. Everything else is identical
 
@@ -24877,7 +24877,7 @@ SHC_3BB0A8C1_0x004A0E4B | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A0E50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A1230 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A1230 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A1568 | 0.0% | Pending
 
@@ -25221,7 +25221,7 @@ SHC_3BB0A8C1_0x004A3E80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A4140 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A4470 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A4470 | 88.8% | first pass: PathConnectionLayer test is cmp word mem,0 (original movsx+test), so direction takes ecx instead of edx
 
 SHC_3BB0A8C1_0x004A4500 | 0.0% | Pending
 
@@ -25251,7 +25251,7 @@ SHC_3BB0A8C1_0x004A5230 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A52D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A5320 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A5320 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A5420 | 0.0% | Pending
 
@@ -25301,7 +25301,7 @@ SHC_3BB0A8C1_0x004A7090 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A75B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A79A0 | 71.7% | The original keeps the doubled start tile (tile*2, the index into the 16-bit layers) in a stack slot of its own for the first CertainPathLayer store and both BuildingLayer reads (frame 0x18, ours 0x14); in ours it exists up to the regalloc IL and is folded back into [reg*2] inside GlobalRegAlloc (FoldTooCheapDefs); an explicit doubled local, re-reads through the queue, no local at all, volatile and an inline height helper measured, shift_sweep flat over 0-63
+SHC_3BB0A8C1_0x004A79A0 | 66.1% | kind 0.980/5: the original keeps _startTile * 2 in its own stack slot and reloads _startTile at the top of each height pass; ours enters each pass with it in ecx (2 extra jmp, 2 mov and 1 add short)
 
 SHC_3BB0A8C1_0x004A7F50 | 100.0% | Reimplemented
 
@@ -25315,7 +25315,7 @@ SHC_3BB0A8C1_0x004A83B0 | 99.0% | One register differs: dIndex*3 of the third pa
 
 SHC_3BB0A8C1_0x004A8780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A8860 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A8860 | 75.2% | building pointer adds base (add r,G), registers rotated (building/yOffset/height)
 
 SHC_3BB0A8C1_0x004A8900 | 0.0% | Pending
 
@@ -25453,7 +25453,7 @@ SHC_3BB0A8C1_0x004A91F6 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A91F7 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A9200 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A9200 | 99.4% | spill reload order before keep check
 
 SHC_3BB0A8C1_0x004A94E0 | 100.0% | Reimplemented
 
@@ -25465,7 +25465,7 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 47.9% | Not register-allocation-only (7 instructions of different kind): the original keeps curY and isWalkableArea in parameter stack slots, isClimbable in ebp and the constants 0x100 and 1 in edi; ours enregisters curY (ebp) and isWalkableArea (edi), spills isClimbable and uses immediates (GlobalRegAlloc candidate order); reusing the parameters explicitly for curY, next, distance and isWalkableArea measured equal or worse
+SHC_3BB0A8C1_0x004A97D0 | 37.9% | kind 0.961/4: this takes ebp from the prologue on (orig spilled), isClimbable takes edi, and the original's constant registers (0x100 in edi through the dir loop, reloaded at its back edge, 1 in edi at the latch) are immediates: three mov edi, imm and the entry jmp over the back-edge reload missing
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 
