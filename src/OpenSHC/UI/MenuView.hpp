@@ -36,14 +36,12 @@ namespace UI {
         void operator=(MenuView const&);
 
     public:
-        MenuView() {};
-        ~MenuView() {};
+        ~MenuView();
 
-        // Constructor
-        MenuView* Constructor_MenuView(
+        MenuView(
             MenuViewType menuID, cdeclVoidFunc* prepareMenuView, cdeclVoidFunc* doInitial, cdeclVoidFunc* doEveryFrame);
 
-        MenuView* Constructor_MenuView_Reduced(MenuViewType menuType);
+        explicit MenuView(MenuViewType menuType);
     };
 
     static_assert_cpp98_obj(sizeof(MenuView) == 24, MenuView);
