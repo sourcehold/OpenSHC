@@ -97688,7 +97688,7 @@ enum {
     SHC_3BB0A8C1_0x00EE0FB8 = 0x00EE0FB8,
     // label: DAT_UnitHasBecomeIdle
     // location:
-    // type: /int
+    // type: OpenSHC/WindowsHelper/Enums/BOOLEnum
     SHC_3BB0A8C1_0x00EE0FBC = 0x00EE0FBC,
     // label: DAT_UpdateUnitsTracker
     // location:
