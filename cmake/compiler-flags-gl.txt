@@ -525,3 +525,5 @@ src/OpenSHC/Map/Entities/IgniteFireAtMiniTile.cpp
 src/OpenSHC/Map/Units/UpdateMonk.cpp
 src/OpenSHC/Map/Units/UpdateChicken.cpp
 src/OpenSHC/Map/Units/UpdateJuggler.cpp
+src/OpenSHC/UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_TextInputRelatedUnk.cpp
+src/OpenSHC/Text/TextEditorState/helpToken.cpp
