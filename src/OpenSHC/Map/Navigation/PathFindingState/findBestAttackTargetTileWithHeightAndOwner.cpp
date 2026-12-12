@@ -160,7 +160,8 @@ namespace Map {
                 // an index loop or a step at the top of the body changes the loop as well
                 do {
                     int const arcDirection = *pArcDirection;
-                    int const neighbour = DAT_TileMapState::instance.directionTranslationMatrix[tileY][arcDirection] + tile;
+                    int const neighbour
+                        = DAT_TileMapState::instance.directionTranslationMatrix[tileY][arcDirection] + tile;
                     uint const neighbourLogic = DAT_TileMapState::instance.LogicLayer[neighbour];
                     if (DAT_TileMapState::instance.WalkLayer[neighbour] != this->searchGeneration
                         && (neighbourLogic & (L_BORDER | L_BORDER_EDGE)) == 0) {
