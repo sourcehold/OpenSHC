@@ -25935,7 +25935,7 @@ SHC_3BB0A8C1_0x004AFDA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AFE10 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B0390 | 0.0% | Pending
+SHC_3BB0A8C1_0x004B0390 | 92.2% | the original zeroes blendStrength (push edi; xor edi, edi) after the modal-dialog return, ours at entry (declared there, its benefit drops below posX and it gets edi as in the original; declared late it is served first and takes esi); the original updates posX right after the text render, before the currentPlayerFullIDArray test, ours after it (written right after the render, halfWidth is sunk past the render call)
 
 SHC_3BB0A8C1_0x004B07C0 | 100.0% | Reimplemented
 
@@ -36267,13 +36267,13 @@ SHC_3BB0A8C1_0x004DD100 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD300 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DD350 | 90.7% | The objectives offset is built as -0x1e - borderHeight + bottom in the original; without the local ours builds the same three instructions but in edx for ecx, which rotates the scratch registers up to the hint loop (quick_diff 0.884 against 0.935 with the local). The TextManager load is hoisted out of the hint-revealed branch
+SHC_3BB0A8C1_0x004DD350 | 88.6% | same instructions as the original; the inline briefing x/y loads are round-robin temps, so scratch registers from the objectives offset (edx vs ecx) to the final render are one step off
 
 SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DE300 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DE300 | 91.4% | warchest and extreme loops: the original hoists the Pos[i][1] load above the -1200 test into both arms (edx); ours loads it in each arm; register allocation
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
