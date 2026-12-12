@@ -7,7 +7,7 @@ namespace UI {
     namespace Drawing {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C7E0
-        void TextureRenderCore::Destructor_TextureRenderCore()
+        TextureRenderCore::~TextureRenderCore()
         {
             if (this->gmProcessedImageData != NULL) {
                 MACRO_CALL(OS_Func::_free_base)(this->gmProcessedImageData);
