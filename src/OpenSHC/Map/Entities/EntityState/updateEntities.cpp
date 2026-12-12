@@ -1,9 +1,9 @@
-#include "../EntityState.func.hpp"
+#include "../../../Map.func.hpp"
 
+#include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
-#include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
@@ -15,6 +15,8 @@ namespace OpenSHC {
 namespace Map {
     namespace Entities {
 
+        using Map::Entities::EntityType;
+
         // FUNCTION: STRONGHOLDCRUSADER 0x004087C0
         void EntityState::updateEntities()
         {
@@ -23,33 +25,33 @@ namespace Map {
             }
             this->totalEntityCount = 0;
             int newMaxEntityCount = 0;
-            for (DAT_CurrentEntityID::instance = 1; DAT_CurrentEntityID::instance < this->maxEntityCount;
-                DAT_CurrentEntityID::instance++) {
+            for (DAT_CurrentEntityID::instance = 1; (int)DAT_CurrentEntityID::instance < this->maxEntityCount;
+                DAT_CurrentEntityID::instance = DAT_CurrentEntityID::instance + 1) {
                 if (this->entityArray[DAT_CurrentEntityID::instance].logicalState == Enums::ELS_UNUSED) {
                     continue;
                 }
                 newMaxEntityCount = DAT_CurrentEntityID::instance + 1;
-                this->totalEntityCount++;
+                this->totalEntityCount = this->totalEntityCount + 1;
                 switch (this->entityArray[DAT_CurrentEntityID::instance].logicalState) {
-                case Enums::ELS_SPAWNED:
+                case 1:
                     this->entityArray[DAT_CurrentEntityID::instance].logicalState = Enums::ELS_ACTIVE;
                     break;
-                case Enums::ELS_SPAWNED_NO_MOVE:
+                case 5:
                     this->entityArray[DAT_CurrentEntityID::instance].logicalState = Enums::ELS_ACTIVE_NO_MOVE;
                     break;
-                case Enums::ELS_PROJECTILE_SPAWNED:
+                case 4:
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::activateProjectileEntity, this)(
                         DAT_CurrentEntityID::instance);
                     break;
-                case Enums::ELS_FADING_OUT:
+                case 7:
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::tickEntityDecayCounter, this)(
                         DAT_CurrentEntityID::instance);
                     continue;
-                case Enums::ELS_FADING_OUT_UPDATING:
+                case 8:
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::tickEntityDecayCounter, this)(
                         DAT_CurrentEntityID::instance);
                     break;
-                case Enums::ELS_REMOVE:
+                case 3:
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::deleteEntity, this)(
                         DAT_CurrentEntityID::instance);
                     continue;
@@ -62,10 +64,12 @@ namespace Map {
                 }
                 if (this->entityArray[DAT_CurrentEntityID::instance].field_0x12
                     >= this->entityArray[DAT_CurrentEntityID::instance].unkOne_1) {
-                    this->entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated++;
+                    this->entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
+                        = this->entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated + 1;
                     this->entityArray[DAT_CurrentEntityID::instance].field_0x12 = 0;
                 }
-                this->entityArray[DAT_CurrentEntityID::instance].field_0x12++;
+                this->entityArray[DAT_CurrentEntityID::instance].field_0x12
+                    = this->entityArray[DAT_CurrentEntityID::instance].field_0x12 + 1;
                 if (this->entityArray[DAT_CurrentEntityID::instance].logicalState != Enums::ELS_ACTIVE_NO_MOVE) {
                     switch (this->entityArray[DAT_CurrentEntityID::instance].entityType) {
                     case Map::Entities::ET_FIRE:
@@ -75,26 +79,31 @@ namespace Map {
                             if (this->entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated & 1) {
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::doSomethingWithOtherEntitiesOnTile,
                                     this)(DAT_CurrentEntityID::instance);
-                                this->entityArray[DAT_CurrentEntityID::instance].height++;
+                                this->entityArray[DAT_CurrentEntityID::instance].height
+                                    = this->entityArray[DAT_CurrentEntityID::instance].height + 1;
                                 short const stepX = this->entityArray[DAT_CurrentEntityID::instance].startingAngle;
                                 int const frameX
                                     = this->entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
                                 if (stepX < 0) {
                                     if (frameX % stepX == 0) {
-                                        this->entityArray[DAT_CurrentEntityID::instance].microX--;
+                                        this->entityArray[DAT_CurrentEntityID::instance].microX
+                                            = this->entityArray[DAT_CurrentEntityID::instance].microX - 1;
                                     }
                                 } else if (frameX % stepX == 0) {
-                                    this->entityArray[DAT_CurrentEntityID::instance].microX++;
+                                    this->entityArray[DAT_CurrentEntityID::instance].microX
+                                        = this->entityArray[DAT_CurrentEntityID::instance].microX + 1;
                                 }
                                 short const stepY = this->entityArray[DAT_CurrentEntityID::instance].velocityUnk;
                                 int const frameY
                                     = this->entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
                                 if (stepY < 0) {
                                     if (frameY % stepY == 0) {
-                                        this->entityArray[DAT_CurrentEntityID::instance].microY--;
+                                        this->entityArray[DAT_CurrentEntityID::instance].microY
+                                            = this->entityArray[DAT_CurrentEntityID::instance].microY - 1;
                                     }
                                 } else if (frameY % stepY == 0) {
-                                    this->entityArray[DAT_CurrentEntityID::instance].microY++;
+                                    this->entityArray[DAT_CurrentEntityID::instance].microY
+                                        = this->entityArray[DAT_CurrentEntityID::instance].microY + 1;
                                 }
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processEntityHitBuildingOrUnit,
                                     this)(DAT_CurrentEntityID::instance);
@@ -105,26 +114,31 @@ namespace Map {
                             if (this->entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated & 1) {
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::doSomethingWithOtherEntitiesOnTile,
                                     this)(DAT_CurrentEntityID::instance);
-                                this->entityArray[DAT_CurrentEntityID::instance].height++;
+                                this->entityArray[DAT_CurrentEntityID::instance].height
+                                    = this->entityArray[DAT_CurrentEntityID::instance].height + 1;
                                 int const frameX
                                     = this->entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
                                 short const stepX = this->entityArray[DAT_CurrentEntityID::instance].startingAngle;
                                 if (stepX < 0) {
                                     if (frameX % stepX == 0) {
-                                        this->entityArray[DAT_CurrentEntityID::instance].microX--;
+                                        this->entityArray[DAT_CurrentEntityID::instance].microX
+                                            = this->entityArray[DAT_CurrentEntityID::instance].microX - 1;
                                     }
                                 } else if (frameX % stepX == 0) {
-                                    this->entityArray[DAT_CurrentEntityID::instance].microX++;
+                                    this->entityArray[DAT_CurrentEntityID::instance].microX
+                                        = this->entityArray[DAT_CurrentEntityID::instance].microX + 1;
                                 }
                                 short const stepY = this->entityArray[DAT_CurrentEntityID::instance].velocityUnk;
                                 int const frameY
                                     = this->entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
                                 if (stepY < 0) {
                                     if (frameY % stepY == 0) {
-                                        this->entityArray[DAT_CurrentEntityID::instance].microY--;
+                                        this->entityArray[DAT_CurrentEntityID::instance].microY
+                                            = this->entityArray[DAT_CurrentEntityID::instance].microY - 1;
                                     }
                                 } else if (frameY % stepY == 0) {
-                                    this->entityArray[DAT_CurrentEntityID::instance].microY++;
+                                    this->entityArray[DAT_CurrentEntityID::instance].microY
+                                        = this->entityArray[DAT_CurrentEntityID::instance].microY + 1;
                                 }
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processEntityHitBuildingOrUnit,
                                     this)(DAT_CurrentEntityID::instance);
@@ -138,52 +152,67 @@ namespace Map {
                     case Map::Entities::ET_POPULARITY_POPUP:
                     case Map::Entities::ET_TRADE_BUY_POPUP:
                     case Map::Entities::ET_TRADE_SELL_POPUP:
-                        this->entityArray[DAT_CurrentEntityID::instance].height++;
+                        this->entityArray[DAT_CurrentEntityID::instance].height
+                            = this->entityArray[DAT_CurrentEntityID::instance].height + 1;
                         break;
                     case Map::Entities::ET_COW_POISON_CLOUD:
-                        this->entityArray[DAT_CurrentEntityID::instance].velocityUnk++;
+                        this->entityArray[DAT_CurrentEntityID::instance].velocityUnk
+                            = this->entityArray[DAT_CurrentEntityID::instance].velocityUnk + 1;
                         if (this->entityArray[DAT_CurrentEntityID::instance].velocityUnk > 30) {
                             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::doSomethingWithOtherEntitiesOnTile,
                                 this)(DAT_CurrentEntityID::instance);
                             if (this->entityArray[DAT_CurrentEntityID::instance].velocityUnk != 1000) {
-                                this->entityArray[DAT_CurrentEntityID::instance].graphicRotationUnk--;
-                                if (this->entityArray[DAT_CurrentEntityID::instance].graphicRotationUnk <= 0) {
+                                this->entityArray[DAT_CurrentEntityID::instance].graphicRotationUnk
+                                    = this->entityArray[DAT_CurrentEntityID::instance].graphicRotationUnk - 1;
+                                if ((short)this->entityArray[DAT_CurrentEntityID::instance].graphicRotationUnk <= 0) {
                                     this->entityArray[DAT_CurrentEntityID::instance].graphicRotationUnk
-                                        = (SEC_RNG::instance.currentNumber2 >> 8) & 0x3f;
+                                        = (short)(char)((*((char*)&SEC_RNG::instance.currentNumber2 + 1)) & 0x3f);
                                     this->entityArray[DAT_CurrentEntityID::instance].startingAngle
-                                        = (SEC_RNG::instance.currentNumber2 >> 4) & 7;
+                                        = ((char)SEC_RNG::instance.currentNumber2 >> 4) & 7U;
                                     MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
                                 }
                             }
                             this->entityArray[DAT_CurrentEntityID::instance].velocityUnk = 0;
                             switch (this->entityArray[DAT_CurrentEntityID::instance].startingAngle) {
-                            case Map::Enums::CD_NORTH:
-                                this->entityArray[DAT_CurrentEntityID::instance].microY--;
+                            case 0:
+                                this->entityArray[DAT_CurrentEntityID::instance].microY
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microY - 1;
                                 break;
-                            case Map::Enums::CD_SOUTH:
-                                this->entityArray[DAT_CurrentEntityID::instance].microY++;
+                            case 4:
+                                this->entityArray[DAT_CurrentEntityID::instance].microY
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microY + 1;
                                 break;
-                            case Map::Enums::CD_EAST:
-                                this->entityArray[DAT_CurrentEntityID::instance].microX++;
+                            case 2:
+                                this->entityArray[DAT_CurrentEntityID::instance].microX
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microX + 1;
                                 break;
-                            case Map::Enums::CD_WEST:
-                                this->entityArray[DAT_CurrentEntityID::instance].microX--;
+                            case 6:
+                                this->entityArray[DAT_CurrentEntityID::instance].microX
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microX - 1;
                                 break;
-                            case Map::Enums::CD_NORTHWEST:
-                                this->entityArray[DAT_CurrentEntityID::instance].microX--;
-                                this->entityArray[DAT_CurrentEntityID::instance].microY--;
+                            case 7:
+                                this->entityArray[DAT_CurrentEntityID::instance].microX
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microX - 1;
+                                this->entityArray[DAT_CurrentEntityID::instance].microY
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microY - 1;
                                 break;
-                            case Map::Enums::CD_NORTHEAST:
-                                this->entityArray[DAT_CurrentEntityID::instance].microX++;
-                                this->entityArray[DAT_CurrentEntityID::instance].microY--;
+                            case 1:
+                                this->entityArray[DAT_CurrentEntityID::instance].microX
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microX + 1;
+                                this->entityArray[DAT_CurrentEntityID::instance].microY
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microY - 1;
                                 break;
-                            case Map::Enums::CD_SOUTHWEST:
-                                this->entityArray[DAT_CurrentEntityID::instance].microX--;
-                                this->entityArray[DAT_CurrentEntityID::instance].microY++;
+                            case 5:
+                                this->entityArray[DAT_CurrentEntityID::instance].microX
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microX - 1;
+                                this->entityArray[DAT_CurrentEntityID::instance].microY
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microY + 1;
                                 break;
-                            case Map::Enums::CD_SOUTHEAST:
-                                this->entityArray[DAT_CurrentEntityID::instance].microX++;
-                                this->entityArray[DAT_CurrentEntityID::instance].microY++;
+                            case 3:
+                                this->entityArray[DAT_CurrentEntityID::instance].microX
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microX + 1;
+                                this->entityArray[DAT_CurrentEntityID::instance].microY
+                                    = this->entityArray[DAT_CurrentEntityID::instance].microY + 1;
                                 break;
                             }
                             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processEntityHitBuildingOrUnit, this)(
@@ -209,11 +238,13 @@ namespace Map {
                         break;
                     default:
                         this->entityArray[DAT_CurrentEntityID::instance].screenDirection
-                            = this->entityArray[DAT_CurrentEntityID::instance].orientation - 60;
+                            = (short)this->entityArray[DAT_CurrentEntityID::instance].orientation - 60;
                         this->entityArray[DAT_CurrentEntityID::instance].screenDirection
-                            -= DAT_TileMapState::instance.mapOrientation * 2;
+                            = this->entityArray[DAT_CurrentEntityID::instance].screenDirection
+                            - (short)DAT_TileMapState::instance.mapOrientation * 2;
                         if (this->entityArray[DAT_CurrentEntityID::instance].screenDirection < 0) {
-                            this->entityArray[DAT_CurrentEntityID::instance].screenDirection += 16;
+                            this->entityArray[DAT_CurrentEntityID::instance].screenDirection
+                                = this->entityArray[DAT_CurrentEntityID::instance].screenDirection + 16;
                         }
                         if (this->entityArray[DAT_CurrentEntityID::instance].speedUnk != 0.0
                             && this->entityArray[DAT_CurrentEntityID::instance].gmLookupValue != 0
@@ -241,8 +272,8 @@ namespace Map {
                         }
                     }
                 }
-                DAT_EntityDefinedData::instance
-                    .EntityCallbacks[this->entityArray[DAT_CurrentEntityID::instance].entityType]();
+                ((void (*)())DAT_EntityDefinedData::instance
+                        .EntityCallbacks[this->entityArray[DAT_CurrentEntityID::instance].entityType])();
                 if (this->entityArray[DAT_CurrentEntityID::instance].entityType == Map::Entities::ET_SEAGULLUnk) {
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processSeaGulls, this)(
                         this->entityArray[DAT_CurrentEntityID::instance].unitID_OR_seaGullID);
