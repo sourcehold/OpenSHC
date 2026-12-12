@@ -7,7 +7,7 @@ namespace Map {
     using OpenSHC::Map::LandscapeState;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3930
-    LandscapeState* LandscapeState::Construct_LandscapeState()
+    LandscapeState* LandscapeState::Constructor_LandscapeState()
     {
         this->creationTime = timeGetTime();
         MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::clearRocksAndTrees, this)();

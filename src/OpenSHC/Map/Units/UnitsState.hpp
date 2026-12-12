@@ -87,9 +87,9 @@ namespace Map {
 
             int assignPeasantToBuilding(UnitType unitType, int buildingID, int playerID, int workerIndex);
 
-            int euroRecruit(int unitType, undefined4 playersBarracksID, int playerID, int param_4);
+            int euroRecruit(int unitType, undefined4 playersBarracksID, int playerID, int onlyCheckAvailability);
 
-            int nonEuroRecruit(UnitType unitType, int recruitmentBuildingID, int playerID, int param_4);
+            int nonEuroRecruit(UnitType unitType, int recruitmentBuildingID, int playerID, int onlyCheckAvailability);
 
             void disbandUnit(int unitID);
 
