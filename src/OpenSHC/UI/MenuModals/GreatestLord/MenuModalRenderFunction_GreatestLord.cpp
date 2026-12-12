@@ -11,7 +11,6 @@
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
-#include "OpenSHC/UI/Enums/GreatestLordTableSort.hpp"
 
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -41,10 +40,10 @@ namespace UI {
                 int const textX = x + 58;
                 BOOL isDead[10];
                 int ranking[10];
-                for (int i = 0; i < countof(ranking); ++i) {
+                for (int i = 0; i < 10; ++i) {
                     ranking[i] = 0;
                 }
-                for (int i = 0; i < countof(isDead); ++i) {
+                for (int i = 0; i < 10; ++i) {
                     isDead[i] = FALSE;
                 }
                 int const frameHeight = height - 96;
@@ -77,97 +76,92 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
                     DAT_PencilRenderCore::ptr)(x + 48, y + 48, x + frameWidth - 1, y + frameHeight - 1, 20);
                 RankEntry entries[10];
-                for (int i = 0; i < countof(entries); ++i) {
+                for (int i = 0; i < 10; ++i) {
                     entries[i].player = 0;
                 }
                 // count is stepped as soon as the entry is taken (stepped at the end, the three loops keep a single
                 // entry pointer in memory and lose ~6 points)
-                // a player without a lord counts as dead only once the game has run 200 ticks past section1127 (the
-                // start tick: loadMap and LaunchSkirmishGame set it, every reader compares mapTimeInTicks with it)
                 int count;
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == OpenSHC::UI::Enums::GLTS_BY_GOLD) {
+                if (DAT_GreatestLordDefinedData::instance.tableSortBy == 1) {
                     count = 0;
-                    for (int player = 1; player < countof(DAT_GameSynchronyState::instance.finalResults.active);
-                        ++player) {
+                    for (int player = 1; player < 9; ++player) {
                         if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
                             continue;
                         }
-                        RankEntry& entry = entries[count];
-                        ++count;
-                        entry.player = player;
+                        entries[count].player = player;
                         if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer,
                                 DAT_UnitsState::ptr)(player)
                                 == 0
                             && (int)DAT_GameCore::instance.mapTimeInTicks
-                                > (int)DAT_GameCore::instance.section1127 + 200) {
+                                > (int)(DAT_GameCore::instance.section1127 + 200)) {
                             isDead[player] = TRUE;
-                            entry.value = 0;
-                            entry.tieBreaker = 0;
+                            entries[count].value = 0;
+                            entries[count].tieBreaker = 0;
+                            ++count;
                         } else {
-                            // gold first, the army breaks ties
-                            entry.value = DAT_GameState::instance.playerDataArray[player]
-                                              .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-                            if (entry.value < 0) {
-                                entry.value = 0;
+                            entries[count].value = DAT_GameState::instance.playerDataArray[player]
+                                                       .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                            if (entries[count].value < 0) {
+                                entries[count].value = 0;
                             }
-                            entry.tieBreaker = DAT_GameState::instance.playerDataArray[player].armySize;
+                            entries[count].tieBreaker = DAT_GameState::instance.playerDataArray[player].armySize;
+                            ++count;
                         }
                     }
                 }
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == OpenSHC::UI::Enums::GLTS_BY_ARMY_SIZE) {
+                if (DAT_GreatestLordDefinedData::instance.tableSortBy == 0) {
                     count = 0;
-                    for (int player = 1; player < countof(DAT_GameSynchronyState::instance.finalResults.active);
-                        ++player) {
+                    for (int player = 1; player < 9; ++player) {
                         if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
                             continue;
                         }
-                        RankEntry& entry = entries[count];
-                        ++count;
-                        entry.player = player;
+                        entries[count].player = player;
                         if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer,
                                 DAT_UnitsState::ptr)(player)
                                 == 0
                             && (int)DAT_GameCore::instance.mapTimeInTicks
-                                > (int)DAT_GameCore::instance.section1127 + 200) {
+                                > (int)(DAT_GameCore::instance.section1127 + 200)) {
                             isDead[player] = TRUE;
-                            entry.value = 0;
-                            entry.tieBreaker = 0;
+                            entries[count].value = 0;
+                            entries[count].tieBreaker = 0;
+                            ++count;
                         } else {
-                            entry.value = DAT_GameState::instance.playerDataArray[player].armySize;
-                            entry.tieBreaker = DAT_GameState::instance.playerDataArray[player]
-                                                   .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-                            if (entry.tieBreaker < 0) {
-                                entry.tieBreaker = 0;
+                            entries[count].value = DAT_GameState::instance.playerDataArray[player].armySize;
+                            entries[count].tieBreaker = DAT_GameState::instance.playerDataArray[player]
+                                                            .currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                            if (entries[count].tieBreaker < 0) {
+                                entries[count].tieBreaker = 0;
                             }
+                            ++count;
                         }
                     }
                 }
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == OpenSHC::UI::Enums::GLTS_BY_SCORE) {
+                if (DAT_GreatestLordDefinedData::instance.tableSortBy == -1) {
                     count = 0;
-                    for (int player = 1; player < countof(DAT_GameSynchronyState::instance.finalResults.active);
-                        ++player) {
+                    for (int player = 1; player < 9; ++player) {
                         if (DAT_GameSynchronyState::instance.finalResults.active[player] == 0) {
                             continue;
                         }
-                        RankEntry& entry = entries[count];
-                        ++count;
-                        entry.player = player;
+                        entries[count].player = player;
                         if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer,
                                 DAT_UnitsState::ptr)(player)
                                 == 0
                             && (int)DAT_GameCore::instance.mapTimeInTicks
-                                > (int)DAT_GameCore::instance.section1127 + 200) {
+                                > (int)(DAT_GameCore::instance.section1127 + 200)) {
                             isDead[player] = TRUE;
-                            entry.value = 0;
+                            entries[count].value = 0;
+                            entries[count].tieBreaker = 0;
+                            ++count;
                         } else {
-                            entry.value = MACRO_CALL(OpenSHC::Audio::SFX_Func::ComputePlayerPoints1)(player);
+                            entries[count].value = MACRO_CALL(OpenSHC::Audio::SFX_Func::ComputePlayerPoints1)(player);
+                            entries[count].tieBreaker = 0;
+                            ++count;
                         }
-                        entry.tieBreaker = 0;
                     }
                 }
+                int bestValue;
+                int bestTieBreaker;
                 for (int rank = 0; rank < count; ++rank) {
-                    int bestValue;
-                    int bestTieBreaker;
                     int best = -1;
                     for (int i = 0; i < count; ++i) {
                         if (entries[i].player == 0) {
@@ -187,7 +181,6 @@ namespace UI {
                     ranking[rank + 1] = entries[best].player;
                     entries[best].player = 0;
                 }
-                // ranking[1] is the first place
                 int rowY = y + 126;
                 for (int rank = 1; rank < 9; ++rank) {
                     if (rank > 1) {
@@ -232,7 +225,7 @@ namespace UI {
                             0);
                     }
                 }
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == OpenSHC::UI::Enums::GLTS_BY_GOLD) {
+                if (DAT_GreatestLordDefinedData::instance.tableSortBy == 1) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 2),
@@ -241,7 +234,7 @@ namespace UI {
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 730,
                         DAT_TextManagerObject::instance.currentXOffset_0x0 + textX + 10, y + 355);
                 }
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == OpenSHC::UI::Enums::GLTS_BY_ARMY_SIZE) {
+                if (DAT_GreatestLordDefinedData::instance.tableSortBy == 0) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 3),
@@ -250,7 +243,7 @@ namespace UI {
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 664,
                         DAT_TextManagerObject::instance.currentXOffset_0x0 + textX + 10, y + 350);
                 }
-                if (DAT_GreatestLordDefinedData::instance.tableSortBy == OpenSHC::UI::Enums::GLTS_BY_SCORE) {
+                if (DAT_GreatestLordDefinedData::instance.tableSortBy == -1) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MP_RANK, 1),
