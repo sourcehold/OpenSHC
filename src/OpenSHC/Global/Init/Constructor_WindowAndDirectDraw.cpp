@@ -14,7 +14,7 @@ namespace Global {
     {
         MACRO_CALL_MEMBER(
             UI::Drawing::WindowAndDirectDraw_Func::Constructor_WindowAndDirectDraw, DAT_WindowAndDirectDraw::ptr)();
-        MACRO_CALL(OS_Func::_atexit)(Meta_Func::Destructor_0059d4e0::get());
+        MACRO_CALL(OS_Func::_atexit)(Meta_Func::Destructor_WindowAndDirectDraw::get());
     }
 
 }
