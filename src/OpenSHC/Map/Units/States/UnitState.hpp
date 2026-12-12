@@ -32,6 +32,7 @@ namespace Map {
                 US_UNKNOWN_15 = 15, // 0x0000000F
                 US_UNKNOWN_16 = 16, // 0x00000010
                 US_MOVE_TO_DESTINATION = 101, // 0x00000065
+                US_UNKNOWN_103 = 103, // 0x00000067
                 US_CLIMBING_LADDER = 104, // 0x00000068
                 US_RALLYING = 105, // 0x00000069
                 US_MELEE_ATTACK = 106, // 0x0000006A

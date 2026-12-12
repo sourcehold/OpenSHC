@@ -47,8 +47,8 @@ namespace UI {
             restoreDXSurfaces;
 
             MACRO_FUNCTION_RESOLVER(void (WindowAndDirectDraw::*)(), false, Address::SHC_3BB0A8C1_0x0046F730,
-                &WindowAndDirectDraw::cleanDirectDraw)
-            cleanDirectDraw;
+                &WindowAndDirectDraw::Destructor_WindowAndDirectDraw)
+            Destructor_WindowAndDirectDraw;
 
             MACRO_FUNCTION_RESOLVER(void (WindowAndDirectDraw::*)(), false, Address::SHC_3BB0A8C1_0x0046F750,
                 &WindowAndDirectDraw::setWindowStyleRectAndPosition)
