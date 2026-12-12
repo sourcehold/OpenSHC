@@ -43,8 +43,8 @@ namespace Rendering {
             processBinkFrames;
 
             MACRO_FUNCTION_RESOLVER(void (BinkControlClass::*)(), false, Address::SHC_3BB0A8C1_0x004092B0,
-                &BinkControlClass::stopAllBinkPlaybackThunk)
-            stopAllBinkPlaybackThunk;
+                &BinkControlClass::Destructor_BinkControlClass)
+            Destructor_BinkControlClass;
 
         } // namespace BinkControlClass_Func
     } // namespace Bink

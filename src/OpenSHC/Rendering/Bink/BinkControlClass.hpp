@@ -68,7 +68,7 @@ namespace Rendering {
 
             void processBinkFrames();
 
-            void stopAllBinkPlaybackThunk();
+            void Destructor_BinkControlClass();
         };
 
         static_assert_cpp98_obj(sizeof(BinkControlClass) == 96, BinkControlClass);

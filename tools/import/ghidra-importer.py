@@ -364,6 +364,10 @@ def write_patches(output_dir: pathlib.Path):
     (pathlib.Path(__file__).parent / "injected-headers" / "NeighbourFlagsGlobalAsm.hpp").read_bytes()
   )
 
+  (output_dir / "OpenSHC/Map/Units/" / "TroopValueState.asm.hpp").write_bytes(
+    (pathlib.Path(__file__).parent / "injected-headers" / "TroopValueState.asm.hpp").read_bytes()
+  )
+
 if not args.dry_run:
   # TODO: 
   collection.write_to_disk(pathlib.Path(args.output_dir), overwrite_all=args.overwrite_all, no_touch_warning="THIS FILE IS AUTO GENERATED\n  Communicate changes to the dev team (e.g. via a Pull Request).\n  Changes get lost otherwise.")

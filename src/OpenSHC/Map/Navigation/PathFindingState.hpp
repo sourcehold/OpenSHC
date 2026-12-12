@@ -122,9 +122,10 @@ namespace Map {
             void findPositionForGivenClimbArea(int area, uint x, uint y);
 
             BOOLEnum findLinkageBasedPathOrWalkRadius(
-                uint x, uint y, int x2, int y2, int maxIterations, BOOLEnum continuePreviousSearch);
+                uint x, uint y, uint x2, uint y2, int maxIterations, BOOLEnum continuePreviousSearch);
 
-            BOOLEnum findSuitableSpawnLocationUnk(int x, int y, int x2, int y2, int param_5, int param_6);
+            BOOLEnum findSuitableSpawnLocationUnk(
+                int x, int y, int x2, int y2, int maxIterations, BOOLEnum continuePreviousSearch);
 
             BOOLEnum findPathUsingClimbingWithHeightMargin16(
                 uint x, uint y, uint x2, uint y2, int budget, BOOLEnum continueSearch);
@@ -288,8 +289,9 @@ namespace Map {
 
             void updatePathLinkagesInAllEightDirections(int y, int tile);
 
-            void findBestAttackTargetTileWithHeightAndOwner(int param_1, uint param_2, uint param_3, int param_4,
-                int param_5, int param_6, int param_7, int param_8, int param_9);
+            void findBestAttackTargetTileWithHeightAndOwner(int maxDistance, uint x, uint y, int direction,
+                int heightMargin, int attackFacingDirection, int targetPlayerID, int maxZoneDistance,
+                BOOLEnum isFireBallista);
 
             void storeDestinationOptionsUnk(int signpostID);
 
@@ -335,7 +337,7 @@ namespace Map {
 
             void updateClimbData();
 
-            void traceAndCommitPathPlan(uint x, uint y, uint x2, uint y2, int param_5);
+            void traceAndCommitPathPlan(uint x, uint y, uint x2, uint y2, int traceMode);
 
             dword doPathfinding(int param_1, int param_2);
 

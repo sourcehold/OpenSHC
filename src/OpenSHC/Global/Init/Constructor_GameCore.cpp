@@ -13,7 +13,7 @@ namespace Global {
     void Init::Constructor_GameCore()
     {
         MACRO_CALL_MEMBER(Game::GameCore_Func::Constructor_GameCore, DAT_GameCore::ptr)();
-        MACRO_CALL(OS_Func::_atexit)(Meta_Func::Destructor_GameCoreAndRendering::get());
+        MACRO_CALL(OS_Func::_atexit)(Meta_Func::Destructor_GameCore::get());
     }
 
 }

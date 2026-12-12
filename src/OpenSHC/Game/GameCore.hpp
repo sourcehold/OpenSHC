@@ -228,7 +228,7 @@ namespace Game {
         // Constructor
         GameCore* Constructor_GameCore();
 
-        void setViewOnExitUnk();
+        void Destructor_GameCore();
 
         void setTabToSwitchTo();
 

@@ -15,7 +15,6 @@
 #include "OpenSHC/Map/AttackInfoSubArrayElement3.hpp"
 #include "OpenSHC/Map/AttackInfoSubElement.hpp"
 #include "OpenSHC/Map/Enums/AttackWaveStateInt.hpp"
-#include "OpenSHC/Map/Units/Attack/TribeSizesPerTribeType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {
@@ -28,7 +27,6 @@ namespace Map {
     using OpenSHC::Map::AttackInfoSubArrayElement3;
     using OpenSHC::Map::AttackInfoSubElement;
     using OpenSHC::Map::Enums::AttackWaveStateInt;
-    using OpenSHC::Map::Units::Attack::TribeSizesPerTribeType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
 #pragma pack(push, 1)
@@ -136,7 +134,7 @@ namespace Map {
         char someSinglePlayerScore[50][10]; // 0x00030926 length: 500
         short attackWaveSignpostShorts[50]; // 0x00030B1A length: 100
         undefined1 padding_0x30b7e[2]; // 0x00030B7E length: 2
-        TribeSizesPerTribeType aiTribeSizesPerTribeType; // 0x00030B80 length: 160
+        int aiTribeSizesPerTribeType[40]; // 0x00030B80 length: 160
         int supportPoints; // 0x00030C20 length: 4
         int supportPointsNext; // 0x00030C24 length: 4
         AttackInfoSubArrayElement3 supportPointsArray[201]; // 0x00030C28 length: 6432

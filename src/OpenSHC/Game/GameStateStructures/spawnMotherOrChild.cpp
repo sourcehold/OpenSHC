@@ -19,6 +19,7 @@
 namespace OpenSHC {
 namespace Game {
 
+    using Map::Buildings::BuildingLogicalState;
     using Map::Buildings::BuildingType;
     using Map::Units::UnitType;
 
@@ -78,16 +79,15 @@ namespace Game {
                                 DAT_UnitsState::ptr)(playerID, playerID, motherEntryX * 8, motherEntryY * 8,
                                 DAT_TileMapState::instance.HeightLayer[motherTile], Map::Units::UT_MOTHER);
                             if (motherUnitID != 0) {
-                                DAT_BuildingsState::instance.buildings[buildingID].unitRefID = (short)motherUnitID;
+                                DAT_BuildingsState::instance.buildings[buildingID].unitRefID = motherUnitID;
                                 DAT_BuildingsState::instance.buildings[buildingID].unitRefUID
                                     = DAT_UnitsState::instance.units[motherUnitID].uid;
                                 DAT_UnitsState::instance.units[motherUnitID].workplaceBuildingUID
                                     = DAT_BuildingsState::instance.buildings[buildingID].uid;
-                                DAT_UnitsState::instance.units[motherUnitID].workplaceBuildingID_1 = (short)buildingID;
+                                DAT_UnitsState::instance.units[motherUnitID].workplaceBuildingID_1 = buildingID;
                                 --spawnBudget;
                                 DAT_BuildingsState::instance.buildings[buildingID].childSpawnCountdown
-                                    = (char)((DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1 >> 10)
-                                          % 3)
+                                    = (DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1 >> 10) % 3
                                     + 1;
                             }
                         }
@@ -98,8 +98,7 @@ namespace Game {
                         && DAT_BuildingsState::instance.buildings[buildingID].maxOccupants
                             != DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount) {
                         DAT_BuildingsState::instance.buildings[buildingID].childSpawnCountdown
-                            = (char)((DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1 >> 10) % 3)
-                            + 1;
+                            = (DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1 >> 10) % 3 + 1;
                         short childEntryX = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
                         if (childEntryX > 0) {
                             short childEntryY = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY;
@@ -114,14 +113,13 @@ namespace Game {
                                     --spawnBudget;
                                     DAT_BuildingsState::instance.buildings[buildingID]
                                         .workerID[DAT_BuildingsState::instance.buildings[buildingID]
-                                                .currentEmployeeCount] = (short)childUnitID;
+                                                .currentEmployeeCount] = childUnitID;
                                     DAT_BuildingsState::instance.buildings[buildingID].workerUID
                                         [DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount]
                                         = DAT_UnitsState::instance.units[childUnitID].uid;
                                     int workplaceUID = DAT_BuildingsState::instance.buildings[buildingID].uid;
                                     ++DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount;
-                                    DAT_UnitsState::instance.units[childUnitID].workplaceBuildingID_1
-                                        = (short)buildingID;
+                                    DAT_UnitsState::instance.units[childUnitID].workplaceBuildingID_1 = buildingID;
                                     DAT_UnitsState::instance.units[childUnitID].workplaceBuildingUID = workplaceUID;
                                 }
                             }
