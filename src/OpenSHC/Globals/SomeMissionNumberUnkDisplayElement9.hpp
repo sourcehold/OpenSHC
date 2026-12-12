@@ -11,7 +11,7 @@
 #include "OpenSHC/UI/DisplayElement.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4CBC
-// StructResolver::Instance<OpenSHC::UI::DisplayElement,14634172>::instance
+// StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement,14634172>::instance
 
 namespace OpenSHC {
 
@@ -21,3 +21,8 @@ MACRO_STRUCT_RESOLVER(DisplayElement, false, Address::SHC_3BB0A8C1_0x00DF4CBC) S
 } // namespace OpenSHC
 
 MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF4CBC);
+
+// Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.
+template <>
+struct StructResolver::Instance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF4CBC>
+    : StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF4CBC> {};

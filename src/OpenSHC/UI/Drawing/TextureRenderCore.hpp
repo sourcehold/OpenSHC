@@ -87,14 +87,9 @@ namespace UI {
             void operator=(TextureRenderCore const&);
 
         public:
-            TextureRenderCore() {};
-            ~TextureRenderCore() {};
+            TextureRenderCore(int processedImageDataBufferSize, int gmAndGfxImageDataBufferSize, int unknownMemSize);
 
-            // Constructor
-            TextureRenderCore* Constructor_TextureRenderCore(
-                int processedImageDataBufferSize, int gmAndGfxImageDataBufferSize, int unknownMemSize);
-
-            void Destructor_TextureRenderCore();
+            ~TextureRenderCore();
 
             void drawLoadingBarUnk(GmID currentGmId, int barLengthUnk);
 
