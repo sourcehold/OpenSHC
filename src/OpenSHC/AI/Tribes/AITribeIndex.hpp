@@ -13,6 +13,7 @@ namespace AI {
     namespace Tribes {
         typedef enum AITribeIndex {
 
+            AITI_MOAT_DIGGERS = 10, // 0x0000000A
             AITI_BREACH_BASIC_01_01 = 11, // 0x0000000B
             AITI_BREACH_BASIC_02_01 = 12, // 0x0000000C
             AITI_BREACH_BASIC_03_01 = 13, // 0x0000000D

@@ -70,7 +70,7 @@ namespace Map {
                 Address::SHC_3BB0A8C1_0x00497740, &PathFindingState::findLinkageBasedPathOrWalkRadius)
             findLinkageBasedPathOrWalkRadius;
 
-            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(int, int, int, int, int, int), false,
+            MACRO_FUNCTION_RESOLVER(BOOLEnum (PathFindingState::*)(int, int, int, int, int, BOOLEnum), false,
                 Address::SHC_3BB0A8C1_0x00497B80, &PathFindingState::findSuitableSpawnLocationUnk)
             findSuitableSpawnLocationUnk;
 
@@ -383,8 +383,8 @@ namespace Map {
                 &PathFindingState::updatePathLinkagesInAllEightDirections)
             updatePathLinkagesInAllEightDirections;
 
-            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, uint, uint, int, int, int, int, int, int), false,
-                Address::SHC_3BB0A8C1_0x004A6010, &PathFindingState::findBestAttackTargetTileWithHeightAndOwner)
+            MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int, uint, uint, int, int, int, int, int, BOOLEnum),
+                false, Address::SHC_3BB0A8C1_0x004A6010, &PathFindingState::findBestAttackTargetTileWithHeightAndOwner)
             findBestAttackTargetTileWithHeightAndOwner;
 
             MACRO_FUNCTION_RESOLVER(void (PathFindingState::*)(int), false, Address::SHC_3BB0A8C1_0x004A6520,
