@@ -182,6 +182,7 @@ src/OpenSHC/UI/DisplayElements/GetIfDisplayElementStateNotZero.cpp
 src/OpenSHC/UI/DisplayElements/FindDisplayElementWithID.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/aiFindBuildingToAttack.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/computeBuildingEntranceFlagsForOrientations.cpp
+src/OpenSHC/Map/Buildings/BuildingsState/determineBuildingEntranceFromCustomArea.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/determineBuildingEntranceFromKeepArea.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/resolveBuildingEntryAccessibility.cpp
 src/OpenSHC/Map/Buildings/BuildingsState/sortBuildingIDsNeedPeasantsQueue.cpp
@@ -319,7 +320,9 @@ src/OpenSHC/Map/Units/ConsiderHavingABreakNowUnk.cpp
 src/OpenSHC/Map/WildlifeState/hasAdjacentCellWithField24Or25.cpp
 src/OpenSHC/Map/WildlifeState/isAttackStagingCandidateCell.cpp
 src/OpenSHC/Map/WildlifeState/floodFillZoneProximityFromCell.cpp
+src/OpenSHC/Map/WildlifeState/floodFillCasDisFromSignpost.cpp
 src/OpenSHC/Map/WildlifeState/updateSection1034Info.cpp
+src/OpenSHC/Map/WildlifeState/updateNofFpoints.cpp
 src/OpenSHC/Map/WildlifeState/floodFillField13FromCell.cpp
 src/OpenSHC/Map/WildlifeState/floodFillField20FromCell.cpp
 src/OpenSHC/Map/WildlifeState/updateWildlife.cpp
@@ -502,6 +505,10 @@ src/OpenSHC/Map/Units/UpdateSpearman.cpp
 src/OpenSHC/Rendering/ViewportRenderState/resetupViewport.cpp
 src/OpenSHC/Rendering/ViewportRenderState/setupViewport.cpp
 src/OpenSHC/Rendering/ViewportRenderState/setViewportBasedOnMapSize.cpp
+src/OpenSHC/Rendering/ProcessCreditsScriptCommands.cpp
+src/OpenSHC/UI/Credits/InsertElementIntoAnArrayAt_ec0348.cpp
+src/OpenSHC/UI/Credits/InsertElementIntoArrayAt_ec0348_3.cpp
+src/OpenSHC/UI/Credits/InsertElementIntoArrayAt_ec0348_2.cpp
 src/OpenSHC/Map/Units/TroopValueState/collectArcherUnitsByLocation.cpp
 src/OpenSHC/Map/Units/TroopValueState/getPlayerNot1AndHasKeep.cpp
 src/OpenSHC/Map/Units/TroopValueState/getValueOfTroopType.cpp

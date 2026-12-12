@@ -54,11 +54,9 @@ namespace Map {
         void operator=(LandscapeState const&);
 
     public:
-        LandscapeState() {};
-        ~LandscapeState() {};
+        ~LandscapeState();
 
-        // Constructor
-        LandscapeState* Constructor_LandscapeState();
+        LandscapeState();
 
         TreeType mapUITreeTypeToLogicalTreeType(MappersEnum mapperType);
 

@@ -1041,10 +1041,6 @@ namespace Global {
             &OpenSHC::Global::Init::CreatePeopleLeftToPlaceDisplayElement)
         CreatePeopleLeftToPlaceDisplayElement;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C700,
-            &OpenSHC::Global::Init::Constructor_UnknownClass1)
-        Constructor_UnknownClass1;
-
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C720,
             &OpenSHC::Global::Init::Constructor_WindowAndDirectDraw)
         Constructor_WindowAndDirectDraw;
@@ -1080,162 +1076,13 @@ namespace Global {
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C820,
             &OpenSHC::Global::Init::Constructor_TextManagerObj)
         Constructor_TextManagerObj;
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C700,
+            &OpenSHC::Global::Init::Constructor_UnknownClass1)
+        Constructor_UnknownClass1;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C840,
             &OpenSHC::Global::Init::Constructor_UnusedClass1Unk)
         Constructor_UnusedClass1Unk;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C860, &OpenSHC::Global::Init::Constructor_RNGState)
-        Constructor_RNGState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C880,
-            &OpenSHC::Global::Init::Constructor_LowLevelMemory)
-        Constructor_LowLevelMemory;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C8A0, &OpenSHC::Global::Init::Constructor_GameCore)
-        Constructor_GameCore;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C8C0,
-            &OpenSHC::Global::Init::Constructor_ResourceManager)
-        Constructor_ResourceManager;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C8E0, &OpenSHC::Global::Init::Constructor_BitMapState)
-        Constructor_BitMapState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C900,
-            &OpenSHC::Global::Init::Constructor_DirectionAlgorithmState)
-        Constructor_DirectionAlgorithmState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C920,
-            &OpenSHC::Global::Init::Constructor_Stopwatch_Gameloop)
-        Constructor_Stopwatch_Gameloop;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C940,
-            &OpenSHC::Global::Init::Constructor_Stopwatch_Unknown)
-        Constructor_Stopwatch_Unknown;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C960, &OpenSHC::Global::Init::Constructor_FilePackager)
-        Constructor_FilePackager;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C980, &OpenSHC::Global::Init::Constructor_DecoderState)
-        Constructor_DecoderState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C9A0,
-            &OpenSHC::Global::Init::Constructor_TextureRenderingCore)
-        Constructor_TextureRenderingCore;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C9D0, &OpenSHC::Global::Init::Constructor_SFXState)
-        Constructor_SFXState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059C9F0,
-            &OpenSHC::Global::Init::Constructor_AlphaAndButtonSurface)
-        Constructor_AlphaAndButtonSurface;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CA10, &OpenSHC::Global::Init::Constructor_Empty1)
-        Constructor_Empty1;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CA20,
-            &OpenSHC::Global::Init::Constructor_ViewportRenderState)
-        Constructor_ViewportRenderState;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CA40, &OpenSHC::Global::Init::Constructor_MiniMapView)
-        Constructor_MiniMapView;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CA60,
-            &OpenSHC::Global::Init::Constructor_MenuModalComposition1)
-        Constructor_MenuModalComposition1;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CA80,
-            &OpenSHC::Global::Init::Constructor_MenuModalComposition2)
-        Constructor_MenuModalComposition2;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CAA0,
-            &OpenSHC::Global::Init::Constructor_MenuModalComposition3)
-        Constructor_MenuModalComposition3;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CAC0, &OpenSHC::Global::Init::Constructor_TileMapState)
-        Constructor_TileMapState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CAE0,
-            &OpenSHC::Global::Init::Constructor_WildlifeState)
-        Constructor_WildlifeState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CB00,
-            &OpenSHC::Global::Init::Constructor_PathFindingState)
-        Constructor_PathFindingState;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CB20, &OpenSHC::Global::Init::Constructor_UnitsState)
-        Constructor_UnitsState;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CB40, &OpenSHC::Global::Init::Constructor_EntityState)
-        Constructor_EntityState;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CB60, &OpenSHC::Global::Init::Constructor_TribesState)
-        Constructor_TribesState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CB80,
-            &OpenSHC::Global::Init::Constructor_TroopValueState)
-        Constructor_TroopValueState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CBA0,
-            &OpenSHC::Global::Init::Constructor_BuildingsState)
-        Constructor_BuildingsState;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CBC0, &OpenSHC::Global::Init::Constructor_AIVState)
-        Constructor_AIVState;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CBE0, &OpenSHC::Global::Init::Constructor_AICState)
-        Constructor_AICState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CC00,
-            &OpenSHC::Global::Init::Constructor_LandscapeState)
-        Constructor_LandscapeState;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CC20, &OpenSHC::Global::Init::Constructor_GameState)
-        Constructor_GameState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CC40,
-            &OpenSHC::Global::Init::Constructor_MenuTextInputState)
-        Constructor_MenuTextInputState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CC60,
-            &OpenSHC::Global::Init::Constructor_TextEditorState)
-        Constructor_TextEditorState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CC80,
-            &OpenSHC::Global::Init::Constructor_BinkControlClass)
-        Constructor_BinkControlClass;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CC90, &OpenSHC::Global::Init::Constructor_Empty2)
-        Constructor_Empty2;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CCA0, &OpenSHC::Global::Init::Constructor_HoveredState)
-        Constructor_HoveredState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CCB0,
-            &OpenSHC::Global::Init::Constructor_MapPropertiesState)
-        Constructor_MapPropertiesState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CCD0,
-            &OpenSHC::Global::Init::Constructor_GameSynchronyState)
-        Constructor_GameSynchronyState;
 
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CCE6, &OpenSHC::Global::Init::Constructor_Locks)
@@ -1252,10 +1099,6 @@ namespace Global {
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CD1E, &OpenSHC::Global::Init::Constructor_CRelated)
         Constructor_CRelated;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CED0,
-            &OpenSHC::Global::Init::Destructor_MenuView_MissionFinishedTransition)
-        Destructor_MenuView_MissionFinishedTransition;
 
     } // namespace Init_Func
 } // namespace Global

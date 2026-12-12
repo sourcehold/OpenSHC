@@ -31,11 +31,9 @@ namespace Util {
             void operator=(Stopwatch const&);
 
         public:
-            Stopwatch() {};
-            ~Stopwatch() {};
+            ~Stopwatch();
 
-            // Constructor
-            Stopwatch* Constructor_Stopwatch();
+            Stopwatch();
 
             void start();
 

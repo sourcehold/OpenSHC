@@ -53,7 +53,7 @@ namespace UI {
 
     public:
         MenuHandlerState() {};
-        ~MenuHandlerState() {};
+        ~MenuHandlerState();
 
         void setupBuildMenuState(dword param_1, dword param_2);
 
