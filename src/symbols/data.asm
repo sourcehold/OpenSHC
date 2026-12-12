@@ -1005,9 +1005,9 @@ PUBLIC ?instance@?$Extern@$$BY1O@KJ@UBuildingSizeIndexMapping@Buildings@Map@Open
 
 PUBLIC ?instance@?$Extern@H$0OOAPLA@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0OOAPLI@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0OOAPLI@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0OOAPLM@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@H$0OOAPLM@@StructResolver@@2HA
 
 PUBLIC ?instance@?$Extern@I$0OOAPME@@StructResolver@@2IA
 
@@ -2696,9 +2696,9 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@H$0OOAPLA@@StructResolver@@2HA EQU 00EE0FB0h
 
-?instance@?$Extern@I$0OOAPLI@@StructResolver@@2IA EQU 00EE0FB8h
+?instance@?$Extern@H$0OOAPLI@@StructResolver@@2HA EQU 00EE0FB8h
 
-?instance@?$Extern@I$0OOAPLM@@StructResolver@@2IA EQU 00EE0FBCh
+?instance@?$Extern@H$0OOAPLM@@StructResolver@@2HA EQU 00EE0FBCh
 
 ?instance@?$Extern@I$0OOAPME@@StructResolver@@2IA EQU 00EE0FC4h
 

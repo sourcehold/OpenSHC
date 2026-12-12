@@ -97684,11 +97684,11 @@ enum {
     SHC_3BB0A8C1_0x00EE0FB4 = 0x00EE0FB4,
     // label: DAT_Tribe_HighestID
     // location:
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00EE0FB8 = 0x00EE0FB8,
     // label: DAT_UnitHasBecomeIdle
     // location:
-    // type: /undefined4
+    // type: OpenSHC/WindowsHelper/Enums/BOOLEnum
     SHC_3BB0A8C1_0x00EE0FBC = 0x00EE0FBC,
     // label: DAT_UpdateUnitsTracker
     // location:
