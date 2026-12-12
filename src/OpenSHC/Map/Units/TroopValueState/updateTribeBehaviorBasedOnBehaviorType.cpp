@@ -1,5 +1,6 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
@@ -9,6 +10,7 @@
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_DirectionAlgorithmState.hpp"
@@ -24,14 +26,20 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        using Map::Buildings::BuildingType;
         using Map::Buildings::BuildingTypeShort;
+        using Map::Units::SomeTribeBehaviorType;
+        using Map::Units::Behavior::UnitStanceEnum;
+        using Map::Units::Instructions::UnitMatchSpeedEnum;
+        using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D7F0
         void TroopValueState::updateTribeBehaviorBasedOnBehaviorType(int tribeID)
         {
             short const tribeWave = DAT_TribesState::instance.tribes[tribeID].attackWave;
             if (tribeWave && tribeWave < DAT_TroopValueState::instance.attackInfo.index) {
-                DAT_TribesState::instance.tribes[tribeID].attackWave = DAT_TroopValueState::instance.attackInfo.index;
+                DAT_TribesState::instance.tribes[tribeID].attackWave
+                    = (short)DAT_TroopValueState::instance.attackInfo.index;
             }
             int const attackWave = DAT_TribesState::instance.tribes[tribeID].attackWave;
             DAT_TroopValueState::instance.attackInfo.nof_tribes[attackWave]++;
@@ -80,8 +88,7 @@ namespace Map {
                 if (updateCounter >= DAT_TribesState::instance.tribes[tribeID].someUpdateUpperLimit) {
                     DAT_TribesState::instance.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                     int vector;
-                    for (vector = 0; vector < countof(DAT_GameState::instance.mapAndTime.attackVectors[0]) - 1;
-                        ++vector) {
+                    for (vector = 0; vector < 49; ++vector) {
                         if (DAT_GameState::instance.mapAndTime
                                 .attackVectors[DAT_GameSynchronyState::instance.currentPlayerSlotID][vector]
                                 .tribeID
@@ -206,12 +213,12 @@ namespace Map {
                     }
                     int const rallyX = DAT_TribesState::instance.tribes[tribeID].rallyPointArray[rallyPoint][0];
                     int const rallyY = DAT_TribesState::instance.tribes[tribeID].rallyPointArray[rallyPoint][1];
-                    DAT_TribesState::instance.tribes[tribeID].currentRallyPointIndex = rallyPoint;
+                    DAT_TribesState::instance.tribes[tribeID].currentRallyPointIndex = (short)rallyPoint;
                     if (rallyPointCount > 1
                         && DAT_UnitsState::instance
                                 .units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID]
                                 .closestEnemyMicroDistance
-                            > 96) {
+                            > 0x60) {
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
                             tribeID, rallyX, rallyY, 0, 0, Map::Units::Instructions::UMSE_0);
                     }
@@ -347,11 +354,8 @@ namespace Map {
                     && updateCounter >= DAT_TribesState::instance.tribes[tribeID].someUpdateUpperLimit) {
                     DAT_TribesState::instance.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                     DAT_TribesState::instance.tribes[tribeID].someUpdateUpperLimit = 0;
-                    if (DAT_TroopValueState::instance.attackInfo.attackWaveRetargetCount > 2) {
-                        DAT_TribesState::instance.tribes[tribeID].unitStance = Map::Units::Behavior::USE_DEFENSIVE;
-                    } else {
-                        DAT_TribesState::instance.tribes[tribeID].unitStance = Map::Units::Behavior::USE_STAND_GROUND;
-                    }
+                    DAT_TribesState::instance.tribes[tribeID].unitStance
+                        = (UnitStanceEnum)(DAT_TroopValueState::instance.attackInfo.attackWaveRetargetCount > 2);
                     if (DAT_TribesState::instance.tribes[tribeID].countdown2 <= 0) {
                         MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::claimArcherAttackPoint, this)(tribeID);
                     }
@@ -427,7 +431,7 @@ namespace Map {
                             DAT_DirectionAlgorithmState::ptr)(
                             DAT_UnitsState::instance.units[unitID].x, DAT_UnitsState::instance.units[unitID].y, x, y);
                         DAT_TribesState::instance.tribes[tribeID].orientation
-                            = DAT_DirectionAlgorithmState::instance.orientation;
+                            = (short)DAT_DirectionAlgorithmState::instance.orientation;
                     }
                 }
                 return;

@@ -76,11 +76,9 @@ namespace AI {
         void operator=(AIVState const&);
 
     public:
-        AIVState() {};
-        ~AIVState() {};
+        ~AIVState();
 
-        // Constructor
-        AIVState* Constructor_AIVState();
+        AIVState();
 
         void setAvailableAIV();
 
@@ -135,7 +133,7 @@ namespace AI {
 
         void aiPlaceWoodcuttershut(int playerID);
 
-        BOOLEnum findSpotNearEngineersGuild(int param_1);
+        BOOLEnum findSpotNearEngineersGuild(int playerID);
 
         void aiPlaceAdditionalOxtether(int playerID);
 

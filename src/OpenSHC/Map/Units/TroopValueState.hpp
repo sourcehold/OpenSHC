@@ -45,11 +45,9 @@ namespace Map {
             void operator=(TroopValueState const&);
 
         public:
-            TroopValueState() {};
-            ~TroopValueState() {};
+            ~TroopValueState();
 
-            // Constructor
-            TroopValueState* Constructor_TroopValueState();
+            TroopValueState();
 
             void clearAttackInfo();
 
@@ -240,7 +238,7 @@ namespace Map {
 
             void uselessFunction(PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion);
 
-            void recountAttackTroopValue(BOOLEnum param_1);
+            void recountAttackTroopValue(BOOLEnum recountNow);
 
             void updateAttackInfoTick();
 

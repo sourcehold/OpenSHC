@@ -45,11 +45,9 @@ namespace Map {
             void operator=(EntityState const&);
 
         public:
-            EntityState() {};
-            ~EntityState() {};
+            ~EntityState();
 
-            // Constructor
-            EntityState* Constructor_EntityState();
+            EntityState();
 
             void clearEntityArrayAndSeagullArray();
 
@@ -122,8 +120,8 @@ namespace Map {
             int arrowShootingRelated(
                 int microX, int microY, int height, int destMicroX, int destMicroY, int destHeight);
 
-            uint spawnProjectileEntity(int unitID, undefined4 playerID1, uint ownerColorUnk, int microX, int microY,
-                int totalHeight, int targetX, int targetY, int targetZUnk, EntityType entityType, int param_11);
+            uint spawnProjectileEntity(int unitID, undefined4 ownerPlayerID, uint ownerColorUnk, int microX, int microY,
+                int totalHeight, int targetX, int targetY, int targetZUnk, EntityType entityType, int variant);
 
             void setProjectileTargetPosition(
                 int entityID, int x, int y, int height, int targetX, int targetY, int targetZ);

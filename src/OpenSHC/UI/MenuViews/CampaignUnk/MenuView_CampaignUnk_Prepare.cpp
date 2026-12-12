@@ -36,53 +36,73 @@ namespace UI {
             if (DAT_GameCore::instance.missionNumber1to20 > 1) {
                 int prev = DAT_GameCore::instance.missionNumber1to20 - 2;
                 for (int i = 1; i <= 20; i++) {
-                    if ((&(&DAT_MissionDefinedData::instance.field_0x28)[prev + 1].sub.field_0x0)[i - 1]
-                        != (&(&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0)[i - 1]) {
+                    if ((&DAT_MissionDefinedData::instance.field_0x28)[prev + 1].sub.field_0x0[i - 1]
+                        != (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[i - 1]) {
                         INT_ARRAY_00eb9afc::instance[INT_00ed27b0::instance] = i;
                         INT_00ed27b0::instance = INT_00ed27b0::instance + 1;
                     }
                 }
-                DAT_00ec02f4::instance.field_0x0 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0;
-                DAT_00ec02f4::instance.field_0x4 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x4;
-                DAT_00ec02f4::instance.field_0x8 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x8;
-                DAT_00ec02f4::instance.field_0xc = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0xc;
-                DAT_00ec02f4::instance.field_0x10 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x10;
-                DAT_00ec02f4::instance.field_0x14 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x14;
-                DAT_00ec02f4::instance.field_0x18 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x18;
-                DAT_00ec02f4::instance.field_0x1c = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x1c;
-                DAT_00ec02f4::instance.field_0x20 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x20;
-                DAT_00ec02f4::instance.field_0x24 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x24;
-                DAT_00ec02f4::instance.field_0x28 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x28;
-                DAT_00ec02f4::instance.field_0x2c = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x2c;
-                DAT_00ec02f4::instance.field_0x30 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x30;
-                DAT_00ec02f4::instance.field_0x34 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x34;
-                DAT_00ec02f4::instance.field_0x38 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x38;
-                DAT_00ec02f4::instance.field_0x3c = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x3c;
-                DAT_00ec02f4::instance.field_0x40 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x40;
-                DAT_00ec02f4::instance.field_0x44 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x44;
-                DAT_00ec02f4::instance.field_0x48 = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x48;
-                DAT_00ec02f4::instance.field_0x4c = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x4c;
+                DAT_00ec02f4::instance.field_0x0[0]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[0];
+                DAT_00ec02f4::instance.field_0x0[1]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[1];
+                DAT_00ec02f4::instance.field_0x0[2]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[2];
+                DAT_00ec02f4::instance.field_0x0[3]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[3];
+                DAT_00ec02f4::instance.field_0x0[4]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[4];
+                DAT_00ec02f4::instance.field_0x0[5]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[5];
+                DAT_00ec02f4::instance.field_0x0[6]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[6];
+                DAT_00ec02f4::instance.field_0x0[7]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[7];
+                DAT_00ec02f4::instance.field_0x0[8]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[8];
+                DAT_00ec02f4::instance.field_0x0[9]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[9];
+                DAT_00ec02f4::instance.field_0x0[10]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[10];
+                DAT_00ec02f4::instance.field_0x0[11]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[11];
+                DAT_00ec02f4::instance.field_0x0[12]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[12];
+                DAT_00ec02f4::instance.field_0x0[13]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[13];
+                DAT_00ec02f4::instance.field_0x0[14]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[14];
+                DAT_00ec02f4::instance.field_0x0[15]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[15];
+                DAT_00ec02f4::instance.field_0x0[16]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[16];
+                DAT_00ec02f4::instance.field_0x0[17]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[17];
+                DAT_00ec02f4::instance.field_0x0[18]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[18];
+                DAT_00ec02f4::instance.field_0x0[19]
+                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[19];
             } else {
-                DAT_00ec02f4::instance.field_0x0 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0;
-                DAT_00ec02f4::instance.field_0x4 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x4;
-                DAT_00ec02f4::instance.field_0x8 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x8;
-                DAT_00ec02f4::instance.field_0xc = DAT_MissionDefinedData::instance.field_0x28.sub.field_0xc;
-                DAT_00ec02f4::instance.field_0x10 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x10;
-                DAT_00ec02f4::instance.field_0x14 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x14;
-                DAT_00ec02f4::instance.field_0x18 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x18;
-                DAT_00ec02f4::instance.field_0x1c = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x1c;
-                DAT_00ec02f4::instance.field_0x20 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x20;
-                DAT_00ec02f4::instance.field_0x24 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x24;
-                DAT_00ec02f4::instance.field_0x28 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x28;
-                DAT_00ec02f4::instance.field_0x2c = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x2c;
-                DAT_00ec02f4::instance.field_0x30 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x30;
-                DAT_00ec02f4::instance.field_0x34 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x34;
-                DAT_00ec02f4::instance.field_0x38 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x38;
-                DAT_00ec02f4::instance.field_0x3c = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x3c;
-                DAT_00ec02f4::instance.field_0x40 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x40;
-                DAT_00ec02f4::instance.field_0x44 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x44;
-                DAT_00ec02f4::instance.field_0x48 = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x48;
-                DAT_00ec02f4::instance.field_0x4c = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x4c;
+                DAT_00ec02f4::instance.field_0x0[0] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[0];
+                DAT_00ec02f4::instance.field_0x0[1] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[1];
+                DAT_00ec02f4::instance.field_0x0[2] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[2];
+                DAT_00ec02f4::instance.field_0x0[3] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[3];
+                DAT_00ec02f4::instance.field_0x0[4] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[4];
+                DAT_00ec02f4::instance.field_0x0[5] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[5];
+                DAT_00ec02f4::instance.field_0x0[6] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[6];
+                DAT_00ec02f4::instance.field_0x0[7] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[7];
+                DAT_00ec02f4::instance.field_0x0[8] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[8];
+                DAT_00ec02f4::instance.field_0x0[9] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[9];
+                DAT_00ec02f4::instance.field_0x0[10] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[10];
+                DAT_00ec02f4::instance.field_0x0[11] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[11];
+                DAT_00ec02f4::instance.field_0x0[12] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[12];
+                DAT_00ec02f4::instance.field_0x0[13] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[13];
+                DAT_00ec02f4::instance.field_0x0[14] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[14];
+                DAT_00ec02f4::instance.field_0x0[15] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[15];
+                DAT_00ec02f4::instance.field_0x0[16] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[16];
+                DAT_00ec02f4::instance.field_0x0[17] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[17];
+                DAT_00ec02f4::instance.field_0x0[18] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[18];
+                DAT_00ec02f4::instance.field_0x0[19] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[19];
             }
             INT_00ed2778::instance = 0;
             if (!INT_00ed27b0::instance) {

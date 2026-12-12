@@ -253,8 +253,6 @@ namespace Meta {
 
     void __cdecl Destructor_MenuModal_DebugDataAivStateUnk();
 
-    void __cdecl Destructor_0059d4d0();
-
     void __cdecl Destructor_WindowAndDirectDraw();
 
     void __cdecl Destructor_0059d4f0();
@@ -273,13 +271,11 @@ namespace Meta {
 
     void __cdecl Destructor_0059d560();
 
-    void __cdecl Destructor_0059d570();
-
     void __cdecl Destructor_0059d580();
 
     void __cdecl Destructor_0059d590();
 
-    void __cdecl Destructor_GameCoreAndRendering();
+    void __cdecl Destructor_GameCore();
 
     void __cdecl Destructor_0059d5b0();
 
@@ -297,7 +293,7 @@ namespace Meta {
 
     void __cdecl Destructor_TextureRenderingCore();
 
-    void __cdecl Destructor_0059d630();
+    void __cdecl Destructor_SFXState();
 
     void __cdecl Destructor_AlphaAndButtonSurface();
 
@@ -348,6 +344,9 @@ namespace Meta {
     void __cdecl Destructor_0059d7b0();
 
     void __cdecl Destructor_0059d7c0();
+    void __cdecl Destructor_0059d4d0();
+
+    void __cdecl Destructor_0059d570();
 
     void __cdecl Destructor_0059d7ca();
 

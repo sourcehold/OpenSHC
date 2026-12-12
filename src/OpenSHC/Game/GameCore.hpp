@@ -222,13 +222,9 @@ namespace Game {
         void operator=(GameCore const&);
 
     public:
-        GameCore() {};
-        ~GameCore() {};
+        GameCore();
 
-        // Constructor
-        GameCore* Constructor_GameCore();
-
-        void setViewOnExitUnk();
+        ~GameCore();
 
         void setTabToSwitchTo();
 
