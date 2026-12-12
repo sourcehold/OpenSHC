@@ -8,7 +8,7 @@ namespace UI {
     namespace Drawing {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004679F0
-        WindowAndDirectDraw* WindowAndDirectDraw::Constructor_WindowAndDirectDraw()
+        WindowAndDirectDraw::WindowAndDirectDraw()
         {
             this->runGameAsExclusiveFullscreen = TRUE;
             this->currentGameResolution = OpenSHC::Rendering::SRE_neg1;
@@ -31,7 +31,6 @@ namespace UI {
             this->surfacePointer_mapGame = NULL;
             this->pendingMenuRedraw = FALSE;
             this->NOTSelfBufferOrWindowMode_0xf8 = TRUE;
-            return this;
         }
 
     }

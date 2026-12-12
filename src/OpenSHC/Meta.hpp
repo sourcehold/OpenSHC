@@ -344,6 +344,9 @@ namespace Meta {
     void __cdecl Destructor_0059d7b0();
 
     void __cdecl Destructor_0059d7c0();
+    void __cdecl Destructor_0059d4d0();
+
+    void __cdecl Destructor_0059d570();
 
     void __cdecl Destructor_0059d7ca();
 

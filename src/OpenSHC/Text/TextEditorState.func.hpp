@@ -17,10 +17,6 @@ namespace Text {
 
         // Constructor
 
-        MACRO_FUNCTION_RESOLVER(TextEditorState* (TextEditorState::*)(), false, Address::SHC_3BB0A8C1_0x0045F130,
-            &TextEditorState::Constructor_TextEditorState)
-        Constructor_TextEditorState;
-
         MACRO_FUNCTION_RESOLVER(void (TextEditorState::*)(int, int, int, int), false, Address::SHC_3BB0A8C1_0x0045D080,
             &TextEditorState::setHelpWindowBounds)
         setHelpWindowBounds;

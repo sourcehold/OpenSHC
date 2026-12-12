@@ -619,6 +619,9 @@ namespace Global {
         void __cdecl Constructor_MapPropertiesState();
 
         void __cdecl Constructor_GameSynchronyState();
+        void __cdecl Constructor_UnknownClass1();
+
+        void __cdecl Constructor_UnusedClass1Unk();
 
         void __cdecl Constructor_Locks();
 
@@ -627,8 +630,6 @@ namespace Global {
         void __cdecl Constructor_Locks2();
 
         void __cdecl Constructor_CRelated();
-
-        void __cdecl Destructor_MenuView_MissionFinishedTransition();
 
     } // namespace Init
 } // namespace Global

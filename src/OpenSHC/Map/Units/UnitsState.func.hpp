@@ -29,10 +29,6 @@ namespace Map {
 
             // Constructor
 
-            MACRO_FUNCTION_RESOLVER(UnitsState* (UnitsState::*)(), false, Address::SHC_3BB0A8C1_0x0053B8B0,
-                &UnitsState::Constructor_UnitsState)
-            Constructor_UnitsState;
-
             MACRO_FUNCTION_RESOLVER(
                 void (UnitsState::*)(), false, Address::SHC_3BB0A8C1_0x0052E7B0, &UnitsState::clearAllUnits)
             clearAllUnits;

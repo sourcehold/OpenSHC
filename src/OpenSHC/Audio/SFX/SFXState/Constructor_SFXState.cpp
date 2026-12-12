@@ -7,7 +7,7 @@ namespace Audio {
     namespace SFX {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0044AB70
-        SFXState* SFXState::Constructor_SFXState()
+        SFXState::SFXState()
         {
             for (int i = 0; i < 1000; ++i) {
                 this->DAT_SoundStructures[i].scheduledPlayCounter = 0;
@@ -18,7 +18,6 @@ namespace Audio {
             MACRO_CALL_MEMBER(SFXState_Func::Constructor_SFXState_resetAmbientEventCounters, this)();
             this->highestSFXCounter = 0;
             MACRO_CALL(Audio_Func::ResetGreatestLordGenieSpeechState)();
-            return this;
         }
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A050
