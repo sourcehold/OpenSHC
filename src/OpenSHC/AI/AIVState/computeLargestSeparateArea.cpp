@@ -14,8 +14,8 @@ namespace AI {
         int areaSizes[10000];
         MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
             sizeof(areaSizes), 0, areaSizes);
-        for (int tile = 0; tile < countof(DAT_TileMapState::instance.PathConnectionLayer); ++tile) {
-            int const areaID = DAT_TileMapState::instance.PathConnectionLayer[tile];
+        for (int tile = 0; tile < 80400; ++tile) {
+            int const areaID = (short)DAT_TileMapState::instance.PathConnectionLayer[tile];
             if (areaID > 0) {
                 ++areaSizes[areaID];
             }
@@ -23,7 +23,7 @@ namespace AI {
 
         int highestSize = 0;
         int largestAreaID = 0;
-        for (int areaID = 0; areaID < countof(areaSizes); ++areaID) {
+        for (int areaID = 0; areaID < 10000; ++areaID) {
             if (areaSizes[areaID] > highestSize) {
                 highestSize = areaSizes[areaID];
                 largestAreaID = areaID;
@@ -32,5 +32,5 @@ namespace AI {
         return largestAreaID;
     }
 
-} // namespace AI
-} // namespace OpenSHC
+}
+}
