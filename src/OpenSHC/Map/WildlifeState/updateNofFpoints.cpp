@@ -14,6 +14,8 @@
 namespace OpenSHC {
 namespace Map {
 
+    using Game::GameMode;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x0052E120
     void WildlifeState::updateNofFpoints()
     {
@@ -26,7 +28,7 @@ namespace Map {
         if (signX > MC_MAP_XY_LIMIT_MIN_1 || signY > MC_MAP_XY_LIMIT_MIN_1) {
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[signY * MC_MAP_XY_LIMIT + signX] == 0) {
+        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[signY * MC_MAP_XY_LIMIT + signX] == '\0') {
             return;
         }
         int const separateAreaID
@@ -43,7 +45,6 @@ namespace Map {
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][1] = 0;
             DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i][0] = 0;
         }
-        // one candidate point per grid sector, at the centre tile of the sector
         for (int gridY = 0, y = MC_MAP_SECTOR_SIZE / 2; y < MC_MAP_XY_LIMIT + MC_MAP_SECTOR_SIZE / 2;
             y += MC_MAP_SECTOR_SIZE, gridY++) {
             // named outside the x loop: written inline, the map's address is folded into this induction variable
@@ -82,11 +83,11 @@ namespace Map {
                         * 50
                     - DAT_TroopValueState::instance.attackInfo
                           .nof_fpointsArray[DAT_TroopValueState::instance.attackInfo.nof_fpoints][4];
-                ++DAT_TroopValueState::instance.attackInfo.nof_fpoints;
+                DAT_TroopValueState::instance.attackInfo.nof_fpoints++;
             }
         }
-        // bubble sort by column 6
-        for (BOOLEnum swapped = TRUE; swapped;) {
+        BOOL swapped;
+        do {
             swapped = FALSE;
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.nof_fpoints - 1; i++) {
                 if (DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i + 1][6]
@@ -106,7 +107,7 @@ namespace Map {
                         DAT_TroopValueState::instance.attackInfo.nof_fpointsArray[i + 1]);
                 }
             }
-        }
+        } while (swapped);
     }
 
 }
