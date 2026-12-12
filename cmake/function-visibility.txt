@@ -508,3 +508,5 @@ OpenSHC::Map::Units::UpdateChicken
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
     OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
     OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+OpenSHC::Synchrony::GameSynchronyState::determineGameTicksToPerform
+    OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
