@@ -17,6 +17,9 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/Enums/HitSoundMaterial.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
 #include "OpenSHC/Map/Units/Pathfinding/DestinationNeededEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
@@ -784,12 +787,12 @@ namespace Map {
                 int hurtSFX
                     = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingHurtSFXID, DAT_TileMapState::ptr)(
                         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile);
-                if (hurtSFX == 1) {
+                if (hurtSFX == OpenSHC::Map::Enums::HSM_WOOD) {
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x,
                         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y,
                         OpenSHC::DE::SHCDE::FX_ATTACK_WOOD);
-                } else if (hurtSFX == 2) {
+                } else if (hurtSFX == OpenSHC::Map::Enums::HSM_STONE) {
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x,
                         DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y,
@@ -838,7 +841,7 @@ namespace Map {
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].nextAttackHurtsWall = 0;
             }
             int tile = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].targetedBuildingTile;
-            int isWall = DAT_TileMapState::instance.LogicLayer[tile] & 0x100;
+            int isWall = DAT_TileMapState::instance.LogicLayer[tile] & OpenSHC::Map::LogicHelpers::L_WALL_OR_GATEHOUSE;
             int damage;
             if (isWall != 0) {
                 damage = 10;
@@ -967,14 +970,17 @@ namespace Map {
                     = DAT_GameState::instance.mapAndTime.month + DAT_GameState::instance.mapAndTime.year * 12;
                 if (owner != 0 && DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].killedFlagUnk == 0) {
                     // the killer takes a part of the gold and goods of the victim
-                    int gold = DAT_GameState::instance.playerDataArray[victim].currentResources[15] * 25 / 100;
+                    int gold = DAT_GameState::instance.playerDataArray[victim]
+                                   .currentResources[OpenSHC::Game::Resources::RT_GOLD]
+                        * 25 / 100;
                     if (gold < 500) {
                         gold = 500;
                     } else if (gold > 100000) {
                         gold = 100000;
                     }
                     DAT_GameSynchronyState::instance.finalResults.finalKilledLords[owner] += 1;
-                    DAT_GameState::instance.playerDataArray[owner].currentResources[15] += gold;
+                    DAT_GameState::instance.playerDataArray[owner].currentResources[OpenSHC::Game::Resources::RT_GOLD]
+                        += gold;
                     int looted = 0;
                     for (int i = 0; i < 20; ++i) {
                         int resource = DAT_UnitPropertiesDefinedData::instance.field_0x11c24[i];
@@ -1187,7 +1193,7 @@ namespace Map {
                 DAT_GameState::instance.playerDataArray[owner]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                     .yEntry,
-                0xf4);
+                OpenSHC::DE::SHCDE::FX_DECIMATE);
             DAT_GameState::instance.playerDataArray[owner].someKeepRelatedX2
                 = (short)DAT_GameState::instance.playerDataArray[owner]
                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]

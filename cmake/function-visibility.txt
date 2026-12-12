@@ -489,12 +489,25 @@ OpenSHC::Map::Units::UpdateChicken
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
     OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
     OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
+OpenSHC::Map::Units::TroopValueState::recomputeAttackInfo
+    OpenSHC::Map::Buildings::BuildingsState::getBuildingHeightForBuildingID
+    OpenSHC::Map::Buildings::BuildingsState::hasHumanPlayerUnitsOnBuilding
+    OpenSHC::Game::GameStateStructures::getTeamsDifferent
+    OpenSHC::IO::LowLevelMemory::fillMemory_ByteValue
+    OpenSHC::Map::Navigation::PathFindingState::updateAIZoneWithFloodFill0x20
+    OpenSHC::Map::Units::TroopValueState::attackInfoHasArch2Building
+    OpenSHC::Map::Units::TroopValueState::attackInfoHasHigh2Building
+    OpenSHC::Map::Units::TroopValueState::getTileInTargetedBuildingTiles
 OpenSHC::Map::Entities::IgniteFireAtMiniTile
     OpenSHC::Map::Entities::EntityState::getFireEntityIDAtTile
 OpenSHC::Map::Units::TroopValueState::collectArcherUnitsByLocation
     OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
 OpenSHC::Map::Units::TroopValueState::recountTotalTroopValue
     OpenSHC::Map::Units::TroopValueState::getValueOfTroopType
+OpenSHC::Rendering::ProcessCreditsScriptCommands
+    OpenSHC::UI::Credits::InsertElementIntoAnArrayAt_ec0348
+    OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_3
+    OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_2
 OpenSHC::Map::Units::UpdateMonk
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
 OpenSHC::Map::Units::UpdateChicken
