@@ -118,8 +118,8 @@ namespace Map {
         void operator=(MapPropertiesState const&);
 
     public:
-        MapPropertiesState() {};
-        ~MapPropertiesState() {};
+        MapPropertiesState();
+        ~MapPropertiesState();
 
         BOOLEnum isValueInRangeOneToTwenty(int param_1);
 

@@ -13,7 +13,7 @@ namespace OpenSHC {
 namespace Synchrony {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0048C150
-    GameSynchronyState* GameSynchronyState::Constructor_GameSynchronyState()
+    GameSynchronyState::GameSynchronyState()
     {
         // the original reads some fields through the global instance rather than this, so they stay that way
         this->currentGameMode = Game::GM_SOLITARY;
@@ -42,8 +42,11 @@ namespace Synchrony {
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::setupSkirmishLobby, this)();
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::readGameSpyConfig, this)();
         this->skirmishAutoSaveEveryMinutes = 10;
-        return this;
     }
+
+    // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).
+    // FUNCTION: STRONGHOLDCRUSADER 0x00469F10 FOLDED
+    GameSynchronyState::~GameSynchronyState() {}
 
 }
 }

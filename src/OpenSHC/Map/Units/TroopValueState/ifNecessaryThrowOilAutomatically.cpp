@@ -1,5 +1,6 @@
 #include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
@@ -20,6 +21,8 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
+        using Map::Units::UnitInstructionType;
+        using Map::Units::Behavior::UnitStanceEnum;
         using WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0051C570
@@ -41,7 +44,8 @@ namespace Map {
                 && DAT_TribesState::instance.tribes[tribeID].unitStance == Map::Units::Behavior::USE_STAND_GROUND) {
                 return FALSE;
             }
-            DAT_UnitsState::instance.units[unitID].updateTickTracker++;
+            DAT_UnitsState::instance.units[unitID].updateTickTracker
+                = DAT_UnitsState::instance.units[unitID].updateTickTracker + 1;
             if (DAT_UnitsState::instance.units[unitID].updateTickTracker < 8) {
                 return FALSE;
             }

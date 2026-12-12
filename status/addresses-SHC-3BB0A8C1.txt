@@ -6089,7 +6089,7 @@ SHC_3BB0A8C1_0x0041B11E | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0041B190 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0041B2B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0041B2B0 | 98.2% | tile sum reassociated
 
 SHC_3BB0A8C1_0x0041B6A0 | 0.0% | Pending
 
@@ -6233,7 +6233,7 @@ SHC_3BB0A8C1_0x00420A30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00420BF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00420D20 | 0.0% | Pending
+SHC_3BB0A8C1_0x00420D20 | 93.0% | outpost case kept inline (the original outlines it after the return); the rest is jump displacements
 
 SHC_3BB0A8C1_0x004217B0 | 0.0% | Pending
 
@@ -22369,7 +22369,7 @@ SHC_3BB0A8C1_0x0047E420 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0047E490 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0047E5B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0047E5B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0047E5D0 | 0.0% | Pending
 
@@ -22403,7 +22403,7 @@ SHC_3BB0A8C1_0x0047F7E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0047F860 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0047FB50 | 0.0% | Pending
+SHC_3BB0A8C1_0x0047FB50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0047FBA0 | 0.0% | Pending
 
@@ -22421,7 +22421,7 @@ SHC_3BB0A8C1_0x004800B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004800E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00480210 | 0.0% | Pending
+SHC_3BB0A8C1_0x00480210 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00480440 | 100.0% | Reimplemented
 
@@ -23181,7 +23181,7 @@ SHC_3BB0A8C1_0x0048C660 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0048C750 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0048C7B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0048C7B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0048CB00 | 100.0% | Reimplemented
 
@@ -26011,7 +26011,7 @@ SHC_3BB0A8C1_0x004B2820 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B2A60 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B2AE0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004B2AE0 | 89.7% | WM_KEYUP..WM_SYSKEYUP is a compare chain where the original has a 5-entry jump table with WM_SYSKEYUP on the DefWindowProcA tail; the Z zoom toggle no longer shares the WM_PAINT tail (constant 2 held in esi); the hotkey search reads its first unit with mov where the original uses lea + mov; ESC and cross-switch F-key and Ctrl+Alt+digit paths still share code through goto
 
 SHC_3BB0A8C1_0x004B3E20 | 0.0% | Pending
 
@@ -36279,7 +36279,7 @@ SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DFB90 | 98.4% | The custom games filter block (DAT_00ed27a0 == 0x1f): the original keeps x in ecx and reads the height into eax between the pushes, shares the last call from push 0x11 on and hoists only the width load and two pushes; ours hoists the whole argument run and has x in eax for the last call (1052 against 1051 instructions)
 
-SHC_3BB0A8C1_0x004E0A50 | 0.0% | Pending
+SHC_3BB0A8C1_0x004E0A50 | 98.4% | instructions match; only the loop-end compares against the array end addresses (0xec0828, 0xec082c, 0xec0830) resolve to other data symbols
 
 SHC_3BB0A8C1_0x004E0A90 | 0.0% | Pending
 
@@ -38571,7 +38571,7 @@ SHC_3BB0A8C1_0x004F3080 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F30D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F3150 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F3150 | 98.3% | Register allocation of two loads
 
 SHC_3BB0A8C1_0x004F3180 | 0.0% | Pending
 
@@ -45745,7 +45745,7 @@ SHC_3BB0A8C1_0x005182A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00518350 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00518380 | 0.0% | Pending
+SHC_3BB0A8C1_0x00518380 | 94.5% | the original keeps the sort index in edi and the next tribe ID in ebp (ours swaps the two) and loads tribeSizeSumLimit into esi before the last loop (ours compares against its stack slot)
 
 SHC_3BB0A8C1_0x005185C0 | 0.0% | Pending
 
@@ -45755,7 +45755,7 @@ SHC_3BB0A8C1_0x00518870 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005188A0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00518930 | 0.0% | Pending
+SHC_3BB0A8C1_0x00518930 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00518A10 | 100.0% | Reimplemented
 
@@ -45775,7 +45775,7 @@ SHC_3BB0A8C1_0x005198C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00519960 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00519990 | 96.4% | Register allocation differs
+SHC_3BB0A8C1_0x00519990 | 96.4% | GL; base/index reg order
 
 SHC_3BB0A8C1_0x005199E0 | 0.0% | Pending
 
@@ -45875,7 +45875,7 @@ SHC_3BB0A8C1_0x0051B2A0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051B310 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051B420 | 0.0% | Pending
+SHC_3BB0A8C1_0x0051B420 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051B570 | 100.0% | Reimplemented
 
@@ -46327,7 +46327,7 @@ SHC_3BB0A8C1_0x0051E2F2 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0051E2F3 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0051E300 | 0.0% | Pending
+SHC_3BB0A8C1_0x0051E300 | 64.7% | zero kept in ebx as a byte-class constant (original: zero in edi, _logic in ebx, byte compares as immediates); the zero piece benefit is +2 where the original is <= 0
 
 SHC_3BB0A8C1_0x0051E4D0 | 0.0% | Pending
 
@@ -46373,7 +46373,7 @@ SHC_3BB0A8C1_0x005202B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00520450 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005205A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005205A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00520CD0 | 100.0% | Reimplemented
 
@@ -49251,7 +49251,7 @@ SHC_3BB0A8C1_0x0052C810 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052C870 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0052CAB0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052CAB0 | 99.1% | tileY lea scheduled after the field_0x3c store and tileX computed first; register allocation of cellX/cellY there
 
 SHC_3BB0A8C1_0x0052CBB0 | 0.0% | Pending
 

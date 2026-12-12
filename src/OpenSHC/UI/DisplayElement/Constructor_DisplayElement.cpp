@@ -6,8 +6,8 @@ namespace OpenSHC {
 namespace UI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004AF5E0
-    DisplayElement* DisplayElement::Constructor_DisplayElement(eOnScreenText elementID, int xPos, int yPos,
-        dword elementState, DisplayElementRenderFunc* renderFunction, DisplayElementPositionModifier positionModifier)
+    DisplayElement::DisplayElement(eOnScreenText elementID, int xPos, int yPos, dword elementState,
+        DisplayElementRenderFunc* renderFunction, DisplayElementPositionModifier positionModifier)
     {
         this->elementID_0x8 = elementID;
         this->x_0x0 = xPos;
@@ -19,7 +19,6 @@ namespace UI {
         this->positionModifier_0x1c = positionModifier;
         this->nextDisplayElement_0x20 = DAT_PointerToDisplayElementStackTop::instance;
         DAT_PointerToDisplayElementStackTop::instance = this;
-        return this;
     }
 
 }
