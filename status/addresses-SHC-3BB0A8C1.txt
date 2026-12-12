@@ -13475,7 +13475,7 @@ SHC_3BB0A8C1_0x0043C160 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0043C1A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0043C1E0 | 87.6% | Register allocation differs: the husband's id and the text counters swap edx and esi; two text arms are laid out the other way round
+SHC_3BB0A8C1_0x0043C1E0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0043C6A0 | 100.0% | Reimplemented, identical code; the loop-end compare (one past the table) is the next global's symbol in the original, unnamed in ours
 
@@ -16373,7 +16373,7 @@ SHC_3BB0A8C1_0x00447D30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00447DC0 | 100.0% | Reimplemented (counted: only the 30.0 float constant name differs)
 
-SHC_3BB0A8C1_0x00447FA0 | 53.2% | Register allocation differs: the original keeps 0 in ebx for its pushes and stores, ours pushes the constant and keeps the group's first icon and the fear factor in ebx
+SHC_3BB0A8C1_0x00447FA0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004482F0 | 100.0% | Reimplemented
 
@@ -21245,7 +21245,7 @@ SHC_3BB0A8C1_0x0046FF50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0046FFB0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00470040 | 77.3% | Register allocation differs: the menu bar height and the map-blit flag swap ebx and edi; the original subtracts the frame time before the mode test
+SHC_3BB0A8C1_0x00470040 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00470610 | 100.0% | Reimplemented
 
@@ -26891,7 +26891,7 @@ SHC_3BB0A8C1_0x004B58D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B5A20 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004B5F70 | 61.1% | Register allocation differs: the row in ebp and its base tile in a slot, the original the other way round
+SHC_3BB0A8C1_0x004B5F70 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004B61F0 | 100.0% | Reimplemented
 
@@ -27095,7 +27095,7 @@ SHC_3BB0A8C1_0x004B7AB0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B7AF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B7C90 | 74.5% | Register allocation differs: the original keeps the text's width in ebx, ours gives the registers to y and x
+SHC_3BB0A8C1_0x004B7C90 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004B7F60 | 100.0% | Reimplemented
 
@@ -35841,7 +35841,7 @@ SHC_3BB0A8C1_0x004D6F60 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004D7200 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D76A0 | 70.3% | Register allocation differs: y and the text width swap esi and edi; the original offsets y by 9 at the win timer
+SHC_3BB0A8C1_0x004D76A0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004D7730 | 0.0% | Pending
 
