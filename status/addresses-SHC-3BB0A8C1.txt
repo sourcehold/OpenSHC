@@ -523,7 +523,7 @@ SHC_3BB0A8C1_0x00402C50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00402DA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00402E20 | 0.0% | Pending
+SHC_3BB0A8C1_0x00402E20 | 59.9% | register allocation: the original never enregisters height (adds 10 in its parameter slot) and keeps clearance in ebp, x in esi and this in ecx through the prologue; ours gives height ebp/ebx in every stepping loop, which shifts clearance, x and the step values and changes the tail merging of the two height-check arms in each loop
 
 SHC_3BB0A8C1_0x00403200 | 0.0% | Pending
 
@@ -545,7 +545,7 @@ SHC_3BB0A8C1_0x004039F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00403A20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00403FF0 | 100.0% | Reimplemented
+SHC_3BB0A8C1_0x00403FF0 | 100.0% | Reimplemented (counted: only float constant names and the CRT math helpers (_CIcos, _CIsin) differ)
 
 SHC_3BB0A8C1_0x004044E4 | 0.0% | Pending
 
@@ -2351,7 +2351,7 @@ SHC_3BB0A8C1_0x00407130 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00407160 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00407190 | 0.0% | Pending
+SHC_3BB0A8C1_0x00407190 | 90.9% | brazier building load: the original keeps building short (movzx ecx; test cx, cx; movsx ecx, cx), ours as int loads with movsx and swaps tile/building registers, but the short form costs the round-robin pick that keeps the brazier height arms apart; mov eax, edi / mov edi, ebx shuffle in the two debris loops; register rotation in the gate-house loop
 
 SHC_3BB0A8C1_0x00407570 | 0.0% | Pending
 
@@ -2449,7 +2449,7 @@ SHC_3BB0A8C1_0x004082A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004083A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004084A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004084A0 | 99.1% | only the x87 pops in the speed == 0 branch differ (fstp st(1)/st(3) against our st(4)/st(0))
 
 SHC_3BB0A8C1_0x00408770 | 100.0% | Reimplemented
 
@@ -13679,7 +13679,7 @@ SHC_3BB0A8C1_0x00440D60 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00440DD0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00440E50 | 0.0% | Pending
+SHC_3BB0A8C1_0x00440E50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004410D0 | 100.0% | Reimplemented
 
@@ -16275,7 +16275,7 @@ SHC_3BB0A8C1_0x004476AC | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004476AD | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004476B0 | 89.0% | the original emits two renderText2 calls for the needed branch (3 / needed+4) with only their four constant pushes hoisted and an epilogue of its own. Written as two calls ChoosePhysReg serves needed (key 18) before employees (16) and gives it eax; both arms then get the same scratch registers and FgTryHeadMerge hoists their loads too (84.6)
+SHC_3BB0A8C1_0x004476B0 | 84.6% | needed gets a higher colouring key than employees (18 vs 16) and takes eax, so employees/needed swap eax/edx; with equal registers in both needed arms the ButtonX/ButtonY loads are head-merged (delta 4)
 
 SHC_3BB0A8C1_0x004479F8 | 0.0% | Pending
 
@@ -19155,7 +19155,7 @@ SHC_3BB0A8C1_0x00462FF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004630B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004630D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004630D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00463270 | 100.0% | Reimplemented
 
@@ -21251,7 +21251,7 @@ SHC_3BB0A8C1_0x00470610 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004706A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004706E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004706E0 | 82.1% | The destination's right and bottom are stored in each branch; the original stores them once after both
 
 SHC_3BB0A8C1_0x004707F0 | 100.0% | Reimplemented
 
@@ -22125,7 +22125,7 @@ SHC_3BB0A8C1_0x00479369 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00479400 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00479540 | 88.2% | Game STL ctor/dtor calls; stack slots of the headers and the ofstream ordered differently, eax/ecx/edx rotation in the three write loops; the original keeps ecx across fillMemory_ByteValue (same translation unit, tu_merge +1 instruction)
+SHC_3BB0A8C1_0x00479540 | 86.4% | Calls into the compiler's own std::ofstream that reccmp cannot map; register allocation differs
 
 SHC_3BB0A8C1_0x00479790 | 0.0% | Pending
 
@@ -23071,7 +23071,7 @@ SHC_3BB0A8C1_0x00487770 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00487800 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00487A30 | 0.0% | Pending
+SHC_3BB0A8C1_0x00487A30 | 100.0% | 100.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on (75.6% without)
 
 SHC_3BB0A8C1_0x00487C50 | 100.0% | Reimplemented
 
@@ -23369,7 +23369,7 @@ SHC_3BB0A8C1_0x0048FCB0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0048FFD0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00490060 | 99.3% | Register allocation differs
+SHC_3BB0A8C1_0x00490060 | 99.3% | Base/index operand order
 
 SHC_3BB0A8C1_0x00490080 | 0.0% | Pending
 
@@ -24233,7 +24233,7 @@ SHC_3BB0A8C1_0x00495A30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496400 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004968A0 | 93.1% | Register allocation differs
+SHC_3BB0A8C1_0x004968A0 | 93.1% | 0x10 not kept in ebp (alloc)
 
 SHC_3BB0A8C1_0x00496B80 | 100.0% | Reimplemented
 
@@ -24353,11 +24353,11 @@ SHC_3BB0A8C1_0x00496EA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496EC0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00496F90 | 0.0% | Pending
+SHC_3BB0A8C1_0x00496F90 | 82.5% | index/distance registers swapped in the loop
 
-SHC_3BB0A8C1_0x00497080 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497080 | 93.2% | Register allocation differs
 
-SHC_3BB0A8C1_0x00497180 | 0.0% | Pending
+SHC_3BB0A8C1_0x00497180 | 97.1% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x00497280 | 100.0% | Reimplemented
 
@@ -24393,7 +24393,7 @@ SHC_3BB0A8C1_0x004999C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00499DC0 | 67.1% | signed modulo and signed byte
 
-SHC_3BB0A8C1_0x00499FA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00499FA0 | 92.9% | the original reloads the translation row of the gate for the second tile pair in the horizontal-gate arm (row kept live); ours keeps the loaded row start
 
 SHC_3BB0A8C1_0x0049A1C0 | 100.0% | Reimplemented
 
@@ -24413,7 +24413,7 @@ SHC_3BB0A8C1_0x0049AAD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049AC80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049AF50 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049AF50 | 78.3% | plain loop nest, alloc
 
 SHC_3BB0A8C1_0x0049B000 | 0.0% | Pending
 
@@ -24423,7 +24423,7 @@ SHC_3BB0A8C1_0x0049B1D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049B2B0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049B5B0 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049B5B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049B6B0 | 0.0% | Pending
 
@@ -24441,7 +24441,7 @@ SHC_3BB0A8C1_0x0049BCD0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0049BD40 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049BE60 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049BE60 | 99.1% | Identical code (normalized 100%); only the _chkstk call target differs
 
 SHC_3BB0A8C1_0x0049C020 | 100.0% | Reimplemented
 
@@ -24693,7 +24693,7 @@ SHC_3BB0A8C1_0x0049D880 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049D970 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049DB30 | 0.0% | Pending
+SHC_3BB0A8C1_0x0049DB30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049DDC0 | 94.0% | Two stack slots exchanged: the original has the current tile at esp+0x14 and the this spill at esp+0x18, ours the reverse; both elements have weight 5 (slot_probe.py), so the order is the QSortColors tie between them; declaration order, queue position, tile scope and the exit-check forms measured without moving it. Everything else is identical
 
@@ -24877,7 +24877,7 @@ SHC_3BB0A8C1_0x004A0E4B | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A0E50 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A1230 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A1230 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A1568 | 0.0% | Pending
 
@@ -25221,7 +25221,7 @@ SHC_3BB0A8C1_0x004A3E80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A4140 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A4470 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A4470 | 88.8% | first pass: PathConnectionLayer test is cmp word mem,0 (original movsx+test), so direction takes ecx instead of edx
 
 SHC_3BB0A8C1_0x004A4500 | 0.0% | Pending
 
@@ -25251,7 +25251,7 @@ SHC_3BB0A8C1_0x004A5230 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A52D0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A5320 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A5320 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A5420 | 0.0% | Pending
 
@@ -25301,7 +25301,7 @@ SHC_3BB0A8C1_0x004A7090 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A75B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A79A0 | 71.7% | The original keeps the doubled start tile (tile*2, the index into the 16-bit layers) in a stack slot of its own for the first CertainPathLayer store and both BuildingLayer reads (frame 0x18, ours 0x14); in ours it exists up to the regalloc IL and is folded back into [reg*2] inside GlobalRegAlloc (FoldTooCheapDefs); an explicit doubled local, re-reads through the queue, no local at all, volatile and an inline height helper measured, shift_sweep flat over 0-63
+SHC_3BB0A8C1_0x004A79A0 | 66.1% | kind 0.980/5: the original keeps _startTile * 2 in its own stack slot and reloads _startTile at the top of each height pass; ours enters each pass with it in ecx (2 extra jmp, 2 mov and 1 add short)
 
 SHC_3BB0A8C1_0x004A7F50 | 100.0% | Reimplemented
 
@@ -25315,7 +25315,7 @@ SHC_3BB0A8C1_0x004A83B0 | 99.0% | One register differs: dIndex*3 of the third pa
 
 SHC_3BB0A8C1_0x004A8780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A8860 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A8860 | 75.2% | building pointer adds base (add r,G), registers rotated (building/yOffset/height)
 
 SHC_3BB0A8C1_0x004A8900 | 0.0% | Pending
 
@@ -25453,7 +25453,7 @@ SHC_3BB0A8C1_0x004A91F6 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A91F7 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A9200 | 0.0% | Pending
+SHC_3BB0A8C1_0x004A9200 | 99.4% | spill reload order before keep check
 
 SHC_3BB0A8C1_0x004A94E0 | 100.0% | Reimplemented
 
@@ -25465,7 +25465,7 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 47.9% | Not register-allocation-only (7 instructions of different kind): the original keeps curY and isWalkableArea in parameter stack slots, isClimbable in ebp and the constants 0x100 and 1 in edi; ours enregisters curY (ebp) and isWalkableArea (edi), spills isClimbable and uses immediates (GlobalRegAlloc candidate order); reusing the parameters explicitly for curY, next, distance and isWalkableArea measured equal or worse
+SHC_3BB0A8C1_0x004A97D0 | 37.9% | kind 0.961/4: this takes ebp from the prologue on (orig spilled), isClimbable takes edi, and the original's constant registers (0x100 in edi through the dir loop, reloaded at its back edge, 1 in edi at the latch) are immediates: three mov edi, imm and the entry jmp over the back-edge reload missing
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 
@@ -25935,7 +25935,7 @@ SHC_3BB0A8C1_0x004AFDA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AFE10 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B0390 | 0.0% | Pending
+SHC_3BB0A8C1_0x004B0390 | 92.2% | the original zeroes blendStrength (push edi; xor edi, edi) after the modal-dialog return, ours at entry (declared there, its benefit drops below posX and it gets edi as in the original; declared late it is served first and takes esi); the original updates posX right after the text render, before the currentPlayerFullIDArray test, ours after it (written right after the render, halfWidth is sunk past the render call)
 
 SHC_3BB0A8C1_0x004B07C0 | 100.0% | Reimplemented
 
@@ -30257,7 +30257,7 @@ SHC_3BB0A8C1_0x004BD980 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004BDA80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004BDE40 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BDE40 | 88.7% | goods-score switches: the *5 arm shares the default's store in the original, ours shares the *50 one (temp registers alternate); no case order changes it
 
 SHC_3BB0A8C1_0x004BDE80 | 0.0% | Pending
 
@@ -32105,9 +32105,9 @@ SHC_3BB0A8C1_0x004BFE12 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BFE13 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004BFE20 | 0.0% | Pending
+SHC_3BB0A8C1_0x004BFE20 | 84.0% | we tail-merge the 0x13 arm into the identical 0x25 tail, the original keeps its own call sequence; break/if forms and case order score lower
 
-SHC_3BB0A8C1_0x004BFFA0 | 87.6% | Register allocation differs
+SHC_3BB0A8C1_0x004BFFA0 | 87.6% | the original pushes 0, 0, 0x12 before the branch and the colour as an immediate in each arm; ours keeps the colour in edx. Duplicating the call per arm, a ternary colour or month locals all score lower
 
 SHC_3BB0A8C1_0x004C0040 | 100.0% | Reimplemented, only the atol call target differs
 
@@ -33195,7 +33195,7 @@ SHC_3BB0A8C1_0x004C1370 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1390 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C13F0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C13F0 | 99.6% | the two reloads before the slider latch (slider, this) come out swapped by the final scheduler
 
 SHC_3BB0A8C1_0x004C1708 | 0.0% | Pending
 
@@ -33901,7 +33901,7 @@ SHC_3BB0A8C1_0x004C2280 | 100.0% | Reimplemented (counted: only the resetMouseCu
 
 SHC_3BB0A8C1_0x004C3110 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C31A0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004C31A0 | 71.6% | condition loop: local_a0 takes ebx and this moves to edx where the original keeps this in ebx and local_a0 on the stack; resource sums of conditions 5/6/7 use imul 0x39f4 where the original uses imul 0xe7d with [r*4]; case 8's met block is cross-jumped; event repeat blocks subtract 12 from the month in memory where the original keeps it in a register
 
 SHC_3BB0A8C1_0x004C35B0 | 0.0% | Pending
 
@@ -34147,7 +34147,7 @@ SHC_3BB0A8C1_0x004C6820 | 100.0% | 87.0 raw, 100 normalized: only the tail-jump 
 
 SHC_3BB0A8C1_0x004C6880 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C68D0 | 83.2% | the original picks the mission in one register per arm (default first); written that way, mission and the constant 1 swap esi/edi; the original also keeps the start date in ecx and divides by esi where ours divides eax by ecx (seventeen spellings of the date local and the divisor are byte-identical)
+SHC_3BB0A8C1_0x004C68D0 | 73.1% | structure matches except the tail: the original loads startDate into ecx per arm and copies it to eax at the join (mov eax,ecx), ours loads it into eax; mission gets edi instead of esi (i + 1 takes esi), idiv divisor in ecx instead of esi
 
 SHC_3BB0A8C1_0x004C6B20 | 100.0% | Reimplemented
 
@@ -35577,7 +35577,7 @@ SHC_3BB0A8C1_0x004D55D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D5780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D5810 | 0.0% | Pending
+SHC_3BB0A8C1_0x004D5810 | 74.1% | Register allocation and stack slots differ: x, columnOffset and the sort's pass counter sit in other slots, x and y swap ebp and edi, the star loop keeps other values in registers
 
 SHC_3BB0A8C1_0x004D5990 | 0.0% | Pending
 
@@ -36267,13 +36267,13 @@ SHC_3BB0A8C1_0x004DD100 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD300 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DD350 | 90.7% | The objectives offset is built as -0x1e - borderHeight + bottom in the original; without the local ours builds the same three instructions but in edx for ecx, which rotates the scratch registers up to the hint loop (quick_diff 0.884 against 0.935 with the local). The TextManager load is hoisted out of the hint-revealed branch
+SHC_3BB0A8C1_0x004DD350 | 88.6% | same instructions as the original; the inline briefing x/y loads are round-robin temps, so scratch registers from the objectives offset (edx vs ecx) to the final render are one step off
 
 SHC_3BB0A8C1_0x004DD750 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004DD7B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004DE300 | 0.0% | Pending
+SHC_3BB0A8C1_0x004DE300 | 91.4% | warchest and extreme loops: the original hoists the Pos[i][1] load above the -1200 test into both arms (edx); ours loads it in each arm; register allocation
 
 SHC_3BB0A8C1_0x004DF2E0 | 100.0% | Reimplemented
 
@@ -37923,9 +37923,9 @@ SHC_3BB0A8C1_0x004ED0A4 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004ED0A8 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004ED0B0 | 97.2% | Register allocation differs
+SHC_3BB0A8C1_0x004ED0B0 | 97.2% | lea order of the loop base pointers
 
-SHC_3BB0A8C1_0x004ED240 | 100.0% | Reimplemented (counted: only the address label of the aics[aiType - 1] operand differs)
+SHC_3BB0A8C1_0x004ED240 | 100.0% | Reimplemented, byte-identical; reccmp symbolizes the aics[aiType - 1] displacement (DAT_AICState::instance - 0x2a4) differently
 
 SHC_3BB0A8C1_0x004ED300 | 100.0% | Reimplemented
 
@@ -37955,7 +37955,7 @@ SHC_3BB0A8C1_0x004EEBD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004EECC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004EEE10 | 99.3% | Register allocation differs
+SHC_3BB0A8C1_0x004EEE10 | 99.3% | loop-head reload order
 
 SHC_3BB0A8C1_0x004EEEC0 | 0.0% | Pending
 
@@ -37963,7 +37963,7 @@ SHC_3BB0A8C1_0x004EEF20 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004EF090 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004EF0D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004EF0D0 | 93.0% | orig spills y in loop 1
 
 SHC_3BB0A8C1_0x004EF130 | 0.0% | Pending
 
@@ -37991,7 +37991,7 @@ SHC_3BB0A8C1_0x004EFE30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004EFED0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F0060 | 53.7% | allocator: stockpiles in ebx
+SHC_3BB0A8C1_0x004F0060 | 53.6% | allocator: stockpiles in ebx
 
 SHC_3BB0A8C1_0x004F0690 | 0.0% | Pending
 
@@ -38005,7 +38005,7 @@ SHC_3BB0A8C1_0x004F13F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004F14F0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004F15C0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F15C0 | 99.0% | stepIncrement store schedule
 
 SHC_3BB0A8C1_0x004F1860 | 100.0% | Reimplemented
 
@@ -38629,7 +38629,7 @@ SHC_3BB0A8C1_0x004F4180 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004F4270 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004F4290 | 0.0% | Pending
+SHC_3BB0A8C1_0x004F4290 | 85.1% | the thumb hit-test calls: MSVC hoists the x/y sums above the slider/scrollbar branch where the original only shares the menuPointer load; register allocation follows (lowest kept in ebx, not spilled)
 
 SHC_3BB0A8C1_0x004F49D0 | 100.0% | Reimplemented
 
@@ -46389,7 +46389,7 @@ SHC_3BB0A8C1_0x00521240 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00521280 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00521500 | 0.0% | Pending
+SHC_3BB0A8C1_0x00521500 | 96.3% | Reimplemented; the original sign-extends the unit's tribe ID as it loads it, ours copies the short and extends it at the index (round-3 search: 24 generated forms plus 51 permutations, best quick_diff 0.9908)
 
 SHC_3BB0A8C1_0x00521690 | 0.0% | Pending
 
@@ -46633,7 +46633,7 @@ SHC_3BB0A8C1_0x00521EA5 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00521EA6 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00521EB0 | 82.4% | pop esi scheduling
+SHC_3BB0A8C1_0x00521EB0 | 94.1% | Reimplemented, asm differs
 
 SHC_3BB0A8C1_0x00521EF0 | 100.0% | Reimplemented (counted: only the playSpeechSFX tail-jump target differs; it goes through main's trampoline)
 
@@ -46891,7 +46891,7 @@ SHC_3BB0A8C1_0x005242B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524340 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005244D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x005244D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524890 | 100.0% | Reimplemented
 
@@ -46903,17 +46903,17 @@ SHC_3BB0A8C1_0x00524A10 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00524A30 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00524B30 | 0.0% | Pending
+SHC_3BB0A8C1_0x00524B30 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00524BF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524CA0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00524CA0 | 82.6% | the unit loop is top-tested now; the original keeps the first guard's FALSE epilogue inline (jne over it) where ours shares the one after the loop, which tail merging keeps in every guard spelling tried (split ifs, one combined ||, an else-if chain with empty arms)
 
 SHC_3BB0A8C1_0x00524D80 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00524E20 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00524EF0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00524EF0 | 72.6% | dop2_Codegen sinks the next pair's unitID load into the swap arm as a 16-bit copy, so it never becomes a register candidate and the bubble-sort counter takes ebx; the original loads all four pair values before the test and keeps the counter in the tribeID parameter slot (pointer, short-typed and reused-variable forms tried); no TU-symbol-count dependence
 
 SHC_3BB0A8C1_0x00525060 | 0.0% | Pending
 
@@ -46971,9 +46971,9 @@ SHC_3BB0A8C1_0x00526F00 | 98.4% | 98.4 with OPENSHC_FUNCTION_VISIBILITY_UNITS on
 
 SHC_3BB0A8C1_0x005270F0 | 97.7% | Asm differs: this now lives in a stack slot and is reloaded for both calls as in the original (it was the global pointer at removeUnitFromTribe); left is the order of two loads at the loop head, the original loads this before the tribe ID (scheduler, SchSelectInstrs), and loop padding
 
-SHC_3BB0A8C1_0x00527330 | 0.0% | Pending
+SHC_3BB0A8C1_0x00527330 | 88.0% | written `<= 0` the unit-state chain matches instruction for instruction, but the changed branch weights rank _tribeUnitIndex (key 94) above _tribeID (92) and swap edi/ebx, so `< 1` stays (`cmp edx, 1; jl` for `test edx, edx; jle`); the time check's int copy is coloured eax where the original keeps the short in eax and the int in ecx
 
-SHC_3BB0A8C1_0x00527440 | 0.0% | Pending
+SHC_3BB0A8C1_0x00527440 | 95.7% | structure matches; prologue push order and the solitary flag cleared from esi where the original uses ebx (zero-constant register split)
 
 SHC_3BB0A8C1_0x005275A0 | 0.0% | Pending
 
@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 62.0% | Asm differs: 2284 instructions against 2155. The original takes the tribe base once (lea ebp, [eax + ecx] at 0x527c93) because tribeID is address-taken (disband price); our 74 subscripts re-derive it after every store. Caching it as a shifted TribesState* gets 2155 instructions but scores 55.1. UIT_MAN_SIEGE_EQUIPMENT is emitted after our epilogue, inline in the original. Fixed: UIT_DISBAND read the loop bound and the owner through tribeID after getPriceForDisbandedUnitType had written the price into it
+SHC_3BB0A8C1_0x00527C80 | 59.0% | frame 0x20 vs 0x1c: the disband price packs into id's home instead of tribeID's, and the id copy and the loop counters take two slots where the original shares one; SHOOT_TARGET tail merged into UNIT_ATTACK_UNIT, register allocation
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 
@@ -48877,7 +48877,7 @@ SHC_3BB0A8C1_0x0052A638 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0052A640 | 98.4% | Reimplemented, one instruction off: MSVC anchors the strength-reduced loop pointer on XYPair::x where the original anchors on ::y, so the loop sentinel immediate differs
 
-SHC_3BB0A8C1_0x0052A700 | 100.0% | Reimplemented (counted: only the loop-end symbol differs)
+SHC_3BB0A8C1_0x0052A700 | 98.6% | loop end is a relocation (&field_0xcc4[40].y) where the original has the absolute 0xb4df44
 
 SHC_3BB0A8C1_0x0052A7D0 | 83.7% | Asm differs: in the aggressive-stance scan the slot address and the tribe offset are hoisted differently (round-4 search: 50 variants, best quick_diff 0.8795); seeing getUnitIDForIndexInTribe in the same unit makes it worse (0.72)
 
@@ -49149,7 +49149,7 @@ SHC_3BB0A8C1_0x0052B390 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0052B630 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0052B860 | 0.0% | Pending
+SHC_3BB0A8C1_0x0052B860 | 91.2% | Reimplemented; the original keeps two identical markTribeAsAnimalTribe arms (tribe types 17 and 18) that MSVC merges here whether both go through MACRO_CALL_MEMBER or both are direct calls; only one direct plus one resolver call keeps them apart (quick_diff 1.0), which bypasses the resolver, so it is not used
 
 SHC_3BB0A8C1_0x0052B9A0 | 0.0% | Pending
 

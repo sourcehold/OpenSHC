@@ -5,6 +5,9 @@ An open source re-implementation of Stronghold Crusader 1. The beloved Castle Bu
 
 For running and developing this re-implementation, you need to own Stronghold Crusader 1.41 (Latin version), preferably from Steam or GOG.
 
+## Status
+In December 2026 we achieved, thanks to all contributors, 100% reimplementation of 94.2% of the original game's functions. The last 150 or so are still work in progress!
+
 ## Motivation
 
 The original game is a masterpiece, seeing new reignited popularity since the release of the Definitive Edition.

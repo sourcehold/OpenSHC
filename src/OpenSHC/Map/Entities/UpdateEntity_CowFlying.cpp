@@ -1,3 +1,4 @@
+#include "../../Map.func.hpp"
 #include "../Entities.func.hpp"
 
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
@@ -20,12 +21,12 @@ namespace Map {
                 DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated = 119;
             }
             short* const counter = &DAT_EntityState::instance.entityArray[entityID].someCounter_OR_hitGround;
-            (*counter)--;
+            *counter = *counter - 1;
             if (*counter <= 0) {
                 DAT_EntityState::instance.entityArray[entityID].logicalState = Entities::Enums::ELS_FADING_OUT;
             }
             DAT_EntityState::instance.entityArray[entityID].graphicType2
-                = (DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated - 100) / 4 + 12
+                = (DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated - 100) / 4 + 0xc
                 + DAT_EntityState::instance.entityArray[entityID].graphicType2RelatedOffset;
             DAT_EntityState::instance.entityArray[entityID].imageID = 0;
         } else {
@@ -36,10 +37,10 @@ namespace Map {
                 = DAT_EntityState::instance.entityArray[entityID].graphicType2RelatedOffset
                 + DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated;
             DAT_EntityState::instance.entityArray[entityID].imageID
-                = (DAT_EntityState::instance.entityArray[entityID].graphicType2 + 17);
+                = (short)(DAT_EntityState::instance.entityArray[entityID].graphicType2 + 0x11);
         }
-        if (DAT_EntityState::instance.entityArray[entityID].orientation == 76) {
-            DAT_EntityState::instance.entityArray[entityID].orientation = 60;
+        if (DAT_EntityState::instance.entityArray[entityID].orientation == 0x4c) {
+            DAT_EntityState::instance.entityArray[entityID].orientation = 0x3c;
             DAT_EntityState::instance.entityArray[entityID].logicalState = Entities::Enums::ELS_FADING_OUT;
         }
     }
