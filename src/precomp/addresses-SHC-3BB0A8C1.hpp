@@ -816,7 +816,7 @@ enum {
     // location: OpenSHC/Map/Entities/EntityState
     // type: function
     SHC_3BB0A8C1_0x00402BD0 = 0x00402BD0,
-    // label: math_atan_1
+    // label: computeLaunchAngle
     // location: OpenSHC/Map/Entities/EntityState
     // type: function
     SHC_3BB0A8C1_0x00402C50 = 0x00402C50,
@@ -2986,7 +2986,7 @@ enum {
     // location: OpenSHC/Rendering/Bink/BinkControlClass
     // type: function
     SHC_3BB0A8C1_0x00409200 = 0x00409200,
-    // label: stopAllBinkPlaybackThunk
+    // label: Destructor_BinkControlClass
     // location: OpenSHC/Rendering/Bink/BinkControlClass
     // type: function
     SHC_3BB0A8C1_0x004092B0 = 0x004092B0,
@@ -18186,7 +18186,7 @@ enum {
     SHC_3BB0A8C1_0x00449B0C = 0x00449B0C,
     // type: /undefined *32
     SHC_3BB0A8C1_0x00449B10 = 0x00449B10,
-    // label: freeMemoryAt
+    // label: Destructor_SFXState
     // location: OpenSHC/Audio/SFX/SFXState
     // type: function
     SHC_3BB0A8C1_0x00449B20 = 0x00449B20,
@@ -23200,7 +23200,7 @@ enum {
     // location: OpenSHC/Game/GameCore
     // type: function
     SHC_3BB0A8C1_0x0046B1F0 = 0x0046B1F0,
-    // label: setViewOnExitUnk
+    // label: Destructor_GameCore
     // location: OpenSHC/Game/GameCore
     // type: function
     SHC_3BB0A8C1_0x0046B2F0 = 0x0046B2F0,
@@ -23774,7 +23774,7 @@ enum {
     // location: HoldStrong_lib
     // type: function
     SHC_3BB0A8C1_0x0046F6B0 = 0x0046F6B0,
-    // label: cleanDirectDraw
+    // label: Destructor_WindowAndDirectDraw
     // location: OpenSHC/UI/Drawing/WindowAndDirectDraw
     // type: function
     SHC_3BB0A8C1_0x0046F730 = 0x0046F730,
@@ -43879,7 +43879,7 @@ enum {
     // location: OpenSHC/Map/Version
     // type: function
     SHC_3BB0A8C1_0x004F3900 = 0x004F3900,
-    // label: Construct_LandscapeState
+    // label: Constructor_LandscapeState
     // location: OpenSHC/Map/LandscapeState
     // type: function
     SHC_3BB0A8C1_0x004F3930 = 0x004F3930,
@@ -79888,7 +79888,7 @@ enum {
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D4D0 = 0x0059D4D0,
-    // label: Destructor_0059d4e0
+    // label: Destructor_WindowAndDirectDraw
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D4E0 = 0x0059D4E0,
@@ -79936,7 +79936,7 @@ enum {
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D590 = 0x0059D590,
-    // label: Destructor_GameCoreAndRendering
+    // label: Destructor_GameCore
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D5A0 = 0x0059D5A0,
@@ -79972,7 +79972,7 @@ enum {
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D620 = 0x0059D620,
-    // label: Destructor_0059d630
+    // label: Destructor_SFXState
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D630 = 0x0059D630,
@@ -80056,7 +80056,7 @@ enum {
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D770 = 0x0059D770,
-    // label: Destructor_0059d780
+    // label: Destructor_TextEditorState
     // location: OpenSHC/Meta
     // type: function
     SHC_3BB0A8C1_0x0059D780 = 0x0059D780,
@@ -97684,11 +97684,11 @@ enum {
     SHC_3BB0A8C1_0x00EE0FB4 = 0x00EE0FB4,
     // label: DAT_Tribe_HighestID
     // location:
-    // type: /undefined4
+    // type: /int
     SHC_3BB0A8C1_0x00EE0FB8 = 0x00EE0FB8,
     // label: DAT_UnitHasBecomeIdle
     // location:
-    // type: /undefined4
+    // type: OpenSHC/WindowsHelper/Enums/BOOLEnum
     SHC_3BB0A8C1_0x00EE0FBC = 0x00EE0FBC,
     // label: DAT_UpdateUnitsTracker
     // location:

@@ -7,6 +7,9 @@
 namespace OpenSHC {
 
 // FUNCTION: STRONGHOLDCRUSADER 0x0059D630
-void Meta::Destructor_0059d630() { MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::freeMemoryAt, DAT_SFXState::ptr)(); }
+void Meta::Destructor_SFXState()
+{
+    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::Destructor_SFXState, DAT_SFXState::ptr)();
+}
 
 }
