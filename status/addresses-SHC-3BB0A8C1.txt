@@ -13679,7 +13679,7 @@ SHC_3BB0A8C1_0x00440D60 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00440DD0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00440E50 | 0.0% | Pending
+SHC_3BB0A8C1_0x00440E50 | 66.9% | Register allocation differs: activeModalDialogID and buttonID swap eax and ecx from the first test on
 
 SHC_3BB0A8C1_0x004410D0 | 100.0% | Reimplemented
 
@@ -16971,7 +16971,7 @@ SHC_3BB0A8C1_0x00453600 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00453B00 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00454080 | 0.0% | Pending
+SHC_3BB0A8C1_0x00454080 | 86.3% | Register allocation differs in the C++ part before the asm; the asm matches
 
 SHC_3BB0A8C1_0x00454620 | 100.0% | Reimplemented
 
@@ -19155,7 +19155,7 @@ SHC_3BB0A8C1_0x00462FF0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004630B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004630D0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004630D0 | 93.5% | The alpha branch's pixel index is reassociated
 
 SHC_3BB0A8C1_0x00463270 | 100.0% | Reimplemented
 
@@ -21251,7 +21251,7 @@ SHC_3BB0A8C1_0x00470610 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004706A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004706E0 | 0.0% | Pending
+SHC_3BB0A8C1_0x004706E0 | 82.1% | The destination's right and bottom are stored in each branch; the original stores them once after both
 
 SHC_3BB0A8C1_0x004707F0 | 100.0% | Reimplemented
 
@@ -22125,7 +22125,7 @@ SHC_3BB0A8C1_0x00479369 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00479400 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00479540 | 0.0% | Pending
+SHC_3BB0A8C1_0x00479540 | 86.4% | Calls into the compiler's own std::ofstream that reccmp cannot map; register allocation differs
 
 SHC_3BB0A8C1_0x00479790 | 0.0% | Pending
 
@@ -23071,7 +23071,7 @@ SHC_3BB0A8C1_0x00487770 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00487800 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00487A30 | 0.0% | Pending
+SHC_3BB0A8C1_0x00487A30 | 75.6% | Register allocation differs: this stays in edi across the proxied computeLatencyAdjustmentFromMatchTimes, where the original reuses ecx
 
 SHC_3BB0A8C1_0x00487C50 | 100.0% | Reimplemented
 
@@ -35577,7 +35577,7 @@ SHC_3BB0A8C1_0x004D55D0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004D5780 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004D5810 | 0.0% | Pending
+SHC_3BB0A8C1_0x004D5810 | 74.1% | Register allocation and stack slots differ: x, columnOffset and the sort's pass counter sit in other slots, x and y swap ebp and edi, the star loop keeps other values in registers
 
 SHC_3BB0A8C1_0x004D5990 | 0.0% | Pending
 
