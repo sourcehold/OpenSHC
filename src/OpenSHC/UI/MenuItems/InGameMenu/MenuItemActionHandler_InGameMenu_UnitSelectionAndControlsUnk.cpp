@@ -1225,89 +1225,87 @@ namespace UI {
                                         targetUnitID = MACRO_CALL_MEMBER(
                                             Map::Units::UnitsState_Func::getFirstSelectedLadderUnitID,
                                             DAT_UnitsState::ptr)();
-                                        if (!targetUnitID) {
-                                            if (DAT_UnitsState::instance.units[combatUnitID].unitType
-                                                != Map::Units::UT_S_TOWER) {
-                                                id = MACRO_CALL_MEMBER(
-                                                    Map::Units::UnitsState_Func::checkAnySelectedUnitCannotClimb,
-                                                    DAT_UnitsState::ptr)();
-                                                if (!id) {
+                                        // ladder, then siege tower, then the climb check, as in the original
+                                        if (targetUnitID) {
+                                            if ((DAT_TileMapState::instance
+                                                        .WallOwnerLayer[DAT_ViewportRenderState::instance.viewportState
+                                                                .mouseAtomRefFloorTile]
+                                                    & 7)
+                                                    + 1
+                                                != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                                                DAT_TileMapState::instance.pendingUnitCommand = 5;
+                                                DAT_TileMapState::instance.cursorOverlayImageBase = 32;
+                                                cursorState = 2;
+                                                DAT_TileMapState::instance.DAT_SelectionIconType = 9;
+                                            }
+                                        } else if (DAT_UnitsState::instance.units[combatUnitID].unitType
+                                            == Map::Units::UT_S_TOWER) {
+                                            targetUnitID = MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::findFreeTileNearby, DAT_UnitsState::ptr)(
+                                                combatUnitID,
+                                                DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile);
+                                            if (targetUnitID) {
+                                                DAT_TileMapState::instance.pendingUnitCommand = 6;
+                                                DAT_TileMapState::instance.cursorOverlayImageBase = 32;
+                                                DAT_TileMapState::instance.DAT_SelectionIconType = 9;
+                                                cursorState = 2;
+                                                DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_CURSORS;
+                                            } else {
+                                                DAT_TileMapState::instance.pendingUnitCommand = -1;
+                                                DAT_TileMapState::instance.cursorOverlayImageBase = 65;
+                                                DAT_TileMapState::instance.flagAnimationDivisor = 16;
+                                                DAT_TileMapState::instance.cursorOverlayGmID = DE::SHCDE::GM_FLOATS_NEW;
+                                                DAT_TileMapState::instance.DAT_SelectionIconType = 17;
+                                                cursorState = 4;
+                                            }
+                                        } else {
+                                            id = MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::checkAnySelectedUnitCannotClimb,
+                                                DAT_UnitsState::ptr)();
+                                            if (!id) {
+                                                unitType = DAT_UnitsState::instance.units[combatUnitID].unitType;
+                                                if ((((unitType == Map::Units::UT_S_BATTERINGRAM)
+                                                         || (unitType == Map::Units::UT_S_CATAPULT))
+                                                        || ((unitType == Map::Units::UT_S_TREBUCHET
+                                                            || (((unitType == Map::Units::UT_E_KNIGHT
+                                                                     || (unitType == Map::Units::UT_S_TOWER))
+                                                                || (MACRO_CALL_MEMBER(
+                                                                        Map::Navigation::PathFindingState_Func::
+                                                                            calculateCanPlayerUnitsNavigateToAreaFromArea,
+                                                                        DAT_PathFindingState::ptr)(
+                                                                        DAT_GameSynchronyState::instance
+                                                                            .currentPlayerSlotID,
+                                                                        targetArea, selectionArea, 0)
+                                                                    == 0))))))
+                                                    && (id = MACRO_CALL_MEMBER(
+                                                            Map::Units::UnitsState_Func::selectionContainsShieldmenOnly,
+                                                            DAT_UnitsState::ptr)(),
+                                                        id == 0
+                                                            && ((DAT_TileMapState::instance.WallOwnerLayer
+                                                                        [DAT_ViewportRenderState::instance.viewportState
+                                                                                .mouseAtomRefFloorTile]
+                                                                    & 7)
+                                                                    + 1
+                                                                != DAT_GameSynchronyState::instance
+                                                                    .currentPlayerSlotID))) {
                                                     unitType = DAT_UnitsState::instance.units[combatUnitID].unitType;
-                                                    if ((((unitType == Map::Units::UT_S_BATTERINGRAM)
-                                                             || (unitType == Map::Units::UT_S_CATAPULT))
-                                                            || ((unitType == Map::Units::UT_S_TREBUCHET
-                                                                || (((unitType == Map::Units::UT_E_KNIGHT
-                                                                         || (unitType == Map::Units::UT_S_TOWER))
-                                                                    || (MACRO_CALL_MEMBER(
-                                                                            Map::Navigation::PathFindingState_Func::
-                                                                                calculateCanPlayerUnitsNavigateToAreaFromArea,
-                                                                            DAT_PathFindingState::ptr)(
-                                                                            DAT_GameSynchronyState::instance
-                                                                                .currentPlayerSlotID,
-                                                                            targetArea, selectionArea, 0)
-                                                                        == 0))))))
-                                                        && (id = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::
-                                                                                       selectionContainsShieldmenOnly,
-                                                                DAT_UnitsState::ptr)(),
-                                                            id == 0
-                                                                && ((DAT_TileMapState::instance.WallOwnerLayer
-                                                                            [DAT_ViewportRenderState::instance
-                                                                                    .viewportState
-                                                                                    .mouseAtomRefFloorTile]
-                                                                        & 7)
-                                                                        + 1
-                                                                    != DAT_GameSynchronyState::instance
-                                                                        .currentPlayerSlotID))) {
-                                                        unitType
-                                                            = DAT_UnitsState::instance.units[combatUnitID].unitType;
-                                                        switch (unitType) {
-                                                        case Map::Units::UT_E_ARCHER:
-                                                        case Map::Units::UT_E_XBOW:
-                                                        case Map::Units::UT_A_ARCHER:
-                                                        case Map::Units::UT_A_SLINGER:
-                                                        case Map::Units::UT_A_HARCHER:
-                                                        case Map::Units::UT_A_FIRETHROWER:
-                                                            id = -1;
-                                                            // unit control 5 goes on to the default's test
-                                                            if (DAT_UnitsState::instance.unitControlsRelated != 5)
-                                                                break;
-                                                        default:
-                                                            if (DAT_GameSynchronyState::instance.currentGameMode
-                                                                    == Game::GM_SOLITARY
-                                                                || DAT_GameState::instance.mapAndTime
-                                                                        .skirmishStrongWalls
-                                                                    == 0
-                                                                || unitType == Map::Units::UT_S_BATTERINGRAM) {
-                                                                id = 100000000;
-                                                                attackRange = MACRO_CALL_MEMBER(
-                                                                    Map::Buildings::BuildingsState_Func::
-                                                                        canUnitReachAdjacentTile,
-                                                                    DAT_BuildingsState::ptr)(
-                                                                    DAT_ViewportRenderState::instance.viewportState
-                                                                        .mouseAtomRefFloorTile,
-                                                                    combatUnitID);
-                                                                if (!attackRange) {
-                                                                    id = MACRO_CALL_MEMBER(
-                                                                        Map::Units::UnitsState_Func::
-                                                                            selectionHasNoRangedUnits,
-                                                                        DAT_UnitsState::ptr)();
-                                                                    id = (-(uint)(id) & 0xfffff49b) + 2916;
-                                                                }
-                                                            } else {
-                                                                id = -1;
-                                                                siegeUnitSelectedUnk = TRUE;
-                                                            }
+                                                    switch (unitType) {
+                                                    case Map::Units::UT_E_ARCHER:
+                                                    case Map::Units::UT_E_XBOW:
+                                                    case Map::Units::UT_A_ARCHER:
+                                                    case Map::Units::UT_A_SLINGER:
+                                                    case Map::Units::UT_A_HARCHER:
+                                                    case Map::Units::UT_A_FIRETHROWER:
+                                                        id = -1;
+                                                        // unit control 5 goes on to the default's test
+                                                        if (DAT_UnitsState::instance.unitControlsRelated != 5)
                                                             break;
-                                                        case Map::Units::UT_S_CATAPULT:
-                                                            id = 5625;
-                                                            break;
-                                                        case Map::Units::UT_S_TREBUCHET:
-                                                            id = 7225;
-                                                            break;
-                                                        case Map::Units::UT_S_MANGONEL:
-                                                            id = 4900;
-                                                            break;
-                                                        case Map::Units::UT_S_TOWER:
+                                                    default:
+                                                        if (DAT_GameSynchronyState::instance.currentGameMode
+                                                                == Game::GM_SOLITARY
+                                                            || DAT_GameState::instance.mapAndTime.skirmishStrongWalls
+                                                                == 0
+                                                            || unitType == Map::Units::UT_S_BATTERINGRAM) {
                                                             id = 100000000;
                                                             attackRange = MACRO_CALL_MEMBER(
                                                                 Map::Buildings::BuildingsState_Func::
@@ -1322,96 +1320,91 @@ namespace UI {
                                                                     DAT_UnitsState::ptr)();
                                                                 id = (-(uint)(id) & 0xfffff49b) + 2916;
                                                             }
-                                                            break;
-                                                        case Map::Units::UT_S_BALLISTA:
-                                                        case Map::Units::UT_S_FBALLISTA:
+                                                        } else {
                                                             id = -1;
+                                                            siegeUnitSelectedUnk = TRUE;
                                                         }
-                                                        if (DAT_GameState::instance.mapAndTime.skirmishNoRushTicks
-                                                            && DAT_GameSynchronyState::instance.currentGameMode
-                                                                != Game::GM_SKIRMISH_SINGLE_PLAYER
-                                                            && DAT_GameSynchronyState::instance.currentGameMode
-                                                                != Game::GM_SOLITARY) {
-                                                            id = -1;
-                                                        }
-                                                        dy = (DAT_ViewportRenderState::instance.viewportState
-                                                                     .mouseAtomRefFloorTile
-                                                                 - DAT_ViewportRenderState::instance
-                                                                     .translationMatrix[DAT_ViewportRenderState::
-                                                                             instance.tileTranslationMatrix_YComponent
-                                                                                 [DAT_ViewportRenderState::instance
-                                                                                         .viewportState
-                                                                                         .mouseAtomRefFloorTile]]
-                                                                     .addXgetTile)
-                                                            - DAT_UnitsState::instance.units[combatUnitID].x;
+                                                        break;
+                                                    case Map::Units::UT_S_CATAPULT:
+                                                        id = 5625;
+                                                        break;
+                                                    case Map::Units::UT_S_TREBUCHET:
+                                                        id = 7225;
+                                                        break;
+                                                    case Map::Units::UT_S_MANGONEL:
+                                                        id = 4900;
+                                                        break;
+                                                    case Map::Units::UT_S_TOWER:
+                                                        id = 100000000;
                                                         attackRange
-                                                            = DAT_ViewportRenderState::instance
-                                                                  .tileTranslationMatrix_YComponent
-                                                                      [DAT_ViewportRenderState::instance.viewportState
-                                                                              .mouseAtomRefFloorTile]
-                                                            - DAT_UnitsState::instance.units[combatUnitID].y;
-                                                        if (attackRange * attackRange + dy * dy <= id) {
-                                                            lordMayAct = TRUE;
-                                                            DAT_TileMapState::instance.pendingUnitCommand = 6;
-                                                            DAT_TileMapState::instance.cursorOverlayImageBase = 32;
-                                                            DAT_TileMapState::instance.DAT_SelectionIconType = 9;
-                                                            cursorState = 2;
-                                                            DAT_TileMapState::instance.cursorOverlayGmID
-                                                                = DE::SHCDE::GM_CURSORS;
+                                                            = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::
+                                                                                    canUnitReachAdjacentTile,
+                                                                DAT_BuildingsState::ptr)(
+                                                                DAT_ViewportRenderState::instance.viewportState
+                                                                    .mouseAtomRefFloorTile,
+                                                                combatUnitID);
+                                                        if (!attackRange) {
+                                                            id = MACRO_CALL_MEMBER(
+                                                                Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
+                                                                DAT_UnitsState::ptr)();
+                                                            id = (-(uint)(id) & 0xfffff49b) + 2916;
                                                         }
+                                                        break;
+                                                    case Map::Units::UT_S_BALLISTA:
+                                                    case Map::Units::UT_S_FBALLISTA:
+                                                        id = -1;
                                                     }
-                                                } else {
-                                                    id = MACRO_CALL_MEMBER(
-                                                        Map::Navigation::PathFindingState_Func::
-                                                            calculateCanPlayerUnitsNavigateToAreaFromArea,
-                                                        DAT_PathFindingState::ptr)(
-                                                        DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                                                        targetArea, selectionArea, 1);
-                                                    if (!id
-                                                        && (DAT_TileMapState::instance
-                                                                   .WallOwnerLayer[DAT_ViewportRenderState::instance
-                                                                           .viewportState.mouseAtomRefFloorTile]
-                                                               & 7)
-                                                                + 1
-                                                            != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                                                        // the original has the wall range check once, in the
-                                                        // attack-ground branch below
-                                                        goto wallAttackRange;
+                                                    if (DAT_GameState::instance.mapAndTime.skirmishNoRushTicks
+                                                        && DAT_GameSynchronyState::instance.currentGameMode
+                                                            != Game::GM_SKIRMISH_SINGLE_PLAYER
+                                                        && DAT_GameSynchronyState::instance.currentGameMode
+                                                            != Game::GM_SOLITARY) {
+                                                        id = -1;
+                                                    }
+                                                    dy = (DAT_ViewportRenderState::instance.viewportState
+                                                                 .mouseAtomRefFloorTile
+                                                             - DAT_ViewportRenderState::instance
+                                                                 .translationMatrix[DAT_ViewportRenderState::instance
+                                                                         .tileTranslationMatrix_YComponent
+                                                                             [DAT_ViewportRenderState::instance
+                                                                                     .viewportState
+                                                                                     .mouseAtomRefFloorTile]]
+                                                                 .addXgetTile)
+                                                        - DAT_UnitsState::instance.units[combatUnitID].x;
+                                                    attackRange = DAT_ViewportRenderState::instance
+                                                                      .tileTranslationMatrix_YComponent
+                                                                          [DAT_ViewportRenderState::instance
+                                                                                  .viewportState.mouseAtomRefFloorTile]
+                                                        - DAT_UnitsState::instance.units[combatUnitID].y;
+                                                    if (attackRange * attackRange + dy * dy <= id) {
+                                                        lordMayAct = TRUE;
+                                                        DAT_TileMapState::instance.pendingUnitCommand = 6;
+                                                        DAT_TileMapState::instance.cursorOverlayImageBase = 32;
+                                                        DAT_TileMapState::instance.DAT_SelectionIconType = 9;
+                                                        cursorState = 2;
+                                                        DAT_TileMapState::instance.cursorOverlayGmID
+                                                            = DE::SHCDE::GM_CURSORS;
                                                     }
                                                 }
                                             } else {
-                                                targetUnitID
-                                                    = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::findFreeTileNearby,
-                                                        DAT_UnitsState::ptr)(combatUnitID,
-                                                        DAT_ViewportRenderState::instance.viewportState
-                                                            .mouseAtomRefFloorTile);
-                                                if (targetUnitID) {
-                                                    DAT_TileMapState::instance.pendingUnitCommand = 6;
-                                                    DAT_TileMapState::instance.cursorOverlayImageBase = 32;
-                                                    DAT_TileMapState::instance.DAT_SelectionIconType = 9;
-                                                    cursorState = 2;
-                                                    DAT_TileMapState::instance.cursorOverlayGmID
-                                                        = DE::SHCDE::GM_CURSORS;
-                                                } else {
-                                                    DAT_TileMapState::instance.pendingUnitCommand = -1;
-                                                    DAT_TileMapState::instance.cursorOverlayImageBase = 65;
-                                                    DAT_TileMapState::instance.flagAnimationDivisor = 16;
-                                                    DAT_TileMapState::instance.cursorOverlayGmID
-                                                        = DE::SHCDE::GM_FLOATS_NEW;
-                                                    DAT_TileMapState::instance.DAT_SelectionIconType = 17;
-                                                    cursorState = 4;
+                                                id = MACRO_CALL_MEMBER(
+                                                    Map::Navigation::PathFindingState_Func::
+                                                        calculateCanPlayerUnitsNavigateToAreaFromArea,
+                                                    DAT_PathFindingState::ptr)(
+                                                    DAT_GameSynchronyState::instance.currentPlayerSlotID, targetArea,
+                                                    selectionArea, 1);
+                                                if (!id
+                                                    && (DAT_TileMapState::instance
+                                                               .WallOwnerLayer[DAT_ViewportRenderState::instance
+                                                                       .viewportState.mouseAtomRefFloorTile]
+                                                           & 7)
+                                                            + 1
+                                                        != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                                                    // the original has the wall range check once, in the
+                                                    // attack-ground branch below
+                                                    goto wallAttackRange;
                                                 }
                                             }
-                                        } else if ((DAT_TileMapState::instance
-                                                           .WallOwnerLayer[DAT_ViewportRenderState::instance
-                                                                   .viewportState.mouseAtomRefFloorTile]
-                                                       & 7)
-                                                + 1
-                                            != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                                            DAT_TileMapState::instance.pendingUnitCommand = 5;
-                                            DAT_TileMapState::instance.cursorOverlayImageBase = 32;
-                                            cursorState = 2;
-                                            DAT_TileMapState::instance.DAT_SelectionIconType = 9;
                                         }
                                     }
                                 }
