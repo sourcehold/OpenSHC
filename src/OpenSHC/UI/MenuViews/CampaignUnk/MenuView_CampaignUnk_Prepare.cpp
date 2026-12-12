@@ -3,6 +3,7 @@
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/DAT_00ec02f4.hpp"
@@ -27,6 +28,7 @@ namespace UI {
         void CampaignUnk::MenuView_CampaignUnk_Prepare()
         {
             MACRO_CALL(UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
+            // INT_00ed3110: set by ParseCampaignMapHotspotBitmap, so the hotspot picture is read only once
             if (!INT_00ed3110::instance) {
                 MACRO_CALL(UI::Helpers_Func::ParseCampaignMapHotspotBitmap)();
             }
@@ -34,75 +36,31 @@ namespace UI {
             INT_00eb9b4c::instance = 0;
             INT_00eb9b44::instance = 0;
             if (DAT_GameCore::instance.missionNumber1to20 > 1) {
-                int prev = DAT_GameCore::instance.missionNumber1to20 - 2;
-                for (int i = 1; i <= 20; i++) {
-                    if ((&DAT_MissionDefinedData::instance.field_0x28)[prev + 1].sub.field_0x0[i - 1]
-                        != (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[i - 1]) {
-                        INT_ARRAY_00eb9afc::instance[INT_00ed27b0::instance] = i;
-                        INT_00ed27b0::instance = INT_00ed27b0::instance + 1;
+                // field_0x28 is the first of one row per mission, each holding the state of the 20 map regions
+                Game::CampaignInfoStruct1 const* rows
+                    = &(&DAT_MissionDefinedData::instance.field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2];
+                // collect the regions (1 to 20) that change from the previous mission's row to this one's (counted from
+                // 1: a 0-based counter moves the loop registers). The loop names both rows from the mission index
+                // rather than through `rows`, with the next row as [1] of the current one; that is what makes MSVC give
+                // the row pointer esi and the loop pointer edx as the original does.
+                for (int region = 1; region <= countof(rows->sub.field_0x0); region++) {
+                    if ((&(&DAT_MissionDefinedData::instance
+                                .field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2])[1]
+                            .sub.field_0x0[region - 1]
+                        != (&DAT_MissionDefinedData::instance.field_0x28)[DAT_GameCore::instance.missionNumber1to20 - 2]
+                            .sub.field_0x0[region - 1]) {
+                        INT_ARRAY_00eb9afc::instance[INT_00ed27b0::instance] = region;
+                        INT_00ed27b0::instance++;
                     }
                 }
-                DAT_00ec02f4::instance.field_0x0[0]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[0];
-                DAT_00ec02f4::instance.field_0x0[1]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[1];
-                DAT_00ec02f4::instance.field_0x0[2]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[2];
-                DAT_00ec02f4::instance.field_0x0[3]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[3];
-                DAT_00ec02f4::instance.field_0x0[4]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[4];
-                DAT_00ec02f4::instance.field_0x0[5]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[5];
-                DAT_00ec02f4::instance.field_0x0[6]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[6];
-                DAT_00ec02f4::instance.field_0x0[7]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[7];
-                DAT_00ec02f4::instance.field_0x0[8]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[8];
-                DAT_00ec02f4::instance.field_0x0[9]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[9];
-                DAT_00ec02f4::instance.field_0x0[10]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[10];
-                DAT_00ec02f4::instance.field_0x0[11]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[11];
-                DAT_00ec02f4::instance.field_0x0[12]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[12];
-                DAT_00ec02f4::instance.field_0x0[13]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[13];
-                DAT_00ec02f4::instance.field_0x0[14]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[14];
-                DAT_00ec02f4::instance.field_0x0[15]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[15];
-                DAT_00ec02f4::instance.field_0x0[16]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[16];
-                DAT_00ec02f4::instance.field_0x0[17]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[17];
-                DAT_00ec02f4::instance.field_0x0[18]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[18];
-                DAT_00ec02f4::instance.field_0x0[19]
-                    = (&DAT_MissionDefinedData::instance.field_0x28)[prev].sub.field_0x0[19];
+                for (int region = 0; region < countof(DAT_00ec02f4::instance.field_0x0); region++) {
+                    DAT_00ec02f4::instance.field_0x0[region] = rows->sub.field_0x0[region];
+                }
             } else {
-                DAT_00ec02f4::instance.field_0x0[0] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[0];
-                DAT_00ec02f4::instance.field_0x0[1] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[1];
-                DAT_00ec02f4::instance.field_0x0[2] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[2];
-                DAT_00ec02f4::instance.field_0x0[3] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[3];
-                DAT_00ec02f4::instance.field_0x0[4] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[4];
-                DAT_00ec02f4::instance.field_0x0[5] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[5];
-                DAT_00ec02f4::instance.field_0x0[6] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[6];
-                DAT_00ec02f4::instance.field_0x0[7] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[7];
-                DAT_00ec02f4::instance.field_0x0[8] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[8];
-                DAT_00ec02f4::instance.field_0x0[9] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[9];
-                DAT_00ec02f4::instance.field_0x0[10] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[10];
-                DAT_00ec02f4::instance.field_0x0[11] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[11];
-                DAT_00ec02f4::instance.field_0x0[12] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[12];
-                DAT_00ec02f4::instance.field_0x0[13] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[13];
-                DAT_00ec02f4::instance.field_0x0[14] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[14];
-                DAT_00ec02f4::instance.field_0x0[15] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[15];
-                DAT_00ec02f4::instance.field_0x0[16] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[16];
-                DAT_00ec02f4::instance.field_0x0[17] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[17];
-                DAT_00ec02f4::instance.field_0x0[18] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[18];
-                DAT_00ec02f4::instance.field_0x0[19] = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[19];
+                for (int region = 0; region < countof(DAT_00ec02f4::instance.field_0x0); region++) {
+                    DAT_00ec02f4::instance.field_0x0[region]
+                        = DAT_MissionDefinedData::instance.field_0x28.sub.field_0x0[region];
+                }
             }
             INT_00ed2778::instance = 0;
             if (!INT_00ed27b0::instance) {
@@ -114,58 +72,57 @@ namespace UI {
             INT_00ec0838::instance = 0;
             DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england.tgx");
+                s_campaign_map_england_tgx_005ab494);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_01.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_01_TGX_005AB478);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_02.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_02_TGX_005AB45C);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_03.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_03_TGX_005AB440);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_04.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_04_TGX_005AB424);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_05.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_05_TGX_005AB408);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_06.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_06_TGX_005AB3EC);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_07.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_07_TGX_005AB3D0);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_08.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_08_TGX_005AB3B4);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_09.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_09_TGX_005AB398);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_10.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_10_TGX_005AB37C);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_11.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_11_TGX_005AB360);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_12.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_12_TGX_005AB344);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_13.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_13_TGX_005AB328);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_14.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_14_TGX_005AB30C);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_15.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_15_TGX_005AB2F0);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_16.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_16_TGX_005AB2D4);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_17.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_17_TGX_005AB2B8);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_18.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_18_TGX_005AB29C);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_19.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_19_TGX_005AB280);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGFX8, DAT_TextureRenderCoreObject::ptr)(
-                "campaign_map_england_20.tgx");
+                S_CAMPAIGN_MAP_ENGLAND_20_TGX_005AB264);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-                "map_pig.tgx");
+                s_map_pig_tgx_005ab258);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-                "map_rat.tgx");
+                s_map_rat_tgx_005ab24c);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-                "map_snake.tgx");
+                s_map_snake_tgx_005ab23c);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-                "map_wolf.tgx");
+                s_map_wolf_tgx_005ab22c);
             MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
             MACRO_CALL(Rendering_Func::TicksStartCounter)();
-            return;
         }
 
     }
