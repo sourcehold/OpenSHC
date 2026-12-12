@@ -17155,7 +17155,7 @@ SHC_3BB0A8C1_0x00456C50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00456EF0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00456FD0 | 0.0% | Pending
+SHC_3BB0A8C1_0x00456FD0 | 84.8% | this/entry ptr ebx-ebp swap
 
 SHC_3BB0A8C1_0x004572A0 | 100.0% | Reimplemented
 
