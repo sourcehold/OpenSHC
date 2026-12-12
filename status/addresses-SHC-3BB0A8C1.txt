@@ -13481,7 +13481,7 @@ SHC_3BB0A8C1_0x0043C6A0 | 100.0% | Reimplemented, identical code; the loop-end c
 
 SHC_3BB0A8C1_0x0043C700 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0043C840 | 98.4% | Register allocation: the image index lea takes the first-picture index as base and the icon as index (base/index swapped against the original)
+SHC_3BB0A8C1_0x0043C840 | 99.1% | Only the loop end compare differs: reccmp names the original's array end address after another global
 
 SHC_3BB0A8C1_0x0043C9F0 | 100.0% | Reimplemented
 
@@ -33245,7 +33245,7 @@ SHC_3BB0A8C1_0x004C1760 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1764 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C1770 | 96.2% | jmp displacement to the tail-called clearAnyOtherModalDialogs differs; HeightLayer read is symbolised on our side only; loop-top alignment pad
+SHC_3BB0A8C1_0x004C1770 | 96.8% | jmp displacement to the tail-called clearAnyOtherModalDialogs differs; loop-top alignment pad
 
 SHC_3BB0A8C1_0x004C1A7B | 0.0% | Pending
 
@@ -34141,7 +34141,7 @@ SHC_3BB0A8C1_0x004C6298 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C62A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C62C0 | 98.5% | Asm differs: the playerSlotID restore takes eax and is scheduled ahead of the field_0xf0[1] store, the original loads field_0xf0[1] into eax first and the slot ID into ecx; restore statement orders measured, none moves it
+SHC_3BB0A8C1_0x004C62C0 | 98.5% | Asm differs: the playerSlotID restore takes eax and is scheduled ahead of the hintRevealed[4..7] store, the original loads hintRevealed[4..7] into eax first and the slot ID into ecx; restore statement orders measured, none moves it
 
 SHC_3BB0A8C1_0x004C6820 | 100.0% | 87.0 raw, 100 normalized: only the tail-jump targets differ
 
@@ -47085,7 +47085,7 @@ SHC_3BB0A8C1_0x00527C74 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00527C78 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00527C80 | 61.6% | Asm differs: 2276 instructions against 2157. The original takes the tribe base once (lea ebp, [eax + ecx] at 0x527c93) because tribeID is address-taken (crew pointer, disband price); our 74 subscripts re-derive it after every store. Caching it as a shifted TribesState* gets 2155 instructions but scores 55.1. UIT_MAN_SIEGE_EQUIPMENT is emitted after our epilogue, inline in the original. Fixed: UIT_DISBAND read the loop bound and the owner through tribeID after getPriceForDisbandedUnitType had written the price into it
+SHC_3BB0A8C1_0x00527C80 | 62.0% | Asm differs: 2284 instructions against 2155. The original takes the tribe base once (lea ebp, [eax + ecx] at 0x527c93) because tribeID is address-taken (disband price); our 74 subscripts re-derive it after every store. Caching it as a shifted TribesState* gets 2155 instructions but scores 55.1. UIT_MAN_SIEGE_EQUIPMENT is emitted after our epilogue, inline in the original. Fixed: UIT_DISBAND read the loop bound and the owner through tribeID after getPriceForDisbandedUnitType had written the price into it
 
 SHC_3BB0A8C1_0x005292C0 | 0.0% | Pending
 

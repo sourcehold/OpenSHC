@@ -19,6 +19,8 @@ namespace UI {
             RECT sourceRect;
             int menuBarHeight = 128;
             BOOL mapBltPending = FALSE;
+            // request is 1 when the picture has to go out now (WM_PAINT, the load/save bar, after clearing the
+            // surface), else 0; no caller in this build passes 100 or more
             if (request >= 100) {
                 request -= 100;
             }
@@ -46,6 +48,8 @@ namespace UI {
             // skipping the test (written as `else if (now - last < 5)` the subtraction sinks into the else arm, which
             // the original does not do).
             int elapsed = now - this->windowRenderTimeUnk_0x1e0;
+            // unk_resetViewportRelated 1 is set when modal dialogs close, 2 by the build, status and editor menus
+            // (also the menu bar); no writer stores 3 or 4 as a constant
             if (this->unk_resetViewportRelated == 1) {
                 mapBltPending = FALSE;
                 this->pendingBltMode = 0;
@@ -62,6 +66,7 @@ namespace UI {
                 sourceRect.right = this->gameResolutionX;
                 sourceRect.bottom = this->gameResolutionY;
                 if (request == 1) {
+                    // a debug text with the two surface pointers, built and never shown (the original keeps the call)
                     char debugText[2000];
                     MACRO_CALL(OpenSHC::OS_Func::_sprintf)(debugText, s_Vid__d__sys__d_005a6208,
                         this->directDrawBackbufferSurfacePointer, this->directDrawOffscreenSurfacePointer_screenMenu);
@@ -79,6 +84,8 @@ namespace UI {
                         this->directDrawOffscreenSurfacePointer_screenMenu, &sourceRect, DDBLT_WAIT, NULL);
                 }
             }
+            // pendingBltMode (set by RenderLoadAndSaveBar and WinMain): 1 the map above the 128-pixel menu bar, 2 the
+            // map over the whole height
             if (this->pendingBltMode != 0) {
                 // both camera offsets are read in front of the mode test, as in the original
                 int const cameraOffsetX = DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX;

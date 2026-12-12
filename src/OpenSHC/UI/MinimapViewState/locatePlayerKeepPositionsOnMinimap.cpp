@@ -1,5 +1,10 @@
 #include "../MinimapViewState.func.hpp"
 
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Rendering/Enums/ViewportConstants.hpp"
+#include "OpenSHC/UI/Enums/MinimapDrawFlags.hpp"
+
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
@@ -10,7 +15,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004B5F70
     void MinimapViewState::locatePlayerKeepPositionsOnMinimap(uint flags, int widthFactor, int heightFactor)
     {
-        int orientationOffset = 8;
+        int orientationOffset = OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_START;
         int scale = 1;
         int firstRow = 0;
         int divisor = 2;
@@ -18,45 +23,53 @@ namespace UI {
             this->DAT_MapU4B64.keepPositions[player].x = -1;
             this->DAT_MapU4B64.keepPositions[player].y = -1;
         }
-        if ((flags & 4) != 0) {
+        if ((flags & OpenSHC::UI::Enums::MDF_HALF_SIZE) != 0) {
             scale = 2;
         }
-        int const columns = 400 / widthFactor * scale;
-        int const lastRow = scale * 200;
-        if (DAT_TileMapState::instance.mapSize <= 200) {
-            firstRow = 100;
+        int const columns = OpenSHC::Map::MC_MAP_XY_LIMIT / widthFactor * scale;
+        int const lastRow = scale * OpenSHC::Map::MC_MAP_SIZE_200;
+        if (DAT_TileMapState::instance.mapSize <= OpenSHC::Map::MC_MAP_SIZE_200) {
+            firstRow = (OpenSHC::Map::MC_MAP_XY_LIMIT - OpenSHC::Map::MC_MAP_SIZE_200) / 2;
             divisor = 1;
         }
         int const viewportHeight = DAT_ViewportRenderState::instance.viewportState.viewportHeight;
         // the other row parity read on its own (as viewportHeight + 1, the compiler recomputes it and loses the match)
         int const otherParity = DAT_ViewportRenderState::instance.viewportState.viewportHeight + 1;
         int rowParity = otherParity;
-        if (DAT_TileMapState::instance.mapOrientation != 0) {
-            if (DAT_TileMapState::instance.mapOrientation == 6) {
-                orientationOffset = 80408;
-            } else if (DAT_TileMapState::instance.mapOrientation == 4) {
-                orientationOffset = 160808;
-            } else if (DAT_TileMapState::instance.mapOrientation == 2) {
-                orientationOffset = 241208;
+        // screenPointToTileNumber holds one table per orientation
+        if (DAT_TileMapState::instance.mapOrientation != OpenSHC::Map::Enums::MO_NORTH) {
+            if (DAT_TileMapState::instance.mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
+                orientationOffset = OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_START
+                    + OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_SIZE;
+            } else if (DAT_TileMapState::instance.mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
+                orientationOffset = OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_START
+                    + 2 * OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_SIZE;
+            } else if (DAT_TileMapState::instance.mapOrientation == OpenSHC::Map::Enums::MO_EAST) {
+                orientationOffset = OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_START
+                    + 3 * OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_SIZE;
             }
         }
         int const firstColumn = firstRow / 2;
-        int rowBase = firstColumn * 401 + orientationOffset + 1;
+        int rowBase = firstColumn
+                * (OpenSHC::Rendering::Enums::VC_SCREEN_POINT_SHORT_ROW
+                    + OpenSHC::Rendering::Enums::VC_SCREEN_POINT_LONG_ROW)
+            + orientationOffset + 1;
         for (int row = firstRow; row < lastRow - firstRow; ++row) {
-            // the screen tile rows are staggered: every other row is half a tile in and one tile longer
+            // the screen tile rows are staggered: every other row starts half a tile in and has one entry less in
+            // the screen tile table
             int rowX;
             int rowLength;
             if (rowParity == otherParity) {
                 rowParity = viewportHeight;
                 rowX = widthFactor / 2;
-                rowLength = 200;
+                rowLength = OpenSHC::Rendering::Enums::VC_SCREEN_POINT_SHORT_ROW;
             } else {
                 rowParity = otherParity;
                 rowX = 0;
-                rowLength = 201;
+                rowLength = OpenSHC::Rendering::Enums::VC_SCREEN_POINT_LONG_ROW;
             }
             if (0 <= row) {
-                if (400 <= row) {
+                if (OpenSHC::Map::MC_MAP_XY_LIMIT <= row) {
                     return;
                 }
                 if (scale != 2 || (row * heightFactor & 1) == 0) {

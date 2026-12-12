@@ -1,4 +1,4 @@
-#include "../../Map.func.hpp"
+#include "../MapPropertiesState.func.hpp"
 
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
@@ -6,7 +6,6 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/IO/FilePackager.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
-#include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
@@ -15,6 +14,7 @@
 #include "OpenSHC/AI/Siege/SiegeUnitCounts.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/GameMode2Int.hpp"
+#include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -40,14 +40,7 @@
 namespace OpenSHC {
 namespace Map {
 
-    using AI::Siege::SiegeUnitCounts;
-    using Game::GameMode2;
     using Game::GameMode2Int;
-    using IO::FileResourceType;
-    using Map::Units::UnitLogicState;
-    using Map::Units::UnitType;
-    using Map::Units::UnitTypeShort;
-    using WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004C62C0
     void MapPropertiesState::loadMap(char* mapName)
@@ -89,11 +82,11 @@ namespace Map {
         if (missionNumber == 1) {
             // the first mission hands up to eight of the player's archers to player 3
             int left = 8;
-            for (int i = 1; i < 2500; i++) {
+            for (int i = 1; i < countof(DAT_UnitsState::instance.units); i++) {
                 if (DAT_UnitsState::instance.units[i].logicalState != Map::Units::ULS_INVISIBLE
                     && DAT_UnitsState::instance.units[i].unitType == Map::Units::UT_E_ARCHER
                     && DAT_UnitsState::instance.units[i].owner == 1) {
-                    left = left - 1;
+                    --left;
                     DAT_UnitsState::instance.units[i].calculatedOwnerPlayerIndex = 3;
                     if (left == 0) {
                         break;
@@ -103,15 +96,15 @@ namespace Map {
         }
         DAT_GameState::instance.mapAndTime.unitJesterRelated = (short)jester;
         DAT_GameState::instance.mapAndTime.unitLadyRelated = (short)lady;
-        for (int i = 0; i < 9; i++) {
+        for (int i = 0; i < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray); i++) {
             DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
         }
         DAT_GameSynchronyState::instance.currentPlayerSlotID = playerSlotID;
-        // restored one dword at a time, around the slot write, as the original orders the stores
-        DAT_GameState::instance.mapAndTime.hintRevealed[0] = *(int*)&savedFields[0];
+        // restored in two halves around the slot write, as the original orders the stores
+        memcpy(&DAT_GameState::instance.mapAndTime.hintRevealed[0], &savedFields[0], sizeof(savedFields) / 2);
         DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerSlotID] = 1;
-        DAT_GameState::instance.mapAndTime.hintRevealed[1] = *(int*)&savedFields[4];
-        for (int i = 1; i < 9; i++) {
+        memcpy(&DAT_GameState::instance.mapAndTime.hintRevealed[4], &savedFields[4], sizeof(savedFields) / 2);
+        for (int i = 1; i < countof(DAT_GameState::instance.playerDataArray); i++) {
             DAT_GameState::instance.playerDataArray[i].tacticalPowersBarLevel = 0;
         }
         DAT_GameCore::instance.isTimeHalted = FALSE;
@@ -122,9 +115,10 @@ namespace Map {
         } else if (DAT_GameCore::instance.gameMode_2 == Game::GM_ECONOMIC_CAMPAIGN_SH1) {
             MACRO_CALL_MEMBER(Game::GameCore_Func::removeLadyAndJester, DAT_GameCore::ptr)();
         }
-        int* const eventsExtra = (int*)this->SEC_EventsExtra;
-        for (int i = 0; i < 8000; i++) {
-            eventsExtra[i] = 0;
+        for (int event = 0; event < countof(this->SEC_EventsExtra); event++) {
+            for (int condition = 0; condition < countof(this->SEC_EventsExtra[event].conditionIsTrue); condition++) {
+                this->SEC_EventsExtra[event].conditionIsTrue[condition] = 0;
+            }
         }
         DAT_GameState::instance.mapAndTime.month = this->SEC_StartingMonth;
         DAT_GameState::instance.mapAndTime.year = this->SEC_StartingYear;
@@ -134,13 +128,15 @@ namespace Map {
         // the start goods only apply when the events left the start date alone
         if (DAT_GameState::instance.mapAndTime.month == this->SEC_StartingMonth
             && DAT_GameState::instance.mapAndTime.year == this->SEC_StartingYear) {
-            for (int i = 0; i < 25; i++) {
+            for (int i = 0; i < countof(DAT_GameState::instance.mapAndTime.startGoods); i++) {
                 DAT_GameState::instance.mapAndTime.startGoods[i] = this->SEC_StartingResources[i];
             }
-            DAT_GameState::instance.mapAndTime.startGoods[7] = DAT_GameState::instance.mapAndTime.startGoods[8];
-            DAT_GameState::instance.mapAndTime.startGoods[8] = 0;
+            DAT_GameState::instance.mapAndTime.startGoods[Game::Resources::RT_PITCH]
+                = DAT_GameState::instance.mapAndTime.startGoods[Game::Resources::RT_PARTIALPITCH];
+            DAT_GameState::instance.mapAndTime.startGoods[Game::Resources::RT_PARTIALPITCH] = 0;
+            // SiegeUnitCounts names the 20 ints of the map's siege information; they are copied as one array
             int* const siegeInformation = (int*)&DAT_GameState::instance.mapAndTime.siegeInformation;
-            for (int i = 0; i < 20; i++) {
+            for (int i = 0; i < countof(this->SEC_SiegeInformation); i++) {
                 siegeInformation[i] = this->SEC_SiegeInformation[i];
             }
             DAT_GameState::instance.mapAndTime.startingPopularity = this->SEC_StartingPopularity * 10;
@@ -170,7 +166,7 @@ namespace Map {
             = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.swordsmen;
         DAT_GameState::instance.mapAndTime.euroRecruitable[6]
             = DAT_MapPropertiesState::instance.barracksRecruitability.recruitability.knights;
-        for (int i = 0; i < 7; i++) {
+        for (int i = 0; i < countof(DAT_MapPropertiesState::instance.SEC_MercRecruitable); i++) {
             DAT_GameState::instance.mapAndTime.mercRecruitable[i]
                 = DAT_MapPropertiesState::instance.SEC_MercRecruitable[i];
         }

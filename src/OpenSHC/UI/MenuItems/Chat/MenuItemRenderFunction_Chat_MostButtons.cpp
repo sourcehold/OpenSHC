@@ -35,14 +35,16 @@ namespace UI {
             void MenuItemRenderFunction_Chat_MostButtons(int buttonID, ...)
             {
                 DAT_ButtonUnknownZero::instance = FALSE;
+                // a negative button ID is the button of player -buttonID
                 if (buttonID < 0) {
                     int const player = -buttonID;
                     if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[player] != -1) {
                         char name[100];
-                        strncpy(name, DAT_GameSynchronyState::instance.DAT_PlayerNames[player], 99);
-                        name[99] = '\0';
+                        strncpy(name, DAT_GameSynchronyState::instance.DAT_PlayerNames[player], sizeof(name) - 1);
+                        name[sizeof(name) - 1] = '\0';
                         int const nameLength = strlen(name);
                         int nameWidth = 0;
+                        // cut the name where it gets wider than the 170 pixel button label
                         for (int i = 0; i < nameLength; ++i) {
                             nameWidth += MACRO_CALL_MEMBER(
                                 OpenSHC::Text::TextManager_Func::getCharWidth, DAT_TextManagerObject::ptr)(name[i], 18);
@@ -55,6 +57,7 @@ namespace UI {
                             = DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[player] != 0;
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
                             AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                        // both states draw the name in the player's colour
                         if (!DAT_ButtonCurrentlyInteracting::instance) {
                             MACRO_CALL_MEMBER(
                                 OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(name,
@@ -73,8 +76,10 @@ namespace UI {
                         if (MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::countPlayersInSameTeam,
                                 DAT_GameSynchronyState::ptr)(player)
                             > 1) {
+                            // a small bar in the colour of every player of the team
                             int offsetX = 0;
-                            for (int teammate = 1; teammate < 9; ++teammate) {
+                            for (int teammate = 1; teammate < countof(DAT_GameState::instance.mapAndTime.playerTeams);
+                                ++teammate) {
                                 if (DAT_GameState::instance.mapAndTime.playerTeams[teammate]
                                     == DAT_GameState::instance.mapAndTime.playerTeams[player]) {
                                     int const left = DAT_ButtonX::instance + offsetX;

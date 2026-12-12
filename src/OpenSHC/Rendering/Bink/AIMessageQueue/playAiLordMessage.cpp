@@ -1,8 +1,8 @@
-#include "../../../Rendering.func.hpp"
 #include "../AIMessageQueue.func.hpp"
 
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
+#include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
@@ -10,6 +10,7 @@
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
+#include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -28,13 +29,7 @@ namespace OpenSHC {
 namespace Rendering {
     namespace Bink {
 
-        using Audio::MSS::enums::SHC_SoundStream;
-        using DE::SHCDE::eGM;
-        using UI::Enums::BuildingsAndStatusMenuTabType;
-        using UI::Enums::DisplayElementID;
-        using UI::Enums::MenuModalType;
-        using UI::Enums::MenuViewType;
-        using WindowsHelper::Enums::BOOLEnum;
+        using Rendering::Colors::COL_CCFAFF;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004B7C90
         void AIMessageQueue::playAiLordMessage(int x, int y)
@@ -45,6 +40,7 @@ namespace Rendering {
                 return;
             }
             if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
+                // two arms with the same value: joined with || the original's second compare and store are lost
                 if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
                     yOffset = -40;
                 } else if (DAT_GameCore::instance.activeMenuTab.tabType == UI::Enums::BASMTT_MERCENARYPOST) {
@@ -55,7 +51,7 @@ namespace Rendering {
             }
             if (MACRO_CALL(UI::DisplayElements_Func::GetIfDisplayElementStateNotZero)(
                     UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO)) {
-                yOffset = yOffset - 40;
+                yOffset -= 40;
             }
             int textHeight;
             int textWidth;
@@ -69,8 +65,8 @@ namespace Rendering {
                     &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
                     (WCHAR*)this->currentMessageText_0x8, 0, 0, 580, 0, 0, 2);
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineWideTextUnk, DAT_TextManagerObject::ptr)(
-                    (WCHAR*)this->currentMessageText_0x8, x - textWidth, yOffset - textHeight + y, 580, 0xccfaff, 0, 18,
-                    0);
+                    (WCHAR*)this->currentMessageText_0x8, x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0,
+                    18, 0);
             } else {
                 textHeight = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
                     &DAT_TextManagerObject::instance.fontSizeClassArray[18])(message, 0, 0, 580, 0, 0, 1);
@@ -78,9 +74,10 @@ namespace Rendering {
                     &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
                     this->currentMessageText_0x8, 0, 0, 580, 0, 0, 2);
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
-                    this->currentMessageText_0x8, x - textWidth, yOffset - textHeight + y, 580, 0xccfaff, 0, 18, 0);
+                    this->currentMessageText_0x8, x - textWidth, yOffset - textHeight + y, 580, COL_CCFAFF, 0, 18, 0);
             }
-            if ((int)this->currentMessageUnknownValue2_0xd4 > 0) {
+            // the sending player
+            if (this->currentMessageUnknownValue2_0xd4 > 0) {
                 // The original reuses the width variable for the sender's name and puts the message's width back
                 // afterwards (one stack slot written here and read at the end of this block). A separate nameWidth
                 // local, and locals for the face position below, compile to other registers (74.5%).
@@ -95,7 +92,7 @@ namespace Rendering {
                     0, 0, 2);
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
                     DAT_GameSynchronyState::instance.DAT_PlayerNames[this->currentMessageUnknownValue2_0xd4],
-                    x - textWidth, yOffset - nameHeight + y, 580, 0xccfaff, 0, 18, 0);
+                    x - textWidth, yOffset - nameHeight + y, 580, COL_CCFAFF, 0, 18, 0);
                 int aiCharacter = 0;
                 if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[this->currentMessageUnknownValue2_0xd4]
                     == -1) {

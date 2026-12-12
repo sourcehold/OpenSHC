@@ -1,6 +1,8 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState/LinkageNeighbourAsm.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -12,19 +14,14 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
+        using OpenSHC::Map::Navigation::Enums::PFC_SEARCH_GENERATION_LIMIT;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         /*
-         * Performs BFS pathfinding for AI units to determine if a path exists between two points.    * This is a fast
-         * "can reach" check rather than a full path reconstruction.    *     * Key features:    * - Diagonal movement
-         * costs 2, cardinal movement costs 1    * - Can optionally reuse previous search state (for incremental
-         * searches)    * - Returns immediately upon finding target (doesn't compute full distance map)    * - Limited
-         * by param_5 (max search depth)    *     * @param this - PathFindingState object pointer    * @param x -
-         * Starting X coordinate (0-399)    * @param y - Starting Y coordinate (0-399)    * @param x2 - Target X
-         * coordinate (0-399, or -1 for "search without target")    * @param y2 - Target Y coordinate (0-399)    *
-         * @param param_5 - Maximum search depth/distance limit    * @param doNotIncrementSearchGeneration - If
-         * non-zero, continue previous search (incremental   mode)    * @return 1 if target is reachable, 0 otherwise
-         * decompilerscript: committed: 2025-01-30 21:57:43.216000
+          Breadth-first search over the PathLinkageLayer from (x, y): can (x2, y2) be reached? Diagonal steps cost 2,
+          cardinal steps 1. x2 == -1 searches without a target. maxIterations limits the number of dequeued tiles;
+          continuePreviousSearch keeps the queue and the search generation of the previous call.
+          Returns TRUE when the target tile was dequeued.
          */
         // FUNCTION: STRONGHOLDCRUSADER 0x00497740
         BOOLEnum PathFindingState::findLinkageBasedPathOrWalkRadius(
@@ -32,23 +29,24 @@ namespace Map {
         {
             // An else-if chain with empty arms keeps the single early return inline behind the three
             // tests like the original; guards with their own returns place it at the end of the function.
-            if (x > 399) {
-            } else if (y > 399) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+            if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            } else if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             } else {
                 // an unreachable target caps the search at 500 steps
                 if (x2 != -1
-                    && ((uint)x2 > 399 || (uint)y2 > 399
-                        || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * 400 + x2] == 0)
+                    && (x2 > MC_MAP_XY_LIMIT_INCLUSIVE || y2 > MC_MAP_XY_LIMIT_INCLUSIVE
+                        || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0)
                     && maxIterations > 500) {
                     maxIterations = 500;
                 }
-                if (continuePreviousSearch == FALSE) {
+                if (!continuePreviousSearch) {
                     this->searchGeneration++;
-                    if (this->searchGeneration > 32000) {
+                    if (this->searchGeneration > PFC_SEARCH_GENERATION_LIMIT) {
                         this->searchGeneration = 1;
-                        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue,
-                            DAT_LowLevelMemory::ptr)(0x27420, 0, DAT_TileMapState::instance.WalkLayer);
+                        MACRO_CALL_MEMBER(
+                            OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                            sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
                     }
                     this->searchQueue.writeIndex = 1;
                     this->searchQueue.readIndex = 0;
@@ -70,8 +68,10 @@ namespace Map {
                 int* _dirMatrix = &DAT_TileMapState::instance.directionTranslationMatrix[0][0];
                 int _cY;
                 int _tile;
+                // both are set after the queue set-up below; initialising them here moves the stores and costs the
+                // match
                 int _cCardinalDistance;
-                int _result;
+                BOOLEnum _result;
                 int _writeIndex = this->searchQueue.writeIndex;
                 int _readIndex = this->searchQueue.readIndex;
                 uint _curGen = (ushort)this->searchGeneration;
@@ -82,7 +82,7 @@ namespace Map {
                 this->searchQueue.tilesQueue[0]
                     = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
                 DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]] = 1;
-                _result = 0;
+                _result = FALSE;
                 DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
                 if (x2 == -1) {
                     _target = 0;
@@ -148,7 +148,7 @@ namespace Map {
                 this->searchQueue.writeIndex = _writeIndex;
                 this->searchQueue.readIndex = _readIndex;
                 this->searchQueue.depth = _depth;
-                return (BOOLEnum)_result;
+                return _result;
             }
             return FALSE;
         }

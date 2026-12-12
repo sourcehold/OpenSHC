@@ -35,17 +35,18 @@ namespace UI {
             // game's own operator<<(ostream&, char), OS::basic_ofstream_write (0x004791B0); the stream object is our
             // library's std::ofstream, which has the same VC8 layout.
             std::ofstream file(path, std::ios::binary);
-            if (file.fail())
+            if (file.fail()) {
                 return;
+            }
 
             MACRO_CALL_MEMBER(
                 OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::bltMapGameSurfaceToScreenMenuSurfaceComplete, this)();
 
             BITMAPFILEHEADER fileHeader;
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(fileHeader), '\0', &fileHeader);
+                sizeof(fileHeader), 0, &fileHeader);
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-                2, (void*)DAT_BMP_MAGICVALUE, &fileHeader);
+                sizeof(fileHeader.bfType), (void*)DAT_BMP_MAGICVALUE, &fileHeader);
             fileHeader.bfSize
                 = this->numPixel_GameX_x_3_x_GameY_0x4c + sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER);
             fileHeader.bfOffBits = sizeof(BITMAPFILEHEADER) + sizeof(BITMAPINFOHEADER);
@@ -55,7 +56,7 @@ namespace UI {
 
             BITMAPINFOHEADER infoHeader;
             MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(infoHeader), '\0', &infoHeader);
+                sizeof(infoHeader), 0, &infoHeader);
             infoHeader.biSize = sizeof(infoHeader);
             infoHeader.biPlanes = 1;
             infoHeader.biBitCount = 24;

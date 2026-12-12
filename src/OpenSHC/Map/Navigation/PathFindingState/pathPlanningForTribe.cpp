@@ -8,6 +8,7 @@
 #include "OpenSHC/Map/Location/Point8ShortXY.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -24,6 +25,7 @@ namespace Map {
 
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
         using OpenSHC::Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
+        using OpenSHC::Map::Navigation::Enums::PFC_SEARCH_GENERATION_LIMIT;
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
@@ -31,8 +33,8 @@ namespace Map {
         void PathFindingState::pathPlanningForTribe(
             uint tribeID, undefined4 targetUnitID, uint x, uint y, int unitCount, dword area, int playerID)
         {
-            int _destIndex = 0;
-            BOOLEnum const _assassinsTribe = MACRO_CALL_MEMBER(
+            int destinationCount = 0;
+            BOOLEnum const isAssassinsTribe = MACRO_CALL_MEMBER(
                 OpenSHC::Map::Units::TribesState_Func::isTribeAllAssassins, DAT_TribesState::ptr)(tribeID);
             if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return;
@@ -44,14 +46,14 @@ namespace Map {
                 return;
             }
             this->searchGeneration++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             unitCount *= 2;
-            if (unitCount > 500) {
-                unitCount = 500;
+            if (unitCount > countof(this->searchQueue.destinationsArray)) {
+                unitCount = countof(this->searchQueue.destinationsArray);
             } else if (unitCount < 50) {
                 unitCount = 50;
             }
@@ -60,52 +62,53 @@ namespace Map {
             this->searchQueue.currentDistance = 1;
             this->searchQueue.yQueue[0] = (short)y;
             this->searchQueue.xQueue[0] = (short)x;
-            int const _startTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            this->searchQueue.tilesQueue[0] = _startTile;
-            DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
+            int const startTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            this->searchQueue.tilesQueue[0] = startTile;
+            DAT_TileMapState::instance.CertainPathLayer[startTile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             // collect the tiles within 10 steps that the tribe can reach
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
+                uint const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                if (tile > MC_MAP_TILES_COUNT_MIN_1) {
                     break;
                 }
-                int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
-                int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                int const tileX = this->searchQueue.xQueue[this->searchQueue.readIndex];
+                int const tileY = this->searchQueue.yQueue[this->searchQueue.readIndex];
+                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[tile];
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT || this->searchQueue.currentDistance > 10) {
                     break;
                 }
-                for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
-                    int const _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
-                    if (DAT_TileMapState::instance.WalkLayer[_next] == this->searchGeneration) {
+                for (int direction = 0; direction < CD_UPPER_LIMIT; direction++) {
+                    int const neighbour
+                        = DAT_TileMapState::instance.directionTranslationMatrix[tileY][direction] + tile;
+                    if (DAT_TileMapState::instance.WalkLayer[neighbour] == this->searchGeneration) {
                         continue;
                     }
-                    int const _nextArea = DAT_TileMapState::instance.PathConnectionLayer[_next];
-                    if (area != _nextArea
+                    int const neighbourArea = DAT_TileMapState::instance.PathConnectionLayer[neighbour];
+                    if (area != neighbourArea
                         && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                  calculateCanPlayerUnitsNavigateToAreaFromArea,
-                               DAT_PathFindingState::ptr)(playerID, area, _nextArea, 0)
+                               DAT_PathFindingState::ptr)(playerID, area, neighbourArea, 0)
                             == 0) {
-                        if (_assassinsTribe == FALSE) {
+                        if (!isAssassinsTribe) {
                             continue;
                         }
-                        if (MACRO_CALL_MEMBER(
+                        if (!MACRO_CALL_MEMBER(
                                 OpenSHC::Map::Navigation::PathFindingState_Func::calculateCanReachUsingCachedAreaLogic,
-                                DAT_PathFindingState::ptr)(_startTile, _next)
-                            == FALSE) {
+                                DAT_PathFindingState::ptr)(startTile, neighbour)) {
                             continue;
                         }
                     }
-                    DAT_TileMapState::instance.CertainPathLayer[_next] = (short)this->searchQueue.currentDistance + 1;
-                    DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                    DAT_TileMapState::instance.CertainPathLayer[neighbour]
+                        = (short)this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState::instance.WalkLayer[neighbour] = (short)this->searchGeneration;
                     this->searchQueue.xQueue[this->searchQueue.writeIndex]
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.xOffset
-                        + _x;
+                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].short_.xOffset
+                        + tileX;
                     this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
-                        + _y;
-                    this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
+                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].short_.yOffset
+                        + tileY;
+                    this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = neighbour;
                     this->searchQueue.writeIndex++;
                     if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
                         this->searchQueue.writeIndex = 0;
@@ -119,62 +122,62 @@ namespace Map {
             // first the ring two tiles away, at a similar height
             for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;
                 this->searchQueue.readIndex++) {
-                int _startHeight = DAT_TileMapState::instance.HeightLayer[_startTile];
-                if ((DAT_TileMapState::instance.LogicLayer[_startTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                    _startHeight += MACRO_CALL_MEMBER(
+                int startHeight = DAT_TileMapState::instance.HeightLayer[startTile];
+                if ((DAT_TileMapState::instance.LogicLayer[startTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                    startHeight += MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_startTile]);
+                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[startTile]);
                 }
-                int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                int _height = DAT_TileMapState::instance.HeightLayer[_tile];
-                if ((DAT_TileMapState::instance.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                    _height += MACRO_CALL_MEMBER(
+                int const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                int height = DAT_TileMapState::instance.HeightLayer[tile];
+                if ((DAT_TileMapState::instance.LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                    height += MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_tile]);
+                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[tile]);
                 }
-                int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
-                int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
-                if (_distance <= _yDistance) {
-                    _distance = _yDistance;
+                int const yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
+                int distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
+                if (distance <= yDistance) {
+                    distance = yDistance;
                 }
-                if (_distance == 2 && abs(_startHeight - _height) < 0x20) {
-                    this->searchQueue.destinationsArray[_destIndex].tile1
+                if (distance == 2 && abs(startHeight - height) < 32) {
+                    this->searchQueue.destinationsArray[destinationCount].tile1
                         = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                    this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 1;
-                    _destIndex++;
-                    if (_destIndex >= unitCount) {
+                    this->searchQueue.destinationsArray[destinationCount].tile2OrAHelper = 1;
+                    destinationCount++;
+                    if (destinationCount >= unitCount) {
                         return;
                     }
                 }
             }
             // the adjacent ring only when the first one found too few destinations
-            if (_destIndex < 5) {
+            if (destinationCount < 5) {
                 for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;
                     this->searchQueue.readIndex++) {
-                    int _startHeight = DAT_TileMapState::instance.HeightLayer[_startTile];
-                    if ((DAT_TileMapState::instance.LogicLayer[_startTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                        _startHeight += MACRO_CALL_MEMBER(
+                    int startHeight = DAT_TileMapState::instance.HeightLayer[startTile];
+                    if ((DAT_TileMapState::instance.LogicLayer[startTile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                        startHeight += MACRO_CALL_MEMBER(
                             OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_startTile]);
+                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[startTile]);
                     }
-                    int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                    int _height = DAT_TileMapState::instance.HeightLayer[_tile];
-                    if ((DAT_TileMapState::instance.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                        _height += MACRO_CALL_MEMBER(
+                    int const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                    int height = DAT_TileMapState::instance.HeightLayer[tile];
+                    if ((DAT_TileMapState::instance.LogicLayer[tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
+                        height += MACRO_CALL_MEMBER(
                             OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_tile]);
+                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[tile]);
                     }
-                    int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
-                    int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
-                    if (_distance <= _yDistance) {
-                        _distance = _yDistance;
+                    int const yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
+                    int distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
+                    if (distance <= yDistance) {
+                        distance = yDistance;
                     }
-                    if (_distance == 1 && abs(_startHeight - _height) < 0x20) {
-                        this->searchQueue.destinationsArray[_destIndex].tile1
+                    if (distance == 1 && abs(startHeight - height) < 32) {
+                        this->searchQueue.destinationsArray[destinationCount].tile1
                             = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                        this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 1;
-                        _destIndex++;
-                        if (_destIndex >= unitCount) {
+                        this->searchQueue.destinationsArray[destinationCount].tile2OrAHelper = 1;
+                        destinationCount++;
+                        if (destinationCount >= unitCount) {
                             return;
                         }
                     }
@@ -183,23 +186,23 @@ namespace Map {
             // then everything further out, at any height
             for (this->searchQueue.readIndex = 0; this->searchQueue.readIndex < this->searchQueue.writeIndex;
                 this->searchQueue.readIndex++) {
-                int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
-                int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
-                if (_distance <= _yDistance) {
-                    _distance = _yDistance;
+                int const yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
+                int distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
+                if (distance <= yDistance) {
+                    distance = yDistance;
                 }
-                if (_distance > 2) {
-                    this->searchQueue.destinationsArray[_destIndex].tile1
+                if (distance > 2) {
+                    this->searchQueue.destinationsArray[destinationCount].tile1
                         = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                    this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 0;
-                    _destIndex++;
-                    if (_destIndex >= unitCount) {
+                    this->searchQueue.destinationsArray[destinationCount].tile2OrAHelper = 0;
+                    destinationCount++;
+                    if (destinationCount >= unitCount) {
                         return;
                     }
                 }
             }
-            this->searchQueue.destinationsArray[_destIndex].tile1 = 0;
-            this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 0;
+            this->searchQueue.destinationsArray[destinationCount].tile1 = 0;
+            this->searchQueue.destinationsArray[destinationCount].tile2OrAHelper = 0;
         }
 
     }

@@ -7,6 +7,7 @@
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_AIVState.hpp"
@@ -486,9 +487,9 @@ namespace AI {
             }
             if (buildingStep.buildStatus == AIVBSS_built) {
                 // only rebuild buildings that were destroyed
-                int const buildingID = (short)DAT_TileMapState::instance.BuildingLayer[buildingStep.location.tile.tile];
+                int const buildingID = DAT_TileMapState::instance.BuildingLayer[buildingStep.location.tile.tile];
                 if (buildingID != 0
-                    && (short)DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                    && DAT_BuildingsState::instance.buildings[buildingID].buildingType
                         == MACRO_CALL_MEMBER(
                             Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
                             DAT_BuildingsState::ptr)(mapper)) {
@@ -522,7 +523,7 @@ namespace AI {
                 continue;
             }
 
-            int orientation = 15;
+            int orientation = Map::Enums::MO_NONE;
             if (mapper == Map::M_MAPPER_BARRACKS_ARAB || mapper == Map::M_MAPPER_BARRACKS_EURO
                 || mapper == Map::M_MAPPER_ENGINEERS_GUILD || mapper == Map::M_MAPPER_TUNNELERS_GUILD
                 || mapper == Map::M_MAPPER_OIL_SMELTER) {
@@ -531,7 +532,8 @@ namespace AI {
                 || mapper == Map::M_MAPPER_ARMOURER || mapper == Map::M_MAPPER_TANNER
                 || mapper == Map::M_MAPPER_FLETCHER || mapper == Map::M_MAPPER_BAKER
                 || mapper == Map::M_MAPPER_BREWER) {
-                orientation = 8;
+                // the workshops get the value one past the four orientations (rotation 4); its effect is unknown
+                orientation = Map::Enums::MO_UPPER_LIMIT;
             }
             if (MACRO_CALL_MEMBER(AICState_Func::shouldWaitWithBuildingAPositiveFearFactor, DAT_AICState::ptr)(
                     playerID, mapper)
@@ -539,16 +541,16 @@ namespace AI {
                     playerID, mapper)) {
                 continue;
             }
-            if (orientation == 15) {
+            if (orientation == Map::Enums::MO_NONE) {
                 DAT_TileMapState::instance.DAT_TempBuildingRotation = 0;
             } else {
                 DAT_TileMapState::instance.DAT_TempBuildingRotation = orientation / 2;
             }
-            uint const buildingSize = MACRO_CALL_MEMBER(
+            int const buildingSize = MACRO_CALL_MEMBER(
                 Map::TileMapState_Func::getBuildingSizeForCommandBuildingType, DAT_TileMapState::ptr)(mapper);
 
-            uint x;
-            uint y;
+            int x;
+            int y;
             if (mapper == Map::M_MAPPER_STORES) {
                 // stockpiles are placed next to each other at the campground
                 if (stockpiles == 0) {
@@ -672,6 +674,7 @@ namespace AI {
                     buildingStep.buildStatus = AIVBSS_built;
                 }
             }
+            // ternary on purpose: the original computes the wait with setne/and/add, both if-else orders branch
             buildingStep.wait = buildingStep.buildStatus == AIVBSS_built ? 10 : 16;
             if (!DAT_TileMapState::instance.buildingPlacementFail) {
                 return TRUE;

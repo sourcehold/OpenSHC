@@ -8,12 +8,15 @@
 
 #pragma once
 
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE0FBC
-// StructResolver::Instance<unsigned int,15601596>::instance
+// StructResolver::Instance<int,15601596>::instance
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(undefined4, false, Address::SHC_3BB0A8C1_0x00EE0FBC) DAT_UnitHasBecomeIdle;
+using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+MACRO_STRUCT_RESOLVER(BOOLEnum, false, Address::SHC_3BB0A8C1_0x00EE0FBC) DAT_UnitHasBecomeIdle;
 } // namespace OpenSHC
 
 MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00EE0FBC);

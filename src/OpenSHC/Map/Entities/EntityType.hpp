@@ -33,9 +33,13 @@ namespace Map {
             ET_DUST_CLOUD = 21, // 0x00000015
             ET_COW_POISON_CLOUD = 22, // 0x00000016
             ET_COW_FLYING = 23, // 0x00000017
+            ET_UNKNOWN_24 = 24, // 0x00000018
+            ET_UNKNOWN_25 = 25, // 0x00000019
             ET_IMPACT_DEBRIS = 27, // 0x0000001B
             ET_SEAGULLUnk = 29, // 0x0000001D
             ET_UNKNOWN_30 = 30, // 0x0000001E
+            ET_UNKNOWN_31 = 31, // 0x0000001F
+            ET_UNKNOWN_32 = 32, // 0x00000020
             ET_SLINGER = 33, // 0x00000021
             ET_FIRETHROWER = 34, // 0x00000022
             ET_UNKNOWN_35 = 35, // 0x00000023
@@ -45,6 +49,10 @@ namespace Map {
             ET_POPULARITY_POPUP = 41, // 0x00000029
             ET_TRADE_BUY_POPUP = 42, // 0x0000002A
             ET_TRADE_SELL_POPUP = 43, // 0x0000002B
+            ET_UNKNOWN_91 = 91, // 0x0000005B
+            ET_UNKNOWN_92 = 92, // 0x0000005C
+            ET_UNKNOWN_93 = 93, // 0x0000005D
+            ET_UNKNOWN_94 = 94, // 0x0000005E
             EntityTypeInt__ET_EXPLOSION = 26, // 0x0000001A
             EntityTypeInt__ET_CROW = 28 // 0x0000001C
 

@@ -21,12 +21,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    using Game::GameMode;
-    using Game::GameMode2;
-    using Game::TrailType;
-    using Synchrony::GameCommandType;
-    using WindowsHelper::Enums::BOOLEnum;
-
     // FUNCTION: STRONGHOLDCRUSADER 0x004C68D0
     void Skirmish::SetupSkirmishMode(int skirmishTrailMission)
     {
@@ -45,18 +39,18 @@ namespace Game {
         DAT_GameCore::instance.gameMode_2 = Game::GM_SKIRMISH_AND_MULTIPLAYER;
         memset(DAT_GameSynchronyState::instance.DAT_PlayerNames, 0,
             sizeof(DAT_GameSynchronyState::instance.DAT_PlayerNames));
-        int i = 0;
-        do {
+        // one counter for all loops on purpose: a fresh `int i` per loop compiles 22 instructions longer
+        int i;
+        for (i = 0; i < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray); i++) {
             DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
             DAT_GameSynchronyState::instance.currentAIArray[i] = 0;
             DAT_GameSynchronyState::instance.aiVariationArray[i] = -1;
-            i++;
-        } while (i < 9);
+        }
         strcpy(DAT_GameSynchronyState::instance.DAT_PlayerNames[1],
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
             Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
-        for (i = 0; i < 9; i++) {
+        for (i = 0; i < countof(DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue); i++) {
             DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[i] = 1;
         }
         DAT_GameSynchronyState::instance.skirmishRelated1 = -1;
@@ -68,19 +62,20 @@ namespace Game {
         }
         memset(DAT_GameSynchronyState::instance.playerPositionsArray, -10,
             sizeof(DAT_GameSynchronyState::instance.playerPositionsArray));
-        for (i = 0; i < 8; i++) {
+        // positions are 1-based, 0 leaves the position free
+        for (i = 0; i < countof(mission->positions); i++) {
             if (mission->positions[i] != 0) {
                 DAT_GameSynchronyState::instance.playerPositionsArray[mission->positions[i] - 1] = (char)i;
             }
         }
         int const players = mission->numberOfPlayers;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < countof(mission->teams); i++) {
             DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = (char)mission->teams[i];
             if (i >= players) {
                 DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = -1;
             }
         }
-        strcpy(DAT_GameSynchronyState::instance.mapName, (char*)mission->mapNameAddress);
+        strcpy(DAT_GameSynchronyState::instance.mapName, mission->mapNameAddress);
         DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance = mission->fairness;
         DAT_GameSynchronyState::instance.skirmishGameIntensityType = mission->startLevels;
         DAT_GameCore::instance.isSkirmishTrail = TRUE;

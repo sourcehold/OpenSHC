@@ -18,10 +18,10 @@ namespace UI {
         BOOL topDown = FALSE;
         FILE* const file = MACRO_CALL(OS_Func::_fopen)(s_gfx8_campaign_map_england_hotspo_005aaf4c, s_rb_005a4e18);
         INT_00ed3110::instance = 1;
-        for (int line = 0; line < 600; ++line) {
+        for (int line = 0; line < countof(DAT_ARRAY_00ec0840::instance); ++line) {
             DAT_ARRAY_00ec0840::instance[line].count = 0;
         }
-        for (int marker = 1; marker < 21; ++marker) {
+        for (int marker = 1; marker < countof(DAT_ARRAY_00ed26d0::instance); ++marker) {
             DAT_ARRAY_00ed26d0::instance[marker].x = 64;
             DAT_ARRAY_00ed26d0::instance[marker].y = 64;
         }
@@ -47,6 +47,7 @@ namespace UI {
             height = -height;
             topDown = TRUE;
         }
+        // only an 800 x 600 picture is read, one byte per pixel
         if (width == 800 && height == 600) {
             long pixelOffset;
             MACRO_CALL(OS_Func::_fseek)(file, offsetof(BITMAPFILEHEADER, bfOffBits), FILE_BEGIN);
@@ -69,7 +70,7 @@ namespace UI {
                 }
             }
             // Colours 21 to 40 are hotspot runs (type 40 - colour), colours 1 to 20 mark a point.
-            for (int row = 0; row < 600; ++row) {
+            for (int row = 0; row < countof(DAT_ARRAY_00ec0840::instance); ++row) {
                 // The row's start is taken from the buffer and the row number each time; a pointer stepped by 800
                 // per row costs the zero register the original keeps in ebp from the function's entry.
                 byte const* const line
