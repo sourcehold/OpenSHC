@@ -482,6 +482,13 @@ OpenSHC::Map::Units::UpdateFireBallista
     OpenSHC::Map::Units::UnitsState::deselectUnit
 OpenSHC::Map::Units::UpdateHorseArcher
     OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::UpdateMonk
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+OpenSHC::Map::Units::UpdateChicken
+    OpenSHC::Map::Units::UnitsState::checkIfCitizenUnitIsAliveBasedOnState
+    OpenSHC::Map::Units::UnitsState::hasUnitReachedDestination
+    OpenSHC::Map::Units::UnitsState::hasTunnelerNotFinishedDigging
+    OpenSHC::Map::Units::UnitsState::changeDestinationByAmount
 OpenSHC::Map::Units::TroopValueState::recomputeAttackInfo
     OpenSHC::Map::Buildings::BuildingsState::getBuildingHeightForBuildingID
     OpenSHC::Map::Buildings::BuildingsState::hasHumanPlayerUnitsOnBuilding
