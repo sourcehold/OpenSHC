@@ -1,9 +1,9 @@
-#include "../../../Map.func.hpp"
+#include "../TribesState.func.hpp"
 
 #include "OpenSHC/Map/TileMapState.func.hpp"
-#include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
+#include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
@@ -18,9 +18,7 @@ namespace OpenSHC {
 namespace Map {
     namespace Units {
 
-        using IO::Graphics::GmID;
-        using Map::Units::UnitInstructionType;
-        using Map::Units::UnitLogicState;
+        using Map::LogicHelpers::MD_RUBBLE_INNERUnk;
 
         /*
           The `short` local stays narrow: widening it costs 3.9 points
@@ -32,16 +30,14 @@ namespace Map {
         void TribesState::drawFlagsAndUnitDestinations(int tribeID)
         {
             UnitInstructionTypeShort targetingType;
-            int unitID;
             int cursorValue;
             short (*rallyPoint)[2];
             int tile;
-            short isRallying;
             // The original keeps `this` in a stack slot and reloads it for the getSpecificUnitFromTribe call. A plain
             // `this` there takes a register from the unit index, so the pointer lives in a local that is read back
             // through a volatile cast.
             TribesState* self = this;
-            isRallying = this->tribes[tribeID].isRallyingUnk;
+            short const isRallying = this->tribes[tribeID].isRallyingUnk;
             /*
               Three nested tests, not one chain: the original has three separate forward
               jumps (0x523a53, 0x523a62, 0x523a7d). The player ID is loaded first and the
@@ -56,161 +52,152 @@ namespace Map {
                 }
                 if (rallyIndex < this->tribes[tribeID].rallyPointCount) {
                     rallyPoint = this->tribes[tribeID].rallyPointArray + rallyIndex;
+                    // do-while behind the guard: a for-loop changes the code
                     do {
                         int const y = (*rallyPoint)[1];
                         int const x = (*rallyPoint)[0];
-                        // spawn the rally point flag
+                        // spawn the rally point flag (the cast keeps the frame counter signed for the % 10)
                         MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                             DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW,
-                            (x + (int)DAT_TileMapState::instance.flagAnimationFrame + rallyIndex + y) % 10 + 0x61, 0x12,
-                            -1, DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x, 0xa0022);
+                            (x + (int)DAT_TileMapState::instance.flagAnimationFrame + rallyIndex + y) % 10 + 97, 18, -1,
+                            DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x, 0xa0022);
                         rallyIndex++;
                         rallyPoint++;
                     } while (rallyIndex < this->tribes[tribeID].rallyPointCount);
                 }
             }
-            int index = 0;
-            if (0 < this->tribes[tribeID].size) {
-                do {
-                    unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe,
-                        *(TribesState* volatile*)&self)(tribeID, index);
-                    index++;
-                    if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                        && DAT_UnitsState::instance.units[unitID].dying == 0
-                        && DAT_UnitsState::instance.units[unitID].unknownTestAgainst0_2 == 0
-                        && DAT_UnitsState::instance.units[unitID].owner
-                            == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                        short speedMatching = DAT_UnitsState::instance.units[unitID].unitSpeedMatchingRelatedUnk;
+            for (int index = 0; index < this->tribes[tribeID].size;) {
+                int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe,
+                    *(TribesState* volatile*)&self)(tribeID, index);
+                index++;
+                if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
+                    && DAT_UnitsState::instance.units[unitID].dying == 0
+                    && DAT_UnitsState::instance.units[unitID].unknownTestAgainst0_2 == 0
+                    && DAT_UnitsState::instance.units[unitID].owner
+                        == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+                    short speedMatching = DAT_UnitsState::instance.units[unitID].unitSpeedMatchingRelatedUnk;
+                    /*
+                      The speed-matching arm is the fall-through. The original reads
+                      the field and tests it sixteen bits wide, then jumps 0x91 forward
+                      when it is zero (`test dx, dx; je 0x91`), so the arm that draws
+                      the speed cursor follows the test and the planned-destination arm
+                      goes in the far block.
+                     */
+                    if (speedMatching) {
                         /*
-                          The speed-matching arm is the fall-through. The original reads
-                          the field and tests it sixteen bits wide, then jumps 0x91 forward
-                          when it is zero (`test dx, dx; je 0x91`), so the arm that draws
-                          the speed cursor follows the test and the planned-destination arm
-                          goes in the far block.
+                          The zero is the fall-through. The original has
+                          `cmp dx, 8; jl 0x4` - jumping over `xor eax, eax` into the
+                          scaling - so `cursorValue = 0` sits under the test and the
+                          `(8 - speed) * 4` arm comes after it. Written `speedMatching < 8`
+                          first they swap and the test inverts to `jge`.
                          */
-                        if (speedMatching) {
-                            /*
-                              The zero is the fall-through. The original has
-                              `cmp dx, 8; jl 0x4` - jumping over `xor eax, eax` into the
-                              scaling - so `cursorValue = 0` sits under the test and the
-                              `(8 - speed) * 4` arm comes after it. Written `speedMatching < 8`
-                              first they swap and the test inverts to `jge`.
-                             */
-                            if (speedMatching >= 8) {
-                                cursorValue = 0;
-                            } else {
-                                cursorValue = (8 - speedMatching) * 4;
-                            }
+                        if (speedMatching >= 8) {
+                            cursorValue = 0;
+                        } else {
+                            cursorValue = (8 - speedMatching) * 4;
+                        }
+                        tile = DAT_UnitsState::instance.units[unitID].plannedDestinationX
+                            + DAT_ViewportRenderState::instance
+                                  .translationMatrix[DAT_UnitsState::instance.units[unitID].plannedDestinationY]
+                                  .addXgetTile;
+                        MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
+                            DAT_ViewportRenderState::ptr)(
+                            IO::Graphics::GID_CURSORS, 106 - speedMatching, 10, 6, tile, cursorValue << 16 | 2);
+                        cursorValue = DAT_TileMapState::instance.cursorOverlayAnimationFrame - 1;
+                        /*
+                          Negated rather than written `7 < cursorValue`: the original has
+                          `cmp eax, 8` with a `jl` jumping over the subtraction, and
+                          MSVC emits the constant it is handed, so the greater-than
+                          spelling gives `cmp eax, 7; jle` instead. Same test, and
+                          writing it this way is worth 1.7% here (55.9 -> 57.6).
+                         */
+                        if (!(cursorValue < 8)) {
+                            cursorValue = 15 - cursorValue;
+                        }
+                        MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
+                            DAT_ViewportRenderState::ptr)(IO::Graphics::GID_CURSORS, cursorValue + 82, 12, 6, tile,
+                            DAT_UnitsState::instance.units[unitID].unitSpeedMatchingRelatedUnk << 17 | 2);
+                    } else {
+                        if (DAT_UnitsState::instance.units[unitID].currentIndexInPathPlan
+                                < DAT_UnitsState::instance.units[unitID].totalSizeOfPathPlan
+                            && (targetingType = DAT_UnitsState::instance.units[unitID].targetingType,
+                                targetingType != Map::Units::UIT_UNIT_ATTACK_UNIT)
+                            && targetingType != Map::Units::UIT_ATTACK_LAND
+                            && targetingType != Map::Units::UIT_MAN_SIEGE_EQUIPMENT) {
                             tile = DAT_UnitsState::instance.units[unitID].plannedDestinationX
                                 + DAT_ViewportRenderState::instance
                                       .translationMatrix[DAT_UnitsState::instance.units[unitID].plannedDestinationY]
                                       .addXgetTile;
+                            cursorValue = DAT_TileMapState::instance.cursorOverlayAnimationFrame - 1;
+                            if (!(cursorValue < 8)) {
+                                cursorValue = 15 - cursorValue;
+                            }
                             MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                                 DAT_ViewportRenderState::ptr)(
-                                IO::Graphics::GID_CURSORS, 0x6a - speedMatching, 10, 6, tile, cursorValue << 0x10 | 2);
-                            cursorValue = DAT_TileMapState::instance.cursorOverlayAnimationFrame + -1;
-                            /*
-                              Negated rather than written `7 < cursorValue`: the original has
-                              `cmp eax, 8` with a `jl` jumping over the subtraction, and
-                              MSVC emits the constant it is handed, so the greater-than
-                              spelling gives `cmp eax, 7; jle` instead. Same test, and
-                              writing it this way is worth 1.7% here (55.9 -> 57.6).
-                             */
-                            if (!(cursorValue < 8)) {
-                                cursorValue = 0xf - cursorValue;
-                            }
-                            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                                DAT_ViewportRenderState::ptr)(IO::Graphics::GID_CURSORS, cursorValue + 0x52, 0xc, 6,
-                                tile, DAT_UnitsState::instance.units[unitID].unitSpeedMatchingRelatedUnk << 0x11 | 2);
-                        } else {
-                            if (DAT_UnitsState::instance.units[unitID].currentIndexInPathPlan
-                                    < DAT_UnitsState::instance.units[unitID].totalSizeOfPathPlan
-                                && (targetingType = DAT_UnitsState::instance.units[unitID].targetingType,
-                                    targetingType != Map::Units::UIT_UNIT_ATTACK_UNIT)
-                                && targetingType != Map::Units::UIT_ATTACK_LAND
-                                && targetingType != Map::Units::UIT_MAN_SIEGE_EQUIPMENT) {
-                                tile = DAT_UnitsState::instance.units[unitID].plannedDestinationX
-                                    + DAT_ViewportRenderState::instance
-                                          .translationMatrix[DAT_UnitsState::instance.units[unitID].plannedDestinationY]
-                                          .addXgetTile;
-                                cursorValue = DAT_TileMapState::instance.cursorOverlayAnimationFrame + -1;
-                                if (!(cursorValue < 8)) {
-                                    cursorValue = 0xf - cursorValue;
-                                }
-                                MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                                    DAT_ViewportRenderState::ptr)(
-                                    IO::Graphics::GID_CURSORS, cursorValue + 0x52, 0xc, 6, tile, 2);
-                            }
-                        }
-                        targetingType = DAT_UnitsState::instance.units[unitID].targetingType;
-                        if (targetingType == Map::Units::UIT_ATTACK_LAND
-                            || targetingType == Map::Units::UIT_THROW_COW) {
-                            MACRO_CALL_MEMBER(Map::TileMapState_Func::spawnFloatingNumberAroundTile,
-                                DAT_TileMapState::ptr)(DAT_UnitsState::instance.units[unitID].attackAtTileX,
-                                DAT_UnitsState::instance.units[unitID].attackAtTileY,
-                                DAT_UnitsState::instance.units[unitID].unkAttackRelated);
-                        } else if (targetingType == Map::Units::UIT_FILL_MOAT) {
-                            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingTextElement,
-                                DAT_ViewportRenderState::ptr)(0x4e, 6, -0x20,
-                                DAT_UnitsState::instance.units[unitID].targetX
-                                    + DAT_ViewportRenderState::instance
-                                        .translationMatrix[DAT_UnitsState::instance.units[unitID].targetY]
-                                        .addXgetTile,
-                                2);
-                        } else if (targetingType == Map::Units::UIT_DIG_MOAT) {
-                            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingTextElement,
-                                DAT_ViewportRenderState::ptr)(0x4e, 6, -0x20,
-                                DAT_UnitsState::instance.units[unitID].targetX
-                                    + DAT_ViewportRenderState::instance
-                                        .translationMatrix[DAT_UnitsState::instance.units[unitID].targetY]
-                                        .addXgetTile,
-                                2);
-                        } else if (targetingType == Map::Units::UIT_UNIT_ATTACK_UNIT) {
-                            int const targetUnitID = DAT_UnitsState::instance.units[unitID]
-                                                         .targetedUnitID__OR__engineerMannedSiegeEngineRef;
-                            if ((DAT_UnitsState::instance.units[targetUnitID].uid
-                                    == DAT_UnitsState::instance.units[unitID]
-                                        .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)
-                                && (DAT_UnitsState::instance.units[targetUnitID].logicalState
-                                    == Map::Units::ULS_NORMAL)) {
-                                DAT_UnitsState::instance.units[targetUnitID].field_0x6c = 1;
-                            }
-                        } else if (targetingType == Map::Units::UIT_ATTACK_BUILDING) {
-                            short const buildingID
-                                = DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID;
-                            int const buildingIndex = buildingID;
-                            if ((buildingID)
-                                && (DAT_BuildingsState::instance.buildings[buildingIndex].uid
-                                    == DAT_UnitsState::instance.units[unitID]
-                                        .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
-                                DAT_BuildingsState::instance.buildings[buildingIndex].targetMarker = 1;
-                            }
-                        } else if (targetingType == Map::Units::UIT_LIGHT_PITCH) {
-                            short const pitchDitchID
-                                = DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID;
-                            int const pitchDitchIndex = pitchDitchID;
-                            if ((pitchDitchID)
-                                && (DAT_TileMapState::instance.pitchDitches[pitchDitchIndex].uid
-                                    == DAT_UnitsState::instance.units[unitID]
-                                        .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
-                                DAT_TileMapState::instance
-                                    .MiscDisplayLayer[DAT_TileMapState::instance.pitchDitches[pitchDitchIndex].tile]
-                                    = DAT_TileMapState::instance.MiscDisplayLayer
-                                          [DAT_TileMapState::instance.pitchDitches[pitchDitchIndex].tile]
-                                    | 0x4000;
-                            }
-                        } else {
-                            uint buildingTile = DAT_UnitsState::instance.units[unitID].targetedBuildingTile;
-                            if ((buildingTile) && (DAT_TileMapState::instance.BuildingLayer[buildingTile] != 0)) {
-                                DAT_BuildingsState::instance
-                                    .buildings[DAT_TileMapState::instance.BuildingLayer[buildingTile]]
-                                    .targetMarker = 1;
-                            }
+                                IO::Graphics::GID_CURSORS, cursorValue + 82, 12, 6, tile, 2);
                         }
                     }
-                } while (index < this->tribes[tribeID].size);
+                    targetingType = DAT_UnitsState::instance.units[unitID].targetingType;
+                    if (targetingType == Map::Units::UIT_ATTACK_LAND || targetingType == Map::Units::UIT_THROW_COW) {
+                        MACRO_CALL_MEMBER(Map::TileMapState_Func::spawnFloatingNumberAroundTile, DAT_TileMapState::ptr)(
+                            DAT_UnitsState::instance.units[unitID].attackAtTileX,
+                            DAT_UnitsState::instance.units[unitID].attackAtTileY,
+                            DAT_UnitsState::instance.units[unitID].unkAttackRelated);
+                    } else if (targetingType == Map::Units::UIT_FILL_MOAT) {
+                        MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingTextElement,
+                            DAT_ViewportRenderState::ptr)(78, 6, -32,
+                            DAT_UnitsState::instance.units[unitID].targetX
+                                + DAT_ViewportRenderState::instance
+                                    .translationMatrix[DAT_UnitsState::instance.units[unitID].targetY]
+                                    .addXgetTile,
+                            2);
+                    } else if (targetingType == Map::Units::UIT_DIG_MOAT) {
+                        MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingTextElement,
+                            DAT_ViewportRenderState::ptr)(78, 6, -32,
+                            DAT_UnitsState::instance.units[unitID].targetX
+                                + DAT_ViewportRenderState::instance
+                                    .translationMatrix[DAT_UnitsState::instance.units[unitID].targetY]
+                                    .addXgetTile,
+                            2);
+                    } else if (targetingType == Map::Units::UIT_UNIT_ATTACK_UNIT) {
+                        int const targetUnitID
+                            = DAT_UnitsState::instance.units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef;
+                        if ((DAT_UnitsState::instance.units[targetUnitID].uid
+                                == DAT_UnitsState::instance.units[unitID]
+                                    .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)
+                            && (DAT_UnitsState::instance.units[targetUnitID].logicalState == Map::Units::ULS_NORMAL)) {
+                            DAT_UnitsState::instance.units[targetUnitID].field_0x6c = 1;
+                        }
+                    } else if (targetingType == Map::Units::UIT_ATTACK_BUILDING) {
+                        short const buildingID = DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID;
+                        int const buildingIndex = buildingID;
+                        if (buildingID
+                            && (DAT_BuildingsState::instance.buildings[buildingIndex].uid
+                                == DAT_UnitsState::instance.units[unitID]
+                                    .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
+                            DAT_BuildingsState::instance.buildings[buildingIndex].targetMarker = 1;
+                        }
+                    } else if (targetingType == Map::Units::UIT_LIGHT_PITCH) {
+                        short const pitchDitchID = DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID;
+                        int const pitchDitchIndex = pitchDitchID;
+                        if (pitchDitchID
+                            && (DAT_TileMapState::instance.pitchDitches[pitchDitchIndex].uid
+                                == DAT_UnitsState::instance.units[unitID]
+                                    .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID)) {
+                            DAT_TileMapState::instance
+                                .MiscDisplayLayer[DAT_TileMapState::instance.pitchDitches[pitchDitchIndex].tile]
+                                |= MD_RUBBLE_INNERUnk;
+                        }
+                    } else {
+                        uint buildingTile = DAT_UnitsState::instance.units[unitID].targetedBuildingTile;
+                        if (buildingTile && DAT_TileMapState::instance.BuildingLayer[buildingTile] != 0) {
+                            DAT_BuildingsState::instance
+                                .buildings[DAT_TileMapState::instance.BuildingLayer[buildingTile]]
+                                .targetMarker = 1;
+                        }
+                    }
+                }
             }
-            return;
         }
 
     }

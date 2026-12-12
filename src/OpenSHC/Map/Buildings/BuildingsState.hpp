@@ -405,7 +405,8 @@ namespace Map {
 
             BuildingEntranceSearchResult resolveBuildingEntryAccessibility(int buildingID, int param_2, int x, int y);
 
-            void giveBackResourceForDestroyedBuilding(int buildingIDORIfNegResourceType, int playerID, int param_3);
+            void giveBackResourceForDestroyedBuilding(
+                int buildingIDORIfNegResourceType, int playerID, int returnPercentage);
 
             int getBuildingThatCanStoreThisResource(ResourceType resourceType, int amount, int playerID);
 

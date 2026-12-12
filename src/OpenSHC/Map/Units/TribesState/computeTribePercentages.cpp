@@ -1,6 +1,5 @@
-#include "../../../Map.func.hpp"
+#include "../TribesState.func.hpp"
 
-#include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
@@ -13,11 +12,6 @@
 namespace OpenSHC {
 namespace Map {
     namespace Units {
-
-        using Map::Units::UnitLogicState;
-        using Map::Units::UnitType;
-        using Map::Units::States::UnitState;
-        using WindowsHelper::Enums::BOOLEnum;
 
         /*
           What is left is register allocation: the original keeps the loop index in ebp
@@ -39,7 +33,7 @@ namespace Map {
             // `this` at both, it gets a register and the loop index loses ebp (58.6%), so the pointer lives in a local
             // that is read back through a volatile cast.
             TribesState* self = this;
-            int countState7c = 0;
+            int countDiggingMoat = 0;
             int countShooting = 0;
             int countAttacking = 0;
             int countMoving = 0;
@@ -54,40 +48,37 @@ namespace Map {
                     continue;
                 }
                 if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::isComputerManagedNonPeasant, DAT_UnitsState::ptr)(
-                        unitID)
-                    != FALSE) {
+                        unitID)) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe,
                         *(TribesState* volatile*)&self)(unitID, tribeID);
                     continue;
                 }
-                if (DAT_UnitsState::instance.units[unitID].dying != 0) {
-                    countDying = countDying + 1;
+                if (DAT_UnitsState::instance.units[unitID].dying) {
+                    countDying++;
                     continue;
                 }
                 if (DAT_UnitsState::instance.units[unitID].movementRelated != 8) {
-                    countMoving = countMoving + 1;
+                    countMoving++;
                 }
                 if (DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_MELEE_ATTACK) {
-                    countAttacking = countAttacking + 1;
+                    countAttacking++;
                 }
                 if (DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_MELEE_ATTACK_WALL) {
-                    countAttacking = countAttacking + 1;
+                    countAttacking++;
                 }
-                if (DAT_UnitsState::instance.units[unitID].state.generic
-                    == (Map::Units::States::US_DEATH_02 | Map::Units::States::US_STAND_UPUnk
-                        | Map::Units::States::US_RELOAD_WEAPONUnk)) {
-                    countState7c = countState7c + 1;
+                if (DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_DIG_MOAT) {
+                    countDiggingMoat++;
                 }
                 if (DAT_UnitsState::instance.units[unitID].field_0x430 != 0
                     && (DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_RELOAD_WEAPONUnk
                         || DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_AIM_WEAPONUnk
                         || DAT_UnitsState::instance.units[unitID].state.generic
                             == Map::Units::States::US_FIRE_WEAPONUnk)) {
-                    countShooting = countShooting + 1;
+                    countShooting++;
                 }
                 UnitTypeShort const unitType = this->tribes[tribeID].unitType;
-                if (unitType != (UnitType)0 && DAT_UnitsState::instance.units[unitID].unitType != unitType) {
-                    this->tribes[tribeID].unitType = (UnitType)0;
+                if (unitType != Map::Units::UT_NONE && DAT_UnitsState::instance.units[unitID].unitType != unitType) {
+                    this->tribes[tribeID].unitType = Map::Units::UT_NONE;
                 }
                 short const movementSpeed = DAT_UnitsState::instance.units[unitID].movementSpeed;
                 if (movementSpeed > this->tribes[tribeID].movementSpeed) {
@@ -95,11 +86,13 @@ namespace Map {
                 }
             }
             int const size = this->tribes[tribeID].size;
+            // an empty tribe counts as 100% of everything; the original tests size for every field, one if/else
+            // around all five assignments drops twelve instructions (quick_diff 0.99 -> 0.81)
             this->tribes[tribeID].percentageDyingUnk = (short)(size == 0 ? 100 : countDying * 100 / size);
             this->tribes[tribeID].percentageMovingUnk = (short)(size == 0 ? 100 : countMoving * 100 / size);
             this->tribes[tribeID].percentageAttackingUnk = (short)(size == 0 ? 100 : countAttacking * 100 / size);
             this->tribes[tribeID].percentageShootingUnk = (short)(size == 0 ? 100 : countShooting * 100 / size);
-            this->tribes[tribeID].percentageSomething = (short)(size == 0 ? 100 : countState7c * 100 / size);
+            this->tribes[tribeID].percentageSomething = (short)(size == 0 ? 100 : countDiggingMoat * 100 / size);
         }
 
     }

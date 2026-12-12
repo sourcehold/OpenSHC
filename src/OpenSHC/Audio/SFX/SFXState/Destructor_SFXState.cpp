@@ -7,7 +7,7 @@ namespace Audio {
     namespace SFX {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00449B20
-        void SFXState::freeMemoryAt()
+        void SFXState::Destructor_SFXState()
         {
             if (!this->DAT_SoundFileNameArrayMemoryPointer) {
                 return;
