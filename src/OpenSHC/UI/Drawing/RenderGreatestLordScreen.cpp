@@ -61,9 +61,9 @@ namespace UI {
         }
         int y = DAT_MenuHandlerState::instance.y;
 
-        for (player = 1; player < countof(points); ++player) {
-            points[player] = 0;
-        }
+        // slots 1-8 (slot 0 is unused); cleared in a loop, the zero would hold a callee-saved register from here to
+        // the star loop and move the frame's pushes up to the top
+        memset(&points[1], 0, sizeof(points) - sizeof(points[0]));
         for (player = 1; player < countof(DAT_GameSynchronyState::instance.finalResults.finalKillMatrix); ++player) {
             int killCount = 0;
             for (int victim = 1; victim < countof(DAT_GameSynchronyState::instance.finalResults.finalKillMatrix[0]);
@@ -82,9 +82,7 @@ namespace UI {
             }
             losses[player] = lossCount;
         }
-        for (player = 1; player < countof(stars); ++player) {
-            stars[player] = 0;
-        }
+        memset(&stars[1], 0, sizeof(stars) - sizeof(stars[0]));
         {
             // player order per statistic, best first: 0 kills, 1 burned, 2 food, 3 gold, 4 population, 5 wood, 6 stone,
             // 7 iron, 8 pitch, 9 unused, 10 losses, 11 weapons, 12 buildings lost, 13 troops, 14 received, 15 sent
@@ -592,9 +590,6 @@ namespace UI {
         MACRO_CALL(OpenSHC::OS_Func::_sprintf)(
             saveText, s____M_d_d_sav_005aaf18, DAT_GameCore::instance.extremeTrailProgress + 1, DAT_00ed3118::instance);
         int boxRight;
-        int boxLeft;
-        int boxTop;
-        int boxBottom;
         if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
             // "Extreme Score"
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
@@ -627,12 +622,14 @@ namespace UI {
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 30),
                 DAT_MenuHandlerState::instance.x + 56, DAT_MenuHandlerState::instance.y + 575, OpenSHC::Text::TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-            if (boxRight < DAT_TextManagerObject::instance.currentXOffset_0x0 + 56 + DAT_MenuHandlerState::instance.x) {
+            if (DAT_TextManagerObject::instance.currentXOffset_0x0 + 56 + DAT_MenuHandlerState::instance.x > boxRight) {
                 boxRight = DAT_TextManagerObject::instance.currentXOffset_0x0 + 56 + DAT_MenuHandlerState::instance.x;
             }
-            boxLeft = DAT_MenuHandlerState::instance.x + 30;
-            boxTop = DAT_MenuHandlerState::instance.y + 546;
-            boxBottom = DAT_MenuHandlerState::instance.y + 595;
+            // one box call per branch, the corners written as arguments: the original loads the colour first, which
+            // corner locals shared by both branches do not give
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                DAT_MenuHandlerState::instance.x + 30, DAT_MenuHandlerState::instance.y + 546, boxRight + 20,
+                DAT_MenuHandlerState::instance.y + 595, COL_WHITE::instance.shortValue);
         } else {
             // "Extreme Score"
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
@@ -665,15 +662,13 @@ namespace UI {
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE2, 30),
                 DAT_MenuHandlerState::instance.x - 36, DAT_MenuHandlerState::instance.y + 632, OpenSHC::Text::TTA_LEFT,
                 OpenSHC::Rendering::Colors::COL_FFFFFF, 18, TRUE, 0);
-            if (boxRight < DAT_TextManagerObject::instance.currentXOffset_0x0 - 36 + DAT_MenuHandlerState::instance.x) {
+            if (DAT_TextManagerObject::instance.currentXOffset_0x0 - 36 + DAT_MenuHandlerState::instance.x > boxRight) {
                 boxRight = DAT_TextManagerObject::instance.currentXOffset_0x0 - 36 + DAT_MenuHandlerState::instance.x;
             }
-            boxLeft = DAT_MenuHandlerState::instance.x - 62;
-            boxTop = DAT_MenuHandlerState::instance.y + 603;
-            boxBottom = DAT_MenuHandlerState::instance.y + 652;
+            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+                DAT_MenuHandlerState::instance.x - 62, DAT_MenuHandlerState::instance.y + 603, boxRight + 20,
+                DAT_MenuHandlerState::instance.y + 652, COL_WHITE::instance.shortValue);
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-            boxLeft, boxTop, boxRight + 20, boxBottom, COL_WHITE::instance.shortValue);
     }
 
 }
