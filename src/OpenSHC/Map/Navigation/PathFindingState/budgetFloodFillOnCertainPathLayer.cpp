@@ -33,7 +33,7 @@ namespace Map {
             queue.ys[0] = y;
             queue.xs[0] = x;
             queue.tiles[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            do {
+            for (; readIndex != writeIndex;) {
                 uint const tile = queue.tiles[readIndex];
                 if (tile > MC_MAP_TILES_COUNT_MIN_1) {
                     return;
@@ -41,7 +41,7 @@ namespace Map {
                 if (writeIndex >= budget) {
                     return;
                 }
-                if (writeIndex >= 999) {
+                if (writeIndex >= countof(queue.tiles) - 1) {
                     return;
                 }
                 x = queue.xs[readIndex];
@@ -70,16 +70,16 @@ namespace Map {
                             + y;
                         writeIndex++;
                         *pCertain = (short)marker;
-                        if (writeIndex >= 1000) {
+                        if (writeIndex >= countof(queue.tiles)) {
                             writeIndex = 0;
                         }
                     }
                 }
                 readIndex++;
-                if (readIndex >= 1000) {
+                if (readIndex >= countof(queue.tiles)) {
                     readIndex = 0;
                 }
-            } while (readIndex != writeIndex);
+            }
         }
 
     }

@@ -2,8 +2,10 @@
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
+#include "OpenSHC/Map/Enums/OrganismLayerConstants.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
 #include "OpenSHC/Map/Trees/TreeTypeShort.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -21,7 +23,6 @@ namespace Map {
         using OpenSHC::Map::Enums::CD_UPPER_LIMIT;
         using OpenSHC::Map::LogicHelpers::L_BORDER;
         using OpenSHC::Map::LogicHelpers::L_BORDER_EDGE;
-        using OpenSHC::Map::Trees::TreeType;
         using OpenSHC::Map::Trees::TreeTypeShort;
         using OpenSHC::Map::Trees::TT_TREE_CHERRY;
         using OpenSHC::Map::Trees::TT_TREE_COCONUT;
@@ -29,40 +30,33 @@ namespace Map {
         using OpenSHC::Map::Trees::TT_TREE_OLIVE;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        /*
-          WARNING: Enum "MappersEnum": Some values do not have unique names
-         */
-        /*
-          decompilerscript: committed: 2025-01-30 21:57:43.216000
-         */
         // FUNCTION: STRONGHOLDCRUSADER 0x0049C370
-        BOOLEnum PathFindingState::findNoTreeInRange(int budget, uint ySpace, uint y)
+        BOOLEnum PathFindingState::findNoTreeInRange(int budget, uint x, uint y)
         {
             this->ALG_ResultTile = 0;
             this->ALG_ResultY = 0;
             this->ALG_ResultX = 0;
-            if (ySpace > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
+            if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return FALSE;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
+            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
                 return FALSE;
             }
             this->calculations++;
             this->searchGeneration++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            this->searchQueue.yQueue[0] = (short)y;
-            this->searchQueue.tilesQueue[0]
-                = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
+            this->searchQueue.yQueue[0] = y;
+            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
-                = (short)this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+                = this->searchQueue.currentDistance;
+            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile < 0 || _tile >= MC_MAP_TILES_COUNT) {
@@ -79,20 +73,19 @@ namespace Map {
                         continue;
                     }
                     int _organism = DAT_TileMapState::instance.OrganismLayer[_candidate];
-                    if (_organism != 0 && _organism < 2000) {
+                    if (_organism != 0 && _organism < OpenSHC::Map::Enums::OLC_ROCK_ID_OFFSET) {
                         TreeTypeShort _treeType = DAT_LandscapeState::instance.trees[_organism].treeType;
                         if (_treeType == TT_TREE_OLIVE || _treeType == TT_TREE_DATE || _treeType == TT_TREE_COCONUT
                             || _treeType == TT_TREE_CHERRY) {
                             return FALSE;
                         }
                     } else if ((DAT_TileMapState::instance.LogicLayer[_candidate] & (L_BORDER | L_BORDER_EDGE)) == 0) {
-                        DAT_TileMapState::instance.CertainPathLayer[_candidate]
-                            = (short)this->searchQueue.currentDistance + 1;
-                        DAT_TileMapState::instance.WalkLayer[_candidate] = (short)this->searchGeneration;
+                        DAT_TileMapState::instance.CertainPathLayer[_candidate] = this->searchQueue.currentDistance + 1;
+                        DAT_TileMapState::instance.WalkLayer[_candidate] = this->searchGeneration;
                         this->searchQueue.yQueue[this->searchQueue.writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                   .short_.yOffset
-                            + (short)_y;
+                            + _y;
                         this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _candidate;
                         this->searchQueue.writeIndex++;
                         if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {

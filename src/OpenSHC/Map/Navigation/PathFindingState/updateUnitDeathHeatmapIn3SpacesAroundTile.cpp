@@ -3,6 +3,7 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -19,7 +20,6 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049E0D0
         void PathFindingState::updateUnitDeathHeatmapIn3SpacesAroundTile(uint x, uint y)
         {
-            uint _tile;
             if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return;
             }
@@ -27,22 +27,22 @@ namespace Map {
                 return;
             }
             this->searchGeneration++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, '\0', (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            this->searchQueue.yQueue[0] = (short)y;
-            this->searchQueue.xQueue[0] = (short)x;
+            this->searchQueue.yQueue[0] = y;
+            this->searchQueue.xQueue[0] = x;
             this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
-                = (short)this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+                = this->searchQueue.currentDistance;
+            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
-                _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                uint _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
                     return;
                 }
@@ -60,8 +60,7 @@ namespace Map {
                 this->searchQueue.currentDistance = _distance;
                 if (DAT_TileMapState::instance.unitDeathHeatMap[_tile] < 250) {
                     DAT_TileMapState::instance.unitDeathHeatMap[_tile]
-                        = DAT_TileMapState::instance.unitDeathHeatMap[_tile] - (char)this->searchQueue.currentDistance
-                        + 4;
+                        = DAT_TileMapState::instance.unitDeathHeatMap[_tile] - this->searchQueue.currentDistance + 4;
                 }
                 // queue the tiles reachable in each linked direction
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; ++_direction) {
@@ -75,9 +74,8 @@ namespace Map {
                     if (DAT_TileMapState::instance.WalkLayer[_candidate] == this->searchGeneration) {
                         continue;
                     }
-                    DAT_TileMapState::instance.CertainPathLayer[_candidate]
-                        = (short)this->searchQueue.currentDistance + 1;
-                    DAT_TileMapState::instance.WalkLayer[_candidate] = (short)this->searchGeneration;
+                    DAT_TileMapState::instance.CertainPathLayer[_candidate] = this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState::instance.WalkLayer[_candidate] = this->searchGeneration;
                     this->searchQueue.xQueue[this->searchQueue.writeIndex]
                         = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.xOffset
                         + _x;

@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -32,21 +33,21 @@ namespace Map {
             uint const _firstDirection = (unitID & 1) * 4;
             this->searchGeneration++;
             this->calculations++;
-            if (this->searchGeneration > 32000) {
+            if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    0x27420, 0, (void*)((int)(DAT_TileMapState::instance.WalkLayer)));
+                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
             }
             int const _startY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
             int const _startX = tile - DAT_ViewportRenderState::instance.translationMatrix[_startY].addXgetTile;
-            this->searchQueue.yQueue[0] = (short)_startY;
+            this->searchQueue.yQueue[0] = _startY;
             this->searchQueue.tilesQueue[0] = tile;
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
-            this->searchQueue.xQueue[0] = (short)_startX;
+            this->searchQueue.xQueue[0] = _startX;
             this->searchQueue.currentDistance = 1;
-            DAT_TileMapState::instance.CertainPathLayer[tile] = (short)this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+            DAT_TileMapState::instance.CertainPathLayer[tile] = this->searchQueue.currentDistance;
+            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile < 0) {
@@ -61,6 +62,7 @@ namespace Map {
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
                     return FALSE;
                 }
+                // search up to 12 tiles away, and only take a wall more than 3 tiles away
                 if (this->searchQueue.currentDistance > 12) {
                     return FALSE;
                 }
@@ -78,9 +80,8 @@ namespace Map {
                     int _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
                     if (DAT_TileMapState::instance.WalkLayer[_next] != this->searchGeneration
                         && (DAT_TileMapState::instance.LogicLayer[_next] & (L_BORDER | L_BORDER_EDGE)) == 0) {
-                        DAT_TileMapState::instance.CertainPathLayer[_next]
-                            = (short)this->searchQueue.currentDistance + 1;
-                        DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                        DAT_TileMapState::instance.CertainPathLayer[_next] = this->searchQueue.currentDistance + 1;
+                        DAT_TileMapState::instance.WalkLayer[_next] = this->searchGeneration;
                         this->searchQueue.xQueue[this->searchQueue.writeIndex]
                             = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
                                   .short_.xOffset
