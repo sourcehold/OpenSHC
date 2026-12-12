@@ -13,7 +13,7 @@ namespace Global {
     void Init::Constructor_TextEditorState()
     {
         MACRO_CALL_MEMBER(Text::TextEditorState_Func::Constructor_TextEditorState, DAT_TextEditorState::ptr)();
-        MACRO_CALL(OS_Func::_atexit)(Meta_Func::Destructor_0059d780::get());
+        MACRO_CALL(OS_Func::_atexit)(Meta_Func::Destructor_TextEditorState::get());
     }
 
 }
