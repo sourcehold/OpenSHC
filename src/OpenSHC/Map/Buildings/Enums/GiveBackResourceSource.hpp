@@ -14,10 +14,10 @@ namespace Map {
         namespace Enums {
             typedef enum GiveBackResourceSource {
 
-                GBRS_TOWER_BALLISTA = -4, // 0xFFFFFFFC
-                GBRS_TOWER_MANGONEL = -3, // 0xFFFFFFFD
-                GBRS_WOOD = -2, // 0xFFFFFFFE
-                GBRS_WALL_STONE = -1 // 0xFFFFFFFF
+                GBRS_TOWER_BALLISTA = -4, // 0x-0000004
+                GBRS_TOWER_MANGONEL = -3, // 0x-0000003
+                GBRS_WOOD = -2, // 0x-0000002
+                GBRS_WALL_STONE = -1 // 0x-0000001
 
             } GiveBackResourceSource;
 

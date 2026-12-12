@@ -11,8 +11,6 @@
 namespace OpenSHC {
 namespace UI {
     namespace Enums {
-        // Index of a text in TEXT_SCENARIO. The scenario editor's buttons pass the index of their label as their
-        // callback parameter, so the same values are the button IDs of its action handlers.
         typedef enum ScenarioTextIndex {
 
             STI_RAT = 9, // 0x00000009

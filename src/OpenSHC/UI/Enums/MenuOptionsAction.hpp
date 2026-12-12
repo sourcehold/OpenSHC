@@ -11,12 +11,9 @@
 namespace OpenSHC {
 namespace UI {
     namespace Enums {
-        // Value of MenuTextInputState::DAT_MenuOptionsActionParameter: what the open yes/no or progress bar dialog
-        // does. Mostly an index into TEXT_GAME_OPTIONS, which MenuModalRenderFunction_YesNoDialog shows as the
-        // dialog's header.
         typedef enum MenuOptionsAction {
 
-            MOA_UNKNOWN_MINUS_7 = -7, // 0xFFFFFFF9
+            MOA_UNKNOWN_MINUS_7 = -7, // 0x-0000007
             MOA_QUIT_MISSION = 7, // 0x00000007
             MOA_EXIT_CRUSADER = 9, // 0x00000009
             MOA_OVERWRITE_FILE = 30, // 0x0000001E
