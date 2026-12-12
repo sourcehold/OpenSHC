@@ -1,5 +1,7 @@
 #include "../Rendering.func.hpp"
 
+#include "OpenSHC/Rendering/Enums/MapImageColumnPart.hpp"
+
 #include "OpenSHC/Globals/DAT_GMImageHeaders.hpp"
 #include "OpenSHC/Globals/DAT_GMImageOffsets.hpp"
 #include "OpenSHC/Globals/DAT_GmImageAddressToBeRendered.hpp"
@@ -18,6 +20,10 @@ namespace OpenSHC {
 // Like BlitMapImageWithVerticalClip, but the second image (DAT_RenderMap_SecondBlitImageIndex) starts
 // 160 - DAT_RenderMap_YOffset rows in.
 // The copy loops are handwritten assembly in the original, transcribed here from the binary.
+// DAT_RenderMap_WhatToDraw selects the loop: MapImageColumnPart (whole row, right half, left half, middle column).
+
+// a row of the processed image is 15 dwords
+enum { MAP_IMAGE_ROW_BYTES = 15 * 4 };
 
 // FUNCTION: STRONGHOLDCRUSADER 0x00454080
 void Rendering::BlitMapImageWithVerticalClipAndYOffset()
@@ -33,40 +39,44 @@ void Rendering::BlitMapImageWithVerticalClipAndYOffset()
     int height = DAT_GMImageHeaders::instance.imh[DAT_GmImageAddressToBeRendered::instance].height - 7;
     int skip = 0;
     int nextSkip = 160 - DAT_RenderMap_YOffset::instance;
-    if (DAT_RenderMap_RowsLeft::instance <= 0) {
+    int rowsLeft = DAT_RenderMap_RowsLeft::instance;
+    if (rowsLeft <= 0) {
         return;
     }
     if (drawY < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start) {
-        skip = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start - drawY;
-        DAT_RenderMap_RowsLeft::instance -= skip;
+        int const clippedRows = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start - drawY;
+        rowsLeft -= clippedRows;
         drawY = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start;
-        nextSkip += skip;
-        height -= skip;
+        nextSkip += clippedRows;
+        DAT_RenderMap_RowsLeft::instance = rowsLeft;
+        height -= clippedRows;
+        skip = clippedRows;
     }
     if (DAT_RenderMap_RowsLeft::instance + drawY
         >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end) {
         DAT_RenderMap_RowsLeft::instance = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end - drawY;
         // fixme: always adds 0, the original subtracts the already shortened row count
-        height += (DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end
-            - DAT_RenderMap_RowsLeft::instance - drawY);
+        height += DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end - DAT_RenderMap_RowsLeft::instance
+            - drawY;
     }
-    // rows to bytes: tile objects are 15 dwords per row
-    skip *= 60;
-    nextSkip *= 60;
+    // rows to bytes
+    skip *= MAP_IMAGE_ROW_BYTES;
+    nextSkip *= MAP_IMAGE_ROW_BYTES;
     int firstRows;
     if (height <= 0) {
         firstRows = 0;
     } else if (height < DAT_RenderMap_RowsLeft::instance) {
         DAT_RenderMap_RowsLeft::instance -= height;
         firstRows = height;
-        nextSkip += height * 60;
+        nextSkip += height * MAP_IMAGE_ROW_BYTES;
     } else {
         firstRows = DAT_RenderMap_RowsLeft::instance;
         DAT_RenderMap_RowsLeft::instance = 0;
         skip = nextSkip;
     }
-    if (DAT_RenderMap_WhatToDraw::instance == 3) {
-        skip -= 480;
+    if (DAT_RenderMap_WhatToDraw::instance == Enums::MICP_MIDDLE) {
+        // the middle column starts eight rows earlier in the image
+        skip -= 8 * MAP_IMAGE_ROW_BYTES;
     }
     image += DAT_GMImageOffsets::instance[DAT_GmImageAddressToBeRendered::instance];
     nextImage += DAT_GMImageOffsets::instance[DAT_RenderMap_SecondBlitImageIndex::instance];
