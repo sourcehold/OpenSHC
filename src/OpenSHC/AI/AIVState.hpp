@@ -135,7 +135,7 @@ namespace AI {
 
         void aiPlaceWoodcuttershut(int playerID);
 
-        BOOLEnum findSpotNearEngineersGuild(int param_1);
+        BOOLEnum findSpotNearEngineersGuild(int playerID);
 
         void aiPlaceAdditionalOxtether(int playerID);
 

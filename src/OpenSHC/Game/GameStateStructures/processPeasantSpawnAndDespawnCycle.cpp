@@ -26,12 +26,6 @@
 namespace OpenSHC {
 namespace Game {
 
-    using Audio::SFX::SpeechEffectID;
-    using Map::MapType2;
-    using Map::Buildings::BuildingType;
-    using Map::Units::UnitType;
-    using WindowsHelper::Enums::BOOLEnum;
-
     // FUNCTION: STRONGHOLDCRUSADER 0x0045B4A0
     void GameStateStructures::processPeasantSpawnAndDespawnCycle()
     {
@@ -40,7 +34,7 @@ namespace Game {
             && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
             return;
         }
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(this->playerDataArray); ++playerID) {
             if (this->playerDataArray[playerID].lordKilledByPlayerID != 0) {
                 continue;
             }
@@ -63,8 +57,7 @@ namespace Game {
                               [this->playerDataArray[playerID].popularity / 500];
                 }
             }
-            this->playerDataArray[playerID].vclock
-                = this->playerDataArray[playerID].vclockIncrement + this->playerDataArray[playerID].vclock;
+            this->playerDataArray[playerID].vclock += this->playerDataArray[playerID].vclockIncrement;
             if (this->playerDataArray[playerID].vclock >= 4000) {
                 this->playerDataArray[playerID].vclock = 4000;
             } else if (this->playerDataArray[playerID].vclock < 0) {
@@ -83,7 +76,7 @@ namespace Game {
             if (this->playerDataArray[playerID].vclock >= 4000) {
                 if (this->playerDataArray[playerID].currentPopulation < this->playerDataArray[playerID].populationCap
                     && this->playerDataArray[playerID].availablePeasantsOrHousedPeasants < 24) {
-                    // Havent reached peasant limit.
+                    // the population cap is not reached and fewer than 24 peasants wait at the campfire
                     int x = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].xEntry;
                     int y = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].yEntry;
                     this->playerDataArray[playerID].vclock = 2000;
@@ -99,12 +92,12 @@ namespace Game {
                             MACRO_CALL(UI::Helpers_Func::SetTutorialBuildingActionState)(9, Map::Buildings::BT_HOVEL);
                         }
                     }
+                    // field_0x42 remembers that the last speech was about peasants leaving
                     if (this->playerDataArray[playerID].field_0x42 == 1) {
                         this->playerDataArray[playerID].field_0x42 = 0;
                         if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                            && MACRO_CALL_MEMBER(
-                                   Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
-                                == FALSE) {
+                            && !MACRO_CALL_MEMBER(
+                                Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()) {
                             // people are coming to the castle
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
                                 Audio::SFX::SEID_POP_IMMIGRATE);
@@ -121,9 +114,8 @@ namespace Game {
                 if (this->playerDataArray[playerID].field_0x42 == 0) {
                     this->playerDataArray[playerID].field_0x42 = 1;
                     if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                        && MACRO_CALL_MEMBER(
-                               Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
-                            == FALSE) {
+                        && !MACRO_CALL_MEMBER(
+                            Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()) {
                         // sound is probably about peasants leaving the castle
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSpeechSFX, DAT_SFXState::ptr)(
                             Audio::SFX::SEID_POP_EMIGRATE);

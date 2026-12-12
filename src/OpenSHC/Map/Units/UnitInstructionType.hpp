@@ -29,10 +29,16 @@ namespace Map {
             UIT_ATTACK_WALL = 23, // 0x00000017
             UIT_SET_LADDER = 24, // 0x00000018
             UIT_UNKNOWN_25 = 25, // 0x00000019
+            UIT_UNKNOWN_26 = 26, // 0x0000001A
             UIT_DISBAND = 30, // 0x0000001E
             UIT_STOP = 31, // 0x0000001F
+            UIT_UNKNOWN_32 = 32, // 0x00000020
             UIT_SHOOT_TARGETUnk = 33, // 0x00000021
-            UIT_LIGHT_PITCH = 34 // 0x00000022
+            UIT_LIGHT_PITCH = 34, // 0x00000022
+            UIT_UNKNOWN_35 = 35, // 0x00000023
+            UIT_UNKNOWN_36 = 36, // 0x00000024
+            UIT_UNKNOWN_37 = 37, // 0x00000025
+            UIT_UNKNOWN_38 = 38 // 0x00000026
 
         } UnitInstructionType;
 

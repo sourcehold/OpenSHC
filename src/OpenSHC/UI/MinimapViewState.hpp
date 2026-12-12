@@ -73,7 +73,7 @@ namespace UI {
 
         void renderMinimapTileColors(uint param_1, int param_2, int param_3, int param_4, uint param_5);
 
-        void locatePlayerKeepPositionsOnMinimap(uint param_1, int param_2, int param_3);
+        void locatePlayerKeepPositionsOnMinimap(uint flags, int widthFactor, int heightFactor);
 
         int generateMinimapImage();
 

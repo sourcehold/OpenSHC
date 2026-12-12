@@ -694,8 +694,8 @@ namespace AI {
             &AICState::sendUnitsToAttackBreachedCastle)
         sendUnitsToAttackBreachedCastle;
 
-        MACRO_FUNCTION_RESOLVER(
-            void (AICState::*)(int, int), false, Address::SHC_3BB0A8C1_0x004D3320, &AICState::updateAIStrengthState)
+        MACRO_FUNCTION_RESOLVER(void (AICState::*)(int, BOOLEnum), false, Address::SHC_3BB0A8C1_0x004D3320,
+            &AICState::updateAIStrengthState)
         updateAIStrengthState;
 
         MACRO_FUNCTION_RESOLVER(
