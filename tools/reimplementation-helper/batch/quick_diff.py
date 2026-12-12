@@ -1,6 +1,6 @@
 """Compile ONE source file and diff its code against the original function, in seconds.
 
-usage: quick_diff.py FILE.cpp... [-q] [-s] [-d] [-r] [-l] [--name FUNCTION] [--runs N | --sbs [A-B]]
+usage: quick_diff.py FILE.cpp... [-q] [-s] [-d] [-r] [-l] [--structural] [--name FUNCTION] [--runs N | --sbs [A-B]]
 
 Compiles each file with a DLL compile command plus /FA (no link, no reccmp), disassembles the original function
 at the file's `// FUNCTION:` address straight from `_original/` with capstone, normalizes both streams (globals,
@@ -16,6 +16,13 @@ of our lines with the source line it came from, `--runs N` lists only the mismat
 together with the source lines they cover - the list of places to work on, biggest first in practice - and
 `--sbs A-B` prints the aligned streams side by side for original instructions A..B (all of them without a range),
 our source line in the last column. All three imply `-r`.
+
+`--structural` adds `structural_diff.py`'s tiers for the same compile - `kind` (mnemonics only), `shape`
+(registers and constants anonymised) and `delta` (per-mnemonic count mismatches, listed) - and prints the diff on
+the anonymised `shape` lines, so what is left reads as instructions rather than as register names. Unlike
+`structural_diff.py`, which only scores files in the build list, this takes any file, so it scores a variant
+before it replaces the source. Rank by delta first and kind second: the ratio is dominated by register naming and
+can rise while the structure gets worse.
 
 This is a triage loop, not the score: it is stricter than reccmp about register names and looser about stack
 offsets and constants, so confirm a 1.0000 with `reccmp_report.py --run`. Unlike reccmp it shows the *whole*
@@ -327,6 +334,7 @@ def main():
     keep_slots = '-s' in flags
     keep_direction = '-d' in flags
     tag_lines = '-l' in flags
+    structural = '--structural' in flags
     reg = '-r' in flags or tag_lines or runs is not None or sbs is not None
     files = [os.path.abspath(f) for f in argv if not f.startswith('-')]
     if not files:
@@ -342,6 +350,14 @@ def main():
             ca, cb = register_canon(a), register_canon(b)
             head += '  reg %.4f' % difflib.SequenceMatcher(None, ca, cb, autojunk=False).ratio()
         print(head + '  orig %d ours %d' % (len(a), len(b)))
+        if structural:
+            # imported here: structural_diff imports this module in turn, through asm_streams
+            import structural_diff
+            m = structural_diff.measure(f, os.path.basename(f), None, pair=(a, b))
+            print('kind %.4f  shape %.4f  delta %d  %s' % (
+                m['kind'], m['shape'], m['delta'],
+                ' '.join('%s %d/%d' % (k, n, o) for k, n, o in m['deltas'])))
+            ca, cb = [structural_diff.shape(l) for l in a], [structural_diff.shape(l) for l in b]
         lines = list(our_lines)
         if runs is not None:
             for op, (i1, i2), (j1, j2), where in mismatch_runs(ca, cb, lines, runs):

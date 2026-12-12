@@ -13,7 +13,7 @@ variants cannot lose it. The source as it stands is scored as `(current)` alongs
 The winner is left in the source tree; on a tie with `(current)`, the source stays as it was.
 
 usage:
-  quick_styles.py FunctionName [-s] [--rank exact|reg|fine] [style ...]
+  quick_styles.py FunctionName [-s] [--rank exact|reg|fine] [--structural] [style ...]
 
 `-s` scores with `[esp + N]` offsets kept (quick_diff -s), which is what makes declaration order
 and slot assignment visible; use it once everything else matches.
@@ -26,9 +26,15 @@ Three scores are printed per variant, and the source as it stands is scored firs
   fine   the instructions that are equal including registers, among those `reg` aligned
 
 On a large, badly matching function `exact` can fall while reccmp rises, because difflib rewards a
-different alignment; rank by `reg` or `fine` there (`--rank`). A variant whose code is instruction
+different alignment; rank by `reg` or `fine` there (`--rank`), or by structure (`--structural`). A variant whose code is instruction
 for instruction the same as an earlier row is marked `= that row`, which is how to prove that a
 readability rewrite changed nothing - a tie on the score alone does not.
+
+`--structural` ranks by structure instead (quick_diff --structural): fewest mismatched mnemonics
+(`delta`) first, then the mnemonic-sequence ratio (`kind`), and `exact` only to break what is left,
+and prints `delta` and `kind` beside the three scores. The ratio is mostly register naming, so it can
+prefer a variant with the wrong instruction mix; on processPeasantSpawnAndDespawnCycle the
+structurally better form (delta 7 -> 2) scored lower.
 
 The scores are NOT the reccmp percentage: they are stricter about register names and looser about
 stack offsets and constants. Use them to rank the forms, then confirm the winner with
@@ -61,14 +67,21 @@ def scores(a, b):
     return exact * 100, sm.ratio() * 100, 200.0 * fine / (len(a) + len(b))
 
 
-def measure(target, keep_slots):
-    """(scores, our stream), or (None, None) when the file does not compile (quick_diff prints the errors)."""
+def measure(target, keep_slots, structural=False):
+    """(scores, our stream), or (None, None) when the file does not compile (quick_diff prints the errors).
+    With `structural` the scores gain a fourth entry, (-delta, kind, exact), which compares with `>`."""
     import quick_diff
     quick_diff.keep_slots = keep_slots
-    a, b = quick_diff.streams(os.path.abspath(str(target)))
+    path = os.path.abspath(str(target))
+    a, b = quick_diff.streams(path)
     if b is None:
         return None, None
-    return scores(a, b), b
+    sc = scores(a, b)
+    if structural:
+        import structural_diff
+        m = structural_diff.measure(path, os.path.basename(path), None, pair=(a, b))
+        sc = sc + ((-m["delta"], m["kind"], sc[0]),)
+    return sc, b
 
 
 def main():
@@ -82,7 +95,10 @@ def main():
         k = argv.index("--rank")
         rank = RANKS.index(argv[k + 1])
         del argv[k:k + 2]
-    styles = [a for a in argv if a != "-s"]
+    structural = "--structural" in argv
+    if structural:
+        rank = 3
+    styles = [a for a in argv if a not in ("-s", "--structural")]
 
     vdir = VARIANTS / func
     if not vdir.is_dir():
@@ -113,21 +129,22 @@ def main():
         seen.append((style, stream))
         # four decimals: a variant printing the same first decimal as the baseline has
         # repeatedly turned out to be slightly below it, which is one instruction
-        print("%-32s exact %.4f%%  reg %.4f%%  fine %.4f%%%s"
-              % (style, sc[0], sc[1], sc[2], "  = " + same[0] if same else ""))
+        extra = "  delta %-3d kind %.4f" % (-sc[3][0], sc[3][1]) if structural else ""
+        print("%-32s exact %.4f%%  reg %.4f%%  fine %.4f%%%s%s"
+              % (style, sc[0], sc[1], sc[2], extra, "  = " + same[0] if same else ""))
 
     current = common.read_text(target)
     try:
         # the source as it stands is a candidate too: a variant that merely ties it must not
         # replace it (that happened: an identical-scoring variant was left in the tree)
-        sc, stream = measure(target, keep_slots)
+        sc, stream = measure(target, keep_slots, structural)
         report("(current)", sc, stream)
         if sc is not None:
             results.append((sc[rank], "(current)"))
         for style in styles:
             shutil.copy(vdir / (style + ".cpp"), target)
             common.format_file(target)
-            sc, stream = measure(target, keep_slots)
+            sc, stream = measure(target, keep_slots, structural)
             results.append((None if sc is None else sc[rank], style))
             report(style, sc, stream)
     except KeyboardInterrupt:
@@ -140,8 +157,13 @@ def main():
         sys.exit("every variant failed to compile; the source is unchanged")
 
     best = ranked[0][0]
-    tied = [s for r, s in ranked if abs(r - best) < 1e-9]
-    print("\nbest %s %.4f%% achieved by: %s" % (RANKS[rank], best, ", ".join(tied)))
+    if structural:
+        tied = [s for r, s in ranked if r == best]
+        print("\nbest delta %d, kind %.4f, exact %.4f%% achieved by: %s"
+              % (-best[0], best[1], best[2], ", ".join(tied)))
+    else:
+        tied = [s for r, s in ranked if abs(r - best) < 1e-9]
+        print("\nbest %s %.4f%% achieved by: %s" % (RANKS[rank], best, ", ".join(tied)))
     keep = "(current)" if "(current)" in tied else tied[0]
     if len(tied) > 1:
         print("(tied -- keeping %s; pick whichever reads best)" % keep)
