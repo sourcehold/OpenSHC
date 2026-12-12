@@ -50,11 +50,9 @@ namespace AI {
         void operator=(AICState const&);
 
     public:
-        AICState() {};
-        ~AICState() {};
+        ~AICState();
 
-        // Constructor
-        AICState* Constructor_AICState();
+        AICState();
 
         void wipeAICMemory();
 
@@ -392,7 +390,7 @@ namespace AI {
 
         BOOLEnum sendUnitsToAttackBreachedCastle(int attackingPlayerIndex);
 
-        void updateAIStrengthState(int playerID, int aiRecruitUnitChoicePreference);
+        void updateAIStrengthState(int playerID, BOOLEnum isMonthlyUpdate);
 
         void computeNervousness(int playerID);
 

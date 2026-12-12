@@ -48,13 +48,9 @@ namespace Audio {
             void operator=(SFXState const&);
 
         public:
-            SFXState() {};
-            ~SFXState() {};
+            SFXState();
 
-            // Constructor
-            SFXState* Constructor_SFXState();
-
-            void freeMemoryAt();
+            ~SFXState();
 
             void loadWavSounds(char* param_1);
 

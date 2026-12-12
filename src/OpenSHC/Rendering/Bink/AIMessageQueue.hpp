@@ -26,7 +26,7 @@ namespace Rendering {
             char* currentMessageText_0x8; // 0x00000008 length: 4
             char currentMessageVfxFile_0xc[100]; // 0x0000000C length: 100
             char currentMessageSfxFile_0x70[100]; // 0x00000070 length: 100
-            dword currentMessageUnknownValue2_0xd4; // 0x000000D4 length: 4
+            int currentMessageUnknownValue2_0xd4; // 0x000000D4 length: 4
             dword videoStartTimeUnk_0xd8; // 0x000000D8 length: 4
             char* savedMessageTextPtr_0xdc[10]; // 0x000000DC length: 40
             int savedMessageUnknownValue_0x104[10]; // 0x00000104 length: 40

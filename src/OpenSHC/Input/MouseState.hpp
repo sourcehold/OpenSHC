@@ -134,11 +134,9 @@ namespace Input {
         void operator=(MouseState const&);
 
     public:
-        MouseState() {};
-        ~MouseState() {};
+        ~MouseState();
 
-        // Constructor
-        MouseState* Constructor_MouseState();
+        MouseState();
 
         void makeSelectedCursorTypeCurrent();
 

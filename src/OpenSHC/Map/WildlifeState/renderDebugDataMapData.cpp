@@ -1,11 +1,10 @@
+#include "../../Map.func.hpp"
 #include "../WildlifeState.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/Map/Enums/DebugDataMapDataDisplayType.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
-#include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
 #include "OpenSHC/Globals/COL_BLUE.hpp"
@@ -24,56 +23,59 @@
 namespace OpenSHC {
 namespace Map {
 
+    using Text::TextAlignment;
+    using WindowsHelper::Enums::BOOLEnum;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x0052BF40
     void WildlifeState::renderDebugDataMapData(int x, int y, int width, int height)
     {
         int const x1 = x + 2;
-        if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_CONNECT) {
+        if (this->DAT_DebugDataMapDataDisplayType == 0) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Connect_005abbcc, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
-        } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_CHIMPS) {
+                "Connect ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+        } else if (this->DAT_DebugDataMapDataDisplayType == 1) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Chimps_005abbc0, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
-        } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_FARMLAND) {
+                "Chimps  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+        } else if (this->DAT_DebugDataMapDataDisplayType == 2) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Farmland_005abbb4, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
-        } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_HUMANS) {
+                "Farmland   ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+        } else if (this->DAT_DebugDataMapDataDisplayType == 3) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Humans_005abba8, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
-        } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_MANKIND) {
+                "Humans  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+        } else if (this->DAT_DebugDataMapDataDisplayType == 4) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Mankind_005abb9c, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
-        } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_DEER) {
+                "Mankind  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+        } else if (this->DAT_DebugDataMapDataDisplayType == 5) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Deer_005abb94, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
-        } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_ROUTE) {
+                "Deer  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+        } else if (this->DAT_DebugDataMapDataDisplayType == 6) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Route_005abb8c, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
-        } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_PANIC) {
+                "Route  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+        } else if (this->DAT_DebugDataMapDataDisplayType == 7) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Panic_005abb84, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
-        } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_SIEGE) {
+                "Panic  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+        } else if (this->DAT_DebugDataMapDataDisplayType == 8) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Siege_005abb7c, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
-        } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_SLINK) {
+                "Siege  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+        } else if (this->DAT_DebugDataMapDataDisplayType == 9) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Slink_005abb74, x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Slink  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
         }
         // render the squares
-        for (int line = 0; line < countof(this->grid) + 1; line++) {
+        for (int line = 0; line < 41; line++) {
             MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                 x1, y + line * 10, x1 + 400, y + line * 10, COL_WHITE::instance.shortValue);
         }
-        for (int line = 0; line < countof(this->grid) + 1; line++) {
+        for (int line = 0; line < 41; line++) {
             MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                 x1 + line * 10, y, x1 + line * 10, y + 400, COL_WHITE::instance.shortValue);
         }
-        for (int row = 0; row < countof(this->grid[0]); row++) {
-            for (int column = 0; column < countof(this->grid); column++) {
+        for (int row = 0; row < 40; row++) {
+            for (int column = 0; column < 40; column++) {
                 if (this->grid[column][row].firstMember <= 0) {
                     continue;
                 }
-                if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_CONNECT) {
+                if (this->DAT_DebugDataMapDataDisplayType == 0) {
                     int const areaColour = this->grid[column][row].separateAreaID & 7;
                     if (!this->grid[column][row].separateAreaID) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
@@ -112,7 +114,7 @@ namespace Map {
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
                             COL_VERY_DARK_GREY::instance.shortValue);
                     }
-                } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_CHIMPS) {
+                } else if (this->DAT_DebugDataMapDataDisplayType == 1) {
                     if (!this->grid[column][row].separateAreaID) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
@@ -126,7 +128,7 @@ namespace Map {
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
                             COL_LIME::instance.shortValue);
                     }
-                } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_FARMLAND) {
+                } else if (this->DAT_DebugDataMapDataDisplayType == 2) {
                     if (!this->grid[column][row].separateAreaID) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
@@ -152,7 +154,7 @@ namespace Map {
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
                             COL_LIME::instance.shortValue);
                     }
-                } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_HUMANS) {
+                } else if (this->DAT_DebugDataMapDataDisplayType == 3) {
                     if (!this->grid[column][row].separateAreaID) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
@@ -166,7 +168,7 @@ namespace Map {
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
                             COL_LIME::instance.shortValue);
                     }
-                } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_MANKIND) {
+                } else if (this->DAT_DebugDataMapDataDisplayType == 4) {
                     if (!this->grid[column][row].separateAreaID) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
@@ -188,7 +190,7 @@ namespace Map {
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
                             COL_LIME::instance.shortValue);
                     }
-                } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_DEER) {
+                } else if (this->DAT_DebugDataMapDataDisplayType == 5) {
                     if (!this->grid[column][row].separateAreaID) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
@@ -222,7 +224,7 @@ namespace Map {
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
                             COL_LIME::instance.shortValue);
                     }
-                } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_ROUTE) {
+                } else if (this->DAT_DebugDataMapDataDisplayType == 6) {
                     if (!this->grid[column][row].separateAreaID) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
@@ -252,7 +254,7 @@ namespace Map {
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
                             COL_LIME::instance.shortValue);
                     }
-                } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_PANIC) {
+                } else if (this->DAT_DebugDataMapDataDisplayType == 7) {
                     if (!this->grid[column][row].separateAreaID) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
@@ -274,7 +276,7 @@ namespace Map {
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
                             COL_LIME::instance.shortValue);
                     }
-                } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_SIEGE) {
+                } else if (this->DAT_DebugDataMapDataDisplayType == 8) {
                     if (this->grid[column][row].field_0x60) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
@@ -304,7 +306,7 @@ namespace Map {
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
                             COL_LIME::instance.shortValue);
                     }
-                } else if (this->DAT_DebugDataMapDataDisplayType == Enums::DDMDDT_SLINK) {
+                } else if (this->DAT_DebugDataMapDataDisplayType == 9) {
                     if (this->grid[column][row].field_0x74) {
                         MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                             x1 + column * 10 + 1, y + row * 10 + 1, x1 + column * 10 + 9, y + row * 10 + 9,
@@ -327,5 +329,5 @@ namespace Map {
         }
     }
 
-} // namespace Map
-} // namespace OpenSHC
+}
+}

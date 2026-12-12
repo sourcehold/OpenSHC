@@ -89,11 +89,7 @@ namespace UI {
             void operator=(WindowAndDirectDraw const&);
 
         public:
-            WindowAndDirectDraw() {};
-            ~WindowAndDirectDraw() {};
-
-            // Constructor
-            WindowAndDirectDraw* Constructor_WindowAndDirectDraw();
+            WindowAndDirectDraw();
 
             BOOLEnum createWindow(LPCSTR windowName, uint cursorResource);
 
@@ -107,7 +103,7 @@ namespace UI {
 
             BOOLEnum restoreDXSurfaces();
 
-            void cleanDirectDraw();
+            ~WindowAndDirectDraw();
 
             void setWindowStyleRectAndPosition();
 
@@ -119,7 +115,7 @@ namespace UI {
 
             void prepareWindowAndDDrawUnk();
 
-            void renderBltAndFlip(int param_1);
+            void renderBltAndFlip(int request);
 
             void bltMapGameSurfaceToScreenMenuSurfaceComplete();
 
@@ -133,7 +129,7 @@ namespace UI {
 
             void prepareWindowAndDDraw_2Unk(BOOLEnum runAsExclusiveFullscreen, ScreenResolutionEnum resEnum);
 
-            void takeScreenshot(int param_1);
+            void takeScreenshot(int screenshotNumber);
         };
 
         static_assert_cpp98_obj(sizeof(WindowAndDirectDraw) == 484, WindowAndDirectDraw);

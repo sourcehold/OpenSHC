@@ -29,11 +29,7 @@ namespace UI {
         void operator=(HoveredState const&);
 
     public:
-        HoveredState() {};
-        ~HoveredState() {};
-
-        // Constructor
-        HoveredState* Constructor_HoveredState();
+        HoveredState();
 
         void clearHoveredState();
 
