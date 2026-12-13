@@ -5485,7 +5485,7 @@ SHC_3BB0A8C1_0x00412356 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00412360 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00412730 | 54.9% | Register allocation differs
+SHC_3BB0A8C1_0x00412730 | 69.4% | Register allocation differs
 
 SHC_3BB0A8C1_0x00412D50 | 100.0% | Reimplemented
 
@@ -5499,7 +5499,7 @@ SHC_3BB0A8C1_0x004140B0 | 81.2% | Register allocation differs
 
 SHC_3BB0A8C1_0x00414720 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00414B60 | 78.1% | Register allocation differs
+SHC_3BB0A8C1_0x00414B60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00415110 | 60.9% | Register allocation differs
 
@@ -5519,7 +5519,7 @@ SHC_3BB0A8C1_0x00416630 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00416720 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004167E0 | 97.9% | Register allocation differs
+SHC_3BB0A8C1_0x004167E0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00416F80 | 100.0% | Reimplemented
 
@@ -50801,7 +50801,7 @@ SHC_3BB0A8C1_0x005340F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00534130 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00534240 | 50.0% | Asm differs
+SHC_3BB0A8C1_0x00534240 | 63.32% | Asm differs
 
 SHC_3BB0A8C1_0x00534380 | 100.0% | Reimplemented
 
@@ -51233,7 +51233,7 @@ SHC_3BB0A8C1_0x005371A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005371E0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x005371F0 | 57.6% | Style pass, asm differs
+SHC_3BB0A8C1_0x005371F0 | 93.6% | Asm differs
 
 SHC_3BB0A8C1_0x00537700 | 100.0% | Reimplemented
 

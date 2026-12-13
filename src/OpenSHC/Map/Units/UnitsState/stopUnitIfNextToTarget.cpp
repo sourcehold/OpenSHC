@@ -13,6 +13,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00534240
         int UnitsState::stopUnitIfNextToTarget(int unitID)
         {
+            int _unitTile = this->units[unitID].tile;
             uint _targetTile = this->units[unitID].targetedBuildingTile;
             if (_targetTile == 0) {
                 return 0;
@@ -20,7 +21,6 @@ namespace Map {
             if (this->units[unitID].field_0x90 == 0) {
                 return 0;
             }
-            int _unitTile = this->units[unitID].tile;
             uint _tile;
             bool _isAdjacent = false;
             for (int direction = 0; direction < 8; ++direction) {

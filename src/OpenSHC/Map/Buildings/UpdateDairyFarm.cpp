@@ -138,15 +138,11 @@ namespace Map {
                     } else {
                         slot = 0;
                         for (int i = 1; i < 4; ++i) {
+                            int const workerID
+                                = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[i];
                             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerUID[i]
-                                    != DAT_UnitsState::instance
-                                        .units[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                                                .workerID[i]]
-                                        .uid
-                                || DAT_UnitsState::instance
-                                        .units[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                                                .workerID[i]]
-                                        .logicalState
+                                    != DAT_UnitsState::instance.units[workerID].uid
+                                || DAT_UnitsState::instance.units[workerID].logicalState
                                     == OpenSHC::Map::Units::ULS_REMOVE) {
                                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[i] = 0;
                                 slot = i - 1;
@@ -166,7 +162,9 @@ namespace Map {
                         DAT_GameState::instance.playerDataArray[owner].availableCows += 1;
                         DAT_UnitsState::instance.units[cowID].workplaceBuildingUID
                             = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].uid;
-                        DAT_UnitsState::instance.units[cowID].engineerManningSiegeStateRef_checkType = 255;
+                        // The field is declared byte, but the original stores -1 as a signed char: it shares one
+                        // register holding -1 with the substate store
+                        *(char*)&DAT_UnitsState::instance.units[cowID].engineerManningSiegeStateRef_checkType = -1;
                         DAT_UnitsState::instance.units[cowID].substate = -1;
                         DAT_UnitsState::instance.units[cowID].workplaceBuildingID_1 = DAT_CurrentBuildingID::instance;
                         DAT_UnitsState::instance.units[cowID].idInTribe = slot;

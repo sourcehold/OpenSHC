@@ -60,6 +60,7 @@ namespace Map {
                 = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingIsVisuallyActive;
         }
 
+        int animationDone = 0;
         if (visuallyActive == 0) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
         } else {
@@ -79,10 +80,9 @@ namespace Map {
         }
 
         // BreweryAnimationFrames1..3 are declared byte, but the original reads them signed
-        int animationDone = 0;
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0
-                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 0
+                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 5
                     || DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 52
                     || DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 100
                     || DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 150
@@ -115,7 +115,7 @@ namespace Map {
             }
         } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 2) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0
-                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 0)) {
+                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 5)) {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x,
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y,
@@ -140,7 +140,7 @@ namespace Map {
             }
         } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 4) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0
-                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 0)) {
+                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 5)) {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x,
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y,
@@ -174,7 +174,7 @@ namespace Map {
             }
         } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 7) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0
-                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 0)) {
+                && (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex == 5)) {
                 MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x,
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y,
@@ -233,7 +233,7 @@ namespace Map {
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationTickCounter > 3) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationTickCounter = 0;
         }
-        if (workerID == 0) {
+        if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[0] == 0) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 0;
         } else {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationTickCounter == 0) {
