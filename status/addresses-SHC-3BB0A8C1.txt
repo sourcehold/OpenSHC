@@ -42069,7 +42069,7 @@ SHC_3BB0A8C1_0x00504ED1 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00504EE0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00504F10 | 78.0% | Asm differs: 0x14-byte stack frame instead of 0x18, stack slots assigned differently
+SHC_3BB0A8C1_0x00504F10 | 87.0% | 87.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs (65.7% without in a narrow build, where main reads 52.7 because that build's LTCG merges the repeated convertCommandBuildingTypeToBuildingType calls): the common loop keeps tile in ebx and spills rotation where the original does the reverse, and the keep sections' second outbuilding adds x where the original reloads originX, so the locals sit as i, originY, originX instead of originX, i, originY
 
 SHC_3BB0A8C1_0x005050F0 | 0.0% | Pending
 
