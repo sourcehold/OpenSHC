@@ -23935,7 +23935,7 @@ SHC_3BB0A8C1_0x004940A9 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004940AA | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004940B0 | 92.4% | the sound toggle's zero is kept in eax like the original by holding it in a function-scope local that the reset arms also use (a memory variable, its address is taken there), at the price of one store the original does not have; the slider's min and max are one 8-byte local, which gives all three reset arms the original's slots
+SHC_3BB0A8C1_0x004940B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004941A0 | 0.0% | Pending
 
