@@ -18759,7 +18759,7 @@ SHC_3BB0A8C1_0x0045F580 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F5B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045FDC0 | 70.1% | Reimplemented, but heavy structural mismatch, seems functional
+SHC_3BB0A8C1_0x0045FDC0 | 70.4% | Reimplemented, but heavy structural mismatch, seems functional
 
 SHC_3BB0A8C1_0x0045FEC0 | 0.0% | Pending
 
@@ -22033,7 +22033,7 @@ SHC_3BB0A8C1_0x00477EA0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00477EC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00477EE0 | 87.5% | Reimplemented, heavy stack reorder mismatch, logic should be sound; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
+SHC_3BB0A8C1_0x00477EE0 | 90.6% | Reimplemented, heavy stack reorder mismatch, logic should be sound; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
 
 SHC_3BB0A8C1_0x00478010 | 0.0% | Pending
 
@@ -36987,7 +36987,7 @@ SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E7800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E7810 | 89.9% | the health-bar arms share one more push before the call than the original (it pushes barX in each arm); unit owner is loaded above the lord test in the original; rest is register naming
+SHC_3BB0A8C1_0x004E7810 | 91.1% | the health-bar arms share one more push before the call than the original (it pushes barX in each arm); unit owner is loaded above the lord test in the original; rest is register naming
 
 SHC_3BB0A8C1_0x004E78D0 | 0.0% | Pending
 
@@ -50459,7 +50459,7 @@ SHC_3BB0A8C1_0x005326F1 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x005326F2 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00532700 | 78.9% | Asm differs
+SHC_3BB0A8C1_0x00532700 | 93.2% | Asm differs
 
 SHC_3BB0A8C1_0x00532B40 | 0.0% | Pending
 
@@ -61413,7 +61413,7 @@ SHC_3BB0A8C1_0x00549C70 | 100.0% | Reimplemented (counted: only the address labe
 
 SHC_3BB0A8C1_0x0054A770 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0054A7B0 | 67.2% | Style pass, asm differs
+SHC_3BB0A8C1_0x0054A7B0 | 77.1% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x0054AA40 | 0.0% | Pending
 
