@@ -1,5 +1,6 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 
@@ -19,11 +20,13 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
             DAT_CurrentBuildingID::instance);
         int const buildingID = DAT_CurrentBuildingID::instance;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 1;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 0;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].someX
-            = DAT_BuildingsState::instance.buildings[buildingID].x + 1;
+        DAT_BuildingsState::instance.buildings[buildingID].renderAnimation = 1;
+        // assignment via a local stack pointer is required for a closer match
+        int* displayOwnerFlagPtr = &DAT_BuildingsState::instance.buildings[buildingID].displayOwnerFlag;
+        *displayOwnerFlagPtr = 1;
+        DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 0;
+        short* someXPtr = &DAT_BuildingsState::instance.buildings[buildingID].someX;
+        *someXPtr = DAT_BuildingsState::instance.buildings[buildingID].x + 1;
         DAT_BuildingsState::instance.buildings[buildingID].someY
             = DAT_BuildingsState::instance.buildings[buildingID].y + 1;
         DAT_BuildingsState::instance.buildings[buildingID].extraAnimationSprite1 = 1;
@@ -41,8 +44,10 @@ namespace Map {
         // assignment via a local stack pointer is required for a closer match
         int* extraOverlayImage10Ptr = &DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage10;
         *extraOverlayImage10Ptr = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].buildingProgress += 1;
-        if (DAT_BuildingsState::instance.buildings[buildingID].buildingProgress >= 40) {
+        // assignment via a local stack pointer is required for a closer match
+        int* buildingProgressPtr = &DAT_BuildingsState::instance.buildings[buildingID].buildingProgress;
+        *buildingProgressPtr += 1;
+        if (*buildingProgressPtr >= 40) {
             DAT_BuildingsState::instance.buildings[buildingID].buildingProgress = 0;
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeBuildingEntranceFlagsForOrientations,
                 DAT_BuildingsState::ptr)(buildingID);
@@ -67,14 +72,9 @@ namespace Map {
             cracks = 8;
         }
         if (cracks != 0) {
-            int seed = DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1;
-            if (cracks > 0) {
-                int slot = seed >> 8;
-                for (int i = cracks; i != 0; --i) {
-                    damage[slot & 7] = (seed & 0xf) + 1;
-                    ++seed;
-                    ++slot;
-                }
+            for (int i = 0; i < cracks; ++i) {
+                damage[((DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1 >> 8) + i) & 7]
+                    = ((DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1 + i) & 0xf) + 1;
             }
             DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage5 = damage[0];
             DAT_BuildingsState::instance.buildings[buildingID].extraOverlayImage6 = damage[1];

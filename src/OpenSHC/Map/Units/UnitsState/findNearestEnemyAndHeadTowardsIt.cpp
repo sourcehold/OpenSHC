@@ -31,8 +31,8 @@ namespace Map {
             dword _area = DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile];
             this->unitDistanceComputationResultUnk = 100000;
             int _minDistance = 100000;
-            int _bestScore = 100000;
             int _chosenRawDistance = 0;
+            int _bestScore = 100000;
             int _foundEnemyID = 0;
             int _visionDivisor = 1;
             BOOLEnum _skipStanceSearch = FALSE;
@@ -166,13 +166,16 @@ namespace Map {
                     } else {
                         _savedDistanceX = _savedX - this->units[_enemyUnitID].microXPosition;
                     }
+                    int _savedDistanceY;
                     if (this->units[_enemyUnitID].microYPosition > _savedY) {
-                        _score = this->units[_enemyUnitID].microYPosition - _savedY;
+                        _savedDistanceY = this->units[_enemyUnitID].microYPosition - _savedY;
                     } else {
-                        _score = _savedY - this->units[_enemyUnitID].microYPosition;
+                        _savedDistanceY = _savedY - this->units[_enemyUnitID].microYPosition;
                     }
-                    if (_savedDistanceX >= _score) {
+                    if (_savedDistanceX >= _savedDistanceY) {
                         _score = _savedDistanceX;
+                    } else {
+                        _score = _savedDistanceY;
                     }
                 }
                 int _rawDistance = _score;

@@ -1,12 +1,14 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/Behavior/UnitStanceEnum.hpp"
 #include "OpenSHC/Map/Units/Instructions/UnitMatchSpeedEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
@@ -186,7 +188,8 @@ namespace Map {
                                 destinationX = x;
                                 destinationY = y;
                             }
-                            if ((DAT_TileMapState::instance.LogicLayer[tile] & 0x10000000) != 0) {
+                            if ((DAT_TileMapState::instance.LogicLayer[tile] & LogicHelpers::L_KEEP_NON_MANOR_HOUSE)
+                                != 0) {
                                 destinationX = x;
                                 destinationY = y;
                                 break;
