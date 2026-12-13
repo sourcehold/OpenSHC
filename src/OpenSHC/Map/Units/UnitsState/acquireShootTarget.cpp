@@ -41,8 +41,8 @@ namespace Map {
             int _untargetedTargetID = 0;
             int _untargetedShotDistance = 0;
             int _microXUnit = this->units[unitID].microXPosition;
-            int _unitTotalHeight = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
             int _microYUnit = this->units[unitID].microYPosition;
+            int _unitTotalHeight = this->units[unitID].buildingHeight + this->units[unitID].terrainOrClimbHeight;
             switch (this->units[unitID].unitType) {
             case OpenSHC::Map::Units::UT_E_XBOW:
                 _entityType = OpenSHC::Map::Entities::ET_CROSSBOWARROW;
@@ -158,7 +158,7 @@ namespace Map {
                         return TRUE;
                     }
                 }
-                int const _savedDestinationX = this->units[unitID]._someX_2;
+                short const _savedDestinationX = this->units[unitID]._someX_2;
                 this->units[unitID].targetedUnitID__OR__engineerMannedSiegeEngineRef = 0;
                 this->units[unitID].shootTargetedUnit = 0;
                 this->units[unitID].targetingType = OpenSHC::Map::Units::UIT_NO_INSTRUCTION_OR_MOVEUnk;
@@ -212,8 +212,8 @@ namespace Map {
                     return TRUE;
                 }
             } else if (this->units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_WALL) {
-                int _wallY = this->units[unitID].attackAtTileY;
-                int _wallX = this->units[unitID].attackAtTileX;
+                short _wallY = this->units[unitID].attackAtTileY;
+                short _wallX = this->units[unitID].attackAtTileX;
                 int _wallTile = DAT_ViewportRenderState::instance.translationMatrix[_wallY].addXgetTile + _wallX;
                 BOOLEnum _tileIsValid = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
                     DAT_ViewportRenderState::ptr)(_wallX, (_wallY));
@@ -538,8 +538,12 @@ namespace Map {
                         this->units[_validTargetID].field_0x39a = 1;
                         return TRUE;
                     }
-                    /* -1 when shooting up at the target, 0 when level with it */
-                    this->units[unitID].jugglerCount = (_shooterTotalHeight >= _targetTotalHeight - 70) - 1;
+                    // 0 when level with the target, -1 when shooting up at it
+                    if (_shooterTotalHeight >= _targetTotalHeight - 70) {
+                        this->units[unitID].jugglerCount = 0;
+                    } else {
+                        this->units[unitID].jugglerCount = -1;
+                    }
                     this->units[_validTargetID].field_0x39a = 1;
                     return TRUE;
                 }
