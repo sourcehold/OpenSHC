@@ -61,8 +61,8 @@ namespace Map {
             this->searchQueue.yQueue[0] = (short)y;
             this->searchQueue.xQueue[0] = (short)x;
             int const _startTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
             this->searchQueue.tilesQueue[0] = _startTile;
+            DAT_TileMapState::instance.CertainPathLayer[_startTile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             // collect the tiles within 10 steps that the tribe can reach
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
@@ -125,15 +125,12 @@ namespace Map {
                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                         DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_startTile]);
                 }
-                int _height
-                    = DAT_TileMapState::instance.HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];
-                if ((DAT_TileMapState::instance.LogicLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]
-                        & L_KEEP_NON_MANOR_HOUSE)
-                    != 0) {
+                int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                int _height = DAT_TileMapState::instance.HeightLayer[_tile];
+                if ((DAT_TileMapState::instance.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
                     _height += MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance
-                            .BuildingLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]);
+                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_tile]);
                 }
                 int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
                 int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);
@@ -160,16 +157,12 @@ namespace Map {
                             OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                             DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_startTile]);
                     }
-                    int _height = DAT_TileMapState::instance
-                                      .HeightLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]];
-                    if ((DAT_TileMapState::instance
-                                .LogicLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]
-                            & L_KEEP_NON_MANOR_HOUSE)
-                        != 0) {
+                    int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
+                    int _height = DAT_TileMapState::instance.HeightLayer[_tile];
+                    if ((DAT_TileMapState::instance.LogicLayer[_tile] & L_KEEP_NON_MANOR_HOUSE) != 0) {
                         _height += MACRO_CALL_MEMBER(
                             OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance
-                                .BuildingLayer[this->searchQueue.tilesQueue[this->searchQueue.readIndex]]);
+                            DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_tile]);
                     }
                     int const _yDistance = abs(y - this->searchQueue.yQueue[this->searchQueue.readIndex]);
                     int _distance = abs(x - this->searchQueue.xQueue[this->searchQueue.readIndex]);

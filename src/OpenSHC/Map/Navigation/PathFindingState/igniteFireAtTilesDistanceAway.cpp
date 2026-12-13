@@ -40,7 +40,7 @@ namespace Map {
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 tileUnk = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 // one unsigned compare rejects a negative tile and one past the last tile at once
-                if (tileUnk < 1 || tileUnk > MC_MAP_TILES_COUNT)
+                if (tileUnk < 0 || tileUnk >= MC_MAP_TILES_COUNT)
                     break;
                 int _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];

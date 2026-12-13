@@ -30,16 +30,16 @@ namespace Map {
                 int curY = y2;
                 int next = 0;
                 int tileUnk = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
-                int distance = DAT_TileMapState::instance.CertainPathLayer[tileUnk];
-                int start = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
                 int generation = DAT_TileMapState::instance.WalkLayer[tileUnk];
+                int start = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
+                int distance = DAT_TileMapState::instance.CertainPathLayer[tileUnk];
                 DAT_PathFindingState::instance.field_0x94 = 0;
                 if (tileUnk != start) {
                     do {
                         uint logic = DAT_TileMapState::instance.LogicLayer[tileUnk];
-                        uint isClimbable = logic & 0x40000000;
                         uint isWalkableArea = logic & 0x100;
                         int best = 8;
+                        uint isClimbable = logic & 0x40000000;
                         for (int dir = 0; dir < 8; dir++) {
                             if (param_5 == 1) {
                                 if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir]
@@ -116,16 +116,14 @@ namespace Map {
                         tileUnk = next;
                         curY = curY
                             + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
-                        if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & 0x10000100) != 0) {
-                            int building = DAT_TileMapState::instance.BuildingLayer[tileUnk];
-                            if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & 2) == 0
-                                && (building == 0
-                                    || DAT_BuildingDefinedData::instance.BuildingIsGateHouseArray
-                                            [(short)DAT_BuildingsState::instance.buildings[building].buildingType]
-                                        == 0)) {
-                                DAT_PathFindingState::instance.field_0x94
-                                    = DAT_PathFindingState::instance.field_0x94 + 1;
-                            }
+                        int const building = DAT_TileMapState::instance.BuildingLayer[tileUnk];
+                        if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & 0x10000100) != 0
+                            && (DAT_TileMapState::instance.LogicLayer[tileUnk] & 2) == 0
+                            && (building == 0
+                                || DAT_BuildingDefinedData::instance.BuildingIsGateHouseArray
+                                        [(short)DAT_BuildingsState::instance.buildings[building].buildingType]
+                                    == 0)) {
+                            DAT_PathFindingState::instance.field_0x94 = DAT_PathFindingState::instance.field_0x94 + 1;
                         }
                         best = best + 4;
                         if (best > 7) {

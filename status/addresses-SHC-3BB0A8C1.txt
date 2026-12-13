@@ -2449,7 +2449,7 @@ SHC_3BB0A8C1_0x004082A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004083A0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004084A0 | 99.1% | only the x87 pops in the speed == 0 branch differ (fstp st(1)/st(3) against our st(4)/st(0))
+SHC_3BB0A8C1_0x004084A0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00408770 | 100.0% | Reimplemented
 
@@ -25301,7 +25301,7 @@ SHC_3BB0A8C1_0x004A7090 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004A75B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A79A0 | 66.1% | kind 0.980/5: the original keeps _startTile * 2 in its own stack slot and reloads _startTile at the top of each height pass; ours enters each pass with it in ecx (2 extra jmp, 2 mov and 1 add short)
+SHC_3BB0A8C1_0x004A79A0 | 71.7% | The original keeps the doubled start tile (tile*2, the index into the 16-bit layers) in a stack slot of its own for the first CertainPathLayer store and both BuildingLayer reads (frame 0x18, ours 0x14); in ours it exists up to the regalloc IL and is folded back into [reg*2] inside GlobalRegAlloc (FoldTooCheapDefs); an explicit doubled local, re-reads through the queue, no local at all, volatile and an inline height helper measured, shift_sweep flat over 0-63
 
 SHC_3BB0A8C1_0x004A7F50 | 100.0% | Reimplemented
 
@@ -25465,7 +25465,7 @@ SHC_3BB0A8C1_0x004A96B0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A9760 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004A97D0 | 37.9% | kind 0.961/4: this takes ebp from the prologue on (orig spilled), isClimbable takes edi, and the original's constant registers (0x100 in edi through the dir loop, reloaded at its back edge, 1 in edi at the latch) are immediates: three mov edi, imm and the entry jmp over the back-edge reload missing
+SHC_3BB0A8C1_0x004A97D0 | 47.9% | Not register-allocation-only (7 instructions of different kind): the original keeps curY and isWalkableArea in parameter stack slots, isClimbable in ebp and the constants 0x100 and 1 in edi; ours enregisters curY (ebp) and isWalkableArea (edi), spills isClimbable and uses immediates (GlobalRegAlloc candidate order); reusing the parameters explicitly for curY, next, distance and isWalkableArea measured equal or worse
 
 SHC_3BB0A8C1_0x004A98C0 | 0.0% | Pending
 
@@ -34147,7 +34147,7 @@ SHC_3BB0A8C1_0x004C6820 | 100.0% | 87.0 raw, 100 normalized: only the tail-jump 
 
 SHC_3BB0A8C1_0x004C6880 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004C68D0 | 73.1% | structure matches except the tail: the original loads startDate into ecx per arm and copies it to eax at the join (mov eax,ecx), ours loads it into eax; mission gets edi instead of esi (i + 1 takes esi), idiv divisor in ecx instead of esi
+SHC_3BB0A8C1_0x004C68D0 | 82.6% | mission defs in head; idiv reg
 
 SHC_3BB0A8C1_0x004C6B20 | 100.0% | Reimplemented
 

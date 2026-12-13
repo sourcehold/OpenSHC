@@ -1,5 +1,3 @@
-#include "../../../Map.func.hpp"
-
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
@@ -42,7 +40,7 @@ namespace Map {
             double const distance = vCos * speed;
             double const rise = vSin * speed - speed * speed * 4.906;
             int const dx = (long)(distance * 0.25);
-            int const targetHeight = (long)(rise + rise);
+            int const targetHeight = (long)(rise * 2.0);
             double angle;
             if (speed != 0) {
                 speed -= this->entityArray[entityID]._elapsedTimeOrGravityAccumulator;
