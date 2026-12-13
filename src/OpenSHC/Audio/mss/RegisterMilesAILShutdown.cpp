@@ -8,6 +8,7 @@ namespace OpenSHC {
 namespace Audio {
     namespace MSS {
 
+        // FUNCTION: STRONGHOLDCRUSADER 0x0057E170
         void AIL_shutdown_proxy() { AIL_shutdown(); }
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0057E160
