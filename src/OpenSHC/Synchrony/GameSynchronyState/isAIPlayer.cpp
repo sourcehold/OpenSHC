@@ -8,7 +8,7 @@ namespace Synchrony {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004010B0
-    BOOLEnum GameSynchronyState::isAIPlayer(int playerID)
+    inline BOOLEnum GameSynchronyState::isAIPlayer(int playerID)
     {
         if (this->currentPlayerFullIDArray[playerID] != -1) {
             return FALSE;

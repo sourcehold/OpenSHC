@@ -1,0 +1,20 @@
+span	first	last	functions	bytes	kept_sites	first_name	last_name	classes
+1	00402bd0	004081e0	32	22143	1	angleToRotationFrameIndex	updateProjectileHeightAndCollision	EntityState x20, Map::Entities x9, Map::Version x3
+2	00409370	00422c60	255	105122	29	convertCommandBuildingTypeToBuildingType	spreadFireRandomlyToBuildings	BuildingsState x160, Map::Buildings x75, Map::Version x19, IO x1
+3	00434340	00447dc0	151	80992	3	SetTribesPatrolButtonPressed	RenderStatusMenu_Overview	UI::BuildingMenus x79, UI::MenuItems::BuildingAndStatusMenu x18, UI::Helpers x10, UI::StatusMenus x9, UI::MenuItems::InGameMenu x6
+4	0044a050	0044ab70	19	2909	1	Constructor_SFXState_resetAmbientEventCounters	Constructor_SFXState	SFXState x13, Audio::SFX x2, Map::Version x2, Audio x1, Game x1
+5	0044cae0	00455290	44	34812	1	transformTileObjectToRGB565	transformTilesetToRGB565	TextureRenderCore x39, Rendering x3, UI::Rendering x2
+6	00458940	0045b7f0	46	12002	3	getSellResourceAmount	getSalesPrice	GameStateStructures x43, Map::Version x3
+7	0045da20	00462340	31	21940	8	getNextHelpColorEntryIndex	MenuItemActionHandler_TextEditor_Buttons	TextEditorState x25, UI::MenuItems::TextEditor x5, UI::MenuItems::DisplayScenarioHelpText x1
+8	004630b0	00466d10	67	15686	31	getPictureNumberInGm		UI::MenuItems::BuildingAndStatusMenu x30, Synchrony::Actions x12, UI::Helpers x7, AlphaAndButtonSurface x5, UI::Rendering x4
+9	0046a850	00479540	268	61762	17	fillMemory_setMemoryToValue_0x001	takeScreenshot	? x90, ResourceManager x33, GameCore x18, LowLevelMemory x15, WindowAndDirectDraw x14
+10	0047e5b0	00490690	186	74598	8	computeLatencyAdjustmentFromMatchTimes	receiveAllTransmittedCommands	Synchrony::Commands x113, GameSynchronyState x59, UI::MenuItems::Chat x5, IO x3, SkirmishLobbySetupStructure x2
+11	004af630	004b2280	38	12028	2	FindDisplayElementWithID	RenderTimeUntilDefeatDisplayElement	UI::DisplayElements x26, UI::MenuItems::Unused x2, MenuModalComposition x1, UI::MenuItems::OverlaySlider x1, UI::MenuItems::SendReceiveMap x1
+12	004d12a0	004d3ae0	30	11392	1	getCurrentDesiredAttackRaidUnitCount	aiRecruitUnits	AICState x29, Game::Skirmish x1
+13	004e2600	004e8cf0	26	42032	2	resetBatchedRender	renderMap	ViewportRenderState x26
+14	004eee10	004f0060	12	8303	1	findAppropriateGridLocationForBuilding	executeDefaultCastleAIV	AIVState x12
+15	004f1be0	004f3960	53	8097	1	getValueFrom0UpTo3ForTreeTypeAndTreeStage	updateTreeStage	LandscapeState x26, Map::Rocks x16, Map::Trees x7, Map::Version x4
+16	004f6c60	00515a20	200	126995	64	setupLogicalMapBorders	clearBuildingFromTerrain	TileMapState x175, WallAndPitchState x11, Map::Version x9, HoveredState x5
+17	0051bde0	0051f9c0	32	15497	6	getPlayerNot1AndHasKeep	recountTotalTroopValue	TroopValueState x31, Map::Units x1
+18	0052c570	0052e120	13	8761	6	floodFillField13FromCell	updateNofFpoints	WildlifeState x13
+19	0052f070	00577cc0	281	302023	76	makeUnitStopWalkingByClearingPathProgressState	UpdateFireBallista	UnitsState x181, Map::Units x86, Map::Version x13, Map::Navigation x1

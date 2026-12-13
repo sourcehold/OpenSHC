@@ -168,6 +168,11 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS)
         list(REMOVE_ITEM COMPILER_FLAG_GL_FILES ${OPENSHC_VISIBILITY_MEMBER_FILES})
     endif()
     list(APPEND OPENSHC_SOURCES ${OPENSHC_VISIBILITY_UNIT_FILES})
+    # A wrapper of a large unit can exceed the 65,279 sections of a COFF object (C1128); /bigobj only changes the
+    # object file format, not the code.
+    if(OPENSHC_VISIBILITY_UNIT_FILES)
+        set_source_files_properties(${OPENSHC_VISIBILITY_UNIT_FILES} PROPERTIES COMPILE_OPTIONS /bigobj)
+    endif()
 endif()
 
 set_source_files_properties(${COMPILER_FLAG_GL_FILES} PROPERTIES COMPILE_OPTIONS /GL)
