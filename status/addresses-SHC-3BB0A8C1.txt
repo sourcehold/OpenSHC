@@ -21433,7 +21433,7 @@ SHC_3BB0A8C1_0x00472D60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00472DD0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00472EF0 | 58.7% | Severe Register Issues, seem functional, but can not be considered done
+SHC_3BB0A8C1_0x00472EF0 | 70.3% | frame 0x84 and all slots match; the inner loop stores the remaining width to the word start slot like the original, which puts this in edi and _runXPos in ebx; remaining: 298 instructions against 301: after getWidthOfText the original holds maxWidth in edx and the y position in eax, takes ecx for a first zero (four stores), the white space width, the alternate line height (test ecx, ecx) and a second zero, and keeps the text width in ecx up to the mode 2 return (mov eax, ecx); ours keeps one zero in edx and reloads the width (840 orders of the seven init statements measured, none gives that allocation); in the inner loop the remaining width and the buffer length trade ebp/edi; seems functional, cannot be considered done
 
 SHC_3BB0A8C1_0x00473300 | 100.0% | Reimplemented
 
