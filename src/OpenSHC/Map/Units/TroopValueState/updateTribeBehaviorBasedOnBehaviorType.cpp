@@ -48,7 +48,9 @@ namespace Map {
             }
             int const behaviorType = DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType;
             DAT_TribesState::instance.tribes[tribeID].unknownAttackRelatedUpdateCounter++;
-            short const updateCounter = DAT_TribesState::instance.tribes[tribeID].unknownAttackRelatedUpdateCounter;
+            // through a reference: read directly, the counter is reused from the increment instead of read back
+            Tribe const& tribe = DAT_TribesState::instance.tribes[tribeID];
+            short const updateCounter = tribe.unknownAttackRelatedUpdateCounter;
             DAT_TribesState::instance.tribes[tribeID].field_0x2ae = 0;
             switch (behaviorType) {
             case Map::Units::STBT_3:
@@ -57,7 +59,8 @@ namespace Map {
                     int const signpost
                         = DAT_TroopValueState::instance.attackInfo
                               .unknownSignpostRelatedArray[DAT_TribesState::instance.tribes[tribeID].attackWave];
-                    int const destinationIndex = DAT_TribesState::instance.tribes[tribeID].someIndex;
+                    // a reference as well: as a copy, the index and the signpost trade registers
+                    short const& destinationIndex = tribe.someIndex;
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
                         tribeID,
                         DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[signpost][destinationIndex].x,
@@ -87,8 +90,8 @@ namespace Map {
             case Map::Units::STBT_7:
                 if (updateCounter >= DAT_TribesState::instance.tribes[tribeID].someUpdateUpperLimit) {
                     DAT_TribesState::instance.tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
-                    int vector;
-                    for (vector = 0; vector < 49; ++vector) {
+                    int vector = 0;
+                    for (; vector < 49; ++vector) {
                         if (DAT_GameState::instance.mapAndTime
                                 .attackVectors[DAT_GameSynchronyState::instance.currentPlayerSlotID][vector]
                                 .tribeID
