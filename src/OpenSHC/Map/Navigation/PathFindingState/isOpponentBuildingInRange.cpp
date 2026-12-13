@@ -53,13 +53,14 @@ namespace Map {
                 int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
-                if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT || this->searchQueue.currentDistance > range) {
+                if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT
+                    || this->searchQueue.currentDistance > range) {
                     break;
                 }
                 short const _buildingID = DAT_TileMapState::instance.BuildingLayer[_tile];
                 if (_buildingID != 0
                     && DAT_BuildingDefinedData::instance
-                           .BuildingTypeOwnable[DAT_BuildingsState::instance.buildings[_buildingID].buildingType]
+                            .BuildingTypeOwnable[DAT_BuildingsState::instance.buildings[_buildingID].buildingType]
                         != 0
                     && DAT_GameState::instance.mapAndTime
                             .playerTeams[DAT_BuildingsState::instance.buildings[_buildingID].owner]

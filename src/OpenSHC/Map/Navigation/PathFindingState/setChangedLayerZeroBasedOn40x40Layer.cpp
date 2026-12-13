@@ -24,9 +24,9 @@ namespace Map {
                 return;
             }
             for (int sectionY = DAT_TileMapState::instance.someIndex; sectionY <= DAT_TileMapState::instance.someLimit;
-                 ++sectionY) {
+                ++sectionY) {
                 for (int sectionX = DAT_TileMapState::instance.someYLike;
-                     sectionX <= DAT_TileMapState::instance.someYLikeLimit; ++sectionX) {
+                    sectionX <= DAT_TileMapState::instance.someYLikeLimit; ++sectionX) {
                     if (DAT_TileMapState::instance.mapping40x40[sectionY][sectionX] == 0) {
                         continue;
                     }
@@ -38,8 +38,8 @@ namespace Map {
                             if (x >= 0 && x < 400 && y >= 0 && y < 400
                                 && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] != 0) {
                                 DAT_TileMapState::instance
-                                    .ChangedLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x]
-                                    = 0;
+                                    .ChangedLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile
+                                        + x] = 0;
                             }
                         }
                     }

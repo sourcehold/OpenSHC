@@ -25,8 +25,7 @@ namespace Map {
                         int const foundTile = this->searchQueue.tilesQueue[_index];
                         DAT_TribesState::instance.ALG_ResultY = this->searchQueue.yQueue[_index];
                         DAT_TribesState::instance.ALG_ResultTileIndex = _index;
-                        DAT_TribesState::instance.ALG_ResultX
-                            = foundTile
+                        DAT_TribesState::instance.ALG_ResultX = foundTile
                             - DAT_ViewportRenderState::instance.translationMatrix[DAT_TribesState::instance.ALG_ResultY]
                                   .addXgetTile;
                         return foundTile;
