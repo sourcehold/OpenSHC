@@ -24355,9 +24355,9 @@ SHC_3BB0A8C1_0x00496EC0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00496F90 | 82.5% | index/distance registers swapped in the loop
 
-SHC_3BB0A8C1_0x00497080 | 93.2% | Register allocation differs
+SHC_3BB0A8C1_0x00497080 | 100.0% | Reimplemented (counted: reccmp effective match)
 
-SHC_3BB0A8C1_0x00497180 | 97.1% | Style pass, asm differs
+SHC_3BB0A8C1_0x00497180 | 100.0% | Reimplemented (counted: reccmp effective match)
 
 SHC_3BB0A8C1_0x00497280 | 100.0% | Reimplemented
 
@@ -24413,7 +24413,7 @@ SHC_3BB0A8C1_0x0049AAD0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049AC80 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0049AF50 | 78.3% | plain loop nest, alloc
+SHC_3BB0A8C1_0x0049AF50 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0049B000 | 0.0% | Pending
 
@@ -25453,7 +25453,7 @@ SHC_3BB0A8C1_0x004A91F6 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004A91F7 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004A9200 | 99.4% | spill reload order before keep check
+SHC_3BB0A8C1_0x004A9200 | 100.0% | Reimplemented (effective match)
 
 SHC_3BB0A8C1_0x004A94E0 | 100.0% | Reimplemented
 
