@@ -26,6 +26,7 @@
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
+#include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
@@ -79,6 +80,7 @@ namespace UI {
         };
 
         char mapFileName[1008];
+        // the counter of the human and AI keep loop below, declared first as in the original (its register)
         int playerID = 1;
 
         MACRO_CALL_MEMBER(Game::Skirmish::SkirmishLobbySetupStructure_Func::commitSkirmishSettings,
@@ -99,8 +101,9 @@ namespace UI {
             IO::FRT_MAPS, mapFileName);
         MACRO_CALL_MEMBER(Map::TileMapState_Func::setupAllMapSections, DAT_TileMapState::ptr)();
 
+        // the lobby's teams; players without one get a team of their own
         int lastTeam = 0;
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
             char const group = DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[playerID];
             DAT_GameState::instance.mapAndTime.playerGroupArray[playerID] = group;
             if (group > 0) {
@@ -110,7 +113,7 @@ namespace UI {
                 }
             }
         }
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[playerID] == 0) {
                 ++lastTeam;
                 DAT_GameState::instance.mapAndTime.playerTeams[playerID] = lastTeam;
@@ -130,6 +133,7 @@ namespace UI {
             trailProgress = DAT_GameCore::instance.extremeTrailProgress;
         }
 
+        // what the map file would overwrite is saved around reading it
         int savedTeams[9];
         int savedGroups[9];
         int savedAIs[9];
@@ -201,11 +205,14 @@ namespace UI {
             DAT_GameCore::instance.pikeProducible_logic = FALSE;
         }
 
+        // the map's keeps are removed and their positions kept for the players
         KeepPosition keepPositions[9];
         int keepCount = 0;
         int playerCount = 0;
-        for (int playerID = 1; playerID < 9; ++playerID) {
-            int const keep = DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[0].id;
+        for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
+            int const keep = DAT_GameState::instance.playerDataArray[playerID]
+                                 .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                 .id;
             keepPositions[playerID].x = -1;
             keepPositions[playerID].y = -1;
             if (keep != 0) {
@@ -216,9 +223,10 @@ namespace UI {
                 MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::destroyBuildingAndLinkedDuplicates,
                     DAT_BuildingsState::ptr)(keep);
                 DAT_TileMapState::instance.showNoRubbleWhenDestroyingBuilding = 1;
-                MACRO_CALL_MEMBER(
-                    Map::Buildings::BuildingsState_Func::destroyBuildingAndLinkedDuplicates, DAT_BuildingsState::ptr)(
-                    DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[1].id);
+                MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::destroyBuildingAndLinkedDuplicates,
+                    DAT_BuildingsState::ptr)(DAT_GameState::instance.playerDataArray[playerID]
+                        .buildingEntryInfos[Game::Player::Enums::BEIE_STOCKPILE]
+                        .id);
                 int const lordID = DAT_GameState::instance.playerDataArray[playerID].lordID;
                 if (lordID != 0) {
                     if (DAT_GameState::instance.playerDataArray[playerID].lordUID
@@ -236,7 +244,7 @@ namespace UI {
             }
         }
         if (playerCount < keepCount) {
-            for (int playerID = 1; playerID < 9; ++playerID) {
+            for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
                 if (DAT_GameSynchronyState::instance.playerPositionsArray[playerID - 1] < 0
                     && keepPositions[playerID].x != -1) {
                     MACRO_CALL_MEMBER(Game::GameStateStructures_Func::destroyPlayerCompletely, DAT_GameState::ptr)(
@@ -245,8 +253,9 @@ namespace UI {
             }
         }
 
+        // every player takes the keep of the position chosen in the lobby
         int swapTargets[9];
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
             swapTargets[playerID] = 0;
             DAT_GameState::instance.playerDataArray[playerID].aiType = AI::AIT_NULL;
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1
@@ -260,15 +269,16 @@ namespace UI {
                 }
             }
         }
+        // swap the remaining players into their chosen positions, one step per pass
         for (int pass = 0; pass < 8; ++pass) {
-            for (int playerID = 1; playerID < 9; ++playerID) {
+            for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
                 if ((DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1
                         || DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0)
                     && swapTargets[playerID] != 0) {
                     int const target = swapTargets[playerID];
                     MACRO_CALL_MEMBER(Game::GameStateStructures_Func::swapOwnership, DAT_GameState::ptr)(
                         target, playerID);
-                    for (int other = 1; other < 9; ++other) {
+                    for (int other = 1; other < countof(swapTargets); ++other) {
                         if (swapTargets[other] == playerID) {
                             swapTargets[other] = target;
                             break;
@@ -280,7 +290,7 @@ namespace UI {
         }
         MACRO_CALL_MEMBER(AI::AIVState_Func::setAIVFilePresenceByFileHashArray, DAT_AIVState::ptr)();
 
-        for (; playerID < 9; ++playerID) {
+        for (; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
                 int const position = MACRO_CALL(Synchrony_Func::GetPlayerPosition)(playerID);
                 int const x = keepPositions[position].x;
@@ -301,7 +311,9 @@ namespace UI {
                     playerID, playerID, x * 8 + 55, y * 8, height, x * 8 + 55, y * 8, height, Map::Entities::ET_FLAG_4,
                     0);
                 if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    int const keep = DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[0].id;
+                    int const keep = DAT_GameState::instance.playerDataArray[playerID]
+                                         .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                         .id;
                     MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::focusOnCoordinate,
                         DAT_ViewportRenderState::ptr)(DAT_BuildingsState::instance.buildings[keep].x + 2,
                         DAT_BuildingsState::instance.buildings[keep].y + 2);
@@ -335,7 +347,9 @@ namespace UI {
                     MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID,
                         DAT_AIVState::instance.keepX, DAT_AIVState::instance.keepY, Map::M_MAPPER_KEEP2, 7,
                         DAT_AIVState::instance.aivs[aivID].keepOrientation);
-                    int const keep = DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[0].id;
+                    int const keep = DAT_GameState::instance.playerDataArray[playerID]
+                                         .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                         .id;
                     if (keep != 0) {
                         int const keepX = DAT_BuildingsState::instance.buildings[keep].x;
                         int const keepY = DAT_BuildingsState::instance.buildings[keep].y;
@@ -354,8 +368,9 @@ namespace UI {
             }
         }
 
+        // with mapU4Int0 set (meaning unknown) the first empty slot gets a keep and a flag on position 5's site
         if (DAT_GameCore::instance.mapU4Int0 != 0) {
-            for (int playerID = 1; playerID < 9; ++playerID) {
+            for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
                 if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1
                     && DAT_GameSynchronyState::instance.currentAIArray[playerID] == 0) {
                     DAT_TileMapState::instance.buildingPlacementFail = Map::Buildings::Enums::BPFS_NONE;
@@ -366,7 +381,9 @@ namespace UI {
                         + keepPositions[5].x;
                     int const building = DAT_TileMapState::instance.BuildingLayer[tile];
                     int const height = DAT_TileMapState::instance.DefaultHeightLayer[tile] + 124;
-                    DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[0].id = 0;
+                    DAT_GameState::instance.playerDataArray[playerID]
+                        .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                        .id = 0;
                     DAT_BuildingsState::instance.buildings[building].flagEntityID = (short)MACRO_CALL_MEMBER(
                         Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, playerID, 5,
                         keepPositions[5].x * 8 + 55, keepPositions[5].y * 8, height, keepPositions[5].x * 8 + 55,
@@ -387,7 +404,7 @@ namespace UI {
             DAT_GameState::instance.mapAndTime.euroRecruitable[i] = 1;
             DAT_GameState::instance.mapAndTime.mercRecruitable[i] = 1;
         }
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
             int advantage = 100;
             int troopSet;
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
@@ -395,7 +412,11 @@ namespace UI {
                     Synchrony::GameSynchronyState_Func::getLordTypeForPlayer, DAT_GameSynchronyState::ptr)(playerID);
                 advantage = DAT_RenderingDefinedData::instance
                                 .HumanAdvantageArray[DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance];
-                troopSet = lordType == 1 ? 19 : 18;
+                if (lordType == 1) {
+                    troopSet = 19;
+                } else {
+                    troopSet = 18;
+                }
             } else if (DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0) {
                 advantage = DAT_RenderingDefinedData::instance
                                 .AIAdvantageArray[DAT_GameSynchronyState::instance.skirmishCurrentAdvantageBalance];
@@ -433,13 +454,18 @@ namespace UI {
         DAT_GameState::instance.mapAndTime.traderRelated2 = 0;
         DAT_GameState::instance.mapAndTime.traderRelatedCounter1 = 0;
 
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
             if ((DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1
                     || DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0)
-                && DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[0].id != 0) {
+                && DAT_GameState::instance.playerDataArray[playerID]
+                        .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                        .id
+                    != 0) {
                 DAT_GameState::instance.mapAndTime.playerKeepTile[playerID]
                     = DAT_BuildingsState::instance
-                          .buildings[DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[0].id]
+                          .buildings[DAT_GameState::instance.playerDataArray[playerID]
+                                  .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
+                                  .id]
                           .currentTilePositionAdjusted;
             }
         }
@@ -473,7 +499,7 @@ namespace UI {
             DAT_GameState::instance.playerDataArray[0].playerDeathRelated = 1;
         }
 
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1
                 && DAT_GameSynchronyState::instance.currentAIArray[playerID] == 0) {
                 DAT_GameSynchronyState::instance.finalResults.active[playerID] = 0;
@@ -512,7 +538,7 @@ namespace UI {
         MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::clearAttackInfo, DAT_TroopValueState::ptr)();
         MACRO_CALL_MEMBER(AI::AIVState_Func::recomputeHeatmaps, DAT_AIVState::ptr)(1);
         MACRO_CALL_MEMBER(AI::AICState_Func::recomputeAttackAIZone, DAT_AICState::ptr)();
-        for (int playerID = 1; playerID < 9; ++playerID) {
+        for (int playerID = 1; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1
                 && DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0) {
                 MACRO_CALL_MEMBER(AI::AIVState_Func::recomputeAIAvailableGridTiles, DAT_AIVState::ptr)(playerID);

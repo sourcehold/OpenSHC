@@ -1,6 +1,6 @@
 #include "../ScenarioDescription.func.hpp"
 
-#include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
+#include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
@@ -87,8 +87,8 @@ namespace UI {
                 textOffset = 0x28;
             } else {
                 if (DAT_00ed2798::instance == UI::Enums::SDP_BRIEFING) {
-                    int const objectivesBottom = MACRO_CALL(UI::Drawing_Func::RenderMissionObjectivesUnk)();
-                    textOffset = objectivesBottom - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - 0x1e;
+                    textOffset = MACRO_CALL(UI::Drawing_Func::RenderMissionObjectivesUnk)()
+                        - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - 0x1e;
                 }
                 if (DAT_00ed2798::instance == UI::Enums::SDP_OBJECTIVES) {
                     MACRO_CALL(UI::Drawing_Func::RenderMissionObjectivesUnk)();
@@ -183,11 +183,11 @@ namespace UI {
                 DAT_ARRAY_00ed26d0::instance[0].y = 1;
                 return;
             }
+            int const textY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x32 + textOffset;
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     briefingSection, briefingIndex),
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x28,
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x32 + textOffset, 0x2d0, 0xc2f0eb, 0x12, 0);
+                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x28, textY, 0x2d0, 0xc2f0eb, 0x12, 0);
         }
 
     }

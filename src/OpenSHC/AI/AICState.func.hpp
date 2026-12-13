@@ -24,10 +24,6 @@ namespace AI {
 
         // Constructor
 
-        MACRO_FUNCTION_RESOLVER(
-            AICState* (AICState::*)(), false, Address::SHC_3BB0A8C1_0x004D3940, &AICState::Constructor_AICState)
-        Constructor_AICState;
-
         MACRO_FUNCTION_RESOLVER(void (AICState::*)(), false, Address::SHC_3BB0A8C1_0x004C6D30, &AICState::wipeAICMemory)
         wipeAICMemory;
 
@@ -694,8 +690,8 @@ namespace AI {
             &AICState::sendUnitsToAttackBreachedCastle)
         sendUnitsToAttackBreachedCastle;
 
-        MACRO_FUNCTION_RESOLVER(
-            void (AICState::*)(int, int), false, Address::SHC_3BB0A8C1_0x004D3320, &AICState::updateAIStrengthState)
+        MACRO_FUNCTION_RESOLVER(void (AICState::*)(int, BOOLEnum), false, Address::SHC_3BB0A8C1_0x004D3320,
+            &AICState::updateAIStrengthState)
         updateAIStrengthState;
 
         MACRO_FUNCTION_RESOLVER(

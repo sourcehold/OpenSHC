@@ -47,48 +47,6 @@ namespace Map {
           21:57:43.216000
          */
         /*
-          The subscript stays, and this is the measurement that says why nothing else here
-          is worth trying from the instruction counts.
-
-          The original has exactly one `imul .., 0x334` in the whole function; we have 63,
-          because every `this->tribes[tribeID].` recomputes the stride. Caching the base as
-          a shifted `TribesState*` - which keeps the field displacements identical to the
-          subscript's, unlike a `Tribe&` - fixes that completely and brings three separate
-          measures of closeness almost exactly into line:
-
-            imul 0x334        63   -> 1    (original: 1)
-            instructions    2628   -> 2514 (original: 2501)
-            quick_diff     0.4296 -> 0.4622
-
-          reccmp scores it 60.4% -> 55.6%. And it is not register naming: the
-          register-blind ratio diff_regalloc.py computes goes 66.6% -> 66.4%, flat. So the
-          instruction sequence is no closer at all, even with the counts and the mnemonic
-          histogram matching. Three independent "looks closer" signals can all improve
-          while the actual alignment does not; only reccmp decides, and the 21-site pointer
-          hoist on _unitID_0x04 that was tried alongside this did not even change the imul
-          count - MSVC was already common-subexpressioning those.
-
-          All thirteen switch dispatches in this function have been checked against their
-          tables, so this does not need redoing. They are at 0x52a1e8, 0x52a258, 0x52a2b8,
-          0x52a308, 0x52a368, 0x52a3b8, 0x52a3fc, 0x52a464, 0x52a490, 0x52a4e4, 0x52a550,
-          0x52a5a8 and 0x52a5e4 - found by searching the function for the indirect
-          `jmp dword ptr [reg*4 + disp]` rather than hunting them one at a time.
-
-          Corrected: the outer switch's arm order (worth 23.9 earlier), then the second,
-          fourth, seventh, ninth and tenth, and one wrong label on the eleventh
-          (UT_TUNNELER, a behaviour bug). Already correct and left alone: the third,
-          fifth, eighth and twelfth have a single real arm each; the sixth and thirteenth
-          match in both order and labels.
-
-          Every label set matched the import except the eleventh's, so the
-          catapult-for-mangonel class of mistake found in playUnitSelectionSound is not
-          widespread here.
-
-          What is left in this function is cold-block placement and register allocation -
-          UIT_MAN_SIEGE_EQUIPMENT is emitted after our epilogue where the original has it
-          inline at 0x529a8b - which no arrangement of the source reaches.
-         */
-        /*
           The arms were not out-of-line helpers, and this is settled rather than assumed.
           Ghidra has no unnamed function anywhere in 0x521180 - 0x52b860: every address in
           that span is a named TribesState method and the gap between consecutive ones is
@@ -187,10 +145,8 @@ namespace Map {
             int _unitID_0x1e;
             BOOLEnum BVar16;
             uint _freeTileX;
-            uint uVar17;
             uint x;
             int _unitID_0x11;
-            short _param_3_id_x_tile_buildingID_copy;
             int _unitSelectionIndex;
             int* piVar18;
             uint y;
@@ -216,80 +172,6 @@ namespace Map {
             short _x;
             ushort _targetArea;
             iVar11 = id;
-            /*
-              Two things here make our frame exactly the original's 0x1c, down from 0x28,
-              and diff_slots.py reports the same sixteen slots on both sides with nothing
-              left over: the tribeID copy is gone, the subscripts having been its only real
-              users, and the two unitUID copies are one, because `_param_4_unitUID_Y` was
-              read only in the ATTACK_LAND arm and `_param_4_unitUID_Y_copy` only in the
-              siege arms, so their live ranges never overlap.
-
-              What must NOT be done is bind the subscripts to a `Tribe&`. The original does
-              take the tribe's address once (`lea ebp, [eax + ecx]` at 0x527c93, spilled to
-              [esp + 0x18]), which makes a reference look right, and it is not needed for
-              the frame anyway - these two changes get there on their own. But its base is
-              `this + tribeID * 0x334` with the 0x28 `tribes` offset folded into every
-              displacement, so the size is `[ebp + 0x5c]`. A reference rebases onto
-              `&tribes[tribeID]` and the same field becomes `[eax + 0x34]` - the same
-              address, a different encoding, on all 74 tribe field accesses. That is worth
-              4.8 points (56.8% against 52.0%), and it is what the plain subscript emits.
-
-              This also explains two earlier measurements that had been put down to the
-              frame: the reference costing 2.8 points on its own, and the frame fix netting
-              only 0.1 when it was bundled with the reference - it got the frame exactly
-              right and broke every displacement at the same time, so the two cancelled.
-
-              Caching the base while keeping the displacement does not work either, though
-              the slot census makes it look inviting: the original touches its tribeID
-              argument 36 times where the plain subscript touches it 90, because it holds
-              `this + tribeID * 0x334` in EBP. Shifting a TribesState pointer by whole Tribe
-              strides and subscripting at zero gives the right address with the right
-              encoding and one base to cache - and it loses. Measured twice, because the
-              first run was on the build where _tribeSize had lost its initialisation: on
-              corrected code it is 52.0% against the subscript's 56.8%, which is also what
-              the `Tribe&` scored. Caching the base costs 4.8 points whichever way the
-              displacement is written.
-
-              The instructive part is that every cheap signal said the opposite. Caching
-              takes the function from 2312 instructions to 2187 against the original's 2157,
-              and lifts quick_diff from 0.4296 to 0.4622 - fewer instructions, closer
-              length, better ratio, worse score. The plain subscript re-derives
-              `tribeID * 0x334` at all 74 accesses and is still the better match, so do not
-              trust instruction count or quick_diff here without confirming on reccmp.
-
-              The paradox resolves into register selection, which no source form reaches.
-              The UNIT_ATTACK_UNIT arm shows the original reading the size as
-              `movsx eax, word ptr [ebp + 0x5c]` - base cached in EBP, no imul - so it
-              really does cache. It also materialises zero in EAX (`xor eax, eax`) where we
-              use EDI and EDX. Asking for a cached base gets us one, but MSVC puts it in a
-              register of its own choosing and that cascades through everything else; the
-              re-derived form happens to leave the other registers where the original has
-              them. That is the whole of the remaining gap in this arm, together with cold
-              blocks: MAN_SIEGE_EQUIPMENT is emitted after the epilogue here and inline at
-              0x529a8b in the original, with the arm order already matching the table.
-             */
-            /*
-              Declaration order is a dead end here, and this can be shown rather than
-              measured, so do not run perm_decls.py over this run. The frame matches, so
-              diff_slots.py reports the same seven local slots on both sides - but the
-              access counts per slot are
-
-                original   6, 9, 10, 14, 24, 25, 53   (total 141)
-                ours       6, 14, 19, 21, 25, 29, 32  (total 146)
-
-              and reordering declarations only permutes which slot carries which count. The
-              two multisets are not equal, so no order can make them agree. What differs is
-              the distribution: the original's hottest local takes 53 accesses - from the
-              prologue that slot is its `id` copy, `mov edi, [esp + 0x38]` at 0x527ca6 then
-              `mov [esp + 0x10], edi` at 0x527cb0 - where ours tops out at 32, and its three
-              zeroed counters take 9, 10 and 14 against our 19, 21 and 29. The original
-              holds those values in registers across stretches where we spill them, which is
-              register allocation and not something declaration order reaches.
-
-              The obvious-looking repair does not exist either: our `iVar11` and `uVar13` are
-              not further copies of `id` that could be merged into one hot local, they are
-              the decompiler's general scratch, reassigned at fifteen and twelve sites.
-             */
             _tribeSize = this->tribes[tribeID].size;
             _param_4_unitUID_Y_copy = unitUID;
             _ramOrHorse = 0;
@@ -297,7 +179,6 @@ namespace Map {
             bVar5 = FALSE;
             this->tribes[tribeID].someUnitID = 0;
             this->tribes[tribeID].containsRabbit = 0;
-            _param_3_id_x_tile_buildingID_copy = (short)id;
             uVar13 = id;
             /*
               The arm order here is the original's block order and is worth 23.9 points. The
@@ -409,7 +290,7 @@ namespace Map {
                             DAT_UnitsState::instance.units[_unitID_0x04].targetingType
                                 = Map::Units::UIT_UNIT_ATTACK_UNIT;
                             DAT_UnitsState::instance.units[_unitID_0x04]
-                                .targetedUnitID__OR__engineerMannedSiegeEngineRef = _param_3_id_x_tile_buildingID_copy;
+                                .targetedUnitID__OR__engineerMannedSiegeEngineRef = (short)iVar11;
                             DAT_UnitsState::instance.units[_unitID_0x04]
                                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                                 = unitUID;
@@ -443,9 +324,8 @@ namespace Map {
                             DAT_UnitsState::instance.units[_unitID_0x04].targetingType
                                 = Map::Units::UIT_UNIT_ATTACK_UNIT;
                             DAT_UnitsState::instance.units[_unitID_0x04]
-                                .targetedUnitID__OR__engineerMannedSiegeEngineRef = _param_3_id_x_tile_buildingID_copy;
-                            DAT_UnitsState::instance.units[_unitID_0x04].shootTargetedUnit
-                                = _param_3_id_x_tile_buildingID_copy;
+                                .targetedUnitID__OR__engineerMannedSiegeEngineRef = (short)iVar11;
+                            DAT_UnitsState::instance.units[_unitID_0x04].shootTargetedUnit = (short)iVar11;
                             DAT_UnitsState::instance.units[_unitID_0x04].field_0x3f8 = 0;
                             MACRO_CALL_MEMBER(
                                 Map::Units::UnitsState_Func::makeUnitStopWalkingByClearingPathProgressState,
@@ -507,7 +387,7 @@ namespace Map {
                             (dword)((int)((short)DAT_TileMapState::instance
                                     .PathConnectionLayer[DAT_UnitsState::instance.units[_targetUnitID].tile])),
                             (int)(DAT_UnitsState::instance.units[_targetUnitID].owner));
-                        this->tribes[tribeID].someUnitID = _param_3_id_x_tile_buildingID_copy;
+                        this->tribes[tribeID].someUnitID = (short)iVar11;
                         this->tribes[tribeID].someUnitUID = unitUID;
                         this->tribes[tribeID].someTile = DAT_UnitsState::instance.units[iVar11].tile;
                         iVar12 = 0;
@@ -520,13 +400,13 @@ namespace Map {
                         if (0 < sVar9) {
                             id = 0x12d5c6c;
                             do {
-                                iVar11 = MACRO_CALL_MEMBER(
+                                _unitID_0x04 = MACRO_CALL_MEMBER(
                                     Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, iVar12);
                                 iVar12 = iVar12 + 1;
-                                if (DAT_UnitsState::instance.units[iVar11].logicalState == Map::Units::ULS_NORMAL
-                                    && DAT_UnitsState::instance.units[iVar11].dying == 0
-                                    && DAT_UnitsState::instance.units[iVar11].field_0x413 == 0) {
-                                    UVar4 = DAT_UnitsState::instance.units[iVar11].unitType;
+                                if (DAT_UnitsState::instance.units[_unitID_0x04].logicalState == Map::Units::ULS_NORMAL
+                                    && DAT_UnitsState::instance.units[_unitID_0x04].dying == 0
+                                    && DAT_UnitsState::instance.units[_unitID_0x04].field_0x413 == 0) {
+                                    UVar4 = DAT_UnitsState::instance.units[_unitID_0x04].unitType;
                                     switch (UVar4) {
                                     case Map::Units::UT_TUNNELER:
                                     case Map::Units::UT_E_SPEAR:
@@ -540,7 +420,7 @@ namespace Map {
                                     case Map::Units::UT_A_ASSASSIN:
                                     case Map::Units::UT_A_SWORDSMAN:
                                         if (((param_5 != 1)
-                                                || (DAT_UnitsState::instance.units[iVar11].state.generic
+                                                || (DAT_UnitsState::instance.units[_unitID_0x04].state.generic
                                                     != Map::Units::States::US_MELEE_ATTACK))
                                             && (_pathTile = *(int*)id, _pathTile != 0)) {
                                             _pathTileY = DAT_ViewportRenderState::instance
@@ -548,31 +428,33 @@ namespace Map {
                                             uVar13 = _pathTile
                                                 - DAT_ViewportRenderState::instance.translationMatrix[_pathTileY]
                                                       .addXgetTile;
-                                            if (*(int*)(id + 4) == 0) {
-                                                DAT_UnitsState::instance.units[iVar11].targetingType
+                                            if (*(int*)(id + 4) != 0) {
+                                                DAT_UnitsState::instance.units[_unitID_0x04].targetingType
+                                                    = Map::Units::UIT_UNIT_ATTACK_UNIT;
+                                                DAT_UnitsState::instance.units[_unitID_0x04]
+                                                    .targetedUnitID__OR__engineerMannedSiegeEngineRef = (short)iVar11;
+                                                DAT_UnitsState::instance.units[_unitID_0x04]
+                                                    .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
+                                                    = unitUID;
+                                            } else {
+                                                DAT_UnitsState::instance.units[_unitID_0x04].targetingType
                                                     = ((UnitInstructionType)0);
                                                 if (UVar4 == Map::Units::UT_LORD)
                                                     break;
-                                            } else {
-                                                DAT_UnitsState::instance.units[iVar11].targetingType
-                                                    = Map::Units::UIT_UNIT_ATTACK_UNIT;
-                                                DAT_UnitsState::instance.units[iVar11]
-                                                    .targetedUnitID__OR__engineerMannedSiegeEngineRef
-                                                    = _param_3_id_x_tile_buildingID_copy;
-                                                DAT_UnitsState::instance.units[iVar11]
-                                                    .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
-                                                    = unitUID;
                                             }
-                                            UVar3 = DAT_UnitsState::instance.units[iVar11].state.generic;
-                                            DAT_UnitsState::instance.units[iVar11].plannedDestinationX = (short)uVar13;
-                                            DAT_UnitsState::instance.units[iVar11].plannedDestinationY = _pathTileY;
-                                            DAT_UnitsState::instance.units[iVar11].targetedBuildingTile = 0;
-                                            DAT_UnitsState::instance.units[iVar11].movementType_OR_targetUnitID = 0;
+                                            UVar3 = DAT_UnitsState::instance.units[_unitID_0x04].state.generic;
+                                            DAT_UnitsState::instance.units[_unitID_0x04].plannedDestinationX
+                                                = (short)uVar13;
+                                            DAT_UnitsState::instance.units[_unitID_0x04].plannedDestinationY
+                                                = _pathTileY;
+                                            DAT_UnitsState::instance.units[_unitID_0x04].targetedBuildingTile = 0;
+                                            DAT_UnitsState::instance.units[_unitID_0x04].movementType_OR_targetUnitID
+                                                = 0;
                                             if (UVar3 == Map::Units::States::US_MELEE_ATTACK) {
-                                                DAT_UnitsState::instance.units[iVar11].movementCooldown
-                                                    = DAT_UnitsState::instance.units[iVar11].movementSpeed * -4;
+                                                DAT_UnitsState::instance.units[_unitID_0x04].movementCooldown
+                                                    = DAT_UnitsState::instance.units[_unitID_0x04].movementSpeed * -4;
                                             }
-                                            DAT_UnitsState::instance.units[iVar11].state.generic
+                                            DAT_UnitsState::instance.units[_unitID_0x04].state.generic
                                                 = Map::Units::States::US_MOVE_TO_DESTINATION;
                                             BVar16 = MACRO_CALL_MEMBER(
                                                 Map::Units::TribesState_Func::isTribeAllAssassins, this)(tribeID);
@@ -591,11 +473,12 @@ namespace Map {
                                                 DAT_PathFindingState::instance.notAllAssassinsUnk = 1;
                                             }
                                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit,
-                                                DAT_UnitsState::ptr)(iVar11, uVar13, (uint)(_pathTileY), 0);
-                                            UVar10 = (UnitInstructionType)((int)DAT_UnitsState::instance.units[iVar11]
+                                                DAT_UnitsState::ptr)(_unitID_0x04, uVar13, (uint)(_pathTileY), 0);
+                                            UVar10 = (UnitInstructionType)((int)DAT_UnitsState::instance
+                                                                               .units[_unitID_0x04]
                                                                                .totalSizeOfPathPlan
                                                 / 2);
-                                            DAT_UnitsState::instance.units[iVar11].lookForEnemy = -0x32;
+                                            DAT_UnitsState::instance.units[_unitID_0x04].lookForEnemy = -0x32;
                                             if ((int)UVar10 > (int)unitInstructionType) {
                                                 unitInstructionType = UVar10;
                                             }
@@ -607,23 +490,7 @@ namespace Map {
                             } while (iVar12 < this->tribes[tribeID].size);
                         }
                         iVar11 = unitInstructionType * 8;
-                        /*
-                          `< 9` stays, against the asm. The original has `cmp eax, 8` with
-                          a `jg` at 0x52822b, where this gives `cmp 9` and a `jge`, and the
-                          same at the other copy of this block. The height test further
-                          down is the same story: 0x529bdb is `cmp eax, 0x10; jg` where
-                          `< 0x11` gives `cmp 0x11; jge`, and 0x529bd6 is `cdq; xor eax,
-                          edx; sub eax, edx` - a plain `x < 0 ? -x : x` - where the
-                          decompiler's shift-and-xor gives the `sar` it was read back from.
-
-                          All four instructions are wrong in our output and correcting them
-                          costs the same 0.9 points whichever subset is applied: the
-                          constants alone, the absolute value alone, and all of them
-                          together each measure 60.6% -> 59.7%. They sit in the same two
-                          blocks, and the jump lengths those blocks are reached by are
-                          worth more than the instructions themselves.
-                         */
-                        if (iVar11 < 9) {
+                        if (iVar11 <= 8) {
                             iVar11 = 8;
                         }
                         this->tribes[tribeID].field_0x2be = (short)iVar11;
@@ -685,7 +552,7 @@ namespace Map {
                                 }
                                 DAT_UnitsState::instance.units[iVar12].targetingType = Map::Units::UIT_UNIT_ATTACK_UNIT;
                                 DAT_UnitsState::instance.units[iVar12].targetedUnitID__OR__engineerMannedSiegeEngineRef
-                                    = _param_3_id_x_tile_buildingID_copy;
+                                    = (short)iVar11;
                                 DAT_UnitsState::instance.units[iVar12]
                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                                     = unitUID;
@@ -759,7 +626,7 @@ namespace Map {
                             (dword)((int)((short)DAT_TileMapState::instance
                                     .PathConnectionLayer[DAT_UnitsState::instance.units[iVar12].tile])),
                             (int)(DAT_UnitsState::instance.units[iVar12].owner));
-                        this->tribes[tribeID].someUnitID = _param_3_id_x_tile_buildingID_copy;
+                        this->tribes[tribeID].someUnitID = (short)iVar11;
                         this->tribes[tribeID].someUnitUID = unitUID;
                         this->tribes[tribeID].someTile = DAT_UnitsState::instance.units[iVar11].tile;
                         iVar12 = 0;
@@ -809,8 +676,7 @@ namespace Map {
                                                 DAT_UnitsState::instance.units[_unitID_0x20].targetingType
                                                     = Map::Units::UIT_UNIT_ATTACK_UNIT;
                                                 DAT_UnitsState::instance.units[_unitID_0x20]
-                                                    .targetedUnitID__OR__engineerMannedSiegeEngineRef
-                                                    = _param_3_id_x_tile_buildingID_copy;
+                                                    .targetedUnitID__OR__engineerMannedSiegeEngineRef = (short)iVar11;
                                                 DAT_UnitsState::instance.units[_unitID_0x20]
                                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                                                     = unitUID;
@@ -835,10 +701,10 @@ namespace Map {
                                                 = Map::Units::States::US_MOVE_TO_DESTINATION;
                                             if (MACRO_CALL_MEMBER(
                                                     Map::Units::TribesState_Func::isTribeAllAssassins, this)(tribeID)
-                                                == 0) {
-                                                DAT_PathFindingState::instance.notAllAssassinsUnk = 1;
-                                            } else {
+                                                != 0) {
                                                 DAT_PathFindingState::instance.allAssassinsUnk = 1;
+                                            } else {
+                                                DAT_PathFindingState::instance.notAllAssassinsUnk = 1;
                                             }
                                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit,
                                                 DAT_UnitsState::ptr)(_unitID_0x20, _x_528565, (uint)(_y_528565), 0);
@@ -848,7 +714,7 @@ namespace Map {
                                                     .movementType_OR_targetUnitID
                                                 != iVar11) {
                                                 DAT_UnitsState::instance.units[_unitID_0x20]
-                                                    .movementType_OR_targetUnitID = _param_3_id_x_tile_buildingID_copy;
+                                                    .movementType_OR_targetUnitID = (short)iVar11;
                                                 psVar1 = (short*)((int)&DAT_UnitsState::instance.units[0].huntedBy
                                                     + local_8);
                                                 *psVar1 = *psVar1 + 1;
@@ -868,7 +734,7 @@ namespace Map {
                             } while (iVar12 < this->tribes[tribeID].size);
                         }
                         iVar11 = unitInstructionType * 8;
-                        if (iVar11 < 9) {
+                        if (iVar11 <= 8) {
                             iVar11 = 8;
                         }
                         this->tribes[tribeID].field_0x2be = (short)iVar11;
@@ -930,23 +796,22 @@ namespace Map {
                                 if (unitInstructionType == Map::Units::UIT_THROW_COW
                                     && (UVar4 = DAT_UnitsState::instance.units[_unitID_0x05_0x16].unitType,
                                         UVar4 == Map::Units::UT_S_CATAPULT || (UVar4 == Map::Units::UT_S_TREBUCHET))) {
-                                    if (DAT_GameState::instance.playerDataArray[unitUID].availableCows <= 0) {
-                                        DAT_UnitsState::instance.units[_unitID_0x05_0x16].field_0x3c5 = 5;
-                                    } else {
+                                    if (DAT_GameState::instance.playerDataArray[unitUID].availableCows > 0) {
                                         DAT_UnitsState::instance.units[_unitID_0x05_0x16].targetingType
                                             = Map::Units::UIT_THROW_COW;
                                         DAT_UnitsState::instance.units[_unitID_0x05_0x16].shootTargetMicroX
-                                            = _param_3_id_x_tile_buildingID_copy * 8;
+                                            = (short)iVar11 * 8;
                                         DAT_UnitsState::instance.units[_unitID_0x05_0x16].shootTargetMicroY = sVar9 * 8;
                                         DAT_UnitsState::instance.units[_unitID_0x05_0x16].shootTargetZ = (ushort)
                                             * (byte*)(DAT_ViewportRenderState::instance
                                                           .translationMatrix[_param_4_unitUID_Y_copy]
                                                           .addXgetTile
                                                 + 0x1d32c38 + iVar11);
+                                    } else {
+                                        DAT_UnitsState::instance.units[_unitID_0x05_0x16].field_0x3c5 = 5;
                                     }
                                 }
-                                DAT_UnitsState::instance.units[_unitID_0x05_0x16].attackAtTileX
-                                    = _param_3_id_x_tile_buildingID_copy;
+                                DAT_UnitsState::instance.units[_unitID_0x05_0x16].attackAtTileX = (short)iVar11;
                                 DAT_UnitsState::instance.units[_unitID_0x05_0x16].attackAtTileY = sVar9;
                                 DAT_UnitsState::instance.units[_unitID_0x05_0x16].unkAttackRelated = (short)param_5;
                                 DAT_UnitsState::instance.units[_unitID_0x05_0x16]._someX_2 = 0;
@@ -982,10 +847,9 @@ namespace Map {
                             && DAT_UnitsState::instance.units[uVar13].dying == 0
                             && DAT_UnitsState::instance.units[uVar13].unitType == Map::Units::UT_E_ENGINEER) {
                             DAT_UnitsState::instance.units[uVar13].targetingType = Map::Units::UIT_THROW_OIL;
-                            DAT_UnitsState::instance.units[uVar13].attackAtTileX = _param_3_id_x_tile_buildingID_copy;
+                            DAT_UnitsState::instance.units[uVar13].attackAtTileX = (short)id;
                             DAT_UnitsState::instance.units[uVar13].attackAtTileY = (short)unitUID;
-                            DAT_UnitsState::instance.units[uVar13].plannedDestinationX
-                                = _param_3_id_x_tile_buildingID_copy;
+                            DAT_UnitsState::instance.units[uVar13].plannedDestinationX = (short)id;
                             DAT_UnitsState::instance.units[uVar13].plannedDestinationY = (short)unitUID;
                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectUnit, DAT_UnitsState::ptr)(uVar13);
                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::clearOrDeselectUnitFromSelection,
@@ -1020,8 +884,7 @@ namespace Map {
                                 DAT_UnitsState::instance.units[iVar12].shootTargetZ
                                     = (ushort)DAT_TileMapState::instance.HeightLayer[_ditchTile];
                                 DAT_UnitsState::instance.units[iVar12].shootTargetedUnit = -1;
-                                DAT_UnitsState::instance.units[iVar12].targetID_OR_targetBuildingID
-                                    = _param_3_id_x_tile_buildingID_copy;
+                                DAT_UnitsState::instance.units[iVar12].targetID_OR_targetBuildingID = (short)iVar11;
                                 DAT_UnitsState::instance.units[iVar12]
                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                                     = unitUID;
@@ -1048,7 +911,7 @@ namespace Map {
             case ((UnitInstructionType)0x26):
                 _unitTribeIndex = 0;
                 id = 0;
-                this->tribes[tribeID].targetBuildingID = _param_3_id_x_tile_buildingID_copy;
+                this->tribes[tribeID].targetBuildingID = (short)iVar11;
                 this->tribes[tribeID].targetBuildingUID = unitUID;
                 this->tribes[tribeID].isRallyingUnk = 0;
                 if (0 < _tribeSize) {
@@ -1122,8 +985,7 @@ namespace Map {
                                     = DAT_BuildingsState::instance.buildings[iVar11].y * 8 + sVar8;
                                 DAT_UnitsState::instance.units[iVar12].shootTargetZ = sVar9;
                                 DAT_UnitsState::instance.units[iVar12].shootTargetedUnit = -1;
-                                DAT_UnitsState::instance.units[iVar12].targetID_OR_targetBuildingID
-                                    = _param_3_id_x_tile_buildingID_copy;
+                                DAT_UnitsState::instance.units[iVar12].targetID_OR_targetBuildingID = (short)iVar11;
                                 DAT_UnitsState::instance.units[iVar12]
                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                                     = unitUID;
@@ -1146,8 +1008,7 @@ namespace Map {
                                 || DAT_BuildingsState::instance.buildings[iVar11].buildingType
                                     == Map::Buildings::BT_PITCHDITCH)
                                 break;
-                            DAT_UnitsState::instance.units[iVar12].targetID_OR_targetBuildingID
-                                = _param_3_id_x_tile_buildingID_copy;
+                            DAT_UnitsState::instance.units[iVar12].targetID_OR_targetBuildingID = (short)iVar11;
                             DAT_UnitsState::instance.units[iVar12]
                                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                                 = unitUID;
@@ -1279,10 +1140,10 @@ namespace Map {
                                             = Map::Units::States::US_MOVE_TO_DESTINATION;
                                         BVar16 = MACRO_CALL_MEMBER(
                                             Map::Units::TribesState_Func::isTribeAllAssassins, this)(tribeID);
-                                        if (!BVar16) {
-                                            DAT_PathFindingState::instance.notAllAssassinsUnk = 1;
-                                        } else {
+                                        if (BVar16) {
                                             DAT_PathFindingState::instance.allAssassinsUnk = 1;
+                                        } else {
+                                            DAT_PathFindingState::instance.notAllAssassinsUnk = 1;
                                         }
                                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit,
                                             DAT_UnitsState::ptr)(_unitID, (uint)(unitUID), (uint)(_destY1), 0);
@@ -1400,14 +1261,12 @@ namespace Map {
                         case Map::Units::UT_S_FBALLISTA:
                             if (unitInstructionType != (UnitInstructionType)0x25) {
                                 _tileY7 = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[iVar11];
-                                DAT_UnitsState::instance.units[uVar13].targetID_OR_targetBuildingID
-                                    = _param_3_id_x_tile_buildingID_copy;
+                                DAT_UnitsState::instance.units[uVar13].targetID_OR_targetBuildingID = (short)iVar11;
                                 DAT_UnitsState::instance.units[uVar13]
                                     .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                                     = unitUID;
                                 DAT_UnitsState::instance.units[uVar13].attackAtTileY = _tileY7;
-                                DAT_UnitsState::instance.units[uVar13].attackAtTileX
-                                    = _param_3_id_x_tile_buildingID_copy
+                                DAT_UnitsState::instance.units[uVar13].attackAtTileX = (short)iVar11
                                     - (short)DAT_ViewportRenderState::instance.translationMatrix[_tileY7].addXgetTile;
                                 DAT_UnitsState::instance.units[uVar13].field_0x3c5 = 0x17;
                                 DAT_UnitsState::instance.units[uVar13].targetingType = Map::Units::UIT_ATTACK_WALL;
@@ -1434,13 +1293,11 @@ namespace Map {
                                 DAT_UnitsState::instance.units[uVar13].targetingType = Map::Units::UIT_ATTACK_WALL;
                                 DAT_UnitsState::instance.units[uVar13].state.generic
                                     = Map::Units::States::US_MOVE_TO_DESTINATION;
-                                DAT_UnitsState::instance.units[uVar13].targetID_OR_targetBuildingID
-                                    = _param_3_id_x_tile_buildingID_copy;
+                                DAT_UnitsState::instance.units[uVar13].targetID_OR_targetBuildingID = (short)iVar11;
                                 DAT_UnitsState::instance.units[uVar13].targetedBuildingTile = iVar11;
                                 DAT_UnitsState::instance.units[uVar13].digTileTarget = uVar19;
                                 DAT_UnitsState::instance.units[uVar13].attackAtTileY = _tileY8;
-                                DAT_UnitsState::instance.units[uVar13].attackAtTileX
-                                    = _param_3_id_x_tile_buildingID_copy
+                                DAT_UnitsState::instance.units[uVar13].attackAtTileX = (short)iVar11
                                     - (short)DAT_ViewportRenderState::instance.translationMatrix[_tileY8].addXgetTile;
                             }
                             break;
@@ -1601,7 +1458,7 @@ namespace Map {
                                                     DAT_UnitsState::instance.units[_unitID_attackWall].attackAtTileY
                                                         = _tileY9;
                                                     DAT_UnitsState::instance.units[_unitID_attackWall].attackAtTileX
-                                                        = _param_3_id_x_tile_buildingID_copy
+                                                        = (short)iVar11
                                                         - (short)DAT_ViewportRenderState::instance
                                                               .translationMatrix[_tileY9]
                                                               .addXgetTile;
@@ -1787,8 +1644,7 @@ namespace Map {
                                     = (undefined2)unitInstructionType;
                                 DAT_UnitsState::instance.units[_unitID_digMoat].attackAtTileX = (short)uVar13;
                                 DAT_UnitsState::instance.units[_unitID_digMoat].attackAtTileY = (short)iVar11;
-                                DAT_UnitsState::instance.units[_unitID_digMoat].targetX
-                                    = _param_3_id_x_tile_buildingID_copy;
+                                DAT_UnitsState::instance.units[_unitID_digMoat].targetX = (short)id;
                                 DAT_UnitsState::instance.units[_unitID_digMoat].targetY
                                     = (UnitStateShort)_param_4_unitUID_Y_copy;
                                 DAT_UnitsState::instance.units[_unitID_digMoat].targetedBuildingTile = 0;
@@ -1869,8 +1725,7 @@ namespace Map {
                                 sVar9 = DAT_BuildingsState::instance.buildings[iVar11].buildingEntryY;
                                 sVar8 = DAT_BuildingsState::instance.buildings[iVar11].buildingEntryX;
                                 _buildingUID = DAT_BuildingsState::instance.buildings[iVar11].uid;
-                                DAT_UnitsState::instance.units[uVar13].targetID_OR_targetBuildingID
-                                    = _param_3_id_x_tile_buildingID_copy;
+                                DAT_UnitsState::instance.units[uVar13].targetID_OR_targetBuildingID = (short)iVar11;
                                 DAT_UnitsState::instance.units[uVar13].targetUID = _buildingUID;
                                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit,
                                     DAT_UnitsState::ptr)(uVar13, (uint)(sVar8), (uint)(sVar9), 0);
@@ -1878,8 +1733,7 @@ namespace Map {
                                     == Map::Buildings::BT_OILSMELTER) {
                                     DAT_UnitsState::instance.units[uVar13].state.generic
                                         = Map::Units::States::US_STAND_UPUnk | Map::Units::States::US_IDLEUnk;
-                                    DAT_UnitsState::instance.units[uVar13].workplaceBuildingID_1
-                                        = _param_3_id_x_tile_buildingID_copy;
+                                    DAT_UnitsState::instance.units[uVar13].workplaceBuildingID_1 = (short)iVar11;
                                 } else {
                                     DAT_UnitsState::instance.units[uVar13].state.generic
                                         = Map::Units::States::US_STAND_UPUnk;
@@ -1948,8 +1802,7 @@ namespace Map {
                                     uVar19 = ((int)DAT_UnitsState::instance.units[iVar11].buildingHeight
                                                  + (int)DAT_UnitsState::instance.units[iVar11].terrainOrClimbHeight)
                                         - uVar19;
-                                    uVar17 = (int)uVar19 >> 0x1f;
-                                    if ((int)((uVar19 ^ uVar17) - uVar17) < 0x11
+                                    if (((int)uVar19 < 0 ? -(int)uVar19 : (int)uVar19) <= 0x10
                                         && (_siegeCrewIndex
                                             = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                                     calculateCanPlayerUnitsNavigateToAreaFromArea,
@@ -2011,10 +1864,10 @@ namespace Map {
                     unitInstructionType = ((UnitInstructionType)0);
                     if (0 < DAT_UnitsState::instance.units[iVar11]
                             .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300) {
-                        tribeID = iVar11 * 0x490 + 0x1388860;
+                        short* _crew = DAT_UnitsState::instance.units[iVar11].manningEngineerRef;
                         do {
-                            _unitID_0x11 = (int)*(short*)tribeID;
-                            *(undefined2*)tribeID = 0;
+                            _unitID_0x11 = (int)*_crew;
+                            *_crew = 0;
                             DAT_UnitsState::instance.units[_unitID_0x11].field_0x3c0 = 0;
                             DAT_UnitsState::instance.units[_unitID_0x11].field_0x3bc = 0;
                             DAT_UnitsState::instance.units[_unitID_0x11].animationCycleNumber = 0;
@@ -2091,7 +1944,7 @@ namespace Map {
                                 _unitID_0x11);
                             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::resetUnitMovementState, DAT_UnitsState::ptr)(
                                 _unitID_0x11);
-                            tribeID = tribeID + 2;
+                            _crew = _crew + 1;
                             DAT_UnitsState::instance.units[_unitID_0x11].animationSheetFrameOffset = 1;
                             DAT_UnitsState::instance.units[_unitID_0x11].field_0x30_animRelated = 0x10;
                             unitInstructionType = (UnitInstructionType)(unitInstructionType + 1);
@@ -2105,20 +1958,11 @@ namespace Map {
                     return TRUE;
                 }
                 break;
-            case Map::Units::UIT_DISBAND: {
+            case Map::Units::UIT_DISBAND:
                 /*
                   disband?
                  */
-                /*
-                  The siege-engine price below is written into tribeID's own home
-                  (`lea eax, [esp + 0x30]` at 0x529fd8), as in the original. The loop
-                  bound and the final owner still read the tribe the function was called
-                  for, through the base the original took at entry ([ebp + 0x5c], [ebp + 0x2c]),
-                  so they use a copy of the index taken before the loop. Only the
-                  getUnitIDForIndexInTribe argument sees the overwritten value.
-                 */
-                int const disbandTribeID = tribeID;
-                this->tribes[disbandTribeID].isRallyingUnk = 0;
+                this->tribes[tribeID].isRallyingUnk = 0;
                 _unitTribeIndex = 0;
                 if (0 < _tribeSize) {
                     do {
@@ -2164,25 +2008,25 @@ namespace Map {
                                 DAT_UnitsState::instance.units[_unitID_0x1e].state.generic
                                     = Map::Units::States::US_DISAPPEAR;
                                 if (_gamemodeSiegeThat) {
+                                    int _disbandPrice;
                                     MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::getPriceForDisbandedUnitType,
                                         DAT_BuildingsState::ptr)(
                                         (Map::Units::UnitType)(DAT_UnitsState::instance.units[_unitID_0x1e].unitType),
-                                        &tribeID);
+                                        &_disbandPrice);
                                     piVar18 = DAT_GameState::instance
                                                   .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                                   .startResources
                                         + 0xf;
-                                    *piVar18 = *piVar18 + tribeID;
+                                    *piVar18 = *piVar18 + _disbandPrice;
                                 }
                             }
                         }
-                    } while (_unitTribeIndex < this->tribes[disbandTribeID].size);
+                    } while (_unitTribeIndex < this->tribes[tribeID].size);
                 }
                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::clearOrDeselectUnitFromSelection, DAT_UnitsState::ptr)(
-                    this->tribes[disbandTribeID].owner, 0, 0);
+                    this->tribes[tribeID].owner, 0, 0);
                 return TRUE;
-            }
             case ((UnitInstructionType)0x15):
                 this->tribes[tribeID].isRallyingUnk = 0;
                 uVar13 = (uint)DAT_BuildingsState::instance.buildings[id].buildingEntryY;
@@ -2221,10 +2065,8 @@ namespace Map {
                                 sVar9 = DAT_BuildingsState::instance.buildings[iVar11].buildingEntryY;
                                 sVar8 = DAT_BuildingsState::instance.buildings[iVar11].buildingEntryX;
                                 iVar11 = DAT_BuildingsState::instance.buildings[iVar11].uid;
-                                DAT_UnitsState::instance.units[uVar13].workplaceBuildingID_1
-                                    = _param_3_id_x_tile_buildingID_copy;
-                                DAT_UnitsState::instance.units[uVar13].targetID_OR_targetBuildingID
-                                    = _param_3_id_x_tile_buildingID_copy;
+                                DAT_UnitsState::instance.units[uVar13].workplaceBuildingID_1 = (short)id;
+                                DAT_UnitsState::instance.units[uVar13].targetID_OR_targetBuildingID = (short)id;
                                 DAT_UnitsState::instance.units[uVar13].targetUID = iVar11;
                                 MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit,
                                     DAT_UnitsState::ptr)(uVar13, (uint)(sVar8), (uint)(sVar9), 0);

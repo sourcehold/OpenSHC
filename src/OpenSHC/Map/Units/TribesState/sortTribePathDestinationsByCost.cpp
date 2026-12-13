@@ -12,16 +12,16 @@ namespace Map {
         // A bubble-sort pass ends at the first entry whose tile2 is 0 or whose successor has tile1 or tile2 0
         // (0x524A30..0x524A4C); unreached entries (cost 10000000) are compacted out afterwards.
         // FUNCTION: STRONGHOLDCRUSADER 0x00524930
-        void TribesState::sortTribePathDestinationsByCost(int tribeIDThenSortIdx, int horseAndRamCount)
+        void TribesState::sortTribePathDestinationsByCost(int tribeID, int horseAndRamCount)
         {
-            BOOLEnum const allAssassins = MACRO_CALL_MEMBER(
-                OpenSHC::Map::Units::TribesState_Func::isTribeAllAssassins, this)(tribeIDThenSortIdx);
-            int const selectionTargetUnitID = this->tribes[tribeIDThenSortIdx].selectionTargetUnitID;
+            BOOLEnum const allAssassins
+                = MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::isTribeAllAssassins, this)(tribeID);
+            int const selectionTargetUnitID = this->tribes[tribeID].selectionTargetUnitID;
             if (horseAndRamCount != 0) {
                 MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::calculatePathKeepAndWallsGatesNotAllowed,
                     DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[selectionTargetUnitID].x,
                     DAT_UnitsState::instance.units[selectionTargetUnitID].y, -1, -1, 100000);
-            } else if (allAssassins != FALSE) {
+            } else if (allAssassins) {
                 MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::pathFindingWithBuildingsIncluded,
                     DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[selectionTargetUnitID].x,
                     DAT_UnitsState::instance.units[selectionTargetUnitID].y, -1, -1, 100000, 0);
@@ -43,53 +43,44 @@ namespace Map {
             }
             // The entries are read in place: the tests and the swap share the loaded values, only tile1 of the
             // current entry is read in the swap itself (0x524A5E).
-            int swapped;
+            BOOLEnum swapped;
             do {
-                tribeIDThenSortIdx = 0;
-                swapped = 0;
-                for (; DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx].tile1 != 0;
-                    ++tribeIDThenSortIdx) {
-                    if (DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx].tile2OrAHelper
-                            == 0
-                        || DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1].tile1
-                            == 0
-                        || DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1]
-                                .tile2OrAHelper
+                // zeroed before the flag, as in the original (declared in the for, the two stores swap)
+                int sortIndex = 0;
+                swapped = FALSE;
+                for (; DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex].tile1 != 0;
+                    ++sortIndex) {
+                    if (DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex].tile2OrAHelper == 0
+                        || DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex + 1].tile1 == 0
+                        || DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex + 1].tile2OrAHelper
                             == 0) {
                         break;
                     }
-                    if (DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx]
-                            .tile3OrAnotherHelper
-                        > DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1]
+                    if (DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex].tile3OrAnotherHelper
+                        > DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex + 1]
                             .tile3OrAnotherHelper) {
-                        swapped = 1;
-                        int const tile1
-                            = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx].tile1;
-                        DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx].tile1
-                            = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1]
-                                  .tile1;
-                        DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1].tile1
-                            = tile1;
+                        swapped = TRUE;
+                        int const tile1 = DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex].tile1;
+                        DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex].tile1
+                            = DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex + 1].tile1;
+                        DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex + 1].tile1 = tile1;
                         int const tile2
-                            = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx]
+                            = DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex].tile2OrAHelper;
+                        DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex].tile2OrAHelper
+                            = DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex + 1]
                                   .tile2OrAHelper;
-                        DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx].tile2OrAHelper
-                            = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1]
-                                  .tile2OrAHelper;
-                        DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1]
-                            .tile2OrAHelper = tile2;
-                        int const cost
-                            = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx]
+                        DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex + 1].tile2OrAHelper
+                            = tile2;
+                        int const cost = DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex]
+                                             .tile3OrAnotherHelper;
+                        DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex].tile3OrAnotherHelper
+                            = DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex + 1]
                                   .tile3OrAnotherHelper;
-                        DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx]
-                            .tile3OrAnotherHelper
-                            = DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1]
-                                  .tile3OrAnotherHelper;
-                        DAT_PathFindingState::instance.searchQueue.destinationsArray[tribeIDThenSortIdx + 1]
-                            .tile3OrAnotherHelper = cost;
+                        DAT_PathFindingState::instance.searchQueue.destinationsArray[sortIndex + 1].tile3OrAnotherHelper
+                            = cost;
                     }
                 }
-            } while (swapped != 0);
+            } while (swapped);
             // The read index is declared before the write index: the original zeroes the write index first
             // (0x524AB6) and tests the first entry against it.
             int i = 0;

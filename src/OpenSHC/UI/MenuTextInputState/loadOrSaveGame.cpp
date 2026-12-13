@@ -6,10 +6,10 @@
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/SaveLoadMap.func.hpp"
+#include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
-#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 #include "OpenSHC/Globals/DAT_MinimapViewState.hpp"
@@ -17,54 +17,55 @@
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 #include "OpenSHC/Globals/DAT_UserTextHandlerState.hpp"
 #include "OpenSHC/Globals/INT_00b95b64.hpp"
+#include "OpenSHC/Globals/MSVC_SecurityCookie.hpp"
 
 namespace OpenSHC {
 namespace UI {
 
-    /*
-      Opens the load or save dialog: lists the saved games (*.sav, or *.msv in multiplayer), resets the list view and
-      restores the last selection of that dialog.
-     */
+    using Game::GameMode;
+    using Synchrony::GameCommandType;
+    using UI::Enums::MenuModalType;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x004968A0
     void MenuTextInputState::loadOrSaveGame(int action)
     {
         if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
             && DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
-            && DAT_GameSynchronyState::instance.saveRelated == 1 && action == UI::Enums::MMT_SAVE_MAP) {
+            && DAT_GameSynchronyState::instance.saveRelated == 1 && action == 10) {
             MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::clearAnyOtherModalDialogs, this)();
             return;
         }
-        DAT_MouseState::instance.waitCursorToggle = TRUE;
+        DAT_MouseState::instance.waitCursorToggle = 1;
         MACRO_CALL(UI::Helpers_Func::SetCursorDependingOnProgramState)();
-        MACRO_CALL(OS_Func::_memset)(
-            DAT_MinimapViewState::instance.loadedMiniMap, 0, sizeof(DAT_MinimapViewState::instance.loadedMiniMap));
+        MACRO_CALL(OS_Func::_memset)(DAT_MinimapViewState::instance.loadedMiniMap, 0, 80000);
         INT_00b95b64::instance = 1;
         if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
             && DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
             std::string savesPath(DAT_ResourceManager::instance.paths_getSavesPath(true));
-            savesPath += S__MSV_005A75D4;
+            savesPath.append("*.msv", 5);
             MACRO_CALL_MEMBER(IO::ResourceManager_Func::discoverMapFiles, DAT_ResourceManager::ptr)(savesPath.c_str());
             this->fileListEntryCount = DAT_ResourceManager::instance.mapFileCounter;
             for (int i = 0; i < DAT_ResourceManager::instance.mapFileCounter; i++) {
                 this->DAT_ArrayOfMapIndices[i] = i;
-                // fixme: the original writes one entry before index i, so i = 0 writes the field before the array
+                // indexed by map number, which counts from 1
                 this->DAT_ArrayOfMapIndices2[i - 1] = 1;
-                if (action != UI::Enums::MMT_SAVE_MAP) {
+                if (action != 10) {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = i;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Synchrony::GCT_UNKNOWN_50);
+                        (Synchrony::GameCommandType)(Synchrony::GCT_LOAD_MAP_HEADER
+                            | Synchrony::GCT_MULTIPLAYER_INITIATE_ANNOUNCE_HOST));
                 }
             }
         } else {
             std::string savesPath(DAT_ResourceManager::instance.paths_getSavesPath(true));
-            savesPath += S__SAV_005A75CC;
+            savesPath.append("*.sav", 5);
             MACRO_CALL_MEMBER(IO::ResourceManager_Func::discoverMapFiles, DAT_ResourceManager::ptr)(savesPath.c_str());
             this->fileListEntryCount = DAT_ResourceManager::instance.mapFileCounter;
             for (int i = 0; i < DAT_ResourceManager::instance.mapFileCounter; i++) {
                 this->DAT_ArrayOfMapIndices[i] = i;
             }
         }
-        DAT_MouseState::instance.waitCursorToggle = FALSE;
+        DAT_MouseState::instance.waitCursorToggle = 0;
         this->fileListSortOrder = 0;
         this->menuLoadGameRelativeSelectionOffset = 0;
         if (!this->fileListEntryCount) {
@@ -73,11 +74,11 @@ namespace UI {
             this->menuLoadGameRelativeSelectionIndex = 0;
         }
         this->lastListClickTime = 0;
-        this->lastClickedListIndex = -1;
+        this->lastClickedListIndex = 0xffffffff;
         this->DAT_ArrayOfMapU3EndInt2 = 0;
-        this->previewedListIndex = -1;
-        this->fileListVisibleRowCount = 16;
-        if (action == UI::Enums::MMT_LOAD_MAP) {
+        this->previewedListIndex = 0xffffffff;
+        this->fileListVisibleRowCount = 0x10;
+        if (action == 9) {
             MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText, this)(
                 UI::Enums::MMT_LOAD_MAP);
             this->fileListContext = 1;
@@ -95,10 +96,10 @@ namespace UI {
         } else {
             MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText, this)(
                 UI::Enums::MMT_SAVE_MAP);
-            DAT_UserTextHandlerState::instance.allowUserTextInput = FALSE;
+            DAT_UserTextHandlerState::instance.allowUserTextInput = 0;
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(2);
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::moveCursorToEnd, DAT_UserTextHandlerState::ptr)();
-            DAT_UserTextHandlerState::instance.allowUserTextInput = TRUE;
+            DAT_UserTextHandlerState::instance.allowUserTextInput = 1;
             this->fileListContext = 3;
             // restore where the list was left, unless that is past its end now
             if (this->menuLoadGameRelativeSelectionIndex != -1) {
@@ -115,6 +116,5 @@ namespace UI {
         MACRO_CALL(UI::MenuItems::SaveLoadMap_Func::MenuItemActionHandler_SaveLoadMap_TableHeader)(
             -1 - this->fileListSortOrder);
     }
-
-} // namespace UI
-} // namespace OpenSHC
+}
+}

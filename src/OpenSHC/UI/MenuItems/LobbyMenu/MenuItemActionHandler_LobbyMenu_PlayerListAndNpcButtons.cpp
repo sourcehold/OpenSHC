@@ -119,13 +119,13 @@ namespace UI {
             if (!DAT_GameSynchronyState::instance.isHost) {
                 return;
             }
-            // -201 is the round table's first row. The slot is read as a char (an int tested with `< 1` loses
-            // the byte test, and the match).
-            char const slot = DAT_GameSynchronyState::instance.DAT_RoundTableOrderArray[-buttonID - 200];
-            if (slot <= 0) {
+            // -201 is the round table's first row. The slot is read twice through row, as the original reads it:
+            // read once into a local, the -200 goes into the array's address and every register after it differs.
+            int const row = -buttonID - 200;
+            if (DAT_GameSynchronyState::instance.DAT_RoundTableOrderArray[row] <= 0) {
                 return;
             }
-            int const playerID = slot;
+            int const playerID = DAT_GameSynchronyState::instance.DAT_RoundTableOrderArray[row];
             if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
                 return;
             }

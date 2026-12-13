@@ -1,7 +1,6 @@
 #include "../AIVState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 
@@ -12,32 +11,28 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004ED0B0
     void AIVState::rotateAIV(int orientation)
     {
-        if (orientation == Map::Enums::MO_NORTH) {
+        if (orientation == 0) {
             return;
         }
-        if (orientation == Map::Enums::MO_WEST) {
-            for (int y = 0; y < countof(this->steps); ++y) {
-                for (int x = 0; x < countof(this->steps[0]); ++x) {
-                    this->rotatedConstructions[x][countof(this->steps) - 1 - y]
-                        = this->constructions[y * countof(this->steps[0]) + x];
-                    this->rotatedSteps[x][countof(this->steps) - 1 - y] = this->steps[y][x];
+        if (orientation == 6) {
+            for (int y = 0; y < 100; ++y) {
+                for (int x = 0; x < 100; ++x) {
+                    this->rotatedConstructions[x][99 - y] = this->constructions[y * 100 + x];
+                    this->rotatedSteps[x][99 - y] = this->steps[y][x];
                 }
             }
-        } else if (orientation == Map::Enums::MO_SOUTH) {
-            for (int y = 0; y < countof(this->steps); ++y) {
-                for (int x = 0; x < countof(this->steps[0]); ++x) {
-                    this->rotatedConstructions[countof(this->steps) - 1 - y][countof(this->steps[0]) - 1 - x]
-                        = this->constructions[y * countof(this->steps[0]) + x];
-                    this->rotatedSteps[countof(this->steps) - 1 - y][countof(this->steps[0]) - 1 - x]
-                        = this->steps[y][x];
+        } else if (orientation == 4) {
+            for (int y = 0; y < 100; ++y) {
+                for (int x = 0; x < 100; ++x) {
+                    this->rotatedConstructions[99 - y][99 - x] = this->constructions[y * 100 + x];
+                    this->rotatedSteps[99 - y][99 - x] = this->steps[y][x];
                 }
             }
-        } else if (orientation == Map::Enums::MO_EAST) {
-            for (int y = 0; y < countof(this->steps); ++y) {
-                for (int x = 0; x < countof(this->steps[0]); ++x) {
-                    this->rotatedConstructions[countof(this->steps[0]) - 1 - x][y]
-                        = this->constructions[y * countof(this->steps[0]) + x];
-                    this->rotatedSteps[countof(this->steps[0]) - 1 - x][y] = this->steps[y][x];
+        } else if (orientation == 2) {
+            for (int y = 0; y < 100; ++y) {
+                for (int x = 0; x < 100; ++x) {
+                    this->rotatedConstructions[99 - x][y] = this->constructions[y * 100 + x];
+                    this->rotatedSteps[99 - x][y] = this->steps[y][x];
                 }
             }
         }
@@ -47,5 +42,5 @@ namespace AI {
             sizeof(this->rotatedSteps), this->rotatedSteps, this->steps);
     }
 
-} // namespace AI
-} // namespace OpenSHC
+}
+}

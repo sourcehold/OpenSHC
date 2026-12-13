@@ -1,54 +1,51 @@
 #include "../ViewportRenderState.func.hpp"
 
+#include "OpenSHC/Map/MapConstants.hpp"
+
 namespace OpenSHC {
 namespace Rendering {
+
+    using namespace OpenSHC::Map;
+
+    // half the map width, the widest rows of the diamond
+    enum { HALF_MAP = MC_MAP_XY_LIMIT / 2 };
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004E2050
     void ViewportRenderState::setTileSystemMemoryLookupArrays()
     {
         int tileNumber = 0;
-        int tileGrid[160000];
-        for (int i = 0; i < 160000; i++) {
+        int tileGrid[MC_MAP_XY_LIMIT * MC_MAP_XY_LIMIT];
+        for (int i = 0; i < countof(tileGrid); i++) {
             tileGrid[i] = 0;
         }
 
         // the map is a diamond: rows grow by two tiles down to the middle, then shrink again
-        int rowFirstColumn = 199;
+        int rowFirstColumn = HALF_MAP - 1;
         int rowWidth = 2;
-        int rowSpan = 398;
         int row;
-        for (row = 0; row < 200; row++) {
-            this->translationMatrix[row].distanceToCenter = rowSpan / 2;
+        for (row = 0; row < HALF_MAP; row++) {
+            this->translationMatrix[row].distanceToCenter = (MC_MAP_XY_LIMIT - rowWidth) / 2;
             this->translationMatrix[row].firstTileOfRow = tileNumber;
-            this->translationMatrix[row].addXgetTile = tileNumber - rowSpan / 2;
-            int x = rowFirstColumn;
-            for (int column = 0; column < rowWidth; column++) {
-                tileGrid[row * 400 + x] = tileNumber;
-                x++;
-                tileNumber++;
+            this->translationMatrix[row].addXgetTile = tileNumber - (MC_MAP_XY_LIMIT - rowWidth) / 2;
+            for (int column = 0; column < rowWidth; column++, tileNumber++) {
+                tileGrid[rowFirstColumn + row * MC_MAP_XY_LIMIT + column] = tileNumber;
             }
-            rowSpan -= 2;
-            rowFirstColumn--;
             rowWidth += 2;
+            rowFirstColumn--;
         }
-        rowSpan = 400 - rowWidth;
-        for (; row < 400; row++) {
+        for (; row < MC_MAP_XY_LIMIT; row++) {
             rowFirstColumn++;
-            rowSpan += 2;
             rowWidth -= 2;
-            this->translationMatrix[row].distanceToCenter = rowSpan / 2;
+            this->translationMatrix[row].distanceToCenter = (MC_MAP_XY_LIMIT - rowWidth) / 2;
             this->translationMatrix[row].firstTileOfRow = tileNumber;
-            this->translationMatrix[row].addXgetTile = tileNumber - rowSpan / 2;
-            int x = rowFirstColumn;
-            for (int column = 0; column < rowWidth; column++) {
-                tileGrid[row * 400 + x] = tileNumber;
-                x++;
-                tileNumber++;
+            this->translationMatrix[row].addXgetTile = tileNumber - (MC_MAP_XY_LIMIT - rowWidth) / 2;
+            for (int column = 0; column < rowWidth; column++, tileNumber++) {
+                tileGrid[row * MC_MAP_XY_LIMIT + rowFirstColumn + column] = tileNumber;
             }
         }
-        this->translationMatrix[row].distanceToCenter = (400 - rowWidth) / 2;
+        this->translationMatrix[row].distanceToCenter = (MC_MAP_XY_LIMIT - rowWidth) / 2;
         this->translationMatrix[row].firstTileOfRow = tileNumber;
-        this->translationMatrix[row].addXgetTile = tileNumber - (400 - rowWidth) / 2;
+        this->translationMatrix[row].addXgetTile = tileNumber - (MC_MAP_XY_LIMIT - rowWidth) / 2;
 
         for (int i = 0; i < 8; i++) {
             this->screenPointToTileNumber[i] = 0;
@@ -57,122 +54,126 @@ namespace Rendering {
 
         // orientation 0
         int startX = 0;
-        int startY = 199;
-        for (int r = 200; r > 0; r--) {
+        int startY = HALF_MAP - 1;
+        for (int r = HALF_MAP; r > 0; r--) {
             int x = startX;
             int y = startY;
-            for (int n = 200; n > 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
+            for (int n = HALF_MAP; n > 0; n--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * MC_MAP_XY_LIMIT + x];
                 x++;
                 y--;
             }
+            startY++;
             x = startX;
-            y = startY + 1;
-            for (int n = 200; n >= 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
+            y = startY;
+            for (int n = HALF_MAP; n >= 0; n--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * MC_MAP_XY_LIMIT + x];
                 x++;
                 y--;
             }
             startX++;
-            startY++;
         }
         {
-            int y = startY;
-            for (int n = 200; n > 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + startX];
+            int y = MC_MAP_XY_LIMIT_MIN_1;
+            for (int n = HALF_MAP; n > 0; n--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * MC_MAP_XY_LIMIT + startX];
                 startX++;
                 y--;
             }
         }
 
         // orientation 6
-        startX = 199;
-        startY = 399;
-        for (int r = 0; r < 200; r++) {
+        startX = HALF_MAP - 1;
+        startY = MC_MAP_XY_LIMIT_MIN_1;
+        for (int r = 0; r < HALF_MAP; r++) {
             int x = startX;
-            int y = startY;
-            for (int n = 0; n < 200; n++) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
+            int y = startY * MC_MAP_XY_LIMIT;
+            for (int n = 0; n < HALF_MAP; n++) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
+                y -= MC_MAP_XY_LIMIT;
                 x--;
-                y--;
             }
-            startX++;
-            x = startX;
-            y = startY;
-            for (int n = 200; n >= 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
+            int const nextStartX = startX + 1;
+            y = (nextStartX - startX + startY) * MC_MAP_XY_LIMIT;
+            x = nextStartX;
+            int n = nextStartX - startX + HALF_MAP - 1;
+            do {
+                y -= MC_MAP_XY_LIMIT;
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
                 x--;
-                y--;
-            }
+                n--;
+            } while (n >= 0);
+            startX = nextStartX;
             startY--;
         }
         {
-            int y = startY;
-            for (int n = 0; n < 200; n++) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + startX];
+            int y = startY * MC_MAP_XY_LIMIT;
+            for (int n = 0; n < HALF_MAP; n++) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + startX];
                 startX--;
-                y--;
+                y -= MC_MAP_XY_LIMIT;
             }
         }
 
         // orientation 4
-        startX = 199;
-        startY = 200;
-        while (startY > 0) {
-            int y = startY;
-            for (int i = 200; i > 0; i--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[startX + y * 400 + i];
-                y++;
+        int column = HALF_MAP - 1;
+        int rowBase;
+        for (rowBase = HALF_MAP * MC_MAP_XY_LIMIT; rowBase > 0;) {
+            int y = rowBase;
+            for (int dx = HALF_MAP; dx > 0; dx--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[column + y + dx];
+                y += MC_MAP_XY_LIMIT;
             }
-            y = startY - 1;
-            for (int i = 200; i >= 0; i--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[startX + y * 400 + i];
-                y++;
+            rowBase -= MC_MAP_XY_LIMIT;
+            y = rowBase;
+            for (int dx = HALF_MAP; dx >= 0; dx--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[column + y + dx];
+                y += MC_MAP_XY_LIMIT;
             }
-            startX--;
-            startY--;
+            column--;
         }
         {
-            int y = startY;
-            for (int i = 200; i > 0; i--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[startX + y * 400 + i];
-                y++;
+            int y = rowBase;
+            for (int dx = HALF_MAP; dx > 0; dx--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[column + y + dx];
+                y += MC_MAP_XY_LIMIT;
             }
         }
 
         // orientation 2
-        startX = 200;
-        startY = 0;
+        int startColumn = HALF_MAP;
+        int rowY = 0;
         do {
-            int x = startX;
-            int y = startY;
-            for (int n = 200; n > 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
+            int x = startColumn;
+            int y = rowY * MC_MAP_XY_LIMIT;
+            for (int n = HALF_MAP; n > 0; n--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
                 x++;
-                y++;
+                y += MC_MAP_XY_LIMIT;
             }
-            x = startX - 1;
-            y = startY;
-            for (int n = 200; n >= 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + x];
+            int const nextStartColumn = startColumn - 1;
+            x = nextStartColumn;
+            y = (nextStartColumn - startColumn + 1 + rowY) * MC_MAP_XY_LIMIT;
+            for (int n = HALF_MAP; n >= 0; n--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + x];
                 x++;
-                y++;
+                y += MC_MAP_XY_LIMIT;
             }
-            startX--;
-            startY++;
-        } while (startX > 0);
+            rowY++;
+            startColumn = nextStartColumn;
+        } while (startColumn > 0);
         {
-            int y = startY;
-            for (int n = 200; n > 0; n--) {
-                this->screenPointToTileNumber[screenIndex++] = tileGrid[y * 400 + startX];
-                startX++;
-                y++;
+            int y = rowY * MC_MAP_XY_LIMIT;
+            for (int n = HALF_MAP; n > 0; n--) {
+                this->screenPointToTileNumber[screenIndex++] = tileGrid[y + startColumn];
+                startColumn++;
+                y += MC_MAP_XY_LIMIT;
             }
         }
 
-        for (int y = 0; y < 400; y++) {
-            for (int x = 0; x < 400; x++) {
-                this->DAT_BinaryTileMap400x400[y * 400 + x] = tileGrid[y * 400 + x] > 0;
+        for (int y = 0; y < MC_MAP_XY_LIMIT; y++) {
+            for (int x = 0; x < MC_MAP_XY_LIMIT; x++) {
+                this->DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] = tileGrid[y * MC_MAP_XY_LIMIT + x] > 0;
             }
         }
     }

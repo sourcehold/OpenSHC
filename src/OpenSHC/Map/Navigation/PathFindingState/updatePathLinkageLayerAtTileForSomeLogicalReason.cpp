@@ -1,5 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 
@@ -7,94 +9,98 @@ namespace OpenSHC {
 namespace Map {
     namespace Navigation {
 
-        /*
-          WARNING: Enum "MappersEnum": Some values do not have unique names
-         */
-        /*
-          decompilerscript: committed: 2025-01-30 21:57:43.216000
-         */
+        using namespace OpenSHC::Map::LogicHelpers;
+
+        // Copies the linkage bits of tile to its eight neighbours: a neighbour gets the bit pointing back at tile set
+        // when tile links towards it, and cleared otherwise. Border tiles and blocked tiles are left alone.
         // FUNCTION: STRONGHOLDCRUSADER 0x00499DC0
         void PathFindingState::updatePathLinkageLayerAtTileForSomeLogicalReason(int tile, int y)
         {
-            int* _ptrY;
-            int iVar3;
-            int uVar4;
-            int uVar5;
-            int iVar2 = tile;
-            uVar5 = 4;
-            int bVar1 = (char)DAT_TileMapState::instance.PathLinkageLayer[tile];
-            _ptrY = DAT_TileMapState::instance.directionTranslationMatrix[y] + 1;
+            // fixme: four directions per pass, written out, and the passes counted in the parameter tile: a plain
+            // loop over the eight directions costs 0.7 points (MSVC then counts the directions, not the passes);
+            // a separate pass counter or an outer loop stepping by 4 changes the code as well
+            int* pDirectionOffset;
+            int neighbour;
+            int backDirection;
+            int backIndex; // direction + 4, the opposite direction modulo 8
+            int const centerTile = tile;
+            backIndex = 4;
+            int const linkage = (char)DAT_TileMapState::instance.PathLinkageLayer[tile];
+            pDirectionOffset = DAT_TileMapState::instance.directionTranslationMatrix[y] + 1;
             tile = 2;
             do {
-                iVar3 = (*(int (*)[8])(_ptrY + -1))[0] + iVar2;
-                if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
-                    && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 4])
+                neighbour = pDirectionOffset[-1] + centerTile;
+                if ((DAT_TileMapState::instance.LogicLayer[neighbour] & (L_BORDER | L_BORDER_EDGE)) == 0
+                    && (DAT_TileMapState::instance.LogicLayer[neighbour]
+                           & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
+                               | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
                         == 0) {
-                        uVar4 = uVar5 % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            & ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
+                    if ((linkage & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backIndex - 4])
+                        == 0) {
+                        backDirection = backIndex % 8;
+                        DAT_TileMapState::instance.PathLinkageLayer[neighbour]
+                            &= ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backDirection];
                     } else {
-                        uVar4 = uVar5 % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            | DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
+                        backDirection = backIndex % 8;
+                        DAT_TileMapState::instance.PathLinkageLayer[neighbour]
+                            |= DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backDirection];
                     }
                 }
-                iVar3 = *_ptrY + iVar2;
-                if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
-                    && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 3])
+                neighbour = pDirectionOffset[0] + centerTile;
+                if ((DAT_TileMapState::instance.LogicLayer[neighbour] & (L_BORDER | L_BORDER_EDGE)) == 0
+                    && (DAT_TileMapState::instance.LogicLayer[neighbour]
+                           & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
+                               | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
                         == 0) {
-                        uVar4 = (uVar5 + 1) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            & ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
+                    if ((linkage & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backIndex - 3])
+                        == 0) {
+                        backDirection = (backIndex + 1) % 8;
+                        DAT_TileMapState::instance.PathLinkageLayer[neighbour]
+                            &= ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backDirection];
                     } else {
-                        uVar4 = (uVar5 + 1) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            | DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
+                        backDirection = (backIndex + 1) % 8;
+                        DAT_TileMapState::instance.PathLinkageLayer[neighbour]
+                            |= DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backDirection];
                     }
                 }
-                iVar3 = _ptrY[1] + iVar2;
-                if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
-                    && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 2])
+                neighbour = pDirectionOffset[1] + centerTile;
+                if ((DAT_TileMapState::instance.LogicLayer[neighbour] & (L_BORDER | L_BORDER_EDGE)) == 0
+                    && (DAT_TileMapState::instance.LogicLayer[neighbour]
+                           & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
+                               | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
                         == 0) {
-                        uVar4 = (uVar5 + 2) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            & ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
+                    if ((linkage & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backIndex - 2])
+                        == 0) {
+                        backDirection = (backIndex + 2) % 8;
+                        DAT_TileMapState::instance.PathLinkageLayer[neighbour]
+                            &= ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backDirection];
                     } else {
-                        uVar4 = (uVar5 + 2) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            | DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
+                        backDirection = (backIndex + 2) % 8;
+                        DAT_TileMapState::instance.PathLinkageLayer[neighbour]
+                            |= DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backDirection];
                     }
                 }
-                iVar3 = _ptrY[2] + iVar2;
-                if ((DAT_TileMapState::instance.LogicLayer[iVar3] & 0x30U) == 0
-                    && (DAT_TileMapState::instance.LogicLayer[iVar3] & 0x4a5014b1U) == 0) {
-                    if ((bVar1 & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar5 - 1])
+                neighbour = pDirectionOffset[2] + centerTile;
+                if ((DAT_TileMapState::instance.LogicLayer[neighbour] & (L_BORDER | L_BORDER_EDGE)) == 0
+                    && (DAT_TileMapState::instance.LogicLayer[neighbour]
+                           & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
+                               | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
                         == 0) {
-                        uVar4 = (uVar5 + 3) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            & ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
+                    if ((linkage & (char)DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backIndex - 1])
+                        == 0) {
+                        backDirection = (backIndex + 3) % 8;
+                        DAT_TileMapState::instance.PathLinkageLayer[neighbour]
+                            &= ~DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backDirection];
                     } else {
-                        uVar4 = (uVar5 + 3) % 8;
-                        DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            = DAT_TileMapState::instance.PathLinkageLayer[iVar3]
-                            | DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[uVar4];
+                        backDirection = (backIndex + 3) % 8;
+                        DAT_TileMapState::instance.PathLinkageLayer[neighbour]
+                            |= DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[backDirection];
                     }
                 }
-                _ptrY = _ptrY + 4;
-                tile = tile + -1;
-                uVar5 = uVar5 + 4;
+                pDirectionOffset += 4;
+                tile--;
+                backIndex += 4;
             } while (tile != 0);
-            return;
         }
 
     }

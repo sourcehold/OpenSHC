@@ -24,11 +24,9 @@ namespace Input {
         void operator=(InsertKeyState const&);
 
     public:
-        InsertKeyState() {};
-        ~InsertKeyState() {};
+        ~InsertKeyState();
 
-        // Constructor
-        InsertKeyState* Constructor_InsertKeyState();
+        InsertKeyState();
     };
 
     static_assert_cpp98_obj(sizeof(InsertKeyState) == 8, InsertKeyState);

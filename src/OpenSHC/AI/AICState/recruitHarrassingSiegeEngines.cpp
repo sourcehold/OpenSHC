@@ -4,12 +4,14 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/AI/Tribes/AITribeIndex.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Enums/MapOrientation.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
 #include "OpenSHC/Map/Units/Unit.hpp"
@@ -28,25 +30,18 @@
 namespace OpenSHC {
 namespace AI {
 
-    using OpenSHC::AI::Tribes::AITribeType;
     using OpenSHC::Map::MappersEnum;
-    using OpenSHC::Map::Buildings::BuildingType;
-    using OpenSHC::Map::Units::SomeTribeBehaviorType;
-    using OpenSHC::Map::Units::Unit;
-    using OpenSHC::Map::Units::UnitInstructionType;
-    using OpenSHC::Map::Units::UnitLogicState;
-    using OpenSHC::Map::Units::UnitType;
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004CD2A0
     void AICState::recruitHarrassingSiegeEngines(int playerID)
     {
         int aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
-        int engineersGuild = DAT_GameState::instance.playerDataArray[playerID]
-                                 .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
-                                 .id;
+        int engineersGuildID = DAT_GameState::instance.playerDataArray[playerID]
+                                   .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
+                                   .id;
 
-        if (aiType == 0) {
+        if (aiType == OpenSHC::AI::AIT_NULL) {
             return;
         }
         if (DAT_GameState::instance.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
@@ -61,7 +56,7 @@ namespace AI {
         }
 
         if (DAT_GameState::instance.playerDataArray[playerID].harrasingEngineRecruitTimeout != 0) {
-            DAT_GameState::instance.playerDataArray[playerID].harrasingEngineRecruitTimeout -= 1;
+            --DAT_GameState::instance.playerDataArray[playerID].harrasingEngineRecruitTimeout;
             return;
         }
 
@@ -84,17 +79,17 @@ namespace AI {
             hasEngineers = TRUE;
         if (!hasEngineers) {
             // Not enough engineers yet: recruit one at the engineers guild
-            if (DAT_GameState::instance.playerDataArray[playerID].canStartSpending == 0
+            if (!DAT_GameState::instance.playerDataArray[playerID].canStartSpending
                 || DAT_GameState::instance.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
                     < 30
-                || engineersGuild <= 0
-                || DAT_BuildingsState::instance.buildings[engineersGuild].buildingType
+                || engineersGuildID <= 0
+                || DAT_BuildingsState::instance.buildings[engineersGuildID].buildingType
                     != OpenSHC::Map::Buildings::BT_ENGINEERSGUILD) {
                 return;
             }
 
-            uint unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::nonEuroRecruit, DAT_UnitsState::ptr)(
-                OpenSHC::Map::Units::UT_E_ENGINEER, engineersGuild, playerID, 0);
+            int unitID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::nonEuroRecruit, DAT_UnitsState::ptr)(
+                OpenSHC::Map::Units::UT_E_ENGINEER, engineersGuildID, playerID, 0);
             if (unitID == 0) {
                 return;
             }
@@ -117,6 +112,7 @@ namespace AI {
             DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = OpenSHC::AI::AIUBT_HARASS_SIEGE;
         } else {
             // Enough engineers: pick the next siege engine from the AIC list and place its tent
+            // the AIC lists eight harassing siege engines, HarassingSiegeEngine1 to HarassingSiegeEngine8
             if (DAT_GameState::instance.playerDataArray[playerID].harrassingSiegeEnginesIndex >= 8) {
                 DAT_GameState::instance.playerDataArray[playerID].harrassingSiegeEnginesIndex = 0;
             }
@@ -139,10 +135,11 @@ namespace AI {
             DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType
                 = OpenSHC::Map::Units::STBT_0x410_SIEGE_EQUIPMENT_CONSTRUCTION;
 
-            // Place the siege tent
+            // Place the siege tent (building size 3) at the AIV grid spot; a grid cell is 5 tiles
             MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID,
                 DAT_AIVState::instance.buildingApproriateGridXPosition * 5,
-                DAT_AIVState::instance.buildingAppropriateGridYPosition * 5, siegeEngineToBuild, 3, 15);
+                DAT_AIVState::instance.buildingAppropriateGridYPosition * 5, siegeEngineToBuild, 3,
+                OpenSHC::Map::Enums::MO_NONE);
             if (DAT_TileMapState::instance.buildingPlacementFail) {
                 return;
             }

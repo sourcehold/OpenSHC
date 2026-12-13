@@ -52,14 +52,12 @@ namespace Map {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState
                 = OpenSHC::Map::Units::ULS_REMOVE;
         } else {
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                    == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk
-                || DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                    == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk
-                || DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                    == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk
-                || DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
-                    == OpenSHC::Map::Units::States::US_DISAPPEAR) {
+            UnitStateShort const workerState
+                = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic;
+            if (workerState == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk
+                || workerState == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk
+                || workerState == OpenSHC::Map::Units::States::US_FIRE_WEAPONUnk
+                || workerState == OpenSHC::Map::Units::States::US_DISAPPEAR) {
                 if (DAT_BuildingsState::instance.buildings[building]
                         .workerID[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workerIndex]
                     == DAT_CurrentUnitSlotID::instance) {
@@ -169,7 +167,8 @@ namespace Map {
                 DAT_CurrentUnitSlotID::instance);
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
                 = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].engineerManningSiegeStateRef_checkType = -1;
+            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].engineerManningSiegeStateRef_checkType
+                = 0xff;
         } else if (state == OpenSHC::Map::Units::States::US_RELOAD_WEAPONUnk) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSheetFrameOffset = 1;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 8;

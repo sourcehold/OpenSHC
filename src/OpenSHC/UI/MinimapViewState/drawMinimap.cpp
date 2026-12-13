@@ -203,7 +203,7 @@ namespace UI {
             DAT_PencilRenderCore::instance.horizontalByteSize = sizeof(this->loadedMiniMap[0]);
             this->someMiniMapCounterTill4 = 0;
         } else {
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::setupPencilSurface, DAT_PencilRenderCore::ptr)();
+            MACRO_CALL_MEMBER(Drawing::PencilRenderCore_Func::setupPencilSurface, DAT_PencilRenderCore::ptr)();
         }
         if (intoPreview != 0) {
             if (DAT_TileMapState::instance.mapSize == Map::MC_MAP_SIZE_160) {
@@ -563,7 +563,7 @@ namespace UI {
             } else if (boxY + boxHeight >= yPos + blitHeight) {
                 boxHeight = blitHeight - boxY + yPos;
             }
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
+            MACRO_CALL_MEMBER(Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
                 boxX, boxY, boxX + boxWidth, boxY + boxHeight, -1);
         }
     }

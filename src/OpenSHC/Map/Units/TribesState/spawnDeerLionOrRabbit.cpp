@@ -55,10 +55,8 @@ namespace Map {
             if (unitType == Map::Units::UT_RABBIT
                 && DAT_GameState::instance.mapAndTime.eventCountdownRabbitInfestation) {
                 chance = 110;
-            } else if (size < herdMinSize) {
-                chance = 25;
             } else {
-                chance = 100;
+                chance = size < herdMinSize ? 25 : 100;
             }
             if (chance > roll) {
                 return FALSE;

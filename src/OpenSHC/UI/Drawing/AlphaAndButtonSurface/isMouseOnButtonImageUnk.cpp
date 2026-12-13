@@ -70,9 +70,9 @@ namespace UI {
                     .alphaGmIdUnk_0xc,
                 DAT_CurrentButtonPictureInGm::instance, 0, 0);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            ushort const pixel
-                = surface[this->currentImageWidth * (DAT_MouseState::instance.screenSpaceY - DAT_ButtonY::instance)
-                    + (DAT_MouseState::instance.screenSpaceX - DAT_ButtonX::instance)];
+            POINT const mouseOnButton = { DAT_MouseState::instance.screenSpaceX - DAT_ButtonX::instance,
+                DAT_MouseState::instance.screenSpaceY - DAT_ButtonY::instance };
+            ushort const pixel = surface[this->currentImageWidth * mouseOnButton.y + mouseOnButton.x];
             char const alpha = pixel & 0x1f;
             if (pixel != (ushort)COL_MAGENTA::instance.shortValue && alpha >= 31) {
                 return TRUE;

@@ -275,9 +275,11 @@ namespace Map {
                     int _approachY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_approachTile];
                     int _approachX
                         = _approachTile - DAT_ViewportRenderState::instance.translationMatrix[_approachY].addXgetTile;
-                    int _approachDistanceX = _microX - _approachX * 8;
-                    if (_approachDistanceX < 0) {
-                        _approachDistanceX = -_approachDistanceX;
+                    int _approachDistanceX;
+                    if (_microX > _approachX * 8) {
+                        _approachDistanceX = _microX - _approachX * 8;
+                    } else {
+                        _approachDistanceX = _approachX * 8 - _microX;
                     }
                     int _approachDistance;
                     if (_microY > _approachY * 8) {

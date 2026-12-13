@@ -83,14 +83,14 @@ namespace UI {
             short needed = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
                                .currentlyNeededEmployeeCount;
             if (needed != 0) {
-                int textID;
                 if (employees == 0) {
-                    textID = 3;
-                } else {
-                    textID = needed + 4;
+                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
+                        OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, 3, DAT_ButtonX::instance + 0x96,
+                        DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE);
+                    return;
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, textID, DAT_ButtonX::instance + 0x96,
+                    OpenSHC::DE::SHCDE::TEXT_IN_GENERAL_BUILDINGS, needed + 4, DAT_ButtonX::instance + 0x96,
                     DAT_ButtonY::instance, OpenSHC::Text::TTA_LEFT, 0, 0x12, FALSE);
                 return;
             }
