@@ -112,11 +112,12 @@ namespace UI {
                             (HelpTextToken)DAT_TextEditorState::instance.pendingTokenTypeToSkip);
                         DAT_TextEditorState::instance.pendingTokenTypeToSkip = OpenSHC::Text::Enums::HTT_NONE;
                     }
+                // the gotos enter in front of the length test, which their arms always pass (the original's layout)
+                insert:
                     if (!DAT_TextEditorState::instance.isCustomTextMode
                         || DAT_TextEditorState::instance.customTextMaxLength < 0
                         || (int)wcslen(DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory)
                             < DAT_TextEditorState::instance.customTextMaxLength) {
-                    insert:
                         for (int i = DAT_TextEditorState::instance.customHelpTextLength;
                             i >= DAT_TextEditorState::instance.activeHelpHotspotIndex; --i) {
                             DAT_TextEditorState::instance.DAT_PointerToTemporaryTextMemory[i + 1]
