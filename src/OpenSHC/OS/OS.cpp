@@ -78,9 +78,6 @@ namespace OS {
     // STUB: STRONGHOLDCRUSADER 0x0058099B
     size_t _fwrite(void* _Str, size_t _Size, size_t _Count, FILE* _File) { return fwrite(_Str, _Size, _Count, _File); }
 
-    // STUB: STRONGHOLDCRUSADER 0x00580A1D
-    wchar_t* _wcsncpy(wchar_t* _Dest, wchar_t* _Source, size_t _Count) { return wcsncpy(_Dest, _Source, _Count); }
-
     // STUB: STRONGHOLDCRUSADER 0x00580B69
     int __wcsicmp(wchar_t const* _Str1, wchar_t const* _Str2) { return _wcsicmp(_Str1, _Str2); }
 

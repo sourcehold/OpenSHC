@@ -189,29 +189,14 @@ namespace Audio {
                     ++sortedCount;
                     continue;
                 }
-
-                // This structure may have been one loop. I was unable to create it.
-                // The closets I managed to do was running the loop as long as insertIndex < sortedCount and having the
-                // condition after be insertIndex >= sortedCount. This created almost the required structure, but the
-                // condition was wrong, since it would require and equals. So the most likely thing is that the original
-                // was able to proof that insertIndex could never be bigger then sortedCount. I have no idea how they
-                // managed to do that.
-                int insertIndex = 0;
-                if (sortedCount > 0) {
-                    while (DAT_SFXAmbientEventCountersRescaled::instance[ambientEventIndex]
-                        <= _prioritySortedList[insertIndex].ambientEventCounterRescaled) {
-                        ++insertIndex;
-                        if (insertIndex < sortedCount) {
-                            continue;
-                        }
-                        _prioritySortedList[sortedCount].index = ambientEventIndex;
-                        _prioritySortedList[sortedCount].ambientEventCounterRescaled
-                            = DAT_SFXAmbientEventCountersRescaled::instance[ambientEventIndex];
-                        ++sortedCount;
-                        goto outerLoopEnd; // found no solution so far for this
+                int insertIndex = sortedCount;
+                for (int searchIndex = 0; searchIndex < sortedCount; ++searchIndex) {
+                    if (DAT_SFXAmbientEventCountersRescaled::instance[ambientEventIndex]
+                        > _prioritySortedList[searchIndex].ambientEventCounterRescaled) {
+                        insertIndex = searchIndex;
+                        break;
                     }
                 }
-
                 if (insertIndex == sortedCount) {
                     _prioritySortedList[sortedCount].index = ambientEventIndex;
                     _prioritySortedList[sortedCount].ambientEventCounterRescaled
@@ -219,7 +204,6 @@ namespace Audio {
                     ++sortedCount;
                     continue;
                 }
-
                 for (int shiftIndex = sortedCount - 1; shiftIndex >= insertIndex; --shiftIndex) {
                     _prioritySortedList[shiftIndex + 1].index = _prioritySortedList[shiftIndex].index;
                     _prioritySortedList[shiftIndex + 1].ambientEventCounterRescaled
@@ -229,7 +213,6 @@ namespace Audio {
                 _prioritySortedList[insertIndex].ambientEventCounterRescaled
                     = DAT_SFXAmbientEventCountersRescaled::instance[ambientEventIndex];
                 ++sortedCount;
-            outerLoopEnd:;
             }
 
             if ((DAT_SpeechDefinedData::instance.currentStreamID == 6
@@ -258,7 +241,8 @@ namespace Audio {
                         && (_prioritySortedList[0].ambientEventCounterRescaled
                                - DAT_SFXAmbientEventCountersRescaled::instance[forcedAmbientEventUnk])
                             < 40) {
-                        _pick = forcedAmbientEventUnk;
+                        // the original reads the forced event back from its stack slot here
+                        _pick = *(int volatile*)&forcedAmbientEventUnk;
                     }
                 } else {
                     for (int i = 1; i < sortedCount; ++i) {

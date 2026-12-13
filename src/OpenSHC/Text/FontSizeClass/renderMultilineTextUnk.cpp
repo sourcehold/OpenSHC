@@ -70,6 +70,9 @@ namespace Text {
                 int renderedChars = 0;
                 do {
                     int remainingWidth = maxXPosition - charWidth - _runXPos;
+                    // the original also writes the remaining width to the word start slot (never read again);
+                    // without this store `this` and _runXPos trade their registers
+                    _wordStartIndex = remainingWidth;
                     int wordReceiverBufferLength = strlen(_wordReceiver) + 1;
                     int length = 1;
                     for (; length < wordReceiverBufferLength; ++length) {

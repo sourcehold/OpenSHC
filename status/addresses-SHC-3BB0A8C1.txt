@@ -5389,7 +5389,7 @@ SHC_3BB0A8C1_0x004113C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00411480 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00411540 | 90.0% | interval/delay block: the original keeps index in ebx and reads outpostRelatedUnk2 before the field_0x308 increment, ours after; temps eax/edx swapped from there
+SHC_3BB0A8C1_0x00411540 | 93.0% | garrison scan: the original builds centerY in the register of the half width (add eax, esi) and steps it to yEnd in place, ours in the register of y; tribeID/index spill order and the batchSize register differ after that
 
 SHC_3BB0A8C1_0x004116B0 | 0.0% | Pending
 
@@ -16877,7 +16877,7 @@ SHC_3BB0A8C1_0x0044B890 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0044BCA0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0044BCE0 | 86.2% | Reimplemented, heavy register mismatch, likely to a failure to reimplement one of the original loops
+SHC_3BB0A8C1_0x0044BCE0 | 95.5% | The insert position defaults to sortedCount and a separate index searches, which gives the original's two append copies and its jne on the found path without a goto; the forced ambient event is read back through a volatile read where the original reloads it from its stack slot (94.5 -> 96.9); remaining: the search index and the shift index trade eax/ecx (colouring key 176 against 168 in OrderGlobregs, the original serves the shift index first); a function-level search index and a volatile condition read measure no better
 
 SHC_3BB0A8C1_0x0044BE40 | 0.0% | Pending
 
@@ -18759,7 +18759,7 @@ SHC_3BB0A8C1_0x0045F580 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0045F5B0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0045FDC0 | 70.1% | Reimplemented, but heavy structural mismatch, seems functional
+SHC_3BB0A8C1_0x0045FDC0 | 70.4% | Reimplemented, but heavy structural mismatch, seems functional
 
 SHC_3BB0A8C1_0x0045FEC0 | 0.0% | Pending
 
@@ -18835,7 +18835,7 @@ SHC_3BB0A8C1_0x00461520 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00461550 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00461570 | 90.2% | rewritten from the listing, needs its two /GL lines; left: the character's register (esi in the original) and the place of the insert's entry test
+SHC_3BB0A8C1_0x00461570 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00461750 | 0.0% | Pending
 
@@ -21433,7 +21433,7 @@ SHC_3BB0A8C1_0x00472D60 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00472DD0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00472EF0 | 58.7% | Severe Register Issues, seem functional, but can not be considered done
+SHC_3BB0A8C1_0x00472EF0 | 70.3% | frame 0x84 and all slots match; the inner loop stores the remaining width to the word start slot like the original, which puts this in edi and _runXPos in ebx; remaining: 298 instructions against 301: after getWidthOfText the original holds maxWidth in edx and the y position in eax, takes ecx for a first zero (four stores), the white space width, the alternate line height (test ecx, ecx) and a second zero, and keeps the text width in ecx up to the mode 2 return (mov eax, ecx); ours keeps one zero in edx and reloads the width (840 orders of the seven init statements measured, none gives that allocation); in the inner loop the remaining width and the buffer length trade ebp/edi; seems functional, cannot be considered done
 
 SHC_3BB0A8C1_0x00473300 | 100.0% | Reimplemented
 
@@ -22033,7 +22033,7 @@ SHC_3BB0A8C1_0x00477EA0 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00477EC0 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00477EE0 | 87.5% | Reimplemented, heavy stack reorder mismatch, logic should be sound; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
+SHC_3BB0A8C1_0x00477EE0 | 90.6% | Reimplemented, heavy stack reorder mismatch, logic should be sound; Return value optimization, always needs SHC_3BB0A8C1_0x00477B00 active
 
 SHC_3BB0A8C1_0x00478010 | 0.0% | Pending
 
@@ -23935,7 +23935,7 @@ SHC_3BB0A8C1_0x004940A9 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004940AA | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004940B0 | 92.4% | the sound toggle's zero is kept in eax like the original by holding it in a function-scope local that the reset arms also use (a memory variable, its address is taken there), at the price of one store the original does not have; the slider's min and max are one 8-byte local, which gives all three reset arms the original's slots
+SHC_3BB0A8C1_0x004940B0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004941A0 | 0.0% | Pending
 
@@ -32107,7 +32107,7 @@ SHC_3BB0A8C1_0x004BFE13 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004BFE20 | 84.0% | we tail-merge the 0x13 arm into the identical 0x25 tail, the original keeps its own call sequence; break/if forms and case order score lower
 
-SHC_3BB0A8C1_0x004BFFA0 | 87.6% | the original pushes 0, 0, 0x12 before the branch and the colour as an immediate in each arm; ours keeps the colour in edx. Duplicating the call per arm, a ternary colour or month locals all score lower
+SHC_3BB0A8C1_0x004BFFA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004C0040 | 100.0% | Reimplemented, only the atol call target differs
 
@@ -36987,7 +36987,7 @@ SHC_3BB0A8C1_0x004E7770 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004E7800 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004E7810 | 89.9% | the health-bar arms share one more push before the call than the original (it pushes barX in each arm); unit owner is loaded above the lord test in the original; rest is register naming
+SHC_3BB0A8C1_0x004E7810 | 91.1% | the health-bar arms share one more push before the call than the original (it pushes barX in each arm); unit owner is loaded above the lord test in the original; rest is register naming
 
 SHC_3BB0A8C1_0x004E78D0 | 0.0% | Pending
 
@@ -40343,7 +40343,7 @@ SHC_3BB0A8C1_0x004FA759 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004FA75A | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004FA760 | 98.6% | Instruction selection differs: playerID - 40 is a lea in the original, a sub in ours
+SHC_3BB0A8C1_0x004FA760 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004FA8D0 | 0.0% | Pending
 
@@ -42069,7 +42069,7 @@ SHC_3BB0A8C1_0x00504ED1 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00504EE0 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00504F10 | 78.0% | Asm differs: 0x14-byte stack frame instead of 0x18, stack slots assigned differently
+SHC_3BB0A8C1_0x00504F10 | 87.0% | 87.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs (65.7% without in a narrow build, where main reads 52.7 because that build's LTCG merges the repeated convertCommandBuildingTypeToBuildingType calls): the common loop keeps tile in ebx and spills rotation where the original does the reverse, and the keep sections' second outbuilding adds x where the original reloads originX, so the locals sit as i, originY, originX instead of originX, i, originY
 
 SHC_3BB0A8C1_0x005050F0 | 0.0% | Pending
 
@@ -45775,7 +45775,7 @@ SHC_3BB0A8C1_0x005198C0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00519960 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00519990 | 96.4% | GL; base/index reg order
+SHC_3BB0A8C1_0x00519990 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x005199E0 | 0.0% | Pending
 
@@ -46167,7 +46167,7 @@ SHC_3BB0A8C1_0x0051D690 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051D730 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0051D7F0 | 97.9% | counter load copy (ushort)
+SHC_3BB0A8C1_0x0051D7F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x0051D960 | 0.0% | Pending
 
@@ -50459,7 +50459,7 @@ SHC_3BB0A8C1_0x005326F1 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x005326F2 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00532700 | 78.9% | Asm differs
+SHC_3BB0A8C1_0x00532700 | 93.2% | Asm differs
 
 SHC_3BB0A8C1_0x00532B40 | 0.0% | Pending
 
@@ -50801,7 +50801,7 @@ SHC_3BB0A8C1_0x005340F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00534130 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00534240 | 63.32% | Asm differs
+SHC_3BB0A8C1_0x00534240 | 70.3% | Asm differs
 
 SHC_3BB0A8C1_0x00534380 | 100.0% | Reimplemented
 
@@ -61413,7 +61413,7 @@ SHC_3BB0A8C1_0x00549C70 | 100.0% | Reimplemented (counted: only the address labe
 
 SHC_3BB0A8C1_0x0054A770 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x0054A7B0 | 67.2% | Style pass, asm differs
+SHC_3BB0A8C1_0x0054A7B0 | 77.1% | Style pass, asm differs
 
 SHC_3BB0A8C1_0x0054AA40 | 0.0% | Pending
 
@@ -61837,7 +61837,7 @@ SHC_3BB0A8C1_0x0054B0CB | 0.0% | Pending
 
 SHC_3BB0A8C1_0x0054B0CC | 0.0% | Pending
 
-SHC_3BB0A8C1_0x0054B0D0 | 83.0% | 83.0 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs (78.5% without: one allocator choice left: ebp holds a zero where the original keeps it in edx and gives ebp the targeting type's address; the spill and the epilogue differences follow from it)
+SHC_3BB0A8C1_0x0054B0D0 | 86.6% | 86.6 with OPENSHC_FUNCTION_VISIBILITY_UNITS on, asm differs: the prologue's owner / score registers, the entity type's register, a few load orders and the 16-bit wall micro coordinates (76.4% without: there LTCG sees xyAreValid, which the original has in another unit, and ebp holds a zero where the original keeps it in edx and gives ebp the targeting type's address)
 
 SHC_3BB0A8C1_0x0054BE04 | 0.0% | Pending
 
@@ -67895,7 +67895,7 @@ SHC_3BB0A8C1_0x0058099B | 0.0% | Pending
 
 SHC_3BB0A8C1_0x00580A13 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x00580A1D | 0.0% | Pending
+SHC_3BB0A8C1_0x00580A1D | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00580A5A | 0.0% | Pending
 
