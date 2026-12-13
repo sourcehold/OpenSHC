@@ -50801,7 +50801,7 @@ SHC_3BB0A8C1_0x005340F0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00534130 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00534240 | 63.32% | Asm differs
+SHC_3BB0A8C1_0x00534240 | 70.3% | Asm differs
 
 SHC_3BB0A8C1_0x00534380 | 100.0% | Reimplemented
 

@@ -13,7 +13,6 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00534240
         int UnitsState::stopUnitIfNextToTarget(int unitID)
         {
-            int _unitTile = this->units[unitID].tile;
             uint _targetTile = this->units[unitID].targetedBuildingTile;
             if (_targetTile == 0) {
                 return 0;
@@ -21,6 +20,7 @@ namespace Map {
             if (this->units[unitID].field_0x90 == 0) {
                 return 0;
             }
+            int _unitTile = this->units[unitID].tile;
             uint _tile;
             bool _isAdjacent = false;
             for (int direction = 0; direction < 8; ++direction) {
@@ -32,10 +32,11 @@ namespace Map {
                 }
             }
             if (!_isAdjacent) {
+                // Read through a reference, so this search loads the unit's y again as the original does.
+                short const& _y = this->units[unitID].y;
+                BOOLEnum _isNear = FALSE;
                 /* The original does not leave this loop once it has found the target two tiles away, so the tile
                    tested below is always the one in the last direction. */
-                int _y = this->units[unitID].y;
-                BOOLEnum _isNear = FALSE;
                 for (int direction = 0; direction < 8; ++direction) {
                     _tile = DAT_TileMapState::instance.directionTranslationMatrix[_y][direction] + _unitTile;
                     for (int secondDirection = 0; secondDirection < 8; ++secondDirection) {
