@@ -228,12 +228,12 @@ namespace Map {
                     }
                 }
             }
+            uint _closestTile = 0;
+            int _closestDistance = 100000;
             int _unitY = DAT_ViewportRenderState::instance
                              .tileTranslationMatrix_YComponent[DAT_UnitsState::instance.units[unitID].tile];
             int _unitX = DAT_UnitsState::instance.units[unitID].tile
                 - DAT_ViewportRenderState::instance.translationMatrix[_unitY].addXgetTile;
-            uint _closestTile = 0;
-            int _closestDistance = 100000;
             if (_northTile != 0) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
                     DAT_DirectionAlgorithmState::ptr)(_northTile
