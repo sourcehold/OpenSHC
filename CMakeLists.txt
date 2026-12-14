@@ -140,11 +140,11 @@ endif()
 # implementation removes the unnecessary mov ecx instruction from the callers code.
 file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/compiler-flags-gl.txt" COMPILER_FLAG_GL_FILES)
 
-# Optional, off by default: compile each caller of cmake/function-visibility.txt in one translation unit with the
+# On by default: compile each caller of cmake/function-visibility.txt in one translation unit with the
 # callees whose bodies it must see, instead of relying on /GL. cmake/function-visibility-units.py groups the
 # listed functions and writes one wrapper .cpp per group that #includes its members. The wrappers replace their
 # members in the build, and the members leave the /GL list; the wrappers themselves are built without /GL.
-option(OPENSHC_FUNCTION_VISIBILITY_UNITS "Build the function-visibility.txt groups as wrapper units, not /GL" OFF)
+option(OPENSHC_FUNCTION_VISIBILITY_UNITS "Build the function-visibility.txt groups as wrapper units, not /GL" ON)
 if(OPENSHC_FUNCTION_VISIBILITY_UNITS)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     set(VISIBILITY_DIR "${CMAKE_BINARY_DIR}/function-visibility-units")
@@ -175,7 +175,9 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS)
     endif()
 endif()
 
-set_source_files_properties(${COMPILER_FLAG_GL_FILES} PROPERTIES COMPILE_OPTIONS /GL)
+if(COMPILER_FLAG_GL_FILES)
+    set_source_files_properties(${COMPILER_FLAG_GL_FILES} PROPERTIES COMPILE_OPTIONS /GL)
+endif()
 
 
 
