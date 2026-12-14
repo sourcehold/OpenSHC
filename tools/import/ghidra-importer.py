@@ -19,6 +19,7 @@ from skink.export.enums.enumfamilies import EnumFamily, collect_enum_families
 import pathlib
 from skink.export.styles.style3.exporter import Exporter, BinaryContext, TransformationRules, FileRules
 from skink.utils.unique import unique
+from skink.architecture.lifecycles import build_lifecycles_from_project
 
 from skink.export.context import DEFAULT, Context
 ctx: Context = DEFAULT.copy() # type: ignore
@@ -39,6 +40,9 @@ parser.add_argument("--overwrite-all", default=False, action=argparse.BooleanOpt
 parser.add_argument("--export-cpp", default=False, action=argparse.BooleanOptionalAction)
 parser.add_argument("--dry-run", default=False, action='store_true')
 parser.add_argument("--cache", default=True, action=argparse.BooleanOptionalAction)
+parser.add_argument("--omit-synthetic-functions", default=True, action=argparse.BooleanOptionalAction,
+                    help="Leave the compiler-generated global initializers and atexit destructors out of Init and Meta "
+                         "(--no-omit-synthetic-functions declares them as ordinary functions)")
 args = parser.parse_args()
 
 if args.verbose:
@@ -50,10 +54,17 @@ if args.dry_run:
   print(args)
   exit(0)
 
+static_initializers = None
 if args.gzf:
   # Read the program straight from the gzf with pyghidra, no SARIF export and no cache needed
   logging.log(logging.INFO, f"reading program from: {args.gzf}")
-  project = Project.from_gzf(args.gzf)
+  from skink.ghidra.gzf import open_gzf
+  from skink.ghidra.static_init import find_static_initializers
+  with open_gzf(args.gzf) as program:
+    project = Project.from_program(program)
+    # The compiler-generated initializers of the global objects: these decide which Constructor_* members are real
+    # constructors, see docs/wiki/tutorials/global-constructors-tutorial.md
+    static_initializers = find_static_initializers(program, ["_HoldStrong::Global::Init"])
 else:
   project = Project(args.sarif,
                     cache_objects=args.cache,
@@ -68,6 +79,13 @@ project.build_database(plan_symbols=SymbolsDatabasePlan(store_symbol_result=True
                        plan_function=FunctionDatabasePlan(),
                        clear_cache=args.clear_cache)
 logging.log(logging.INFO, "processing all symbol results: finished")
+
+lifecycles = None
+if static_initializers is not None:
+  lifecycles = build_lifecycles_from_project(static_initializers, project)
+else:
+  logging.warning("constructors and destructors are only recognised when reading a .gzf; "
+                  "Constructor_* members are exported as ordinary methods")
 
 logging.log(logging.INFO, "finding all by location")
 objs: List[BasicResult] = unique(project.find_all_by_location(location="/_HoldStrong", recursive=True, lookup_lsymbols=True))
@@ -160,7 +178,10 @@ namespace UI {
                       0x004778E0: (1,),
                       0x004779F0: (1,),
                       0x00477B00: (1,),
-                    })
+                    },
+                    lifecycles=lifecycles,
+                    omit_synthetic_functions=args.omit_synthetic_functions,
+                    constructed_instance_comment="Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.")
 
 collection = ExportedContentCollection(ignore_duplicates=True)
 
@@ -343,30 +364,24 @@ for obj in objs:
       continue
     collection.add(exporter.export_typedef(td))
 
+def write_injected_header(destination: pathlib.Path, name: str):
+  destination.parent.mkdir(parents=True, exist_ok=True)
+  destination.write_bytes((pathlib.Path(__file__).parent / "injected-headers" / name).read_bytes())
+
 def write_patches(output_dir: pathlib.Path):
   path = (output_dir / "OpenSHC" / "OS.hpp")
   content = path.read_bytes().replace(b"void __cdecl _exit(", b"__declspec(noreturn) void __cdecl _exit(")
   path.write_bytes(content)
 
-  (output_dir / "OpenSHC/Map/Navigation/PathFindingState/" / "LinkageNeighbourAsm.hpp").write_bytes(
-    (pathlib.Path(__file__).parent / "injected-headers" / "LinkageNeighbourAsm.hpp").read_bytes()
-  )
+  write_injected_header(output_dir / "OpenSHC/Map/Navigation/PathFindingState/" / "LinkageNeighbourAsm.hpp", "LinkageNeighbourAsm.hpp")
 
-  (output_dir / "OpenSHC/UI/Drawing/TextureRenderCore/" / "RGB555To565Asm.hpp").write_bytes(
-    (pathlib.Path(__file__).parent / "injected-headers" / "RGB555To565Asm.hpp").read_bytes()
-  )
+  write_injected_header(output_dir / "OpenSHC/UI/Drawing/TextureRenderCore/" / "RGB555To565Asm.hpp", "RGB555To565Asm.hpp")
 
-  (output_dir / "OpenSHC/Map/TileMapState/" / "NeighbourFlagsAsm.hpp").write_bytes(
-    (pathlib.Path(__file__).parent / "injected-headers" / "NeighbourFlagsAsm.hpp").read_bytes()
-  )
+  write_injected_header(output_dir / "OpenSHC/Map/TileMapState/" / "NeighbourFlagsAsm.hpp", "NeighbourFlagsAsm.hpp")
 
-  (output_dir / "OpenSHC/Map/TileMapState/" / "NeighbourFlagsGlobalAsm.hpp").write_bytes(
-    (pathlib.Path(__file__).parent / "injected-headers" / "NeighbourFlagsGlobalAsm.hpp").read_bytes()
-  )
+  write_injected_header(output_dir / "OpenSHC/Map/TileMapState/" / "NeighbourFlagsGlobalAsm.hpp", "NeighbourFlagsGlobalAsm.hpp")
 
-  (output_dir / "OpenSHC/Map/Units/" / "TroopValueState.asm.hpp").write_bytes(
-    (pathlib.Path(__file__).parent / "injected-headers" / "TroopValueState.asm.hpp").read_bytes()
-  )
+  write_injected_header(output_dir / "OpenSHC/Map/Units/" / "TroopValueState.asm.hpp", "TroopValueState.asm.hpp")
 
 if not args.dry_run:
   # TODO: 

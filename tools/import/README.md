@@ -22,6 +22,19 @@ Use `-Gzf "path/to/gzf/file.gzf"` to read a different .gzf file.
 
 > By default, all .hpp files are backed up to the tmp\backup\ folder.
 
+### Constructors and destructors of global objects
+
+When reading a .gzf, the importer also reads the compiler-generated initializers in `Global::Init` and the atexit
+destructors they register (see [the global constructors tutorial](../../docs/wiki/tutorials/global-constructors-tutorial.md)).
+From those it writes, for every class with a global instance, a real constructor in place of `Constructor_X`, the
+destructor the original registered, and `StructResolver::ConstructedInstance` in the `Globals/` header of each global
+built with constructor arguments, as `convert_global_ctors.py` does. Ghidra itself keeps the `Constructor_X` names.
+
+The generated initializers and atexit destructors are left out of `Init.hpp` and `Meta.hpp` (and their `.func.hpp`):
+the compiler writes them, so there is nothing to declare or resolve. Only the ones still written by hand, such as
+`Constructor_CRelated`, remain. Pass `--no-omit-synthetic-functions` to `ghidra-importer.py` to declare them all. A
+SARIF export has no instructions, so with `-Sarif` the constructors come out as ordinary `Constructor_X` methods.
+
 ## Usage with a .sarif
 
 The headers can also be generated from a SARIF export of the program, which is slower (about ten minutes instead of
