@@ -2,7 +2,7 @@
 
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
-#include "OpenSHC/string-literals.hpp"
+#include "OpenSHC/string-macros.hpp"
 
 #include "OpenSHC/Globals/DAT_ResourceManager.hpp"
 #include "OpenSHC/Globals/DAT_WideCharMultiByteState.hpp"
@@ -49,7 +49,7 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x004778E0
     std::string ResourceManager::paths_getDocumentsFolderString(bool param_2)
     {
-        std::string suffix(s__Stronghold_Crusader__005a6434);
+        std::string suffix(S__STRONGHOLD_CRUSADER__005A6434);
         std::string userPath;
         string_prependUserPathToString(userPath, suffix.c_str(), CSIDL_PERSONAL);
         if (param_2) {
@@ -65,7 +65,7 @@ namespace IO {
     std::string ResourceManager::paths_getSavesPath(bool param_2)
     {
         std::string suffix(this->paths_getDocumentsFolderString(false));
-        suffix.append(s_Saves__005a644c);
+        suffix.append(S_SAVES__005A644C);
         std::string userPath;
         string_prependUserPathToString(userPath, suffix.c_str(), CSIDL_PERSONAL);
         if (param_2) {
@@ -79,7 +79,7 @@ namespace IO {
     std::string ResourceManager::paths_getDocumentsMapsFolderString(bool prependUserPath)
     {
         std::string suffix(this->paths_getDocumentsFolderString(false));
-        suffix.append(s_Maps__005a6454);
+        suffix.append(S_MAPS__005A6454);
         std::string userPath;
         string_prependUserPathToString(userPath, suffix.c_str(), CSIDL_PERSONAL);
         if (prependUserPath) {
