@@ -149,7 +149,8 @@ namespace Map {
             }
         }
 
-        *(int volatile*)&x = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        uint const tileX = *(uint volatile*)&x;
+        x = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + tileX;
         {
             int brushY;
             if (mapper != OpenSHC::Map::M_MAPPER_DUGMOAT && mapper != OpenSHC::Map::M_MAPPER_UNDUGMOAT
