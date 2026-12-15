@@ -1,6 +1,7 @@
 #include "../MenuModalComposition.func.hpp"
 
 #include "OpenSHC/Game/GameCore.func.hpp"
+#include "OpenSHC/UI/Enums/MenuModalBorderStyle.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -24,7 +25,7 @@ namespace UI {
         }
         *widthPtr = this->modalMenu.width;
         *heightPtr = this->modalMenu.height;
-        if ((this->modalMenu.borderStyle & 2) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TITLE_BAR) != 0) {
             // below the title bar
             *yPtr += 12;
             *heightPtr -= 12;

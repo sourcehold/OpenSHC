@@ -183,7 +183,9 @@ namespace UI {
                     }
                     tile = DAT_ViewportRenderState::instance.viewportState.cursorWallTile;
                 }
-                DAT_TileMapState::instance.MiscDisplayLayer[tile] |= 1024;
+                // 0x400 is MD_DESTROY_PENDING; MiscDisplay.hpp for its name moves
+                // DisplayMapDescriptionAndAllocatePlayersToSlots, a later member of this unit: 96.5% -> 94.8%
+                DAT_TileMapState::instance.MiscDisplayLayer[tile] |= 0x400;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = tile;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
                     DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_DESTROY2Unk);

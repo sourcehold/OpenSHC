@@ -1,10 +1,12 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -16,6 +18,8 @@
 
 namespace OpenSHC {
 namespace Map {
+
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0041CC70
     void Buildings::UpdateIronMine()
@@ -42,27 +46,27 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = 0;
         } else {
-            int wrapped = 0;
+            BOOLEnum wrapped = FALSE;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock += 1;
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames1
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 1) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock += 1;
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames3
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 2) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock += 1;
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames2
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 3) {
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock == 0
@@ -78,26 +82,26 @@ namespace Map {
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames4
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 4) {
-                wrapped = 1;
+                wrapped = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 5) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock += 1;
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames5
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 6) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock += 1;
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames6
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             }
-            if (wrapped != 0) {
+            if (wrapped) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 1;
@@ -172,27 +176,27 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3 = 0;
         } else {
-            int wrapped = 0;
+            BOOLEnum wrapped = FALSE;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 0) {
-                wrapped = 1;
+                wrapped = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 1) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 += 1;
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames7
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 2) {
-                wrapped = 1;
+                wrapped = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 3) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 += 1;
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames8
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             }
-            if (wrapped != 0) {
+            if (wrapped) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 0) {
                     if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 3
@@ -236,13 +240,13 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 0;
         } else {
-            int wrapped = 0;
+            BOOLEnum wrapped = FALSE;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 += 1;
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames9
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 1) {
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1
@@ -282,27 +286,25 @@ namespace Map {
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames10
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 2) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 += 1;
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames11
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             }
-            if (wrapped != 0) {
+            if (wrapped) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 0) {
                     if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 4) {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a = 1;
                     }
-                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a
-                    == 1) {
+                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 1) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a = 2;
-                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a
-                    == 2) {
+                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 2) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a = 0;
                 }
             }
@@ -371,9 +373,9 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4 = 0;
         } else {
-            int wrapped = 0;
+            BOOLEnum wrapped = FALSE;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e == 0) {
-                wrapped = 1;
+                wrapped = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e == 1) {
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 == 0) {
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
@@ -385,17 +387,16 @@ namespace Map {
                 if ((char)DAT_BuildingDefinedData::instance.IronMineAnimationFrames12
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3]
                     <= 0) {
-                    wrapped = 1;
+                    wrapped = TRUE;
                 }
             }
-            if (wrapped != 0) {
+            if (wrapped) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e == 0) {
                     if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 2) {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e = 1;
                     }
-                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e
-                    == 1) {
+                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e == 1) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e = 0;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::addResourceToStockpile,
                         DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance,

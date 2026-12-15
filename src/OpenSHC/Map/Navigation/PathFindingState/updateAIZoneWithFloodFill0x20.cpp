@@ -40,8 +40,7 @@ namespace Map {
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                DAT_TileMapState::instance.AIInfoLayer[_tile]
-                    = DAT_TileMapState::instance.AIInfoLayer[_tile] | Map::Enums::AIF_FLOOD_FILL_0x20Unk;
+                DAT_TileMapState::instance.AIInfoLayer[_tile] |= Map::Enums::AIF_FLOOD_FILL_0x20Unk;
                 int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];

@@ -32,6 +32,7 @@
 
 namespace OpenSHC {
 namespace Map {
+
     using OpenSHC::Map::Enums::CD_EAST;
     using OpenSHC::Map::Enums::CD_NORTH;
     using OpenSHC::Map::Enums::CD_NORTHEAST;
@@ -48,6 +49,7 @@ namespace Map {
     using OpenSHC::Map::Enums::WCT_SOUTHEAST;
     using OpenSHC::Map::Enums::WCT_SOUTHWEST;
     using OpenSHC::Map::LogicHelpers::MD_PILLAR_SIDESUnk;
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     using OpenSHC::Map::Enums::NM_CARDINALS;
     using OpenSHC::Map::Enums::NM_DIAGONALS;
@@ -107,6 +109,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00509180
     void TileMapState::updateGfxLayer()
     {
+        // declared ahead of their first assignment: folding them in changes the code (each one measured)
         int heightStepA;
         int rightAlphaTile;
         int leftAlphaTileRef;
@@ -126,7 +129,7 @@ namespace Map {
         int pathBitValue;
         int pathBitsWork;
         int pathOffsetVal;
-        int pathSymmetricNow;
+        BOOLEnum pathSymmetricNow;
         int pathModulusWork;
         int pathHighMaskCur;
         int pathLowPos;
@@ -200,10 +203,8 @@ namespace Map {
                                 this->DAT_SomeTile, this->DAT_SomeY);
                             tileXTmp = this->DAT_SomeX;
                             this->FloatingLayer[this->DAT_SomeTile] = 0;
-                            this->MiscDisplayLayer[this->DAT_SomeTile]
-                                = this->MiscDisplayLayer[this->DAT_SomeTile] & ~MD_SEA_EDGES;
-                            this->MiscDisplayLayer[this->DAT_SomeTile]
-                                = this->MiscDisplayLayer[this->DAT_SomeTile] & ~MD_PILLAR_Y_OFFSETUnk;
+                            this->MiscDisplayLayer[this->DAT_SomeTile] &= ~MD_SEA_EDGES;
+                            this->MiscDisplayLayer[this->DAT_SomeTile] &= ~MD_PILLAR_Y_OFFSETUnk;
                             if ((this->LogicLayer[this->DAT_SomeTile] & L_RIVER) != 0) {
                                 if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isTileSuitableForBrushPlacement,
                                         this)(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY)
@@ -234,8 +235,7 @@ namespace Map {
                                         this)(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
                                 this->PillarGFXLayer[this->DAT_SomeTile]
                                     = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile]
-                                    = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 this->GfxLayer[this->DAT_SomeTile]
                                     = (this->RandomLayer[this->DAT_SomeTile] & 3) + GMFirstPictureIndex::instance[14];
                                 DAT_BuildingsState::instance.field_0x18e024 = 1;
@@ -247,8 +247,7 @@ namespace Map {
                                         this)(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
                                 this->PillarGFXLayer[this->DAT_SomeTile]
                                     = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile]
-                                    = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[14] + 37
                                     + (this->RandomLayer[this->DAT_SomeTile] & 1) * 9;
                                 DAT_BuildingsState::instance.field_0x18e024 = 1;
@@ -598,23 +597,19 @@ namespace Map {
                                         cornerMain = ((cornerMain + 3) - this->mapOrientation / 2) % 4 + 1;
                                         switch (cornerMain) {
                                         case WCT_SOUTHEAST:
-                                            this->MiscDisplayLayer[this->DAT_SomeTile]
-                                                = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_CLIFF;
+                                            this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_CLIFF;
                                             this->AlphaGFXLayer[this->DAT_SomeTile] = 47;
                                             break;
                                         case WCT_SOUTHWEST:
-                                            this->MiscDisplayLayer[this->DAT_SomeTile]
-                                                = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_SHORE_EDGE;
+                                            this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_SHORE_EDGE;
                                             this->AlphaGFXLayer[this->DAT_SomeTile] = 46;
                                             break;
                                         case WCT_NORTHWEST:
-                                            this->MiscDisplayLayer[this->DAT_SomeTile]
-                                                = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_UNNAMED_0x80;
+                                            this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_UNNAMED_0x80;
                                             this->AlphaGFXLayer[this->DAT_SomeTile] = 49;
                                             break;
                                         case WCT_NORTHEAST:
-                                            this->MiscDisplayLayer[this->DAT_SomeTile]
-                                                = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_SHORE;
+                                            this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_SHORE;
                                             this->AlphaGFXLayer[this->DAT_SomeTile] = 48;
                                         }
                                     }
@@ -657,8 +652,7 @@ namespace Map {
                             }
                             tileXTmp = this->DAT_SomeX;
                             if ((this->LogicLayer[this->DAT_SomeTile] & L_SEA) != 0) {
-                                this->MiscDisplayLayer[this->DAT_SomeTile]
-                                    = this->MiscDisplayLayer[this->DAT_SomeTile] & (ushort)~MD_PILLAR_SIDESUnk;
+                                this->MiscDisplayLayer[this->DAT_SomeTile] &= (ushort)~MD_PILLAR_SIDESUnk;
                                 facingTile = this->DAT_SomeTile
                                     + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
                                         + this->mapOrientation];
@@ -678,8 +672,7 @@ namespace Map {
                                         this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[166] + 1500;
                                     }
                                     this->PillarGFXLayer[this->DAT_SomeTile] = GM_FIRST_PICTURE_INDEX(9);
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_CLIFF;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_CLIFF;
                                 }
                                 shallowMaskMain = 0;
                                 this->bitFlag = 0;
@@ -700,8 +693,7 @@ namespace Map {
                                     }
                                 }
                                 if (this->bitFlag != 0) {
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_SHORE;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_SHORE;
                                     this->CertainPathLayer[this->DAT_SomeTile]
                                         = this->bitFlag | shallowMaskMain << CD_UPPER_LIMIT;
                                 }
@@ -741,8 +733,7 @@ namespace Map {
                                     } else {
                                         this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[12] + 312;
                                     }
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_EDGES;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_EDGES;
                                 }
                                 leftTile8 = this->DAT_SomeTile
                                     + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
@@ -758,8 +749,7 @@ namespace Map {
                                     } else {
                                         this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[12] + 314;
                                     }
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_EDGES;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_EDGES;
                                 }
                                 leftTile8 = this->DAT_SomeTile
                                     + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
@@ -772,8 +762,7 @@ namespace Map {
                                     && (this->MiscDisplayLayer[rightTileCalc] & MD_SEA_EDGES) != 0) {
                                     this->GfxLayer[this->DAT_SomeTile]
                                         = GMFirstPictureIndex::instance[12] + 303 + this->DAT_SomeY % 8;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_EDGES;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_EDGES;
                                 }
                             }
                         }
@@ -821,8 +810,7 @@ namespace Map {
                                 if (this->bitFlag != 0) {
                                     this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[166] + 1488;
                                     this->PillarGFXLayer[this->DAT_SomeTile] = GM_FIRST_PICTURE_INDEX(9);
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_UNNAMED_0x80;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_UNNAMED_0x80;
                                 }
                             }
                         }
@@ -852,7 +840,8 @@ namespace Map {
                             if (this->ChangedLayer[this->DAT_SomeTile] == 0) {
                                 continue;
                             }
-                            this->ChangedLayer[this->DAT_SomeTile] = this->ChangedLayer[this->DAT_SomeTile] - 1;
+                            // -= 1, not --: the decrement compiles to different code here
+                            this->ChangedLayer[this->DAT_SomeTile] -= 1;
                             tileXTmp = this->DAT_SomeX;
                             if ((this->LogicLayer[this->DAT_SomeTile] & L_SEA) != 0) {
                                 this->Logic2Layer[this->DAT_SomeTile] &= ~L2_PLATEAU_HIGH;
@@ -874,15 +863,12 @@ namespace Map {
                                         this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[166] + 1476;
                                         this->PillarGFXLayer[this->DAT_SomeTile] = GM_FIRST_PICTURE_INDEX(9);
                                         this->MiscDisplayLayer[this->DAT_SomeTile]
-                                            = this->MiscDisplayLayer[this->DAT_SomeTile]
-                                            | (MD_SEA_CLIFF | MD_SEA_UNNAMED_0x80);
+                                            |= (MD_SEA_CLIFF | MD_SEA_UNNAMED_0x80);
                                     }
                                 }
                                 if (this->LuminesenceLayer[this->DAT_SomeTile] > 2) {
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] & ~MD_SEA_CLIFF;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] & ~MD_SEA_UNNAMED_0x80;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] &= ~MD_SEA_CLIFF;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] &= ~MD_SEA_UNNAMED_0x80;
                                 }
                                 shadeLevelRef = this->LuminesenceLayer[this->DAT_SomeTile] - 2;
                                 if (shadeLevelRef < 0) {
@@ -895,9 +881,9 @@ namespace Map {
                                     pathLowPos = this->CertainPathLayer[this->DAT_SomeTile] & NM_ALL;
                                     pathHighMaskCur
                                         = this->CertainPathLayer[this->DAT_SomeTile] >> CD_UPPER_LIMIT & NM_ALL;
-                                    pathSymmetricNow = 0;
+                                    pathSymmetricNow = FALSE;
                                     if (pathLowPos == pathHighMaskCur) {
-                                        pathSymmetricNow = 1;
+                                        pathSymmetricNow = TRUE;
                                     }
                                     pathLowPos <<= DAT_TileMapState::instance.mapOrientation;
                                     pathLowPos = pathLowPos & NM_ALL | pathLowPos >> CD_UPPER_LIMIT;
@@ -982,7 +968,7 @@ namespace Map {
                                     }
                                     pathOffsetVal
                                         = this->RandomLayer[this->DAT_SomeTile] % pathModulusWork + pathOffsetVal;
-                                    if (pathSymmetricNow == 0) {
+                                    if (!pathSymmetricNow) {
                                         pathOffsetVal += 102;
                                     }
                                     this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[166]
@@ -1077,8 +1063,7 @@ namespace Map {
                                             = this->RandomLayer[this->DAT_SomeTile] % edgeModulusWork + edgeOffsetId;
                                         this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[166]
                                             + (edgeOffsetId + 9) + shadeLevelRef * 246 - 1;
-                                        this->MiscDisplayLayer[this->DAT_SomeTile]
-                                            = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_SEA_SHORE_EDGE;
+                                        this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_SEA_SHORE_EDGE;
                                     }
                                 }
                                 if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_EDGES) == 0) {
@@ -1093,8 +1078,7 @@ namespace Map {
                                 if (this->bitFlag != 0) {
                                     this->Logic2Layer[this->DAT_SomeTile] |= L2_PLATEAU_HIGH;
                                     if ((this->Logic2Layer[this->DAT_SomeTile] & L2_BEACH) != 0) {
-                                        this->Logic2Layer[this->DAT_SomeTile]
-                                            = this->Logic2Layer[this->DAT_SomeTile] & ~L2_BEACH;
+                                        this->Logic2Layer[this->DAT_SomeTile] &= ~L2_BEACH;
                                         this->WallGFXLayer[this->DAT_SomeTile]
                                             = this->RandomLayer[this->DAT_SomeTile] & 7;
                                     }
@@ -1286,8 +1270,7 @@ namespace Map {
                                             this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[5] + 532
                                                 + this->LuminesenceLayer[this->DAT_SomeTile] * 4
                                                 + (this->RandomLayer[this->DAT_SomeTile] & 3);
-                                            this->Logic2Layer[this->DAT_SomeTile]
-                                                = this->Logic2Layer[this->DAT_SomeTile] & ~L2_THICK_SCRUB;
+                                            this->Logic2Layer[this->DAT_SomeTile] &= ~L2_THICK_SCRUB;
                                         } else {
                                             bankDirection = (bankDirection - this->mapOrientation + CD_UPPER_LIMIT)
                                                 % CD_UPPER_LIMIT;
@@ -1384,8 +1367,7 @@ namespace Map {
                                             this->GfxLayer[this->DAT_SomeTile] = GMFirstPictureIndex::instance[5] + 532
                                                 + this->LuminesenceLayer[this->DAT_SomeTile] * 4
                                                 + (this->RandomLayer[this->DAT_SomeTile] & 3);
-                                            this->Logic2Layer[this->DAT_SomeTile]
-                                                = this->Logic2Layer[this->DAT_SomeTile] & ~L2_THICK_SCRUB;
+                                            this->Logic2Layer[this->DAT_SomeTile] &= ~L2_THICK_SCRUB;
                                         }
                                     }
                                 } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_SCRUB) != 0) {
@@ -1451,8 +1433,7 @@ namespace Map {
                                     }
                                 }
                             } else if ((this->LogicLayer[this->DAT_SomeTile] & L_PLAIN2_AND_PITCH) != 0) {
-                                this->MiscDisplayLayer[this->DAT_SomeTile]
-                                    = this->MiscDisplayLayer[this->DAT_SomeTile] & ~MD_RUBBLE_EDGEUnk;
+                                this->MiscDisplayLayer[this->DAT_SomeTile] &= ~MD_RUBBLE_EDGEUnk;
                                 ditchIDCur = MACRO_CALL_MEMBER(
                                     OpenSHC::Map::TileMapState_Func::getPitchDitchIDForTile, this)(this->DAT_SomeTile);
                                 if (ditchIDCur != 0) {
@@ -1474,12 +1455,10 @@ namespace Map {
                                             this)(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
                                     this->PillarGFXLayer[this->DAT_SomeTile]
                                         = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                     this->GfxLayer[this->DAT_SomeTile]
                                         = (this->pitchDitches[ditchIDCur].rng & 7) + GMFirstPictureIndex::instance[140];
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_RUBBLE_EDGEUnk;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_RUBBLE_EDGEUnk;
                                     if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_UNNAMED_0x80) != 0) {
                                         goto wallAlpha;
                                     }
@@ -1517,8 +1496,7 @@ namespace Map {
                                 default:
                                     this->PillarGFXLayer[this->DAT_SomeTile]
                                         = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 }
                                 if (DAT_BuildingsState::instance.buildings[buildingIDTmp].buildingType
                                         == OpenSHC::Map::Buildings::BT_KILLINGPIT
@@ -1560,8 +1538,7 @@ namespace Map {
                                         this)(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
                                 this->PillarGFXLayer[this->DAT_SomeTile]
                                     = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile]
-                                    = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 rockIndexId = this->OrganismLayer[this->DAT_SomeTile];
                                 if (rockIndexId >= 2000) {
                                     rockIndexId -= 2000;
@@ -1581,8 +1558,7 @@ namespace Map {
                                         this)(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
                                 this->PillarGFXLayer[this->DAT_SomeTile]
                                     = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile]
-                                    = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 this->wallCornerRotation = this->RandomLayer[this->DAT_SomeTile] & 0xf;
                                 if (this->LuminesenceLayer[this->DAT_SomeTile] >= 6) {
                                     this->GfxLayer[this->DAT_SomeTile]
@@ -1597,8 +1573,7 @@ namespace Map {
                                         this)(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
                                 this->PillarGFXLayer[this->DAT_SomeTile]
                                     = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile]
-                                    = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 this->wallCornerRotation = this->RandomLayer[this->DAT_SomeTile] & 0xf;
                                 if (this->LuminesenceLayer[this->DAT_SomeTile] >= 6) {
                                     this->GfxLayer[this->DAT_SomeTile]
@@ -1613,8 +1588,7 @@ namespace Map {
                                         this)(this->DAT_SomeTile, tileXTmp, this->DAT_SomeY);
                                 this->PillarGFXLayer[this->DAT_SomeTile]
                                     = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                this->MiscDisplayLayer[this->DAT_SomeTile]
-                                    = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 this->wallCornerRotation = this->RandomLayer[this->DAT_SomeTile] & 0xf;
                                 this->GfxLayer[this->DAT_SomeTile]
                                     = GMFirstPictureIndex::instance[12] + 238 + this->wallCornerRotation;
@@ -1761,6 +1735,8 @@ namespace Map {
                                     alphaBaseCur = 45;
                                 }
                                 if ((this->MiscDisplayLayer[this->DAT_SomeTile] & MD_SEA_UNNAMED_0x80) != 0) {
+                                // the other wall cases jump into this alpha setup inside the sea-cliff test, as in the
+                                // original
                                 wallAlpha:
                                     leftAlphaTileRef = this->DAT_SomeTile
                                         + this->directionTranslationMatrix[0][this->DAT_SomeY * CD_UPPER_LIMIT
@@ -1773,7 +1749,7 @@ namespace Map {
                                             if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH
                                                 || this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                                                 this->AlphaGFXLayer[this->DAT_SomeTile]
-                                                    = 0x3e - this->DAT_SomeY % 8 + alphaBaseCur;
+                                                    = 62 - this->DAT_SomeY % 8 + alphaBaseCur;
                                             } else {
                                                 this->AlphaGFXLayer[this->DAT_SomeTile]
                                                     = this->DAT_SomeY % 8 + alphaBaseCur + 55;
@@ -1831,6 +1807,8 @@ namespace Map {
                                     && this->BuildingWasLayer[this->DAT_SomeTile] != 0
                                     && (this->MiscDisplayLayer[this->DAT_SomeTile] & MD_BATCHED_SPRITES) != 0) {
                                 } else {
+                                // five checks above fall back to this plain terrain picture inside the else, as in the
+                                // original
                                 plainTerrain:
                                     heightStepA = (this->HeightLayer[this->DAT_SomeTile] / 8 - 1) % 16;
                                     heightPicture_ = heightStepA * 64 + 1;
@@ -1840,8 +1818,7 @@ namespace Map {
                                     if (this->HeightLayer[this->DAT_SomeTile] >= 136 || rampRotation != 0) {
                                         this->PillarGFXLayer[this->DAT_SomeTile]
                                             = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                        this->MiscDisplayLayer[this->DAT_SomeTile]
-                                            = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                        this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                         cliffDropValue = 1;
                                     } else {
                                         if (heightPicture_ <= 0) {
@@ -1896,18 +1873,15 @@ namespace Map {
                                 if (this->DefaultHeightLayer[this->DAT_SomeTile] >= 136) {
                                     this->PillarGFXLayer[this->DAT_SomeTile]
                                         = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 } else if (rampRotation != 0) {
                                     this->PillarGFXLayer[this->DAT_SomeTile]
                                         = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 } else if ((this->Logic2Layer[this->DAT_SomeTile] & L2_EARTH_AND_STONES) != 0) {
                                     this->PillarGFXLayer[this->DAT_SomeTile]
                                         = GMFirstPictureIndex::instance[9] + this->wallCornerRotation - 1;
-                                    this->MiscDisplayLayer[this->DAT_SomeTile]
-                                        = this->MiscDisplayLayer[this->DAT_SomeTile] | MD_PILLAR_Y_OFFSETUnk;
+                                    this->MiscDisplayLayer[this->DAT_SomeTile] |= MD_PILLAR_Y_OFFSETUnk;
                                 } else {
                                     this->PillarGFXLayer[this->DAT_SomeTile] = (heightPicture_ - 1) / 2
                                         + GMFirstPictureIndex::instance[3]

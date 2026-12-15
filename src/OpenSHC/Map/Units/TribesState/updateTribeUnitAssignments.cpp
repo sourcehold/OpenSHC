@@ -1,6 +1,6 @@
-#include "../../../Map.func.hpp"
+#include "../TribesState.func.hpp"
 
-#include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentTribeID.hpp"
@@ -16,6 +16,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00527330
         void TribesState::updateTribeUnitAssignments()
         {
+            // declared ahead of their first assignment: folding them in changes the code (each one measured)
             uint _unitID;
             this->clans = 0;
             this->field_0x8 = 1;
@@ -52,14 +53,14 @@ namespace Map {
                           block. The `<= 0` sense itself is right and stays - see above.
                          */
                         if (0 < _size) {
-                            int local_4 = 0;
+                            int _keptUnitCount = 0;
                             int const _tribeSize = (int)_size;
                             if (0 < _tribeSize) {
                                 do {
                                     _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe,
                                         this)(_tribeID, _tribeUnitIndex);
                                     int _unitLogicalState = DAT_UnitsState::instance.units[_unitID].logicalState;
-                                    _tribeUnitIndex = _tribeUnitIndex + 1;
+                                    _tribeUnitIndex++;
                                     /*
                                       `< 1` stays although the original has
                                       `test edx, edx; jle` where ours gives
@@ -77,11 +78,11 @@ namespace Map {
                                             _unitID, _tribeID);
                                         _tribeID = DAT_CurrentTribeID::instance;
                                     } else {
-                                        local_4 = local_4 + 1;
+                                        _keptUnitCount++;
                                     }
                                 } while (_tribeUnitIndex < _tribeSize);
-                                if (local_4) {
-                                    this->clans = this->clans + 1;
+                                if (_keptUnitCount) {
+                                    this->clans++;
                                     this->field_0x8 = DAT_CurrentTribeID::instance;
                                     continue;
                                 }

@@ -1,4 +1,3 @@
-
 #include "../RNG.func.hpp"
 
 namespace OpenSHC {
@@ -8,7 +7,7 @@ namespace Random {
     void RNG::nextRandomNumber2()
     {
         this->currentNumber2 = this->randomNumbers[this->index2];
-        this->index2 = this->index2 + 1;
+        this->index2++;
         if (20000 <= this->index2) {
             this->index2 = 0;
         }

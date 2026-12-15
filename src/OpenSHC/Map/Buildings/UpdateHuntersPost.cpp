@@ -1,13 +1,15 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -21,11 +23,13 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x00423370
     void Buildings::UpdateHuntersPost()
     {
-        int animationDone = 0;
-        int hunterPresent = 0;
+        BOOLEnum animationDone = FALSE;
+        BOOLEnum hunterPresent = FALSE;
         MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
             DAT_CurrentBuildingID::instance);
         MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
@@ -34,7 +38,7 @@ namespace Map {
         if (firstWorkerID != 0
             && DAT_UnitsState::instance.units[firstWorkerID].uid
                 == DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerUID[0]) {
-            hunterPresent = 1;
+            hunterPresent = TRUE;
         }
         int const secondWorkerID = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[1];
         if (secondWorkerID != 0
@@ -53,7 +57,7 @@ namespace Map {
             = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workers[0] != 0;
         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 1;
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].numberOfAnimals == 0
-            && hunterPresent != 0
+            && hunterPresent
             && DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].burningWorkerCountdown == 0) {
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::buildingIsAccessible,
                 DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance, 0);
@@ -99,7 +103,7 @@ namespace Map {
                     = (char)DAT_BuildingDefinedData::instance.HuntersPostAnimationFrames1
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
                 }
@@ -107,14 +111,14 @@ namespace Map {
                     = (16 - DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex) * 2;
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderBlendStrength <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderBlendStrength = 0;
-                    animationDone = 1;
+                    animationDone = TRUE;
                 }
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state >= 1
                 && DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state <= 6) {
                 if (DAT_BuildingDefinedData::instance.HuntersPostAnimationFrames2
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex]
                     <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::addResourceToStockpile,
                         DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance,
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].uid,
@@ -138,7 +142,7 @@ namespace Map {
                     = (char)DAT_BuildingDefinedData::instance.HuntersPostAnimationFrames3
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
                 }
@@ -146,10 +150,10 @@ namespace Map {
                     = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex * 2;
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderBlendStrength >= 32) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderBlendStrength = 32;
-                    animationDone = 1;
+                    animationDone = TRUE;
                 }
             }
-            if (animationDone != 0) {
+            if (animationDone) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 1;

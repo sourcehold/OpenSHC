@@ -1,6 +1,6 @@
-#include "../../Game.func.hpp"
 #include "../Skirmish.func.hpp"
 
+#include "OpenSHC/Game.func.hpp"
 #include "OpenSHC/IO.func.hpp"
 
 #include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
@@ -22,7 +22,7 @@ namespace Game {
             for (int i = index; i < DAT_SkMasters2Data::instance.count - 1; i++) {
                 DAT_SkMasters2Data::instance.entries[i] = DAT_SkMasters2Data::instance.entries[i + 1];
             }
-            DAT_SkMasters2Data::instance.count = DAT_SkMasters2Data::instance.count - 1;
+            DAT_SkMasters2Data::instance.count--;
             MACRO_CALL(IO_Func::WriteSkMasters2)();
         }
     }

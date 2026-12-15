@@ -19,7 +19,7 @@ namespace Map {
             this->tribes[tribeID].tribeState = 2;
             this->tribes[tribeID].owner = playerID;
             this->tribes[tribeID].uid = DAT_GameCore::instance.uniqueGameObjectTracker;
-            DAT_GameCore::instance.uniqueGameObjectTracker = DAT_GameCore::instance.uniqueGameObjectTracker + 1;
+            DAT_GameCore::instance.uniqueGameObjectTracker++;
             this->tribes[tribeID].tribeType = 0;
             this->tribes[tribeID].field_0x1c = 0;
             this->tribes[tribeID].field_0x1e = 0;

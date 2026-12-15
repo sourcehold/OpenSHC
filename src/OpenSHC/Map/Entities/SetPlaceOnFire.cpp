@@ -1,4 +1,4 @@
-#include "OpenSHC/Map/Entities.func.hpp"
+#include "../Entities.func.hpp"
 
 namespace OpenSHC {
 namespace Map {

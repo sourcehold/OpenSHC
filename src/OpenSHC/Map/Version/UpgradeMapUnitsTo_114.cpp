@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Version.func.hpp"
+#include "../Version.func.hpp"
+
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicStateShort.hpp"
 

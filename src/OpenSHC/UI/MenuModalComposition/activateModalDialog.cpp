@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/Menu.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/UI/Enums/MenuItemHandleState.hpp"
+#include "OpenSHC/UI/Enums/MenuModalBorderStyle.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -41,7 +42,9 @@ namespace UI {
                 sizeof(MenuModal));
         }
         this->modalDragDropUnk = 0;
-        if ((this->modalMenu.borderStyle & 0x220) != 0) {
+        if ((this->modalMenu.borderStyle
+                & (OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAMEUnk | OpenSHC::UI::Enums::MMBS_TILED_FRAME))
+            != 0) {
             // tiled frames come in whole 24x24 tiles
             this->modalMenu.width = ((this->modalMenu.width - 1) / 24 + 1) * 24;
             this->modalMenu.height = ((this->modalMenu.height - 1) / 24 + 1) * 24;
@@ -74,7 +77,7 @@ namespace UI {
         this->disappearAfter = 32;
         this->mbr_0x6c = 0;
         this->timeItIsSet = timeGetTime();
-        if ((this->modalMenu.borderStyle & 0x400) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_FADES_OUT) != 0) {
             this->disappearAfter = 0;
         }
         Menu* const menu = this->modalMenu.pointerToMenu;

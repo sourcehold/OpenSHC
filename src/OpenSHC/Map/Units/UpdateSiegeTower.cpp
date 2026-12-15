@@ -71,7 +71,7 @@ namespace Map {
                               .facingDirectionMapOrientationCorrected
                           + 4)
                         % 8
-                    + 0x49;
+                    + 73;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x86 = 0;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageIDUnk
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
@@ -82,9 +82,9 @@ namespace Map {
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 9;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 0x47;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 71;
             } else {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0x13;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 19;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
@@ -94,13 +94,13 @@ namespace Map {
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 9;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 0x47;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 71;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageID2
                     = (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                               .facingDirectionMapOrientationCorrected
                           + 4)
                         % 8
-                    + 0x49;
+                    + 73;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 0;
             }
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
@@ -127,7 +127,7 @@ namespace Map {
                               .facingDirectionMapOrientationCorrected
                           + 4)
                         % 8
-                    + 0x49;
+                    + 73;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x86 = 0;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageIDUnk
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
@@ -138,10 +138,10 @@ namespace Map {
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 9;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 0x47;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 71;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
             } else {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0x13;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 19;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
@@ -151,13 +151,13 @@ namespace Map {
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 9;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 0x47;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 71;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageID2
                     = (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                               .facingDirectionMapOrientationCorrected
                           + 4)
                         % 8
-                    + 0x49;
+                    + 73;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 0;
             }
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber = 0;
@@ -343,28 +343,28 @@ namespace Map {
                               .facingDirectionMapOrientationCorrected
                           + 4)
                         % 8
-                    + 0x49;
+                    + 73;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x86 = 0;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageIDUnk
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 1;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 0;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 0x47;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 71;
             } else {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0x13;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 19;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 1;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x86 = 0;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 0x47;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 71;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageID2
                     = (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                               .facingDirectionMapOrientationCorrected
                           + 4)
                         % 8
-                    + 0x49;
+                    + 73;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 0;
             }
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSheetFrameOffset = 9;
@@ -492,7 +492,7 @@ namespace Map {
                               .facingDirectionMapOrientationCorrected
                           + 4)
                         % 8
-                    + 0x49;
+                    + 73;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x86 = 0;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageIDUnk
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
@@ -503,9 +503,9 @@ namespace Map {
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 9;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 0x47;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 71;
             } else {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0x13;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 19;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
@@ -515,13 +515,13 @@ namespace Map {
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 9;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 0x47;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 71;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageID2
                     = (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                               .facingDirectionMapOrientationCorrected
                           + 4)
                         % 8
-                    + 0x49;
+                    + 73;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 0;
             }
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumberHasJustIncremented
@@ -581,7 +581,7 @@ namespace Map {
                     DAT_UnitsState::instance.units[engineer].state.generic
                         = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
                     DAT_UnitsState::instance.units[engineer].disappearFadeAlphaCountdown = 32;
-                    DAT_UnitsState::instance.units[engineer].engineerManningSiegeStateRef_checkType = 0xfe;
+                    DAT_UnitsState::instance.units[engineer].engineerManningSiegeStateRef_checkType = 254;
                     DAT_UnitsState::instance.units[engineer].cachedState
                         = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
                     DAT_UnitsState::instance.units[engineer].updateTickTracker = 0;
@@ -639,7 +639,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Units::UnitsState_Func::resetUnitMovementState, DAT_UnitsState::ptr)(engineer);
                     DAT_UnitsState::instance.units[engineer].animationSheetFrameOffset = 1;
-                    DAT_UnitsState::instance.units[engineer].field_0x30_animRelated = 0x10;
+                    DAT_UnitsState::instance.units[engineer].field_0x30_animRelated = 16;
                 }
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                     .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 = 0;
@@ -676,8 +676,8 @@ namespace Map {
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                             .facingDirectionMapOrientationCorrected
                         / 2
-                    + 0x51;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x86 = -0x33;
+                    + 81;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x86 = -51;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageIDUnk
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
@@ -687,9 +687,9 @@ namespace Map {
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 9;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 0x47;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = 71;
             } else {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0x13;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 19;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
@@ -699,13 +699,13 @@ namespace Map {
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                           .facingDirectionMapOrientationCorrected
                     + 9;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 0x47;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x88 = 71;
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageID2
                     = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
                             .facingDirectionMapOrientationCorrected
                         / 2
-                    + 0x51;
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = -0x33;
+                    + 81;
+                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].drawYOffset = -51;
             }
             DAT_GameState::instance.playerDataArray[owner].countEntities -= 1;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].isSelectable_OR_matchTime = 0;
@@ -723,8 +723,8 @@ namespace Map {
             || state == OpenSHC::Map::Units::States::US_STONE_DEATH_01) {
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationSpeed = 10000;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x30_animRelated = 0;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber = 0x55;
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x86 = 0x10;
+            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber = 85;
+            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x86 = 16;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageIDUnk = 0;
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].imageID2 = 0;
             if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationCycleNumber == 0

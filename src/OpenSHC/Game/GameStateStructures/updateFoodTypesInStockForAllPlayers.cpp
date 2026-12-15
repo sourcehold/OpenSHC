@@ -16,16 +16,13 @@ namespace Game {
                     this->playerDataArray[playerID].foodTypesInStock = 1;
                 }
                 if (this->playerDataArray[playerID].cheeseCount > 0) {
-                    this->playerDataArray[playerID].foodTypesInStock
-                        = this->playerDataArray[playerID].foodTypesInStock + 1;
+                    this->playerDataArray[playerID].foodTypesInStock++;
                 }
                 if (this->playerDataArray[playerID].meatCount > 0) {
-                    this->playerDataArray[playerID].foodTypesInStock
-                        = this->playerDataArray[playerID].foodTypesInStock + 1;
+                    this->playerDataArray[playerID].foodTypesInStock++;
                 }
                 if (this->playerDataArray[playerID].appleCount > 0) {
-                    this->playerDataArray[playerID].foodTypesInStock
-                        = this->playerDataArray[playerID].foodTypesInStock + 1;
+                    this->playerDataArray[playerID].foodTypesInStock++;
                 }
             }
         }

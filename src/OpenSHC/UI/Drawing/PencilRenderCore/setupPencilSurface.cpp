@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "../PencilRenderCore.func.hpp"
+
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"

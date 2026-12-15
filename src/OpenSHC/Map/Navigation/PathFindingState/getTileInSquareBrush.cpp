@@ -1,6 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -24,18 +25,18 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049BE60
         void PathFindingState::getTileInSquareBrush(int brushTileIndex, uint ySpace, uint y)
         {
+            // declared ahead of their first assignment: folding them in changes the code (each one measured)
             int _index_3;
             int _tracker_3;
-            int _tracker;
             uint _yArray[1000];
             int _tileArray[1000];
             uint _y;
             int _tile_2;
-            _tracker = 0;
+            int _tracker = 0;
             _tracker_3 = 0;
             _index_3 = 1;
-            this->calculations = this->calculations + 1;
-            this->searchGeneration = this->searchGeneration + 1;
+            this->calculations++;
+            this->searchGeneration++;
             if (32000 < this->searchGeneration) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
@@ -59,12 +60,14 @@ namespace Map {
                         break;
                     }
                     _y = _yArray[_tracker_3];
-                    if ((DAT_TileMapState::instance.LogicLayer[_tile_2] & 0x30) == 0) {
+                    if ((DAT_TileMapState::instance.LogicLayer[_tile_2]
+                            & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
+                        == 0) {
                         for (int _direction = 0; _direction < 8; _direction = _direction + 2) {
                             int _currentTile
                                 = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile_2;
                             if (DAT_TileMapState::instance.WalkLayer[_currentTile] != this->searchGeneration) {
-                                _tracker = _tracker + 1;
+                                _tracker++;
                                 if (_tracker >= brushTileIndex) {
                                     this->resultY = DAT_TerrainDefinedData::instance
                                                         .clockwiseCardinalTranslationMatrix[_direction]
@@ -79,20 +82,19 @@ namespace Map {
                                           .int_.yOffset
                                     + _y;
                                 _tileArray[_index_3] = _currentTile;
-                                _index_3 = _index_3 + 1;
+                                _index_3++;
                                 if (_index_3 >= 80400) {
                                     _index_3 = 0;
                                 }
                             }
                         }
                     }
-                    _tracker_3 = _tracker_3 + 1;
+                    _tracker_3++;
                     if (_tracker_3 >= 80400) {
                         _tracker_3 = 0;
                     }
                 }
             }
-            return;
         }
 
     }

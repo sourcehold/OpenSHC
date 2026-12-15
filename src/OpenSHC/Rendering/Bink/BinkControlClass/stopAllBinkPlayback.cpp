@@ -1,6 +1,6 @@
-#include "../../../Rendering.func.hpp"
+#include "../BinkControlClass.func.hpp"
 
-#include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
+#include "OpenSHC/Rendering.func.hpp"
 
 namespace OpenSHC {
 namespace Rendering {

@@ -36,10 +36,10 @@ namespace Map {
             while (unitSelectionIndex < this->tribes[tribeID].size) {
                 int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     tribeID, unitSelectionIndex);
-                unitSelectionIndex = unitSelectionIndex + 1;
+                unitSelectionIndex++;
                 if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
                     && !DAT_UnitsState::instance.units[unitID].dying) {
-                    _searchQueueIndex = _searchQueueIndex + 1 + (DAT_UnitsState::instance.units[unitID].fixedRng & 15);
+                    _searchQueueIndex += 1 + (DAT_UnitsState::instance.units[unitID].fixedRng & 15);
                     int const _targetTile
                         = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::getTileInSearchQueue,
                             DAT_PathFindingState::ptr)(_searchQueueIndex);

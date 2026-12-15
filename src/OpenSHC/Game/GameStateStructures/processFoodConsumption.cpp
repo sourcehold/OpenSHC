@@ -81,14 +81,14 @@ namespace Game {
                 this->playerDataArray[playerID].foodTypesCurrentlyEaten = 0;
                 break;
             case Player::Enums::RSE_SMALL_RATIONS:
-                this->playerDataArray[playerID].foodClockSpeed = this->playerDataArray[playerID].foodClockSpeed / 2;
+                this->playerDataArray[playerID].foodClockSpeed /= 2;
                 break;
             case Player::Enums::RSE_EXTRA_RATIONS:
                 this->playerDataArray[playerID].foodClockSpeed
                     = (this->playerDataArray[playerID].foodClockSpeed * 3) / 2;
                 break;
             case Player::Enums::RSE_DOUBLE_RATIONS:
-                this->playerDataArray[playerID].foodClockSpeed = this->playerDataArray[playerID].foodClockSpeed * 2;
+                this->playerDataArray[playerID].foodClockSpeed *= 2;
             }
             if (this->playerDataArray[playerID].foodClockSpeed != 0) {
                 this->playerDataArray[playerID].foodStorageLevel

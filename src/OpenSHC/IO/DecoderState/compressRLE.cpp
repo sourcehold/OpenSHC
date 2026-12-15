@@ -30,7 +30,7 @@ namespace IO {
                     continue;
                 }
                 int numberOfBytes = 0;
-                compressedSize = compressedSize + 2;
+                compressedSize += 2;
                 char* forwardSrc = *src;
                 while (forwardSrc[1] != *forwardSrc || forwardSrc[2] != *forwardSrc) {
                     ++forwardSrc;

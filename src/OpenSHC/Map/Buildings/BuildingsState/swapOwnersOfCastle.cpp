@@ -1,8 +1,10 @@
+#include "../BuildingsState.func.hpp"
+
 #include "OpenSHC/IO.func.hpp"
-#include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -11,6 +13,8 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
         using OpenSHC::Game::GameMode;
         using OpenSHC::Map::Buildings::BuildingLogicalState;
 
@@ -18,26 +22,27 @@ namespace Map {
         void BuildingsState::swapOwnersOfCastle(int param_1, int param_2)
         {
             // Swaps all buildings of the players param_1 and param_2
-            int swapped = 0;
+            BOOLEnum swapped = FALSE;
             for (int i = 1; i < 2000; ++i) {
                 if (this->buildings[i].logicalState != BLS_NORMAL) {
                     continue;
                 }
                 if (this->buildings[i].owner == param_1) {
                     this->buildings[i].owner = param_2;
-                    swapped = 1;
+                    swapped = TRUE;
                     if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                         this->buildings[i].playerColorUnk = param_2;
                     }
                 } else if (this->buildings[i].owner == param_2) {
                     this->buildings[i].owner = param_1;
-                    swapped = 1;
+                    swapped = TRUE;
                     if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                         this->buildings[i].playerColorUnk = param_1;
                     }
                 }
             }
-            if (swapped <= 0) {
+            // `<= FALSE` as the original tests it: `!swapped` compiles to je instead of jle
+            if (swapped <= FALSE) {
                 return;
             }
 

@@ -1,6 +1,7 @@
+#include "../TextureRenderCore.hpp"
+
 #include "OpenSHC/IO/Graphics/TgxToken.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
-#include "OpenSHC/UI/Drawing/TextureRenderCore.hpp"
 
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_CurrentlyRenderedSpriteID.hpp"
@@ -74,7 +75,7 @@ namespace UI {
                 }
                 if (yPosition + height > heightEnd) {
                     // Spelled as the original computes it: heightEnd - yPosition drops the sum and loses the match
-                    height = height - (yPosition + height - heightEnd);
+                    height -= (yPosition + height - heightEnd);
                     if (height <= 0) {
                         return;
                     }
@@ -2398,7 +2399,7 @@ namespace UI {
                 rowPitch = 4056 * 2;
                 heightBegin = this->mapGameSurfaceHeightRange.start;
                 if (yPosition + height > this->mapGameSurfaceHeightRange.end) {
-                    height = height - (yPosition + height - this->mapGameSurfaceHeightRange.end);
+                    height -= (yPosition + height - this->mapGameSurfaceHeightRange.end);
                     if (height <= 0) {
                         return;
                     }

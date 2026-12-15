@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/MenuItems/BuildMenu.func.hpp"
+#include "../BuildMenu.func.hpp"
+
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 

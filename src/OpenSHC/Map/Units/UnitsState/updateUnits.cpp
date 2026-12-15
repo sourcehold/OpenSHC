@@ -377,13 +377,13 @@ namespace Map {
                 }
                 short* const _lookForEnemy = &this->units[DAT_CurrentUnitSlotID::instance].lookForEnemy;
                 if (this->units[DAT_CurrentUnitSlotID::instance].lookForEnemy < 0) {
-                    *_lookForEnemy = *_lookForEnemy + 1;
+                    (*_lookForEnemy)++;
                 } else {
                     *_lookForEnemy = 0;
                 }
                 short* const _movementCooldown = &this->units[DAT_CurrentUnitSlotID::instance].movementCooldown;
                 if (this->units[DAT_CurrentUnitSlotID::instance].movementCooldown < 0) {
-                    *_movementCooldown = *_movementCooldown + 1;
+                    (*_movementCooldown)++;
                 }
                 this->units[DAT_CurrentUnitSlotID::instance].SA = 0;
                 if (DAT_TileMapState::instance.refreshRelatedOne != 0) {
@@ -555,7 +555,7 @@ namespace Map {
                       Not climbing
                      */
 
-                    *_moveTicker = *_moveTicker + 1;
+                    (*_moveTicker)++;
                     int const _moveTicks = this->units[DAT_CurrentUnitSlotID::instance].field_0x354;
                     if (_moveTicks - this->units[DAT_CurrentUnitSlotID::instance].field_0x350
                         > this->units[DAT_CurrentUnitSlotID::instance].calculatedMovementSpeed
@@ -565,7 +565,7 @@ namespace Map {
                         short* const _movementRunUpTime
                             = &this->units[DAT_CurrentUnitSlotID::instance].movementRunUpTime;
                         if (this->units[DAT_CurrentUnitSlotID::instance].movementRunUpTime > 0) {
-                            *_movementRunUpTime = *_movementRunUpTime - 1;
+                            (*_movementRunUpTime)--;
                         } else {
                             *_movementRunUpTime = 0;
                         }
@@ -743,7 +743,7 @@ namespace Map {
                 }
                 short* const _speedMatching = &this->units[DAT_CurrentUnitSlotID::instance].unitSpeedMatchingRelatedUnk;
                 if (this->units[DAT_CurrentUnitSlotID::instance].unitSpeedMatchingRelatedUnk != 0) {
-                    *_speedMatching = *_speedMatching - 1;
+                    (*_speedMatching)--;
                 }
                 byte const _fadeType = this->units[DAT_CurrentUnitSlotID::instance].fadeType;
                 if (_fadeType != 0) {

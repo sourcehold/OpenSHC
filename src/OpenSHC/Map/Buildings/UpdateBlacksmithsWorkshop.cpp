@@ -1,12 +1,14 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -21,6 +23,8 @@
 
 namespace OpenSHC {
 namespace Map {
+
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004130D0
     void Buildings::UpdateBlacksmithsWorkshop()
@@ -45,7 +49,7 @@ namespace Map {
                 = DAT_TileMapState::instance.uiBuildingRotation;
         }
 
-        int animationDone = 0;
+        BOOLEnum animationDone = FALSE;
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].producedItemTypeNext
             == OpenSHC::Game::Resources::RT_SWORD) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
@@ -53,7 +57,7 @@ namespace Map {
                     = DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames3
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 24;
                 }
@@ -72,7 +76,7 @@ namespace Map {
                     = DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames6
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 24;
                 }
@@ -81,7 +85,7 @@ namespace Map {
                     = DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames4
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 24;
                 }
@@ -100,7 +104,7 @@ namespace Map {
                     = DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames6
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 24;
                 }
@@ -109,7 +113,7 @@ namespace Map {
                     = DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames5
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 24;
                 }
@@ -128,7 +132,7 @@ namespace Map {
                     = DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames6
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 24;
                 }
@@ -147,7 +151,7 @@ namespace Map {
                     = DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames6
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 24;
                 }
@@ -163,12 +167,12 @@ namespace Map {
                     = DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames7
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame + 24;
                 }
             }
-            if (animationDone != 0) {
+            if (animationDone) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 1;
@@ -198,7 +202,7 @@ namespace Map {
                     if (DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames8
                             [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex]
                         <= 0) {
-                        animationDone = 1;
+                        animationDone = TRUE;
                     } else {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame
                             = DAT_BuildingDefinedData::instance
@@ -211,7 +215,7 @@ namespace Map {
                     if (DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames11
                             [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex]
                         <= 0) {
-                        animationDone = 1;
+                        animationDone = TRUE;
                     } else {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame
                             = DAT_BuildingDefinedData::instance
@@ -240,7 +244,7 @@ namespace Map {
                     = DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames9
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame
                         = frame + 110;
@@ -262,7 +266,7 @@ namespace Map {
                     if (DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames10
                             [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex]
                         <= 0) {
-                        animationDone = 1;
+                        animationDone = TRUE;
                     } else {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame
                             = DAT_BuildingDefinedData::instance
@@ -275,7 +279,7 @@ namespace Map {
                     if (DAT_BuildingDefinedData::instance.BlacksmithsWorkshopAnimationFrames12
                             [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex]
                         <= 0) {
-                        animationDone = 1;
+                        animationDone = TRUE;
                     } else {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame
                             = DAT_BuildingDefinedData::instance
@@ -286,7 +290,7 @@ namespace Map {
                     }
                 }
             }
-            if (animationDone != 0) {
+            if (animationDone) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 1;

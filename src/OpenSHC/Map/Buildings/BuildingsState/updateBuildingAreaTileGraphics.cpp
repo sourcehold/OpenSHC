@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "../BuildingsState.func.hpp"
+
 #include "OpenSHC/Map/TileMapState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -20,6 +21,8 @@ namespace Map {
                 int gfx = GMFirstPictureIndex::instance[14] + 55 + stage;
                 if (gfx != DAT_TileMapState::instance.GfxLayer[tile]) {
                     DAT_TileMapState::instance.GfxLayer[tile] = gfx;
+                    // 0xfff3 is ~MD_BUILDING_TILES; MiscDisplay.hpp for its name moves UpdateCatapultBuilding, a later
+                    // member of this unit: 100% -> 99.6%
                     DAT_TileMapState::instance.MiscDisplayLayer[tile] &= 0xfff3;
                 }
             }

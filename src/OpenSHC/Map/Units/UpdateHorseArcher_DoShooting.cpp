@@ -174,7 +174,7 @@ namespace Map {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::prepareProjectileTarget, DAT_UnitsState::ptr)(
                     DAT_CurrentUnitSlotID::instance, -1, 200);
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::shootProjectile, DAT_UnitsState::ptr)(
-                    DAT_CurrentUnitSlotID::instance, (EntityType)24,
+                    DAT_CurrentUnitSlotID::instance, OpenSHC::Map::Entities::ET_UNKNOWN_24,
                     DAT_UnitsState::instance.units[unitID].shootTargetMicroX,
                     DAT_UnitsState::instance.units[unitID].shootTargetMicroY,
                     DAT_UnitsState::instance.units[unitID].shootTargetZ + 30);

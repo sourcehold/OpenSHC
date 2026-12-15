@@ -18,7 +18,7 @@ namespace Map {
             short* const tribeSize = &this->tribes[tribeID].size;
             int unitSelectionIndex = 0;
             int busyUnitCount = 0;
-            for (; unitSelectionIndex < *tribeSize;) {
+            while (unitSelectionIndex < *tribeSize) {
                 int const unitID = MACRO_CALL_MEMBER(
                     OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, unitSelectionIndex);
                 ++unitSelectionIndex;

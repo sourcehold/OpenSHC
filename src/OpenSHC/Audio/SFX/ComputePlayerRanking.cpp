@@ -34,7 +34,7 @@ namespace Audio {
             } else {
                 playerPoints[count][1] = MACRO_CALL(Audio::SFX_Func::ComputePlayerPoints1)(player);
             }
-            count = count + 1;
+            count++;
         }
         for (int rank = 0; rank < count; rank++) {
             int highestPoints;

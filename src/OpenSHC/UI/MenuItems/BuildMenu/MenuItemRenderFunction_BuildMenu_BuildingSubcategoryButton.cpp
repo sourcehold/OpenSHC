@@ -1,5 +1,6 @@
+#include "../BuildMenu.func.hpp"
+
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
-#include "OpenSHC/UI/MenuItems/BuildMenu.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonUnknownZero.hpp"

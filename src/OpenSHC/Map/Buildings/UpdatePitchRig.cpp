@@ -1,8 +1,10 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -15,13 +17,15 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x00410EE0
     void Buildings::UpdatePitchRig()
     {
         DAT_GameState::instance
             .playerDataArray[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner]
             .countPitchRigs += 1;
-        int animationDone = 0;
+        BOOLEnum animationDone = FALSE;
         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation
             = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workers[0] != 0;
         MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
@@ -62,7 +66,7 @@ namespace Map {
                 = (char)DAT_BuildingDefinedData::instance.PitchRigAnimationFrames2
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
             }
@@ -108,7 +112,7 @@ namespace Map {
                 = DAT_BuildingDefinedData::instance.PitchRigAnimationFrames1
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
             }
@@ -145,7 +149,7 @@ namespace Map {
                 = (char)DAT_BuildingDefinedData::instance.PitchRigAnimationFrames3
                       [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
             if (frame <= 0) {
-                animationDone = 1;
+                animationDone = TRUE;
             } else {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
             }
@@ -154,7 +158,7 @@ namespace Map {
                     = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex - 40;
             }
         }
-        if (animationDone != 0) {
+        if (animationDone) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 1;

@@ -1,6 +1,6 @@
-#include "../../Map.func.hpp"
+#include "../MapPropertiesState.func.hpp"
 
-#include "OpenSHC/Map/MapPropertiesState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
@@ -76,14 +76,14 @@ namespace Map {
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
                     break;
-                case 0x11:
-                case 0x12:
-                case 0x13:
-                case 0x14:
-                case 0x15:
-                case 0x16:
-                case 0x17:
-                case 0x18:
+                case 17:
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
                     break;
@@ -97,7 +97,7 @@ namespace Map {
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[17].enabled) {
@@ -118,14 +118,14 @@ namespace Map {
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
                     break;
-                case 0x11:
-                case 0x12:
-                case 0x13:
-                case 0x14:
-                case 0x15:
-                case 0x16:
-                case 0x17:
-                case 0x18:
+                case 17:
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
                     break;
@@ -139,7 +139,7 @@ namespace Map {
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[5].enabled) {
@@ -160,14 +160,14 @@ namespace Map {
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
                     break;
-                case 0x11:
-                case 0x12:
-                case 0x13:
-                case 0x14:
-                case 0x15:
-                case 0x16:
-                case 0x17:
-                case 0x18:
+                case 17:
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
                     break;
@@ -181,7 +181,7 @@ namespace Map {
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[7].enabled) {
@@ -202,14 +202,14 @@ namespace Map {
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
                     break;
-                case 0x11:
-                case 0x12:
-                case 0x13:
-                case 0x14:
-                case 0x15:
-                case 0x16:
-                case 0x17:
-                case 0x18:
+                case 17:
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
                     break;
@@ -223,20 +223,20 @@ namespace Map {
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[4].enabled) {
-                this->objectiveGoodsType[this->objectiveGoodsCount] = 0xf;
+                this->objectiveGoodsType[this->objectiveGoodsCount] = 15;
                 this->objectiveGoodsSurplus[this->objectiveGoodsCount]
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                          .currentResources[0xf]
+                          .currentResources[15]
                     - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
                         this->scenarioEvents[i].data.scenario.conditions[4].value);
                 this->objectiveGoodsScore[this->objectiveGoodsCount]
                     = this->objectiveGoodsSurplus[this->objectiveGoodsCount];
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[1].enabled) {
@@ -249,7 +249,7 @@ namespace Map {
                 this->objectiveGoodsScore[this->objectiveGoodsCount]
                     = this->objectiveGoodsSurplus[this->objectiveGoodsCount];
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
         }
@@ -262,11 +262,10 @@ namespace Map {
             this->timeBonusScore = this->monthsRemaining * 100;
         }
         this->missionScore = this->timeBonusScore;
-        this->missionScore = this->missionScore
-            + DAT_MissionAestheticsDefinedData::instance
-                  .MissionScoreByDifficulty[DAT_GameState::instance.mapAndTime.difficulty];
+        this->missionScore += DAT_MissionAestheticsDefinedData::instance
+                                  .MissionScoreByDifficulty[DAT_GameState::instance.mapAndTime.difficulty];
         for (int i = 0; i < this->objectiveGoodsCount; i++) {
-            this->missionScore = this->missionScore + this->objectiveGoodsScore[i];
+            this->missionScore += this->objectiveGoodsScore[i];
         }
         this->troopSurvivalScore = 0;
         // the original reads the global instance here rather than this
@@ -278,9 +277,8 @@ namespace Map {
                 if (DAT_UnitsState::instance.units[i].logicalState != Map::Units::ULS_INVISIBLE
                     && DAT_UnitsState::instance.units[i].owner == DAT_GameSynchronyState::instance.currentPlayerSlotID
                     && DAT_UnitsState::instance.units[i].isSelectable_OR_matchTime != 0) {
-                    surviving = surviving
-                        + MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
-                            DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[i].unitType);
+                    surviving += MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
+                        DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[i].unitType);
                 }
             }
             int const lost
@@ -290,7 +288,7 @@ namespace Map {
             if (total != 0) {
                 this->troopLossPercent = lost * 100 / total;
                 this->troopSurvivalScore = (100 - this->troopLossPercent) * 100;
-                this->missionScore = this->missionScore + this->troopSurvivalScore;
+                this->missionScore += this->troopSurvivalScore;
             }
         }
         if (DAT_GameCore::instance.mapU4Int1) {
@@ -299,9 +297,8 @@ namespace Map {
                 if (DAT_UnitsState::instance.units[i].logicalState != Map::Units::ULS_INVISIBLE
                     && DAT_UnitsState::instance.units[i].owner == 1
                     && DAT_UnitsState::instance.units[i].isSelectable_OR_matchTime != 0) {
-                    surviving = surviving
-                        + MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
-                            DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[i].unitType);
+                    surviving += MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
+                        DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[i].unitType);
                 }
             }
             this->enemyTroopValueSurviving = surviving;

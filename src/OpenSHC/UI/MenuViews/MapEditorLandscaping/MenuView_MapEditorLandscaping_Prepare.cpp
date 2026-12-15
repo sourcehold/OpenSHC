@@ -1,6 +1,7 @@
+#include "../MapEditorLandscaping.func.hpp"
+
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/MenuViews/MapEditorLandscaping.func.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"

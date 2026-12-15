@@ -17,7 +17,7 @@ namespace Map {
         BOOLEnum TribesState::findRecentOrSignpostSpawnLocation(uint* _outX, uint* _outY)
         {
             int _slotOffset = 0;
-            while (true) {
+            for (;;) {
                 uint _slot = (DAT_GameState::instance.mapAndTime.animalSpawnSlotCursor + _slotOffset) % 4;
                 short const _spawnX = DAT_GameState::instance.mapAndTime.lionLocationsXY[_slot].x;
                 if (_spawnX) {

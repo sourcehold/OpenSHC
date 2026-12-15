@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Enums/CardinalDirection.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
+#include "OpenSHC/Map/Navigation/Enums/PathFindingConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -64,14 +65,13 @@ namespace Map {
                         if (DAT_TileMapState::instance.WalkLayer[candidate] != walk) {
                             continue;
                         }
-                        // 0x8000 marks a tile visited by phase 0, 0x4000 one visited by phase 1, 0x3fff is the
-                        // distance; one variable for the raw and the masked value keeps both in one register
+                        // one variable for the raw and the masked value keeps both in one register
                         int distance = DAT_TileMapState::instance.CertainPathLayer[candidate];
                         if (phase == 0) {
-                            if ((distance & 0x8000) != 0) {
+                            if ((distance & Enums::PFC_CERTAIN_PATH_FLAG_PHASE_0) != 0) {
                                 continue;
                             }
-                            distance = distance & 0x3fff;
+                            distance &= Enums::PFC_CERTAIN_PATH_FLAG_DISTANCE;
                             if (distance < threshold) {
                                 continue;
                             }
@@ -91,10 +91,10 @@ namespace Map {
                             }
                             rng = (rng >> 1 & 0x7fff) | (rng & 1) << 15;
                         } else if (phase == 1) {
-                            if ((distance & 0x4000) != 0) {
+                            if ((distance & Enums::PFC_CERTAIN_PATH_FLAG_PHASE_1) != 0) {
                                 continue;
                             }
-                            distance = distance & 0x3fff;
+                            distance &= Enums::PFC_CERTAIN_PATH_FLAG_DISTANCE;
                             if (distance > threshold) {
                                 continue;
                             }
@@ -115,9 +115,9 @@ namespace Map {
                         }
                     }
                     if (phase == 0) {
-                        DAT_TileMapState::instance.CertainPathLayer[tile] |= 0x8000;
+                        DAT_TileMapState::instance.CertainPathLayer[tile] |= Enums::PFC_CERTAIN_PATH_FLAG_PHASE_0;
                     } else {
-                        DAT_TileMapState::instance.CertainPathLayer[tile] |= 0x4000;
+                        DAT_TileMapState::instance.CertainPathLayer[tile] |= Enums::PFC_CERTAIN_PATH_FLAG_PHASE_1;
                     }
                     if (bestDirection == 8) {
                         if (allowReturnPhase == 0 || phase != 0) {
@@ -126,10 +126,9 @@ namespace Map {
                         phase = 1;
                         continue;
                     }
-                    tile = tile + DAT_TileMapState::instance.directionTranslationMatrix[y][bestDirection];
-                    y = y
-                        + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection]
-                              .int_.yOffset;
+                    tile += DAT_TileMapState::instance.directionTranslationMatrix[y][bestDirection];
+                    y += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection]
+                             .int_.yOffset;
                     lastDirection = bestDirection;
                     // two directions per byte, the even step in the low nibble
                     if ((this->searchQueue.pathPlanIndex & 1) == 0) {
@@ -138,7 +137,7 @@ namespace Map {
                         this->searchQueue.ptrPathPlan[this->searchQueue.pathPlanIndex / 2] &= 0xf;
                         this->searchQueue.ptrPathPlan[this->searchQueue.pathPlanIndex / 2] += bestDirection << 4;
                     }
-                    this->searchQueue.pathPlanIndex = this->searchQueue.pathPlanIndex + 1;
+                    this->searchQueue.pathPlanIndex++;
                     if (this->searchQueue.pathPlanIndex >= 800) {
                         break;
                     }

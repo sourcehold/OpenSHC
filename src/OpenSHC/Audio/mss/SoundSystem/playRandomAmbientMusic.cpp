@@ -247,7 +247,7 @@ namespace Audio {
                     }
                 } else {
                     if (DAT_GameCore::instance.battleLevel2 < 50000) {
-                        DAT_GameCore::instance.battleLevel2 = DAT_GameCore::instance.battleLevel2 + 1;
+                        DAT_GameCore::instance.battleLevel2++;
                     }
                 }
                 if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.musicState == 5) {

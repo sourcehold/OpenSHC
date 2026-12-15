@@ -34,6 +34,8 @@ namespace Map {
                             DAT_TileMapState::instance.LogicLayer[tile] = DAT_TileMapState::instance.LogicLayer[tile]
                                     & ~(LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_UNKNOWN_WALL_RELATED)
                                 | LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
+                            // 0x20 is MD_GATEHOUSE_RAISED; including MiscDisplay.hpp for it moves
+                            // UpdateCatapultBuilding, a later member of this unit: 100% -> 99.6%
                             DAT_TileMapState::instance.MiscDisplayLayer[tile] &= ~0x20;
                             DAT_TileMapState::instance.HeightLayer[tile]
                                 = (byte)DAT_BuildingsState::instance.buildings[buildingID].terrainHeightUnk;

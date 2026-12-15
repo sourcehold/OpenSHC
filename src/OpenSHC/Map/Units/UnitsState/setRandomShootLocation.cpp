@@ -102,10 +102,10 @@ namespace Map {
                 break;
             case OpenSHC::Map::Enums::CD_NORTHEAST:
                 microX += ((_spreadAcross * 3) / 4 - (_spreadAlong * 3) / 4);
-                microY = microY + (_spreadAlong * 3) / 4 + (_spreadAcross * 3) / 4;
+                microY += (_spreadAlong * 3) / 4 + (_spreadAcross * 3) / 4;
                 break;
             case OpenSHC::Map::Enums::CD_NORTHWEST:
-                microX = microX + (_spreadAlong * 3) / 4 + (_spreadAcross * 3) / 4;
+                microX += (_spreadAlong * 3) / 4 + (_spreadAcross * 3) / 4;
                 microY += ((_spreadAlong * 3) / 4 - (_spreadAcross * 3) / 4);
                 break;
             case OpenSHC::Map::Enums::CD_SOUTHEAST:

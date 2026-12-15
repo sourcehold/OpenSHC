@@ -1,6 +1,6 @@
-#include "../../../Rendering.func.hpp"
 #include "../BinkControlClass.func.hpp"
 
+#include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_SoundSystemState.hpp"

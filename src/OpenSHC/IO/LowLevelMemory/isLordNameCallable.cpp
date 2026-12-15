@@ -23,8 +23,7 @@ namespace IO {
             // Fast path
             //
 
-            int offset = 0;
-            do {
+            for (int offset = 0; offset <= 0; offset++) {
                 bool equal = true;
 
                 for (int i = 0; i < lenPattern; i++) {
@@ -37,9 +36,7 @@ namespace IO {
                 if (equal) {
                     return true;
                 }
-
-                offset++;
-            } while (offset <= 0);
+            }
         } else {
             //
             // General path

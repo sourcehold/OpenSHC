@@ -1,5 +1,6 @@
+#include "../DebugDataUnitData.func.hpp"
+
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
-#include "OpenSHC/UI/MenuModals/DebugDataUnitData.func.hpp"
 
 #include "OpenSHC/Globals/DAT_UnitsState.hpp"
 

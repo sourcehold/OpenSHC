@@ -58,8 +58,8 @@ namespace Audio {
             this->musicSampleUnk_0x170 = AIL_allocate_sample_handle(this->digSndDriver_0x4);
             this->sampleBufferSizeUnk_0x184
                 = AIL_minimum_sample_buffer_size(this->digSndDriver_0x4, 22050, DIG_F_STEREO_16);
-            if (this->sampleBufferSizeUnk_0x184 < 0x10000) {
-                this->sampleBufferSizeUnk_0x184 = 0x10000;
+            if (this->sampleBufferSizeUnk_0x184 < 65536) {
+                this->sampleBufferSizeUnk_0x184 = 65536;
             }
             this->sampleBufferPtrUnk_0x17c[0] = AIL_mem_alloc_lock(this->sampleBufferSizeUnk_0x184);
             this->sampleBufferPtrUnk_0x17c[1] = AIL_mem_alloc_lock(this->sampleBufferSizeUnk_0x184);
@@ -78,7 +78,7 @@ namespace Audio {
             DAT_SoundEffectsHelperData1::instance.SND_SomeTimerResolution = uPeriod;
             timeBeginPeriod(uPeriod);
             DAT_SFXDefinedData::instance.SomeTimerIdentifier
-                = timeSetEvent(50, uPeriod, MSS_Func::SndSystemTimeCallback::get(), 0, 0x1);
+                = timeSetEvent(50, uPeriod, MSS_Func::SndSystemTimeCallback::get(), 0, 1);
         }
 
     }

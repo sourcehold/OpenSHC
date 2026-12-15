@@ -1,5 +1,6 @@
+#include "../Version.func.hpp"
+
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
-#include "OpenSHC/Map/Version.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
 

@@ -42,13 +42,12 @@ namespace Game {
                     if (this->hotkeyTribes[hotkeyID].units[slot].id != unitID) {
                         continue;
                     }
-                    while (slot < 2499) {
+                    for (; slot < 2499; ++slot) {
                         this->hotkeyTribes[hotkeyID].units[slot].id = this->hotkeyTribes[hotkeyID].units[slot + 1].id;
                         this->hotkeyTribes[hotkeyID].units[slot].uid = this->hotkeyTribes[hotkeyID].units[slot + 1].uid;
                         if (this->hotkeyTribes[hotkeyID].units[slot].id == -1) {
                             break;
                         }
-                        ++slot;
                     }
                     this->hotkeyTribes[hotkeyID].units[slot].id = -1;
                     this->hotkeyTribes[hotkeyID].units[slot].uid = -1;

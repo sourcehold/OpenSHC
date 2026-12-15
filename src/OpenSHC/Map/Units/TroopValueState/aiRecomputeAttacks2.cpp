@@ -80,8 +80,7 @@ namespace Map {
                     DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID);
                 DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle = 1;
             }
-            DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle
-                = DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle + 1;
+            DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle++;
             if (1 < DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle) {
                 DAT_TroopValueState::instance.attackInfo.attackVectorRecomputeThrottle = 0;
             }

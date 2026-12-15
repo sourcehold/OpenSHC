@@ -1,9 +1,9 @@
-#include "../../../Map.func.hpp"
+#include "../EntityState.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Entities.func.hpp"
-#include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
@@ -12,6 +12,8 @@
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -55,7 +57,8 @@ namespace Map {
             this->entityArray[entityID].tile = tile;
             if (this->entityArray[entityID].entityType == Map::Entities::ET_SEAGULLUnk) {
                 if (x <= 399 && y <= 399 && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] != 0
-                    && !(DAT_TileMapState::instance.LogicLayer[tile] & 0x30)
+                    && !(DAT_TileMapState::instance.LogicLayer[tile]
+                        & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
                     && this->entityArray[entityID].height > 0) {
                     this->entityArray[entityID].nextEntityOnThisTileByID = DAT_TileMapState::instance.EntityLayer[tile];
                     DAT_TileMapState::instance.EntityLayer[tile] = entityID;
@@ -72,7 +75,7 @@ namespace Map {
                 this->entityArray[entityID].logicalState = Enums::ELS_REMOVE;
                 return 0;
             }
-            if (DAT_TileMapState::instance.LogicLayer[tile] & 0x30) {
+            if (DAT_TileMapState::instance.LogicLayer[tile] & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE)) {
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::markEntityDestroyed, this)(entityID);
                 return 0;
             }
@@ -83,18 +86,17 @@ namespace Map {
             case Map::Entities::ET_FLAG_3:
             case Map::Entities::ET_BRAZIER:
             case Map::Entities::ET_HEADS_ON_SPIKES:
-                DAT_TileMapState::instance.MiscDisplayLayer[tile]
-                    = DAT_TileMapState::instance.MiscDisplayLayer[tile] | 0x1000;
+                DAT_TileMapState::instance.MiscDisplayLayer[tile] |= LogicHelpers::MD_DECORATION_ENTITY;
                 if (this->entityArray[entityID].entityType != Map::Entities::ET_BRAZIER
                     && this->entityArray[entityID].entityType != Map::Entities::ET_HEADS_ON_SPIKES) {
                     int const flagTile = this->entityArray[entityID].tile;
                     uint const flags = DAT_TileMapState::instance.LogicLayer[flagTile];
                     if (flags != 0) {
                         if (DAT_TileMapState::instance.DamageLayer[flagTile] != 0) {
-                            if (flags & 0x400000) {
+                            if (flags & LogicHelpers::L_CRENEL_VARIATIONUnk) {
                                 this->entityArray[entityID].height
                                     = DAT_TileMapState::instance.HeightLayer[flagTile] + 20;
-                            } else if (flags & 0x200) {
+                            } else if (flags & LogicHelpers::L_CRENEL) {
                                 this->entityArray[entityID].height
                                     = DAT_TileMapState::instance.HeightLayer[flagTile] + 10;
                             } else {
@@ -124,7 +126,7 @@ namespace Map {
                                 Map::TileMapState_Func::getTotalHeightAtTile, DAT_TileMapState::ptr)(brazierTile);
                             goto linkEntity;
                         }
-                    } else if (DAT_TileMapState::instance.LogicLayer[brazierTile] & 0x100) {
+                    } else if (DAT_TileMapState::instance.LogicLayer[brazierTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) {
                         if (DAT_TileMapState::instance.DamageLayer[brazierTile] != 0) {
                             this->entityArray[entityID].height
                                 = DAT_TileMapState::instance.HeightLayer[brazierTile] + 15;
@@ -230,7 +232,8 @@ namespace Map {
                 }
             }
             if (this->entityArray[entityID].entityType == Map::Entities::ET_FIRE
-                && (DAT_TileMapState::instance.LogicLayer[this->entityArray[entityID].tile] & 8)) {
+                && (DAT_TileMapState::instance.LogicLayer[this->entityArray[entityID].tile]
+                    & LogicHelpers::L_PLAIN2_AND_PITCH)) {
                 int const ditch = MACRO_CALL_MEMBER(Map::TileMapState_Func::getPitchDitchIDForTile,
                     DAT_TileMapState::ptr)(this->entityArray[entityID].tile);
                 if (ditch != 0 && DAT_TileMapState::instance.pitchDitches[ditch].state == 1) {
@@ -242,17 +245,16 @@ namespace Map {
                 }
             }
             {
-                int groundHeight;
-                groundHeight
+                int groundHeight
                     = MACRO_CALL_MEMBER(Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 0);
                 int building;
                 building = DAT_TileMapState::instance.BuildingLayer[tile];
                 if (building != 0) {
                     int const buildingType = DAT_BuildingsState::instance.buildings[building].buildingType;
                     if ((buildingType == Map::Buildings::BT_TOWER
-                            || (uint)(buildingType - Map::Buildings::BT_TOWER1) <= 4)
+                            || (buildingType >= Map::Buildings::BT_TOWER1 && buildingType <= Map::Buildings::BT_TOWER5))
                         && (this->entityArray[entityID].rng_1 & 4)) {
-                        groundHeight = groundHeight + 20;
+                        groundHeight += 20;
                     }
                 }
                 short height;
@@ -260,19 +262,19 @@ namespace Map {
                 if (groundHeight <= height) {
                     goto linkEntity;
                 }
-                short hitType;
-                hitType = this->entityArray[entityID].entityType;
-                if (hitType == ((EntityType)0x20)) {
+                short const hitType = this->entityArray[entityID].entityType;
+                if (hitType == Map::Entities::ET_UNKNOWN_32) {
                     if (height < DAT_TileMapState::instance.DefaultHeightLayer[tile]) {
                         this->entityArray[entityID].someCounter_OR_hitGround = 1;
-                        if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x10000100)
+                        if (!(DAT_TileMapState::instance.LogicLayer[tile]
+                                & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                             && DAT_TileMapState::instance.DefaultHeightLayer[tile]
                                 < this->entityArray[entityID].startingHeight_2 + 50) {
                             MACRO_CALL(Map::Entities_Func::IgniteFireAtMiniTile_Convenience)(
                                 this->entityArray[entityID].owner, this->entityArray[entityID].microX,
                                 this->entityArray[entityID].microY,
                                 DAT_TileMapState::instance.HeightLayer[this->entityArray[entityID].tile] - 8, 2);
-                            if (DAT_TileMapState::instance.LogicLayer[tile] & 8) {
+                            if (DAT_TileMapState::instance.LogicLayer[tile] & LogicHelpers::L_PLAIN2_AND_PITCH) {
                                 int const ditch = MACRO_CALL_MEMBER(
                                     Map::TileMapState_Func::getPitchDitchIDForTile, DAT_TileMapState::ptr)(tile);
                                 if (ditch != 0) {
@@ -295,14 +297,16 @@ namespace Map {
                 } else if (hitType == Map::Entities::ET_IMPACT_DEBRIS) {
                     if (height <= DAT_TileMapState::instance.DefaultHeightLayer[tile]) {
                         this->entityArray[entityID].someCounter_OR_hitGround = 1;
-                        if ((DAT_TileMapState::instance.LogicLayer[tile] & 0x40100001)
+                        if ((DAT_TileMapState::instance.LogicLayer[tile]
+                                & (LogicHelpers::L_SEA | LogicHelpers::L_RIVER | LogicHelpers::L_MOAT))
                             && this->entityArray[entityID].unitID_OR_seaGullID == 0) {
                             int const microY = this->entityArray[entityID].microY;
                             int const microX = this->entityArray[entityID].microX;
                             int const splashHeight
                                 = DAT_TileMapState::instance.HeightLayer[this->entityArray[entityID].tile] + 2;
                             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(1, 0, 0,
-                                microX, microY, splashHeight, microX, microY, splashHeight, ((EntityType)0x1f), 0);
+                                microX, microY, splashHeight, microX, microY, splashHeight,
+                                Map::Entities::ET_UNKNOWN_31, 0);
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                                 this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                                 DE::SHCDE::FX_MED_PLOP);
@@ -324,7 +328,8 @@ namespace Map {
                                 = DAT_TileMapState::instance
                                       .directionTranslationMatrix[this->entityArray[entityID].yPosition][direction]
                                 + tile;
-                            if (DAT_TileMapState::instance.LogicLayer[neighbourTile] & 8) {
+                            if (DAT_TileMapState::instance.LogicLayer[neighbourTile]
+                                & LogicHelpers::L_PLAIN2_AND_PITCH) {
                                 ditch = MACRO_CALL_MEMBER(Map::TileMapState_Func::getPitchDitchIDForTile,
                                     DAT_TileMapState::ptr)(neighbourTile);
                                 if (ditch != 0) {
@@ -337,19 +342,20 @@ namespace Map {
                     if (this->entityArray[entityID].travelledDistance
                         > this->entityArray[entityID].totalFlightDistance / 2) {
                         flags = DAT_TileMapState::instance.LogicLayer[tile];
-                        if (flags & 0x40100001) {
+                        if (flags & (LogicHelpers::L_SEA | LogicHelpers::L_RIVER | LogicHelpers::L_MOAT)) {
                             int const microY = this->entityArray[entityID].microY;
                             int const microX = this->entityArray[entityID].microX;
                             int const splashHeight
                                 = DAT_TileMapState::instance.HeightLayer[this->entityArray[entityID].tile] + 2;
                             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(1, 0, 0,
-                                microX, microY, splashHeight, microX, microY, splashHeight, ((EntityType)0x1f), 0);
+                                microX, microY, splashHeight, microX, microY, splashHeight,
+                                Map::Entities::ET_UNKNOWN_31, 0);
                             this->entityArray[entityID].logicalState = Enums::ELS_REMOVE;
                             result = 0;
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                                 this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                                 DE::SHCDE::FX_LITTLE_PLOP);
-                        } else if (!(flags & 0x10000100)
+                        } else if (!(flags & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                             && (building == 0
                                 || (DAT_BuildingsState::instance.buildings[building].buildingType
                                         != Map::Buildings::BT_STONEKEEP
@@ -359,11 +365,12 @@ namespace Map {
                                         != Map::Buildings::BT_KEEPFOUR
                                     && DAT_BuildingsState::instance.buildings[building].buildingType
                                         != Map::Buildings::BT_KEEPFIVE))) {
-                            if (flags & 8) {
+                            if (flags & LogicHelpers::L_PLAIN2_AND_PITCH) {
                                 if (this->entityArray[entityID].rng_2 == 2) {
                                     ditch = MACRO_CALL_MEMBER(
                                         Map::TileMapState_Func::getPitchDitchIDForTile, DAT_TileMapState::ptr)(tile);
                                     if (ditch != 0) {
+                                    // the neighbour search jumps into this branch, which the original shares
                                     ignitePitch:
                                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation,
                                             DAT_SFXState::ptr)(this->entityArray[entityID].xPosition,
@@ -388,7 +395,9 @@ namespace Map {
                                 if ((buildingType < Map::Buildings::BT_TOWER1
                                         || buildingType > Map::Buildings::BT_TOWER5)
                                     && DAT_BuildingsState::instance.buildings[building].currentHealth != 0
-                                    && !(flags & 0xf000000)) {
+                                    && !(flags
+                                        & (LogicHelpers::L_FARM_FIELD_WHEAT | LogicHelpers::L_FARM_FIELD_HOP
+                                            | LogicHelpers::L_FARM_FIELD_APPLE | LogicHelpers::L_FARM_FIELD_DAIRY))) {
                                     if (DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_S_FBALLISTA) {
                                         MACRO_CALL_MEMBER(Map::TileMapState_Func::processDamageToBuilding,
                                             DAT_TileMapState::ptr)(tile, this->entityArray[entityID].xPosition,
@@ -439,18 +448,24 @@ namespace Map {
                     uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
                     int damage = 10;
                     int collateral = 10;
-                    if (flags & 0x40100001) {
+                    if (flags & (LogicHelpers::L_SEA | LogicHelpers::L_RIVER | LogicHelpers::L_MOAT)) {
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                             this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                             DE::SHCDE::FX_ROCK_SPLASH);
                     }
-                    if (!(flags & 0x100) && !(flags & 0x10000400)
+                    if (!(flags & LogicHelpers::L_WALL_OR_GATEHOUSE)
+                        && !(flags & (LogicHelpers::L_BUILDING | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                         && DAT_TileMapState::instance.BuildingLayer[tile] == 0) {
                         DAT_UnitsState::instance.units[this->entityArray[entityID].unitID_OR_seaGullID].field_0xd2
                             = DAT_UnitsState::instance.units[this->entityArray[entityID].unitID_OR_seaGullID].field_0xd2
                             + 1;
-                        if (flags & 0x4a5014b1) {
-                            if (flags & 0x40100001) {
+                        if (flags
+                            & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
+                                | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
+                                | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                                | LogicHelpers::L_FARM_FIELD_HOP | LogicHelpers::L_FARM_FIELD_DAIRY
+                                | LogicHelpers::L_MOAT)) {
+                            if (flags & (LogicHelpers::L_SEA | LogicHelpers::L_RIVER | LogicHelpers::L_MOAT)) {
                                 for (int i = 0; i < this->entityArray[entityID].rng_1 % 16 + 10; i++) {
                                     int const microY = this->entityArray[entityID].microY;
                                     int const microX = this->entityArray[entityID].microX;
@@ -468,7 +483,7 @@ namespace Map {
                                     int const microX = this->entityArray[entityID].microX;
                                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(0,
                                         0, 0, microX, microY, splashHeight, microX, microY, splashHeight,
-                                        ((EntityType)0x1f), 0);
+                                        Map::Entities::ET_UNKNOWN_31, 0);
                                 }
                             }
                         } else {
@@ -507,7 +522,7 @@ namespace Map {
                                 damage = 0;
                                 collateral = 0;
                             }
-                        } else if ((flags & 0x100)
+                        } else if ((flags & LogicHelpers::L_WALL_OR_GATEHOUSE)
                             && DAT_GameState::instance.mapAndTime.playerTeams[this->entityArray[entityID].owner]
                                 == DAT_GameState::instance.mapAndTime
                                     .playerTeams[(DAT_TileMapState::instance.WallOwnerLayer[tile] & 7) + 1]) {
@@ -539,18 +554,20 @@ namespace Map {
                     }
                     result = 0;
                 } else if (hitType == Map::Entities::ET_COW_FLYING) {
+                // a cow that hits a unit jumps here from inside the unit loop, which the original shares
                 cowSplat:
                     if (this->entityArray[entityID].hasDoneEffectUnk == 0) {
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                             this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                             DE::SHCDE::FX_COW_SPLAT);
                         this->entityArray[entityID].hasDoneEffectUnk = 1;
-                        if (DAT_TileMapState::instance.LogicLayer[tile] & 0x401000b1) {
+                        if (DAT_TileMapState::instance.LogicLayer[tile]
+                            & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
+                                | LogicHelpers::L_ROCKY | LogicHelpers::L_RIVER | LogicHelpers::L_MOAT)) {
                             this->entityArray[entityID].someCounter_OR_hitGround = 1;
                         } else {
                             this->entityArray[entityID].someCounter_OR_hitGround = 40;
-                            DAT_GameCore::instance.cowPoisonTrackerUnk
-                                = DAT_GameCore::instance.cowPoisonTrackerUnk + 500;
+                            DAT_GameCore::instance.cowPoisonTrackerUnk += 500;
                             for (int i = SEC_RNG::instance.currentNumber2 % 5 - 2; i < 8; i++) {
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity,
                                     DAT_EntityState::ptr)(0, this->entityArray[entityID].owner, 0,
@@ -565,6 +582,7 @@ namespace Map {
                     result = 0;
                 }
             }
+        // every early finish jumps to the shared tail from inside nested branches
         linkEntity:
             if (entityID != 0) {
                 if (entityID < 25) {

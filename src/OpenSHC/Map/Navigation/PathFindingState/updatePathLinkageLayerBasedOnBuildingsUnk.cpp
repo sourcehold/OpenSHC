@@ -69,10 +69,10 @@ namespace Map {
                 }
             }
             // the four flags are zeroed before _kind, the order the original sets them in
-            int _onKeep = 0;
-            int _onStairs = 0;
-            int _onWall = 0;
-            int _onOpenGround = 0;
+            BOOLEnum _onKeep = FALSE;
+            BOOLEnum _onStairs = FALSE;
+            BOOLEnum _onWall = FALSE;
+            BOOLEnum _onOpenGround = FALSE;
             int _kind = 0;
             byte _linkageResult = 0;
             byte _blocked = 0;
@@ -80,25 +80,25 @@ namespace Map {
             // classify the tile itself
             if ((_logic & L_CLIMBABLE) == 0) {
                 if ((_logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
-                    _onKeep = 1;
+                    _onKeep = TRUE;
                     _kind = 1;
                 } else if ((_logic & L_STOCKPILEUnk) != 0) {
-                    _onOpenGround = 1;
+                    _onOpenGround = TRUE;
                 } else if ((_logic & L_FORD) != 0) {
-                    _onOpenGround = 1;
+                    _onOpenGround = TRUE;
                 } else if ((_logic & L_STAIRS) != 0) {
-                    _onStairs = 1;
+                    _onStairs = TRUE;
                 } else if ((_logic & L_CRENEL_VARIATIONUnk) != 0) {
                     return _result;
                 } else if ((_logic & L_WALL_OR_GATEHOUSE) != 0) {
-                    _onWall = 1;
+                    _onWall = TRUE;
                     if (DAT_TileMapState::instance.BuildingLayer[tile] != 0) {
                         _kind = 2;
                     }
                 } else if ((_logic & IMPASSABLE_LOGIC) != 0) {
                     return _result;
                 } else {
-                    _onOpenGround = 1;
+                    _onOpenGround = TRUE;
                 }
             }
             uint _neighbourLogic[CD_UPPER_LIMIT];

@@ -1,7 +1,7 @@
-#include "../../../Map.func.hpp"
+#include "../EntityState.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/Map/Entities/EntityState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/DirectionAlgorithmState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
@@ -30,15 +30,16 @@ namespace Map {
             uint const wallFlags = MACRO_CALL_MEMBER(Map::TileMapState_Func::setBitFlagBasedOnWallTowerGatehouseOrKeep,
                 DAT_TileMapState::ptr)(microX / 8, microY / 8);
             switch (this->entityArray[param_1].orientation) {
-            case 0x3c:
-            case 0x40:
-            case 0x44:
-            case 0x48:
+            case 60:
+            case 64:
+            case 68:
+            case 72:
+            // a diagonal blocked on both sides jumps here; a flag tested in each diagonal case: 99.1% -> 95.7%
             straight:
                 targetX = this->entityArray[param_1].x_2;
                 targetY = this->entityArray[param_1].y_2;
                 break;
-            case 0x3d:
+            case 61:
                 subY = 7 - subY;
                 if (subX == subY) {
                     switch (wallFlags & 0xa) {
@@ -49,7 +50,7 @@ namespace Map {
                     case 8:
                         subY = 100;
                         break;
-                    case 0xa:
+                    case 10:
                         goto straight;
                     }
                 }
@@ -61,7 +62,7 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x3e:
+            case 62:
                 subY = 7 - subY;
                 if (subX == subY) {
                     switch (wallFlags & 0xa) {
@@ -72,7 +73,7 @@ namespace Map {
                     case 8:
                         subY = 100;
                         break;
-                    case 0xa:
+                    case 10:
                         goto straight;
                     }
                 }
@@ -84,7 +85,7 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x3f:
+            case 63:
                 subY = 7 - subY;
                 if (subX == subY) {
                     switch (wallFlags & 0xa) {
@@ -95,7 +96,7 @@ namespace Map {
                     case 2:
                         subX = 100;
                         break;
-                    case 0xa:
+                    case 10:
                         goto straight;
                     }
                 }
@@ -107,17 +108,17 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x41:
+            case 65:
                 if (subX == subY) {
                     switch (wallFlags & 0x82) {
-                    case 0x80:
+                    case 128:
                         subX = 100;
                         break;
                     case 0:
                     case 2:
                         subY = 100;
                         break;
-                    case 0x82:
+                    case 130:
                         goto straight;
                     }
                 }
@@ -129,17 +130,17 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x42:
+            case 66:
                 if (subX == subY) {
                     switch (wallFlags & 0x82) {
-                    case 0x80:
+                    case 128:
                         subX = 100;
                         break;
                     case 0:
                     case 2:
                         subY = 100;
                         break;
-                    case 0x82:
+                    case 130:
                         goto straight;
                     }
                 }
@@ -151,17 +152,17 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x43:
+            case 67:
                 if (subX == subY) {
                     switch (wallFlags & 0x82) {
                     case 2:
                         subY = 100;
                         break;
                     case 0:
-                    case 0x80:
+                    case 128:
                         subX = 100;
                         break;
-                    case 0x82:
+                    case 130:
                         goto straight;
                     }
                 }
@@ -173,18 +174,18 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x45:
+            case 69:
                 subX = 7 - subX;
                 if (subX == subY) {
                     switch (wallFlags & 0xa0) {
-                    case 0x20:
+                    case 32:
                         subX = 100;
                         break;
                     case 0:
-                    case 0x80:
+                    case 128:
                         subY = 100;
                         break;
-                    case 0xa0:
+                    case 160:
                         goto straight;
                     }
                 }
@@ -196,18 +197,18 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x46:
+            case 70:
                 subX = 7 - subX;
                 if (subX == subY) {
                     switch (wallFlags & 0xa0) {
-                    case 0x20:
+                    case 32:
                         subX = 100;
                         break;
                     case 0:
-                    case 0x80:
+                    case 128:
                         subY = 100;
                         break;
-                    case 0xa0:
+                    case 160:
                         goto straight;
                     }
                 }
@@ -219,18 +220,18 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x47:
+            case 71:
                 subX = 7 - subX;
                 if (subX == subY) {
                     switch (wallFlags & 0xa0) {
-                    case 0x80:
+                    case 128:
                         subY = 100;
                         break;
                     case 0:
-                    case 0x20:
+                    case 32:
                         subX = 100;
                         break;
-                    case 0xa0:
+                    case 160:
                         goto straight;
                     }
                 }
@@ -242,7 +243,7 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x49:
+            case 73:
                 subX = 7 - subX;
                 subY = 7 - subY;
                 if (subX == subY) {
@@ -251,10 +252,10 @@ namespace Map {
                         subY = 100;
                         break;
                     case 0:
-                    case 0x20:
+                    case 32:
                         subX = 100;
                         break;
-                    case 0x28:
+                    case 40:
                         goto straight;
                     }
                 }
@@ -266,19 +267,19 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x4a:
+            case 74:
                 subX = 7 - subX;
                 subY = 7 - subY;
                 if (subX == subY) {
                     switch (wallFlags & 0x28) {
-                    case 0x20:
+                    case 32:
                         subX = 100;
                         break;
                     case 0:
                     case 8:
                         subY = 100;
                         break;
-                    case 0x28:
+                    case 40:
                         goto straight;
                     }
                 }
@@ -290,19 +291,19 @@ namespace Map {
                     targetY = this->entityArray[param_1].microY * 2 - this->entityArray[param_1].y_2;
                 }
                 break;
-            case 0x4b:
+            case 75:
                 subX = 7 - subX;
                 subY = 7 - subY;
                 if (subX == subY) {
                     switch (wallFlags & 0x28) {
-                    case 0x20:
+                    case 32:
                         subX = 100;
                         break;
                     case 0:
                     case 8:
                         subY = 100;
                         break;
-                    case 0x28:
+                    case 40:
                         goto straight;
                     }
                 }

@@ -1,5 +1,6 @@
-#include "../../Map.func.hpp"
 #include "../MapPropertiesState.func.hpp"
+
+#include "OpenSHC/Map.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -32,8 +33,8 @@ namespace Map {
             return;
         }
         if (DAT_GameState::instance.mapAndTime.month >= 12) {
-            DAT_GameState::instance.mapAndTime.month = DAT_GameState::instance.mapAndTime.month - 12;
-            DAT_GameState::instance.mapAndTime.year = DAT_GameState::instance.mapAndTime.year + 1;
+            DAT_GameState::instance.mapAndTime.month -= 12;
+            DAT_GameState::instance.mapAndTime.year++;
         }
     }
 

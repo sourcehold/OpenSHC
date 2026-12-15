@@ -139,7 +139,7 @@ namespace Rendering {
             quadrantX = ((this->viewportState.viewportX % 32 + mouseXScreenSpace * 2) - this->windowX) >> 1 & 0xf;
             quadrantY = (this->viewportState.viewportY % 16 + mouseYScreenSpace * 2 - 8) - this->windowY;
         }
-        quadrantY = quadrantY & 0xf;
+        quadrantY &= 0xf;
 
         if (DAT_TileMapState::instance.mapOrientation == 0) {
             orientationBase = 8;
@@ -163,11 +163,11 @@ namespace Rendering {
         }
         int quadrant = DAT_MapRenderDefinedData::instance.field_0xc24[quadrantY][quadrantX];
         if (quadrant == 1) {
-            lookupIndex = lookupIndex + 200;
+            lookupIndex += 200;
         } else if (quadrant == 2) {
-            lookupIndex = lookupIndex + 201;
+            lookupIndex += 201;
         } else if (quadrant == 3) {
-            lookupIndex = lookupIndex + 401;
+            lookupIndex += 401;
         }
 
         this->viewportState.mouseFlatTile = this->screenPointToTileNumber[lookupIndex];
@@ -194,8 +194,8 @@ namespace Rendering {
         this->viewportState.field_0x4c = subX;
         int subY = DAT_MapRenderDefinedData::instance.field_0x1424[quadrantY][quadrantX];
         this->viewportState.field_0x50 = subY;
-        subX = subX * 2;
-        subY = subY * 16;
+        subX *= 2;
+        subY *= 16;
         this->viewportState.field_0x58 = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[0][subX + subY];
         this->viewportState.field_0x5c = DAT_UnitPropertiesDefinedData::instance.field_0x10f4c[0][subX + subY + 1];
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::setupMouseTileXY2, this)();
@@ -256,11 +256,11 @@ namespace Rendering {
 
             int probeQuadrant = DAT_MapRenderDefinedData::instance.field_0xc24[probeRowY][quadrantX];
             if (probeQuadrant == 1) {
-                probeIndex = probeIndex + 200;
+                probeIndex += 200;
             } else if (probeQuadrant == 2) {
-                probeIndex = probeIndex + 201;
+                probeIndex += 201;
             } else if (probeQuadrant == 3) {
-                probeIndex = probeIndex + 401;
+                probeIndex += 401;
             }
 
             int probeTile = this->screenPointToTileNumber[probeIndex];
@@ -308,8 +308,8 @@ namespace Rendering {
                 lastBuildingID = probeBuildingID;
             }
 
-            probeDoubledY = probeDoubledY + 2;
-            probeScreenY = probeScreenY + 1;
+            probeDoubledY += 2;
+            probeScreenY++;
         }
 
         this->viewportState.cursorWallTile = 0;

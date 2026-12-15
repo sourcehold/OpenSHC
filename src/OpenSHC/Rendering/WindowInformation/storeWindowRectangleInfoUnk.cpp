@@ -1,4 +1,4 @@
-#include "OpenSHC/Rendering/WindowInformation.func.hpp"
+#include "../WindowInformation.func.hpp"
 
 namespace OpenSHC {
 namespace Rendering {

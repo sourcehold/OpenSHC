@@ -35,6 +35,7 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
     strcpy(CHAR_ARRAY_00eb0ab0::instance, mission->mapNameAddress);
     MACRO_CALL(OS_Func::_memset)(
         DAT_GameSynchronyState::instance.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState::instance.DAT_PlayerNames));
+    // a do loop: as a for, MSVC unrolls the constant trip count (99.2% -> 66.4%)
     int player = 0;
     do {
         DAT_GameSynchronyState::instance.currentPlayerFullIDArray[player] = -1;
@@ -75,6 +76,7 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
         }
         playerID++;
     } while (playerID < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray));
+    // a do loop: as a for, MSVC unrolls the constant trip count (99.2% -> 66.4%)
     playerID = 1;
     do {
         if (DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[playerID] == 0) {

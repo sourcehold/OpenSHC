@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/MenuItems/DisplayScenarioHelpText.func.hpp"
+#include "../DisplayScenarioHelpText.func.hpp"
+
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TextEditorState.hpp"

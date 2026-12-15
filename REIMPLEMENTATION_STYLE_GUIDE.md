@@ -186,9 +186,17 @@ for (int playerID = 1; playerID < 9; ++playerID) {
 a hand-unrolled body is already in the tree, try collapsing it.
 
 ## 9. Prefer for-loops everywhere
-All do-while and while loops should be rewritten as for-loops.
+All do-while and while loops that count should be rewritten as for-loops. A loop with neither an initialiser nor a
+step stays `while (c)`: `for (; c;)` says the same thing with more punctuation.
 
 **neutral** (usually better).
+
+A `while (c)` is always `for (; c;)` to the compiler. A `do`/`while` is not: its first pass runs before any test,
+and a `for` adds the entry test unless MSVC can prove it true. It can when the loop counts from a literal towards a
+literal or `countof` bound the start already satisfies (`i = 0; do { ...; i++; } while (i < 9);`), so convert
+those. Keep the `do` when the bound is only known at run time: `extinguishBuildingFire`'s walk up to
+`constructionTileCount` gains a `cmp`/`jle` in front of the loop as a `for` (96.2% -> 93.8%). Keep it too when the
+condition is not a counter at all, rather than writing `for (;;)` with a `break` at the end.
 
 ## 10. Declaration order outranks loop shape
 

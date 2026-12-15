@@ -1,4 +1,4 @@
-#include "OpenSHC/UI/MinimapViewState.func.hpp"
+#include "../MinimapViewState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 

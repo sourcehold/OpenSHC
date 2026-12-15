@@ -1,5 +1,6 @@
+#include "../DebugDataZoneDataUnk.func.hpp"
+
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
-#include "OpenSHC/UI/MenuModals/DebugDataZoneDataUnk.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TroopValueState.hpp"
 

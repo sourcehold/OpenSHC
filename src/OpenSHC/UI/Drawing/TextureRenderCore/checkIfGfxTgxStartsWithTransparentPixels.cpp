@@ -1,4 +1,3 @@
-
 #include "../TextureRenderCore.func.hpp"
 
 #include "OpenSHC/IO/Graphics/TgxToken.hpp"

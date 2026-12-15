@@ -26,7 +26,7 @@ namespace Synchrony {
     {
         this->lastCommandReceiveTime = timeGetTime();
         // Reads every packet DirectPlay has queued, until there is none left.
-        for (; this->currentGameMode != Game::GM_SOLITARY;) {
+        while (this->currentGameMode != Game::GM_SOLITARY) {
             if (this->currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER || this->DPLAYX_4A == NULL) {
                 return;
             }

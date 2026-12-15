@@ -1,6 +1,7 @@
+#include "../UnusedSomeMissionStartUnk.func.hpp"
+
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/MenuViews/UnusedSomeMissionStartUnk.func.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 #include "OpenSHC/string-literals.hpp"
 

@@ -15,7 +15,7 @@ namespace Synchrony {
     void GameSynchronyState::sendSomeMultiplayerSyncMessageWithType(undefined4 syncPacketType2)
     {
         if (this->currentGameMode != Game::GM_SOLITARY && this->currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
-            && this->DPLAYX_4A != (IDirectPlay4A*)0x0) {
+            && this->DPLAYX_4A != (IDirectPlay4A*)0) {
             MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::moveLowerThreeBytesIntoParam2, DAT_LowLevelMemory::ptr)(
                 &DAT_GameCore::instance.mapTimeInTicks, &this->mapTimeInTicksLower3Bytes);
             this->syncPacket2Type = (undefined1)syncPacketType2;
@@ -28,8 +28,8 @@ namespace Synchrony {
                 + sizeof(this->syncParamTimeDiff);
             this->DPLAYX_SendAndReceiveREsult
                 = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, 0, DPSEND_NOSENDCOMPLETEMSG | DPSEND_ASYNC,
-                    &this->syncPacket2Type, _packetSize, 65533, 0, (void*)0x0, (DWORD_PTR*)0x0);
-            if ((this->DPLAYX_SendAndReceiveREsult) && (this->DPLAYX_SendAndReceiveREsult != -0x7ffffff6)) {
+                    &this->syncPacket2Type, _packetSize, 65533, 0, (void*)0, (DWORD_PTR*)0);
+            if ((this->DPLAYX_SendAndReceiveREsult) && (this->DPLAYX_SendAndReceiveREsult != DPERR_PENDING)) {
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::handleUnexpectedDPlayXResult, this)();
             }
             uint _playerID = MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::translateMultiplayerIDsIntoPlayerIDs,

@@ -17,7 +17,7 @@ namespace Synchrony {
     {
         DWORD _now = timeGetTime();
         if (this->currentGameMode != Game::GM_SOLITARY && this->currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
-            && this->DPLAYX_4A != (IDirectPlay4A*)0x0) {
+            && this->DPLAYX_4A != (IDirectPlay4A*)0) {
             BOOLEnum _inGameMenu = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
             if (_inGameMenu) {
                 ++this->syncRelated2;
@@ -33,8 +33,8 @@ namespace Synchrony {
                 size_t const _packetSize = sizeof(this->syncPacketType) + sizeof(this->syncRelatedCounter);
                 this->DPLAYX_SendAndReceiveREsult = this->DPLAYX_4A->SendEx(this->DPLAYX_PlayerHandle, 0,
                     DPSEND_GUARANTEED | DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG, &this->syncPacketType, _packetSize,
-                    65000, 0, (void*)0x0, (DWORD_PTR*)0x0);
-                if ((this->DPLAYX_SendAndReceiveREsult) && (this->DPLAYX_SendAndReceiveREsult != -0x7ffffff6)) {
+                    65000, 0, (void*)0, (DWORD_PTR*)0);
+                if ((this->DPLAYX_SendAndReceiveREsult) && (this->DPLAYX_SendAndReceiveREsult != DPERR_PENDING)) {
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::handleUnexpectedDPlayXResult, this)();
                 }
             }

@@ -9,6 +9,7 @@
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
+#include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/Rendering/ScreenResolutionEnum.hpp"
 #include "OpenSHC/Text/GameLanguage.hpp"
@@ -48,7 +49,7 @@ namespace UI {
         void CrusadeMap::MenuView_CrusadeMap_DoEveryFrame()
         {
             if (!(BOOLEnum_00ed313c::instance & TRUE)) {
-                BOOLEnum_00ed313c::instance = BOOLEnum_00ed313c::instance | TRUE;
+                BOOLEnum_00ed313c::instance |= TRUE;
                 DWORD_00ed3138::instance = timeGetTime();
             }
             DWORD const now = timeGetTime();
@@ -75,77 +76,75 @@ namespace UI {
             }
             if (INT_00eb9b48::instance > 0) {
                 lordFrame = (now - DWORD_00ed27a8::instance) / 40;
-                if (lordFrame > 0x2c) {
+                if (lordFrame > 44) {
                     INT_00eb9b48::instance = 0;
                     DWORD_00ed27a8::instance = timeGetTime();
-                    lordFrame = 0x24;
-                } else if (lordFrame > 0x24) {
-                    lordFrame = 0x24;
+                    lordFrame = 36;
+                } else if (lordFrame > 36) {
+                    lordFrame = 36;
                 }
             }
             MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             int const left = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
-                - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originX - 0xb;
+                - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[204].originX - 11;
             int const top = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
-                - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originY + 0x12;
+                - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[204].originY + 18;
             // mission icons move 4 frames on from mission 19 and again from mission 35
             int iconShift = 0;
             if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_FIRST_EDITION) {
                 for (int i = 0; i < DAT_GameCore::instance.furthestSkirmishTrailMission; i++) {
-                    if (i >= 0x31) {
+                    if (i >= 49) {
                         break;
                     }
                     if (i == DAT_GameCore::instance.skirmishTrailProgress) {
                         // the label of mission 35 does not fit at 800x600
-                        if (i == 0x22
+                        if (i == 34
                             && DAT_WindowAndDirectDraw::instance.currentGameResolution
                                 == OpenSHC::Rendering::SRE_800x600) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                                lordFrame + 0x5e,
-                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[0x22][0] - 0x14 + left,
-                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[0x22][1] - 0x1a + top,
-                                0x10);
+                                lordFrame + 94,
+                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[34][0] - 20 + left,
+                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[34][1] - 26 + top, 16);
                         } else {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                                lordFrame + 0x5e,
+                                lordFrame + 94,
                                 DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][0] + 10 + left,
-                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][1] - 0x1a + top,
-                                0x10);
+                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][1] - 26 + top, 16);
                         }
                     }
                     if (DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[i] != -1200) {
                         if (i == 0x12 || i == 0x22) {
-                            iconShift = iconShift + 4;
+                            iconShift += 4;
                         }
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x2d + iconShift,
+                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 45 + iconShift,
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][0] + left,
-                            DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][1] + top, 0x10);
+                            DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][1] + top, 16);
                     }
                     if (i == DAT_GameCore::instance.skirmishTrailProgress) {
                         // the label of mission 35 does not fit at 800x600
-                        if (i == 0x22
+                        if (i == 34
                             && DAT_WindowAndDirectDraw::instance.currentGameResolution
                                 == OpenSHC::Rendering::SRE_800x600) {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
-                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[0x22][0] - 0x14 + left,
-                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[0x22][1] - 0x1a + top);
+                                DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
+                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[34][0] - 20 + left,
+                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[34][1] - 26 + top);
                         } else {
                             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
+                                DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
                                 DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][0] + 10 + left,
-                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][1] - 0x1a + top);
+                                DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][1] - 26 + top);
                         }
                     }
                     if (DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[i] != -1200) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc,
-                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x21 + iconShift,
+                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204,
+                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 33 + iconShift,
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][0] + left,
                             DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[i][1] + top);
                     } else {
@@ -166,31 +165,31 @@ namespace UI {
                 if (progress == DAT_GameCore::instance.furthestSkirmishTrailMission || progress == 0x31) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                        lordFrame + 0x5e,
+                        lordFrame + 94,
                         DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][0] + 10 + left,
-                        DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][1] - 0x1a + top, 0x10);
+                        DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][1] - 26 + top, 16);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
+                        DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
                         DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][0] + 10 + left,
-                        DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][1] - 0x1a + top);
+                        DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[progress][1] - 26 + top);
                 }
                 // animated marker on the furthest mission reached
                 int next = DAT_GameCore::instance.furthestSkirmishTrailMission;
-                if (next > 0x31) {
-                    next = 0x31;
+                if (next > 49) {
+                    next = 49;
                 }
                 int const mapX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
-                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originX;
+                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[204].originX;
                 int const mapY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
-                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originY;
+                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[204].originY;
                 if (next != DAT_GameCore::instance.skirmishTrailProgress) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, frame + 0x11,
+                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, frame + 17,
                         DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[next][0] + mapX,
-                        DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[next][1] + mapY, 0x10);
+                        DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[next][1] + mapY, 16);
                 }
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, frame + 1,
+                    DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204, frame + 1,
                     DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData::instance.SkirmishTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -198,99 +197,99 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     DAT_GameCore::instance.skirmishTrailProgress + 1,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, FALSE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(".",
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xb,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, TRUE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 11,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                         OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore::instance.skirmishTrailProgress + 1),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, TRUE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 16,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 // the year the mission starts in
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     DAT_GameCore::instance.skirmishTrailStartDateInMonths[DAT_GameCore::instance.skirmishTrailProgress]
                         / 12,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x30, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x12, FALSE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 16,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 if (DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_GERMAN) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x11,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x30, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 17,
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        " n. Chr.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x11,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x30, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        " n. Chr.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 17,
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
                 // the date reached so far
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     (int)DAT_GameCore::instance.skirmishTrailYearReached / 12,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b7,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x11, FALSE, 0);
-                int const monthY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10;
-                int const monthX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b2;
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 695,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                int const monthY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16;
+                int const monthX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 690;
                 int const month = (int)DAT_GameCore::instance.skirmishTrailYearReached % 12;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
-                    monthX, monthY, OpenSHC::Text::TTA_RIGHT, 0xccfaff, 0x11, FALSE, 0);
+                    monthX, monthY, OpenSHC::Text::TTA_RIGHT, Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 if (DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_GERMAN) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 700,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x15, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         " n. Chr.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 700,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x15, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
-                if (DAT_GameCore::instance.furthestSkirmishTrailMission == 0x32) {
+                if (DAT_GameCore::instance.furthestSkirmishTrailMission == 50) {
                     // "Crusader Trail Completed!"
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 6),
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xdc,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x23e, OpenSHC::Text::TTA_CENTER,
-                        0xccfaff, 0x12, FALSE, 0);
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 220,
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 574, OpenSHC::Text::TTA_CENTER,
+                        Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 }
             } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
                 for (int i = 0; i < DAT_GameCore::instance.furthestWarchestTrailMission; i++) {
-                    if (i >= 0x1d) {
+                    if (i >= 29) {
                         break;
                     }
                     if (i == DAT_GameCore::instance.warchestTrailProgress) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                            lordFrame + 0x5e,
+                            lordFrame + 94,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][0] + 10 + left,
-                            DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][1] - 0x1a + top, 0x10);
+                            DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][1] - 26 + top, 16);
                     }
                     if (DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken[i] != -1200) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x2d,
+                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 45,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][0] + left,
-                            DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][1] + top, 0x10);
+                            DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][1] + top, 16);
                     }
                     if (i == DAT_GameCore::instance.warchestTrailProgress) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
+                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][0] + 10 + left,
-                            DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][1] - 0x1a + top);
+                            DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][1] - 26 + top);
                     }
                     if (DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken[i] != -1200) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc,
-                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x21,
+                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204,
+                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 33,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][0] + left,
                             DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[i][1] + top);
                     } else {
@@ -311,131 +310,131 @@ namespace UI {
                 if (progress == DAT_GameCore::instance.furthestWarchestTrailMission || progress == 0x1d) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                        lordFrame + 0x5e,
+                        lordFrame + 94,
                         DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][0] + 10 + left,
-                        DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][1] - 0x1a + top, 0x10);
+                        DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][1] - 26 + top, 16);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
+                        DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
                         DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][0] + 10 + left,
-                        DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][1] - 0x1a + top);
+                        DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[progress][1] - 26 + top);
                 }
                 // animated marker on the furthest mission reached
                 int next = DAT_GameCore::instance.furthestWarchestTrailMission;
-                if (next > 0x1d) {
-                    next = 0x1d;
+                if (next > 29) {
+                    next = 29;
                 }
                 int const mapX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
-                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originX;
+                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[204].originX;
                 int const mapY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
-                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originY;
+                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[204].originY;
                 if (next != DAT_GameCore::instance.warchestTrailProgress) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, frame + 0x11,
+                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, frame + 17,
                         DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[next][0] + mapX,
-                        DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[next][1] + mapY, 0x10);
+                        DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[next][1] + mapY, 16);
                 }
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, frame + 1,
+                    DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204, frame + 1,
                     DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData::instance.WarchestTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 // "<number>. <trail name>"
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_GameCore::instance.warchestTrailProgress + 0x33,
+                    DAT_GameCore::instance.warchestTrailProgress + 51,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, FALSE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(".",
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xb,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, TRUE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 11,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore::instance.warchestTrailProgress + 0x33),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, TRUE, 0);
+                        OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore::instance.warchestTrailProgress + 51),
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 16,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 // the year the mission starts in
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     DAT_GameCore::instance.warchestTrailStartDatesInMonths[DAT_GameCore::instance.warchestTrailProgress]
                         / 12,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x30, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x12, FALSE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 16,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 if (DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_GERMAN) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x11,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x30, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 17,
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        " n. Chr.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x11,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x30, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        " n. Chr.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 17,
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
                 // the date reached so far
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     (int)DAT_GameCore::instance.warchestTrailYearReached / 12,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b7,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x11, FALSE, 0);
-                int const monthY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10;
-                int const monthX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b2;
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 695,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                int const monthY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16;
+                int const monthX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 690;
                 int const month = (int)DAT_GameCore::instance.warchestTrailYearReached % 12;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
-                    monthX, monthY, OpenSHC::Text::TTA_RIGHT, 0xccfaff, 0x11, FALSE, 0);
+                    monthX, monthY, OpenSHC::Text::TTA_RIGHT, Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 if (DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_GERMAN) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 700,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x15, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         " n. Chr.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 700,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x15, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
-                if (DAT_GameCore::instance.furthestWarchestTrailMission == 0x1e) {
+                if (DAT_GameCore::instance.furthestWarchestTrailMission == 30) {
                     // "Crusader Trail Completed!"
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 6),
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xdc,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x23e, OpenSHC::Text::TTA_CENTER,
-                        0xccfaff, 0x12, FALSE, 0);
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 220,
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 574, OpenSHC::Text::TTA_CENTER,
+                        Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 }
             } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
                 for (int i = 0; i < DAT_GameCore::instance.furthestExtremeTrailMission; i++) {
-                    if (i >= 0x13) {
+                    if (i >= 19) {
                         break;
                     }
                     if (i == DAT_GameCore::instance.extremeTrailProgress) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                            lordFrame + 0x5e,
+                            lordFrame + 94,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][0] + 10 + left,
-                            DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][1] - 0x1a + top, 0x10);
+                            DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][1] - 26 + top, 16);
                     }
                     if (DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken[i] != -1200) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x2d,
+                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 45,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][0] + left,
-                            DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][1] + top, 0x10);
+                            DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][1] + top, 16);
                     }
                     if (i == DAT_GameCore::instance.extremeTrailProgress) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
+                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][0] + 10 + left,
-                            DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][1] - 0x1a + top);
+                            DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][1] - 26 + top);
                     }
                     if (DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken[i] != -1200) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc,
-                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 0x21,
+                            DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204,
+                            DAT_MissionDefinedData::instance.SkirmishTrailIconOffsets[i] + 33,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][0] + left,
                             DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[i][1] + top);
                     } else {
@@ -456,31 +455,31 @@ namespace UI {
                 if (progress == DAT_GameCore::instance.furthestExtremeTrailMission || progress == 0x13) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,
-                        lordFrame + 0x5e,
+                        lordFrame + 94,
                         DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][0] + 10 + left,
-                        DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][1] - 0x1a + top, 0x10);
+                        DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][1] - 26 + top, 16);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, lordFrame + 0x39,
+                        DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204, lordFrame + 57,
                         DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][0] + 10 + left,
-                        DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][1] - 0x1a + top);
+                        DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[progress][1] - 26 + top);
                 }
                 // animated marker on the furthest mission reached
                 int next = DAT_GameCore::instance.furthestExtremeTrailMission;
-                if (next > 0x13) {
-                    next = 0x13;
+                if (next > 19) {
+                    next = 19;
                 }
                 int const mapX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
-                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originX;
+                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[204].originX;
                 int const mapY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
-                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[0xcc].originY;
+                    - DAT_TextureRenderCoreObject::instance.gmFileHeaderColorpaletteArray[204].originY;
                 if (next != DAT_GameCore::instance.extremeTrailProgress) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, frame + 0x11,
+                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS, frame + 17,
                         DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[next][0] + mapX,
-                        DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[next][1] + mapY, 0x10);
+                        DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[next][1] + mapY, 16);
                 }
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)0xcc, frame + 1,
+                    DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)204, frame + 1,
                     DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[next][0] + mapX,
                     DAT_MissionDefinedData::instance.ExtremeTrailMissionPositions[next][1] + mapY);
                 DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
@@ -488,69 +487,69 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     DAT_GameCore::instance.extremeTrailProgress + 1,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, FALSE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 16, FALSE, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(".",
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xb,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, TRUE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 11,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore::instance.extremeTrailProgress + 0x51),
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x10, TRUE, 0);
+                        OpenSHC::DE::SHCDE::TEXT_TRAIL_NAMES_CRU, DAT_GameCore::instance.extremeTrailProgress + 81),
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 16,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 16, TRUE, 0);
                 // the year the mission starts in
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     DAT_GameCore::instance.extremeTrailStartDatesInMonths[DAT_GameCore::instance.extremeTrailProgress]
                         / 12,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x10,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x30, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x12, FALSE, 0);
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 16,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 if (DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_GERMAN) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x11,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x30, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 17,
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        " n. Chr.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x11,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x30, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        " n. Chr.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 17,
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 48, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
                 // the date reached so far
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
                     (int)DAT_GameCore::instance.extremeTrailYearReached / 12,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b7,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10, OpenSHC::Text::TTA_LEFT, 0xccfaff,
-                    0x11, FALSE, 0);
-                int const monthY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x10;
-                int const monthX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x2b2;
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 695,
+                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16, OpenSHC::Text::TTA_LEFT,
+                    Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                int const monthY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 16;
+                int const monthX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 690;
                 int const month = (int)DAT_GameCore::instance.extremeTrailYearReached % 12;
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                         DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, month),
-                    monthX, monthY, OpenSHC::Text::TTA_RIGHT, 0xccfaff, 0x11, FALSE, 0);
+                    monthX, monthY, OpenSHC::Text::TTA_RIGHT, Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 if (DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_GERMAN) {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         " A.D.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 700,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x15, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         " n. Chr.", DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 700,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x15, OpenSHC::Text::TTA_LEFT,
-                        0xccfaff, 0x12, TRUE, 0);
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 21, OpenSHC::Text::TTA_LEFT,
+                        Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
-                if (DAT_GameCore::instance.furthestExtremeTrailMission == 0x1e) {
+                if (DAT_GameCore::instance.furthestExtremeTrailMission == 30) {
                     // "Crusader Trail Completed!"
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKIRMISH_CHOOSE, 6),
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0xdc,
-                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 0x23e, OpenSHC::Text::TTA_CENTER,
-                        0xccfaff, 0x12, FALSE, 0);
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 220,
+                        DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 574, OpenSHC::Text::TTA_CENTER,
+                        Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 }
             }
         }

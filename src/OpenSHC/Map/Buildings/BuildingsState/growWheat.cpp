@@ -1,4 +1,4 @@
-#include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
+#include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 
@@ -74,8 +74,10 @@ namespace Map {
                 this->buildings[buildingID].farmGrowState = 3;
             } else if (stage103To119 != 0) {
                 this->buildings[buildingID].farmGrowState = 3;
+            } else if (seeded != 0) {
+                this->buildings[buildingID].farmGrowState = 5;
             } else {
-                this->buildings[buildingID].farmGrowState = seeded != 0 ? 5 : 2;
+                this->buildings[buildingID].farmGrowState = 2;
             }
         }
 

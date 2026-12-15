@@ -1,6 +1,7 @@
+#include "../Version.func.hpp"
+
 #include "OpenSHC/Map/LandscapeState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
-#include "OpenSHC/Map/Version.func.hpp"
 #include "OpenSHC/Map/Trees/TreeType.hpp"
 
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"

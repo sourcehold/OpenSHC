@@ -1,6 +1,6 @@
-#include "../../../Map.func.hpp"
+#include "../EntityState.func.hpp"
 
-#include "OpenSHC/Map/Entities/EntityState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 
 namespace OpenSHC {
 namespace Map {

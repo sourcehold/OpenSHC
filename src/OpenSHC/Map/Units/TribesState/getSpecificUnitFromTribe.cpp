@@ -1,5 +1,6 @@
-#include "../../../Map.func.hpp"
 #include "../TribesState.func.hpp"
+
+#include "OpenSHC/Map.func.hpp"
 
 #include "OpenSHC/Globals/DAT_00ee0fb4.hpp"
 #include "OpenSHC/Globals/DAT_Tribe_HighestID.hpp"

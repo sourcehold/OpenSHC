@@ -1,4 +1,6 @@
-#include "OpenSHC/Map/Version.func.hpp"
+#include "../Version.func.hpp"
+
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -15,22 +17,24 @@ namespace Map {
             byte height = DAT_TileMapState::instance.HeightLayer[tile];
             DAT_TileMapState::instance.DefaultHeightLayer[tile] = height;
             int logic = DAT_TileMapState::instance.LogicLayer[tile];
-            if ((logic & 0x200) != 0) {
+            if ((logic & LogicHelpers::L_CRENEL) != 0) {
                 DAT_TileMapState::instance.DefaultHeightLayer[tile] = height - 98;
-            } else if ((logic & 0x800) != 0) {
+            } else if ((logic & LogicHelpers::L_STAIRS) != 0) {
                 int y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
                 int count = 0;
                 int sum = 0;
                 int i;
                 for (i = 0; i < 8; ++i) {
-                    int neighbour = ((int*)DAT_TileMapState::instance.directionTranslationMatrix)
-                                        [DAT_UnitPropertiesDefinedData::instance.field_0x11cb4[i] + y * 8]
+                    int neighbour
+                        = ((int*)DAT_TileMapState::instance
+                                  .directionTranslationMatrix)[DAT_UnitPropertiesDefinedData::instance.field_0x11cb4[i]
+                              + y * 8]
                         + i;
                     int neighbourLogic = DAT_TileMapState::instance.LogicLayer[neighbour];
-                    if ((neighbourLogic & 0x800) == 0) {
-                        if ((neighbourLogic & 0x200) != 0) {
+                    if ((neighbourLogic & LogicHelpers::L_STAIRS) == 0) {
+                        if ((neighbourLogic & LogicHelpers::L_CRENEL) != 0) {
                             sum += DAT_TileMapState::instance.HeightLayer[neighbour] - 98;
-                        } else if ((neighbourLogic & 0x100) != 0) {
+                        } else if ((neighbourLogic & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                             sum += DAT_TileMapState::instance.HeightLayer[neighbour] - 90;
                         } else {
                             sum += DAT_TileMapState::instance.HeightLayer[neighbour];
@@ -44,7 +48,7 @@ namespace Map {
                 } else {
                     DAT_TileMapState::instance.DefaultHeightLayer[i] = (byte)(sum / count);
                 }
-            } else if ((logic & 0x100) != 0) {
+            } else if ((logic & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                 DAT_TileMapState::instance.DefaultHeightLayer[tile] = height - 90;
             }
         }

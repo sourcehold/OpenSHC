@@ -1,6 +1,6 @@
-#include "../../Game.func.hpp"
+#include "../Skirmish.func.hpp"
 
-#include "OpenSHC/Game/Skirmish.func.hpp"
+#include "OpenSHC/Game.func.hpp"
 #include "OpenSHC/IO.func.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -45,7 +45,7 @@ namespace Game {
         }
         DAT_SkMasters2Data::instance.entries[insertIndex] = DAT_SkMasterDataEntry::instance;
         if (DAT_SkMasters2Data::instance.count < 250) {
-            DAT_SkMasters2Data::instance.count = DAT_SkMasters2Data::instance.count + 1;
+            DAT_SkMasters2Data::instance.count++;
         }
         MACRO_CALL(IO_Func::WriteSkMasters2)();
     }

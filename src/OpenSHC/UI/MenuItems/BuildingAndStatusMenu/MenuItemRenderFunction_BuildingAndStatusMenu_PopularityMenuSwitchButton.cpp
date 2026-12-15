@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
+#include "../BuildingAndStatusMenu.func.hpp"
+
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentButtonGmDataIndex.hpp"
@@ -16,7 +17,7 @@ namespace UI {
                     return;
                 }
                 if (DAT_GameCore::instance.popularityMessagePage == 1) {
-                    DAT_CurrentButtonGmDataIndex::instance = 0x73;
+                    DAT_CurrentButtonGmDataIndex::instance = 115;
                 }
                 MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();

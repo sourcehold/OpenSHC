@@ -77,7 +77,7 @@ namespace Map {
             DAT_UnitsState::instance.units[_minUnitID]
                 .targetedUnitUIDUnk_OR_someAppearTileUnk_OR_buildingUID_OR_pitchDitchUID_OR_entityUID
                 = DAT_TileMapState::instance.pitchDitches[_ditchID].uid;
-            DAT_UnitsState::instance.units[_minUnitID].field_0x3c5 = 0x22;
+            DAT_UnitsState::instance.units[_minUnitID].field_0x3c5 = 34;
             DAT_UnitsState::instance.units[_minUnitID].targetingType = Map::Units::UIT_LIGHT_PITCH;
             DAT_UnitsState::instance.units[_minUnitID].field_0x3f8 = 0;
             MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::makeUnitStopWalkingByClearingPathProgressState,

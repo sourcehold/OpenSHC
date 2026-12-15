@@ -1,5 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -7,6 +9,8 @@
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
+
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         /*
           maybe fromArea is the third argument, and toArea is the second?   decompilerscript: committed: 2025-01-30
@@ -16,9 +20,6 @@ namespace Map {
         int PathFindingState::calculateCanPlayerUnitsNavigateToAreaFromArea(
             int playerID, dword fromArea, dword toArea, int permitClimb)
         {
-            int _candidateCount;
-            int _readIndex;
-            int _reachedCount;
             int _candidate;
             int _climbIndex;
             int _index;
@@ -28,12 +29,12 @@ namespace Map {
             dword _reachedAreas[200];
             struct {
                 int climbIndex;
-                int visited;
+                BOOLEnum visited;
             } _candidates[200];
             if (fromArea == toArea) {
                 return fromArea;
             }
-            _reachedCount = 0;
+            int _reachedCount = 0;
             if (toArea == 0) {
                 return 0;
             }
@@ -41,8 +42,8 @@ namespace Map {
                 return 0;
             }
             this->DAT_Test_likely++;
-            _candidateCount = 0;
-            _readIndex = 0;
+            int _candidateCount = 0;
+            int _readIndex = 0;
             for (_index = 1; _index < this->maxClimbDataCount; _index++) {
                 if (this->climbData[_index].canBeUsed != 1 || this->climbData[_index].isRecognizedByPathfinding == 0) {
                     continue;

@@ -1,6 +1,7 @@
+#include "../EditScenario.func.hpp"
+
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/MenuViews/EditScenario.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_CopyOfScenarioGold.hpp"

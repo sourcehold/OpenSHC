@@ -17,7 +17,7 @@ namespace Map {
             MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getMajorityArcherTypeEuropeanOrArabian, this)(
                     selectionID),
-                0x1f);
+                31);
         }
 
     }

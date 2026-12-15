@@ -33,7 +33,7 @@ namespace Map {
             queue.ys[0] = y;
             queue.xs[0] = x;
             queue.tiles[0] = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            for (; readIndex != writeIndex;) {
+            while (readIndex != writeIndex) {
                 uint const tile = queue.tiles[readIndex];
                 if (tile > MC_MAP_TILES_COUNT_MIN_1) {
                     return;

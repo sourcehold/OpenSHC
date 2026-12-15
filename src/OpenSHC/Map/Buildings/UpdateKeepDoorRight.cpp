@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Buildings.func.hpp"
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 
@@ -17,14 +18,14 @@ namespace Map {
         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].orientation
             = DAT_BuildingsState::instance.buildings[keepID].orientation;
         if (DAT_BuildingsState::instance.buildings[keepID].buildingType == BT_MANORHOUSE) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gfxOffset = 0x531;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID = 0x528;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gfxOffset = 1329;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID = 1320;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].unknownManorHouseOrStoneKeepRelated
                 = 0;
         } else if (DAT_BuildingsState::instance.buildings[keepID].buildingType == BT_STONEKEEP
             || DAT_BuildingsState::instance.buildings[keepID].buildingType == BT_STRONGHOLD) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gfxOffset = 0x52c;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID = 0x526;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gfxOffset = 1324;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID = 1318;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].unknownManorHouseOrStoneKeepRelated
                 = 0;
         }

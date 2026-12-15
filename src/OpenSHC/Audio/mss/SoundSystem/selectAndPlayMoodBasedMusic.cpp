@@ -86,8 +86,7 @@ namespace Audio {
                 if (DAT_SoundEffectsHelperData1::instance.field_0x64 == 2) {
                     MACRO_CALL_MEMBER(SoundSystem_Func::setupVolumeAndSoundID, this)(DE::SHCDE::MUSIC_TUNE_HAPPY3);
                 }
-                DAT_SoundEffectsHelperData1::instance.field_0x64
-                    = DAT_SoundEffectsHelperData1::instance.field_0x64 + 1;
+                DAT_SoundEffectsHelperData1::instance.field_0x64++;
                 if (2 < DAT_SoundEffectsHelperData1::instance.field_0x64) {
                     DAT_SoundEffectsHelperData1::instance.field_0x64 = 0;
                 }

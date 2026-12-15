@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
+#include "../AlphaAndButtonSurface.func.hpp"
+
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 

@@ -1,6 +1,6 @@
-#include "../../../Map.func.hpp"
+#include "../TribesState.func.hpp"
 
-#include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Map/Units/SomeTribeBehaviorType.hpp"
@@ -45,7 +45,7 @@ namespace Map {
                 uint tile;
                 int const unitID
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
-                index = index + 1;
+                index++;
                 if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_NORMAL
                     || DAT_UnitsState::instance.units[unitID].dying != 0
                     || DAT_UnitsState::instance.units[unitID].usingTeleport != 0
@@ -165,7 +165,7 @@ namespace Map {
                     x = DAT_TroopValueState::instance.x;
                     y = DAT_TroopValueState::instance.y;
                     tile = DAT_TroopValueState::instance.tile;
-                    DAT_UnitsState::instance.units[unitID].state.generic = (UnitState)0x67;
+                    DAT_UnitsState::instance.units[unitID].state.generic = (UnitState)103;
                 } else {
                     DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
                     if (targetType == Map::Units::STBT_0x414) {

@@ -1,5 +1,6 @@
+#include "../Rendering.func.hpp"
+
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
-#include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
@@ -52,21 +53,21 @@ void Rendering::ProcessCreditsScriptCommands()
                 return;
             }
             FLOAT_00ec083c::instance = 0.0f;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 44:
             FLOAT_00ec083c::instance = FLOAT_Between1And5::instance + FLOAT_00ec083c::instance;
             if (FLOAT_00ec083c::instance
                 > (float)DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream) {
                 FLOAT_00ec083c::instance = 0.0f;
-                DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+                DAT_UnknownBinkIndex::instance++;
                 break;
             }
             if (!DAT_MouseState::instance.draggingStopped) {
                 return;
             }
             FLOAT_00ec083c::instance = 0.0f;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 2: {
             int k;
@@ -75,13 +76,13 @@ void Rendering::ProcessCreditsScriptCommands()
                     && DAT_ARRAY_00ec0348::instance[k].xSpace
                         == DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream) {
                     if (DAT_ARRAY_00ec0348::instance[k].fadeMode == 0) {
-                        DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+                        DAT_UnknownBinkIndex::instance++;
                     }
                     break;
                 }
             }
             if (k == 24) {
-                DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+                DAT_UnknownBinkIndex::instance++;
             }
             break;
         }
@@ -92,20 +93,20 @@ void Rendering::ProcessCreditsScriptCommands()
                     && DAT_ARRAY_00ec0348::instance[k].xSpace
                         == DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream) {
                     if (DAT_ARRAY_00ec0348::instance[k].fadeMode == 0) {
-                        DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+                        DAT_UnknownBinkIndex::instance++;
                     }
                     break;
                 }
             }
             if (k == 24) {
-                DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+                DAT_UnknownBinkIndex::instance++;
             }
             break;
         }
         case 4:
             if (!MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
                     (SHC_SoundStream)DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream)) {
-                DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+                DAT_UnknownBinkIndex::instance++;
             }
             break;
         case 5:
@@ -117,7 +118,7 @@ void Rendering::ProcessCreditsScriptCommands()
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].width,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].height, 0,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].field_0x28);
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 6:
             MACRO_CALL(UI::Credits_Func::InsertElementIntoAnArrayAt_ec0348)(1,
@@ -128,7 +129,7 @@ void Rendering::ProcessCreditsScriptCommands()
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].width,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].height, 1,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].field_0x28);
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 7:
             for (int k = 0; k < 24; k++) {
@@ -139,7 +140,7 @@ void Rendering::ProcessCreditsScriptCommands()
                     DAT_ARRAY_00ec0348::instance[k].fadeMode = 2;
                 }
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 8:
             for (int k = 0; k < 24; k++) {
@@ -149,18 +150,18 @@ void Rendering::ProcessCreditsScriptCommands()
                     DAT_ARRAY_00ec0348::instance[k].type = 0;
                 }
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 9:
             MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
                 (Audio::MSS::enums::SHC_SoundStream)DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance]
                     .soundStream);
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 10:
             MACRO_CALL_MEMBER(Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream);
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 11:
             for (int k = 0; k < 24; k++) {
@@ -170,7 +171,7 @@ void Rendering::ProcessCreditsScriptCommands()
                     DAT_ARRAY_00ec0348::instance[k].type = 0;
                 }
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 12:
             MACRO_CALL_MEMBER(Rendering::Bink::BinkControlClass_Func::playBINK, DAT_BinkControlState::ptr)(
@@ -182,7 +183,7 @@ void Rendering::ProcessCreditsScriptCommands()
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].y
                     + DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].field_0x28);
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 13:
             DAT_SoundSystemState::instance
@@ -192,7 +193,7 @@ void Rendering::ProcessCreditsScriptCommands()
                 (SHC_SoundStream)DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].binkObjIndex,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].binkFileName,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].flagLoopCount);
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 14:
             MACRO_CALL(UI::Credits_Func::InsertElementIntoArrayAt_ec0348_2)(2,
@@ -203,7 +204,7 @@ void Rendering::ProcessCreditsScriptCommands()
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].y, 0,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].width,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].field_0x30);
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 15:
             MACRO_CALL(UI::Credits_Func::InsertElementIntoArrayAt_ec0348_2)(2,
@@ -214,7 +215,7 @@ void Rendering::ProcessCreditsScriptCommands()
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].y, 1,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].width,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].field_0x30);
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 16:
             for (int k = 0; k < 24; k++) {
@@ -225,35 +226,35 @@ void Rendering::ProcessCreditsScriptCommands()
                     DAT_ARRAY_00ec0348::instance[k].fadeMode = 2;
                 }
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 17:
             INT_00ed27a4::instance = DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream;
             if (INT_00ed27a4::instance == Audio::MSS::enums::SND_STR_SFX_1Unk) {
                 DAT_00eb9af4::instance = DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].x;
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 18:
             DAT_00eb0e40::instance = 1;
             FLOAT_00eb0e2c::instance = 0.0f;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 19:
             DAT_00eb0e40::instance = 2;
             FLOAT_00eb0e2c::instance = 31.0f;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 43:
             DAT_00eb0e40::instance = 5;
             FLOAT_00eb0e2c::instance = 31.0f;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 20:
             if (DAT_00eb0e40::instance) {
                 return;
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 36:
             DAT_00eb0e40::instance = 3;
@@ -262,7 +263,7 @@ void Rendering::ProcessCreditsScriptCommands()
             DAT_RenderRelatedY::instance = DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].y;
             DAT_00eb1234::instance = DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].width;
             INT_00eb0e30::instance = DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].height;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 37:
             DAT_00eb0e40::instance = 4;
@@ -271,7 +272,7 @@ void Rendering::ProcessCreditsScriptCommands()
             DAT_RenderRelatedY::instance = DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].y;
             DAT_00eb1234::instance = DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].width;
             INT_00eb0e30::instance = DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].height;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 21:
             MACRO_CALL(UI::Credits_Func::InsertElementIntoArrayAt_ec0348_3)(3,
@@ -281,7 +282,7 @@ void Rendering::ProcessCreditsScriptCommands()
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].width,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].height, 0,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].field_0x28);
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 23:
             for (int k = 0; k < 24; k++) {
@@ -289,7 +290,7 @@ void Rendering::ProcessCreditsScriptCommands()
                     DAT_ARRAY_00ec0348::instance[k].type = 0;
                 }
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 22: {
             if (!DAT_MouseState::instance.draggingStopped) {
@@ -310,14 +311,14 @@ void Rendering::ProcessCreditsScriptCommands()
                     return;
                 }
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         }
         case 24:
             if (DAT_BinkControlState::instance.binkObjPtrArray[0]) {
                 return;
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 25:
             if (INT_00ed27a4::instance != 2 && DAT_BinkControlState::instance.binkObjPtrArray[0]) {
@@ -329,26 +330,26 @@ void Rendering::ProcessCreditsScriptCommands()
                     DAT_ARRAY_00ec0348::instance[k].type = 0;
                 }
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 26:
             DAT_00ed2bd8::instance = 1;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 32:
             DAT_00ed2bd8::instance = 2;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 27:
             MACRO_CALL(UI::Drawing_Func::DisplayFullScreenTextPage)(
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream);
             DWORD_00eb9ac4::instance = 1;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 28:
             DWORD_00eb9ac4::instance = 0;
             DAT_00ed2bd8::instance = 0;
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 39:
             if (DAT_SoundSystemState::instance.sec_Section1055_0x3274
@@ -357,7 +358,7 @@ void Rendering::ProcessCreditsScriptCommands()
                 MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setupVolumeAndSoundID, DAT_SoundSystemState::ptr)(
                     (DE::SHCDE::eMusicIDs)DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream);
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 40:
             // jump back to the most recent loop marker
@@ -368,7 +369,7 @@ void Rendering::ProcessCreditsScriptCommands()
                     break;
                 }
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 41:
             MACRO_CALL(UI::Credits_Func::InsertElementIntoAnArrayAt_ec0348)(4,
@@ -378,7 +379,7 @@ void Rendering::ProcessCreditsScriptCommands()
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].width,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].height, 0,
                 DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].field_0x28);
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         case 42:
             for (int k = 0; k < 24; k++) {
@@ -389,10 +390,10 @@ void Rendering::ProcessCreditsScriptCommands()
                     DAT_ARRAY_00ec0348::instance[k].fadeMode = 2;
                 }
             }
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         default:
-            DAT_UnknownBinkIndex::instance = DAT_UnknownBinkIndex::instance + 1;
+            DAT_UnknownBinkIndex::instance++;
             break;
         }
         if (DAT_UnknownBinkIndex::instance == lastIndex) {

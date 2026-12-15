@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -14,6 +15,8 @@
 namespace OpenSHC {
 namespace Map {
     namespace Buildings {
+
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00421A40
         int BuildingsState::buildingIsAccessible(int buildingID, int amountUnk)
@@ -30,9 +33,9 @@ namespace Map {
                 = DAT_TileMapState::instance.HeightLayer
                       [DAT_ViewportRenderState::instance.translationMatrix[this->buildings[buildingID].y].addXgetTile
                           + this->buildings[buildingID].x];
-            int blocked = 0;
+            BOOLEnum blocked = FALSE;
             if (this->buildings[buildingID].buildingEntryX == 0 && this->buildings[buildingID].buildingEntryY == 0) {
-                blocked = 1;
+                blocked = TRUE;
             } else {
                 int const entryTile
                     = DAT_ViewportRenderState::instance.translationMatrix[this->buildings[buildingID].buildingEntryY]
@@ -44,17 +47,17 @@ namespace Map {
                         DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[entryTile]);
                 }
                 if (buildingHeight > entryHeight + 16) {
-                    blocked = 1;
+                    blocked = TRUE;
                 }
                 if (entryHeight > buildingHeight + 16) {
-                    blocked = 1;
+                    blocked = TRUE;
                 }
                 if ((DAT_TileMapState::instance.LogicLayer[entryTile]
                         & (LogicHelpers::L_SEA | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
                             | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
                             | LogicHelpers::L_KEEP_NON_MANOR_HOUSE | LogicHelpers::L_MOAT))
                     != 0) {
-                    blocked = 1;
+                    blocked = TRUE;
                 }
                 if (campgroundArea != 0) {
                     int const entryArea = DAT_TileMapState::instance.PathConnectionLayer[entryTile];
@@ -66,12 +69,12 @@ namespace Map {
                                DAT_PathFindingState::ptr)(
                                this->buildings[buildingID].owner, campgroundArea, entryArea, 0)
                             == 0) {
-                        blocked = 1;
+                        blocked = TRUE;
                     }
                 }
             }
             this->buildings[buildingID].hasAccessToKeep = 1;
-            if (blocked == 0) {
+            if (!blocked) {
                 return 1;
             }
             MACRO_CALL_MEMBER(BuildingsState_Func::setBuildingInitialEntryTileTry, this)(buildingID, 0);

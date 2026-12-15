@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/MenuItems/DisableArabTroops.func.hpp"
+#include "../DisableArabTroops.func.hpp"
+
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"

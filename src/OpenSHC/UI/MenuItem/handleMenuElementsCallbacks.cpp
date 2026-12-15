@@ -1,7 +1,8 @@
+#include "../MenuItem.func.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/MenuItem.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/Rendering/Enums/GmDataIndex.hpp"
 #include "OpenSHC/UI/Enums/MenuItemRenderFunctionType.hpp"
@@ -83,16 +84,16 @@ namespace UI {
             if (this->menuPointer->someMenuItemPtr_0x3c != this && !this->menuPointer->field_0x40) {
                 int const sound = this->textMessageLookupIndex.field_0x2;
                 if (sound != 1) {
-                    if ((uint)(sound - 2) <= 5) {
+                    if (sound >= 2 && sound <= 7) {
                         this->menuPointer->someMenuItemPtr_0x3c = this;
                         MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                            (SoundEffectID)(this->textMessageLookupIndex.field_0x2 + 0x7f));
+                            (SoundEffectID)(this->textMessageLookupIndex.field_0x2 + 127));
                         this->menuPointer->field_0x40 = 1;
                     }
                 } else {
                     this->menuPointer->someMenuItemPtr_0x3c = this;
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                        ((SoundEffectID)0x88));
+                        ((SoundEffectID)136));
                     this->menuPointer->field_0x40 = 1;
                 }
             }
@@ -128,7 +129,7 @@ namespace UI {
                 int const elapsed = now - this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
                 this->clicked = 1;
                 BOOL_CurrentMenuClickState::instance = TRUE;
-                if (elapsed < 0x28) {
+                if (elapsed < 40) {
                     return 0;
                 }
                 this->secondItemTypeData.buttonState.someTimestamp_1_0x0
@@ -311,8 +312,7 @@ namespace UI {
                 (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7,
                     &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
                     &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &insideThumb);
-                this->secondItemTypeData.buttonState.countTo100
-                    = this->secondItemTypeData.buttonState.countTo100 - insideThumb;
+                this->secondItemTypeData.buttonState.countTo100 -= insideThumb;
                 if (this->secondItemTypeData.buttonState.countTo100
                     < this->secondItemTypeData.buttonState.someTimestamp_1_0x0) {
                     this->secondItemTypeData.buttonState.countTo100
@@ -333,8 +333,7 @@ namespace UI {
                 (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7,
                     &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
                     &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &insideThumb);
-                this->secondItemTypeData.buttonState.countTo100
-                    = this->secondItemTypeData.buttonState.countTo100 + insideThumb;
+                this->secondItemTypeData.buttonState.countTo100 += insideThumb;
                 if (this->secondItemTypeData.buttonState.countTo100
                     > this->secondItemTypeData.buttonState.clickTimestamp_0x4) {
                     this->secondItemTypeData.buttonState.countTo100

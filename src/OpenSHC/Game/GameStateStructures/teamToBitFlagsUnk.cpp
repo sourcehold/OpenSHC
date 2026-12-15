@@ -9,7 +9,7 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00459740
     uint GameStateStructures::teamToBitFlagsUnk(int unitID)
     {
-        uint playerFlags = 0xff;
+        uint playerFlags = 255;
         if (DAT_UnitsState::instance.units[unitID].owner == 0) {
             return playerFlags;
         }

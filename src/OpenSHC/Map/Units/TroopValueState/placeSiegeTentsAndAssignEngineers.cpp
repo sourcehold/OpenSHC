@@ -1,7 +1,7 @@
-#include "../../../Map.func.hpp"
+#include "../TroopValueState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
-#include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
@@ -52,9 +52,8 @@ namespace Map {
                     DAT_TroopValueState::instance.attackInfo
                         .engineerBuildQueue[DAT_TroopValueState::instance.attackInfo.createTribeAmount]
                         .engineerCount = engineers;
-                    DAT_TroopValueState::instance.attackInfo.createTribeAmount
-                        = DAT_TroopValueState::instance.attackInfo.createTribeAmount + 1;
-                    engineerTotal = engineerTotal + engineers;
+                    DAT_TroopValueState::instance.attackInfo.createTribeAmount++;
+                    engineerTotal += engineers;
                     if (DAT_TroopValueState::instance.attackInfo.createTribeAmount >= 250) {
                         break;
                     }
@@ -73,9 +72,8 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo
                     .engineerBuildQueue[DAT_TroopValueState::instance.attackInfo.createTribeAmount]
                     .engineerCount = engineers;
-                DAT_TroopValueState::instance.attackInfo.createTribeAmount
-                    = DAT_TroopValueState::instance.attackInfo.createTribeAmount + 1;
-                engineerTotal = engineerTotal + engineers;
+                DAT_TroopValueState::instance.attackInfo.createTribeAmount++;
+                engineerTotal += engineers;
             }
             int tribeID = 1;
             DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = 0;
@@ -86,8 +84,7 @@ namespace Map {
                     && DAT_TribesState::instance.tribes[tribeID].tribeType == AI::Tribes::AITT_ENGINEERS) {
                     DAT_TroopValueState::instance.attackInfo
                         .tribeIDArray[DAT_TroopValueState::instance.attackInfo.tribeIDArraySize] = tribeID;
-                    DAT_TroopValueState::instance.attackInfo.tribeIDArraySize
-                        = DAT_TroopValueState::instance.attackInfo.tribeIDArraySize + 1;
+                    DAT_TroopValueState::instance.attackInfo.tribeIDArraySize++;
                 }
             }
             if (!DAT_TroopValueState::instance.attackInfo.tribeIDArraySize) {
@@ -95,9 +92,8 @@ namespace Map {
             }
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize; i++) {
                 tribeID = DAT_TroopValueState::instance.attackInfo.tribeIDArray[i];
-                while (DAT_TribesState::instance.tribes[tribeID].size && engineerTotal > 0) {
+                for (; DAT_TribesState::instance.tribes[tribeID].size && engineerTotal > 0; engineerTotal--) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::popUnitFromTribe, DAT_TribesState::ptr)(tribeID);
-                    engineerTotal = engineerTotal - 1;
                 }
             }
             int unitID = 0;
@@ -122,17 +118,17 @@ namespace Map {
                         && !DAT_UnitsState::instance.units[unitID].tribeID) {
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
                             unitID, newTribeID);
-                        remaining = remaining - 1;
+                        remaining--;
                         if (remaining <= 0) {
                             break;
                         }
                     }
-                    unitID = unitID + 1;
+                    unitID++;
                     if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                         return;
                     }
                 }
-                unitID = unitID + 1;
+                unitID++;
                 if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                     return;
                 }

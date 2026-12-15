@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -52,12 +53,15 @@ namespace Map {
             } else {
                 if (DAT_TileMapState::instance
                         .LogicLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x]
-                    & 0x4a5014b1) {
+                    & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE
+                        | LogicHelpers::L_ROCKY | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
+                        | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk | LogicHelpers::L_FARM_FIELD_HOP
+                        | LogicHelpers::L_FARM_FIELD_DAIRY | LogicHelpers::L_MOAT)) {
                     DAT_TileMapState::instance.buildingPlacementFail = TRUE;
                     return FALSE;
                 }
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(
-                    DAT_TribesState::instance.tribes[tribeID].owner, x, y, commandBuildingType, 3, 0xf);
+                    DAT_TribesState::instance.tribes[tribeID].owner, x, y, commandBuildingType, 3, 15);
                 if (DAT_TileMapState::instance.buildingPlacementFail) {
                     return FALSE;
                 }

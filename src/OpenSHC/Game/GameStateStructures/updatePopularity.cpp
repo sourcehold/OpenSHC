@@ -70,11 +70,11 @@ namespace Game {
                 popularityChange = 100;
             }
             if (this->playerDataArray[playerID].foodTypesCurrentlyEaten == 2) {
-                popularityChange = popularityChange + 25;
+                popularityChange += 25;
             } else if (this->playerDataArray[playerID].foodTypesCurrentlyEaten == 3) {
-                popularityChange = popularityChange + 50;
+                popularityChange += 50;
             } else if (this->playerDataArray[playerID].foodTypesCurrentlyEaten == 4) {
-                popularityChange = popularityChange + 75;
+                popularityChange += 75;
             }
             // sets popularity
             this->playerDataArray[playerID].popularity += popularityChange;

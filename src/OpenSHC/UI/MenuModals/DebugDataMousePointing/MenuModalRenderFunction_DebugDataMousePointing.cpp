@@ -1,5 +1,6 @@
+#include "../DebugDataMousePointing.func.hpp"
+
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
-#include "OpenSHC/UI/MenuModals/DebugDataMousePointing.func.hpp"
 
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
 

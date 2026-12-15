@@ -7,6 +7,7 @@
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/Enums/HelpTextPicturePositionToken.hpp"
 #include "OpenSHC/wstring-literals.hpp"
 
@@ -51,7 +52,7 @@ namespace Text {
         FontSizeClass* currentFontClass = DAT_TextManagerObject::instance.fontSizeClassArray + 17;
         int currentFontLineHeight = currentFontClass->lineHeight_0x14;
         BOOL lineHasGlyphsUnk = FALSE;
-        BGR24 color = 0xccfaff;
+        BGR24 color = Rendering::Colors::COL_CCFAFF;
         BGR24 linkColor = 0x8bcf84;
         int imageCount = -1;
         BOOL centreActive = FALSE;
@@ -64,7 +65,7 @@ namespace Text {
         BOOL hotspotHandled = FALSE;
         int hotspotStepCountUnk = -10000;
         if (this->helpDialogVariant == 2 || this->isCustomTextMode) {
-            color = 0xc2f0eb;
+            color = Rendering::Colors::COL_C2F0EB;
         }
         if (!this->isTextHelpDialogMode) {
             return 1;
@@ -140,7 +141,7 @@ namespace Text {
             switch (textToRender.helpToken) {
             case Enums::HTT_PIC: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__PIC__d__S__005a583c,
                         this->DAT_PointerToTemporaryTextMemory[textMemIndex],
@@ -282,7 +283,7 @@ namespace Text {
             }
             case Enums::HTT_FONT: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(
                         wideTextBuffer, u__FONT__d__005a5454, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
@@ -303,7 +304,7 @@ namespace Text {
             }
             case Enums::HTT_COLOUR: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__COLOUR__S__005a5824,
                         DAT_UserHelpDefinedData::instance
@@ -320,9 +321,9 @@ namespace Text {
                     uint colorGreen;
                     uint colorBlue;
                     if (this->helpDialogVariant == 2 && colorIndex == 1) {
-                        colorRed = 0xd7;
-                        colorGreen = 0xd2;
-                        colorBlue = 0xa4;
+                        colorRed = 215;
+                        colorGreen = 210;
+                        colorBlue = 164;
                     } else {
                         colorRed = DAT_UserHelpDefinedData::instance.field_0x7a16c[colorIndex].r_0x4;
                         colorGreen = DAT_UserHelpDefinedData::instance.field_0x7a16c[colorIndex].g_0x8;
@@ -337,7 +338,7 @@ namespace Text {
             }
             case Enums::HTT_LINKCOLOUR: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__LINKCOLOUR__S__005a5804,
                         DAT_UserHelpDefinedData::instance
@@ -360,7 +361,7 @@ namespace Text {
             }
             case Enums::HTT_LINK: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__LINK_S__005a57ec,
                         DAT_UserHelpDefinedData::instance
@@ -378,7 +379,7 @@ namespace Text {
             }
             case Enums::HTT_INCLUDE: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__INCLUDE_S__005a57cc,
                         DAT_UserHelpDefinedData::instance
@@ -392,7 +393,7 @@ namespace Text {
             }
             case Enums::HTT_SOUND: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(wideTextBuffer, u__SOUND_S__005a57b0,
                         this->soundFileNames[this->DAT_PointerToTemporaryTextMemory[textMemIndex]]);
@@ -412,7 +413,7 @@ namespace Text {
             }
             case Enums::HTT_ENDLINK: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     wcscpy(wideTextBuffer, u__LINK__005a53d4);
                     textToRender.text = wideTextBuffer;
@@ -426,7 +427,7 @@ namespace Text {
             }
             case Enums::HTT_STRING: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     MACRO_CALL(Global_Func::PrintToDestination)(
                         wideTextBuffer, u__STRING__d__005a5358, this->DAT_PointerToTemporaryTextMemory[textMemIndex]);
@@ -439,7 +440,7 @@ namespace Text {
             }
             case Enums::HTT_CENTRE: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     wcscpy(wideTextBuffer, u__CENTRE__005a539c);
                     textToRender.text = wideTextBuffer;
@@ -451,7 +452,7 @@ namespace Text {
             }
             case Enums::HTT_ENDCENTRE: {
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     wcscpy(wideTextBuffer, u__CENTRE__005a5388);
                     textToRender.text = wideTextBuffer;
@@ -521,7 +522,7 @@ namespace Text {
                     }
                 }
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     wcscpy(wideTextBuffer, u__NEWPARAGRAPH__005a5790);
                     textToRender.text = wideTextBuffer;
@@ -531,7 +532,7 @@ namespace Text {
             }
             case Enums::HTT_TAB: { // TODO?: unknown token
                 if (this->helpDialogSubMode == 1) {
-                    charColor = 0xff;
+                    charColor = 255;
                     isPlainTextTokenUnk = FALSE;
                     wcscpy(wideTextBuffer, u__tab__005a5784);
                     textToRender.text = wideTextBuffer;

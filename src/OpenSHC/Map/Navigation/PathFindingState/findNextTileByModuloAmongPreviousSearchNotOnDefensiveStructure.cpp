@@ -1,5 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
+
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_TribesState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
@@ -16,7 +18,10 @@ namespace Map {
                 int const _tile = this->searchQueue.tilesQueue[_index];
                 int const _y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_tile];
                 int const _distance = DAT_TileMapState::instance.CertainPathLayer[_tile];
-                if ((DAT_TileMapState::instance.LogicLayer[_tile] & 0x10000100) == 0 && _distance > 0) {
+                if ((DAT_TileMapState::instance.LogicLayer[_tile]
+                        & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
+                        == 0
+                    && _distance > 0) {
                     if ((abs(_tile - DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile - x)
                             + abs(_y - y))
                                 % modulo

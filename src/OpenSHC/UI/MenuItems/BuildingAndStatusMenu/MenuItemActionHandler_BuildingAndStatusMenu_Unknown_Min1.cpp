@@ -1,4 +1,4 @@
-#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
+#include "../BuildingAndStatusMenu.func.hpp"
 
 #include "OpenSHC/Globals/INT_00df3350.hpp"
 

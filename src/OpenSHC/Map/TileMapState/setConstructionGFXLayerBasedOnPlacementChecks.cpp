@@ -462,6 +462,7 @@ namespace Map {
                 }
             }
         } else if (command == OpenSHC::Map::M_MAPPER_WHEATFARM) {
+            // a do loop: as a for, MSVC unrolls the constant trip count (90.6% -> 59.0%)
             int j = 0;
             do {
                 int const tile
@@ -487,6 +488,7 @@ namespace Map {
                 j++;
             } while (j < countof(DAT_TerrainDefinedData::instance.WheatFarmTiles[0]));
         } else if (command == OpenSHC::Map::M_MAPPER_HOPSFARM) {
+            // a do loop: as a for, MSVC unrolls the constant trip count (90.6% -> 59.0%)
             int j = 0;
             do {
                 int const tile
@@ -543,6 +545,7 @@ namespace Map {
                 }
             }
         } else if (command == OpenSHC::Map::M_MAPPER_APPLEFARM) {
+            // a do loop: as a for, MSVC unrolls the constant trip count (90.6% -> 59.0%)
             int j = 0;
             do {
                 XYPair const& offset = DAT_TerrainDefinedData::instance.AppleFarmOffsets[j];

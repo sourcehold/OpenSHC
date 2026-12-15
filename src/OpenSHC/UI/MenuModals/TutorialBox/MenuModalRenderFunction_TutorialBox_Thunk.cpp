@@ -1,4 +1,4 @@
-#include "OpenSHC/UI/MenuModals/TutorialBox.func.hpp"
+#include "../TutorialBox.func.hpp"
 
 namespace OpenSHC {
 namespace UI {

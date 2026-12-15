@@ -33,6 +33,7 @@ namespace IO {
                 unsigned short pixel565 = red + green + blue;
                 if (DAT_WindowAndDirectDraw::instance.colorBitMode != Rendering::RGB_565 || this->mbr_0x18 != 0) {
                     pixel565 |= 0x8000;
+                    // magenta with the alpha bit set, the colour key
                     if (pixel565 == 0xfc1f) {
                         pixel565 = COL_MAGENTA::instance.shortValue;
                     }

@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Buildings.func.hpp"
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 
@@ -18,8 +19,8 @@ namespace Map {
         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation
             = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].useOffsetGraphics == 0;
         if (DAT_BuildingsState::instance.buildings[keepID].buildingType == BT_MANORHOUSE) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gfxOffset = 0x533;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID = 0x52f;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gfxOffset = 1331;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID = 1327;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].unknownManorHouseOrStoneKeepRelated
                 = 0;
             if (DAT_TileMapState::instance.mapOrientation != 0 && DAT_TileMapState::instance.mapOrientation != 4) {
@@ -33,8 +34,8 @@ namespace Map {
             }
         } else if (DAT_BuildingsState::instance.buildings[keepID].buildingType == BT_STONEKEEP
             || DAT_BuildingsState::instance.buildings[keepID].buildingType == BT_STRONGHOLD) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gfxOffset = 0x52e;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID = 0x52a;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].gfxOffset = 1326;
+            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID = 1322;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].unknownManorHouseOrStoneKeepRelated
                 = 0;
             if (DAT_TileMapState::instance.mapOrientation != 0 && DAT_TileMapState::instance.mapOrientation != 4) {

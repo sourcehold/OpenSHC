@@ -7,6 +7,7 @@
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -19,6 +20,8 @@
 
 namespace OpenSHC {
 namespace Map {
+
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00416F80
     void Buildings::UpdateMill()
@@ -120,7 +123,7 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4 = 1;
         }
 
-        int cycleDone = 0;
+        BOOLEnum cycleDone = FALSE;
         if (workerCount > 0 && visuallyActive == 0
             && DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].outpostRelatedUnk4 != 0) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].outpostRelatedUnk4 > 50) {
@@ -145,7 +148,7 @@ namespace Map {
                     [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock]
                 <= 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
-                cycleDone = 1;
+                cycleDone = TRUE;
             }
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1
                 = (char)DAT_BuildingDefinedData::instance.MillAnimationFrames2
@@ -155,7 +158,7 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = 0;
         }
-        if (cycleDone != 0) {
+        if (cycleDone) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField = 0;
         }
         if (workerCount > 0 && visuallyActive != 0) {
@@ -179,19 +182,19 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 0;
         }
 
-        int stageDone = 0;
+        BOOLEnum stageDone = FALSE;
         if (workerCount > 0 && DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].unitID != 0) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3 = 46;
-                stageDone = 1;
+                stageDone = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 1) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 += 1;
                 if ((char)DAT_BuildingDefinedData::instance.MillAnimationFrames4
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2]
                     <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    stageDone = 1;
+                    stageDone = TRUE;
                 }
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                     = (char)DAT_BuildingDefinedData::instance.MillAnimationFrames4
@@ -203,7 +206,7 @@ namespace Map {
                         [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2]
                     <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    stageDone = 1;
+                    stageDone = TRUE;
                 }
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                     = (char)DAT_BuildingDefinedData::instance.MillAnimationFrames5
@@ -212,7 +215,7 @@ namespace Map {
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 3) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3 = 46;
-                stageDone = 1;
+                stageDone = TRUE;
             }
         } else {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
@@ -221,7 +224,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField = 0;
             }
         }
-        if (stageDone != 0) {
+        if (stageDone) {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField = 1;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 1

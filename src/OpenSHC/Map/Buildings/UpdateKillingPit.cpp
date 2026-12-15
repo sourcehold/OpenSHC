@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Buildings.func.hpp"
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 

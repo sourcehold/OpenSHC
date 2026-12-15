@@ -45,7 +45,7 @@ namespace UI {
                               .imh[GMFirstPictureIndex::instance[IO::Graphics::GID_INTERFACE_ICONS_3] + iconImageID - 1]
                               .width;
                     int const iconX = xPos;
-                    xPos = xPos + (iconWidth - DAT_GMImageHeaders::instance.imh[imageId].width) / 2 + shadowOffset;
+                    xPos += (iconWidth - DAT_GMImageHeaders::instance.imh[imageId].width) / 2 + shadowOffset;
                     if (DAT_TextManagerObject::instance.field_0x24 != 0 && blendStrength != 32) {
                         MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(IO::Graphics::GID_INTERFACE_ICONS_3, iconImageID, iconX,

@@ -1,4 +1,4 @@
-#include "OpenSHC/UI/ScrollingHandler.hpp"
+#include "../ScrollingHandler.hpp"
 
 namespace OpenSHC {
 namespace UI {

@@ -62,8 +62,7 @@ namespace Map {
                                 DAT_TroopValueState::instance.attackInfo
                                     .unitIDArray_0x2c070[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520]
                                     = _unitID;
-                                DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520
-                                    = DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520 + 1;
+                                DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520++;
                             }
                         }
                     } else {
@@ -74,8 +73,7 @@ namespace Map {
                             DAT_TroopValueState::instance.attackInfo
                                 .unitIDArray_0x2b57c[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c]
                                 = _unitID;
-                            DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c
-                                = DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c + 1;
+                            DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c++;
                         }
                     }
                 }

@@ -1,5 +1,6 @@
-#include "../../../Rendering.func.hpp"
 #include "../BinkControlClass.func.hpp"
+
+#include "OpenSHC/Rendering.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 

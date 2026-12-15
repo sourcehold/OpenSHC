@@ -100,11 +100,15 @@ namespace Map {
                       .addXgetTile
                 + DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x
                 + DAT_TileMapState::instance.buildingX;
+            // 0x10 is MD_BATCHED_SPRITES; MiscDisplay.hpp for its name moves UpdateCatapultBuilding, a later member of
+            // this unit: 100% -> 99.6%
             DAT_TileMapState::instance.MiscDisplayLayer[tile] &= ~0x10;
             for (int j = 0; j < 8; ++j) {
                 if (DAT_BuildingDefinedData::instance
                         .field_0xa7dc[DAT_TileMapState::instance.mapOrientation / 2 * 8 + j]
                     == i) {
+                    // 0x10 is MD_BATCHED_SPRITES; MiscDisplay.hpp for its name moves UpdateCatapultBuilding, a later
+                    // member of this unit: 100% -> 99.6%
                     DAT_TileMapState::instance.MiscDisplayLayer[tile] |= 0x10;
                     break;
                 }

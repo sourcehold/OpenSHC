@@ -79,6 +79,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004348D0
         void InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk(int unused, ...)
         {
+            // declared ahead of their first assignment: folding them in changes the code (each one measured)
             dword targetArea;
             dword selectionArea;
             UnitTypeShort unitType;
@@ -973,6 +974,7 @@ namespace UI {
                                                                         Map::Units::UnitsState_Func::
                                                                             selectionHasNoRangedUnits,
                                                                         DAT_UnitsState::ptr)();
+                                                                    // -1 or 2916, the mask explained above
                                                                     attackRange
                                                                         = (-(uint)(attackRange) & 0xfffff49b) + 2916;
                                                                 }
@@ -1155,6 +1157,7 @@ namespace UI {
                                                 attackRange = MACRO_CALL_MEMBER(
                                                     Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
                                                     DAT_UnitsState::ptr)();
+                                                // -1 or 2916, the mask explained above
                                                 attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
                                             }
                                             break;
@@ -1318,6 +1321,7 @@ namespace UI {
                                                                 id = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::
                                                                                            selectionHasNoRangedUnits,
                                                                     DAT_UnitsState::ptr)();
+                                                                // -1 or 2916, the mask explained above
                                                                 id = (-(uint)(id) & 0xfffff49b) + 2916;
                                                             }
                                                         } else {
@@ -1347,6 +1351,7 @@ namespace UI {
                                                             id = MACRO_CALL_MEMBER(
                                                                 Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
                                                                 DAT_UnitsState::ptr)();
+                                                            // -1 or 2916, the mask explained above
                                                             id = (-(uint)(id) & 0xfffff49b) + 2916;
                                                         }
                                                         break;
@@ -1446,7 +1451,7 @@ namespace UI {
                                 BOOLEnum secondPass = FALSE;
                                 // a while loop: secondPass is set before the pass's last exit test (and read after the
                                 // loop), which a for loop's increment would not do
-                                while (true) {
+                                for (;;) {
                                     int const blocked
                                         = DAT_TileMapState::instance
                                               .LogicLayer[DAT_ViewportRenderState::instance.viewportState.cursorTile]
@@ -1739,6 +1744,7 @@ namespace UI {
                                             id = MACRO_CALL_MEMBER(
                                                 Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
                                                 DAT_UnitsState::ptr)();
+                                            // -1 or 2916, the mask explained above
                                             id = (-(uint)(id) & 0xfffff49b) + 2916;
                                         }
                                     } else {
@@ -1765,6 +1771,7 @@ namespace UI {
                                     if (!attackRange) {
                                         id = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
                                             DAT_UnitsState::ptr)();
+                                        // -1 or 2916, the mask explained above
                                         id = (-(uint)(id) & 0xfffff49b) + 2916;
                                     }
                                     break;
@@ -2228,30 +2235,26 @@ namespace UI {
                                         }
                                         if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
                                             commandType = (Map::Units::UnitInstructionType)36;
-                                        buildingCommand:
-                                            {
-                                                int const buildingID = DAT_ViewportRenderState::instance.viewportState
-                                                                           .mouseRayBuildingID;
+                                        buildingCommand: {
+                                            int const buildingID
+                                                = DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID;
+                                            MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
+                                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                commandType, buildingID,
+                                                DAT_BuildingsState::instance.buildings[buildingID].uid);
+                                            if (buildingID
+                                                && DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                                                    == Map::Buildings::BT_PITCHDITCH) {
+                                                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playArcherCommandSpeech,
+                                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
+                                            } else {
                                                 MACRO_CALL_MEMBER(
-                                                    Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
-                                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                                    commandType, buildingID,
-                                                    DAT_BuildingsState::instance.buildings[buildingID].uid);
-                                                if (buildingID
-                                                    && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                                        == Map::Buildings::BT_PITCHDITCH) {
-                                                    MACRO_CALL_MEMBER(
-                                                        Map::Units::TribesState_Func::playArcherCommandSpeech,
-                                                        DAT_TribesState::ptr)(
-                                                        DAT_TribesState::instance.DAT_CurrentTribeID);
-                                                } else {
-                                                    MACRO_CALL_MEMBER(
-                                                        Map::Units::TribesState_Func::playAttackCommandFeedback,
-                                                        DAT_TribesState::ptr)(
-                                                        DAT_TribesState::instance.DAT_CurrentTribeID);
-                                                }
-                                                break;
+                                                    Map::Units::TribesState_Func::playAttackCommandFeedback,
+                                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
                                             }
+                                            break;
+                                        }
                                         }
                                         DAT_UnitsState::instance.unitControlsRelated
                                             = DAT_UnitsState::instance.pendingUnitControlMode;

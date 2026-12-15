@@ -9,6 +9,7 @@
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -57,11 +58,11 @@ namespace UI {
         int hoveredOwner = 0;
         if (DAT_GameCore::instance.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
             if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
-                posY = posY + -0x28;
+                posY -= 40;
             } else if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
-                posY = posY + -0x28;
+                posY -= 40;
             } else {
-                posY = posY + -0x14;
+                posY -= 20;
             }
         }
         if ((DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID == 0)
@@ -107,7 +108,7 @@ namespace UI {
             INT_00df552c::instance = timeGetTime();
         } else if (DAT_00df5530::instance != 0) {
             uint elapsed = timeGetTime() - INT_00df552c::instance;
-            if (0x2d0 <= elapsed) {
+            if (720 <= elapsed) {
                 DAT_00df5530::instance = 0;
             } else if (400 < elapsed) {
                 blendStrength = (elapsed - 400) / 10;
@@ -119,93 +120,93 @@ namespace UI {
                 return;
             MACRO_CALL_MEMBER(
                 OpenSHC::Text::TextManager_Func::computeTextWidthForTextGroup, DAT_TextManagerObject::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, DAT_00df5530::instance + 0xcc, 0x10);
+                OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, DAT_00df5530::instance + 204, 16);
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText, DAT_TextManagerObject::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, DAT_00df5530::instance + 0xcc, posX, posY + -0x14,
-                OpenSHC::Text::TTA_CENTER, 0xc2f0eb, 0, 0x10, FALSE);
+                OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, DAT_00df5530::instance + 204, posX, posY - 20,
+                OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_C2F0EB, 0, 16, FALSE);
             return;
         }
         if (DAT_00df5530::instance == 0)
             return;
         int textWidth = MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth,
-            DAT_TextManagerObject::ptr)(DAT_GameSynchronyState::instance.DAT_PlayerNames[DAT_00df5530::instance], 0x10);
+            DAT_TextManagerObject::ptr)(DAT_GameSynchronyState::instance.DAT_PlayerNames[DAT_00df5530::instance], 16);
         if (blendStrength == 0) {
             int halfWidth = textWidth / 2;
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                DAT_GameSynchronyState::instance.DAT_PlayerNames[DAT_00df5530::instance], posX + 0x28, posY,
-                OpenSHC::Text::TTA_CENTER, 0xc2f0eb, 0, 0x10, FALSE, 0);
+                DAT_GameSynchronyState::instance.DAT_PlayerNames[DAT_00df5530::instance], posX + 40, posY,
+                OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_C2F0EB, 0, 16, FALSE, 0);
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[DAT_00df5530::instance] == -1) {
                 aiIndex = DAT_GameSynchronyState::instance.currentAIArray[DAT_00df5530::instance];
             }
-            posX += -0x30 - halfWidth;
-            int iconY = posY + -0x26;
+            posX += -48 - halfWidth;
+            int iconY = posY - 38;
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, DAT_00df5530::instance + 0x222, posX, iconY);
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, DAT_00df5530::instance + 546, posX, iconY);
             if (aiIndex == 0) {
                 if (DAT_GameCore::instance.lordIcons[DAT_00df5530::instance] == 0) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x21b, posX, iconY);
+                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 539, posX, iconY);
                 } else if (DAT_GameCore::instance.lordIcons[DAT_00df5530::instance] == 1) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x21c, posX, iconY);
-                } else if (0 < DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[DAT_00df5530::instance + 0x13]) {
+                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 540, posX, iconY);
+                } else if (0 < DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[DAT_00df5530::instance + 19]) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x21d, posX, iconY);
+                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 541, posX, iconY);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawBitmapFace,
-                        DAT_TextureRenderCoreObject::ptr)(DAT_00df5530::instance + 0x13, posX + 4, posY + -0x22);
+                        DAT_TextureRenderCoreObject::ptr)(DAT_00df5530::instance + 19, posX + 4, posY - 34);
                 }
             } else {
                 MACRO_CALL_MEMBER(
                     OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, aiIndex + 0x20a, posX, iconY);
+                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, aiIndex + 522, posX, iconY);
             }
             int playerGroup = DAT_GameState::instance.mapAndTime.playerGroupArray[DAT_00df5530::instance];
             if (playerGroup <= 0)
                 return;
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, playerGroup * 2 + 0x1ed, posX + 0x4c, iconY);
+                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, playerGroup * 2 + 493, posX + 76, iconY);
         } else {
             int halfWidth = textWidth / 2;
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                DAT_GameSynchronyState::instance.DAT_PlayerNames[DAT_00df5530::instance], posX + 0x28, posY,
-                OpenSHC::Text::TTA_CENTER, 0xc2f0eb, 0, 0x10, FALSE, (int)(blendStrength));
+                DAT_GameSynchronyState::instance.DAT_PlayerNames[DAT_00df5530::instance], posX + 40, posY,
+                OpenSHC::Text::TTA_CENTER, Rendering::Colors::COL_C2F0EB, 0, 16, FALSE, (int)(blendStrength));
             aiIndex = 0;
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[DAT_00df5530::instance] == -1) {
                 aiIndex = DAT_GameSynchronyState::instance.currentAIArray[DAT_00df5530::instance];
             }
-            posX += -0x30 - halfWidth;
-            int iconY = posY + -0x26;
+            posX += -48 - halfWidth;
+            int iconY = posY - 38;
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
-                DAT_00df5530::instance + 0x222, posX, iconY, (int)(blendStrength));
+                DAT_00df5530::instance + 546, posX, iconY, (int)(blendStrength));
             if (aiIndex == 0) {
                 if (DAT_GameCore::instance.lordIcons[DAT_00df5530::instance] == 0) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(
-                        OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x21b, posX, iconY, (int)(blendStrength));
+                        OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 539, posX, iconY, (int)(blendStrength));
                 } else if (DAT_GameCore::instance.lordIcons[DAT_00df5530::instance] == 1) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(
-                        OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x21c, posX, iconY, (int)(blendStrength));
-                } else if (0 < DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[DAT_00df5530::instance + 0x13]) {
+                        OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 540, posX, iconY, (int)(blendStrength));
+                } else if (0 < DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[DAT_00df5530::instance + 19]) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                         DAT_TextureRenderCoreObject::ptr)(
-                        OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x21d, posX, iconY, (int)(blendStrength));
+                        OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 541, posX, iconY, (int)(blendStrength));
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawBitmapFaceWithBlendUnk,
                         DAT_TextureRenderCoreObject::ptr)(
-                        DAT_00df5530::instance + 0x13, posX + 4, posY + -0x22, (int)(blendStrength));
+                        DAT_00df5530::instance + 19, posX + 4, posY - 34, (int)(blendStrength));
                 }
             } else {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                     DAT_TextureRenderCoreObject::ptr)(
-                    OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, aiIndex + 0x20a, posX, iconY, (int)(blendStrength));
+                    OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, aiIndex + 522, posX, iconY, (int)(blendStrength));
             }
             int playerGroup = DAT_GameState::instance.mapAndTime.playerGroupArray[DAT_00df5530::instance];
             if (playerGroup <= 0)
                 return;
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, playerGroup * 2 + 0x1ed,
-                posX + 0x4c, iconY, (int)(blendStrength));
+                DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, playerGroup * 2 + 493,
+                posX + 76, iconY, (int)(blendStrength));
         }
     }
 }

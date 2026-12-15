@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -18,6 +19,8 @@
 
 namespace OpenSHC {
 namespace Map {
+
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0041D510
     void Buildings::UpdateQuarry()
@@ -56,7 +59,7 @@ namespace Map {
         // The puller (state, campgroundVclock), the ox (field_0x11a, extraAnimationFrame1), the pryer
         // (killingPitField, extraAnimationFrame2) and the mason (field_0x11e, extraAnimationFrame3) wait on each
         // other. The QuarryAnimationFrames* tables are declared byte, but the original reads them signed
-        int done = 0;
+        BOOLEnum done = FALSE;
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workers[1] == 0) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
@@ -69,7 +72,7 @@ namespace Map {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = 1;
-                done = 1;
+                done = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 1) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock += 1;
                 char const f
@@ -77,7 +80,7 @@ namespace Map {
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = f;
                 }
@@ -90,7 +93,7 @@ namespace Map {
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 2) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = 33;
-                done = 1;
+                done = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 3) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock += 1;
                 char const f
@@ -98,7 +101,7 @@ namespace Map {
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1
                         = f + 1;
@@ -118,7 +121,7 @@ namespace Map {
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 4) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = 18;
-                done = 1;
+                done = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 5) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock += 1;
                 char const f
@@ -126,7 +129,7 @@ namespace Map {
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1
                         = f + 1;
@@ -144,7 +147,7 @@ namespace Map {
                           [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1
                         = f + 1;
@@ -156,7 +159,7 @@ namespace Map {
                         OpenSHC::DE::SHCDE::FX_PULLER_RETURN);
                 }
             }
-            if (done != 0) {
+            if (done) {
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
                     if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 7) {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 1;
@@ -182,11 +185,11 @@ namespace Map {
         }
 
         {
-            done = 0;
+            done = FALSE;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 122;
-                done = 1;
+                done = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 1) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 += 1;
                 char const f
@@ -195,7 +198,7 @@ namespace Map {
                             .extraAnimationFrame1];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2
                         = f + 61;
@@ -203,7 +206,7 @@ namespace Map {
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 2) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 85;
-                done = 1;
+                done = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 3) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 += 1;
                 char const f
@@ -212,7 +215,7 @@ namespace Map {
                             .extraAnimationFrame1];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2
                         = f + 83;
@@ -220,7 +223,7 @@ namespace Map {
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 4) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 102;
-                done = 1;
+                done = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 5) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 += 1;
                 char const f
@@ -229,7 +232,7 @@ namespace Map {
                             .extraAnimationFrame1];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2
                         = f + 102;
@@ -242,13 +245,13 @@ namespace Map {
                             .extraAnimationFrame1];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2
                         = f + 108;
                 }
             }
-            if (done != 0) {
+            if (done) {
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 0) {
                     if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 7) {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a = 1;
@@ -273,7 +276,7 @@ namespace Map {
             }
         }
 
-        done = 0;
+        done = FALSE;
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workers[0] == 0) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
@@ -291,7 +294,7 @@ namespace Map {
                             .extraAnimationFrame2];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                         = f + 122;
@@ -304,7 +307,7 @@ namespace Map {
                             .extraAnimationFrame2];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                         = f + 122;
@@ -317,7 +320,7 @@ namespace Map {
                             .extraAnimationFrame2];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                         = f + 122;
@@ -330,7 +333,7 @@ namespace Map {
                             .extraAnimationFrame2];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                         = f + 134;
@@ -349,7 +352,7 @@ namespace Map {
                             .extraAnimationFrame2];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                         = f + 134;
@@ -375,7 +378,7 @@ namespace Map {
                             .extraAnimationFrame2];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                         = f + 134;
@@ -408,7 +411,7 @@ namespace Map {
                             .extraAnimationFrame2];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                         = f + 134;
@@ -430,7 +433,7 @@ namespace Map {
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 7) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3 = 141;
-                done = 1;
+                done = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 8) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 += 1;
                 char const f
@@ -439,7 +442,7 @@ namespace Map {
                             .extraAnimationFrame2];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                         = f + 141;
@@ -452,7 +455,7 @@ namespace Map {
                             .extraAnimationFrame2];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                         = f + 165;
@@ -465,7 +468,7 @@ namespace Map {
                             .extraAnimationFrame2];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
                         = f + 185;
@@ -475,11 +478,11 @@ namespace Map {
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2
                     >= 10) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    done = 1;
+                    done = TRUE;
                 }
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3 = 191;
             }
-            if (done != 0) {
+            if (done) {
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField <= 2) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField
                         = variant + 3;
@@ -519,7 +522,7 @@ namespace Map {
             }
         }
 
-        done = 0;
+        done = FALSE;
         if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workers[2] == 0) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e = 0;
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
@@ -532,7 +535,7 @@ namespace Map {
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4 = 193;
-                done = 1;
+                done = TRUE;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e == 1) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 += 1;
                 char const f
@@ -541,7 +544,7 @@ namespace Map {
                             .extraAnimationFrame3];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4
                         = f + 193;
@@ -603,7 +606,7 @@ namespace Map {
                             .extraAnimationFrame3];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4
                         = f + 193;
@@ -616,7 +619,7 @@ namespace Map {
                             .extraAnimationFrame3];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4
                         = f + 193;
@@ -629,13 +632,13 @@ namespace Map {
                             .extraAnimationFrame3];
                 if (f <= 0) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
-                    done = 1;
+                    done = TRUE;
                 } else {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4
                         = f + 193;
                 }
             }
-            if (done != 0) {
+            if (done) {
                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e == 0) {
                     if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 6) {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e = 1;

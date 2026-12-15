@@ -12,7 +12,7 @@ namespace UI {
         *yPosPtr = 0;
         *iconDeactivatedPtrUnk = 0;
 
-        while (uc->defaultPosition.x != -1) {
+        for (; uc->defaultPosition.x != -1; ++uc) {
             if (uc->id == ucId) {
                 if (ucPositionIndex == 0) {
                     *xPosPtr = uc->defaultPosition.x;
@@ -27,7 +27,6 @@ namespace UI {
                 }
                 return;
             }
-            ++uc;
         }
     }
 

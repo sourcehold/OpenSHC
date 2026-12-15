@@ -1,6 +1,7 @@
+#include "../BuildMenu.func.hpp"
+
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/UI/MenuItems/BuildMenu.func.hpp"
 #include "OpenSHC/UI/Enums/BuildMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -20,7 +21,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00433200
             void MenuItemActionHandler_BuildMenu_SomeKeepAndGranaryCheckUnk(int param_1, ...)
             {
-                if (DAT_GameCore::instance.activeMenuTab.buildMenuTab != (BuildMenuTabType)0x31) {
+                if (DAT_GameCore::instance.activeMenuTab.buildMenuTab != (BuildMenuTabType)49) {
                     return;
                 }
                 if (MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::singlePlayerHasKeepAndGranaryCheck,

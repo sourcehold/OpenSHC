@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -14,15 +15,17 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E120
         int BuildingsState::findFreeEngineerAssemblyTile(int playerID, int unitID)
         {
             int const laddermenCount = (short)DAT_GameState::instance.playerDataArray[playerID].someCount28;
             int index = (int)DAT_GameState::instance.playerDataArray[playerID].someCount27 - laddermenCount;
-            int isLadderman = 0;
+            BOOLEnum isLadderman = FALSE;
             int assemblyIndex = 0;
             if (DAT_UnitsState::instance.units[unitID].unitType == Units::UT_E_LADDER) {
-                isLadderman = 1;
+                isLadderman = TRUE;
                 assemblyIndex = 1;
                 index = laddermenCount;
             }
@@ -60,7 +63,7 @@ namespace Map {
             for (int i = index; i < 25; ++i) {
                 int x;
                 int y;
-                if (isLadderman != 0) {
+                if (isLadderman) {
                     x = DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations[24 - i].x;
                     y = DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations[24 - i].y;
                 } else {

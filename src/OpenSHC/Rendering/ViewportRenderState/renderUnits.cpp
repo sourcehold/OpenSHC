@@ -39,7 +39,7 @@ namespace Rendering {
         int overlayX;
         int overlayY;
 
-        this->unitBatchedRenderCounterUntil6 = this->unitBatchedRenderCounterUntil6 + 1;
+        this->unitBatchedRenderCounterUntil6++;
         int _drawY = 0;
         int _renderBatchSize = 0;
         int _unitID = 0;

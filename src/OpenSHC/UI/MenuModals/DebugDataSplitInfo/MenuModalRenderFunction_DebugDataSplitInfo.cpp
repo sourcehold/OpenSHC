@@ -1,5 +1,6 @@
+#include "../DebugDataSplitInfo.func.hpp"
+
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/UI/MenuModals/DebugDataSplitInfo.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 

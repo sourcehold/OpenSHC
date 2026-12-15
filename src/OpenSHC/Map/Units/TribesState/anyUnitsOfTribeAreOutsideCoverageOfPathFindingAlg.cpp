@@ -20,7 +20,7 @@ namespace Map {
             while (unitSelectionIndex < _size) {
                 int const _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     tribeID, unitSelectionIndex);
-                unitSelectionIndex = unitSelectionIndex + 1;
+                unitSelectionIndex++;
                 if (DAT_UnitsState::instance.units[_unitID].logicalState == Map::Units::ULS_NORMAL
                     && !DAT_UnitsState::instance.units[_unitID].dying
                     && DAT_TileMapState::instance.WalkLayer[DAT_UnitsState::instance.units[_unitID].tile]

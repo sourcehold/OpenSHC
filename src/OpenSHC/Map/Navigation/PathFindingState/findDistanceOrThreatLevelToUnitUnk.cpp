@@ -170,7 +170,7 @@ namespace Map {
                         _threat = 0;
                         break;
                     }
-                    _threat = _threat + 1 + this->searchQueue.currentDistance;
+                    _threat += 1 + this->searchQueue.currentDistance;
                     if (_threat > _bestThreat) {
                         _bestThreat = _threat;
                         _bestUnitID = _unitID;

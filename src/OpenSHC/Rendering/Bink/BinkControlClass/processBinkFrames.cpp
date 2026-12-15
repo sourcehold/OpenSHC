@@ -1,7 +1,7 @@
-#include "../../../Rendering.func.hpp"
+#include "../BinkControlClass.func.hpp"
 
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
-#include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
+#include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -30,7 +30,7 @@ namespace Rendering {
                 this->unknown01_zero[binkObjIndex] = 0;
                 this->unknown02_zero[binkObjIndex] = 0;
 
-                if (this->binkObjPtrArray[binkObjIndex] == (HBINK)0x0)
+                if (this->binkObjPtrArray[binkObjIndex] == (HBINK)0)
                     continue;
                 if (BinkWait(this->binkObjPtrArray[binkObjIndex]) != 0)
                     continue;

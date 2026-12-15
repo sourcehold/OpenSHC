@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -16,6 +17,8 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
         // FUNCTION: STRONGHOLDCRUSADER 0x00410440
         BOOLEnum BuildingsState::canUnitReachBuildingPerimeter(int buildingID, int unitID)
         {
@@ -29,9 +32,9 @@ namespace Map {
                 = DAT_TileMapState::instance.DefaultHeightLayer[DAT_BuildingsState::instance.buildings[buildingID]
                         .currentTilePositionAdjusted];
             int const tileCount = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[size];
-            int onlyAssassins = 0;
+            BOOLEnum onlyAssassins = FALSE;
             if (MACRO_CALL_MEMBER(Units::UnitsState_Func::selectionContainsOnlyArabAssassins, DAT_UnitsState::ptr)()) {
-                onlyAssassins = 1;
+                onlyAssassins = TRUE;
             }
             for (int i = 0; i < tileCount; ++i) {
                 MACRO_CALL_MEMBER(BuildingsState_Func::setupNextCandidateLocationComputeOffsets2, this)(size, 1, i, 0);
@@ -49,7 +52,7 @@ namespace Map {
                     continue;
                 }
                 int reachable;
-                if (onlyAssassins == 1) {
+                if (onlyAssassins == TRUE) {
                     reachable
                         = MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::calculateCanReachUsingCachedAreaLogic,
                             DAT_PathFindingState::ptr)(DAT_UnitsState::instance.units[unitID].tile, tile);

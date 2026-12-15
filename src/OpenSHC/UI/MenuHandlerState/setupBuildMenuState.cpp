@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/MenuHandlerState.func.hpp"
+#include "../MenuHandlerState.func.hpp"
+
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {

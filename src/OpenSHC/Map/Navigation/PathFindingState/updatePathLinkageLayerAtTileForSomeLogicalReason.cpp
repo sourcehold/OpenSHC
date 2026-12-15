@@ -22,11 +22,11 @@ namespace Map {
             int* pDirectionOffset;
             int neighbour;
             int backDirection;
-            int backIndex; // direction + 4, the opposite direction modulo 8
             int const centerTile = tile;
-            backIndex = 4;
+            int backIndex = 4; // direction + 4, the opposite direction modulo 8
             int const linkage = (char)DAT_TileMapState::instance.PathLinkageLayer[tile];
             pDirectionOffset = DAT_TileMapState::instance.directionTranslationMatrix[y] + 1;
+            // two passes of four directions, counted in tile (see the fixme above)
             tile = 2;
             do {
                 neighbour = pDirectionOffset[-1] + centerTile;

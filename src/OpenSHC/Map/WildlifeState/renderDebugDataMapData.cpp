@@ -1,8 +1,9 @@
-#include "../../Map.func.hpp"
 #include "../WildlifeState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -32,34 +33,34 @@ namespace Map {
         int const x1 = x + 2;
         if (this->DAT_DebugDataMapDataDisplayType == 0) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Connect ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Connect ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 1) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Chimps  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Chimps  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 2) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Farmland   ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Farmland   ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 3) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Humans  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Humans  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 4) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Mankind  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Mankind  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 5) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Deer  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Deer  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 6) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Route  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Route  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 7) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Panic  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Panic  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 8) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Siege  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Siege  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         } else if (this->DAT_DebugDataMapDataDisplayType == 9) {
             MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                "Slink  ", x1 + 420, y + 4, Text::TTA_LEFT, 0xffffff, 17, FALSE, 0);
+                "Slink  ", x1 + 420, y + 4, Text::TTA_LEFT, Rendering::Colors::COL_FFFFFF, 17, FALSE, 0);
         }
         // render the squares
         for (int line = 0; line < 41; line++) {

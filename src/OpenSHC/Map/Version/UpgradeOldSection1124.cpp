@@ -1,4 +1,4 @@
-#include "OpenSHC/Map/Version.func.hpp"
+#include "../Version.func.hpp"
 
 #include "OpenSHC/Globals/DAT_SkirmishLobbySetupStructureLongMapName.hpp"
 #include "OpenSHC/Globals/SEC_SkirmishLobbySetupStructure.hpp"

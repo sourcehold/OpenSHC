@@ -21,7 +21,7 @@ namespace Map {
             MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getMajoritySelectedUnitType, this)(
                     selectionID, (int*)&selectionID),
-                0x29);
+                41);
         }
 
     }

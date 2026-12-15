@@ -16,7 +16,7 @@ namespace IO {
         MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(4, &this->sizeUncompressed, dst);
         MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(4, &this->sizeCompressed, dst + 4);
         MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(4, &this->crc32, dst + 8);
-        return this->sizeCompressed + 0xc;
+        return this->sizeCompressed + 12;
     }
 
 }

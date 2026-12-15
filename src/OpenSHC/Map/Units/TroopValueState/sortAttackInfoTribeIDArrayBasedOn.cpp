@@ -88,7 +88,7 @@ namespace Map {
             }
             int tribeID = 1;
             DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = 0;
-            while (tribeID < countof(DAT_TribesState::instance.tribes)) {
+            for (; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
                 if (DAT_TribesState::instance.tribes[tribeID].tribeState
                     && DAT_TribesState::instance.tribes[tribeID].tribeState != 3
                     && DAT_GameSynchronyState::instance
@@ -103,7 +103,6 @@ namespace Map {
                         .tribeIDArray[DAT_TroopValueState::instance.attackInfo.tribeIDArraySize] = tribeID;
                     DAT_TroopValueState::instance.attackInfo.tribeIDArraySize++;
                 }
-                ++tribeID;
             }
             if (shrinkSize <= 0 || tribeSizeSumLimit <= 0) {
                 return;
@@ -116,9 +115,7 @@ namespace Map {
                     int const current = DAT_TroopValueState::instance.attackInfo.tribeIDArray[index];
                     int const currentTribeType = DAT_TribesState::instance.tribes[current].tribeType;
                     int const nextTribeType = DAT_TribesState::instance.tribes[next].tribeType;
-                    int currentValue;
-                    int nextValue;
-                    currentValue = 0;
+                    int currentValue = 0;
                     _pPriority = _tribeTypePriority + 2;
                     do {
                         if (_pPriority[-2] == currentTribeType) {
@@ -147,7 +144,7 @@ namespace Map {
                         currentValue += 6;
                         _pPriority += 6;
                     } while (currentValue < 12);
-                    nextValue = 0;
+                    int nextValue = 0;
                     _pPriority = _tribeTypePriority + 2;
                     do {
                         if (_pPriority[-2] == nextTribeType) {
@@ -187,8 +184,7 @@ namespace Map {
                 int const tribeType
                     = DAT_TribesState::instance.tribes[DAT_TroopValueState::instance.attackInfo.tribeIDArray[i]]
                           .tribeType;
-                int value;
-                value = 0;
+                int value = 0;
                 _pPriority = _tribeTypePriority + 2;
                 do {
                     if (_pPriority[-2] == tribeType) {

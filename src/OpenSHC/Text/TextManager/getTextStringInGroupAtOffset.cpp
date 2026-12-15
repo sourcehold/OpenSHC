@@ -77,7 +77,7 @@ namespace Text {
             break;
         }
         char* text = this->textStart + this->textOffsets[offsetIndex];
-        for (; numInGroup > 0;) {
+        while (numInGroup > 0) {
             --numInGroup;
             for (; *text != '\0'; ++text) {}
             for (; *text == '\0'; ++text) {}

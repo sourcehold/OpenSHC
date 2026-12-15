@@ -31,9 +31,9 @@ namespace Game {
         case Map::Units::UT_S_SHIELD:
         case Map::Units::UT_S_BALLISTA:
         case Map::Units::UT_S_FBALLISTA:
-            this->playerDataArray[playerID].troopsLost = this->playerDataArray[playerID].troopsLost
-                + DAT_UnitsState::instance.units[unitID]
-                      .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
+            this->playerDataArray[playerID].troopsLost
+                += DAT_UnitsState::instance.units[unitID]
+                       .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
             lossValue = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
                             DAT_TroopValueState::ptr)(Map::Units::UT_E_ENGINEER)
                 * DAT_UnitsState::instance.units[unitID]
@@ -44,7 +44,7 @@ namespace Game {
             lossValue = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
                 DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[unitID].unitType);
         }
-        this->playerDataArray[playerID].weightedLosses = this->playerDataArray[playerID].weightedLosses + lossValue;
+        this->playerDataArray[playerID].weightedLosses += lossValue;
         if (lossValue > 0) {
             if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
                 MACRO_CALL(Map::Version_Func::UpdateUnitLossData)(
@@ -67,8 +67,7 @@ namespace Game {
         }
         if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY) {
             int const enemyPlayerID = DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID;
-            DAT_GameSynchronyState::instance.finalResults.finalKillMatrix[enemyPlayerID][playerID]
-                = DAT_GameSynchronyState::instance.finalResults.finalKillMatrix[enemyPlayerID][playerID] + 1;
+            DAT_GameSynchronyState::instance.finalResults.finalKillMatrix[enemyPlayerID][playerID]++;
             if (DAT_GameState::instance.mapAndTime.playerTeams[enemyPlayerID]
                 != DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
                 if (DAT_UnitsState::instance.units[unitID].field_0x442 != 0) {
@@ -78,8 +77,7 @@ namespace Game {
                     DAT_GameSynchronyState::instance.finalResults.finalTroopsKilledWeighted[enemyPlayerID] += lossValue;
                 }
             }
-            DAT_GameState::instance.playerDataArray[playerID].attackedByPlayer[enemyPlayerID].unitsLost
-                = DAT_GameState::instance.playerDataArray[playerID].attackedByPlayer[enemyPlayerID].unitsLost + 1;
+            DAT_GameState::instance.playerDataArray[playerID].attackedByPlayer[enemyPlayerID].unitsLost++;
         }
         if (DAT_UnitsState::instance.units[unitID].isSelected != 0) {
             DAT_GameCore::instance.countdown = 1;

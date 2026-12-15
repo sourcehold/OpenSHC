@@ -1,4 +1,4 @@
-#include "OpenSHC/UI/Credits.func.hpp"
+#include "../Credits.func.hpp"
 
 #include "OpenSHC/Globals/DAT_ARRAY_00eb9b68.hpp"
 #include "OpenSHC/Globals/DAT_UnknownBinkCount.hpp"
@@ -11,7 +11,7 @@ namespace UI {
         void AppendCreditsClearImageCommand()
         {
             if ((int)DAT_UnknownBinkCount::instance < 288) {
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].commandType = 0x28;
+                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].commandType = 40;
                 DAT_UnknownBinkCount::instance += 1;
             }
         }

@@ -1,5 +1,6 @@
+#include "../UnusedDemoBuyItScreen.func.hpp"
+
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/MenuViews/UnusedDemoBuyItScreen.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TextureRenderCoreObject.hpp"
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"

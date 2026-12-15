@@ -10,11 +10,14 @@ namespace OpenSHC {
 wchar_t* OS::_wcsncpy(wchar_t* _Dest, wchar_t* _Source, size_t _Count)
 {
     wchar_t* start = _Dest;
-    while (_Count && (*_Dest++ = *_Source++))
+    while (_Count && (*_Dest++ = *_Source++)) {
         _Count--;
-    if (_Count)
-        while (--_Count)
+    }
+    if (_Count) {
+        while (--_Count) {
             *_Dest++ = L'\0';
+        }
+    }
     return start;
 }
 

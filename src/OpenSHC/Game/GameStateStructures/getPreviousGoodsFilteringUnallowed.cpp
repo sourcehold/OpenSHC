@@ -17,9 +17,7 @@ namespace Game {
         }
         // index is the search result, so it outlives the loop and cannot be scoped to a for-init
         int index = 0;
-        while (DAT_TroopDefinedData::instance.MarketResourceCycleArray[index] != resourceType) {
-            ++index;
-        }
+        for (; DAT_TroopDefinedData::instance.MarketResourceCycleArray[index] != resourceType; ++index) {}
         --index;
         if (index < 0) {
             index = 19;

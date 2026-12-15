@@ -12,9 +12,7 @@ namespace Text {
             if (DAT_UserHelpDefinedData::instance.field_0x7a124[index].unknown_0x4 == param_1) {
                 --index;
                 if (index < 0) {
-                    index = 0;
-                    while (DAT_UserHelpDefinedData::instance.field_0x7a124[index].unknown_0x4 != -1) {
-                        ++index;
+                    for (index = 0; DAT_UserHelpDefinedData::instance.field_0x7a124[index].unknown_0x4 != -1; ++index) {
                     }
                     --index;
                 }

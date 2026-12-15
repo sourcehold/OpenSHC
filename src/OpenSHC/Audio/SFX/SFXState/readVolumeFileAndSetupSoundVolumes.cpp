@@ -162,6 +162,7 @@ namespace Audio {
                     ++soundIndex;
                 }
             }
+        // every end-of-file check leaves all the nested parse loops at once
         break_parse:
 
             this->DAT_SoundTotalCount = soundIndex;

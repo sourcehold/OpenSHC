@@ -1,4 +1,4 @@
-#include "OpenSHC/UI/Drawing/TextureRenderCore.hpp"
+#include "../TextureRenderCore.hpp"
 
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 

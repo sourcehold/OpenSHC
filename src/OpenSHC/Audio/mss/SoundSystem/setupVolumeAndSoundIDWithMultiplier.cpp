@@ -35,7 +35,7 @@ namespace Audio {
             int const fileVolume = MACRO_CALL_MEMBER(SFX::SFXState_Func::getSoundVolumeForFilename, DAT_SFXState::ptr)(
                 DAT_SFXDefinedData::ptr->Pointers[soundIDInt].musicFile);
             // 0x7f is the maximum volume of the MSS32 volume API.
-            this->currentSoundIDVolumeUnk_0x327c = (fileVolume * soundMultiplier) / 0x7f;
+            this->currentSoundIDVolumeUnk_0x327c = (fileVolume * soundMultiplier) / 127;
             this->mbr_0x3280 = 0;
         }
 

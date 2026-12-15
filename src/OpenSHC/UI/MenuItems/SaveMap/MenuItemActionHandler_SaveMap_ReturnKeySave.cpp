@@ -1,5 +1,6 @@
+#include "../SaveMap.func.hpp"
+
 #include "OpenSHC/UI/MenuItems/SaveLoadMap.func.hpp"
-#include "OpenSHC/UI/MenuItems/SaveMap.func.hpp"
 
 #include "OpenSHC/Globals/DAT_UserTextHandlerState.hpp"
 

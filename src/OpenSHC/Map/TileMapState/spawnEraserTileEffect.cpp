@@ -47,7 +47,7 @@ namespace Map {
         int microY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile] * 8;
         MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, 0,
             0, microX, microY, DAT_TileMapState::instance.DefaultHeightLayer[tile], microX + 1, microY + 1,
-            DAT_TileMapState::instance.DefaultHeightLayer[tile], (EntityType)30, 0); // EntityType 30 has no name yet
+            DAT_TileMapState::instance.DefaultHeightLayer[tile], Entities::ET_UNKNOWN_30, 0);
         this->BuildingWasLayer[tile] = 0;
         this->DamageLayer[tile] = 0;
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,

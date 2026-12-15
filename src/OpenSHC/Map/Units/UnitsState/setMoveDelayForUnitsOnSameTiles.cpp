@@ -57,6 +57,7 @@ namespace Map {
                 }
                 this->units[_nextUnitID].unitOrderWhenOnSameTile = _order;
             }
+            // a do loop: as a for, MSVC unrolls the constant trip count (99.1% -> 37.6%)
             int _speedIndex = 0;
             do {
                 int _sameTileUnitID = _unitIDArray[_speedIndex];
@@ -69,6 +70,7 @@ namespace Map {
                 }
                 ++_speedIndex;
             } while (_speedIndex < 2000);
+            // a do loop: as a for, MSVC unrolls the constant trip count (99.1% -> 37.6%)
             int _delayIndex = 0;
             do {
                 int _sameTileUnitID = _unitIDArray[_delayIndex];

@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
@@ -13,10 +14,12 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
         // FUNCTION: STRONGHOLDCRUSADER 0x0041BD70
         void BuildingsState::processResourceLoss(int playerID, ResourceType resourceType, int amount, int param_4)
         {
-            int foundStorage = 0;
+            BOOLEnum foundStorage = FALSE;
             if (resourceType == 0) {
                 return;
             }
@@ -46,7 +49,7 @@ namespace Map {
                 if (param_4 == 0) {
                     this->buildings[buildingID].someResourceNumber = 0;
                 }
-                foundStorage = 1;
+                foundStorage = TRUE;
                 if (this->buildings[buildingID].resources[resourceType] >= amount) {
                     if (param_4 != 0) {
                         this->buildings[buildingID].someResourceNumber = amount;
@@ -72,7 +75,7 @@ namespace Map {
                 }
                 MACRO_CALL_MEMBER(TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(buildingID);
             }
-            if (foundStorage == 0) {
+            if (!foundStorage) {
                 DAT_GameState::instance.playerDataArray[playerID].currentResources[resourceType] = 0;
             }
         }

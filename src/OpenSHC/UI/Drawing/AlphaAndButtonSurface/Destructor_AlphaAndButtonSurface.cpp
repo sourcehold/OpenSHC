@@ -1,5 +1,6 @@
+#include "../AlphaAndButtonSurface.func.hpp"
+
 #include "OpenSHC/OS.func.hpp"
-#include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 
 namespace OpenSHC {
 namespace UI {

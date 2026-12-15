@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
+#include "../BuildingAndStatusMenu.func.hpp"
+
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"

@@ -1,6 +1,6 @@
-#include "../../Map.func.hpp"
 #include "../WildlifeState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 
@@ -84,13 +84,13 @@ namespace Map {
                     this->grid[neighbourX][neighbourY].casDisRelated2 = level;
                     this->DAT_X10_Array_Section1034[this->candidateIndex2] = (short)neighbourX;
                     this->DAT_Y10_Array_Section1034[this->candidateIndex2] = (short)neighbourY;
-                    this->candidateIndex2 = this->candidateIndex2 + 1;
+                    this->candidateIndex2++;
                     if (this->candidateIndex2 >= 1600) {
                         this->candidateIndex2 = 0;
                     }
                 }
             }
-            this->candidateIndex = this->candidateIndex + 1;
+            this->candidateIndex++;
             if (this->candidateIndex >= 1600) {
                 this->candidateIndex = 0;
             }
@@ -103,12 +103,12 @@ namespace Map {
         DAT_TribesState::instance.tribes[tribeID].rallyPointCount = 0;
         this->grid[cellX][cellY].field_0x3c = 1;
         this->grid[cellX][cellY].casDisRelated2 = 0;
-        while (true) {
+        for (;;) {
             int bestDirection = -1;
             for (int k = 0; k < 8; k++) {
                 int direction = rng + k;
                 if (direction >= 8) {
-                    direction = direction - 8;
+                    direction -= 8;
                 }
                 uint const neighbourX
                     = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset
@@ -128,10 +128,8 @@ namespace Map {
             if (bestDirection <= -1) {
                 return;
             }
-            cellX = cellX
-                + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
-            cellY = cellY
-                + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
+            cellX += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
+            cellY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
             this->grid[cellX][cellY].field_0x3c = 1;
             uint const tileX = cellX * 10 + 5;
             uint const tileY = cellY * 10 + 5;
@@ -145,8 +143,7 @@ namespace Map {
                 DAT_TribesState::instance.tribes[tribeID]
                     .rallyPointArray[DAT_TribesState::instance.tribes[tribeID].rallyPointCount][1]
                     = (short)DAT_PathFindingState::instance.climbY;
-                DAT_TribesState::instance.tribes[tribeID].rallyPointCount
-                    = DAT_TribesState::instance.tribes[tribeID].rallyPointCount + 1;
+                DAT_TribesState::instance.tribes[tribeID].rallyPointCount++;
             }
         }
     }

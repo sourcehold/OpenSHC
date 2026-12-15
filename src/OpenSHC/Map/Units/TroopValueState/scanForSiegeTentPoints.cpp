@@ -68,7 +68,7 @@ namespace Map {
                 }
                 int const _x = _candidateTile - DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile;
                 if (MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findAIZoneWithFlags,
-                        DAT_PathFindingState::ptr)(6, _x, _y, 0x80)) {
+                        DAT_PathFindingState::ptr)(6, _x, _y, 128)) {
                     continue;
                 }
                 // AIInfoLayer bit 0x80: a tent point, also what findAIZoneWithFlags looks for above
@@ -90,8 +90,7 @@ namespace Map {
                     DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].tribeUID = 0;
                     DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].tribeID = 0;
                 }
-                DAT_TroopValueState::instance.attackInfo.tentPoints
-                    = DAT_TroopValueState::instance.attackInfo.tentPoints + 1;
+                DAT_TroopValueState::instance.attackInfo.tentPoints++;
                 if (2000 <= DAT_TroopValueState::instance.attackInfo.tentPoints) {
                     return;
                 }

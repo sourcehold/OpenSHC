@@ -18,9 +18,6 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A58A0
         int PathFindingState::findConnectingAreaBetweenTwoAreas(int playerID, dword fromArea, dword toArea)
         {
-            int _candidateCount;
-            int _readIndex;
-            int _reachedCount;
             int _candidate;
             int _climbIndex;
             int _index;
@@ -36,9 +33,9 @@ namespace Map {
                 return fromArea;
             }
             this->DAT_Test_gatehouse++;
-            _reachedCount = 0;
-            _candidateCount = 0;
-            _readIndex = 0;
+            int _reachedCount = 0;
+            int _candidateCount = 0;
+            int _readIndex = 0;
             for (_index = 1; _index < this->maxClimbDataCount; _index++) {
                 if (this->climbData[_index].canBeUsed != TRUE || this->climbData[_index].isRecognizedByPathfinding == 0
                     || this->climbData[_index].type == OpenSHC::Map::Enums::CDT_LADDER) {

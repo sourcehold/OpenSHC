@@ -48,17 +48,16 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00512940
     void TileMapState::setTerrain(int playerID, int tile, uint yParam, uint brushType, Logic1 flags1, Logic2 flags2)
     {
+        // declared ahead of their first assignment: folding them in changes the code (each one measured)
         uint x;
         int numTiles;
-        uint baseY;
         int index;
         int moatEnemyDistance;
         int moatOpponentRange;
-        int baseTile;
 
         numTiles = DAT_TerrainDefinedData::instance.BrushSizeArray[brushType];
-        baseTile = tile;
-        baseY = yParam;
+        int const baseTile = tile;
+        uint const baseY = yParam;
         if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             moatEnemyDistance = 15;
             moatOpponentRange = 7;

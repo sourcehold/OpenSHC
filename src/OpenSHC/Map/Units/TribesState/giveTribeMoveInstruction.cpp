@@ -215,7 +215,7 @@ namespace Map {
             if (!searchGaveUp) {
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::applyMovementDistanceToUnitsInTribe, this)(tribeID);
             }
-            for (; index < tribe.size;) {
+            while (index < tribe.size) {
                 int const unitID
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
                 ++index;
@@ -430,7 +430,7 @@ namespace Map {
                 tribeID, FALSE);
             index = 0;
             tribe.someUnitID = 0;
-            for (; index < tribe.size;) {
+            while (index < tribe.size) {
                 int const unitID
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
                 ++index;

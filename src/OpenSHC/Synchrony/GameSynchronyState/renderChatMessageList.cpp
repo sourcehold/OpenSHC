@@ -1,7 +1,9 @@
-#include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "../GameSynchronyState.func.hpp"
+
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
 
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
@@ -57,7 +59,8 @@ namespace Synchrony {
                 MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
                     this->DAT_ChatMessageArray[this->chatMessageRenderIndex],
                     DAT_TextManagerObject::instance.currentXOffset_0x0 + 6 + xPos, yPos,
-                    494 - DAT_TextManagerObject::instance.currentXOffset_0x0, 0xa2ff, 0x3e66, 19, value / 32 + 32);
+                    494 - DAT_TextManagerObject::instance.currentXOffset_0x0, Rendering::Colors::COL_00A2FF,
+                    Rendering::Colors::COL_003E66, 19, value / 32 + 32);
             }
             this->chatMessageRenderIndex--;
             if (this->chatMessageRenderIndex < 0) {
