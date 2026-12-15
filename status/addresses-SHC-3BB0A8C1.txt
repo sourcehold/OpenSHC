@@ -33195,7 +33195,7 @@ SHC_3BB0A8C1_0x004C1370 | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004C1390 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004C13F0 | 99.6% | the two reloads before the slider latch (slider, this) come out swapped by the final scheduler
+SHC_3BB0A8C1_0x004C13F0 | 100.0% | 100.0 at best TU symbol count (real_shift_sweep: shifts 31 and 44-54 of 64, reccmp-confirmed at 48), 99.6 as built: the two reloads before the slider latch (slider, this) are emitted by GrgAirlockEnterloads in candidate-number order, which the symbol count permutes
 
 SHC_3BB0A8C1_0x004C1708 | 0.0% | Pending
 
@@ -44771,7 +44771,7 @@ SHC_3BB0A8C1_0x00515A20 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00515C80 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x00515DA0 | 99.0% | Instruction scheduling differs: one stack store comes before a test instead of after
+SHC_3BB0A8C1_0x00515DA0 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x00515F40 | 100.0% | Reimplemented
 

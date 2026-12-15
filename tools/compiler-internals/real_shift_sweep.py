@@ -8,10 +8,14 @@ tool pads the function's real translation unit (the standalone .cpp, or its unit
 `typedef short __shiftpadK;` lines, compiles it with its own DLL command, and scores every listed function of that
 translation unit from the one listing (quick_diff ratio). The file is backed up as FILE.sweepbak and restored.
 
-usage: real_shift_sweep.py OUT.jsonl LIST.txt [--shifts 0-63] [-j 12]    LIST lines: `name path` (path from the root)
+usage: real_shift_sweep.py OUT.jsonl LIST.txt [--shifts 0-63] [-j 12] [--nopdb] [--reverse]
+                                                                         LIST lines: `name path` (path from the root)
        real_shift_sweep.py OUT.jsonl --report                               functions whose ratio varies
 
 OUT.jsonl is appended to and resumable per (translation unit, shift). Run from anywhere; never while a build runs.
+--nopdb compiles without /Zi and the PCH: the jobs then run in parallel instead of queueing on mspdbsrv, the code is
+the same, and the symbol numbers move by a constant, so its shift N is some other real shift. Use it with all 64
+shifts to ask whether any shift reaches 1.0; its "now" column is not the build's figure.
 Standalone files run first, unit wrappers after them, so a standalone file that a wrapper includes as a header
 function is never padded while that wrapper compiles. A large wrapper takes minutes per compile; give it a short
 --shifts screen. If the run is killed, put each FILE.sweepbak back over FILE.
@@ -76,7 +80,12 @@ def worker():
     import quick_diff as qd
     real_run = subprocess.run
     tu = spec['tu']
-    qd.base = {'command': spec['cmd'], 'directory': spec['dir']}
+    cmd = spec['cmd']
+    if spec.get('nopdb'):
+        # every /Zi compile writes the one vc80.pdb through mspdbsrv, which serialises the jobs; without /Zi and the
+        # PCH the code is the same and only the symbol numbers move by a constant (a rotation of the 64 shifts)
+        cmd = ' '.join(t for t in cmd.split() if not (t == '/Zi' or t.startswith(('/Yu', '/Fp', '/Fd'))))
+    qd.base = {'command': cmd, 'directory': spec['dir']}
     orig = {name: [qd.canon(x) for x in qd.orig(va)] for name, va, cls in spec['funcs']}
     text = open(tu, encoding='utf-8', newline='').read()
     shutil.copyfile(tu, tu + '.sweepbak')
@@ -92,7 +101,8 @@ def worker():
                 if b is not None:
                     b = [qd.canon(x) for x in b]
                     ratio = round(difflib.SequenceMatcher(None, orig[name], b, autojunk=False).ratio(), 4)
-                print(json.dumps({'tu': tu, 'name': name, 'shift': n, 'ratio': ratio}), flush=True)
+                print(json.dumps({'tu': tu, 'name': name, 'shift': n, 'ratio': ratio, 'nopdb': bool(spec.get('nopdb'))}),
+                      flush=True)
             subprocess.run = real_run
     finally:
         shutil.copyfile(tu + '.sweepbak', tu)
@@ -149,7 +159,8 @@ def main():
         if not todo:
             return
         e = commands[tu]
-        spec = json.dumps({'tu': tu, 'cmd': e['command'], 'dir': e['directory'], 'funcs': tus[tu], 'shifts': todo})
+        spec = json.dumps({'tu': tu, 'cmd': e['command'], 'dir': e['directory'], 'funcs': tus[tu], 'shifts': todo,
+                           'nopdb': '--nopdb' in sys.argv})
         env = dict(os.environ, QD_OUT='rss_' + re.sub(r'\W', '_', os.path.basename(tu)))
         r = subprocess.run([sys.executable, os.path.abspath(__file__), '--worker'], input=spec, capture_output=True,
                            text=True, env=env, cwd=ROOT)
@@ -161,6 +172,8 @@ def main():
                 print(r.stderr[-800:], flush=True)
 
     alone = [t for t in tus if not t.startswith(UNITS)]
+    if '--reverse' in sys.argv:
+        alone.reverse()
     for group in (alone, [t for t in tus if t.startswith(UNITS)]):
         with ThreadPoolExecutor(jobs) as ex:
             list(ex.map(run, group))
