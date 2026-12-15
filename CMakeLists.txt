@@ -140,12 +140,13 @@ endif()
 # implementation removes the unnecessary mov ecx instruction from the callers code.
 file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/compiler-flags-gl.txt" COMPILER_FLAG_GL_FILES)
 
-# Optional, off by default: compile each caller of cmake/function-visibility.txt in one translation unit with the
-# callees whose bodies it must see, instead of relying on /GL. cmake/function-visibility-units.py groups the
-# listed functions and writes one wrapper .cpp per group that #includes its members. The wrappers replace their
+# On by default in release builds: compile each caller of cmake/function-visibility.txt in one translation unit
+# with the callees whose bodies it must see, instead of relying on /GL. cmake/function-visibility-units.py groups
+# the listed functions and writes one wrapper .cpp per group that #includes its members. The wrappers replace their
 # members in the build, and the members leave the /GL list; the wrappers themselves are built without /GL.
-option(OPENSHC_FUNCTION_VISIBILITY_UNITS "Build the function-visibility.txt groups as wrapper units, not /GL" OFF)
-if(OPENSHC_FUNCTION_VISIBILITY_UNITS)
+# Debug builds keep one file per function, so breakpoints and edits stay on the members' own files.
+option(OPENSHC_FUNCTION_VISIBILITY_UNITS "Build the function-visibility.txt groups as wrapper units, not /GL" ON)
+if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|RelWithDebInfo|MinSizeRel)$")
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     set(VISIBILITY_DIR "${CMAKE_BINARY_DIR}/function-visibility-units")
     file(MAKE_DIRECTORY "${VISIBILITY_DIR}")
@@ -168,9 +169,16 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS)
         list(REMOVE_ITEM COMPILER_FLAG_GL_FILES ${OPENSHC_VISIBILITY_MEMBER_FILES})
     endif()
     list(APPEND OPENSHC_SOURCES ${OPENSHC_VISIBILITY_UNIT_FILES})
+    # A wrapper of a large unit can exceed the 65,279 sections of a COFF object (C1128); /bigobj only changes the
+    # object file format, not the code.
+    if(OPENSHC_VISIBILITY_UNIT_FILES)
+        set_source_files_properties(${OPENSHC_VISIBILITY_UNIT_FILES} PROPERTIES COMPILE_OPTIONS /bigobj)
+    endif()
 endif()
 
-set_source_files_properties(${COMPILER_FLAG_GL_FILES} PROPERTIES COMPILE_OPTIONS /GL)
+if(COMPILER_FLAG_GL_FILES)
+    set_source_files_properties(${COMPILER_FLAG_GL_FILES} PROPERTIES COMPILE_OPTIONS /GL)
+endif()
 
 
 

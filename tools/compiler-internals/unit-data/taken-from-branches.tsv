@@ -1,0 +1,86 @@
+address	function	ref	cpp	best_pct	action	main_recorded	A	A_norm	B	B_norm	authors
+0x00402E20	computeLineOfSightDistance	origin/reimpl/entities-projectiles-fire	src/OpenSHC/Map/Entities/EntityState/computeLineOfSightDistance.cpp	59.9	new	0.0	59.9	60.0	59.9	60.0	Gynt
+0x00407190	processEntityHitBuildingOrUnit	origin/reimpl/entities-projectiles-fire	src/OpenSHC/Map/Entities/EntityState/processEntityHitBuildingOrUnit.cpp	90.9	new	0.0	90.9	84.0	90.9	84.0	Gynt
+0x004084A0	moveProjectileEntity	origin/reimpl/entities-projectiles-fire	src/OpenSHC/Map/Entities/EntityState/moveProjectileEntity.cpp	99.1	new	0.0	99.1	91.3	99.1	91.3	Gynt
+0x00411540	UpdateOutpostBuilding	fork/improve-r2/buildings	src/OpenSHC/Map/Buildings/UpdateOutpostBuilding.cpp	93.0	replaced main (main 90.0, branch 93.0 in B)	90.0	93.0	86.2	93.0	86.2	Krarilotus, Gynt, Jake, Jake Vawter
+0x004167E0	UpdateDairyFarm	fork/improve-r2/buildings	src/OpenSHC/Map/Buildings/UpdateDairyFarm.cpp	100.0	replaced main (main 97.9, branch 100.0 in B)	97.9	95.7	92.4	100.0	100.0	Krarilotus, Jake, Jake Vawter
+0x0041B2B0	determineBuildingEntranceFromCustomArea	origin/reimpl/BuildingsState	src/OpenSHC/Map/Buildings/BuildingsState/determineBuildingEntranceFromCustomArea.cpp	98.2	new	0.0	48.4	45.8	98.2	91.7	Gynt
+0x0041E870	UpdateTower2	fork/improve-r2/buildings	src/OpenSHC/Map/Buildings/UpdateTower2.cpp	100.0	replaced main (main 99.4, branch 100.0 in B)	97.5	48.3	36.5	100.0	100.0	Krarilotus, Jake, Jake Vawter
+0x0041EDA0	UpdateTower4	fork/improve-r2/buildings	src/OpenSHC/Map/Buildings/UpdateTower4.cpp	100.0	replaced main (main 99.0, branch 100.0 in B)	82.4	49.5	47.5	100.0	100.0	Krarilotus, Jake, Jake Vawter
+0x0041F3B0	UpdateCatapultBuilding	fork/improve-r2/buildings	src/OpenSHC/Map/Buildings/UpdateCatapultBuilding.cpp	100.0	identical to main (only the status line differs)	99.6	100.0	100.0	99.6	95.5	Jake, Jake Vawter
+0x00420D20	setupBuildingData	origin/reimpl/BuildingsState	src/OpenSHC/Map/Buildings/BuildingsState/setupBuildingData.cpp	93.0	new	0.0	87.0	80.9	93.0	89.6	Gynt
+0x00440E50	MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons	kotijekriv/reimpl/LobbyMenu-PlayerListAndNpcButtons-100	src/OpenSHC/UI/MenuItems/LobbyMenu/MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	kotijekriv, Gynt
+0x0044BCE0	updateAmbientSoundStream	fork/improve-r3/render-b	src/OpenSHC/Audio/SFX/SFXState/updateAmbientSoundStream.cpp	96.9	replaced main (main 88.2, branch 95.5 in B)	86.2	95.5	86.4	95.5	86.4	Krarilotus, Gynt, TheRedDaemon
+0x00456FD0	computeBuildingCategoryEntryPointAndDestroyEarlierBuilding	origin/reimpl/GameStateStructures	src/OpenSHC/Game/GameStateStructures/computeBuildingCategoryEntryPointAndDestroyEarlierBuilding.cpp	84.8	identical to main (only the status line differs)	84.8	84.8	80.3	84.8	80.3	Gynt
+0x0045FDC0	processHelpRichTextTokens	kotijekriv/fix/status-audit-2026-12-12	src/OpenSHC/Text/TextEditorState/processHelpRichTextTokens.cpp	70.4	identical to main (only the status line differs)	70.1	70.4	69.7	70.4	69.7	Gynt, TheRedDaemon
+0x00462340	MenuItemActionHandler_TextEditor_Buttons	prox7gaming/reimpl/main-fixes-and-1b-batch	src/OpenSHC/UI/MenuItems/TextEditor/MenuItemActionHandler_TextEditor_Buttons.cpp	97.4	identical to main (only the status line differs)	97.3	97.4	92.2	99.1	85.7	Wilps
+0x004630D0	isMouseOnButtonImageUnk	kotijekriv/reimpl/isMouseOnButtonImageUnk-100	src/OpenSHC/UI/Drawing/AlphaAndButtonSurface/isMouseOnButtonImageUnk.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	kotijekriv, Gynt
+0x004706E0	bltMapGameSurfaceToScreen	kotijekriv/reimpl/batch1-development	src/OpenSHC/UI/Drawing/WindowAndDirectDraw/bltMapGameSurfaceToScreen.cpp	82.1	new	0.0	82.1	76.9	82.1	76.9	kotijekriv
+0x00472EF0	renderMultilineTextUnk	fork/improve-r3/render-b	src/OpenSHC/Text/FontSizeClass/renderMultilineTextUnk.cpp	70.3	replaced main (main 59.4, branch 70.3 in B)	58.7	70.3	69.9	70.3	69.9	Krarilotus, Gynt, TheRedDaemon
+0x00477EE0	discoverMapFiles	kotijekriv/fix/status-audit-2026-12-12	src/OpenSHC/IO/ResourceManager/discoverMapFiles.cpp	90.6	identical to main (only the status line differs)	87.5	90.6	90.0	91.2	90.6	Gynt, TheRedDaemon
+0x0047E5B0	computeLatencyAdjustmentFromMatchTimes	gynt/reimpl/GameSynchronyState-pending	src/OpenSHC/Synchrony/GameSynchronyState/computeLatencyAdjustmentFromMatchTimes.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt, Krarilotus
+0x0047FB50	renderChatMessageList	gynt/reimpl/GameSynchronyState-pending	src/OpenSHC/Synchrony/GameSynchronyState/renderChatMessageList.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x00480210	scheduleReceivedCommand	gynt/reimpl/GameSynchronyState-pending	src/OpenSHC/Synchrony/GameSynchronyState/scheduleReceivedCommand.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x00487A30	determineGameTicksToPerform	kotijekriv/reimpl/determineGameTicksToPerform-100	src/OpenSHC/Synchrony/GameSynchronyState/determineGameTicksToPerform.cpp	100.0	new	0.0	75.6	63.0	100.0	100.0	kotijekriv, Gynt, Krarilotus
+0x0048C7B0	reorderTeamsAndPositions	gynt/reimpl/GameSynchronyState-pending	src/OpenSHC/Synchrony/GameSynchronyState/reorderTeamsAndPositions.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x004940B0	MenuItemActionHandler_SoundOptions_Buttons	kotijekriv/reimpl/SoundOptions-Buttons-100	src/OpenSHC/UI/MenuItems/SoundOptions/MenuItemActionHandler_SoundOptions_Buttons.cpp	100.0	replaced main (main 92.4, branch 100.0 in B)	92.4	100.0	100.0	100.0	100.0	kotijekriv, Gynt, Krarilotus
+0x00496F90	findNextTileInExistingSearchThatIsModuloDistanceAway	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/findNextTileInExistingSearchThatIsModuloDistanceAway.cpp	82.5	new	0.0	82.5	80.4	82.5	80.4	Gynt
+0x00497080	pathFindingResultBased	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/pathFindingResultBased.cpp	93.2	new	0.0	93.2	84.4	93.2	84.4	Gynt
+0x00497180	findNextTileByModuloAmongPreviousSearchNotOnDefensiveStructure	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/findNextTileByModuloAmongPreviousSearchNotOnDefensiveStructure.cpp	97.1	new	0.0	97.1	90.0	97.1	90.0	Gynt
+0x00499FA0	updatePathLinkageTileMapRelatedToGates	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/updatePathLinkageTileMapRelatedToGates.cpp	92.9	new	0.0	92.9	84.8	92.9	84.8	Gynt
+0x0049AF50	setChangedLayerZeroBasedOn40x40Layer	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/setChangedLayerZeroBasedOn40x40Layer.cpp	78.3	new	0.0	78.3	75.7	78.3	75.7	Gynt
+0x0049B5B0	algTunnelerFindTarget	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/algTunnelerFindTarget.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x0049BE60	getTileInSquareBrush	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/getTileInSquareBrush.cpp	99.1	new	0.0	99.1	100.0	99.1	100.0	Gynt
+0x0049DB30	checkEnemyBuildingOrDefensiveStructureWithin12Tiles	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/checkEnemyBuildingOrDefensiveStructureWithin12Tiles.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x004A1230	aggressiveStanceTargetBuildingAtRange	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/aggressiveStanceTargetBuildingAtRange.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x004A4470	computeAIZoneLayer	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/computeAIZoneLayer.cpp	88.8	new	0.0	88.8	66.3	88.8	66.3	Gynt
+0x004A5320	calculateCanPlayerUnitsNavigateToAreaFromArea	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/calculateCanPlayerUnitsNavigateToAreaFromArea.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x004A8860	findBuildingAccessPoint	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/findBuildingAccessPoint.cpp	75.2	new	0.0	75.2	73.5	75.2	73.5	Gynt
+0x004A9200	isOpponentBuildingInRange	origin/reimpl/PathFindingState	src/OpenSHC/Map/Navigation/PathFindingState/isOpponentBuildingInRange.cpp	99.4	new	0.0	99.4	95.5	99.4	95.5	Gynt
+0x004B0390	RenderPlayerInfoOnHoverDisplayElement	origin/reimpl/ui-menuviews-modals-development	src/OpenSHC/UI/DisplayElements/RenderPlayerInfoOnHoverDisplayElement.cpp	92.2	new	0.0	92.2	87.4	92.2	87.4	Gynt
+0x004B2AE0	WindowMsgProcessingFunc	origin/reimpl/ui-rendering-directdraw-development	src/OpenSHC/Global/WindowMsgProcessingFunc.cpp	89.7	new	0.0	89.7	81.7	89.7	81.7	Gynt
+0x004BDE40	computeMissionCompletionScore	origin/reimpl/mission-skirmish-flow	src/OpenSHC/Map/MapPropertiesState/computeMissionCompletionScore.cpp	88.7	new	0.0	88.7	74.3	88.7	74.3	Gynt
+0x004BFE20	MenuItemActionHandler_UnusedCreateMessageEvent_SetTextUnk	origin/reimpl/ui-menuitems-development	src/OpenSHC/UI/MenuItems/Unused/MenuItemActionHandler_UnusedCreateMessageEvent_SetTextUnk.cpp	84.0	new	0.0	84.0	80.0	84.0	80.0	Gynt
+0x004C13F0	spawnInvasionEventAttackWave	origin/reimpl/mission-skirmish-flow	src/OpenSHC/Map/MapPropertiesState/spawnInvasionEventAttackWave.cpp	99.6	new	0.0	99.6	95.5	99.6	95.5	Gynt
+0x004C31A0	processSingleplayerEvents	origin/reimpl/mission-skirmish-flow	src/OpenSHC/Map/MapPropertiesState/processSingleplayerEvents.cpp	71.6	new	0.0	71.6	69.4	71.6	69.4	Gynt
+0x004D5810	RenderGreatestLordScreen	kotijekriv/reimpl/batch1-development	src/OpenSHC/UI/Drawing/RenderGreatestLordScreen.cpp	74.1	new	0.0	74.1	66.7	74.1	66.7	kotijekriv
+0x004DE300	MenuView_CrusadeMap_DoEveryFrame	origin/reimpl/ui-menuviews-modals-development	src/OpenSHC/UI/MenuViews/CrusadeMap/MenuView_CrusadeMap_DoEveryFrame.cpp	91.4	new	0.0	91.4	49.9	91.4	49.9	Gynt
+0x004E0A50	ProcessCreditsScriptCommands	origin/reimpl/ui-rendering-directdraw-development	src/OpenSHC/Rendering/ProcessCreditsScriptCommands.cpp	98.4	new	0.0	60.2	65.4	98.4	100.0	Gynt
+0x004E3980	renderGmOverlayBuilding	origin/reimpl/ViewportRenderState	src/OpenSHC/Rendering/ViewportRenderState/renderGmOverlayBuilding.cpp	86.0	new	0.0	86.0	80.2	86.0	80.2	Gynt, Krarilotus
+0x004E5ED0	computeMouseTileFromScreenPosition	origin/reimpl/ViewportRenderState	src/OpenSHC/Rendering/ViewportRenderState/computeMouseTileFromScreenPosition.cpp	96.1	new	0.0	96.1	86.0	96.1	86.0	Gynt, Krarilotus
+0x004E66F0	setupViewport	origin/reimpl/ViewportRenderState	src/OpenSHC/Rendering/ViewportRenderState/setupViewport.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x004E7810	renderUnits	prox7gaming/reimpl/main-fixes-and-1b-batch	src/OpenSHC/Rendering/ViewportRenderState/renderUnits.cpp	90.6	new	0.0	91.1	81.9	90.6	83.5	Wilps
+0x004E8430	updateBuildingPreviewPosition	origin/reimpl/ViewportRenderState	src/OpenSHC/Rendering/ViewportRenderState/updateBuildingPreviewPosition.cpp	78.9	new	0.0	78.9	72.6	78.2	75.0	Gynt
+0x004E8CF0	renderMap	origin/reimpl/ViewportRenderState	src/OpenSHC/Rendering/ViewportRenderState/renderMap.cpp	52.5	new	0.0	52.5	50.8	52.5	51.0	Gynt, Krarilotus
+0x004EF0D0	applyAIV	origin/reimpl/AIVState	src/OpenSHC/AI/AIVState/applyAIV.cpp	93.0	new	0.0	93.0	85.7	93.0	85.7	Gynt
+0x004F15C0	aiDecideOnNewBuildings	origin/reimpl/AIVState	src/OpenSHC/AI/AIVState/aiDecideOnNewBuildings.cpp	99.0	new	0.0	99.0	91.7	99.0	91.7	Gynt
+0x004F3150	spawnCrowFromNearbyTree	origin/reimpl/landscape-wildlife-development	src/OpenSHC/Map/LandscapeState/spawnCrowFromNearbyTree.cpp	98.3	new	0.0	98.3	87.5	98.3	87.5	Gynt
+0x004F4290	handleMenuElementsCallbacks	origin/reimpl/ui-menuitems-development	src/OpenSHC/UI/MenuItem/handleMenuElementsCallbacks.cpp	85.1	new	0.0	85.1	78.1	85.1	78.1	Gynt
+0x004FA760	demolishBuildingsInKeepsConstructionFootprint	fork/improve-r3/map-tiles-entities	src/OpenSHC/Map/TileMapState/demolishBuildingsInKeepsConstructionFootprint.cpp	100.0	kept main: branch file measures 88.8 against main 98.6 (B, units on); it was written for a header that takes buildingType as BuildingTypeShort	98.6	98.6	90.9	98.6	90.9	Krarilotus, Gynt
+0x00504F10	setConstructionGFXLayerBasedOnPlacementChecks	kotijekriv/reimpl/TileMapState-grind-development	src/OpenSHC/Map/TileMapState/setConstructionGFXLayerBasedOnPlacementChecks.cpp	87.0	replaced main (main 78.0, branch 87.0 in B)	78.0	65.7	61.2	87.0	81.8	kotijekriv, Gynt
+0x00518380	sortAttackInfoTribeIDArrayBasedOn	gynt/reimpl/TroopValueState	src/OpenSHC/Map/Units/TroopValueState/sortAttackInfoTribeIDArrayBasedOn.cpp	94.5	new	0.0	94.5	81.8	94.5	81.8	Gynt
+0x00518930	assignBehaviorTypeToNearbyTribes	gynt/reimpl/TroopValueState	src/OpenSHC/Map/Units/TroopValueState/assignBehaviorTypeToNearbyTribes.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x0051B420	placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers	gynt/reimpl/TroopValueState	src/OpenSHC/Map/Units/TroopValueState/placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x0051E300	recomputeAttackInfo	gynt/reimpl/TroopValueState	src/OpenSHC/Map/Units/TroopValueState/recomputeAttackInfo.cpp	64.7	new	0.0	64.7	64.0	64.7	64.0	Gynt
+0x005205A0	executeAttackWaveTargetAssignment	gynt/reimpl/TroopValueState	src/OpenSHC/Map/Units/TroopValueState/executeAttackWaveTargetAssignment.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x00521500	predictUnitInterceptPosition	gynt/reimpl/TribesState	src/OpenSHC/Map/Units/TribesState/predictUnitInterceptPosition.cpp	96.3	new	0.0	96.3	90.2	96.3	90.2	Gynt
+0x00521EB0	playUnitSelectSpeech	gynt/reimpl/TribesState	src/OpenSHC/Map/Units/TribesState/playUnitSelectSpeech.cpp	94.1	identical to main (only the status line differs)	82.4	94.1	93.8	94.1	93.8	Gynt, sourcehold
+0x005244D0	assignAttackTargetsForTribe	gynt/reimpl/TribesState	src/OpenSHC/Map/Units/TribesState/assignAttackTargetsForTribe.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x00524B30	isTribeUnitBlockedByOtherUnit	gynt/reimpl/TribesState	src/OpenSHC/Map/Units/TribesState/isTribeUnitBlockedByOtherUnit.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Gynt
+0x00524CA0	isTribePathToDestinationClear	gynt/reimpl/TribesState	src/OpenSHC/Map/Units/TribesState/isTribePathToDestinationClear.cpp	82.6	new	0.0	82.6	81.9	82.6	81.9	Gynt
+0x00524EF0	applyUnitTopSpeedDelayBasedOnTribeSize	gynt/reimpl/TribesState	src/OpenSHC/Map/Units/TribesState/applyUnitTopSpeedDelayBasedOnTribeSize.cpp	72.6	new	0.0	72.6	72.6	72.6	72.6	Gynt
+0x00527330	updateTribeUnitAssignments	gynt/reimpl/TribesState	src/OpenSHC/Map/Units/TribesState/updateTribeUnitAssignments.cpp	88.0	new	0.0	88.0	86.8	88.0	86.8	Gynt
+0x00527440	spawnQueuedReinforcementWaves	gynt/reimpl/TribesState	src/OpenSHC/Map/Units/TribesState/spawnQueuedReinforcementWaves.cpp	95.7	new	0.0	95.7	90.2	95.7	90.2	Gynt
+0x0052A640	moveTribeToNearbyClearTile	fork/improve/tribes-ai	src/OpenSHC/Map/Units/TribesState/moveTribeToNearbyClearTile.cpp	100.0	identical to main (only the status line differs)	98.4	98.4	100.0	98.4	100.0	Gynt, sourcehold
+0x0052B860	updateTribes	gynt/reimpl/TribesState	src/OpenSHC/Map/Units/TribesState/updateTribes.cpp	91.2	new	0.0	91.2	89.3	91.2	89.3	Gynt
+0x0052CAB0	findAndSetNewRallyPointForDeerAndLions	origin/reimpl/landscape-wildlife-development	src/OpenSHC/Map/WildlifeState/findAndSetNewRallyPointForDeerAndLions.cpp	99.1	new	0.0	99.1	88.9	99.1	88.9	Gynt
+0x00532700	shootProjectile	gynt/improve/krarilotus-main-functions	src/OpenSHC/Map/Units/UnitsState/shootProjectile.cpp	93.2	identical to main (only the status line differs)	78.9	93.2	80.3	93.2	80.3	Gynt
+0x00534240	stopUnitIfNextToTarget	kotijekriv/reimpl/UnitsState-stopUnitIfNextToTarget-development	src/OpenSHC/Map/Units/UnitsState/stopUnitIfNextToTarget.cpp	70.3	replaced main (main 59.3, branch 70.3 in B)	50.0	70.3	70.3	70.3	70.3	kotijekriv, Gynt
+0x005371F0	findFreeTileNearby	gynt/improve/krarilotus-main-functions	src/OpenSHC/Map/Units/UnitsState/findFreeTileNearby.cpp	75.3	identical to main (only the status line differs)	57.6	75.3	71.2	75.3	71.2	Gynt
+0x00539DF0	chooseHusbandAndWife	fork/improve-r3/units-b	src/OpenSHC/Map/Units/UnitsState/chooseHusbandAndWife.cpp	91.0	replaced main (main 74.0, branch 75.1 in B)	74.0	75.1	69.0	75.1	88.1	Krarilotus, Gynt
+0x0053D030	harassBuildingsWithSiegeAI	fork/improve-r3/units-b	src/OpenSHC/Map/Units/UnitsState/harassBuildingsWithSiegeAI.cpp	57.9	replaced main (main 55.7, branch 57.9 in B)	56.7	57.9	55.3	57.9	55.3	Krarilotus, Gynt
+0x00544750	UpdateSiegeTower	origin/reimpl/map-units-updatefunctions	src/OpenSHC/Map/Units/UpdateSiegeTower.cpp	84.2	new	0.0	40.5	39.5	84.2	76.6	Gynt
+0x0054A7B0	findNearestEnemyAndHeadTowardsIt	gynt/improve/krarilotus-main-functions	src/OpenSHC/Map/Units/UnitsState/findNearestEnemyAndHeadTowardsIt.cpp	77.1	identical to main (only the status line differs)	67.2	77.1	65.1	77.1	65.1	Gynt
+0x0054B0D0	acquireShootTarget	kotijekriv/reimpl/UnitsState-acquireShootTarget-development	src/OpenSHC/Map/Units/UnitsState/acquireShootTarget.cpp	86.6	kept main: branch file measures 76.4 against main 78.6 (B, units on)	83.0	78.6	71.6	78.6	71.6	kotijekriv, Pe-Ro, Gynt
+0x00560700	UpdateMaceman	origin/reimpl/map-units-updatefunctions	src/OpenSHC/Map/Units/UpdateMaceman.cpp	98.7	new	0.0	56.4	51.2	98.7	84.6	Gynt
+0x00580A1D	_wcsncpy	fork/improve-r3/render-b	src/OpenSHC/OS/_wcsncpy.cpp	100.0	new	0.0	100.0	100.0	100.0	100.0	Krarilotus

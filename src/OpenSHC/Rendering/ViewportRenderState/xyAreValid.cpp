@@ -9,7 +9,7 @@ namespace Rendering {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00401000
-    BOOLEnum ViewportRenderState::xyAreValid(uint x, uint y)
+    inline BOOLEnum ViewportRenderState::xyAreValid(uint x, uint y)
     {
         return x <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1 && y <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
             && this->DAT_BinaryTileMap400x400[y * OpenSHC::Map::MC_MAP_XY_LIMIT + x];

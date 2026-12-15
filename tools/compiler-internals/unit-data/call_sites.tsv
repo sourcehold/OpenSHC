@@ -1,0 +1,408 @@
+site	caller	caller_name	callee	callee_name	evidence	reg	witness	callee_below	leaf
+0040823c	004081e0	updateProjectileHeightAndCollision	00402bd0	angleToRotationFrameIndex	KEPT	edx	edx read@00408246	yes	leaf
+00409ff5	00409ff0	getSpriteID2	00409370	convertCommandBuildingTypeToBuildingType	KEPT	edx	edx read@0040a005	yes	leaf
+0040bfe9	0040bfe0	getStorageBuildingForResourceTypeAndAmount	0040bfd0	getBuildingStorageTypeForResourceType	KEPT	ecx	ecx read@0040bff0	yes	leaf
+0040c201	0040c1f0	getResourceSpace	0040bfd0	getBuildingStorageTypeForResourceType	KEPT	ecx	ecx read@0040c21e	yes	leaf
+0040c28f	0040c1f0	getResourceSpace	0040bfa0	getResourceCountThatCanBeDeposited	KEPT	edx	edx read@0040c25c	yes	leaf
+0040c5f7	0040c5f0	getBuildingCost	00409370	convertCommandBuildingTypeToBuildingType	KEPT	ecx,edx	ecx read@0040c609; edx read@0040c5fc	yes	leaf
+0040df96	0040dc70	createEntityForAssemblyPointsForActiveTabType	004e63a0	createFloatingLayerElement	RELOAD	ecx	mov ecx, 0x21aebd8	NO	leaf
+0040e01c	0040dc70	createEntityForAssemblyPointsForActiveTabType	004e63a0	createFloatingLayerElement	RELOAD	ecx	mov ecx, 0x21aebd8	NO	leaf
+0040f689	0040f620	updateNeededEmployeeCount	0040f540	hasWorker	KEPT	ecx	ecx read@0040f69c	yes	leaf
+00410553	00410440	canUnitReachBuildingPerimeter	00409db0	getBuildingHeightForBuildingID	KEPT	edx	edx read@00410558	yes	leaf
+00419f2f	00419eb0	aiFindBuildingToAttack	00410920	getBuildingFlammabilityFactor	KEPT	edx	edx read@00419f3d	yes	leaf
+0041af19	0041ade0	determineBuildingEntranceFromKeepArea	00409db0	getBuildingHeightForBuildingID	KEPT	edx	edx read@0041af20	yes	leaf
+0041b050	0041ade0	determineBuildingEntranceFromKeepArea	00409db0	getBuildingHeightForBuildingID	KEPT	edx	edx read@0041b057	yes	leaf
+0041b1e9	0041ade0	determineBuildingEntranceFromKeepArea	00409db0	getBuildingHeightForBuildingID	KEPT	edx	edx read@0041b1f0	yes	leaf
+0041b3ef	0041b2b0	determineBuildingEntranceFromCustomArea	00409db0	getBuildingHeightForBuildingID	KEPT	edx	edx read@0041b3f6	yes	leaf
+0041b518	0041b2b0	determineBuildingEntranceFromCustomArea	00409db0	getBuildingHeightForBuildingID	KEPT	edx	edx read@0041b51f	yes	leaf
+0041b6f9	0041b2b0	determineBuildingEntranceFromCustomArea	00409db0	getBuildingHeightForBuildingID	KEPT	edx	edx read@0041b700	yes	leaf
+0041b81f	0041b7c0	computeBuildingEntranceFlagsForOrientations	0040ba10	setupBuildingEntrancesOffset	KEPT	ecx	ecx read@0041b82d	yes	leaf
+0041b976	0041b940	hasBuildingAsNeighbour	0040ba10	setupBuildingEntrancesOffset	KEPT	ecx	ecx read@0041b97b	yes	leaf
+0041ba2c	0041ba00	findParticularBuilding	0040ba10	setupBuildingEntrancesOffset	KEPT	ecx	ecx read@0041ba31	yes	leaf
+0041bad7	0041bab0	findAccessibleAreaNearBuildingLocation	0040ba10	setupBuildingEntrancesOffset	KEPT	ecx	ecx read@0041badc	yes	leaf
+0041bbe5	0041bb30	addResourceToStockpile	0040bee0	extendResourceCountdownForPlayerBuildingsOfType	KEPT	ecx	ecx arg@0041bbeb	yes	leaf
+0041bc49	0041bc10	addResourceToGranary	0040bfa0	getResourceCountThatCanBeDeposited	KEPT	edx	edx read@0041bc86	yes	leaf
+0041bdc3	0041bd70	processResourceLoss	0040bfd0	getBuildingStorageTypeForResourceType	KEPT	ecx,edx	ecx read@0041be0b; edx read@0041bde6	yes	leaf
+0041c33f	0041c310	processResourceGain	0040bfd0	getBuildingStorageTypeForResourceType	KEPT	ecx	ecx arg@0041c37a	yes	leaf
+0041c87f	0041c810	lightUpBuilding	00410920	getBuildingFlammabilityFactor	KEPT	edx	edx read@0041c8b8	yes	leaf
+004219ca	00421990	destroyBuildingAndLinkedDuplicates	0040f240	destroySignpostData	KEPT	edx	edx read@004219cf	yes	leaf
+00421aff	00421a40	buildingIsAccessible	00409db0	getBuildingHeightForBuildingID	KEPT	edx	edx read@00421b22	yes	leaf
+00421c97	00421be0	resolveBuildingEntryAccessibility	00409db0	getBuildingHeightForBuildingID	KEPT	edx	edx read@00421cb6	yes	leaf
+00422ccf	00422c60	spreadFireRandomlyToBuildings	00410920	getBuildingFlammabilityFactor	KEPT	edx	edx read@00422ceb	yes	leaf
+00422d77	00422c60	spreadFireRandomlyToBuildings	00410920	getBuildingFlammabilityFactor	KEPT	edx	edx read@00422d9f	yes	leaf
+00422d8b	00422c60	spreadFireRandomlyToBuildings	00410920	getBuildingFlammabilityFactor	KEPT	edx	edx read@00422d9f	yes	leaf
+004274c1	00427320	MenuView_LobbyMenu_Prepare	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	NO	leaf
+00429f35	00429a40	MenuItemActionHandler_General_AdvancedGameOptions	004aa480	setSliderParameters	RELOAD	ecx	mov ecx, 0x2403678	NO	leaf
+0042fa27	0042f940	MenuItemActionHandler_NewMapMapsize_Buttons	0052df30	updateWildlife	RELOAD	ecx	mov ecx, 0xee23d8	NO	
+00431741	004314e0		004f6f90	setMapSize	RELOAD	ecx	mov ecx, 0x1a93208	NO	leaf
+00434a39	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00468590	resetMouseCursorState	RELOAD	ecx	mov ecx, 0xf2c9b0	NO	leaf
+00434afa	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00434b7d	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00436909	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+0043692d	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	005350b0	selectAllUnitsOfTypeForPlayer	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00436e00	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00534ee0	selectFirstUnitInDragBoxAnyPlayer	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00436e0a	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00436eef	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+004376de	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00434340	SetTribesPatrolButtonPressed	KEPT	ecx	ecx read@004376e6	yes	leaf
+004376fa	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00437725	004348d0	MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk	00534ee0	selectFirstUnitInDragBoxAnyPlayer	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+004393f3	004393c0	MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops	00535200	filterUnitSelectionForUnitType	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00439422	004393c0	MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops	005351c0	filterUnitSelectionExcludeUnitType	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+0043b594	0043b3b0	RenderBuildingMenu_Granary	00454990	setRenderingRect	RELOAD	ecx	mov ecx, 0x1fea090	NO	leaf
+0044318c	00443070	MenuItemActionHandler_MapEditorProperties_MainButtons	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+004434dc	00443070	MenuItemActionHandler_MapEditorProperties_MainButtons	00456750	setMonthAndYear	RELOAD	ecx	mov ecx, 0x112b0b8	NO	leaf
+004436ae	00443070	MenuItemActionHandler_MapEditorProperties_MainButtons	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00443887	004437e0	MenuItemActionHandler_UnusedCreateSiege_SiegeThat	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00443918	004437e0	MenuItemActionHandler_UnusedCreateSiege_SiegeThat	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00444e7b	00444b80	MenuItemActionHandler_InGameMenu_MainButtons	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00444f8a	00444b80	MenuItemActionHandler_InGameMenu_MainButtons	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00445040	00444b80	MenuItemActionHandler_InGameMenu_MainButtons	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00446975	00446920	MenuItemActionHandler_BuildMenu_UnitActionButtons	00434340	SetTribesPatrolButtonPressed	KEPT	ecx	ecx read@00446abb	yes	leaf
+00447ee2	00447dc0	RenderStatusMenu_Overview	0043e5a0	SomeFearFactorComputation	KEPT	ecx	ecx push@00447ef1	yes	leaf
+0044ab9c	0044ab70	Constructor_SFXState	0044a050	Constructor_SFXState_resetAmbientEventCounters	KEPT	edx	edx read@0044aba1	yes	leaf
+0044cc41	0044cc30	clearSomeMemory	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	NO	
+0044cc57	0044cc30	clearSomeMemory	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	NO	
+0044cc6d	0044cc30	clearSomeMemory	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	NO	
+0044cc83	0044cc30	clearSomeMemory	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	NO	
+004552a5	00455290	transformTilesetToRGB565	0044cae0	transformTileObjectToRGB565	KEPT	ecx	ecx read@004552bf	yes	leaf
+00455a2c	004559b0	loadGMFile	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	NO	
+004567cb	004567a0	clearSignpostData	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	NO	
+004567e3	004567a0	clearSignpostData	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	NO	
+00456c6b	00456c50	clearDataAndSignpostDataIfNecessary	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	NO	
+00458b00	00458ad0	processFoodConsumption	00458a70	updateFoodTypesInStockForAllPlayers	KEPT	edx	edx read@00458b0a	yes	leaf
+0045b1f1	0045b1c0	clearEnemyRelatedStructures	00458990	setVariousGameStateToInitialValues	KEPT	ecx	ecx arg@0045b1f6	yes	leaf
+0045b7fd	0045b7f0	getSalesPrice	00458940	getSellResourceAmount	KEPT	edx	edx read@0045b802	yes	leaf
+0045ce49	0045cd10	processGameTick	0046a7d0	nextRandomNumber2	RELOAD	ecx	mov ecx, 0x1a279c0	NO	leaf
+0045f0d5	0045f0d0	helpToken_insertSpaceForHelpTextToken	0045f080	helpToken_getHelpTokenAdvanceLength	KEPT	ecx	ecx read@0045f0da	yes	leaf
+004617c9	00461570	MenuItemActionHandler_TextEditor_TextInputRelatedUnk	0045f080	helpToken_getHelpTokenAdvanceLength	KEPT	edx	edx read@004617ce	yes	leaf
+00461810	00461570	MenuItemActionHandler_TextEditor_TextInputRelatedUnk	0045f080	helpToken_getHelpTokenAdvanceLength	KEPT	edx	edx read@00461815	yes	leaf
+0046188f	00461570	MenuItemActionHandler_TextEditor_TextInputRelatedUnk	0045f080	helpToken_getHelpTokenAdvanceLength	KEPT	edx	edx read@00461894	yes	leaf
+004618fa	00461570	MenuItemActionHandler_TextEditor_TextInputRelatedUnk	0045f080	helpToken_getHelpTokenAdvanceLength	KEPT	edx	edx read@00461905	yes	leaf
+00462653	00462340	MenuItemActionHandler_TextEditor_Buttons	0045f080	helpToken_getHelpTokenAdvanceLength	KEPT	ecx	ecx tailarg@00462661	yes	leaf
+00462b2e	00462340	MenuItemActionHandler_TextEditor_Buttons	0045d080	setHelpWindowBounds	RELOAD	ecx	mov ecx, 0x2403af8	yes	leaf
+00462d92	00462340	MenuItemActionHandler_TextEditor_Buttons	0045da40	getPrevHelpColorEntryIndex	KEPT	edx	edx read@00462d98	yes	leaf
+00462e4d	00462340	MenuItemActionHandler_TextEditor_Buttons	0045da20	getNextHelpColorEntryIndex	KEPT	edx	edx read@00462e53	yes	leaf
+0046403b	00463ff0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464040	yes	leaf
+0046408e	00463ff0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464094	yes	leaf
+004640fc	004640d0	RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk	004630b0	getPictureNumberInGm	KEPT	ecx,edx	ecx read@00464133; edx read@0046410d	yes	leaf
+004641e1	004641a0	RenderButtonImageWithBlending	004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@004641e6	yes	leaf
+0046422a	004641a0	RenderButtonImageWithBlending	004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464230	yes	leaf
+004642bc	00464260		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@004642c1	yes	leaf
+00464332	00464300	RenderCurrentButtonOnScreenMenu	004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464337	yes	leaf
+004643ac	00464370	RenderCurrentButtonToScreenMenuWithBlendingUnk	004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@004643b1	yes	leaf
+00464760	004643f0	MenuItemRenderFunction_InGameMenu_MainButtons	004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464765	yes	leaf
+0046493c	00464860		004630b0	getPictureNumberInGm	KEPT	ecx,edx	ecx read@00464955; edx read@00464948	yes	leaf
+0046497d	00464860		004630b0	getPictureNumberInGm	KEPT	ecx,edx	ecx read@00464982; edx read@0046498b	yes	leaf
+00464a78	004649d0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464a7d	yes	leaf
+00464b17	004649d0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464b1d	yes	leaf
+00464b79	004649d0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464b7e	yes	leaf
+00464c3b	004649d0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464c46	yes	leaf
+00464cd5	004649d0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464cdb	yes	leaf
+00464d39	004649d0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00464d3e	yes	leaf
+004651c0	00465110		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@004651c5	yes	leaf
+00465322	004652d0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@0046532a	yes	leaf
+00465442	004653f0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@0046544a	yes	leaf
+004658e2	004658b0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@004658e7	yes	leaf
+004659a6	00465950		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@004659ac	yes	leaf
+004669f5	00466950		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00466a6f	yes	leaf
+00466a29	00466950		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00466a6f	yes	leaf
+00466a67	00466950		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00466a6f	yes	leaf
+00466b88	00466ab0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00466b8d	yes	leaf
+00466bd6	00466ab0		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00466bdb	yes	leaf
+00466c97	00466c20		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00466c9d	yes	leaf
+00466cc5	00466c20		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00466cca	yes	leaf
+00466d87	00466d10		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00466d8d	yes	leaf
+00466db5	00466d10		004630b0	getPictureNumberInGm	KEPT	ecx	ecx read@00466dba	yes	leaf
+0046fa40	0046f880	setupPreferredScreenResolution	00454960	setRenderingRectToGameResolution	RELOAD	ecx	mov ecx, 0x1fea090	yes	leaf
+0046fa4a	0046f880	setupPreferredScreenResolution	0044ccc0	setMapSurfaceHeightRangeUnk	RELOAD	ecx	mov ecx, 0x1fea090	yes	leaf
+00470c53	00470bc0	updateRightDragCameraControl	0046ccd0	getMouseVectorLengthBasedOnDirection	KEPT	edx	edx read@00470c82	yes	leaf
+00470cc7	00470bc0	updateRightDragCameraControl	0046ccd0	getMouseVectorLengthBasedOnDirection	KEPT	edx	edx push@00470d84	yes	leaf
+00470d8a	00470bc0	updateRightDragCameraControl	0046ccd0	getMouseVectorLengthBasedOnDirection	KEPT	edx	edx push@00470e05	yes	leaf
+00471844	00471830	copyData	0046aba0	copyData_0x100	KEPT	ecx	ecx arg@00471849	yes	leaf
+00471849	00471830	copyData	0046ab30	copyData_0x010	KEPT	ecx	ecx arg@0047184e	yes	leaf
+00471875	00471860	fillMemory_IntegerValue	0046a970	fillMemory_setMemoryToValue_0x100	KEPT	ecx	ecx arg@0047187a	yes	leaf
+0047187a	00471860	fillMemory_IntegerValue	0046a910	fillMemory_setMemoryToValue_0x010	KEPT	ecx	ecx arg@0047187f	yes	leaf
+004718ac	00471890	fillMemory_ShortValue	0046a970	fillMemory_setMemoryToValue_0x100	KEPT	ecx	ecx arg@004718b1	yes	leaf
+004718b1	00471890	fillMemory_ShortValue	0046a910	fillMemory_setMemoryToValue_0x010	KEPT	ecx	ecx arg@004718b6	yes	leaf
+004718dc	004718c0	fillMemory_ByteValue	0046a970	fillMemory_setMemoryToValue_0x100	KEPT	ecx	ecx arg@004718e1	yes	leaf
+004718e1	004718c0	fillMemory_ByteValue	0046a910	fillMemory_setMemoryToValue_0x010	KEPT	ecx	ecx arg@004718e6	yes	leaf
+00471c2a	00471c10	mapNames_syncLoadedMapNames	0046c2e0	mapNames_getLoadedMapNameForIndex	KEPT	ecx,edx	ecx read@00471c46; edx read@00471c31	yes	leaf
+00471c9c	00471c50	swapMapDataWithNextMap	00471830	copyData	KEPT	ecx	ecx arg@00471ca8	yes	
+00473c41	00473c10	encodeData	00471830	copyData	KEPT	ecx	ecx arg@00473c4d	yes	
+00473c4d	00473c10	encodeData	00471830	copyData	KEPT	ecx	ecx arg@00473c59	yes	
+00473c87	00473c70	decodeData	00471830	copyData	KEPT	ecx	ecx arg@00473c96	yes	
+00477125	00477080	FUN_00477080	005826b1	FUN_005826b1	ANOMALY	ecx	push@0047712a	NO	
+0047758f	00477540	FUN_00477540	005826b1	FUN_005826b1	ANOMALY	ecx	read@00477594	NO	
+004775d2	00477540	FUN_00477540	005826b1	FUN_005826b1	ANOMALY	ecx	read@004775d7	NO	
+00477723	00477710	FUN_00477710	005834a0	FUN_005834a0	ANOMALY	ecx	read@0047775a	NO	leaf
+004796e7	00479540	takeScreenshot	004718c0	fillMemory_ByteValue	KEPT	ecx	ecx arg@004796f8	yes	
+0047f80f	0047f7e0	clearChatEvents	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00486a2b	00486600	checkSkirmishGameDefeat	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00487104	004870b0	Base64Encode	00487090	Base64Encode_CharacterLookup	KEPT	edx	edx read@00487109	yes	leaf
+00487137	004870b0	Base64Encode	00487090	Base64Encode_CharacterLookup	KEPT	edx	edx read@0048713f	yes	leaf
+0048716c	004870b0	Base64Encode	00487090	Base64Encode_CharacterLookup	KEPT	edx	edx read@00487174	yes	leaf
+00487182	004870b0	Base64Encode	00487090	Base64Encode_CharacterLookup	KEPT	edx	edx read@00487187	yes	leaf
+00487a95	00487a30	determineGameTicksToPerform	0047e5b0	computeLatencyAdjustmentFromMatchTimes	KEPT	ecx	ecx read@00487a9a	yes	leaf
+00488019	00488010	processSyncPacket	0047eaf0	translateMultiplayerIDsIntoPlayerIDs	KEPT	ecx	ecx read@0048801e	yes	leaf
+00489d0b	00489c80	CommandLoadMapHeader	0046c2e0	mapNames_getLoadedMapNameForIndex	RELOAD	ecx	mov ecx, 0x11bf130	yes	leaf
+0048b103	0048acb0	CommandSwitchTeams	0047ea40	countPlayersInSameTeam	KEPT	ecx	ecx arg@0048b114	yes	leaf
+0048ff1f	0048fcb0	ResyncResumeCS	0052df30	updateWildlife	RELOAD	ecx	mov ecx, 0xee23d8	NO	
+00490755	00490690	receiveAllTransmittedCommands	0047eaf0	translateMultiplayerIDsIntoPlayerIDs	KEPT	ecx	ecx arg@0049075b	yes	leaf
+004912cf	00491040	handleCommandLineArguments	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00491423	00491040	handleCommandLineArguments	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00493943	00493900	popModalDialog	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00493a55	00493980	activateLoadOrSaveMapUI	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00493b93	00493ac0	loadOrSaveMap	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00493caa	00493bd0	MenuItemActionHandler_OptionsMenu_SubOptionsButtons	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00495647	004950b0		00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+00495d63	00495a30	readUserConfig	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00495dba	00495a30	readUserConfig	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00495e7c	00495a30	readUserConfig	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00495eef	00495a30	readUserConfig	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+0049630b	00495a30	readUserConfig	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00496329	00495a30	readUserConfig	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00496364	00495a30	readUserConfig	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00496b04	004968a0	loadOrSaveGame	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+00496e51	00496e40	clearPathFindingTileMaps	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00496e67	00496e40	clearPathFindingTileMaps	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00496e7d	00496e40	clearPathFindingTileMaps	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0049be65	0049be60	getTileInSquareBrush	005834a0	FUN_005834a0	ANOMALY	ecx	read@0049be6d	NO	leaf
+0049ddc5	0049ddc0	budgetFloodFillOnCertainPathLayer	005834a0	FUN_005834a0	ANOMALY	ecx	read@0049ddd3	NO	leaf
+004abfc8	004abeb0	MenuItemActionHandler_EditorMapTypeQuickChange_Main	0052df30	updateWildlife	RELOAD	ecx	mov ecx, 0xee23d8	NO	
+004b23b3	004b2280	RenderTimeUntilDefeatDisplayElement	004af6e0	GetIfDisplayElementStateNotZero	KEPT	edx	edx read@004b23cd	yes	
+004b247f	004b2280	RenderTimeUntilDefeatDisplayElement	004af6e0	GetIfDisplayElementStateNotZero	KEPT	edx	edx read@004b24a1	yes	
+004b2c0f	004b2ae0	WindowMsgProcessingFunc	004689d0	resetMouseState2	RELOAD	ecx	mov ecx, 0xf2c9b0	yes	leaf
+004b30ad	004b2ae0	WindowMsgProcessingFunc	00469870	handleReturnKey	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+004b31b5	004b2ae0	WindowMsgProcessingFunc	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+004b31ec	004b2ae0	WindowMsgProcessingFunc	004698c0	resetCursorToStart	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+004b320a	004b2ae0	WindowMsgProcessingFunc	004698d0	moveCursorToEnd	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+004b851f	004b8220	MenuItemActionHandler_EditScenario_BaseMenuButtons	00469790	resetToTextIndex	RELOAD	ecx	mov ecx, 0x1652740	yes	leaf
+004b9762	004b9620	MenuItemActionHandler_NewEventCondition_Main	004aa540	setSliderParameters2	RELOAD	ecx	mov ecx, 0x2403678	yes	leaf
+004c2408	004c2280	updateMilitaryCampaignMissionState	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+004c30e5	004c2280	updateMilitaryCampaignMissionState	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+004c41a2	004c31a0	processSingleplayerEvents	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+004c4352	004c31a0	processSingleplayerEvents	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+004c6600	004c62c0	loadMap	00535150	deselectAllUnitsOneByOne	RELOAD	ecx	mov ecx, 0x1387f38	NO	leaf
+004d3c00	004d3ae0	aiRecruitUnits	004d12a0	getCurrentDesiredAttackRaidUnitCount	KEPT	ecx	ecx read@004d3c11	yes	leaf
+004d7dcd	004d76a0	RenderMissionObjectivesUnk	00454990	setRenderingRect	RELOAD	ecx	mov ecx, 0x1fea090	yes	leaf
+004d7f9f	004d76a0	RenderMissionObjectivesUnk	00454990	setRenderingRect	RELOAD	ecx	mov ecx, 0x1fea090	yes	leaf
+004e205b	004e2050	setTileSystemMemoryLookupArrays	005834a0	FUN_005834a0	ANOMALY	ecx	read@004e2064	NO	leaf
+004e77ce	004e7770	resetupViewport	004e66f0	setupViewport	KEPT	ecx	ecx read@004e77d3	yes	
+004e8ef9	004e8cf0	renderMap	004e2600	resetBatchedRender	KEPT	edx	edx read@004e8efe	yes	leaf
+004eb92e	004e8cf0	renderMap	0044a0d0	notifyAmbientSoundEvent	RELOAD	ecx	mov ecx, 0xf22500	yes	leaf
+004ed212	004ed0b0	rotateAIV	00471830	copyData	RELOAD	ecx	mov ecx, 0x165272c	yes	
+004ed5e8	004ed410	aiPlaceAIVBuilding	004fa550	getBuildingSizeForCommandBuildingType	RELOAD	ecx	mov ecx, 0x1a93208	NO	leaf
+004ed8ff	004ed410	aiPlaceAIVBuilding	004fa550	getBuildingSizeForCommandBuildingType	RELOAD	ecx	mov ecx, 0x1a93208	NO	leaf
+004ef9d0	004ef8c0	computeAIVPlacementFit	004f9980	storeMinAndMaxHeightOfArea	RELOAD	ecx	mov ecx, 0x1a93208	NO	
+004f0c26	004f0060	executeDefaultCastleAIV	004eee10	findAppropriateGridLocationForBuilding	KEPT	ecx	ecx read@004f0c2b	yes	leaf
+004f3b00	004f3960	updateTreeStage	004f1be0	getValueFrom0UpTo3ForTreeTypeAndTreeStage	KEPT	edx	edx push@004f3b17	yes	leaf
+004f99da	004f9980	storeMinAndMaxHeightOfArea	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004f99df	yes	leaf
+004fa9e4	004fa9d0	markBuildingFootprintFlag	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004fa9e9	yes	leaf
+004fad34	004fad20	unmarkBuildingFootprintFlag	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004fad39	yes	leaf
+004fae63	004fae50	clearFixedSizeTwoBuildingFootprint	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004fae68	yes	leaf
+004faf18	004faee0	isUnitBlockingSizeFiveFootprint	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004faf22	yes	leaf
+004fb204	004fb0c0	setMiscDisplayLayer	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004fb209	yes	leaf
+004fb242	004fb0c0	setMiscDisplayLayer	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004fb247	yes	leaf
+004fb92d	004fb8e0	clearTreeFootprintFlags	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004fb932	yes	leaf
+004fb999	004fb970	clearRockFootprintFlags	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004fb99e	yes	leaf
+004fbb82	004fb9e0	renderWallPlacementPreview	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004fbb87	yes	leaf
+004fbbd9	004fb9e0	renderWallPlacementPreview	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@004fbbde	yes	leaf
+004fc665	004fc650	computeWallCornerRenderRotation	004f8840	isWallConnectionHeightValid	KEPT	ecx	ecx read@004fc672	yes	leaf
+004fc70b	004fc650	computeWallCornerRenderRotation	004f8840	isWallConnectionHeightValid	KEPT	ecx	ecx read@004fc714	yes	leaf
+004fc787	004fc650	computeWallCornerRenderRotation	004f89c0	getWallFlagForOrientedDirection	KEPT	ecx	ecx arg@004fc7a1	yes	leaf
+00500641	00500640	updateMoatCountdownTimers	005000a0	recountTotalOwnedMoats	KEPT	ecx	ecx read@00500648	yes	leaf
+00502acb	005029d0	validateWallBuildPath	004f85b0	isTileEnclosedByWallsOrGates	KEPT	ecx	ecx read@00502ada	yes	leaf
+00502b46	005029d0	validateWallBuildPath	004f8640	isTileEnclosedByWalls	KEPT	ecx	ecx read@00502b4d	yes	leaf
+00502d30	005029d0	validateWallBuildPath	004f8640	isTileEnclosedByWalls	KEPT	ecx	ecx read@00502d3c	yes	leaf
+00503816	005037b0	checkBuildingCanBePlacedHere	00409370	convertCommandBuildingTypeToBuildingType	RELOAD	ecx	mov ecx, 0xf98520	yes	leaf
+0050382e	005037b0	checkBuildingCanBePlacedHere	00409f50	getSpriteID	RELOAD	ecx	mov ecx, 0xf98520	yes	
+0050383f	005037b0	checkBuildingCanBePlacedHere	00409ff0	getSpriteID2	RELOAD	ecx	mov ecx, 0xf98520	yes	
+00503868	005037b0	checkBuildingCanBePlacedHere	00409370	convertCommandBuildingTypeToBuildingType	RELOAD	ecx	mov ecx, 0xf98520	yes	leaf
+00503880	005037b0	checkBuildingCanBePlacedHere	00409370	convertCommandBuildingTypeToBuildingType	RELOAD	ecx	mov ecx, 0xf98520	yes	leaf
+005038db	005037b0	checkBuildingCanBePlacedHere	00409370	convertCommandBuildingTypeToBuildingType	RELOAD	ecx	mov ecx, 0xf98520	yes	leaf
+005038f3	005037b0	checkBuildingCanBePlacedHere	00409370	convertCommandBuildingTypeToBuildingType	RELOAD	ecx	mov ecx, 0xf98520	yes	leaf
+00504efb	00504ee0	updateBuildingPlacementRotationPreview	004fa000	determineBuildingPlacementRotation	KEPT	ecx	ecx read@00504f00	yes	leaf
+00504f55	00504f10	setConstructionGFXLayerBasedOnPlacementChecks	00409370	convertCommandBuildingTypeToBuildingType	RELOAD	ecx	mov ecx, 0xf98520	yes	leaf
+00504f70	00504f10	setConstructionGFXLayerBasedOnPlacementChecks	00409f50	getSpriteID	RELOAD	ecx	mov ecx, 0xf98520	yes	
+00505185	00504f10	setConstructionGFXLayerBasedOnPlacementChecks	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx arg@005051c2	yes	leaf
+005059c2	00504f10	setConstructionGFXLayerBasedOnPlacementChecks	004fa460	getRubbleGraphicStageForDamageLevel	KEPT	edx	edx read@005059d6	yes	leaf
+00506cd0	00506bd0	placeWorkshopOrHovel	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00506cd6	yes	
+00506dfe	00506d40	placeSiegetowerPlaced	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00506e04	yes	
+00506ece	00506e10	placeSiegeTent	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00506ed4	yes	
+00506ff1	00506f40	placePositiveFearfactor	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00506ff7	yes	
+00507111	00507060	stampBuildingOntoTileMap	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00507117	yes	
+00507268	00507130	placeTower	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@0050726e	yes	
+00507298	00507280	upgradeTowerLogicLayer	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx read@005072a4	yes	leaf
+00507547	00507420	placeGatehouseSmall	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@0050754d	yes	
+00507687	00507560	placeGatehouseLarge	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@0050768d	yes	
+005077ac	005076a0	placeBarracks	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@005077b2	yes	
+005078d6	005076a0	placeBarracks	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@005078dc	yes	
+00507a08	005076a0	placeBarracks	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00507a0e	yes	
+00507aa2	005076a0	placeBarracks	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx arg@00507ac2	yes	leaf
+00507b30	005076a0	placeBarracks	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00507b36	yes	
+00507cd2	00507bd0	placeEngineersguild	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00507cd8	yes	
+00507dce	00507bd0	placeEngineersguild	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00507dd4	yes	
+00507f02	00507e00	placeTunnelersguild	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00507f08	yes	
+00507ffe	00507e00	placeTunnelersguild	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00508004	yes	
+0050811f	00508030	placeOilsmelter	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00508125	yes	
+005081b4	00508030	placeOilsmelter	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx arg@005081d4	yes	leaf
+00508229	00508030	placeOilsmelter	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@0050822f	yes	
+0050831f	00508250	placeQuarry	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00508325	yes	
+005084c6	00508250	placeQuarry	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@005084cc	yes	
+00508775	00508760	clearSizeFiveBuildingFootprintAndMoats	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx arg@005087cd	yes	leaf
+00508885	00508870	clearDrawBridgeWater	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx arg@005088bc	yes	leaf
+00508965	00508910	floodMoatUnderRemovedBuilding	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx arg@0050898e	yes	leaf
+0051186f	00511850	updateGameRelatedValue	00500bb0	setSignpostDistanceForCampaignMission	KEPT	ecx	ecx read@00511897	yes	leaf
+005119c2	005119c0	Constructor_HoveredState	005010c0	clearHoveredState	KEPT	edx	edx read@005119c7	yes	leaf
+00511e20	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511e38	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511e68	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511e80	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511eb0	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511ec8	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511ef8	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511f10	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511f40	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511f58	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511f88	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511fa0	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511fd0	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00511fe8	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00512018	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00512030	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00512060	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00512078	00511df0	setupTileMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051215d	00512100	setupAllMapSections	004f6c60	setupLogicalMapBorders	KEPT	ecx	ecx arg@00512162	yes	leaf
+00512288	00512100	setupAllMapSections	00471890	fillMemory_ShortValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+005122b8	00512100	setupAllMapSections	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051233d	00512100	setupAllMapSections	00469f10	DoNothing	RELOAD	ecx	mov ecx, 0x1387f38	yes	leaf
+00512510	00512450	prepareMap	004e5c00	setViewportBasedOnMapSize	RELOAD	ecx	mov ecx, 0x21aebd8	yes	leaf
+0051257b	00512450	prepareMap	004f70b0	toggleFlatView	KEPT	ecx	ecx arg@0051258c	yes	leaf
+0051273b	00512450	prepareMap	0052df30	updateWildlife	RELOAD	ecx	mov ecx, 0xee23d8	NO	
+0051465a	00514520	placeKillingPit	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00514660	yes	
+005148aa	005146d0	placeKeep	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@005148b4	yes	
+00514d32	005146d0	placeKeep	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00514d3c	yes	
+00514d7a	005146d0	placeKeep	004f9880	getBuildingSizeIndexMappingData	KEPT	ecx	ecx arg@00514d9a	yes	leaf
+00514f1a	00514de0	placeDrawbridge	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00514f20	yes	
+0051514c	00514f30	placeWheatfarm	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00515152	yes	
+0051543f	005151c0	placeHopfarm	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@00515445	yes	
+005156d0	005154d0	placeDairyfarm	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@005156d6	yes	
+005159af	00515740	placeApplefarm	004fb0c0	setMiscDisplayLayer	KEPT	ecx	ecx arg@005159b5	yes	
+00515a97	00515a20	clearBuildingFromTerrain	004fae50	clearFixedSizeTwoBuildingFootprint	KEPT	ecx	ecx arg@00515c18	yes	
+00515af1	00515a20	clearBuildingFromTerrain	004fad20	unmarkBuildingFootprintFlag	KEPT	ecx	ecx arg@00515afa	yes	
+00515b37	00515a20	clearBuildingFromTerrain	004fad20	unmarkBuildingFootprintFlag	KEPT	ecx	ecx arg@00515b40	yes	
+00515b7d	00515a20	clearBuildingFromTerrain	004fad20	unmarkBuildingFootprintFlag	KEPT	ecx	ecx arg@00515b86	yes	
+00515dec	00515da0	placeTree	004f1a60	mapUITreeTypeToLogicalTreeType	RELOAD	ecx	mov ecx, 0xf2cc38	yes	leaf
+0051bfd4	0051bf70	giveLightPitchInstructionToUnitClosestToPitch	0051bde0	getPlayerNot1AndHasKeep	KEPT	edx	edx read@0051c025	yes	leaf
+0051c74b	0051c570	ifNecessaryThrowOilAutomatically	0051c360	getValueOfTroopType	KEPT	edx	edx read@0051c76c	yes	leaf
+0051c763	0051c570	ifNecessaryThrowOilAutomatically	0051c360	getValueOfTroopType	KEPT	edx	edx read@0051c76c	yes	leaf
+0051ca65	0051ca50	collectArcherUnitsByLocation	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051ca7b	0051ca50	collectArcherUnitsByLocation	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051ca91	0051ca50	collectArcherUnitsByLocation	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051caf8	0051ca50	collectArcherUnitsByLocation	0051bde0	getPlayerNot1AndHasKeep	KEPT	edx	edx read@0051cb28	yes	leaf
+0051ccee	0051ccb0	assignMacemenAndKnightsNotFromPlayer1ToTribes	0051bde0	getPlayerNot1AndHasKeep	KEPT	edx	edx read@0051cd0b	yes	leaf
+0051e3f2	0051e300	recomputeAttackInfo	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051e409	0051e300	recomputeAttackInfo	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051e420	0051e300	recomputeAttackInfo	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051e435	0051e300	recomputeAttackInfo	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051e461	0051e300	recomputeAttackInfo	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051e478	0051e300	recomputeAttackInfo	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051e48f	0051e300	recomputeAttackInfo	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051e4a4	0051e300	recomputeAttackInfo	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0051fa4d	0051f9c0	recountTotalTroopValue	0051c360	getValueOfTroopType	KEPT	edx	edx read@0051fa59	yes	leaf
+005200f9	005200a0	aiRecomputeAttacks2	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+005202f3	005202b0	aiRecomputeAttacks	004718c0	fillMemory_ByteValue	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00521965	005217e0	playUnitSelectionSound	00449f10	playSFXAtLocationFullVolume	RELOAD	ecx	mov ecx, 0xf22500	yes	leaf
+00521cae	00521a90	playUnitCombatSpeechForTarget	00449f10	playSFXAtLocationFullVolume	RELOAD	ecx	mov ecx, 0xf22500	yes	leaf
+0052dfe1	0052df30	updateWildlife	0052c570	floodFillField13FromCell	KEPT	ecx	ecx arg@0052dff0	yes	leaf
+0052dff0	0052df30	updateWildlife	0052c810	floodFillField20FromCell	KEPT	ecx	ecx arg@0052dfe1	yes	leaf
+0052e065	0052e020	updateSection1034Info	0052d620	hasAdjacentCellWithField24Or25	KEPT	ecx	ecx read@0052e0a0	yes	leaf
+0052e0b6	0052e020	updateSection1034Info	0052d720	floodFillZoneProximityFromCell	KEPT	ecx	ecx read@0052e0d9	yes	leaf
+0052e0ec	0052e020	updateSection1034Info	0052d690	isAttackStagingCandidateCell	KEPT	ecx	ecx arg@0052e0ec	yes	leaf
+0052e18b	0052e120	updateNofFpoints	0052d9d0	floodFillCasDisFromSignpost	KEPT	ecx	ecx read@0052e1ba	yes	leaf
+0052e762	0052e120	updateNofFpoints	00471830	copyData	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0052e773	0052e120	updateNofFpoints	00471830	copyData	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0052f5e0	0052f5b0	ifAnyUnitOnSameTileIsLadderInRightDirection	0052f550	ifAnyUnitOnSameTileIsLadder	KEPT	ecx	ecx arg@0052f614	yes	leaf
+0052f614	0052f5b0	ifAnyUnitOnSameTileIsLadderInRightDirection	0052f550	ifAnyUnitOnSameTileIsLadder	KEPT	ecx	ecx arg@0052f63e	yes	leaf
+0052f63e	0052f5b0	ifAnyUnitOnSameTileIsLadderInRightDirection	0052f550	ifAnyUnitOnSameTileIsLadder	KEPT	ecx	ecx arg@0052f668	yes	leaf
+00533a57	00533a10	computeLadderClimbPath	00471830	copyData	RELOAD	ecx	mov ecx, 0x165272c	yes	
+00535684	00535680	getSelectedEngineerCarryingResource	00535520	selectionContainsEngineersOnly	KEPT	edx	edx read@0053569d	yes	leaf
+00537fa3	00537f60	getUnitStateTextParameterAndResourceType	00530d50	CheckUnitProductionPaused	KEPT	edx	edx read@00537fb3	yes	leaf
+00539eab	00539df0	chooseHusbandAndWife	0046a800	nextRandomNumber1	RELOAD	ecx	mov ecx, 0x1a279c0	yes	leaf
+0053bd39	0053bc20	UpdateBurningMan	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0053bd69	yes	leaf
+0053c0a6	0053be00	UpdateCamel	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0053c17c	yes	leaf
+0053c6c8	0053c300	UpdateShield	00535190	deselectUnit	KEPT	ecx,edx	ecx arg@0053c6d8; edx push@0053c6d6	yes	leaf
+0053c7ab	0053c300	UpdateShield	00535190	deselectUnit	KEPT	ecx,edx	ecx arg@0053c7ba; edx read@0053c7b0	yes	leaf
+0053d717	0053d3d0	setDestinationForUnit	00471830	copyData	RELOAD	ecx	mov ecx, 0x165272c	yes	
+0053db85	0053d9c0	getUnitInHitBox	00535910	selectionHasNoRangedUnits	KEPT	edx	edx read@0053dc56	yes	leaf
+0053e22f	0053ddd0	selectWorkerSpeechOrMoraleStateID	0053a070	isWorkerAtProductionIdleState	KEPT	edx	edx read@0053e238	yes	leaf
+0053e79f	0053e790	deleteUnit	00535190	deselectUnit	KEPT	ecx	ecx arg@0053e7b7	yes	leaf
+0053f0c0	0053eaa0	UpdatePeasant	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0053f13c	yes	leaf
+0053ff21	0053f940	UpdateOx	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0053ffe3	yes	leaf
+005403b5	005401d0	UpdateMiner	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@005403be	yes	leaf
+00540dd1	00540440	UpdateHealer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00540e4d	yes	leaf
+00541621	00540ec0	UpdateInnkeeper	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00541631	yes	leaf
+00541908	005416b0	UpdateMerchant	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	ecx,edx	ecx arg@00541922; edx push@00541917	yes	leaf
+00541cb7	00541a30	UpdateMerchantHorse	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	ecx,edx	ecx arg@00541cd1; edx read@00541cf6	yes	leaf
+00542e73	00542d10	UpdateCow	0052fbf0	sitDownIfStanding	KEPT	edx	edx read@00542e8e	yes	leaf
+005430c3	00542d10	UpdateCow	0052f070	makeUnitStopWalkingByClearingPathProgressState	KEPT	edx	edx read@005430ce	yes	leaf
+00543a90	00543340	UpdateFireWatch	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00543b06	yes	leaf
+00544241	00543dc0	UpdateLady	0052f070	makeUnitStopWalkingByClearingPathProgressState	KEPT	edx	edx read@00544246	yes	leaf
+00544674	00543dc0	UpdateLady	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@005446ec	yes	leaf
+00544d75	00544750	UpdateSiegeTower	00535190	deselectUnit	KEPT	edx	edx push@00544d82	yes	leaf
+00544e66	00544750	UpdateSiegeTower	00535190	deselectUnit	KEPT	ecx,edx	ecx arg@00544e75; edx read@00544e6b	yes	leaf
+005450c2	00544750	UpdateSiegeTower	00535190	deselectUnit	KEPT	edx	edx push@005450cf	yes	leaf
+00545f75	005459b0	UpdateBatteringRam	00535190	deselectUnit	KEPT	ecx,edx	ecx arg@00545f85; edx read@00545f7a	yes	leaf
+00546acb	005464f0	UpdateChicken	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00546b34	yes	leaf
+0054766d	00546bc0	UpdateMother	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0054767a	yes	leaf
+00548f32	005477c0	UpdateChild	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00548f3f	yes	leaf
+0054955b	00549090	UpdateJuggler	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx push@00549607	yes	leaf
+00549a4a	00549650	UpdateFireEater	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx push@00549af7	yes	leaf
+0054a6e8	00549c70	processMeleeInitiation	00533f90	saveUnitStateBeforeInterruption	KEPT	edx	edx read@0054a6ef	yes	leaf
+0054b271	0054b0d0	acquireShootTarget	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0054b32f	yes	leaf
+0054c594	0054c4f0	handleUnitMovementWhenTargetingBuildings	0052f550	ifAnyUnitOnSameTileIsLadder	KEPT	ecx	ecx arg@0054c5c1	yes	leaf
+0054d04d	0054c710	UpdateWoodcutter	00409330	getBuildingResourceAmountByUid	RELOAD	ecx	mov ecx, 0xf98520	yes	leaf
+0054d6e9	0054c710	UpdateWoodcutter	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0054d769	yes	leaf
+0054e5a3	0054d8f0	UpdateFletcher	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0054e61d	yes	leaf
+0054f706	0054e6c0	UpdateTunneler	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0054f786	yes	leaf
+005508aa	0054f860	UpdateHunter	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00550926	yes	leaf
+00550c61	00550a50	UpdateQuarryMason	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00550cdb	yes	leaf
+00551882	00550d70	UpdateQuarryWorker	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@005518fe	yes	leaf
+005520b2	00551980	UpdatePitchman	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0055212c	yes	leaf
+00552e63	005521d0	UpdateWheatFarmer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00552ee1	yes	leaf
+005539ca	00552f80	UpdateHopsFarmer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00553a48	yes	leaf
+005543e8	00553ae0	UpdateAppleFarmer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00554462	yes	leaf
+00554ba6	00554500	UpdateDairyFarmer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00554c24	yes	leaf
+00554ee5	00554cc0	UpdateMiller	0052fbb0	standUpIfSeated	KEPT	edx	edx read@00554ef2	yes	leaf
+00555764	00554cc0	UpdateMiller	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@005557e2	yes	leaf
+00555b0e	00555880	UpdateBaker	0052fbb0	standUpIfSeated	KEPT	edx	edx read@00555b1b	yes	leaf
+00556535	00555880	UpdateBaker	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00556545	yes	leaf
+0055688e	005565d0	UpdateBrewer	00409330	getBuildingResourceAmountByUid	RELOAD	ecx	mov ecx, 0xf98520	yes	leaf
+00556c22	005565d0	UpdateBrewer	00409330	getBuildingResourceAmountByUid	RELOAD	ecx	mov ecx, 0xf98520	yes	leaf
+005571a1	005565d0	UpdateBrewer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@005571b1	yes	leaf
+00557e7f	00557230	UpdatePoleTurner	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00557ef7	yes	leaf
+00558c1d	00557f70	UpdateBlacksmith	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@00558c2d	yes	leaf
+005591a8	00558cb0	UpdateArmorer	00409330	getBuildingResourceAmountByUid	RELOAD	ecx	mov ecx, 0xf98520	yes	leaf
+005597e5	00558cb0	UpdateArmorer	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0055985b	yes	leaf
+0055a71b	005598d0	UpdateTanner	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0055a791	yes	leaf
+0055de14	0055da50	UpdateSpearman	00533090	returnFalseStub	KEPT	edx	edx read@0055de19	yes	leaf
+005648d2	00564250	UpdateEngineer	0052f070	makeUnitStopWalkingByClearingPathProgressState	KEPT	edx	edx read@005648d7	yes	leaf
+00564ff7	00564250	UpdateEngineer	0052fbf0	sitDownIfStanding	KEPT	edx	edx read@00564ffc	yes	leaf
+00565410	00564250	UpdateEngineer	00535190	deselectUnit	KEPT	ecx,edx	ecx arg@0056541f; edx push@0056541c	yes	leaf
+005666a9	00566010	UpdateMinerIronFetcher	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@005666b2	yes	leaf
+00566d30	00566750	UpdatePriest	0052f070	makeUnitStopWalkingByClearingPathProgressState	KEPT	edx	edx read@00566d35	yes	leaf
+00567296	00566750	UpdatePriest	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@005672d7	yes	leaf
+005675c2	00567320	UpdateDrunkard	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@005675e0	yes	leaf
+00568884	00568320	UpdateCatapult	00535190	deselectUnit	KEPT	ecx,edx	ecx arg@00568894; edx push@00568892	yes	leaf
+00569b25	00569410	UpdateTrebuchet	00535190	deselectUnit	KEPT	ecx,edx	ecx arg@00569b35; edx read@00569b2a	yes	leaf
+0056aa21	0056a3f0	UpdateMangonel	00535190	deselectUnit	KEPT	ecx,edx	ecx arg@0056aa31; edx read@0056aa26	yes	leaf
+0056b738	0056b0e0	UpdateLion	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0056b7d4	yes	leaf
+0056c495	0056b970	UpdateHunterDog	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0056c502	yes	leaf
+0056cb8e	0056c560	UpdateLord	0052f070	makeUnitStopWalkingByClearingPathProgressState	KEPT	edx	edx read@0056cb93	yes	leaf
+0056d8d4	0056c560	UpdateLord	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0056ddb7	yes	leaf
+0056e693	0056e190	UpdateJester	0052f070	makeUnitStopWalkingByClearingPathProgressState	KEPT	edx	edx read@0056e698	yes	leaf
+0056ebe9	0056e190	UpdateJester	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0056ec65	yes	leaf
+0056f291	0056ecd0	UpdateBallista	00535190	deselectUnit	KEPT	ecx,edx	ecx arg@0056f2a1; edx read@0056f296	yes	leaf
+0057016f	0056f9b0	UpdateCageDog	00530fd0	checkIfCitizenUnitIsAliveBasedOnState	KEPT	edx	edx read@0057020b	yes	leaf
+005782f2	00577cc0	UpdateFireBallista	00535190	deselectUnit	KEPT	ecx,edx	ecx arg@00578302; edx push@00578300	yes	leaf
+0057bfe4	0057be10	WinMain	004f4c60	setupBuildMenuState	RELOAD	ecx	mov ecx, 0xf2b390	yes	leaf

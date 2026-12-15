@@ -12,6 +12,30 @@ MANIFEST      cmake/function-visibility.txt
 SOURCES_LIST  a file with the build's OpenSHC sources, one per line, as CMake has them
 OUT_DIR       where the wrappers and units.cmake are written (in the build tree)
 
+Manifest syntax, one name per line (fully qualified, as the definition in the .cpp spells it):
+
+    # a comment (also indented); blank lines are ignored
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid          header function (declaration only)
+    OpenSHC::Map::Units::UnitsState::UpdateHunter                       caller: starts an entry
+        OpenSHC::Map::Units::UnitsState::findHuntingTarget              unit-mate: joins the caller's group
+        inline OpenSHC::Synchrony::GameSynchronyState::isAIPlayer        sees a header function
+
+- An unindented name starts an entry; the indented names below it are the callees whose bodies it must see.
+  A plain callee joins the caller's group (one wrapper for both).
+- `inline NAME` marks NAME as a header function: a function the original defined in a header, so every unit that
+  used it saw its body without becoming one unit with it. Unindented it only declares that; indented under a caller
+  it declares it and says that the caller sees it. Once NAME is a header function anywhere in the manifest, a plain
+  indented mention of it means "sees" as well, never "joins".
+- A header function never joins two groups. Its .cpp is #included at the top of every wrapper that has a member
+  listed as seeing it, so listing it under any member of a unit gives the whole unit its body. A caller that is in
+  no group gets a wrapper of its own with the include. The header function's .cpp also stays in the normal source
+  list, so it is still built when no wrapper includes it.
+- That is only legal C++ when the definition is `inline`: the definition line after the FUNCTION marker must say
+  `inline`, otherwise the generator stops with an error. A header function cannot be a caller with unit-mates.
+
+A manifest without `inline` lines and comments means what it meant before header functions existed, and gives the
+same wrappers and units.cmake.
+
 units.cmake sets OPENSHC_VISIBILITY_UNIT_FILES (the wrappers) and OPENSHC_VISIBILITY_MEMBER_FILES (the sources they
 replace, spelled as in SOURCES_LIST). Only sources in the build are grouped; an entry whose caller or callee is not
 in the build simply has no effect.
@@ -23,7 +47,7 @@ Two things would break a wrapper:
   namespace): such a group is not wrapped, its files build as before, and the clash is printed. The check reads the
   source line by line rather than parsing it, so a `{` or `}` inside a string literal or a comment can hide a
   static from it. A clash it misses is not silent: the wrapper then fails to compile (C2084, function already has a
-  body).
+  body). The header functions a wrapper includes take part in the check.
 
 Names in the manifest that no .cpp in the build defines are skipped, and their count and names are printed.
 """
@@ -32,17 +56,20 @@ import os
 import re
 import sys
 
-MARK = re.compile(r'// FUNCTION: STRONGHOLDCRUSADER 0x[0-9A-Fa-f]+[^\n]*\n')
+MARK = re.compile(r'// FUNCTION: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)[^\n]*\n')
 NAMESPACE = re.compile(r'namespace\s+(\w+)\s*\{|(\{)|\}')
+DEFINITION = re.compile(r'([\w:]+)\s*\(')
+INLINE = 'inline '
 
 
 def read(path):
     return io.open(path, encoding='utf-8', errors='replace').read()
 
 
-def defined_names(text):
-    """Fully qualified names of the functions marked in TEXT, as the definitions spell them."""
-    names = []
+def marked_functions(text):
+    """[(address, fully qualified name, text between the marker and the name)] for the functions marked in TEXT,
+    the names as the definitions spell them."""
+    out = []
     for m in MARK.finditer(text):
         stack = []  # namespace name, or None for any other brace
         for t in NAMESPACE.finditer(text, 0, m.start()):
@@ -50,10 +77,24 @@ def defined_names(text):
                 stack.append(t.group(1))
             elif stack:
                 stack.pop()
-        d = re.search(r'([\w:]+)\s*\(', text[m.end():])
+        d = DEFINITION.search(text, m.end())
         if d:
-            names.append('::'.join([n for n in stack if n] + [d.group(1)]))
-    return names
+            out.append((int(m.group(1), 16), '::'.join([n for n in stack if n] + [d.group(1)]),
+                        text[m.end():d.start()]))
+    return out
+
+
+def defined_names(text):
+    """Fully qualified names of the functions marked in TEXT, as the definitions spell them."""
+    return [name for _, name, _ in marked_functions(text)]
+
+
+def is_inline_definition(text, name):
+    """True when the definition of NAME in TEXT (the line after its FUNCTION marker) is declared `inline`."""
+    for _, n, prefix in marked_functions(text):
+        if n == name:
+            return re.search(r'\binline\b', prefix) is not None
+    return False
 
 
 def internal_names(text):
@@ -85,6 +126,34 @@ def internal_names(text):
     return names
 
 
+def parse_manifest(manifest):
+    """(entries, headers): entries is [(caller, [(callee, marked inline)])] in file order, headers the set of names
+    marked `inline` anywhere."""
+    entries, headers, cur = [], set(), None
+    for number, line in enumerate(io.open(manifest, encoding='utf-8'), 1):
+        text = line.strip()
+        if not text or text.startswith('#'):
+            continue
+        inline = text.startswith(INLINE)
+        name = text[len(INLINE):].strip() if inline else text
+        if inline:
+            headers.add(name)
+        if line.startswith((' ', '\t')):
+            if cur is None:
+                sys.exit('%s:%d: an indented callee before any caller; each entry starts with an unindented caller'
+                         % (manifest, number))
+            if cur is False:
+                sys.exit('%s:%d: an indented line under an unindented `inline` declaration; callees belong under a '
+                         'caller' % (manifest, number))
+            cur[1].append((name, inline))
+        elif inline:
+            cur = False  # a declaration takes no indented lines
+        else:
+            cur = (name, [])
+            entries.append(cur)
+    return entries, headers
+
+
 def main(argv):
     root, manifest, sources_list, out_dir = argv
     root = os.path.abspath(root)
@@ -103,18 +172,19 @@ def main(argv):
                     for n in defined_names(read(p)):
                         where.setdefault(n, in_build[os.path.normcase(os.path.abspath(p))])
 
-    entries, cur = [], None
-    for number, line in enumerate(io.open(manifest, encoding='utf-8'), 1):
-        if not line.strip():
-            continue
-        if line.startswith((' ', '\t')):
-            if cur is None:
-                sys.exit('%s:%d: an indented callee before any caller; each entry starts with an unindented caller'
-                         % (manifest, number))
-            cur[1].append(line.strip())
-        else:
-            cur = (line.strip(), [])
-            entries.append(cur)
+    entries, headers = parse_manifest(manifest)
+
+    # Header functions must be defined `inline`, and are never grouped.
+    not_inline = sorted(h for h in headers if h in where and not is_inline_definition(read(os.path.join(root, where[h])), h))
+    if not_inline:
+        sys.exit('function-visibility: header functions must be defined `inline` in their .cpp (the definition line '
+                 'after the FUNCTION marker), or a wrapper that includes them would define them twice: %s'
+                 % '; '.join('%s (%s)' % (h, where[h]) for h in not_inline))
+    bad_callers = sorted(set(c for c, callees in entries if c in headers and any(n not in headers for n, _ in callees)))
+    if bad_callers:
+        sys.exit('function-visibility: a header function cannot have unit-mates, it is never part of a group: %s'
+                 % ', '.join(bad_callers))
+    header_files = set(where[h] for h in headers if h in where)
 
     parent = {}
 
@@ -125,16 +195,27 @@ def main(argv):
             x = parent[x]
         return x
     missing = set()
+    sees = {}  # member file -> set of header files it sees
     for caller, callees in entries:
-        missing.update(n for n in [caller] + callees if n not in where)
+        names = [caller] + [n for n, _ in callees]
+        missing.update(n for n in names if n not in where)
         if caller not in where:
             continue
-        for c in callees:
-            if c in where and where[c] != where[caller]:
+        for c, _ in callees:
+            if c not in where or where[c] == where[caller]:
+                continue
+            if c in headers:
+                find(where[caller])  # the caller gets a wrapper, alone if no entry joins it to others
+                sees.setdefault(where[caller], set()).add(where[c])
+            else:
                 parent[find(where[caller])] = find(where[c])
     if missing:
         print('function-visibility: %d names have no .cpp in this build and are skipped: %s'
               % (len(missing), ', '.join(sorted(missing))))
+    grouped_headers = sorted(f for f in header_files if f in parent)
+    if grouped_headers:
+        sys.exit('function-visibility: the .cpp of a header function is also a member of a group (another function '
+                 'of that file is listed as a caller or unit-mate): %s' % ', '.join(grouped_headers))
     groups = {}
     for f in list(parent):
         groups.setdefault(find(f), []).append(f)
@@ -143,9 +224,11 @@ def main(argv):
         os.makedirs(out_dir)
     units, members = [], []
     order = dict((s, i) for i, s in enumerate(sources))
+    with_headers = 0
     for g in sorted((sorted(g, key=order.get) for g in groups.values()), key=lambda g: order[g[0]]):
+        included = sorted(set(h for f in g for h in sees.get(f, ())), key=order.get)
         seen, clash = {}, []
-        for f in g:
+        for f in included + g:
             for n in internal_names(read(os.path.join(root, f))):
                 if n in seen:
                     clash.append('%s (%s and %s)' % (n, seen[n], f))
@@ -155,6 +238,11 @@ def main(argv):
             continue
         path = os.path.join(out_dir, 'unit_%03d.cpp' % len(units)).replace(os.sep, '/')
         text = '// Generated from cmake/function-visibility.txt by cmake/function-visibility-units.py. Do not edit.\n'
+        if included:
+            text += '// Header functions (defined inline), seen by members of this unit:\n'
+            text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in included)
+            text += '// Members:\n'
+            with_headers += 1
         text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in g)
         if not os.path.exists(path) or read(path) != text:  # unchanged wrappers keep their timestamps
             io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
@@ -164,6 +252,9 @@ def main(argv):
         o.write('set(OPENSHC_VISIBILITY_UNIT_FILES\n%s)\n' % ''.join('    "%s"\n' % u for u in units))
         o.write('set(OPENSHC_VISIBILITY_MEMBER_FILES\n%s)\n' % ''.join('    "%s"\n' % m for m in members))
     print('function-visibility: %d units holding %d source files' % (len(units), len(members)))
+    if headers:
+        print('function-visibility: %d header functions (%d in this build), included by %d units'
+              % (len(headers), len(header_files), with_headers))
     return 0
 
 
