@@ -9,11 +9,11 @@ extras = [
     'src/OpenSHC/IO/LowLevelMemory/fillMemory.cpp',
     'src/OpenSHC/IO/ResourceManager/mapNames.cpp',
     'src/OpenSHC/IO/ResourceManager/paths.cpp',
-    'src/OpenSHC/IO/readSkMasters2.cpp',
+    'src/OpenSHC/IO/ReadSkMasters2.cpp',
     'src/OpenSHC/Map/Units/UnitsState/ComputeDamageFearFactorBonus.cpp',
     'src/OpenSHC/OS/OS.cpp',
     'src/OpenSHC/Text/TextEditorState/helpToken.cpp',
-    'src/OpenSHC/UI/Drawing/TextureRenderCore/CheckGfxResourceExists.cpp',
+    'src/OpenSHC/UI/Drawing/TextureRenderCore/checkGfxResourceExists.cpp',
 ]
 print('== extras, case-insensitive hit in expected? ==')
 for e in extras:
