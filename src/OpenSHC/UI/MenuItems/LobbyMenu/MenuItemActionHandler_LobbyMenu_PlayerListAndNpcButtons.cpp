@@ -4,6 +4,7 @@
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/AiLordSelect.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
@@ -51,7 +52,7 @@ namespace UI {
                 if (!DAT_GameSynchronyState::instance.isHost) {
                     return;
                 }
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::ClearLobbyHoveredAI)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::AiLordSelect_Func::ClearLobbyHoveredAI)();
                 if (DAT_GameCore::instance.numOfAIsWithCastleUnk <= 8) {
                     MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::setExtraActiveModalDialog,
                         DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT,

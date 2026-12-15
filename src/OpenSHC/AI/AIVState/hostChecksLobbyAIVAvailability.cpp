@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/AiLordSelect.func.hpp"
 #include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 
@@ -96,7 +97,7 @@ namespace AI {
             // switch between the small and the extended AI selection
             if (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_BASIC_AI_LORD_SELECT) {
                 if (DAT_GameCore::instance.numOfAIsWithCastleUnk > 8) {
-                    MACRO_CALL(UI::Helpers_Func::ClearLobbyHoveredAI)();
+                    MACRO_CALL(OpenSHC::UI::MenuItems::AiLordSelect_Func::ClearLobbyHoveredAI)();
                     MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::setExtraActiveModalDialog,
                         DAT_MenuModalComposition1::ptr)(UI::Enums::MMT_EXTENDED_AI_LORD_SELECT,
                         DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 4,
@@ -104,7 +105,7 @@ namespace AI {
                 }
             } else if (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_EXTENDED_AI_LORD_SELECT
                 && DAT_GameCore::instance.numOfAIsWithCastleUnk <= 8) {
-                MACRO_CALL(UI::Helpers_Func::ClearLobbyHoveredAI)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::AiLordSelect_Func::ClearLobbyHoveredAI)();
                 MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::setExtraActiveModalDialog,
                     DAT_MenuModalComposition1::ptr)(UI::Enums::MMT_BASIC_AI_LORD_SELECT,
                     DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 4,

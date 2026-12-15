@@ -182,7 +182,7 @@ namespace UI {
             if (desc.ddpfPixelFormat.dwGBitMask == 2016) {
                 this->colorBitMode = OpenSHC::Rendering::RGB_565;
             }
-            MACRO_CALL(OpenSHC::Rendering_Func::InitializeColors)();
+            MACRO_CALL(OpenSHC::UI::Drawing_Func::InitializeColors)();
 
             // The original reads these two fields through the global instance, not through this.
             if (DAT_WindowAndDirectDraw::instance.runGameAsExclusiveFullscreen) {

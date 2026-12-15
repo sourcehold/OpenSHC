@@ -4,6 +4,7 @@
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/ProgressBarBox.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
 #include "OpenSHC/IO/Base64State.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
@@ -92,7 +93,7 @@ namespace Synchrony {
         }
         DAT_GameSynchronyState::instance.savedMapTimeInTicks = DAT_GameSynchronyState::instance.DAT_GameCommandParam0;
         DAT_GameSynchronyState::instance.savedUnitsCRC32Hash = DAT_GameSynchronyState::instance.DAT_GameCommandParam1;
-        MACRO_CALL(OpenSHC::UI::Helpers_Func::ShowProgressBarSaveLoadDialog)(
+        MACRO_CALL(OpenSHC::UI::MenuItems::ProgressBarBox_Func::ShowProgressBarSaveLoadDialog)(
             DAT_GameSynchronyState::instance.DAT_GameCommandParam2);
         DAT_GameSynchronyState::instance.lastAutoSaveTime = timeGetTime();
         DAT_GameSynchronyState::instance.saveRelated = 1;

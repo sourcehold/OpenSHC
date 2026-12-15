@@ -8,6 +8,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/ProgressBarBox.func.hpp"
 #include "OpenSHC/Util/WideCharMultiByteState.func.hpp"
 #include "OpenSHC/IO/Base64State.hpp"
 #include "OpenSHC/IO/Enums/BitmapConstants.hpp"
@@ -83,7 +84,7 @@ namespace Synchrony {
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::clearChatEvents, DAT_GameSynchronyState::ptr)();
         MACRO_CALL_MEMBER(
             OpenSHC::Synchrony::GameSynchronyState_Func::setSessionDescription, DAT_GameSynchronyState::ptr)();
-        MACRO_CALL(OpenSHC::Synchrony_Func::ProgressBarRelated)();
+        MACRO_CALL(OpenSHC::UI::MenuItems::ProgressBarBox_Func::ProgressBarRelated)();
         DAT_GameSynchronyState::instance.lobbyStateReceived = 0;
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
             OpenSHC::Synchrony::GCT_UNKNOWN_53);

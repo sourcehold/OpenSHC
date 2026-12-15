@@ -1,5 +1,6 @@
 #include "../CrusadeMissionIntro.func.hpp"
 
+#include "OpenSHC/Game/Skirmish.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
@@ -107,11 +108,11 @@ namespace UI {
             }
             if (!DAT_GameCore::instance.gameSuspended) {
                 if (trailType == OpenSHC::Game::TT_EXTREME) {
-                    MACRO_CALL(OpenSHC::Synchrony_Func::LoadSkirmishCampaignData)(extremeProgress);
+                    MACRO_CALL(OpenSHC::Game::Skirmish_Func::LoadSkirmishCampaignData)(extremeProgress);
                 } else if (trailType == OpenSHC::Game::TT_WARCHEST) {
-                    MACRO_CALL(OpenSHC::Synchrony_Func::LoadSkirmishCampaignData)(warchestProgress);
+                    MACRO_CALL(OpenSHC::Game::Skirmish_Func::LoadSkirmishCampaignData)(warchestProgress);
                 } else {
-                    MACRO_CALL(OpenSHC::Synchrony_Func::LoadSkirmishCampaignData)(firstEditionProgress);
+                    MACRO_CALL(OpenSHC::Game::Skirmish_Func::LoadSkirmishCampaignData)(firstEditionProgress);
                 }
             }
             // the map's preview with the keeps

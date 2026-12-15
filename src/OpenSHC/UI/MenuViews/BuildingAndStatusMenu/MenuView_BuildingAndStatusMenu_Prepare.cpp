@@ -165,10 +165,11 @@ namespace UI {
                 }
                 break;
             case OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM:
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::SetEnoughGoldForRequestedUnitToTrueUnk)();
+                MACRO_CALL(
+                    OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::SetEnoughGoldForRequestedUnitToTrueUnk)();
                 break;
             case OpenSHC::UI::Enums::BASMTT_MERCENARYPOST:
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::DisableMercPostPortraits)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::DisableMercPostPortraits)();
                 break;
             case OpenSHC::UI::Enums::BASMTT_ENGINEERSGUILD:
                 MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::CheckIfEnoughGoldForLadderman)();

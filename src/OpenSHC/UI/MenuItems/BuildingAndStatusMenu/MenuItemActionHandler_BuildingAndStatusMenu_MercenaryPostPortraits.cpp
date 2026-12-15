@@ -51,7 +51,7 @@ namespace UI {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = unitType;
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
                         DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_RECRUIT_UNIT);
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::DisableMercPostPortraits)();
+                    MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::DisableMercPostPortraits)();
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
                         OpenSHC::Audio::SFX::SEID_BUTTON_CLICK_01);
                     DWORD const now = timeGetTime();

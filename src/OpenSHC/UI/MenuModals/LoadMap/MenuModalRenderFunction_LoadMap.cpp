@@ -40,7 +40,7 @@ namespace UI {
                 rightColumnX - 20, y1, rightColumnX - 20, y2, COL_VERY_SOFT_YELLOW::instance.shortValue);
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
                 rightColumnX - 19, y2 - 20, rightColumnX, y2 - 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::SetupPreviewMinimapDataUnk)();
+            MACRO_CALL(OpenSHC::UI::MenuModals::LoadMap_Func::SetupPreviewMinimapDataUnk)();
             MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::renderMinimapPreview, DAT_MinimapViewState::ptr)(
                 x + 55, y + 95);
             DAT_MenuHandlerState::instance.currentMenu->zero = 0;

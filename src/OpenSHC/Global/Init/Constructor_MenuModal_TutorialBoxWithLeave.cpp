@@ -1,4 +1,4 @@
-#include "OpenSHC/UI/MenuModals/TutorialBox.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
 #include "OpenSHC/Globals/COL_WHITE.hpp"
@@ -12,7 +12,7 @@ OpenSHC::UI::MenuModal
     StructResolver::ConstructedInstance<OpenSHC::UI::MenuModal, Address::SHC_3BB0A8C1_0x00DF50BC>::instance(
         OpenSHC::UI::Enums::MMT_TUTORIAL_BOX_WITH_LEAVE, -1, 20, 600, 150, 2112,
         OpenSHC::COL_WHITE::instance.shortValue,
-        OpenSHC::UI::MenuModals::TutorialBox_Func::MenuModalRenderFunction_TutorialBox_Thunk::get(),
+        OpenSHC::UI::Tutorial_Func::MenuModalRenderFunction_TutorialBox_Thunk::get(),
         OpenSHC::Menu_TutorialBoxWithLeave::ptr);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059BCE0
