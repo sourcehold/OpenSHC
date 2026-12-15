@@ -116,6 +116,14 @@ namespace UI {
             &OpenSHC::UI::Credits::RenderScrollingCreditsTextFrame)
         RenderScrollingCreditsTextFrame;
 
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004E0A50,
+            &OpenSHC::UI::Credits::ProcessCreditsScriptCommands)
+        ProcessCreditsScriptCommands;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004E12C0,
+            &OpenSHC::UI::Credits::RenderActiveCreditsElements)
+        RenderActiveCreditsElements;
+
     } // namespace Credits_Func
 } // namespace UI
 } // namespace OpenSHC

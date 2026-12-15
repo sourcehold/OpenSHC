@@ -16,6 +16,10 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            void __cdecl Skirmish_SortAIOpponentOrder(int reverseOrder);
+
+            void __cdecl Skirmish_PrepareLeaderboardView();
+
             void __cdecl MenuItemActionHandler_RankingGames_Main(int param_1, ...);
 
             void __cdecl MenuItemRenderFunction_RankingGames_Main(int param_1, ...);

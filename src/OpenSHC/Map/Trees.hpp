@@ -26,6 +26,10 @@ namespace Map {
 
         void __cdecl UpdatePricklyPear();
 
+        void __cdecl VersionUpgradeFixTrees2();
+
+        void __cdecl VersionUpgradeOfCertainTypes();
+
     } // namespace Trees
 } // namespace Map
 } // namespace OpenSHC

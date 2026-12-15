@@ -58,6 +58,12 @@ namespace Map {
 
         void __cdecl UpdateBrazierEntity();
 
+        void __cdecl VersionUpgradeSetCurrentEntityID3000();
+
+        void __cdecl VersionUpgradeSetFlagEntityColor();
+
+        void __cdecl VersionUpgradeDeleteSeagull();
+
         uint __cdecl SomeFireSpreadFunction(int param_1, int x, int y, int param_4, int param_5);
 
         uint __cdecl IgniteFireAtMiniTile(
@@ -77,6 +83,8 @@ namespace Map {
             int playerID, int miniTileX, int miniTileY, int tileHeightMin8, int two);
 
         void __cdecl SetPlaceOnFire(int playerID, int x, int y, int height, int param_5);
+
+        void __cdecl VersionUpgradeFirst25Entities();
 
     } // namespace Entities
 } // namespace Map

@@ -17,6 +17,14 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int reverseOrder), false, Address::SHC_3BB0A8C1_0x004D9290,
+                &OpenSHC::UI::MenuItems::RankingGames::Skirmish_SortAIOpponentOrder)
+            Skirmish_SortAIOpponentOrder;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004D9400,
+                &OpenSHC::UI::MenuItems::RankingGames::Skirmish_PrepareLeaderboardView)
+            Skirmish_PrepareLeaderboardView;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x004D9730,
                 &OpenSHC::UI::MenuItems::RankingGames::MenuItemActionHandler_RankingGames_Main)
             MenuItemActionHandler_RankingGames_Main;

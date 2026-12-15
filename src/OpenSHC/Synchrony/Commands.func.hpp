@@ -9,17 +9,11 @@
 #pragma once
 
 #include "OpenSHC/Synchrony/Commands.hpp"
+
+#include "crtdefs.h"
 namespace OpenSHC {
 namespace Synchrony {
     namespace Commands_Func {
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00429630,
-            &OpenSHC::Synchrony::Commands::QueueChangeGameIntensityOrBalance)
-        QueueChangeGameIntensityOrBalance;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00465700, &OpenSHC::Synchrony::Commands::QueueChangeTaxes)
-        QueueChangeTaxes;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00480640,
             &OpenSHC::Synchrony::Commands::InitialAnnounceReply)
@@ -336,6 +330,10 @@ namespace Synchrony {
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00486530,
             &OpenSHC::Synchrony::Commands::ActiveTacticalPowers)
         ActiveTacticalPowers;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(char* dest, size_t size, undefined4 playerID), false,
+            Address::SHC_3BB0A8C1_0x00488480, &OpenSHC::Synchrony::Commands::MemCopyFromParameter)
+        MemCopyFromParameter;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004893C0,
             &OpenSHC::Synchrony::Commands::InitialAnnounceToHost)

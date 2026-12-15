@@ -44,6 +44,10 @@ namespace Map {
 
         void __cdecl UpdateRockFunc16();
 
+        void __cdecl VersionUpgradeRemoveCertainRockTypesUnk();
+
+        void __cdecl UpgradeRemoveRocksBeyond1000();
+
     } // namespace Rocks
 } // namespace Map
 } // namespace OpenSHC

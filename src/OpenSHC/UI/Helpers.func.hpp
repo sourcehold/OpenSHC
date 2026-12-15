@@ -9,9 +9,6 @@
 #pragma once
 
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
-#include "OpenSHC/Map/Buildings/BuildingType.hpp"
-#include "OpenSHC/Map/Units/EuroRecruitableState.hpp"
-#include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/UI/Helpers.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -21,9 +18,6 @@ namespace UI {
     namespace Helpers_Func {
 
         using OpenSHC::Map::Buildings::BuildingFailReasonEnum;
-        using OpenSHC::Map::Buildings::BuildingType;
-        using OpenSHC::Map::Units::EuroRecruitableState;
-        using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         MACRO_FUNCTION_RESOLVER(
@@ -102,34 +96,6 @@ namespace UI {
             &OpenSHC::UI::Helpers::SetCursorDependingOnProgramState)
         SetCursorDependingOnProgramState;
 
-        MACRO_FUNCTION_RESOLVER(EuroRecruitableState(__cdecl*)(int barrackUnitIdUnk), false,
-            Address::SHC_3BB0A8C1_0x00464DA0, &OpenSHC::UI::Helpers::IsEuroUnitRecruitableUnk)
-        IsEuroUnitRecruitableUnk;
-
-        MACRO_FUNCTION_RESOLVER(EuroRecruitableState(__cdecl*)(UnitType unitType), false,
-            Address::SHC_3BB0A8C1_0x00464E80, &OpenSHC::UI::Helpers::GetUnitRecruitPermission)
-        GetUnitRecruitPermission;
-
-        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x00465040,
-            &OpenSHC::UI::Helpers::HasEnoughGold)
-        HasEnoughGold;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00465080,
-            &OpenSHC::UI::Helpers::CheckIfEnoughGoldForLadderman)
-        CheckIfEnoughGoldForLadderman;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004650A0, &OpenSHC::UI::Helpers::CheckIfEnoughGoldForMonk)
-        CheckIfEnoughGoldForMonk;
-
-        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(UnitType param_1), false, Address::SHC_3BB0A8C1_0x004650C0,
-            &OpenSHC::UI::Helpers::CheckGoldResource)
-        CheckGoldResource;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004650F0,
-            &OpenSHC::UI::Helpers::CheckIfEnoughGoldForTunneler)
-        CheckIfEnoughGoldForTunneler;
-
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00466E00,
             &OpenSHC::UI::Helpers::SetEnoughGoldForRequestedUnitToTrueUnk)
         SetEnoughGoldForRequestedUnitToTrueUnk;
@@ -138,10 +104,6 @@ namespace UI {
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00466E10, &OpenSHC::UI::Helpers::DisableMercPostPortraits)
         DisableMercPostPortraits;
 
-        MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0046CF90,
-            &OpenSHC::UI::Helpers::TicksSinceCounterStart)
-        TicksSinceCounterStart;
-
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00493050,
             &OpenSHC::UI::Helpers::SetupPreviewMinimapDataUnk)
         SetupPreviewMinimapDataUnk;
@@ -149,10 +111,6 @@ namespace UI {
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x00495800,
             &OpenSHC::UI::Helpers::ShowProgressBarSaveLoadDialog)
         ShowProgressBarSaveLoadDialog;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004AC650, &OpenSHC::UI::Helpers::BuildEnemyPlayerList)
-        BuildEnemyPlayerList;
 
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004AE7C0, &OpenSHC::UI::Helpers::ClearLobbyHoveredAI)
@@ -173,38 +131,6 @@ namespace UI {
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004B9610,
             &OpenSHC::UI::Helpers::CaptureCurrentTimeToUnknownTime01)
         CaptureCurrentTimeToUnknownTime01;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x004BC5F0,
-            &OpenSHC::UI::Helpers::InitTutorialStepTransition)
-        InitTutorialStepTransition;
-
-        MACRO_FUNCTION_RESOLVER(undefined4(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BC620,
-            &OpenSHC::UI::Helpers::GetCurrentTutorialStep)
-        GetCurrentTutorialStep;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x004BC630,
-            &OpenSHC::UI::Helpers::RecordTutorialPlayerAction)
-        RecordTutorialPlayerAction;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, BuildingType buildingType), false,
-            Address::SHC_3BB0A8C1_0x004BC690, &OpenSHC::UI::Helpers::SetTutorialBuildingActionState)
-        SetTutorialBuildingActionState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BC6C0,
-            &OpenSHC::UI::Helpers::ResetTutorialActionTrackers)
-        ResetTutorialActionTrackers;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BC6F0, &OpenSHC::UI::Helpers::InitTutorialState)
-        InitTutorialState;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BC770,
-            &OpenSHC::UI::Helpers::SetTutorialHintActiveWithTimestamp)
-        SetTutorialHintActiveWithTimestamp;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BD1B0,
-            &OpenSHC::UI::Helpers::UpdateTutorialStepAndProgress)
-        UpdateTutorialStepAndProgress;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004D6F60,
             &OpenSHC::UI::Helpers::ParseCampaignMapHotspotBitmap)

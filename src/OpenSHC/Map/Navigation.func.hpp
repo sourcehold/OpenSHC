@@ -37,10 +37,6 @@ namespace Map {
             &OpenSHC::Map::Navigation::UpdateClimbDataState07)
         UpdateClimbDataState07;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int unitID), false, Address::SHC_3BB0A8C1_0x00530720,
-            &OpenSHC::Map::Navigation::UpdateLadderman_SetClimbData)
-        UpdateLadderman_SetClimbData;
-
     } // namespace Navigation_Func
 } // namespace Map
 } // namespace OpenSHC

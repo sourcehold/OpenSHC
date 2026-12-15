@@ -15,23 +15,19 @@ namespace Game {
 
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        void __cdecl SetupSkirmishBalanceAndOrIntensity();
-
-        void __cdecl RecalculateAllies();
-
         void __cdecl SetupSkirmishMode(int skirmishTrailMission);
 
         void __cdecl StoreLocalTime();
 
         BOOLEnum __cdecl StoreCurrentGameIntoTemporarySKMasterEntry(int score);
 
+        void __cdecl ReadSkMasters2();
+
+        void __cdecl WriteSkMasters2();
+
         void __cdecl StoreGameIntoSKMasters(int score);
 
         void __cdecl SkirmishLeaderboard_DeleteEntry(int index);
-
-        void __cdecl Skirmish_SortAIOpponentOrder(int reverseOrder);
-
-        void __cdecl Skirmish_PrepareLeaderboardView();
 
     } // namespace Skirmish
 } // namespace Game

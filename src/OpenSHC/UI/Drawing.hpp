@@ -9,6 +9,10 @@
 #pragma once
 
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+
+#include "WinDef.h"
+#include "ddraw.h"
+#include "winnt.h"
 namespace OpenSHC {
 namespace UI {
     namespace Drawing {
@@ -41,13 +45,11 @@ namespace UI {
 
         uint __cdecl TransformToCurrentModeColor(int red, int green, int blue);
 
+        HRESULT __stdcall EnumDisplayModesCallback(DDSURFACEDESC* displayDesc, LPVOID userParam);
+
         void __cdecl RenderLoadAndSaveBar(int progressValueUnk);
 
         void __cdecl RenderScenarioButtonWithText(int textNumInGroup);
-
-        void __cdecl RenderAnimatedTutorialFloatOverlay(int param_1, int param_2);
-
-        void __cdecl RenderTutorialFloatForUIElement(int param_1);
 
         void __cdecl RenderGreatestLordScreen();
 

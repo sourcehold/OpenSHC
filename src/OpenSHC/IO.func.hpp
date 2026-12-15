@@ -10,16 +10,10 @@
 
 #include "OpenSHC/IO.hpp"
 #include "OpenSHC/IO/Base64State.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace IO_Func {
 
     using OpenSHC::IO::Base64State;
-    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
-
-    MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(int* param_1, int* param_2), false, Address::SHC_3BB0A8C1_0x0041A740, &OpenSHC::IO::SwapInts)
-    SwapInts;
 
     MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(Base64State* state), false, Address::SHC_3BB0A8C1_0x00487080, &OpenSHC::IO::Base64EncodeInit)
@@ -32,16 +26,6 @@ namespace IO_Func {
     MACRO_FUNCTION_RESOLVER(int(__cdecl*)(char* input, int length, char* output, Base64State* state), false,
         Address::SHC_3BB0A8C1_0x004870B0, &OpenSHC::IO::Base64Encode)
     Base64Encode;
-
-    MACRO_FUNCTION_RESOLVER(
-        BOOLEnum(__cdecl*)(char* param_1), false, Address::SHC_3BB0A8C1_0x004BC5B0, &OpenSHC::IO::FileExists)
-    FileExists;
-
-    MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004D5010, &OpenSHC::IO::ReadSkMasters2)
-    ReadSkMasters2;
-
-    MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004D5180, &OpenSHC::IO::WriteSkMasters2)
-    WriteSkMasters2;
 
 } // namespace IO_Func
 } // namespace OpenSHC

@@ -17,6 +17,10 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004274F0,
+                &OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData)
+            InitSkirmishLobbyData;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00427740,
                 &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectHeader)
             MenuItemRenderFunction_LobbyMenu_MapSelectHeader;
@@ -24,6 +28,18 @@ namespace UI {
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00427810,
                 &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons)
             MenuItemRenderFunction_LobbyMenu_PlayerListAndNpcButtons;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int playerID), false, Address::SHC_3BB0A8C1_0x00428050,
+                &OpenSHC::UI::MenuItems::LobbyMenu::ResetAiVariationArrayValue)
+            ResetAiVariationArrayValue;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x00428480,
+                &OpenSHC::UI::MenuItems::LobbyMenu::PutPlayerIntoRandomSlot)
+            PutPlayerIntoRandomSlot;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int playerID), false, Address::SHC_3BB0A8C1_0x004285C0,
+                &OpenSHC::UI::MenuItems::LobbyMenu::RemovePositionOfPlayer)
+            RemovePositionOfPlayer;
 
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x004285F0,
                 &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapDesc)
@@ -41,6 +57,14 @@ namespace UI {
                 &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapDescScrollbar)
             MenuItemRenderFunction_LobbyMenu_MapDescScrollbar;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00429630,
+                &OpenSHC::UI::MenuItems::LobbyMenu::QueueChangeGameIntensityOrBalance)
+            QueueChangeGameIntensityOrBalance;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00429710,
+                &OpenSHC::UI::MenuItems::LobbyMenu::SetupSkirmishBalanceAndOrIntensity)
+            SetupSkirmishBalanceAndOrIntensity;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x0042A480,
                 &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_SkirmishTypeAndBalance)
             MenuItemRenderFunction_LobbyMenu_SkirmishTypeAndBalance;
@@ -49,9 +73,17 @@ namespace UI {
                 &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_SkirmishTypeAndBalance)
             MenuItemActionHandler_LobbyMenu_SkirmishTypeAndBalance;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0042A8E0,
+                &OpenSHC::UI::MenuItems::LobbyMenu::SetAIPlayerNickNames)
+            SetAIPlayerNickNames;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x0042AC40,
                 &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_Unknown)
             MenuItemRenderFunction_LobbyMenu_Unknown;
+
+            MACRO_FUNCTION_RESOLVER(int(__cdecl*)(int playerID), false, Address::SHC_3BB0A8C1_0x0042AC60,
+                &OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition)
+            GetPlayerPosition;
 
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x0042AC90,
                 &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemRenderFunction_LobbyMenu_ChatBox)

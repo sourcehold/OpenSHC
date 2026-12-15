@@ -70,6 +70,10 @@ namespace UI {
 
         void __cdecl RenderScrollingCreditsTextFrame(float param_1);
 
+        void __cdecl ProcessCreditsScriptCommands();
+
+        void __cdecl RenderActiveCreditsElements();
+
     } // namespace Credits
 } // namespace UI
 } // namespace OpenSHC

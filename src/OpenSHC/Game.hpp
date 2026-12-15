@@ -8,15 +8,14 @@
 
 #pragma once
 
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace Game {
 
-    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+    void __cdecl ProcessUnitValueLoss(int value);
 
-    void __cdecl UpdateUnitValueLoss(int value);
+    void __cdecl VersionUpgradeValidateLadyAndJesterUnitRefs();
 
-    BOOLEnum __cdecl Tutorial_IsActionAllowed(undefined4 actionType, int actionParam);
+    void __cdecl VersionUpgradeInitPopularityAndRecruitableDefaults();
 
 } // namespace Game
 } // namespace OpenSHC

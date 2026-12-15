@@ -22,6 +22,22 @@ namespace Map {
             int(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0051BE20, &OpenSHC::Map::Units::FindFirstOpponentWithKeep)
         FindFirstOpponentWithKeep;
 
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00523E00,
+            &OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_142)
+        UpgradeMapTribesStateVersionTo_142;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00523E30,
+            &OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_Unknown1)
+        UpgradeMapTribesStateVersionTo_Unknown1;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00523EB0,
+            &OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_Unknown2)
+        UpgradeMapTribesStateVersionTo_Unknown2;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int unitID), false, Address::SHC_3BB0A8C1_0x00530720,
+            &OpenSHC::Map::Units::UpdateLaddermanSetClimbData)
+        UpdateLaddermanSetClimbData;
+
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(int unitID), false, Address::SHC_3BB0A8C1_0x00530760, &OpenSHC::Map::Units::DetachLadderman)
         DetachLadderman;
@@ -73,6 +89,58 @@ namespace Map {
         MACRO_FUNCTION_RESOLVER(
             BOOLEnum(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053A020, &OpenSHC::Map::Units::CurrentUnitHasHealer)
         CurrentUnitHasHealer;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B1F0, &OpenSHC::Map::Units::UpgradeMapUnitsTo_117)
+        UpgradeMapUnitsTo_117;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B260,
+            &OpenSHC::Map::Units::UpgradeMapUnitsTo_UnknownVersion2)
+        UpgradeMapUnitsTo_UnknownVersion2;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B310, &OpenSHC::Map::Units::UpgradeMapUnitsTo_114)
+        UpgradeMapUnitsTo_114;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B340, &OpenSHC::Map::Units::UpgradeMapUnitsTo_112)
+        UpgradeMapUnitsTo_112;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B380, &OpenSHC::Map::Units::UpgradeMapUnitsTo_100)
+        UpgradeMapUnitsTo_100;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B3E0,
+            &OpenSHC::Map::Units::UpgradeMapUnitsTo_UnknownVersion1)
+        UpgradeMapUnitsTo_UnknownVersion1;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B4F0,
+            &OpenSHC::Map::Units::UpgradeMapUnitsAttackTileLogicTo_122)
+        UpgradeMapUnitsAttackTileLogicTo_122;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B530, &OpenSHC::Map::Units::UpgradeMapUnitsTo_130)
+        UpgradeMapUnitsTo_130;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B570, &OpenSHC::Map::Units::UpgradeMapUnitsTo_149)
+        UpgradeMapUnitsTo_149;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B5A0, &OpenSHC::Map::Units::UpgradeMapUnitsTo_154)
+        UpgradeMapUnitsTo_154;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B5E0, &OpenSHC::Map::Units::UpgradeMapUnitsTo_155)
+        UpgradeMapUnitsTo_155;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B610,
+            &OpenSHC::Map::Units::VersionUpgradeMapUnitsLordHealthTo_169)
+        VersionUpgradeMapUnitsLordHealthTo_169;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053B800, &OpenSHC::Map::Units::UpgradeMapUnitsTo_170)
+        UpgradeMapUnitsTo_170;
 
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0053BC20, &OpenSHC::Map::Units::UpdateBurningMan)

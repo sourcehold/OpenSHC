@@ -132,6 +132,46 @@ namespace Map {
 
         void __cdecl UpdateGoodBuildingDancingBear();
 
+        void __cdecl VersionUpgradeSetUndamagedBuildingHealthToValue();
+
+        void __cdecl VersionUpgradeFirst9Buildings();
+
+        void __cdecl VersionUpgradeBuildingField1();
+
+        void __cdecl VersionUpgradeBuildingFlag1();
+
+        void __cdecl VersionUpgradeBuildingProperties1(int version);
+
+        void __cdecl VersionUpgradeSetDairyCheeseToZero();
+
+        void __cdecl VersionUpgradeTowerLogicLayer();
+
+        void __cdecl VersionUpgradeSetHovelBuildOrder();
+
+        void __cdecl VersionUpgradeSetBuildingsEmployeeCountToValue();
+
+        void __cdecl VersionUpgradeUpgradeBuildingField2();
+
+        void __cdecl VersionUpgradeSolitaryMapBuildingField3();
+
+        void __cdecl VersionUpgradeLogicAndDisplayLayerForDairyFarms();
+
+        void __cdecl VersionUpgradeDestroyDrawbridgesInFirst10Buildings();
+
+        void __cdecl VersionUpgradePitchDitchBuildingIntoPitchDitchObject();
+
+        void __cdecl VersionUpgradeKillingPitField();
+
+        void __cdecl VersionUpgradeBuildingField4();
+
+        void __cdecl VersionUpgradeClearBuildings1000AndHigher();
+
+        void __cdecl VersionUpgradeKnightsAndStables();
+
+        void __cdecl VersionUpgradeOutpostField();
+
+        void __cdecl SwapInts(int* param_1, int* param_2);
+
         void __cdecl UpdateOxTether();
 
         void __cdecl UpdateIronMine();
@@ -169,6 +209,8 @@ namespace Map {
         void __cdecl UpdateGateHouseSmall();
 
         void __cdecl UpdateWoodGate1();
+
+        void __cdecl VersionUpgradeResetTeams();
 
     } // namespace Buildings
 } // namespace Map

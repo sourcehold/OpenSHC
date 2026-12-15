@@ -29,20 +29,8 @@ namespace Rendering_Func {
     InitializeColors;
 
     MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0046CF10, &OpenSHC::Rendering::TicksStartCounter)
-    TicksStartCounter;
-
-    MACRO_FUNCTION_RESOLVER(
         int(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004B2A60, &OpenSHC::Rendering::ViewportBasedTileNumber)
     ViewportBasedTileNumber;
-
-    MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004E0A50, &OpenSHC::Rendering::ProcessCreditsScriptCommands)
-    ProcessCreditsScriptCommands;
-
-    MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004E12C0, &OpenSHC::Rendering::RenderActiveCreditsElements)
-    RenderActiveCreditsElements;
 
 } // namespace Rendering_Func
 } // namespace OpenSHC
