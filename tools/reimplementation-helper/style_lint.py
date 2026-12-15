@@ -92,6 +92,38 @@ def asm_lines(code):
     return inside
 
 
+SELF_ASSIGN = re.compile(r'(?m)^([ \t]*)(\*?(?:\w|::|->|\.|\[[^\]\n;]*\])+)\s*=\s*([^;{}]*?);')
+PREC = {'*': 5, '/': 5, '%': 5, '+': 6, '-': 6, '<<': 7, '>>': 7, '<': 9, '>': 9, '<=': 9, '>=': 9, '==': 10,
+        '!=': 10, '&': 11, '^': 12, '|': 13, '&&': 14, '||': 15, '?': 16}
+OP_TOKEN = re.compile(r'<<|>>|<=|>=|==|!=|&&|\|\||[-+*/%<>&^|?]')
+
+
+def top_ops(e):
+    """The binary operators of expression e outside brackets (a unary sign or `*` after an operator skipped)."""
+    ops, depth, i, prev = [], 0, 0, ''
+    while i < len(e):
+        c = e[i]
+        if c in '([':
+            depth += 1
+        elif c in ')]':
+            depth -= 1
+        elif depth == 0:
+            if e.startswith('->', i):
+                i, prev = i + 2, 'x'
+                continue
+            m = OP_TOKEN.match(e, i)
+            if m:
+                if prev and prev not in '([' and prev != 'op':
+                    ops.append(m.group(0))
+                prev = 'op'
+                i += len(m.group(0))
+                continue
+        if not c.isspace():
+            prev = c
+        i += 1
+    return ops
+
+
 def check_file(path, text):
     """-> [(rule, line_no, message)] for one file."""
     out = []
@@ -126,6 +158,28 @@ def check_file(path, text):
     for i, line in enumerate(code):
         if re.search(r'[-+]\s*\+\s*-|\+\s*-\s*\d', line):
             out.append((15, i + 1, 'writes `+ -N`; the readable form is `- N`'))
+
+    # --- rule 29: self-operations ------------------------------------------
+    # `x = x op e;` (clang-format may have wrapped it) where `x op= e` means the same: e holds no top-level
+    # operator that binds looser than op, nor the same op unless it is associative.
+    joined = '\n'.join(code)
+    starts = [0]
+    for l in code:
+        starts.append(starts[-1] + len(l) + 1)
+    in_asm = asm_lines(code)
+    for m in SELF_ASSIGN.finditer(joined):
+        i = next(k for k in range(len(starts)) if starts[k + 1] > m.start(2))
+        lhs = re.sub(r'\s+', '', m.group(2))
+        if i in in_asm or re.match(r'(return|case|else)\b', lhs) or reasoned(i):
+            continue
+        rhs = re.sub(r'\s+', '', m.group(3))
+        for op in ('<<', '>>', '+', '-', '*', '|', '&', '^'):
+            if not rhs.startswith(lhs + op) or rhs[len(lhs) + len(op):][:1] in (op[-1], '='):
+                continue
+            e = rhs[len(lhs) + len(op):]
+            if all(PREC[o] < PREC[op] or (o == op and op in '+*|&^') for o in top_ops(e)):
+                out.append((29, i + 1, '`%s = %s%s...`; write `%s %s= ...`' % (lhs, lhs, op, lhs, op)))
+            break
 
     # --- rule 16: decompiler names -----------------------------------------
     names = {}
@@ -370,6 +424,7 @@ RULE_TITLES = {
     22: 'Prefer descriptive code',
     23: 'Prefer if-else over ternary',
     24: 'Declare variables upon first use',
+    29: 'Use self-operations (`x += 4`, `x++`)',
 }
 
 
