@@ -190,6 +190,13 @@ All do-while and while loops should be rewritten as for-loops.
 
 **neutral** (usually better).
 
+A `while (c)` is always `for (; c;)` to the compiler. A `do`/`while` is not: its first pass runs before any test,
+and a `for` adds the entry test unless MSVC can prove it true. It can when the loop counts from a literal towards a
+literal or `countof` bound the start already satisfies (`i = 0; do { ...; i++; } while (i < 9);`), so convert
+those. Keep the `do` when the bound is only known at run time: `extinguishBuildingFire`'s walk up to
+`constructionTileCount` gains a `cmp`/`jle` in front of the loop as a `for` (96.2% -> 93.8%). Keep it too when the
+condition is not a counter at all, rather than writing `for (;;)` with a `break` at the end.
+
 ## 10. Declaration order outranks loop shape
 
 A `while` that a `for` would say better can usually become one, see rule 9, but the conversion must not reorder the
