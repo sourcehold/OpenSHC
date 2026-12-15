@@ -1,5 +1,6 @@
+#include "../InGameMenu.func.hpp"
+
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/UI/MenuItems/InGameMenu.func.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonUnknownZero.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"

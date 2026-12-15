@@ -1,4 +1,5 @@
-#include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "../GameSynchronyState.func.hpp"
+
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"

@@ -1,6 +1,6 @@
-#include "../../Map.func.hpp"
+#include "../MapPropertiesState.func.hpp"
 
-#include "OpenSHC/Map/MapPropertiesState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"

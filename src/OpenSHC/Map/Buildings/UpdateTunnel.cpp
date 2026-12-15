@@ -1,5 +1,6 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"

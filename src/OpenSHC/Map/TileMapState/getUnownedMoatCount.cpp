@@ -1,4 +1,4 @@
-#include "OpenSHC/Map/TileMapState.hpp"
+#include "../TileMapState.hpp"
 
 namespace OpenSHC {
 namespace Map {

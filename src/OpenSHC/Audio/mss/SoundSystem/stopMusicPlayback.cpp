@@ -1,4 +1,5 @@
 #include "../SoundSystem.func.hpp"
+
 namespace OpenSHC {
 namespace Audio {
     namespace MSS {

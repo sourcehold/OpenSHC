@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/LandscapeState.func.hpp"
+#include "../LandscapeState.func.hpp"
+
 #include "OpenSHC/Map/Version.func.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 

@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/MenuItem.func.hpp"
+#include "../MenuItem.func.hpp"
+
 #include "OpenSHC/UI/Enums/MenuItemType.hpp"
 #include "OpenSHC/UI/Enums/MenuItemTypeInt.hpp"
 

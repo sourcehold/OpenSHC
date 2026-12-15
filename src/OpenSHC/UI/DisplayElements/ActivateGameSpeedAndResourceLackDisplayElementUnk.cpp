@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/DisplayElements.func.hpp"
+#include "../DisplayElements.func.hpp"
+
 #include "OpenSHC/UI/DisplayElement.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 

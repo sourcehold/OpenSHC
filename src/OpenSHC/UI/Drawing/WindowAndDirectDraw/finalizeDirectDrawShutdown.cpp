@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
+#include "../WindowAndDirectDraw.func.hpp"
+
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 namespace OpenSHC {

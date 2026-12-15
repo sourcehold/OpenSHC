@@ -1,4 +1,5 @@
-#include "OpenSHC/Global.func.hpp"
+#include "../Global.func.hpp"
+
 #include "OpenSHC/OS.func.hpp"
 
 namespace OpenSHC {

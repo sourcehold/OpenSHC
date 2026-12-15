@@ -1,6 +1,6 @@
-#include "../../../Map.func.hpp"
+#include "../EntityState.func.hpp"
 
-#include "OpenSHC/Map/Entities/EntityState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"

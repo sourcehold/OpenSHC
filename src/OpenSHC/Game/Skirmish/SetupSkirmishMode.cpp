@@ -1,6 +1,6 @@
-#include "../../Game.func.hpp"
 #include "../Skirmish.func.hpp"
 
+#include "OpenSHC/Game.func.hpp"
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"

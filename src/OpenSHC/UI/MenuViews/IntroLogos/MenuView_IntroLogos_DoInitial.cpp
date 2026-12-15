@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/MenuViews/IntroLogos.func.hpp"
+#include "../IntroLogos.func.hpp"
+
 #include "OpenSHC/UI/Menu.hpp"
 
 #include "OpenSHC/Globals/DAT_IntroTimestamp.hpp"

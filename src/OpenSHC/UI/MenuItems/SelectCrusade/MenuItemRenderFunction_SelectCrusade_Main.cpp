@@ -1,5 +1,6 @@
+#include "../SelectCrusade.func.hpp"
+
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
-#include "OpenSHC/UI/MenuItems/SelectCrusade.func.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"

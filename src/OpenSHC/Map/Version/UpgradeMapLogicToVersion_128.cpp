@@ -1,5 +1,6 @@
+#include "../Version.func.hpp"
+
 #include "OpenSHC/Map/TileMapState.func.hpp"
-#include "OpenSHC/Map/Version.func.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"

@@ -1,5 +1,6 @@
-#include "../../../Map.func.hpp"
 #include "../EntityState.func.hpp"
+
+#include "OpenSHC/Map.func.hpp"
 
 #include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"

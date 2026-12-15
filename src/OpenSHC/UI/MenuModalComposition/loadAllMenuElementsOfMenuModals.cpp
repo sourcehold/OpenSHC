@@ -1,5 +1,6 @@
+#include "../MenuModalComposition.func.hpp"
+
 #include "OpenSHC/UI/Menu.func.hpp"
-#include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/Menu.hpp"
 #include "OpenSHC/UI/MenuModal.hpp"
 

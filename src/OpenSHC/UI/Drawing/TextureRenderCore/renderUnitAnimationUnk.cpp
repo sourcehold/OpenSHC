@@ -1,6 +1,7 @@
+#include "../TextureRenderCore.hpp"
+
 #include "OpenSHC/IO/Graphics/TgxToken.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
-#include "OpenSHC/UI/Drawing/TextureRenderCore.hpp"
 
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_CurrentlyRenderedSpriteID.hpp"

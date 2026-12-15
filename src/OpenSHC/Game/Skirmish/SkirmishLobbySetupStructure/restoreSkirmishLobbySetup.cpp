@@ -1,6 +1,6 @@
-#include "../../../Game.func.hpp"
 #include "../SkirmishLobbySetupStructure.func.hpp"
 
+#include "OpenSHC/Game.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"

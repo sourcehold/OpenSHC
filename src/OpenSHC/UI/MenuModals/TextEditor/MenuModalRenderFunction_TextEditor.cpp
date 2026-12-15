@@ -1,5 +1,6 @@
+#include "../TextEditor.func.hpp"
+
 #include "OpenSHC/Text/TextEditorState.func.hpp"
-#include "OpenSHC/UI/MenuModals/TextEditor.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TextEditorState.hpp"
 

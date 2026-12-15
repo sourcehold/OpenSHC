@@ -1,4 +1,5 @@
-#include "OpenSHC/Synchrony.func.hpp"
+#include "../Synchrony.func.hpp"
+
 #include "OpenSHC/UI/MenuItems/ProgressBarBox.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"

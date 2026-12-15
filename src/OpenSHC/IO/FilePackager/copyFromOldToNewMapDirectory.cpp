@@ -1,4 +1,4 @@
-#include "OpenSHC/IO/FilePackager.func.hpp"
+#include "../FilePackager.func.hpp"
 
 namespace OpenSHC {
 namespace IO {

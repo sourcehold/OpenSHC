@@ -1,6 +1,6 @@
-#include "../../Map.func.hpp"
 #include "../Entities.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Entities/Enums/EntityLogicalState.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"

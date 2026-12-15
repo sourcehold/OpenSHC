@@ -1,4 +1,4 @@
-#include "OpenSHC/Global/UnknownClass1.hpp"
+#include "../UnknownClass1.hpp"
 
 namespace OpenSHC {
 namespace Global {

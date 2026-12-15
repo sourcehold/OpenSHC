@@ -1,6 +1,6 @@
-#include "../../../Map.func.hpp"
+#include "../TribesState.func.hpp"
 
-#include "OpenSHC/Map/Units/TribesState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/AI/Siege/SiegeUnitCounts.hpp"
 #include "OpenSHC/AI/Tribes/AITribeType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"

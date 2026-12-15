@@ -1,5 +1,6 @@
+#include "../Rendering.func.hpp"
+
 #include "OpenSHC/Audio/mss/SoundSystem.func.hpp"
-#include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"

@@ -1,6 +1,6 @@
-#include "../../Map.func.hpp"
 #include "../WildlifeState.func.hpp"
 
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"

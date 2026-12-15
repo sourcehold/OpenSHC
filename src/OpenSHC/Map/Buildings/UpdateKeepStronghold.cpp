@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Buildings.func.hpp"
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/Game/GameMode2.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"

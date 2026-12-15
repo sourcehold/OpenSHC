@@ -1,6 +1,6 @@
-#include "../../Map.func.hpp"
+#include "../LandscapeState.func.hpp"
 
-#include "OpenSHC/Map/LandscapeState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"

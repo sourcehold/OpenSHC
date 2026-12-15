@@ -1,4 +1,4 @@
-#include "OpenSHC/Synchrony.func.hpp"
+#include "../Synchrony.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 

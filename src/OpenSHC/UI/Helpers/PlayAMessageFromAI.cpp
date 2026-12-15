@@ -1,5 +1,6 @@
+#include "../Helpers.func.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 
 #include "OpenSHC/Globals/DAT_MissionAestheticsDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_SFXState.hpp"
@@ -20,9 +21,8 @@ namespace UI {
         void PlayAMessageFromAI(uint messageIndex, int speakerIndex)
         {
             if (messageIndex <= 16 && speakerIndex - 1U <= 32) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                    (char const*)DAT_MissionAestheticsDefinedData::instance
-                        .field_0x170[speakerIndex * 17 + messageIndex - 12]);
+                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)((char const*)
+                        DAT_MissionAestheticsDefinedData::instance.field_0x170[speakerIndex * 17 + messageIndex - 12]);
             }
         }
 

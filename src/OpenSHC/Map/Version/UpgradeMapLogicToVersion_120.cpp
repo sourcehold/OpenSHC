@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Version.func.hpp"
+#include "../Version.func.hpp"
+
 #include "OpenSHC/Map/MapConstants.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
@@ -23,8 +24,10 @@ namespace Map {
                 int sum = 0;
                 int i;
                 for (i = 0; i < 8; ++i) {
-                    int neighbour = ((int*)DAT_TileMapState::instance.directionTranslationMatrix)
-                                        [DAT_UnitPropertiesDefinedData::instance.field_0x11cb4[i] + y * 8]
+                    int neighbour
+                        = ((int*)DAT_TileMapState::instance
+                                  .directionTranslationMatrix)[DAT_UnitPropertiesDefinedData::instance.field_0x11cb4[i]
+                              + y * 8]
                         + i;
                     int neighbourLogic = DAT_TileMapState::instance.LogicLayer[neighbour];
                     if ((neighbourLogic & 0x800) == 0) {

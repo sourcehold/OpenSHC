@@ -1,7 +1,8 @@
+#include "../Buildings.func.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -298,11 +299,9 @@ namespace Map {
                     if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 4) {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a = 1;
                     }
-                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a
-                    == 1) {
+                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 1) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a = 2;
-                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a
-                    == 2) {
+                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 2) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a = 0;
                 }
             }
@@ -394,8 +393,7 @@ namespace Map {
                     if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a == 2) {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e = 1;
                     }
-                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e
-                    == 1) {
+                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e == 1) {
                     DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11e = 0;
                     MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::addResourceToStockpile,
                         DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance,

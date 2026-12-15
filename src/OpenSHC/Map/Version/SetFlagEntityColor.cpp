@@ -1,4 +1,5 @@
-#include "OpenSHC/Map/Version.func.hpp"
+#include "../Version.func.hpp"
+
 #include "OpenSHC/Map/Entities/Entity.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 

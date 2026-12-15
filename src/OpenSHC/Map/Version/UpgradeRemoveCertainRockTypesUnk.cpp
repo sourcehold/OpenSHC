@@ -1,5 +1,6 @@
+#include "../Version.func.hpp"
+
 #include "OpenSHC/Map/LandscapeState.func.hpp"
-#include "OpenSHC/Map/Version.func.hpp"
 
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"

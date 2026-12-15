@@ -1,4 +1,4 @@
-#include "OpenSHC/UI/MenuItems/Unused.func.hpp"
+#include "../Unused.func.hpp"
 
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 

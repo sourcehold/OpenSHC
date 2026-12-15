@@ -1,4 +1,5 @@
-#include "OpenSHC/Synchrony/Commands.func.hpp"
+#include "../Commands.func.hpp"
+
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 

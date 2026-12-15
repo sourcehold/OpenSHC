@@ -1,7 +1,8 @@
+#include "../RankingGames.func.hpp"
+
 #include "OpenSHC/Game/Skirmish.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
-#include "OpenSHC/UI/MenuViews/RankingGames.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed27a0.hpp"

@@ -1,4 +1,5 @@
-#include "OpenSHC/UI/GreatestLord.func.hpp"
+#include "../GreatestLord.func.hpp"
+
 #include "OpenSHC/AI/AIType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"

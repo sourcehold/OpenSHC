@@ -1,5 +1,6 @@
+#include "../Version.func.hpp"
+
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
-#include "OpenSHC/Map/Version.func.hpp"
 #include "OpenSHC/Map/Entities/Entity.hpp"
 
 #include "OpenSHC/Globals/DAT_CurrentEntityID.hpp"

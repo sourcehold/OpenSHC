@@ -1,5 +1,6 @@
+#include "../DebugDataCurrentPlayerData.func.hpp"
+
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/UI/MenuModals/DebugDataCurrentPlayerData.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 

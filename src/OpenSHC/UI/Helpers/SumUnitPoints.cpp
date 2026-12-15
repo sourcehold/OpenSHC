@@ -1,5 +1,6 @@
+#include "../Helpers.func.hpp"
+
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 
 #include "OpenSHC/Globals/DAT_MapPropertiesState.hpp"
 

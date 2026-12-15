@@ -1,7 +1,7 @@
-#include "../../Map.func.hpp"
 #include "../LandscapeState.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"

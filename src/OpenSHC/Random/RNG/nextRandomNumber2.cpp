@@ -1,4 +1,3 @@
-
 #include "../RNG.func.hpp"
 
 namespace OpenSHC {

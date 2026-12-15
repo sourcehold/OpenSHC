@@ -1,5 +1,6 @@
+#include "../DisplayAiLordMessage.func.hpp"
+
 #include "OpenSHC/Rendering/Bink/AIMessageQueue.func.hpp"
-#include "OpenSHC/UI/MenuModals/DisplayAiLordMessage.func.hpp"
 
 #include "OpenSHC/Globals/DAT_VideoBikQueue.hpp"
 

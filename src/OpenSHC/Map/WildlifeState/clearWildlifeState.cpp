@@ -1,5 +1,6 @@
+#include "../WildlifeState.func.hpp"
+
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
-#include "OpenSHC/Map/WildlifeState.func.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_WildlifeState.hpp"

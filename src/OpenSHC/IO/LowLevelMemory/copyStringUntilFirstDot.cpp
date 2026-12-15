@@ -1,4 +1,4 @@
-#include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "../LowLevelMemory.func.hpp"
 
 namespace OpenSHC {
 namespace IO {

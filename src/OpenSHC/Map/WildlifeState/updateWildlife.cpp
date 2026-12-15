@@ -1,6 +1,6 @@
-#include "../../Map.func.hpp"
+#include "../WildlifeState.func.hpp"
 
-#include "OpenSHC/Map/WildlifeState.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"

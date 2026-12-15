@@ -1,5 +1,6 @@
+#include "../MapPropertiesState.func.hpp"
+
 #include "OpenSHC/Game/ScenarioEvents/InGameEventUnionVersion.func.hpp"
-#include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Game/ScenarioEvents/InGameEventUnionVersion.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"

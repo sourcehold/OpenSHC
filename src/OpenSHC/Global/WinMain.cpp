@@ -1,10 +1,11 @@
+#include "../Global.func.hpp"
+
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/AI/AIVState.func.hpp"
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
-#include "OpenSHC/Global.func.hpp"
 #include "OpenSHC/IO.func.hpp"
 #include "OpenSHC/IO/BitMapState.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"

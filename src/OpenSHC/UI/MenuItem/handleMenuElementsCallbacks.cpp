@@ -1,7 +1,8 @@
+#include "../MenuItem.func.hpp"
+
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
-#include "OpenSHC/UI/MenuItem.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/Rendering/Enums/GmDataIndex.hpp"
 #include "OpenSHC/UI/Enums/MenuItemRenderFunctionType.hpp"

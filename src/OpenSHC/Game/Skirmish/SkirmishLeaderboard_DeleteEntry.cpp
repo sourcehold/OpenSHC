@@ -1,6 +1,6 @@
-#include "../../Game.func.hpp"
 #include "../Skirmish.func.hpp"
 
+#include "OpenSHC/Game.func.hpp"
 #include "OpenSHC/IO.func.hpp"
 
 #include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"

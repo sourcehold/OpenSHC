@@ -1,4 +1,4 @@
-#include "OpenSHC/UI/MenuItems/FindingNetworkSessions.func.hpp"
+#include "../FindingNetworkSessions.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
 

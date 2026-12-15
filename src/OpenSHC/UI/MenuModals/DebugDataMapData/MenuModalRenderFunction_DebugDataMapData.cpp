@@ -1,5 +1,6 @@
+#include "../DebugDataMapData.func.hpp"
+
 #include "OpenSHC/Map/WildlifeState.func.hpp"
-#include "OpenSHC/UI/MenuModals/DebugDataMapData.func.hpp"
 
 #include "OpenSHC/Globals/DAT_WildlifeState.hpp"
 

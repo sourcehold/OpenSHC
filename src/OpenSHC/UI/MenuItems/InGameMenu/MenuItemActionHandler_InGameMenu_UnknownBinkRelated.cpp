@@ -1,4 +1,4 @@
-#include "OpenSHC/UI/MenuItems/InGameMenu.func.hpp"
+#include "../InGameMenu.func.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
