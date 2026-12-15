@@ -14,7 +14,6 @@
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
-#include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
@@ -184,7 +183,9 @@ namespace UI {
                     }
                     tile = DAT_ViewportRenderState::instance.viewportState.cursorWallTile;
                 }
-                DAT_TileMapState::instance.MiscDisplayLayer[tile] |= Map::LogicHelpers::MD_DESTROY_PENDING;
+                // 0x400 is MD_DESTROY_PENDING; MiscDisplay.hpp for its name moves
+                // DisplayMapDescriptionAndAllocatePlayersToSlots, a later member of this unit: 96.5% -> 94.8%
+                DAT_TileMapState::instance.MiscDisplayLayer[tile] |= 0x400;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = tile;
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
                     DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_DESTROY2Unk);
