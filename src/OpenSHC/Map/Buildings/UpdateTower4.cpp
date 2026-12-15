@@ -3,6 +3,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -13,6 +14,8 @@
 
 namespace OpenSHC {
 namespace Map {
+
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0041EDA0
     void Buildings::UpdateTower4()
@@ -123,7 +126,7 @@ namespace Map {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].tileScanCountdown -= 1;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].tileScanCountdown == 0) {
                 i = 0;
-                int unitsOnTop = 0;
+                BOOLEnum unitsOnTop = FALSE;
                 do {
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, DAT_TileMapState::ptr)(i, 6);
@@ -137,7 +140,7 @@ namespace Map {
                                 + DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x
                                 + DAT_TileMapState::instance.buildingX]
                         != 0) {
-                        unitsOnTop = 1;
+                        unitsOnTop = TRUE;
                         break;
                     }
                     ++i;

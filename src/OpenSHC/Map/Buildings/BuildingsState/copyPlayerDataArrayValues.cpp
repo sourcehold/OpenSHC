@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_GameSynchronyState.hpp"
@@ -10,21 +11,24 @@ namespace OpenSHC {
 namespace Map {
     namespace Buildings {
 
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
         // FUNCTION: STRONGHOLDCRUSADER 0x0040A4E0
         void BuildingsState::copyPlayerDataArrayValues(int fromPlayerID, int toPlayerID)
         {
-            int found = 0;
+            BOOLEnum found = FALSE;
             for (int buildingID = 1; buildingID < 2000; ++buildingID) {
                 if (this->buildings[buildingID].logicalState == BLS_NORMAL
                     && this->buildings[buildingID].owner == fromPlayerID) {
                     this->buildings[buildingID].owner = toPlayerID;
-                    found = 1;
+                    found = TRUE;
                     if (DAT_GameSynchronyState::instance.currentGameMode != 0) {
                         this->buildings[buildingID].playerColorUnk = toPlayerID;
                     }
                 }
             }
-            if (found <= 0) {
+            // `<= FALSE` as the original tests it: `!found` compiles to je instead of jle
+            if (found <= FALSE) {
                 return;
             }
             DAT_GameState::instance.playerDataArray[toPlayerID]
