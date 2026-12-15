@@ -11,11 +11,11 @@
 namespace OpenSHC {
 namespace Game {
 
-    void __cdecl ProcessUnitValueLoss(int value);
-
     void __cdecl VersionUpgradeValidateLadyAndJesterUnitRefs();
 
     void __cdecl VersionUpgradeInitPopularityAndRecruitableDefaults();
+
+    void __cdecl VersionUpgradeResetTeams();
 
 } // namespace Game
 } // namespace OpenSHC

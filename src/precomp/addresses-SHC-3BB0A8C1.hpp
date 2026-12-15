@@ -18279,7 +18279,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0044A830 = 0x0044A830,
     // label: ProcessUnitValueLoss
-    // location: OpenSHC/Game
+    // location: OpenSHC/Audio/SFX
     // type: function
     SHC_3BB0A8C1_0x0044AA70 = 0x0044AA70,
     // label: ProcessUnitLossData
@@ -19971,7 +19971,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0045AD10 = 0x0045AD10,
     // label: VersionUpgradeResetTeams
-    // location: OpenSHC/Map/Buildings
+    // location: OpenSHC/Game
     // type: function
     SHC_3BB0A8C1_0x0045AE00 = 0x0045AE00,
     // label: addBuildingInRegistry

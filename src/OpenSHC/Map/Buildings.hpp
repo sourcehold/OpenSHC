@@ -210,8 +210,6 @@ namespace Map {
 
         void __cdecl UpdateWoodGate1();
 
-        void __cdecl VersionUpgradeResetTeams();
-
     } // namespace Buildings
 } // namespace Map
 } // namespace OpenSHC

@@ -409,10 +409,6 @@ namespace Map {
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004240D0, &OpenSHC::Map::Buildings::UpdateWoodGate1)
         UpdateWoodGate1;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0045AE00,
-            &OpenSHC::Map::Buildings::VersionUpgradeResetTeams)
-        VersionUpgradeResetTeams;
-
     } // namespace Buildings_Func
 } // namespace Map
 } // namespace OpenSHC
