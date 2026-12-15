@@ -27,8 +27,8 @@ namespace Map {
             if (height > targetHeight + 54) {
                 clearance = 100;
             }
-            int curX = x;
             int curY = y;
+            int curX = x;
             int const startTile = DAT_ViewportRenderState::instance.translationMatrix[y / 8].addXgetTile + x / 8;
             if (DAT_TileMapState::instance.LogicLayer[startTile] & LogicHelpers::L_KEEP_NON_MANOR_HOUSE) {
                 height += 10;

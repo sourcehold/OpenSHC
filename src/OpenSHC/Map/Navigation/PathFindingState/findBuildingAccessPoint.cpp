@@ -34,8 +34,8 @@ namespace Map {
                 = DAT_TileMapState::instance.DefaultHeightLayer[building->currentTilePositionAdjusted];
             int const buildingX = building->x;
             int const unitOwner = DAT_UnitsState::instance.units[unitID].owner;
-            uint const buildingSize = building->widthOrHeight;
             int validCount = 0;
+            uint const buildingSize = building->widthOrHeight;
             int const unitArea
                 = (short)DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile];
             int const accessibleTilesCount
