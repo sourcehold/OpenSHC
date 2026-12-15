@@ -3,6 +3,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -100,12 +101,12 @@ namespace Map {
                       .addXgetTile
                 + DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x
                 + DAT_TileMapState::instance.buildingX;
-            DAT_TileMapState::instance.MiscDisplayLayer[tile] &= ~0x10;
+            DAT_TileMapState::instance.MiscDisplayLayer[tile] &= ~LogicHelpers::MD_BATCHED_SPRITES;
             for (int j = 0; j < 6; ++j) {
                 if (DAT_BuildingDefinedData::instance
                         .field_0xa77c[DAT_TileMapState::instance.mapOrientation / 2 * 6 + j]
                     == i) {
-                    DAT_TileMapState::instance.MiscDisplayLayer[tile] |= 0x10;
+                    DAT_TileMapState::instance.MiscDisplayLayer[tile] |= LogicHelpers::MD_BATCHED_SPRITES;
                     break;
                 }
             }

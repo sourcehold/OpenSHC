@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Trees/TreeTypeShort.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -97,7 +98,8 @@ namespace Map {
             DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY,
             (TreeType)this->trees[treeID].treeType, size, 0, 0, 0);
         DAT_TileMapState::instance.LogicLayer[DAT_PathFindingState::instance.ALG_ResultTile]
-            = DAT_TileMapState::instance.LogicLayer[DAT_PathFindingState::instance.ALG_ResultTile] | 0x1000;
+            = DAT_TileMapState::instance.LogicLayer[DAT_PathFindingState::instance.ALG_ResultTile]
+            | LogicHelpers::L_TREE;
         DAT_TileMapState::instance.OrganismLayer[DAT_PathFindingState::instance.ALG_ResultTile] = (short)newTreeID;
         MACRO_CALL_MEMBER(Map::TileMapState_Func::applyTreeBrushToLogicalLayer, DAT_TileMapState::ptr)(newTreeID, 0);
         MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,

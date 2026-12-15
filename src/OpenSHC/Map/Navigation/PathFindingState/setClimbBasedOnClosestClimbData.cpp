@@ -27,7 +27,6 @@ namespace Map {
             int _bestClimbDataID;
             int _minDistance;
             int _bestDirection;
-            int _distance;
             _minDistance = 1000;
             _bestClimbDataID = 0;
             _bestDirection = 0;
@@ -63,7 +62,7 @@ namespace Map {
                                 OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
                                 DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[unitID].x,
                                 DAT_UnitsState::instance.units[unitID].y, _fromX, _fromY);
-                            _distance = DAT_DirectionAlgorithmState::instance.distanceHigh
+                            int const _distance = DAT_DirectionAlgorithmState::instance.distanceHigh
                                 + this->climbData[_climbDataID1].numberOfUnitsUsing * 8;
                             if (_distance < _minDistance) {
                                 _minDistance = _distance;

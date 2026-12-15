@@ -225,6 +225,7 @@ namespace Map {
                     goto blend;
                 }
             }
+        // states 6, 8 and 10 share this tail, as the original does; written out per state: 26.2% -> 25.8%
         doneWithBlend:
             animationDone = 1;
         blend:

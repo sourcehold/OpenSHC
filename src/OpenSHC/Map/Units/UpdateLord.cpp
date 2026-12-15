@@ -697,6 +697,7 @@ namespace Map {
                 } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame == 4) {
                     turn = -1;
                 } else {
+                    // the last arm stays a ternary: as one more `else if` it compiles differently
                     turn = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].animationFrame == 5 ? -2 : 0;
                 }
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].gfxNumber

@@ -8,6 +8,7 @@
 #include "OpenSHC/IO/Graphics/GmID.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/UI/Enums/MenuItemHandleState.hpp"
+#include "OpenSHC/UI/Enums/MenuModalBorderStyle.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/RoundedBoxEdgeRoundingLevel.hpp"
 
@@ -99,40 +100,41 @@ namespace UI {
         } else {
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         }
-        if ((this->modalMenu.borderStyle & 0x400) != 0 && this->disappearAfter < 32 && this->mbr_0x6c == 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_FADES_OUT) != 0 && this->disappearAfter < 32
+            && this->mbr_0x6c == 0) {
             // fixme: this adds the whole time since timeItIsSet on every frame, so disappearAfter grows faster
             // than linearly and can pass 32 on its last step
             this->disappearAfter += (timeGetTime() - this->timeItIsSet) / 75;
         }
-        if ((this->modalMenu.borderStyle & 2) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TITLE_BAR) != 0) {
             // title bar
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 left, top, left + width, top + 12, COL_DARK_CYAN_GREY::instance.shortValue);
             top += 12;
             height -= 12;
         }
-        if ((this->modalMenu.borderStyle & 1) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_BACKGROUND) != 0) {
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
                 left, top, left + width, top + height, (ushort)this->modalMenu.backgroundColourIndex);
         }
-        if ((this->modalMenu.borderStyle & 8) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_DIMMED) != 0) {
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::dimBox, DAT_PencilRenderCore::ptr)(
                 left, top, left + width, top + height);
         }
-        if ((this->modalMenu.borderStyle & 0x10) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_ROUNDED_BORDER) != 0) {
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
                 DAT_PencilRenderCore::ptr)(left, top, left + width, top + height, OpenSHC::UI::Enums::RBERL_STRONG);
         }
-        if ((this->modalMenu.borderStyle & 0x20) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAMEUnk) != 0) {
             MACRO_CALL_MEMBER(OpenSHC::Text::TextEditorState_Func::drawBorderStyle0x20, DAT_TextEditorState::ptr)(
                 left, top, width, height);
         }
-        if ((this->modalMenu.borderStyle & 0x80) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_ROUNDED_BORDER_COLORED) != 0) {
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
                 DAT_PencilRenderCore::ptr)(
                 left, top, left + width, top + height, (ushort)color, OpenSHC::UI::Enums::RBERL_STRONG);
         }
-        if ((this->modalMenu.borderStyle & 0x100) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_DOUBLE_ROUNDED_BORDER) != 0) {
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdgesAndColor,
                 DAT_PencilRenderCore::ptr)(left, top, left + width, top + height, COL_BLACK::instance.shortValue,
                 OpenSHC::UI::Enums::RBERL_STRONG);
@@ -140,7 +142,8 @@ namespace UI {
                 DAT_PencilRenderCore::ptr)(
                 left + 3, top + 3, left + width - 3, top + height - 3, (ushort)color, OpenSHC::UI::Enums::RBERL_STRONG);
         }
-        if ((this->modalMenu.borderStyle & 0x200) != 0 || (this->modalMenu.borderStyle & 0x20) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TILED_FRAME) != 0
+            || (this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TEXT_EDITOR_FRAMEUnk) != 0) {
             // a frame of 24x24 tiles: corners and edges, the inside is left empty
             for (int y = 0; y < this->modalMenu.height; y += 24) {
                 int rowImage;

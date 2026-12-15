@@ -68,8 +68,8 @@ namespace Audio {
                     if (this->DAT_SoundFileNameArrayMemoryPointer[fileIndex - 1] == '-') {
                         isNegative = TRUE;
                     }
-                    while ('0' <= this->DAT_SoundFileNameArrayMemoryPointer[fileIndex]
-                        && this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] <= '9') {
+                    for (; '0' <= this->DAT_SoundFileNameArrayMemoryPointer[fileIndex]
+                        && this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] <= '9';) {
                         volume *= 10;
                         volume += this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] - 48;
                         ++fileIndex;
@@ -80,15 +80,15 @@ namespace Audio {
                         volume = -volume;
                     }
 
-                    while (this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\n'
-                        && this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\r') {
+                    for (; this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\n'
+                        && this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\r';) {
                         ++fileIndex;
                         if (fileIndex >= _Size)
                             goto break_parse;
                     }
                 }
 
-                while (fileIndex < _Size) {
+                for (; fileIndex < _Size;) {
                     if (this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\"') {
                         break;
                     }
@@ -147,14 +147,14 @@ namespace Audio {
                     } else if (127 < volumeRef) {
                         volumeRef = 127;
                     }
-                    while (this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\n'
-                        && this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\r') {
+                    for (; this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\n'
+                        && this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] != '\r';) {
                         ++fileIndex;
                         if (fileIndex >= _Size)
                             goto break_parse;
                     }
-                    while (this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] == '\n'
-                        || this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] == '\r') {
+                    for (; this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] == '\n'
+                        || this->DAT_SoundFileNameArrayMemoryPointer[fileIndex] == '\r';) {
                         ++fileIndex;
                         if (fileIndex >= _Size)
                             goto break_parse;
@@ -162,6 +162,7 @@ namespace Audio {
                     ++soundIndex;
                 }
             }
+        // every end-of-file check leaves all the nested parse loops at once
         break_parse:
 
             this->DAT_SoundTotalCount = soundIndex;

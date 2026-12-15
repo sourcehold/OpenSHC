@@ -13,6 +13,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D5D0
         void TroopValueState::decrementTileMap1104()
         {
+            // five tiles a step, the inner five left to the compiler (a plain loop loses the match: 22%)
             for (int offset = 0; offset < 200; offset += 5) {
                 for (int i = 0; i < 5; ++i) {
                     uchar const value

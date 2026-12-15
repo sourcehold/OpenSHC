@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/MiscDisplay.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/GMFirstPictureIndex.hpp"
@@ -21,7 +22,7 @@ namespace Map {
                 int gfx = GMFirstPictureIndex::instance[14] + 55 + stage;
                 if (gfx != DAT_TileMapState::instance.GfxLayer[tile]) {
                     DAT_TileMapState::instance.GfxLayer[tile] = gfx;
-                    DAT_TileMapState::instance.MiscDisplayLayer[tile] &= 0xfff3;
+                    DAT_TileMapState::instance.MiscDisplayLayer[tile] &= ~LogicHelpers::MD_BUILDING_TILES;
                 }
             }
         }

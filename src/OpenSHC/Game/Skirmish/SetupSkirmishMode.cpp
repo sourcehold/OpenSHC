@@ -46,12 +46,11 @@ namespace Game {
         memset(DAT_GameSynchronyState::instance.DAT_PlayerNames, 0,
             sizeof(DAT_GameSynchronyState::instance.DAT_PlayerNames));
         int i = 0;
-        do {
+        for (; i < 9; i++) {
             DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] = -1;
             DAT_GameSynchronyState::instance.currentAIArray[i] = 0;
             DAT_GameSynchronyState::instance.aiVariationArray[i] = -1;
-            i++;
-        } while (i < 9);
+        }
         strcpy(DAT_GameSynchronyState::instance.DAT_PlayerNames[1],
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(

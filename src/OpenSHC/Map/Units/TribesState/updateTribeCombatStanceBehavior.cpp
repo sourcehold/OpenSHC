@@ -114,6 +114,7 @@ namespace Map {
                 }
             }
             goto updateCounters;
+        // the out-of-line idle melee check the range test above jumps to (measured there)
         checkIdleMeleeUnits:
             do {
                 unitID2
@@ -137,6 +138,7 @@ namespace Map {
                     }
                 }
             } while (index < this->tribes[tribeID].size);
+        // the tails the range test and the idle check share, as in the original
         attackEnemyUnit:
             // instruction 32 is handled like UIT_SHOOT_TARGETUnk by giveTribeAnInstruction
             MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeAnInstruction, this)(

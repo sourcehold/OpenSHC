@@ -125,8 +125,10 @@ namespace UI {
             yOrBonus = 50;
         } else if (buildingIDOrAleCoverage < 75) {
             yOrBonus = 100;
+        } else if (buildingIDOrAleCoverage < 100) {
+            yOrBonus = 150;
         } else {
-            yOrBonus = buildingIDOrAleCoverage < 100 ? 150 : 200;
+            yOrBonus = 200;
         }
         MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
             DAT_TextManagerObject::instance.currentXOffset_0x0 + 214 + DAT_MenuHandlerState::instance.x,

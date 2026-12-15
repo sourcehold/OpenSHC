@@ -113,6 +113,7 @@ namespace Map {
                     goto checkIndex;
                 }
                 shownFrame = frame + 36;
+            // the bow branch shares this tail, as the original does; written out per branch: 42.8% -> 41.5%
             storeFrame:
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = shownFrame;
             checkIndex:

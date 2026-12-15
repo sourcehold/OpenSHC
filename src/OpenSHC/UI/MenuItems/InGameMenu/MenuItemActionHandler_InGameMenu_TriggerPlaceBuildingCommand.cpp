@@ -119,7 +119,7 @@ namespace UI {
                         return;
                     }
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_MANGONEL, 1, 0, 0, tile, 1048581);
+                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_MANGONEL, 1, 0, 0, tile, 0x100005);
                     return;
                 }
                 if (tower == 0) {
@@ -189,7 +189,7 @@ namespace UI {
                         return;
                     }
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_BALLISTA, 1, 0, 0, tile, 1048581);
+                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_BALLISTA, 1, 0, 0, tile, 0x100005);
                     return;
                 }
                 if (tower == 0) {
@@ -296,7 +296,7 @@ namespace UI {
                         }
                         MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                             DAT_ViewportRenderState::ptr)(
-                            (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 1572877);
+                            (IO::Graphics::GmID)second, first, offsetX, offsetY, tile, 0x18000d);
                         return;
                     }
                     second = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(
@@ -380,7 +380,7 @@ namespace UI {
                             return;
                         }
                         MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                            DAT_ViewportRenderState::ptr)(IO::Graphics::GID_ANIM_HEADS, frame, 15, 7, tile, 1572893);
+                            DAT_ViewportRenderState::ptr)(IO::Graphics::GID_ANIM_HEADS, frame, 15, 7, tile, 0x18001d);
                         return;
                     }
                     int const height = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt,
@@ -439,7 +439,7 @@ namespace UI {
                             return;
                         }
                         MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                            DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7, tile, 1048605);
+                            DAT_ViewportRenderState::ptr)(IO::Graphics::GID_BODY_BRAZIER, 1, 15, 7, tile, 0x10001d);
                         return;
                     }
                     if (MACRO_CALL_MEMBER(Map::TileMapState_Func::getHeightAtTileIncludingOwnersBuildings,
@@ -531,7 +531,7 @@ namespace UI {
                         return;
                     }
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW, 97, 15, 7, tile, 1572877);
+                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW, 97, 15, 7, tile, 0x18000d);
                     return;
                 }
                 if (!reachable) {
@@ -597,7 +597,7 @@ namespace UI {
                         return;
                     }
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW, 97, 15, 7, tile, 1572877);
+                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW, 97, 15, 7, tile, 0x18000d);
                     return;
                 }
                 if (!reachable) {
@@ -656,7 +656,7 @@ namespace UI {
                         return;
                     }
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW, 97, 15, 7, tile, 1572877);
+                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW, 97, 15, 7, tile, 0x18000d);
                     return;
                 }
                 if (!reachable) {
@@ -714,7 +714,7 @@ namespace UI {
                         return;
                     }
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW, 97, 15, 7, tile, 1572877);
+                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW, 97, 15, 7, tile, 0x18000d);
                     return;
                 }
                 if (!reachable) {
@@ -763,7 +763,7 @@ namespace UI {
                         return;
                     }
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW, 97, 15, 7, tile, 1572877);
+                        DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW, 97, 15, 7, tile, 0x18000d);
                     return;
                 }
                 if (!reachable) {

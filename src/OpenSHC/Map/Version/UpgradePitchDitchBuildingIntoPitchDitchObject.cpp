@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/Buildings/Building.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
@@ -28,7 +29,7 @@ namespace Map {
                     .BuildingLayer[DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted] = 0;
                 DAT_TileMapState::instance
                     .LogicLayer[DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted]
-                    &= ~0x400;
+                    &= ~LogicHelpers::L_BUILDING;
                 DAT_TileMapState::instance
                     .BuildingWasLayer[DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted]
                     = 0;

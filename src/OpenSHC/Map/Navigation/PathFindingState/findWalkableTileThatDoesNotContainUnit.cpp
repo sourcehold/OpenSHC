@@ -62,7 +62,7 @@ namespace Map {
                 != 0) {
                 return;
             }
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
                 int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile < 0) {
                     return;

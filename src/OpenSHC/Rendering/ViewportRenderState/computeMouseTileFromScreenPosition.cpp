@@ -178,7 +178,7 @@ namespace Rendering {
                 & (Map::LogicHelpers::L_WALL_OR_GATEHOUSE | Map::LogicHelpers::L_CRENEL
                     | Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
                 != 0
-            && (DAT_TileMapState::instance.LogicLayer[foundTile] & 2) == 0) {
+            && (DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_STOCKPILEUnk) == 0) {
             this->viewportState.field_0x6c = 1;
         }
         this->viewportState.cursorTile = foundTile;
@@ -208,7 +208,7 @@ namespace Rendering {
                 this->viewportState.field_0x40 = 0;
                 this->viewportState.field_0x3c = 0;
             }
-            if ((DAT_TileMapState::instance.LogicLayer[foundTile] & 8) != 0) {
+            if ((DAT_TileMapState::instance.LogicLayer[foundTile] & Map::LogicHelpers::L_PLAIN2_AND_PITCH) != 0) {
                 this->viewportState.somePitchDitchID = MACRO_CALL_MEMBER(
                     OpenSHC::Map::TileMapState_Func::getPitchDitchIDForTile, DAT_TileMapState::ptr)(foundTile);
             }

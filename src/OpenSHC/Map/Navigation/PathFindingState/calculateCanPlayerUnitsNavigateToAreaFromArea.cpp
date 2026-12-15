@@ -16,9 +16,6 @@ namespace Map {
         int PathFindingState::calculateCanPlayerUnitsNavigateToAreaFromArea(
             int playerID, dword fromArea, dword toArea, int permitClimb)
         {
-            int _candidateCount;
-            int _readIndex;
-            int _reachedCount;
             int _candidate;
             int _climbIndex;
             int _index;
@@ -33,7 +30,7 @@ namespace Map {
             if (fromArea == toArea) {
                 return fromArea;
             }
-            _reachedCount = 0;
+            int _reachedCount = 0;
             if (toArea == 0) {
                 return 0;
             }
@@ -41,8 +38,8 @@ namespace Map {
                 return 0;
             }
             this->DAT_Test_likely++;
-            _candidateCount = 0;
-            _readIndex = 0;
+            int _candidateCount = 0;
+            int _readIndex = 0;
             for (_index = 1; _index < this->maxClimbDataCount; _index++) {
                 if (this->climbData[_index].canBeUsed != 1 || this->climbData[_index].isRecognizedByPathfinding == 0) {
                     continue;
@@ -118,7 +115,7 @@ namespace Map {
                     _reachedCount++;
                 }
             }
-            while (_readIndex < _reachedCount) {
+            for (; _readIndex < _reachedCount;) {
                 _area = _reachedAreas[_readIndex];
                 _readIndex++;
                 for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
@@ -230,7 +227,7 @@ namespace Map {
                     _reachedCount++;
                 }
             }
-            while (_readIndex < _reachedCount) {
+            for (; _readIndex < _reachedCount;) {
                 _area = _reachedAreas[_readIndex];
                 _readIndex++;
                 for (_candidate = 0; _candidate < _candidateCount; _candidate++) {

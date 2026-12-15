@@ -1,6 +1,7 @@
 #include "../TribesState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 #include "OpenSHC/Map/Units/UnitLogicState.hpp"
 
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -35,7 +36,8 @@ namespace Map {
                 return 0;
             }
             this->ALG_ResultTileIndex = 0;
-            int const closestTileMode = (DAT_TileMapState::instance.LogicLayer[destTile] & 0x100) != 0 ? 1 : 2;
+            int const closestTileMode
+                = (DAT_TileMapState::instance.LogicLayer[destTile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0 ? 1 : 2;
             MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::findLinkageBasedPathOrWalkRadius,
                 DAT_PathFindingState::ptr)(destX, destY, -1, -1, 500, FALSE);
             for (;;) {

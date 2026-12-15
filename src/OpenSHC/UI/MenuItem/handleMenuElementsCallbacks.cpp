@@ -84,7 +84,7 @@ namespace UI {
             if (this->menuPointer->someMenuItemPtr_0x3c != this && !this->menuPointer->field_0x40) {
                 int const sound = this->textMessageLookupIndex.field_0x2;
                 if (sound != 1) {
-                    if ((uint)(sound - 2) <= 5) {
+                    if (sound >= 2 && sound <= 7) {
                         this->menuPointer->someMenuItemPtr_0x3c = this;
                         MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
                             (SoundEffectID)(this->textMessageLookupIndex.field_0x2 + 127));

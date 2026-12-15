@@ -150,6 +150,7 @@ namespace Map {
                                 = (short)DAT_BuildingsState::instance
                                       .buildings[DAT_TileMapState::instance.BuildingLayer[_candidate2]]
                                       .buildingType;
+                            // one unsigned compare for manor house..stronghold; two bounds emit two compares
                             if (_buildingType != BT_STOCKPILE && (uint)(_buildingType - BT_MANORHOUSE) > 2
                                 && DAT_GameState::instance.mapAndTime.playerTeams
                                         [(DAT_TileMapState::instance.WallOwnerLayer[_candidate2] & WO_OWNER_MASK) + 1]

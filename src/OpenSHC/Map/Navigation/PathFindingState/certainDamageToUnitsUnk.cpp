@@ -75,7 +75,7 @@ namespace Map {
             if (!isArrowVolley) {
                 _projectileType = ET_CATAPULT;
             }
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
                 // the visited tile reuses the parameter: the original keeps it in that stack slot
                 tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if ((uint)tile > MC_MAP_TILES_COUNT_MIN_1) {

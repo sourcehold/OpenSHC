@@ -120,8 +120,8 @@ namespace Map {
                     targetY, targetZUnk, OpenSHC::Map::Entities::ET_MANGONEL, 0);
             } else if (projectileType != OpenSHC::Map::Entities::ET_BALLISTA
                 && projectileType != OpenSHC::Map::Entities::ET_FIREBALLISTA) {
-                /* 8 and -1 have no names yet */
-                if (projectileType != (EntityType)8 && projectileType != (EntityType)-1) {
+                /* -1 has no name yet */
+                if (projectileType != OpenSHC::Map::Entities::ET_UNKNOWN_8 && projectileType != (EntityType)-1) {
                     if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_A_HARCHER) {
                         MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity,
                             DAT_EntityState::ptr)(unitID, this->units[unitID].owner,

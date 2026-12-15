@@ -82,11 +82,11 @@ namespace Map {
                 if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                     return;
                 }
-                while (!(DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                    && DAT_UnitsState::instance.units[unitID].owner == _playerID
-                    && !DAT_UnitsState::instance.units[unitID].dying
-                    && DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_TUNNELER
-                    && !DAT_UnitsState::instance.units[unitID].tribeID)) {
+                for (; !(DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
+                         && DAT_UnitsState::instance.units[unitID].owner == _playerID
+                         && !DAT_UnitsState::instance.units[unitID].dying
+                         && DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_TUNNELER
+                         && !DAT_UnitsState::instance.units[unitID].tribeID);) {
                     ++unitID;
                     if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                         return;

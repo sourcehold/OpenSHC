@@ -43,8 +43,8 @@ void Rendering::ProcessCreditsScriptCommands()
     if (DAT_GameCore::instance.menuViewToSwitchTo != DAT_GameCore::instance.currentMenuViewType) {
         return;
     }
-    while (
-        DAT_UnknownBinkIndex::instance >= 0 && DAT_UnknownBinkIndex::instance < (int)DAT_UnknownBinkCount::instance) {
+    for (;
+        DAT_UnknownBinkIndex::instance >= 0 && DAT_UnknownBinkIndex::instance < (int)DAT_UnknownBinkCount::instance;) {
         switch (DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].commandType) {
         case 1:
             FLOAT_00ec083c::instance = FLOAT_Between1And5::instance + FLOAT_00ec083c::instance;

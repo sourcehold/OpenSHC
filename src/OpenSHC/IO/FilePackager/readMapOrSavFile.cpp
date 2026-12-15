@@ -241,7 +241,7 @@ namespace IO {
                 continue;
             }
 
-            while (this->currentlyReadFileSectionIndex < 150) {
+            for (; this->currentlyReadFileSectionIndex < 150;) {
                 this->currentlyReadFileSectionMemory = mapSectionAddrArray->address;
                 this->currentlyReadFileSectionSize = mapSectionAddrArray->size;
                 if (this->currentlyReadFileSectionMemory <= NULL

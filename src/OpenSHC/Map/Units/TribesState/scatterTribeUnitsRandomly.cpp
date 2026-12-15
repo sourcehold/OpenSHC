@@ -33,7 +33,7 @@ namespace Map {
             if (_queueTileCount < _size * 16 + 200) {
                 return FALSE;
             }
-            while (unitSelectionIndex < this->tribes[tribeID].size) {
+            for (; unitSelectionIndex < this->tribes[tribeID].size;) {
                 int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     tribeID, unitSelectionIndex);
                 unitSelectionIndex++;

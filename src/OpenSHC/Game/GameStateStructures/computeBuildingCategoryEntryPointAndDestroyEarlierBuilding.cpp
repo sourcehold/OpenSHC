@@ -110,10 +110,12 @@ namespace Game {
                 MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::destroyBuilding, DAT_BuildingsState::ptr)(
                     existingID);
             }
+        // the one read of the entrance the arms above jump to
         readEntry:
             entryX = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
             entryY = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY;
         }
+    // the campground and any other category skip the read
     checkEntry:
         if (entryX < 0) {
             return;

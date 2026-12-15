@@ -1,3 +1,5 @@
+#include "../Game.func.hpp"
+
 #include "OpenSHC/Globals/DAT_CurrentPlayerUnitLosses.hpp"
 
 namespace OpenSHC {

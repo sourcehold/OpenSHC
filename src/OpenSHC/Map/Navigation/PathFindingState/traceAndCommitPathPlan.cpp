@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -37,9 +38,9 @@ namespace Map {
                 if (tileUnk != start) {
                     do {
                         uint logic = DAT_TileMapState::instance.LogicLayer[tileUnk];
-                        uint isWalkableArea = logic & 0x100;
+                        uint isWalkableArea = logic & LogicHelpers::L_WALL_OR_GATEHOUSE;
                         int best = 8;
-                        uint isClimbable = logic & 0x40000000;
+                        uint isClimbable = logic & LogicHelpers::L_MOAT;
                         for (int dir = 0; dir < 8; dir++) {
                             if (param_5 == 1) {
                                 if ((DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[dir]
@@ -52,7 +53,14 @@ namespace Map {
                                     == 0) {
                                     int n = DAT_TileMapState::instance.directionTranslationMatrix[curY][dir] + tileUnk;
                                     if (isClimbable != 0) {
-                                        if ((DAT_TileMapState::instance.LogicLayer[n] & 0xa5014b1) != 0)
+                                        if ((DAT_TileMapState::instance.LogicLayer[n]
+                                                & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER
+                                                    | LogicHelpers::L_BORDER_EDGE | LogicHelpers::L_ROCKY
+                                                    | LogicHelpers::L_BUILDING | LogicHelpers::L_TREE
+                                                    | LogicHelpers::L_RIVER | LogicHelpers::L_CRENEL_VARIATIONUnk
+                                                    | LogicHelpers::L_FARM_FIELD_HOP
+                                                    | LogicHelpers::L_FARM_FIELD_DAIRY))
+                                            != 0)
                                             continue;
                                         int heightN = DAT_TileMapState::instance.HeightLayer[n];
                                         int high = DAT_TileMapState::instance.HeightLayer[tileUnk];
@@ -60,7 +68,7 @@ namespace Map {
                                             continue;
                                         if (high < heightN - 16)
                                             continue;
-                                    } else if ((DAT_TileMapState::instance.LogicLayer[n] & 0x40000000) == 0) {
+                                    } else if ((DAT_TileMapState::instance.LogicLayer[n] & LogicHelpers::L_MOAT) == 0) {
                                         continue;
                                     }
                                 }
@@ -77,9 +85,13 @@ namespace Map {
                                     if (DAT_TileMapState::instance.BuildingLayer[n] != building)
                                         continue;
                                     if (isWalkableArea == 0) {
-                                        if ((DAT_TileMapState::instance.LogicLayer[n] & 0x100) == 0)
+                                        if ((DAT_TileMapState::instance.LogicLayer[n]
+                                                & LogicHelpers::L_WALL_OR_GATEHOUSE)
+                                            == 0)
                                             continue;
-                                    } else if ((DAT_TileMapState::instance.LogicLayer[n] & 0x100) != 0) {
+                                    } else if ((DAT_TileMapState::instance.LogicLayer[n]
+                                                   & LogicHelpers::L_WALL_OR_GATEHOUSE)
+                                        != 0) {
                                         continue;
                                     }
                                 }
@@ -117,8 +129,10 @@ namespace Map {
                         curY = curY
                             + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
                         int const building = DAT_TileMapState::instance.BuildingLayer[tileUnk];
-                        if ((DAT_TileMapState::instance.LogicLayer[tileUnk] & 0x10000100) != 0
-                            && (DAT_TileMapState::instance.LogicLayer[tileUnk] & 2) == 0
+                        if ((DAT_TileMapState::instance.LogicLayer[tileUnk]
+                                & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
+                                != 0
+                            && (DAT_TileMapState::instance.LogicLayer[tileUnk] & LogicHelpers::L_STOCKPILEUnk) == 0
                             && (building == 0
                                 || DAT_BuildingDefinedData::instance.BuildingIsGateHouseArray
                                         [(short)DAT_BuildingsState::instance.buildings[building].buildingType]

@@ -33,8 +33,9 @@ namespace IO {
                 unsigned short _outcome = red + green + blue;
                 if (DAT_WindowAndDirectDraw::instance.colorBitMode != Rendering::RGB_565 || this->mbr_0x18 != 0) {
                     _outcome |= 0x8000;
-                    if (_outcome == 64543) {
-                        _outcome = 63519; // NOTE: Standard Magenta for RGB555 instead of the value of COL_MAGENTA
+                    // magenta with the alpha bit set, the colour key
+                    if (_outcome == 0xfc1f) {
+                        _outcome = 0xf81f; // NOTE: Standard Magenta for RGB555 instead of the value of COL_MAGENTA
                     }
                 }
                 *this->surface = _outcome;

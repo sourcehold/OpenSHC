@@ -200,6 +200,7 @@ namespace Map {
                                 DAT_UnitsState::ptr)(unitID, destinationX, destinationY, 0);
                         }
                         {
+                            // a do loop: as a for it compiles differently (97.9% -> 94.5%)
                             int i = 0;
                             do {
                                 if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]

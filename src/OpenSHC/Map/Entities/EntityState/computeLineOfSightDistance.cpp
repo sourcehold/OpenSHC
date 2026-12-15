@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
@@ -29,7 +30,7 @@ namespace Map {
             int curX = x;
             int curY = y;
             int const startTile = DAT_ViewportRenderState::instance.translationMatrix[y / 8].addXgetTile + x / 8;
-            if (DAT_TileMapState::instance.LogicLayer[startTile] & 0x10000000) {
+            if (DAT_TileMapState::instance.LogicLayer[startTile] & LogicHelpers::L_KEEP_NON_MANOR_HOUSE) {
                 height += 10;
             }
             if (DAT_TileMapState::instance.BuildingLayer[startTile] != 0) {
@@ -126,7 +127,9 @@ namespace Map {
                     if ((steps & 1) && param_7 == 0) {
                         int const tile
                             = curX / 8 + DAT_ViewportRenderState::instance.translationMatrix[y / 8].addXgetTile;
-                        if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
+                        if (!(DAT_TileMapState::instance.LogicLayer[tile]
+                                & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL
+                                    | LogicHelpers::L_CRENEL_VARIATIONUnk))) {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
                         }
@@ -135,9 +138,11 @@ namespace Map {
                         } else if (lastTile != tile) {
                             blocked = FALSE;
                             uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                            if ((flags & 0x80) != 0
+                            if ((flags & LogicHelpers::L_ROCKY) != 0
                                 || (building != DAT_TileMapState::instance.BuildingLayer[tile]
-                                    && (!clear || !(flags & 0x400200)))) {
+                                    && (!clear
+                                        || !(
+                                            flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
                                 blocked = TRUE;
                                 lastHeight = MACRO_CALL_MEMBER(
                                     Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
@@ -160,7 +165,9 @@ namespace Map {
                     if ((steps & 1) && param_7 == 0) {
                         int const tile
                             = DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile + x / 8;
-                        if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
+                        if (!(DAT_TileMapState::instance.LogicLayer[tile]
+                                & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL
+                                    | LogicHelpers::L_CRENEL_VARIATIONUnk))) {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
                         }
@@ -169,9 +176,11 @@ namespace Map {
                         } else if (lastTile != tile) {
                             blocked = FALSE;
                             uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                            if ((flags & 0x80) != 0
+                            if ((flags & LogicHelpers::L_ROCKY) != 0
                                 || (building != DAT_TileMapState::instance.BuildingLayer[tile]
-                                    && (!clear || !(flags & 0x400200)))) {
+                                    && (!clear
+                                        || !(
+                                            flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
                                 blocked = TRUE;
                                 lastHeight = MACRO_CALL_MEMBER(
                                     Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
@@ -200,7 +209,9 @@ namespace Map {
                     if ((steps & 1) && param_7 == 0) {
                         int const tile
                             = curX / 8 + DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile;
-                        if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
+                        if (!(DAT_TileMapState::instance.LogicLayer[tile]
+                                & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL
+                                    | LogicHelpers::L_CRENEL_VARIATIONUnk))) {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
                         }
@@ -209,9 +220,11 @@ namespace Map {
                         } else if (lastTile != tile) {
                             blocked = FALSE;
                             uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                            if ((flags & 0x80) != 0
+                            if ((flags & LogicHelpers::L_ROCKY) != 0
                                 || (building != DAT_TileMapState::instance.BuildingLayer[tile]
-                                    && (!clear || !(flags & 0x400200)))) {
+                                    && (!clear
+                                        || !(
+                                            flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
                                 blocked = TRUE;
                                 lastHeight = MACRO_CALL_MEMBER(
                                     Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);
@@ -240,7 +253,9 @@ namespace Map {
                     if ((steps & 1) && param_7 == 0) {
                         int const tile
                             = curX / 8 + DAT_ViewportRenderState::instance.translationMatrix[curY / 8].addXgetTile;
-                        if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x400300)) {
+                        if (!(DAT_TileMapState::instance.LogicLayer[tile]
+                                & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_CRENEL
+                                    | LogicHelpers::L_CRENEL_VARIATIONUnk))) {
                             clear = FALSE;
                             this->lineOfSightClearanceSteps = steps;
                         }
@@ -249,9 +264,11 @@ namespace Map {
                         } else if (lastTile != tile) {
                             blocked = FALSE;
                             uint const flags = DAT_TileMapState::instance.LogicLayer[tile];
-                            if ((flags & 0x80) != 0
+                            if ((flags & LogicHelpers::L_ROCKY) != 0
                                 || (building != DAT_TileMapState::instance.BuildingLayer[tile]
-                                    && (!clear || !(flags & 0x400200)))) {
+                                    && (!clear
+                                        || !(
+                                            flags & (LogicHelpers::L_CRENEL | LogicHelpers::L_CRENEL_VARIATIONUnk))))) {
                                 blocked = TRUE;
                                 lastHeight = MACRO_CALL_MEMBER(
                                     Map::TileMapState_Func::returnSomeHeight, DAT_TileMapState::ptr)(tile, 1);

@@ -57,7 +57,7 @@ namespace Map {
             if (remaining != 0) {
                 heightStep = (targetHeight - height) / remaining;
             }
-            while (this->entityArray[entityID].travelledDistance < dx) {
+            for (; this->entityArray[entityID].travelledDistance < dx;) {
                 this->entityArray[entityID].travelledDistance++;
                 this->entityArray[entityID].clearanceStepsRemaining
                     = this->entityArray[entityID].clearanceStepsRemaining - 1;
@@ -101,7 +101,7 @@ namespace Map {
                         this->entityArray[entityID].someMicroX = 0;
                         this->entityArray[entityID].height = 0;
                         MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(
-                            0, 0, 0, microX, microY, 0, microX, microY, 0, ((EntityType)31), 0);
+                            0, 0, 0, microX, microY, 0, microX, microY, 0, ET_UNKNOWN_31, 0);
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                             this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                             DE::SHCDE::FX_GULL_DIVE);

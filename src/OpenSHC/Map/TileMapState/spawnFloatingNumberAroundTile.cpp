@@ -32,7 +32,7 @@ namespace Map {
                     % 16;
                 MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                     DAT_ViewportRenderState::ptr)(
-                    OpenSHC::IO::Graphics::GID_FLOATS_NEW, frame + 229, 16, 14, tile, 1048609);
+                    OpenSHC::IO::Graphics::GID_FLOATS_NEW, frame + 229, 16, 14, tile, 0x100021);
             }
             index++;
         }

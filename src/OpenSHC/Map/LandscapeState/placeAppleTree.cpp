@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/TileMapState.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_LandscapeState.hpp"
@@ -24,7 +25,7 @@ namespace Map {
             = DAT_BuildingsState::instance.buildings[buildingID].uid;
         DAT_LandscapeState::instance.trees[treeID].stageTracker
             = DAT_LandscapeState::instance.trees[treeID].rng1 & 0x1f;
-        DAT_TileMapState::instance.LogicLayer[DAT_LandscapeState::instance.trees[treeID].tile] |= 0x1000;
+        DAT_TileMapState::instance.LogicLayer[DAT_LandscapeState::instance.trees[treeID].tile] |= LogicHelpers::L_TREE;
         DAT_TileMapState::instance.OrganismLayer[DAT_LandscapeState::instance.trees[treeID].tile] = (short)treeID;
         MACRO_CALL_MEMBER(TileMapState_Func::applyTreeBrushToLogicalLayer, DAT_TileMapState::ptr)(treeID, 0);
         MACRO_CALL_MEMBER(

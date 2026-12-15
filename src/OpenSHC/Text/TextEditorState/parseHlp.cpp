@@ -40,7 +40,7 @@ namespace Text {
             return;
         }
 
-        while (_filePointerIndex >= 0) {
+        for (; _filePointerIndex >= 0;) {
             BOOL closeFile = FALSE;
             for (; !closeFile;) {
                 int _wchar = MACRO_CALL(OS_Func::_fgetwc)(filePointer[_filePointerIndex]);

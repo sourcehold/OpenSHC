@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/UI/Menu.func.hpp"
+#include "OpenSHC/UI/Enums/MenuModalBorderStyle.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
@@ -21,7 +22,8 @@ namespace UI {
         if (this->activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
             return;
         }
-        if ((this->modalMenu.borderStyle & 4) != 0 && (this->modalMenu.borderStyle & 2) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_DRAGGABLE) != 0
+            && (this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TITLE_BAR) != 0) {
             // the dialog can be dragged by its 12 pixel title bar
             if (DAT_MouseState::instance.leftClickStart != 0 && this->modalDragDropUnk == 0
                 && DAT_MouseState::instance.screenSpaceX >= this->modalMenu.x
@@ -97,10 +99,10 @@ namespace UI {
         } else {
             this->minus1 = 0;
         }
-        if ((this->modalMenu.borderStyle & 0x800) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_UNNAMED_0x800) != 0) {
             this->minus1 = DAT_MenuHandlerState::instance.field_0x3c != 0;
         }
-        if ((this->modalMenu.borderStyle & 0x1000) != 0) {
+        if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_UNNAMED_0x1000) != 0) {
             if (this->minus1 != 0 && this->activeModalDialogID != OpenSHC::UI::Enums::MMT_DISPLAY_SCENARIO_HELP_TEXT) {
                 this->mbr_0x78 = 1;
             }

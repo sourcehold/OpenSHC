@@ -4,6 +4,7 @@
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Buildings/BuildingTypeShort.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
@@ -125,7 +126,8 @@ namespace Map {
                             continue;
                         }
                         uint const logic = DAT_TileMapState::instance.LogicLayer[neighbour];
-                        if ((logic & 0x31) != 0) {
+                        if ((logic & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
+                            != 0) {
                             continue;
                         }
                         if (DAT_TileMapState::instance.BuildingLayer[neighbour] != 0
@@ -135,11 +137,11 @@ namespace Map {
                                 != 0) {
                             continue;
                         }
-                        if ((logic & 0x100) != 0) {
+                        if ((logic & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                             // walls and gatehouses
                             DAT_TileMapState::instance.AIZoneLayer[neighbour]
                                 = (byte)this->searchQueue.currentDistance + 6;
-                        } else if ((logic & 0x40000000) != 0) {
+                        } else if ((logic & LogicHelpers::L_MOAT) != 0) {
                             // moat
                             if (parity == 0) {
                                 DAT_TileMapState::instance.AIZoneLayer[neighbour]

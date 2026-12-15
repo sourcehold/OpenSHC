@@ -28,6 +28,7 @@ namespace Map {
             case 64:
             case 68:
             case 72:
+            // a diagonal blocked on both sides jumps here; a flag tested in each diagonal case: 99.2% -> 94.7%
             straight:
                 targetX = this->entityArray[param_1].x_2;
                 targetY = this->entityArray[param_1].y_2;

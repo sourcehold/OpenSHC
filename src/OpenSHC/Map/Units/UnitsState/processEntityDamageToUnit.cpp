@@ -114,8 +114,10 @@ namespace Map {
                 }
                 if (tileDistance == 0) {
                     _damage = 400;
+                } else if (tileDistance == 1) {
+                    _damage = 200;
                 } else {
-                    _damage = tileDistance == 1 ? 200 : 150;
+                    _damage = 150;
                 }
                 int const _healerCount = DAT_GameState::instance.playerDataArray[this->units[unitID].owner].healerCount;
                 if (_healerCount >= 3) {
@@ -280,8 +282,10 @@ namespace Map {
                         _damage = 5000;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM) {
                         _damage = 10000;
+                    } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_TOWER) {
+                        _damage = 10000;
                     } else {
-                        _damage = _targetUnitType == OpenSHC::Map::Units::UT_S_TOWER ? 10000 : 30000;
+                        _damage = 30000;
                     }
                 } else if (_projectileType == OpenSHC::Map::Entities::ET_BALLISTA) {
                     /*
@@ -305,8 +309,10 @@ namespace Map {
                         _damage = 4000;
                     } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_BATTERINGRAM) {
                         _damage = 20000;
+                    } else if (_targetUnitType == OpenSHC::Map::Units::UT_S_TOWER) {
+                        _damage = 20000;
                     } else {
-                        _damage = _targetUnitType == OpenSHC::Map::Units::UT_S_TOWER ? 20000 : 10000;
+                        _damage = 10000;
                     }
                     if (DAT_EntityState::instance.entityArray[entityID].field_0xd0 != 0) {
                         /*
@@ -390,10 +396,10 @@ namespace Map {
                 EntityTypeShort const _killingType = DAT_EntityState::instance.entityArray[entityID].entityType;
                 if (_killingType == OpenSHC::Map::Entities::ET_COW_FLYING) {
                     this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_01;
+                } else if (_killingType == OpenSHC::Map::Entities::ET_SLINGER) {
+                    this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_STONE_DEATH_01;
                 } else {
-                    this->units[unitID].state.generic = _killingType == OpenSHC::Map::Entities::ET_SLINGER
-                        ? OpenSHC::Map::Units::States::US_STONE_DEATH_01
-                        : OpenSHC::Map::Units::States::US_DEATH_01;
+                    this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_DEATH_01;
                 }
                 this->units[unitID].tunnelerFinishedDigging = 1;
                 if (this->units[unitID].isStalked != 0) {
