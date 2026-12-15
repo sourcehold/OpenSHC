@@ -3244,6 +3244,31 @@ add  eax, ecx                              add  eax, ecx
 Serve order, `ChoosePhysReg` costs and chosen registers are identical in both runs; only the load order flips,
 so the two operands trade registers.
 
+### Pass 3: `GrgAirlockEnterloads` (0x10b59320) - `spawnInvasionEventAttackWave`
+
+Here colouring decides nothing. `color_probe.py --compare` at shift 0 and shift 44 (where the function matches)
+shows every candidate equal at every checkpoint, and the same FOLD, SPILL, SUBST, SERVE and CPRDONE order. The only
+difference in the code is the order of the two reloads in front of the slider loop's latch:
+
+```
+shift 0 (ours)                             shift 44 (= original)
+slider  #20,  this  #28                    this  #20,  slider  #28
+mov  ecx, dword ptr [esp+slider]           mov  ecx, dword ptr [esp+this]
+mov  edx, dword ptr [esp+this]             mov  edx, dword ptr [esp+slider]
+```
+
+Both are spilled across the loop, so each edge into the latch needs an enter-load. `GrgAirlockEnterloads` walks
+the edge's live-in spilled set with `SbvNext`, which is ascending bit order, i.e. **ascending candidate number**,
+looks each number up in `_GlobregHash`, and calls `CmdInsertEnter` (0x10c235c0) once per candidate
+(`enter_probe.py` breaks there: the two loads come from 0x10b59681 in number order at both shifts). The colours
+are unchanged, but the reloads come out in a different order, and with them the registers each one lands in.
+That is the whole 0.46% (`now 0.9954`, `best 1.0000` at shifts 31 and 44-54, `real_shift_sweep.py`).
+
+So the TU symbol count reaches a third greedy walk, one that runs after allocation: any function with two or more
+values spilled across the same edge can have its reload order flipped by an unrelated header edit.
+`enter_probe.py FILE --name FUNC [--shift N]` prints the enter-loads with their candidate numbers and callers.
+Ghidra (c2.dll) carries plate comments on `GrgAirlockEnterloads` and `CmdInsertEnter`.
+
 ### Periodic in 64, and how many functions it reaches
 
 Because the only path is `number & 0x3f`, the outcome repeats every 64 symbols - predicted and confirmed for
