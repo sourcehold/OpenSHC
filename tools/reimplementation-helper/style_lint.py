@@ -31,10 +31,12 @@ GUIDE_URL = os.environ.get('GUIDE_URL', GUIDE)
 # Ghidra's invented names (rule 16). Deliberately anchored on the decompiler's
 # own prefixes, so a hand-written name is never flagged for looking short.
 DECOMP_NAME = re.compile(
-    r'\b(?:[a-z]{0,3}(?:Var|Stack)\d+'
+    r'\b(?:[a-z]{0,3}[A-Z]{0,2}(?:Var|Stack)\d+'
     r'|local_[0-9a-fA-F]+'
     r'|(?:in|unaff|extraout)_[A-Za-z0-9_]+'
+    r'|[a-z]{0,3}[A-Z]{0,2}Stack_[0-9a-fA-F]+'
     r'|LAB_[0-9a-fA-F]+'
+    r'|switchD_[0-9a-fA-F]+_\w+'
     r'|(?:DAT|UNK|FUN|SUB)_[0-9a-fA-F]{6,})\b'
 )
 STRING_LIT = re.compile(r'"(?:[^"\\\n]|\\.)*"')
@@ -101,6 +103,10 @@ def check_file(path, text):
 
     def reasoned(i):
         # a `//` comment on the line above gives the reason a form the match needs is kept (style guide rule 21)
+        # a statement clang-format wrapped (`x\n    = ...`) takes the reason above its first line
+        while i > 0 and re.match(r'\s*(?:[-+*/%&|^]?=[^=]|&&|\|\||[-+*/%&|^?:])', lines[i]) \
+                and not lines[i - 1].lstrip().startswith(('//', '/*')) and not lines[i - 1].rstrip().endswith((';', '{', '}')):
+            i -= 1
         return i > 0 and lines[i - 1].lstrip().startswith(('//', '/*'))
     body_indent = ' ' * (fn_indent + 4)
     close_brace = ' ' * fn_indent + '}'
@@ -164,7 +170,9 @@ def check_file(path, text):
         label = next((k for k, l in enumerate(code) if g and re.match(r'\s*%s\s*:(?!:)' % g.group(1), l)), None)
         near = [] if label is None else [k for k in range(max(0, label - 5), label + 1)
                                          if re.match(r'\s*\w+\s*:(?!:)\s*;?\s*$', code[k])]
-        if g and not reasoned(i) and not any(reasoned(k) for k in near):
+        # the goto of a brace-less `if (...)` takes the reason above that if
+        guard = i - 1 if i > 0 and re.match(r'\s*(?:\}\s*else\s+)?if\s*\(.*\)\s*$', code[i - 1]) else None
+        if g and not reasoned(i) and not (guard is not None and reasoned(guard)) and not any(reasoned(k) for k in near):
             out.append((20, i + 1, '`goto`; check how many predecessors the target has first'))
 
     # --- rule 11 / 18: magic addresses and hex constants -------------------
@@ -304,7 +312,11 @@ def check_file(path, text):
         stores = sum(
             len(re.findall(r'\b%s\s*=(?!=)' % re.escape(name), c)) for j, c in enumerate(code) if j != i
         )
-        if stores == 1 and not folds_out_of_scope(i, name):
+        # one reason above a block of declarations covers the whole block
+        top = i
+        while top > 0 and re.match(r'\s*[\w:]+(?:\s*\*)?\s+\*?\w+(?:\[[^\]]*\])*(?:\s*=[^;]*)?;\s*$', code[top - 1]):
+            top -= 1
+        if stores == 1 and not folds_out_of_scope(i, name) and not reasoned(top):
             out.append((24, i + 1, 'declare `%s` where it is first assigned' % name))
 
     # --- rule 14: the first include is your own class ----------------------
