@@ -21,7 +21,7 @@ namespace Map {
                 DAT_EntityState::instance.entityArray[entityID].unknownAnimationFrameRelated = 119;
             }
             short* const counter = &DAT_EntityState::instance.entityArray[entityID].someCounter_OR_hitGround;
-            *counter = *counter - 1;
+            (*counter)--;
             if (*counter <= 0) {
                 DAT_EntityState::instance.entityArray[entityID].logicalState = Entities::Enums::ELS_FADING_OUT;
             }

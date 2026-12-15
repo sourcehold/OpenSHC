@@ -90,8 +90,7 @@ namespace Map {
                     DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].tribeUID = 0;
                     DAT_TroopValueState::instance.attackInfo.tentPointsValues[_index].tribeID = 0;
                 }
-                DAT_TroopValueState::instance.attackInfo.tentPoints
-                    = DAT_TroopValueState::instance.attackInfo.tentPoints + 1;
+                DAT_TroopValueState::instance.attackInfo.tentPoints++;
                 if (2000 <= DAT_TroopValueState::instance.attackInfo.tentPoints) {
                     return;
                 }

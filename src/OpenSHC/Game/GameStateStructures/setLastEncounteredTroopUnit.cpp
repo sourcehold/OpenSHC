@@ -22,8 +22,7 @@ namespace Game {
         if (DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY) {
             return;
         }
-        DAT_GameState::instance.playerDataArray[playerID].unknownCounter_01
-            = DAT_GameState::instance.playerDataArray[playerID].unknownCounter_01 + 1;
+        DAT_GameState::instance.playerDataArray[playerID].unknownCounter_01++;
         DAT_GameState::instance.playerDataArray[playerID].someXPosition = DAT_UnitsState::instance.units[unitID].x;
         DAT_GameState::instance.playerDataArray[playerID].someYPosition = DAT_UnitsState::instance.units[unitID].y;
         if (DAT_UnitsState::instance.units[enemyUnitID].isSelectable_OR_matchTime == 0

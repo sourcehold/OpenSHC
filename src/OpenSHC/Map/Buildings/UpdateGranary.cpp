@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
@@ -18,6 +19,8 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x00415110
     void Buildings::UpdateGranary()
     {
@@ -28,7 +31,7 @@ namespace Map {
         int meat = 0;
         int apples = 0;
         int sprite = 1;
-        int resourceGiven = 0;
+        BOOLEnum resourceGiven = FALSE;
         MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
             DAT_CurrentBuildingID::instance);
         MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
@@ -49,7 +52,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_BREAD] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
             if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CHEESE] > 0
                 && (int)MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
@@ -61,7 +64,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_CHEESE] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
             if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MEAT] > 0
                 && (int)MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
@@ -72,7 +75,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_MEAT] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
             if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_APPLE] > 0
                 && (int)MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::computeResourceSumForBuilding,
@@ -84,9 +87,9 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_APPLE] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
-            if (resourceGiven != 0) {
+            if (resourceGiven) {
                 MACRO_CALL_MEMBER(
                     OpenSHC::Map::Buildings::BuildingsState_Func::countPlayerResources, DAT_BuildingsState::ptr)(owner);
             }

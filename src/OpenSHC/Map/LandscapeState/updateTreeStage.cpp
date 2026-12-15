@@ -86,8 +86,7 @@ namespace Map {
         this->trees[treeID].stageTracker
             = DAT_OrganismDefinedData::instance.TreeStageLevels[this->trees[treeID].treeType][3];
         this->trees[treeID].stage = 3;
-        DAT_GameState::instance.mapAndTime.newOrganismsValue2
-            = DAT_GameState::instance.mapAndTime.newOrganismsValue2 + 1;
+        DAT_GameState::instance.mapAndTime.newOrganismsValue2++;
         if (!MACRO_CALL_MEMBER(Map::LandscapeState_Func::setupBabyTreeLocation, this)(
                 treeID, this->trees[treeID].treeType, this->trees[treeID].xPosition, this->trees[treeID].yPosition)) {
             return;
@@ -97,9 +96,7 @@ namespace Map {
         int const newTreeID = MACRO_CALL_MEMBER(Map::LandscapeState_Func::createTree, DAT_LandscapeState::ptr)(
             DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY,
             (TreeType)this->trees[treeID].treeType, size, 0, 0, 0);
-        DAT_TileMapState::instance.LogicLayer[DAT_PathFindingState::instance.ALG_ResultTile]
-            = DAT_TileMapState::instance.LogicLayer[DAT_PathFindingState::instance.ALG_ResultTile]
-            | LogicHelpers::L_TREE;
+        DAT_TileMapState::instance.LogicLayer[DAT_PathFindingState::instance.ALG_ResultTile] |= LogicHelpers::L_TREE;
         DAT_TileMapState::instance.OrganismLayer[DAT_PathFindingState::instance.ALG_ResultTile] = (short)newTreeID;
         MACRO_CALL_MEMBER(Map::TileMapState_Func::applyTreeBrushToLogicalLayer, DAT_TileMapState::ptr)(newTreeID, 0);
         MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,

@@ -8,6 +8,7 @@
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -23,11 +24,13 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x00412D50
     void Buildings::UpdateFletchersWorkshop()
     {
         int const owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        int animationDone = 0;
+        BOOLEnum animationDone = FALSE;
         MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
             DAT_CurrentBuildingID::instance);
         MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
@@ -75,20 +78,20 @@ namespace Map {
                                         .animationIndex];
                 }
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                     goto checkIndex;
                 }
                 shownFrame = frame;
                 goto storeFrame;
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 1) {
                 if (DAT_GameSynchronyState::instance.currentGameMode != 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     char const frame
                         = DAT_BuildingDefinedData::instance.FletchersWorkshopAnimationFrames1
                               [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                     if (frame <= 0) {
-                        animationDone = 1;
+                        animationDone = TRUE;
                     } else {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
                     }
@@ -109,7 +112,7 @@ namespace Map {
                                         .animationIndex];
                 }
                 if (frame <= 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                     goto checkIndex;
                 }
                 shownFrame = frame + 36;
@@ -128,13 +131,13 @@ namespace Map {
                 }
             } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 1) {
                 if (DAT_GameSynchronyState::instance.currentGameMode != 0) {
-                    animationDone = 1;
+                    animationDone = TRUE;
                 } else {
                     char const frame
                         = DAT_BuildingDefinedData::instance.FletchersWorkshopAnimationFrames2
                               [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
                     if (frame <= 0) {
-                        animationDone = 1;
+                        animationDone = TRUE;
                     } else {
                         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame
                             = frame + 36;
@@ -144,7 +147,7 @@ namespace Map {
                     = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex;
             }
         }
-        if (animationDone != 0) {
+        if (animationDone) {
             DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
             if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state == 0) {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 1;

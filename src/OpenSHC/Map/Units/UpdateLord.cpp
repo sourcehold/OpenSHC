@@ -998,17 +998,17 @@ namespace Map {
                     }
                     DAT_GameSynchronyState::instance.finalResults.finalGold[owner] += gold;
                     DAT_GameCore::instance.countdown = 1;
-                    int announce = 1;
+                    BOOLEnum announce = TRUE;
                     if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CAMPAIGN_MISSION) {
                         if (DAT_GameCore::instance.missionNumber1to20 == 19) {
                             if (victim == 3) {
-                                announce = 0;
+                                announce = FALSE;
                             }
                         } else if (DAT_GameCore::instance.missionNumber1to20 == 17 && victim == 2) {
-                            announce = 0;
+                            announce = FALSE;
                         }
                     }
-                    if (announce != 0) {
+                    if (announce) {
                         strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
                             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 40));

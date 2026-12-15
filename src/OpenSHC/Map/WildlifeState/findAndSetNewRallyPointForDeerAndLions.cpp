@@ -128,10 +128,8 @@ namespace Map {
             if (bestDirection <= -1) {
                 return;
             }
-            cellX = cellX
-                + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
-            cellY = cellY
-                + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
+            cellX += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.xOffset;
+            cellY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
             this->grid[cellX][cellY].field_0x3c = 1;
             uint const tileX = cellX * 10 + 5;
             uint const tileY = cellY * 10 + 5;
@@ -145,8 +143,7 @@ namespace Map {
                 DAT_TribesState::instance.tribes[tribeID]
                     .rallyPointArray[DAT_TribesState::instance.tribes[tribeID].rallyPointCount][1]
                     = (short)DAT_PathFindingState::instance.climbY;
-                DAT_TribesState::instance.tribes[tribeID].rallyPointCount
-                    = DAT_TribesState::instance.tribes[tribeID].rallyPointCount + 1;
+                DAT_TribesState::instance.tribes[tribeID].rallyPointCount++;
             }
         }
     }

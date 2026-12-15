@@ -55,8 +55,7 @@ namespace Map {
                     && DAT_TribesState::instance.tribes[_tribeID].tribeType == AI::Tribes::AITT_TUNNELERS) {
                     DAT_TroopValueState::instance.attackInfo
                         .tribeIDArray[DAT_TroopValueState::instance.attackInfo.tribeIDArraySize] = _tribeID;
-                    DAT_TroopValueState::instance.attackInfo.tribeIDArraySize
-                        = DAT_TroopValueState::instance.attackInfo.tribeIDArraySize + 1;
+                    DAT_TroopValueState::instance.attackInfo.tribeIDArraySize++;
                 }
             }
             if (!DAT_TroopValueState::instance.attackInfo.tribeIDArraySize) {

@@ -26,8 +26,7 @@ namespace Map {
                 this->toggleUpdateSeparateAreaTileMap = 1;
                 DAT_GameState::instance.mapAndTime.counterForUpdatingSeparateAreaTileMaps = 0;
             }
-            DAT_GameState::instance.mapAndTime.counterForUpdatingSeparateAreaTileMaps
-                = DAT_GameState::instance.mapAndTime.counterForUpdatingSeparateAreaTileMaps - 1;
+            DAT_GameState::instance.mapAndTime.counterForUpdatingSeparateAreaTileMaps--;
             if (0 < DAT_GameState::instance.mapAndTime.counterForUpdatingSeparateAreaTileMaps) {
                 return FALSE;
             }

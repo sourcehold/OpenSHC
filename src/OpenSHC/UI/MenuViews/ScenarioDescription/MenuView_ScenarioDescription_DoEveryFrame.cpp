@@ -117,7 +117,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText2Unk, DAT_TextManagerObject::ptr)(
                         hintSection, 1, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 40, y, 720,
                         Rendering::Colors::COL_C2F0EB, 18);
-                    y = y + DAT_TextManagerObject::instance.field_0x4 + 30;
+                    y += DAT_TextManagerObject::instance.field_0x4 + 30;
                     if (hintCount > 0) {
                         DAT_TextManagerObject::instance.field_0x24 = 1;
                         // "Hints"

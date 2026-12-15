@@ -39,8 +39,7 @@ namespace Map {
                 _siegeArcherBudget = 5;
                 _siegeHackBudget = -1;
             }
-            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[param_1]
-                = DAT_TroopValueState::instance.attackInfo.attackWaveTicker[param_1] + 1;
+            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[param_1]++;
             if (DAT_TroopValueState::instance.attackInfo.attackWaveTicker[param_1] < DAT_AttackInfoDefinedData::instance
                     .AIAttackWaveTargetDelay[DAT_TroopValueState::instance.attackInfo.attacker]) {
                 return;
@@ -56,13 +55,11 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.attackWaveSignpostShorts[param_1] = 0;
                 return;
             }
-            DAT_TroopValueState::instance.attackInfo.someCounter1
-                = DAT_TroopValueState::instance.attackInfo.someCounter1 + 1;
+            DAT_TroopValueState::instance.attackInfo.someCounter1++;
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::aiRecomputeAttacks2, this)(FALSE, param_1);
             if (DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].field22_0x3ea4
                 < DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].someMinimumDistance) {
-                DAT_TroopValueState::instance.attackInfo.maxGateAttackTribes
-                    = DAT_TroopValueState::instance.attackInfo.maxGateAttackTribes + 1;
+                DAT_TroopValueState::instance.attackInfo.maxGateAttackTribes++;
             }
             if (DAT_TroopValueState::instance.attackInfo.attacker == 8) {
                 if (10 <= DAT_TroopValueState::instance.attackInfo.someCounter1) {
@@ -101,8 +98,7 @@ namespace Map {
                     = DAT_AttackInfoDefinedData::instance
                           .AIReservedTroopBudget[DAT_TroopValueState::instance.attackInfo.attacker];
                 if (DAT_TroopValueState::instance.attackInfo.zoneSize < 3000) {
-                    DAT_TroopValueState::instance.attackInfo.reservedTroopBudget
-                        = DAT_TroopValueState::instance.attackInfo.reservedTroopBudget + 10;
+                    DAT_TroopValueState::instance.attackInfo.reservedTroopBudget += 10;
                 }
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                     param_1, 1, 10000, Map::Units::STBT_0x401);
@@ -113,8 +109,7 @@ namespace Map {
                 && (2 < DAT_TroopValueState::instance.attackInfo.value10
                         - DAT_TroopValueState::instance.attackInfo.reservedTroopBudget)) {
                 if (DAT_TroopValueState::instance.attackInfo.attacker == 4) {
-                    DAT_TroopValueState::instance.attackInfo.maxLordAttackTribes
-                        = DAT_TroopValueState::instance.attackInfo.maxLordAttackTribes * 2;
+                    DAT_TroopValueState::instance.attackInfo.maxLordAttackTribes *= 2;
                 }
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(param_1,
                     DAT_TroopValueState::instance.attackInfo.maxLordAttackTribes, 1000, Map::Units::STBT_0x3fd);
@@ -122,8 +117,7 @@ namespace Map {
                     Map::Units::STBT_0x3fd, 1, 0, 1);
             }
             if (DAT_TroopValueState::instance.attackInfo.attacker == 3) {
-                DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].town3
-                    = DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].town3 * 2;
+                DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].town3 *= 2;
             }
             int _limit = DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].town3;
             if ((_limit)
@@ -180,8 +174,7 @@ namespace Map {
                 && (DAT_TroopValueState::instance.attackInfo.value10
                         - DAT_TroopValueState::instance.attackInfo.reservedTroopBudget
                     > _siegeArcherBudget + 1)) {
-                DAT_TroopValueState::instance.attackInfo.attackWaveRetargetCount
-                    = DAT_TroopValueState::instance.attackInfo.attackWaveRetargetCount + 1;
+                DAT_TroopValueState::instance.attackInfo.attackWaveRetargetCount++;
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                     param_1, DAT_TroopValueState::instance.attackInfo.archerPoints, 10000, Map::Units::STBT_0x3fc);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(

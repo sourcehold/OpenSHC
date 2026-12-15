@@ -32,8 +32,7 @@ namespace Game {
                         DAT_BuildingsState::instance.buildings[buildingID].insideUnitID[tetherSlot] = unitID;
                         DAT_BuildingsState::instance.buildings[buildingID].insideUnitUID[tetherSlot]
                             = DAT_UnitsState::instance.units[unitID].uid;
-                        DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField
-                            = DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField + 1;
+                        DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField++;
                         return buildingID;
                     }
                 }

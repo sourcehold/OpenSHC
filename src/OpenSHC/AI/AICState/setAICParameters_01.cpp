@@ -5,10 +5,6 @@
 namespace OpenSHC {
 namespace AI {
 
-    using AIC::AITC_ANY;
-    using AIC::AITC_BALANCED;
-    using AIC::AITC_CLOSEST;
-    using AIC::AITC_GOLD;
     using AIC::AITC_PLAYER;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004C6D60

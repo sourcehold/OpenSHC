@@ -86,8 +86,7 @@ namespace Map {
             case Map::Entities::ET_FLAG_3:
             case Map::Entities::ET_BRAZIER:
             case Map::Entities::ET_HEADS_ON_SPIKES:
-                DAT_TileMapState::instance.MiscDisplayLayer[tile]
-                    = DAT_TileMapState::instance.MiscDisplayLayer[tile] | LogicHelpers::MD_DECORATION_ENTITY;
+                DAT_TileMapState::instance.MiscDisplayLayer[tile] |= LogicHelpers::MD_DECORATION_ENTITY;
                 if (this->entityArray[entityID].entityType != Map::Entities::ET_BRAZIER
                     && this->entityArray[entityID].entityType != Map::Entities::ET_HEADS_ON_SPIKES) {
                     int const flagTile = this->entityArray[entityID].tile;
@@ -568,8 +567,7 @@ namespace Map {
                             this->entityArray[entityID].someCounter_OR_hitGround = 1;
                         } else {
                             this->entityArray[entityID].someCounter_OR_hitGround = 40;
-                            DAT_GameCore::instance.cowPoisonTrackerUnk
-                                = DAT_GameCore::instance.cowPoisonTrackerUnk + 500;
+                            DAT_GameCore::instance.cowPoisonTrackerUnk += 500;
                             for (int i = SEC_RNG::instance.currentNumber2 % 5 - 2; i < 8; i++) {
                                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity,
                                     DAT_EntityState::ptr)(0, this->entityArray[entityID].owner, 0,

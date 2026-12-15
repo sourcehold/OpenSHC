@@ -21,14 +21,12 @@ namespace AI {
             return;
         }
 
-        DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter
-            = DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter + 1;
+        DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter++;
 
         if (DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter
             >= this->aics[aiType - 1].defWallPatrolRallyTime) {
 
-            DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeHits
-                = DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeHits + 1;
+            DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeHits++;
 
             DAT_GameState::instance.playerDataArray[playerID].defWallPatrolRallyTimeWaitCounter = 0;
         }

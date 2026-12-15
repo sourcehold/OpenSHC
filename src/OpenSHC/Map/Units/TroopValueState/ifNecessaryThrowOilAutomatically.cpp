@@ -44,8 +44,7 @@ namespace Map {
                 && DAT_TribesState::instance.tribes[tribeID].unitStance == Map::Units::Behavior::USE_STAND_GROUND) {
                 return FALSE;
             }
-            DAT_UnitsState::instance.units[unitID].updateTickTracker
-                = DAT_UnitsState::instance.units[unitID].updateTickTracker + 1;
+            DAT_UnitsState::instance.units[unitID].updateTickTracker++;
             if (DAT_UnitsState::instance.units[unitID].updateTickTracker < 8) {
                 return FALSE;
             }

@@ -46,8 +46,7 @@ namespace Map {
                                 = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findAIZoneWithFlags,
                                     DAT_PathFindingState::ptr)(_searchRadius, x, y, 16);
                             if (!hasArcherZoneFlag) {
-                                DAT_TileMapState::instance.AIInfoLayer[tile]
-                                    = DAT_TileMapState::instance.AIInfoLayer[tile] | 0x10;
+                                DAT_TileMapState::instance.AIInfoLayer[tile] |= 0x10;
                                 int _existingPointIndex = MACRO_CALL_MEMBER(
                                     Map::Units::TroopValueState_Func::findOrReserveArcherPointSlot, this)(tile);
                                 int const _nextPointIndex = DAT_TroopValueState::instance.attackInfo.archerPointsNext;
@@ -64,8 +63,7 @@ namespace Map {
                                     DAT_TroopValueState::instance.attackInfo.archerPointArray[_nextPointIndex]
                                         .lastSeenCounter = DAT_TroopValueState::instance.attackInfo.someCounter1;
                                 }
-                                DAT_TroopValueState::instance.attackInfo.archerPoints
-                                    = DAT_TroopValueState::instance.attackInfo.archerPoints + 1;
+                                DAT_TroopValueState::instance.attackInfo.archerPoints++;
                                 if (200 <= DAT_TroopValueState::instance.attackInfo.archerPoints) {
                                     return;
                                 }

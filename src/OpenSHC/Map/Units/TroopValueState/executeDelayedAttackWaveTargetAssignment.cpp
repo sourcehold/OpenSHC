@@ -31,8 +31,7 @@ namespace Map {
                 && (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE)) {
                 _playerID = 2;
             }
-            DAT_TroopValueState::instance.attackInfo.delayedWaveAssignmentCount
-                = DAT_TroopValueState::instance.attackInfo.delayedWaveAssignmentCount + 1;
+            DAT_TroopValueState::instance.attackInfo.delayedWaveAssignmentCount++;
             BOOLEnum _canReachSignpostZone = MACRO_CALL_MEMBER(Game::GameStateStructures_Func::canKeepReachSignpostZone,
                 DAT_GameState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID, _playerID, attackID);
             if (!_canReachSignpostZone) {
@@ -40,12 +39,10 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID] = 0;
                 return;
             }
-            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID]
-                = DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID] + 1;
+            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID]++;
             if (400 <= DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID]) {
                 DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID] = 0;
-                DAT_TroopValueState::instance.attackInfo.someCounter1
-                    = DAT_TroopValueState::instance.attackInfo.someCounter1 + 1;
+                DAT_TroopValueState::instance.attackInfo.someCounter1++;
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::aiRecomputeAttacks, this)(
                     DAT_TroopValueState::instance.attackInfo.attackWaveSignpostShorts[attackID]++, attackID);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(

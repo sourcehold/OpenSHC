@@ -40,6 +40,8 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
     using OpenSHC::Map::LogicHelpers::L_BUILDING;
     using OpenSHC::Map::LogicHelpers::L_CRENEL;
     using OpenSHC::Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
@@ -62,7 +64,7 @@ namespace Map {
     BOOLEnum TileMapState::processDamageToBuilding(int tile, uint xPosition, uint yPosition, int damageUnk,
         int suppressDamage, int playerID, BOOLEnum aiBuildDelayRelated, int unitID)
     {
-        int replaced = 0;
+        BOOLEnum replaced = FALSE;
         BOOLEnum volatile destroyed = FALSE;
         BOOLEnum spareOwnTeam = FALSE;
         if (playerID < 0) {
@@ -246,7 +248,7 @@ namespace Map {
                         towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER1_DESTROYED, 3, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
-                    replaced = 1;
+                    replaced = TRUE;
                     destroyed = TRUE;
                     destroyNormally = FALSE;
                 } break;
@@ -263,7 +265,7 @@ namespace Map {
                         towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER2_DESTROYED, 4, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
-                    replaced = 1;
+                    replaced = TRUE;
                     destroyed = TRUE;
                     destroyNormally = FALSE;
                 } break;
@@ -280,7 +282,7 @@ namespace Map {
                         towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER3_DESTROYED, 5, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
-                    replaced = 1;
+                    replaced = TRUE;
                     destroyed = TRUE;
                     destroyNormally = FALSE;
                 } break;
@@ -297,7 +299,7 @@ namespace Map {
                         towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER4_DESTROYED, 6, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
-                    replaced = 1;
+                    replaced = TRUE;
                     destroyed = TRUE;
                     destroyNormally = FALSE;
                 } break;
@@ -314,7 +316,7 @@ namespace Map {
                         towerOwner, towerX, towerY, OpenSHC::Map::M_MAPPER_TOWER5_DESTROYED, 6, 15);
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                         towerX, towerY, OpenSHC::DE::SHCDE::FX_TOWER_SMASH);
-                    replaced = 1;
+                    replaced = TRUE;
                     destroyed = TRUE;
                     destroyNormally = FALSE;
                 } break;
@@ -531,7 +533,7 @@ namespace Map {
         MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
             DAT_PathFindingState::ptr)(7, xPosition, yPosition);
         BOOLEnum const result = destroyed;
-        if (replaced != 0) {
+        if (replaced) {
             return FALSE;
         }
         return result;

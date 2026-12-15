@@ -32,8 +32,7 @@ namespace Map {
                 return;
             }
             if (DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID] == 0) {
-                DAT_TroopValueState::instance.attackInfo.someCounter1
-                    = DAT_TroopValueState::instance.attackInfo.someCounter1 + 1;
+                DAT_TroopValueState::instance.attackInfo.someCounter1++;
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::aiRecomputeAttacks2, this)(TRUE, attackID);
                 if (0 < DAT_TroopValueState::instance.attackInfo.tentPoints) {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::placeSiegeTentsAndAssignEngineers, this)(

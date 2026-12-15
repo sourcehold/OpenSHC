@@ -6,6 +6,7 @@
 #include "OpenSHC/Map/TileMapState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
@@ -19,11 +20,13 @@
 namespace OpenSHC {
 namespace Map {
 
+    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
     // FUNCTION: STRONGHOLDCRUSADER 0x00412730
     void Buildings::UpdateArmory()
     {
         int const owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        int resourceGiven = 0;
+        BOOLEnum resourceGiven = FALSE;
         MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
             DAT_CurrentBuildingID::instance);
         MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
@@ -46,7 +49,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_BOW] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
             if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_CROSSBOW] > 0
                 && MACRO_CALL_MEMBER(
@@ -59,7 +62,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_CROSSBOW] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
             if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_SPEAR] > 0
                 && MACRO_CALL_MEMBER(
@@ -71,7 +74,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_SPEAR] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
             if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_PIKE] > 0
                 && MACRO_CALL_MEMBER(
@@ -82,7 +85,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_PIKE] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
             if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_MACE] > 0
                 && MACRO_CALL_MEMBER(
@@ -93,7 +96,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_MACE] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
             if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_SWORD] > 0
                 && MACRO_CALL_MEMBER(
@@ -105,7 +108,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_SWORD] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
             if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_LEATHERARMOR]
                     > 0
@@ -119,7 +122,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_LEATHERARMOR] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
             if (DAT_GameState::instance.playerDataArray[owner].startResources[OpenSHC::Game::Resources::RT_IRONARMOR]
                     > 0
@@ -134,9 +137,9 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
                     .resources[OpenSHC::Game::Resources::RT_IRONARMOR] += 1;
                 DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                resourceGiven = 1;
+                resourceGiven = TRUE;
             }
-            if (resourceGiven != 0) {
+            if (resourceGiven) {
                 MACRO_CALL_MEMBER(
                     OpenSHC::Map::Buildings::BuildingsState_Func::countPlayerResources, DAT_BuildingsState::ptr)(owner);
             }

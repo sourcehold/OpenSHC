@@ -1,5 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 #include "OpenSHC/Globals/DAT_GameState.hpp"
 #include "OpenSHC/Globals/DAT_PathFindingState.hpp"
@@ -7,6 +9,8 @@
 namespace OpenSHC {
 namespace Map {
     namespace Navigation {
+
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         /*
           maybe fromArea is the third argument, and toArea is the second?   decompilerscript: committed: 2025-01-30
@@ -25,7 +29,7 @@ namespace Map {
             dword _reachedAreas[200];
             struct {
                 int climbIndex;
-                int visited;
+                BOOLEnum visited;
             } _candidates[200];
             if (fromArea == toArea) {
                 return fromArea;

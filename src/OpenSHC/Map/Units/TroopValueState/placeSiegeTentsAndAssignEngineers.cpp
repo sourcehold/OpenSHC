@@ -52,8 +52,7 @@ namespace Map {
                     DAT_TroopValueState::instance.attackInfo
                         .engineerBuildQueue[DAT_TroopValueState::instance.attackInfo.createTribeAmount]
                         .engineerCount = engineers;
-                    DAT_TroopValueState::instance.attackInfo.createTribeAmount
-                        = DAT_TroopValueState::instance.attackInfo.createTribeAmount + 1;
+                    DAT_TroopValueState::instance.attackInfo.createTribeAmount++;
                     engineerTotal += engineers;
                     if (DAT_TroopValueState::instance.attackInfo.createTribeAmount >= 250) {
                         break;
@@ -73,8 +72,7 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo
                     .engineerBuildQueue[DAT_TroopValueState::instance.attackInfo.createTribeAmount]
                     .engineerCount = engineers;
-                DAT_TroopValueState::instance.attackInfo.createTribeAmount
-                    = DAT_TroopValueState::instance.attackInfo.createTribeAmount + 1;
+                DAT_TroopValueState::instance.attackInfo.createTribeAmount++;
                 engineerTotal += engineers;
             }
             int tribeID = 1;
@@ -86,8 +84,7 @@ namespace Map {
                     && DAT_TribesState::instance.tribes[tribeID].tribeType == AI::Tribes::AITT_ENGINEERS) {
                     DAT_TroopValueState::instance.attackInfo
                         .tribeIDArray[DAT_TroopValueState::instance.attackInfo.tribeIDArraySize] = tribeID;
-                    DAT_TroopValueState::instance.attackInfo.tribeIDArraySize
-                        = DAT_TroopValueState::instance.attackInfo.tribeIDArraySize + 1;
+                    DAT_TroopValueState::instance.attackInfo.tribeIDArraySize++;
                 }
             }
             if (!DAT_TroopValueState::instance.attackInfo.tribeIDArraySize) {
