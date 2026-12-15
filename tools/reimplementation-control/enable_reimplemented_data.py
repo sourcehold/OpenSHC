@@ -11,7 +11,7 @@ import re
 import sys
 
 
-def enable_reimplemented_data(hpp_files=r".\src\OpenSHC\Globals\*.hpp", enable=True):
+def enable_reimplemented_data(hpp_files="src/OpenSHC/Globals/*.hpp", enable=True):
     target = str(not enable).lower()
     replacement = str(enable).lower()
     pattern = re.compile(r"MACRO_STRUCT_RESOLVER(.*), %s," % target)
@@ -32,7 +32,7 @@ def enable_reimplemented_data(hpp_files=r".\src\OpenSHC\Globals\*.hpp", enable=T
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--hpp-files", default=r".\src\OpenSHC\Globals\*.hpp",
+    parser.add_argument("--hpp-files", default="src/OpenSHC/Globals/*.hpp",
                         help="glob pattern of headers to process")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--enable", dest="enable", action="store_true", default=True,
