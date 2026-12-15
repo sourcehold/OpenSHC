@@ -83,7 +83,7 @@ namespace Map {
                         int unitID
                             = DAT_TileMapState::instance
                                   .UnitLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
-                        for (; unitID != 0;) {
+                        while (unitID != 0) {
                             if (DAT_UnitsState::instance.units[unitID].owner
                                 == DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner) {
                                 // AI behaviour type 50 has no AIUnitBehaviourType constant.

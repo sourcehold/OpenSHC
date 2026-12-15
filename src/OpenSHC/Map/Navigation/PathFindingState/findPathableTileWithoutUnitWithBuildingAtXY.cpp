@@ -40,7 +40,7 @@ namespace Map {
                     = this->searchQueue.currentDistance;
                 DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
                 int _buildingAtStart = DAT_TileMapState::instance.BuildingLayer[this->searchQueue.tilesQueue[0]];
-                for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+                while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                     int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                     if (_tile < 0 || _tile >= MC_MAP_TILES_COUNT) {
                         return;

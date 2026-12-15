@@ -15,7 +15,7 @@ namespace Map {
         {
             int const _size = this->tribes[selectionID].size;
             int _unitSelectionIndex = 0;
-            for (; _unitSelectionIndex < _size;) {
+            while (_unitSelectionIndex < _size) {
                 int const _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     selectionID, _unitSelectionIndex);
                 _unitSelectionIndex++;

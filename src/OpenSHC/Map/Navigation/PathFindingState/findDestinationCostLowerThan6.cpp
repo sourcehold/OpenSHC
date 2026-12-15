@@ -16,7 +16,7 @@ namespace Map {
         BOOLEnum PathFindingState::findDestinationCostLowerThan6(int tile, int maxDistance)
         {
             this->searchQueue.readIndex = 0;
-            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int const y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 int const queuedTile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 // read before the tests: the compiler then forms the cost row once in front of the loop

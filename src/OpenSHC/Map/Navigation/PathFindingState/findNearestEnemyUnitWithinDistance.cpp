@@ -50,7 +50,7 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
                 = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 int const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile < 0) {
                     return 0;

@@ -43,8 +43,8 @@ void Rendering::ProcessCreditsScriptCommands()
     if (DAT_GameCore::instance.menuViewToSwitchTo != DAT_GameCore::instance.currentMenuViewType) {
         return;
     }
-    for (;
-        DAT_UnknownBinkIndex::instance >= 0 && DAT_UnknownBinkIndex::instance < (int)DAT_UnknownBinkCount::instance;) {
+    while (
+        DAT_UnknownBinkIndex::instance >= 0 && DAT_UnknownBinkIndex::instance < (int)DAT_UnknownBinkCount::instance) {
         switch (DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].commandType) {
         case 1:
             FLOAT_00ec083c::instance = FLOAT_Between1And5::instance + FLOAT_00ec083c::instance;
@@ -297,15 +297,15 @@ void Rendering::ProcessCreditsScriptCommands()
                 return;
             }
             int k = 0;
-            for (; !(DAT_ARRAY_00ec0348::instance[k].type == 3
-                     && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
-                         >= DAT_ARRAY_00ec0348::instance[k].x
-                     && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
-                         < DAT_ARRAY_00ec0348::instance[k].x + DAT_ARRAY_00ec0348::instance[k].width
-                     && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
-                         >= DAT_ARRAY_00ec0348::instance[k].y
-                     && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
-                         < DAT_ARRAY_00ec0348::instance[k].y + DAT_ARRAY_00ec0348::instance[k].height);) {
+            while (!(DAT_ARRAY_00ec0348::instance[k].type == 3
+                && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
+                    >= DAT_ARRAY_00ec0348::instance[k].x
+                && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
+                    < DAT_ARRAY_00ec0348::instance[k].x + DAT_ARRAY_00ec0348::instance[k].width
+                && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
+                    >= DAT_ARRAY_00ec0348::instance[k].y
+                && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
+                    < DAT_ARRAY_00ec0348::instance[k].y + DAT_ARRAY_00ec0348::instance[k].height)) {
                 k++;
                 if (k >= 24) {
                     return;

@@ -23,7 +23,7 @@ namespace Map {
             if (size < smallerSize || size <= 0) {
                 return;
             }
-            for (; unitSelectionIndex < this->tribes[currentTribeID].size;) {
+            while (unitSelectionIndex < this->tribes[currentTribeID].size) {
                 int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     currentTribeID, unitSelectionIndex);
                 UnitLogicStateShort const logicalState = DAT_UnitsState::instance.units[unitID].logicalState;

@@ -199,7 +199,7 @@ namespace Map {
                         }
                     }
                     tunnelersLeft = DAT_MapPropertiesState::instance.SEC_Section1067.tunnelersCount;
-                    for (; tunnelersLeft;) {
+                    while (tunnelersLeft) {
                         batchSize = tunnelersLeft;
                         if (9 < tunnelersLeft) {
                             batchSize = 9;

@@ -2438,7 +2438,7 @@ namespace Map {
                                     } else {
                                         _spawnUnitCount = _amplifiedUnitTotalForUnitType
                                             / (_amplifiedUnitTotalForUnitType / _unitSpawnTotalAdjustment + 1);
-                                        for (; 0 < _amplifiedUnitTotalForUnitType;) {
+                                        while (0 < _amplifiedUnitTotalForUnitType) {
                                             if (_spawnUnitCount > _amplifiedUnitTotalForUnitType) {
                                                 _spawnUnitCount = _amplifiedUnitTotalForUnitType;
                                             }

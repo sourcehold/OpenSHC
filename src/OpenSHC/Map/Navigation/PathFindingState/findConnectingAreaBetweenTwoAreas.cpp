@@ -100,7 +100,7 @@ namespace Map {
                     _reachedCount++;
                 }
             }
-            for (; _readIndex < _reachedCount;) {
+            while (_readIndex < _reachedCount) {
                 _area = _reachedAreas[_readIndex];
                 _readIndex++;
                 for (_candidate = 0; _candidate < _candidateCount; _candidate++) {

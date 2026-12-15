@@ -23,7 +23,7 @@ namespace Synchrony {
     {
         // the index is advanced right after the lookup, as in the original
         int i = 0;
-        for (; i < DAT_TribesState::instance.tribes[tribeID].size;) {
+        while (i < DAT_TribesState::instance.tribes[tribeID].size) {
             int unitID = MACRO_CALL_MEMBER(
                 OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, DAT_TribesState::ptr)(tribeID, i);
             i++;

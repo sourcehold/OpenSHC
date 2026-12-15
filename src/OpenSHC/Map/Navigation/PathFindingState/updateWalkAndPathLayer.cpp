@@ -41,7 +41,7 @@ namespace Map {
                 = this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             // a while: the read index steps and wraps at the end of the body
-            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 // one unsigned test for both bounds, as the original has it
                 if (_tile > MC_MAP_TILES_COUNT_MIN_1) {

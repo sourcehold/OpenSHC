@@ -19,7 +19,7 @@ namespace Audio {
             // casted it to perform arithmetic?
             char* soundNames = param_1;
             int soundStructure2Index = 0;
-            for (; soundStructure2Index < 270;) {
+            while (soundStructure2Index < 270) {
                 this->DAT_SoundStructures2[soundStructure2Index].soundID = 0;
                 this->DAT_SoundStructures2[soundStructure2Index].field_0x4 = 0;
                 this->DAT_SoundStructures2[soundStructure2Index].variationCount = 0;

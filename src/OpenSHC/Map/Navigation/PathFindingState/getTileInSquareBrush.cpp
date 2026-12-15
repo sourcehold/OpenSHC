@@ -54,7 +54,7 @@ namespace Map {
                     this->resultTile = _tileArray[0];
                     return;
                 }
-                for (; _tracker_3 != _index_3;) {
+                while (_tracker_3 != _index_3) {
                     _tile_2 = _tileArray[_tracker_3];
                     if (_tile_2 < 0 || _tile_2 >= 80400) {
                         break;

@@ -40,9 +40,9 @@ namespace Text {
             return;
         }
 
-        for (; _filePointerIndex >= 0;) {
+        while (_filePointerIndex >= 0) {
             BOOL closeFile = FALSE;
-            for (; !closeFile;) {
+            while (!closeFile) {
                 int _wchar = MACRO_CALL(OS_Func::_fgetwc)(filePointer[_filePointerIndex]);
                 switch (_wchar) {
                 case '\n':
@@ -289,7 +289,7 @@ namespace Text {
                                         if (this->intArray1[textIndex]) {
                                             int i = 0;
                                             // Mismatch: wrong order of ptr access addition
-                                            for (; this->intArray1[textIndex][i];) {
+                                            while (this->intArray1[textIndex][i]) {
                                                 wchar_t const ch = this->intArray1[textIndex][i++];
                                                 if (ch == L'\n') {
                                                     this->DAT_PointerToTemporaryTextMemory[textMemIndex++]

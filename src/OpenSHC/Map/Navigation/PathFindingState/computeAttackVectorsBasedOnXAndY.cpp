@@ -16,7 +16,7 @@ namespace Map {
             this->calculations += 1;
             int attackVectorIndex = 0;
             this->searchQueue.readIndex = 0;
-            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint y = (uint)this->searchQueue.yQueue[this->searchQueue.readIndex];
                 int tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 uint x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;

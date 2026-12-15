@@ -171,8 +171,8 @@ namespace Map {
             }
             BOOLEnum searchGaveUp = FALSE;
             // a for-loop stepping searchBudget instead changes 326 instructions (quick_diff 0.558 -> 0.549)
-            for (; !MACRO_CALL_MEMBER(Map::Units::TribesState_Func::anyUnitsOfTribeAreOutsideCoverageOfPathFindingAlg,
-                     this)(tribeID, DAT_PathFindingState::instance.searchGeneration);) {
+            while (!MACRO_CALL_MEMBER(Map::Units::TribesState_Func::anyUnitsOfTribeAreOutsideCoverageOfPathFindingAlg,
+                this)(tribeID, DAT_PathFindingState::instance.searchGeneration)) {
                 searchBudget += 500;
                 if (searchBudget >= MC_MAP_TILES_COUNT || ((climbing || defensive) && searchBudget >= 8000)) {
                     if (!DAT_PathFindingState::instance.field_0x98) {
@@ -215,7 +215,7 @@ namespace Map {
             if (!searchGaveUp) {
                 MACRO_CALL_MEMBER(Map::Units::TribesState_Func::applyMovementDistanceToUnitsInTribe, this)(tribeID);
             }
-            for (; index < tribe.size;) {
+            while (index < tribe.size) {
                 int const unitID
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
                 ++index;
@@ -430,7 +430,7 @@ namespace Map {
                 tribeID, FALSE);
             index = 0;
             tribe.someUnitID = 0;
-            for (; index < tribe.size;) {
+            while (index < tribe.size) {
                 int const unitID
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
                 ++index;

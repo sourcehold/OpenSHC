@@ -18,7 +18,7 @@ namespace Synchrony {
             = MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::getCommandIDFromCommandSelectionStuff, this)();
         if ((_gameCommandID) && (_gameCommandID = 0, 0 < this->selectedCommandsCount)) {
             int (*_selected)[2] = this->selectedGameCommands;
-            for (; _gameCommandID < this->selectedCommandsCount;) {
+            while (_gameCommandID < this->selectedCommandsCount) {
                 // process all commands that should have been executed by now.
                 // Measured: indexing selectedGameCommands per iteration instead of walking
                 // _selected costs the match, so the pointer stays.

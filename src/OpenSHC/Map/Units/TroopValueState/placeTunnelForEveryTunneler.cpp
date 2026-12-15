@@ -63,7 +63,7 @@ namespace Map {
             }
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize; ++i) {
                 _tribeID = DAT_TroopValueState::instance.attackInfo.tribeIDArray[i];
-                for (; DAT_TribesState::instance.tribes[_tribeID].size;) {
+                while (DAT_TribesState::instance.tribes[_tribeID].size) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::popUnitFromTribe, DAT_TribesState::ptr)(_tribeID);
                 }
             }
@@ -81,11 +81,11 @@ namespace Map {
                 if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                     return;
                 }
-                for (; !(DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                         && DAT_UnitsState::instance.units[unitID].owner == _playerID
-                         && !DAT_UnitsState::instance.units[unitID].dying
-                         && DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_TUNNELER
-                         && !DAT_UnitsState::instance.units[unitID].tribeID);) {
+                while (!(DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
+                    && DAT_UnitsState::instance.units[unitID].owner == _playerID
+                    && !DAT_UnitsState::instance.units[unitID].dying
+                    && DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_TUNNELER
+                    && !DAT_UnitsState::instance.units[unitID].tribeID)) {
                     ++unitID;
                     if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                         return;

@@ -62,7 +62,7 @@ namespace IO {
             return;
         }
 
-        for (; this->mapFileCounter < 500;) {
+        while (this->mapFileCounter < 500) {
             MACRO_CALL_MEMBER(LowLevelMemory_Func::copyStringUntilFirstDot, DAT_LowLevelMemory::ptr)(
                 _win32FindData.cFileName, this->loadedMapNames[this->mapFileCounter]);
 

@@ -35,7 +35,7 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
                 = this->searchQueue.currentDistance;
             ushort _startArea = DAT_TileMapState::instance.PathConnectionLayer[this->searchQueue.tilesQueue[0]];
-            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint tileUnk = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (MC_MAP_TILES_COUNT - 1 < tileUnk)
                     break;

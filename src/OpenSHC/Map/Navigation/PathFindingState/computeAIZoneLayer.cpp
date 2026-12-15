@@ -56,9 +56,9 @@ namespace Map {
             BOOLEnum full = FALSE;
             MACRO_CALL_MEMBER(
                 OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(1);
-            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 this->searchQueue.previousReadIndex = this->searchQueue.readIndex;
-                for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+                while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                     int const y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                     int const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                     for (int direction = 0; direction < 8; ++direction) {
@@ -115,7 +115,7 @@ namespace Map {
                 }
                 this->searchQueue.readIndex = this->searchQueue.previousReadIndex;
                 this->searchQueue.nextWriteIndex = this->searchQueue.writeIndex;
-                for (; this->searchQueue.readIndex != this->searchQueue.nextWriteIndex;) {
+                while (this->searchQueue.readIndex != this->searchQueue.nextWriteIndex) {
                     int const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                     int const y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                     this->searchQueue.currentDistance = (char)DAT_TileMapState::instance.AIZoneLayer[tile] + 1;

@@ -60,7 +60,7 @@ namespace AI {
                 continue;
 
             // a while: with the step in a for header the function loses the match
-            for (; i < locationCount;) {
+            while (i < locationCount) {
                 int index = i;
                 i++;
                 int location = DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlots

@@ -55,7 +55,7 @@ namespace Map {
                 // phase 0 climbs the distances away from the spawn search, phase 1 descends them again
                 int phase = 0;
                 int lastDirection = 10;
-                for (; phase == 0 || current > 1;) {
+                while (phase == 0 || current > 1) {
                     int bestDirection = 8;
                     int const threshold = current;
                     int bestScore = current;

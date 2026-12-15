@@ -46,7 +46,7 @@ namespace Synchrony {
         words[1][0] = '\0';
         int length = 0;
         int word = 0;
-        for (; !done;) {
+        while (!done) {
             // set when an option and its value are complete; the handling behind it gives the original's block order
             bool pairComplete = false;
             char const character = arguments[index];

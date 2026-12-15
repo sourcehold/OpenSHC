@@ -17,7 +17,7 @@ namespace Text {
             DAT_ARRAY_00df2b78::instance[0] = result;
 
             int length = 1;
-            for (; this->DAT_PointerToTemporaryTextMemory[*param_1] >= L' ';) {
+            while (this->DAT_PointerToTemporaryTextMemory[*param_1] >= L' ') {
                 DAT_ARRAY_00df2b78::instance[length] = this->DAT_PointerToTemporaryTextMemory[*param_1];
                 *param_1 += 1;
                 ++length;

@@ -19,7 +19,7 @@ namespace Map {
                 maxCost = 100;
             }
             this->searchQueue.readIndex = 0;
-            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 int _tileCandidate = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 uint _x = _tileCandidate - DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile;

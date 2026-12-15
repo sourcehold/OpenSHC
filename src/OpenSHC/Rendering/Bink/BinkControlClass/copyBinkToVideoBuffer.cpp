@@ -82,7 +82,7 @@ namespace Rendering {
                     bool restored = true;
                     HRESULT result = DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_mapGame->Lock(
                         NULL, &DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfMapGame, DDLOCK_WAIT, NULL);
-                    for (; result == DDERR_SURFACELOST;) {
+                    while (result == DDERR_SURFACELOST) {
                         if (DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_mapGame->Restore()
                             != DD_OK) {
                             restored = false;
@@ -104,7 +104,7 @@ namespace Rendering {
                     HRESULT result
                         = DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_screenMenu->Lock(NULL,
                             &DAT_WindowAndDirectDraw::instance.surfDescBink_offSurfScreenMenu_0x104, DDLOCK_WAIT, NULL);
-                    for (; result == DDERR_SURFACELOST;) {
+                    while (result == DDERR_SURFACELOST) {
                         if (DAT_WindowAndDirectDraw::instance.directDrawOffscreenSurfacePointer_screenMenu->Restore()
                             != DD_OK) {
                             restored = false;

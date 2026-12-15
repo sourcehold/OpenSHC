@@ -20,11 +20,11 @@ namespace Map {
             int nextEntityID = prevEntityID;
             if (prevEntityID != 0) {
                 int currentEntityID;
-                for (; currentEntityID = nextEntityID,
-                       ++guardCounter < 100
+                while (currentEntityID = nextEntityID,
+                    ++guardCounter < 100
                         && (prevEntityID = currentEntityID,
-                           nextEntityID = this->entityArray[currentEntityID].nextEntityOnThisTileByID,
-                           nextEntityID != entityID);) {
+                            nextEntityID = this->entityArray[currentEntityID].nextEntityOnThisTileByID,
+                            nextEntityID != entityID)) {
                     if (nextEntityID == 0) {
                         return;
                     }

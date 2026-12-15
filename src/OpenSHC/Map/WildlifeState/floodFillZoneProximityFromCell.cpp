@@ -16,7 +16,7 @@ namespace Map {
         this->DAT_Y10_Array_Section1034[0] = cellY;
         this->candidateIndex = 0;
         this->grid[cellX][cellY].unknownNonZero01 = strength;
-        for (; this->candidateIndex != this->candidateIndex2;) {
+        while (this->candidateIndex != this->candidateIndex2) {
             cellX = this->DAT_X10_Array_Section1034[this->candidateIndex];
             cellY = this->DAT_Y10_Array_Section1034[this->candidateIndex];
             this->casDisRelated = this->grid[cellX][cellY].unknownNonZero01;

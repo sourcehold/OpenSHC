@@ -34,7 +34,7 @@ namespace AI {
             = DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlotLocationCount[slot];
         // Measured: the for-loop form of rule 9, `for (; i < locationCount; i++)` with the `i++` moved
         // to the step, costs this function 100% -> 37.2%. The while stays.
-        for (; i < locationCount;) {
+        while (i < locationCount) {
             int const index = i;
             i++;
             if (DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlots[slot][index] > 0

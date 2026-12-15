@@ -344,13 +344,13 @@ namespace Rendering {
                 drawPosField += 406;
             } while (columnUnk < DAT_BuildingsState::instance.maxBuildingsCount);
         }
-        for (; renderPass < boundUnk
+        while (renderPass < boundUnk
             && (MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::renderUnits, this)(),
                 renderPass < boundUnk - 42
                     || ((DAT_TileMapState::instance
                                 .LogicLayer[this->screenPointToTileNumber[_zoomOffset + rowStartTileUnk + 8]]
                             & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE))
-                        == 0));) {
+                        == 0))) {
             _vpWidthPlus1 = _viewportHeight + 1;
             DAT_RenderMap_DrawSomeX::instance = this->viewportState.unknownScreenXRelated;
             columnUnk = _zoomOffset;
@@ -1004,9 +1004,8 @@ namespace Rendering {
                     }
                     _yOffset_01 = 0;
                     if (entityID != 0) {
-                        for (;
-                            (scratchUnk = DAT_RenderMap_YOffset::instance, _yOffset_01 = _yOffset_01 + 1,
-                            _yOffset_01 < 10 && (DAT_EntityState::instance.entityArray[entityID].logicalState != 0));) {
+                        while ((scratchUnk = DAT_RenderMap_YOffset::instance, _yOffset_01 = _yOffset_01 + 1,
+                            _yOffset_01 < 10 && (DAT_EntityState::instance.entityArray[entityID].logicalState != 0))) {
                             if (DAT_EntityState::instance.entityArray[entityID].graphicType2 != 0
                                 && ((currentEntityType = DAT_EntityState::instance.entityArray[entityID].entityType,
                                         currentEntityType == OpenSHC::Map::Entities::EntityTypeInt__ET_CROW
@@ -1076,9 +1075,8 @@ namespace Rendering {
                                 OpenSHC::Map::Units::UnitsState_Func::triggerDesyncIfTileUnitLinkageInvalid,
                                 DAT_UnitsState::ptr)(layerTileIndex),
                             0 < unitID)) {
-                        for (; _yOffset_01 = DAT_RenderMap_DrawSomeX::instance,
-                               DAT_UnitsState::instance.units[unitID].logicalState
-                                != OpenSHC::Map::Units::ULS_INVISIBLE;) {
+                        while (_yOffset_01 = DAT_RenderMap_DrawSomeX::instance,
+                            DAT_UnitsState::instance.units[unitID].logicalState != OpenSHC::Map::Units::ULS_INVISIBLE) {
                             DAT_CurrentlyRenderedSpriteID::instance
                                 = (GmIDInt)DAT_UnitsState::instance.units[unitID].spriteID;
                             waveFrameUnk = 0;

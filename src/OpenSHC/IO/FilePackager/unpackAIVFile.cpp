@@ -42,10 +42,10 @@ namespace IO {
 
         char errorMessage[200]; // string is unused in the final game
         AIVSectionAddress* _sectionAddressListStart = array;
-        for (; this->currentlyReadFileSectionIndex < this->directory.sectionCount;) {
+        while (this->currentlyReadFileSectionIndex < this->directory.sectionCount) {
             array = _sectionAddressListStart;
 
-            for (; this->currentlyReadFileSectionIndex < 150;) {
+            while (this->currentlyReadFileSectionIndex < 150) {
                 this->currentlyReadFileSectionMemory = array->address;
                 this->currentlyReadFileSectionSize = array->size;
                 if (this->currentlyReadFileSectionMemory <= NULL) {

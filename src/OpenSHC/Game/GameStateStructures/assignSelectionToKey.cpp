@@ -17,7 +17,7 @@ namespace Game {
         // right after the call, not at the bottom of the body, so the increment has to stay where it is.
         int tribeIndex = 0;
         int slotID = 0;
-        for (; tribeIndex < DAT_TribesState::instance.tribes[tribeID].size;) {
+        while (tribeIndex < DAT_TribesState::instance.tribes[tribeID].size) {
             int const unitID = MACRO_CALL_MEMBER(
                 Map::Units::TribesState_Func::getUnitIDForIndexInTribe, DAT_TribesState::ptr)(tribeID, tribeIndex);
             tribeIndex++;

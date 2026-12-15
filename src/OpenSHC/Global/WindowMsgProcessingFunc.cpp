@@ -962,7 +962,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 }
                 tries = 1;
                 signpostID = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
-                for (; !signpostID;) {
+                while (!signpostID) {
                     DAT_00df5538::instance++;
                     if ((int)DAT_00df5538::instance >= 8) {
                         DAT_00df5538::instance = 0;
@@ -1530,7 +1530,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     } else {
                         int unitID;
                         int i = 0;
-                        for (; (unitID = DAT_GameState::instance.hotkeyTribes[shortcutKey].units[i].id) == -1;) {
+                        while ((unitID = DAT_GameState::instance.hotkeyTribes[shortcutKey].units[i].id) == -1) {
                             i++;
                             if (i >= 2500) {
                                 break;

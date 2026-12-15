@@ -130,7 +130,7 @@ namespace UI {
                             DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected = selected;
                             // scrolled so that the selected map is in the table's 13 rows; the globals count, and
                             // each arm calls the table (a local counter, one shared call or a for loop measures lower)
-                            for (; DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected >= 13;) {
+                            while (DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected >= 13) {
                                 --DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected;
                                 ++DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset;
                             }

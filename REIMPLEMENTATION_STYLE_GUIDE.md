@@ -186,7 +186,8 @@ for (int playerID = 1; playerID < 9; ++playerID) {
 a hand-unrolled body is already in the tree, try collapsing it.
 
 ## 9. Prefer for-loops everywhere
-All do-while and while loops should be rewritten as for-loops.
+All do-while and while loops that count should be rewritten as for-loops. A loop with neither an initialiser nor a
+step stays `while (c)`: `for (; c;)` says the same thing with more punctuation.
 
 **neutral** (usually better).
 

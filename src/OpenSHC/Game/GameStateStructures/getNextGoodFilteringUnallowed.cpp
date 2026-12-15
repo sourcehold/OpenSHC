@@ -23,8 +23,8 @@ namespace Game {
             index = 0;
         }
         // not a for-loop: the step is an advance plus a wrap, which does not fit a for-increment
-        for (; this->mapAndTime.isResourceTradeable[DAT_TroopDefinedData::instance.MarketResourceCycleArray[index]]
-            == 0;) {
+        while (
+            this->mapAndTime.isResourceTradeable[DAT_TroopDefinedData::instance.MarketResourceCycleArray[index]] == 0) {
             ++index;
             if (DAT_TroopDefinedData::instance.MarketResourceCycleArray[index] == -1) {
                 index = 0;

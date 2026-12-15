@@ -75,7 +75,7 @@ namespace Map {
             if (!isArrowVolley) {
                 _projectileType = ET_CATAPULT;
             }
-            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 // the visited tile reuses the parameter: the original keeps it in that stack slot
                 tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if ((uint)tile > MC_MAP_TILES_COUNT_MIN_1) {
@@ -91,7 +91,7 @@ namespace Map {
                     return FALSE;
                 }
                 int _unitID = DAT_TileMapState::instance.UnitLayer[tile];
-                for (; _unitID != 0;) {
+                while (_unitID != 0) {
                     if (playerID != 0
                         && DAT_GameState::instance.mapAndTime.playerTeams[DAT_UnitsState::instance.units[_unitID].owner]
                             != DAT_GameState::instance.mapAndTime.playerTeams[playerID]

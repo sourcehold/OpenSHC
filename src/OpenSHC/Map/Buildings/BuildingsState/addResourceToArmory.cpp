@@ -19,9 +19,9 @@ namespace Map {
                 }
             }
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
-                for (; MACRO_CALL_MEMBER(BuildingsState_Func::getArmoryIDIfSpaceLeft, this)(
+                while (MACRO_CALL_MEMBER(BuildingsState_Func::getArmoryIDIfSpaceLeft, this)(
                            buildingID, resourceType, playerID, 1)
-                    != 0;) {
+                    != 0) {
                     MACRO_CALL_MEMBER(BuildingsState_Func::addResourceToStockpile, DAT_BuildingsState::ptr)(
                         buildingID, this->buildings[buildingID].uid, resourceType, 1, 50, 1);
                     amount -= 1;

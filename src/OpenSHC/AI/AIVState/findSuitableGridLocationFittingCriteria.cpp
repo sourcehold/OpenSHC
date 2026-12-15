@@ -23,7 +23,7 @@ namespace AI {
         this->heatMaps[gridX][gridY].algorithmIterationNumber = this->mapExtraInfo.algorithmIterationNumber;
         this->heatMaps[gridX][gridY].algorithmVisitCountUnk = this->visitCount;
 
-        for (; this->algAIndex != this->algBIndex;) {
+        while (this->algAIndex != this->algBIndex) {
             int const x = this->heatMapXArray[this->algAIndex];
             int const y = this->heatMapYArray[this->algAIndex];
             this->visitCount = this->heatMaps[x][y].algorithmVisitCountUnk;

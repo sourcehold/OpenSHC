@@ -214,7 +214,20 @@ def check_file(path, text):
             if init and not reasoned(i) and not reasoned(i - 1):
                 out.append((9, i + 1, 'counted `do`-loop; the guide asks for a `for`'))
         elif re.search(r'(^|[^\w.])while\s*\(', line) and '} while' not in line:
-            out.append((9, i + 1, '`while`-loop; the guide asks for a `for`'))
+            # `while (c)` stays unless it is a counted loop: the counter set to a literal just before and stepped
+            # as the body's last statement, which is what a for says (`for (; c;)` is only noise)
+            c = re.search(r'while\s*\(\s*(\w+)\s*(?:<|<=|>|>=|!=)', line)
+            init = c and i > 0 and re.search(r'\b%s\s*=\s*-?\d+\s*;\s*$' % c.group(1), code[i - 1])
+            if init:
+                depth, k = 0, i
+                for k in range(i, len(code)):
+                    depth += code[k].count('{') - code[k].count('}')
+                    if depth <= 0:
+                        break
+                last = next((code[j] for j in range(k - 1, i, -1) if code[j].strip()), '')
+                v = re.escape(c.group(1))
+                if re.match(r'\s*(?:%s\s*(?:\+\+|--|[-+]=)|(?:\+\+|--)%s)' % (v, v), last) and not reasoned(i):
+                    out.append((9, i + 1, 'counted `while`-loop; the guide asks for a `for`'))
 
     # --- no goto (AGENTS.md) -----------------------------------------------
     for i, line in enumerate(code):

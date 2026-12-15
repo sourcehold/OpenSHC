@@ -66,7 +66,7 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[tile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             int const startHeight = DAT_TileMapState::instance.HeightLayer[tile];
-            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
+            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (tile > MC_MAP_TILES_COUNT_MIN_1) {
                     break;

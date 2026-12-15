@@ -232,7 +232,7 @@ namespace IO {
         this->directory.filePayloadSize = 0;
 
         MapSectionAddress* _sectionAddressListStart = mapSectionAddrArray;
-        for (; this->currentlyReadFileSectionIndex < this->directory.sectionCount;) {
+        while (this->currentlyReadFileSectionIndex < this->directory.sectionCount) {
             mapSectionAddrArray = _sectionAddressListStart;
 
             if (this->directory.id[this->currentlyReadFileSectionIndex] == 1095
@@ -241,7 +241,7 @@ namespace IO {
                 continue;
             }
 
-            for (; this->currentlyReadFileSectionIndex < 150;) {
+            while (this->currentlyReadFileSectionIndex < 150) {
                 this->currentlyReadFileSectionMemory = mapSectionAddrArray->address;
                 this->currentlyReadFileSectionSize = mapSectionAddrArray->size;
                 if (this->currentlyReadFileSectionMemory <= NULL

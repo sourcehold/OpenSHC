@@ -189,7 +189,7 @@ namespace Map {
             } else {
                 // split the troops into groups of about a tenth, one per map edge signpost in turn
                 int perTribe = remaining / (remaining / divisor + 1);
-                for (; remaining > 0;) {
+                while (remaining > 0) {
                     if (perTribe > remaining) {
                         perTribe = remaining;
                     }

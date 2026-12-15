@@ -57,7 +57,7 @@ namespace Map {
             if (remaining != 0) {
                 heightStep = (targetHeight - height) / remaining;
             }
-            for (; this->entityArray[entityID].travelledDistance < dx;) {
+            while (this->entityArray[entityID].travelledDistance < dx) {
                 this->entityArray[entityID].travelledDistance++;
                 this->entityArray[entityID].clearanceStepsRemaining--;
                 if (entityID != 0) {
