@@ -48,7 +48,7 @@ namespace UI {
         {
             int textOffset = 0;
             if (!(INT_00ed3134::instance & 1U)) {
-                INT_00ed3134::instance = INT_00ed3134::instance | 1;
+                INT_00ed3134::instance |= 1;
                 INT_00ed3130::instance = timeGetTime();
             }
             DWORD const now = timeGetTime();
@@ -112,7 +112,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
                         DE::SHCDE::TEXT_HINTS, 1, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x1e, y,
                         Text::TTA_LEFT, 0xccfaff, 0x11, FALSE);
-                    y = y + 0x1e;
+                    y += 0x1e;
                     MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText2Unk, DAT_TextManagerObject::ptr)(
                         hintSection, 1, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x28, y, 0x2d0,
                         0xc2f0eb, 0x12);
@@ -129,7 +129,7 @@ namespace UI {
                                 DE::SHCDE::TEXT_HINTS, 2, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 0x1e,
                                 y, Text::TTA_LEFT, 0xccfaff, 0x11, FALSE);
                         }
-                        y = y + 0x1e;
+                        y += 0x1e;
                         for (int i = 0; i < hintCount; i++) {
                             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                                 = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
@@ -156,7 +156,7 @@ namespace UI {
                             }
                             MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText2Unk,
                                 DAT_TextManagerObject::ptr)(hintSection, i + 2, textX, y, 0x2b7, 0xc2f0eb, 0x12);
-                            y = y + DAT_TextManagerObject::instance.field_0x4;
+                            y += DAT_TextManagerObject::instance.field_0x4;
                         }
                     }
                 }

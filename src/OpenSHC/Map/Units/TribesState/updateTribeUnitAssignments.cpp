@@ -59,7 +59,7 @@ namespace Map {
                                     _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe,
                                         this)(_tribeID, _tribeUnitIndex);
                                     int _unitLogicalState = DAT_UnitsState::instance.units[_unitID].logicalState;
-                                    _tribeUnitIndex = _tribeUnitIndex + 1;
+                                    _tribeUnitIndex++;
                                     /*
                                       `< 1` stays although the original has
                                       `test edx, edx; jle` where ours gives
@@ -77,11 +77,11 @@ namespace Map {
                                             _unitID, _tribeID);
                                         _tribeID = DAT_CurrentTribeID::instance;
                                     } else {
-                                        local_4 = local_4 + 1;
+                                        local_4++;
                                     }
                                 } while (_tribeUnitIndex < _tribeSize);
                                 if (local_4) {
-                                    this->clans = this->clans + 1;
+                                    this->clans++;
                                     this->field_0x8 = DAT_CurrentTribeID::instance;
                                     continue;
                                 }

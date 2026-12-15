@@ -58,12 +58,12 @@ namespace Map {
         if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
             return;
         }
-        this->trees[treeID].stageTracker = this->trees[treeID].stageTracker + 1;
+        this->trees[treeID].stageTracker++;
         if (this->trees[treeID].stageTracker
             < DAT_OrganismDefinedData::instance.TreeStageLevels[treeType][this->trees[treeID].stage + 1]) {
             return;
         }
-        this->trees[treeID].stage = this->trees[treeID].stage + 1;
+        this->trees[treeID].stage++;
         MACRO_CALL_MEMBER(Map::LandscapeState_Func::setTreeStageRelatedValues, this)(treeID, this->trees[treeID].stage);
         if (this->trees[treeID].stage >= 6) {
             this->trees[treeID].state = 3;
@@ -72,7 +72,7 @@ namespace Map {
         if (this->trees[treeID].stage < 4) {
             return;
         }
-        DAT_GameState::instance.mapAndTime.treeSpreadCounter = DAT_GameState::instance.mapAndTime.treeSpreadCounter + 1;
+        DAT_GameState::instance.mapAndTime.treeSpreadCounter++;
         if (DAT_GameState::instance.mapAndTime.treeSpreadCounter
             > DAT_GameState::instance.mapAndTime.treeSpreadInterval) {
             DAT_GameState::instance.mapAndTime.treeSpreadCounter = 0;
@@ -102,7 +102,7 @@ namespace Map {
         MACRO_CALL_MEMBER(Map::TileMapState_Func::applyTreeBrushToLogicalLayer, DAT_TileMapState::ptr)(newTreeID, 0);
         MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
             DAT_PathFindingState::ptr)(this->trees[newTreeID].yPosition, this->trees[newTreeID].tile);
-        DAT_GameState::instance.mapAndTime.newOrganisms = DAT_GameState::instance.mapAndTime.newOrganisms + 1;
+        DAT_GameState::instance.mapAndTime.newOrganisms++;
         DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
     }
 

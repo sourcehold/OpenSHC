@@ -61,7 +61,7 @@ namespace UI {
                     yOrColumnX = index;
                     xOrRowY = 40;
                 }
-                yOrColumnX = yOrColumnX * 47;
+                yOrColumnX *= 47;
                 keepOffsetXOrTradeable = MACRO_CALL_MEMBER(
                     OpenSHC::Game::GameStateStructures_Func::isResourceTypeTradeable, DAT_GameState::ptr)(resourceType);
                 if (keepOffsetXOrTradeable != FALSE) {
@@ -83,19 +83,19 @@ namespace UI {
                             DAT_MenuHandlerState::instance.y + 447 + xOrRowY);
                     }
                     if (index == 10) {
-                        yOrColumnX = yOrColumnX - 10;
+                        yOrColumnX -= 10;
                     } else if (index == 11) {
-                        yOrColumnX = yOrColumnX - 6;
+                        yOrColumnX -= 6;
                     } else if (index == 2) {
-                        yOrColumnX = yOrColumnX + 4;
+                        yOrColumnX += 4;
                     } else if (index == 3) {
-                        yOrColumnX = yOrColumnX - 2;
+                        yOrColumnX -= 2;
                     } else if (index == 4) {
-                        yOrColumnX = yOrColumnX + 2;
+                        yOrColumnX += 2;
                     } else if (index == 12) {
-                        yOrColumnX = yOrColumnX + 4;
+                        yOrColumnX += 4;
                     } else if ((index == 13) || (index == 14)) {
-                        yOrColumnX = yOrColumnX - 2;
+                        yOrColumnX -= 2;
                     }
                     blendStrengthOrPriceY = DAT_MenuHandlerState::instance.y + xOrRowY + 485;
                     fontSizeOrPriceX = DAT_MenuHandlerState::instance.x + yOrColumnX + 70;

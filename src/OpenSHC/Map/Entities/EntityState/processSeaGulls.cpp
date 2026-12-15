@@ -29,7 +29,7 @@ namespace Map {
         {
             int const entityID = this->seagullArray[seagullID].entityID;
             if (this->seagullArray[seagullID].someCountDown != 0) {
-                this->seagullArray[seagullID].someCountDown = this->seagullArray[seagullID].someCountDown - 1;
+                this->seagullArray[seagullID].someCountDown--;
                 if (this->seagullArray[seagullID].someCountDown != 0) {
                     return;
                 }
@@ -82,7 +82,7 @@ namespace Map {
                             this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                             DE::SHCDE::FX_GULL);
                     }
-                    this->seagullArray[seagullID].angle = this->seagullArray[seagullID].angle - 360;
+                    this->seagullArray[seagullID].angle -= 360;
                     if (this->seagullArray[seagullID].field_0x1a < 0) {
                         this->seagullArray[seagullID].unknownCounter_0x16
                             = this->seagullArray[seagullID].unknownCounter_0x16 + 1;
@@ -96,13 +96,13 @@ namespace Map {
                     if (this->seagullArray[seagullID].unknownCounter_0x16 > 80) {
                         this->seagullArray[seagullID].unknownCounter_0x16 = 80;
                     }
-                    this->seagullArray[seagullID].field_0x1a = this->seagullArray[seagullID].field_0x1a + 1;
+                    this->seagullArray[seagullID].field_0x1a++;
                     if (this->seagullArray[seagullID].field_0x1a >= 20) {
                         this->seagullArray[seagullID].field_0x1a = -20;
                     }
                 }
                 if (this->seagullArray[seagullID].angle < 0) {
-                    this->seagullArray[seagullID].angle = this->seagullArray[seagullID].angle + 360;
+                    this->seagullArray[seagullID].angle += 360;
                     if (this->seagullArray[seagullID].field_0x1a < 0) {
                         this->seagullArray[seagullID].unknownCounter_0x16
                             = this->seagullArray[seagullID].unknownCounter_0x16 + 1;
@@ -116,7 +116,7 @@ namespace Map {
                     if (this->seagullArray[seagullID].unknownCounter_0x16 > 80) {
                         this->seagullArray[seagullID].unknownCounter_0x16 = 80;
                     }
-                    this->seagullArray[seagullID].field_0x1a = this->seagullArray[seagullID].field_0x1a + 1;
+                    this->seagullArray[seagullID].field_0x1a++;
                     if (this->seagullArray[seagullID].field_0x1a >= 20) {
                         this->seagullArray[seagullID].field_0x1a = -20;
                     }
@@ -128,10 +128,10 @@ namespace Map {
                 this->seagullArray[seagullID].angle_2
                     = this->seagullArray[seagullID].angleStep + this->seagullArray[seagullID].angle_2;
                 if (this->seagullArray[seagullID].angle_2 >= 360) {
-                    this->seagullArray[seagullID].angle_2 = this->seagullArray[seagullID].angle_2 - 360;
+                    this->seagullArray[seagullID].angle_2 -= 360;
                 }
                 if (this->seagullArray[seagullID].angle_2 < 0) {
-                    this->seagullArray[seagullID].angle_2 = this->seagullArray[seagullID].angle_2 + 360;
+                    this->seagullArray[seagullID].angle_2 += 360;
                 }
                 double const radius2 = this->seagullArray[seagullID].numberBetween60And100;
                 this->seagullArray[seagullID].x_2
@@ -163,12 +163,12 @@ namespace Map {
                 this->seagullArray[seagullID].pathStepDelay = 10;
                 return;
             }
-            this->seagullArray[seagullID].pathStepDelay = this->seagullArray[seagullID].pathStepDelay - 1;
+            this->seagullArray[seagullID].pathStepDelay--;
             if (this->seagullArray[seagullID].pathStepDelay > 0) {
                 return;
             }
             this->seagullArray[seagullID].pathStepDelay = 10;
-            this->seagullArray[seagullID].pathMajorLength = this->seagullArray[seagullID].pathMajorLength - 1;
+            this->seagullArray[seagullID].pathMajorLength--;
             short const axisCase = this->seagullArray[seagullID].pathAxisCase;
             if (axisCase == 0) {
                 return;

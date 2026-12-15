@@ -31,7 +31,7 @@ namespace Synchrony {
                 MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
                     size, _parameter, destination);
             }
-            this->DAT_CommandParameterOffset = this->DAT_CommandParameterOffset + size;
+            this->DAT_CommandParameterOffset += size;
         }
     }
 

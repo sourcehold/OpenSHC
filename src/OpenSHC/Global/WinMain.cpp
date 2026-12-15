@@ -399,7 +399,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                             if (!DAT_BinkControlState::instance.binkObjPtrArray[0]
                                 && (!DAT_BinkControlState::instance.binkObjPtrArray[1]
                                     && !DAT_GameCore::instance.isBinkVideoPlaying)) {
-                                DAT_RenderMiniMapOrBinkFlag::instance = DAT_RenderMiniMapOrBinkFlag::instance ^ TRUE;
+                                DAT_RenderMiniMapOrBinkFlag::instance ^= TRUE;
                                 if (DAT_RenderMiniMapOrBinkFlag::instance) {
                                     DAT_MinimapViewState::instance.needsRedraw = 1;
                                     MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::renderMinimapMain,
@@ -444,7 +444,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                         if (TIME_ReceivedMessage_2::instance) {
                             int pausedDuration = timeGetTime() - TIME_ReceivedMessage_2::instance;
                             TIME_ReceivedMessage_2::instance = 0;
-                            DAT_GameCore::instance.timeSum_2 = DAT_GameCore::instance.timeSum_2 + pausedDuration;
+                            DAT_GameCore::instance.timeSum_2 += pausedDuration;
                         }
                     } else if (!TIME_ReceivedMessage_2::instance) {
                         TIME_ReceivedMessage_2::instance = timeGetTime();
@@ -452,7 +452,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                     if (TIME_ReceivedMessage_1::instance) {
                         int unfocusedDuration = timeGetTime() - TIME_ReceivedMessage_1::instance;
                         TIME_ReceivedMessage_1::instance = 0;
-                        TIME_Sum_1::instance = TIME_Sum_1::instance + unfocusedDuration;
+                        TIME_Sum_1::instance += unfocusedDuration;
                     }
                 } else {
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::soundRelatedMethod1, DAT_SFXState::ptr)();

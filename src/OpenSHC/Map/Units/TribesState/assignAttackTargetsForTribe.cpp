@@ -45,7 +45,7 @@ namespace Map {
                 uint tile;
                 int const unitID
                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
-                index = index + 1;
+                index++;
                 if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_NORMAL
                     || DAT_UnitsState::instance.units[unitID].dying != 0
                     || DAT_UnitsState::instance.units[unitID].usingTeleport != 0

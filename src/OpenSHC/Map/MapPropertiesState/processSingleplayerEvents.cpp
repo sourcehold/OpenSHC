@@ -280,7 +280,7 @@ namespace Map {
                     return;
                 } else {
                     if ((this->SEC_Section1081) && (0 < this->SEC_Section1080)) {
-                        this->SEC_Section1080 = this->SEC_Section1080 + -1;
+                        this->SEC_Section1080--;
                     }
                     if (DAT_GameState::instance.mapAndTime.startOfDay) {
                         if (DAT_GameCore::instance.unknownAlwaysZero) {
@@ -297,7 +297,7 @@ namespace Map {
                                 && (iVar18 = *_pConditionIsMet + 1, *_pConditionIsMet = iVar18, 0x4b0 < iVar18)) {
                                 *_pConditionIsMet = 0;
                             }
-                            _pConditionIsMet = _pConditionIsMet + 1;
+                            _pConditionIsMet++;
                         } while ((int)_pConditionIsMet < 0x117ee60);
                         invasionWaveSlot[0] = -1;
                         invasionWaveSlot[1] = 0xffffffff;
@@ -403,7 +403,7 @@ namespace Map {
                                                 .enabled
                                             == 0)
                                             continue;
-                                        _counter = _counter + 1;
+                                        _counter++;
                                         /*
                                           Extra event info at: 0x0165f028
                                          */
@@ -426,7 +426,7 @@ namespace Map {
                                                          .currentPopulation;
                                             if (iVar18 >= iVar22) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             } else {
                                                 *_pConditionIsMet = 0;
                                             }
@@ -453,7 +453,7 @@ namespace Map {
                                                     .playerRelatedFlag
                                                 != 0) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             } else {
                                                 *_pConditionIsMet = 0;
                                             }
@@ -470,7 +470,7 @@ namespace Map {
                                                          .currentResources[0xf];
                                             if (iVar18 >= iVar22) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             } else {
                                                 *_pConditionIsMet = 0;
                                             }
@@ -503,7 +503,7 @@ namespace Map {
                                                           .currentResources[10];
                                                 if (iVar22 >= iVar18) {
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 } else {
                                                     *_pConditionIsMet = 0;
                                                 }
@@ -518,7 +518,7 @@ namespace Map {
                                                         .currentResources[iVar22]
                                                     >= iVar18) {
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 } else {
                                                     *_pConditionIsMet = 0;
                                                 }
@@ -569,7 +569,7 @@ namespace Map {
                                                           .currentResources[0x11];
                                                 if (iVar22 >= iVar18) {
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 } else {
                                                     *_pConditionIsMet = 0;
                                                 }
@@ -584,7 +584,7 @@ namespace Map {
                                                         .currentResources[iVar22]
                                                     >= iVar18) {
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 } else {
                                                     *_pConditionIsMet = 0;
                                                 }
@@ -630,7 +630,7 @@ namespace Map {
                                                           .currentResources[0xe];
                                                 if (iVar22 >= iVar18) {
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 } else {
                                                     *_pConditionIsMet = 0;
                                                 }
@@ -645,7 +645,7 @@ namespace Map {
                                                         .currentResources[iVar22]
                                                     >= iVar18) {
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 } else {
                                                     *_pConditionIsMet = 0;
                                                 }
@@ -653,7 +653,7 @@ namespace Map {
                                             break;
                                         LAB_004c3fcd:
                                             *_pConditionIsMet = 1;
-                                            local_a0 = local_a0 + 1;
+                                            local_a0++;
                                             break;
                                         case 0xf:
                                             if (DAT_GameState::instance
@@ -662,7 +662,7 @@ namespace Map {
                                                     .totalEnemyUnitsCount
                                                 == 0) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             } else {
                                                 if (((DAT_GameCore::instance.gameMode_2 != Game::GM_BUILDERUnk)
                                                         || (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1
@@ -674,7 +674,7 @@ namespace Map {
                                                             !BVar11))))
                                                     goto LAB_004c37cd;
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             }
                                             break;
                                         case 8:
@@ -697,10 +697,10 @@ namespace Map {
                                                             goto switchD_004c3756_caseD_18;
                                                     }
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 } else {
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 }
                                             }
                                             break;
@@ -710,7 +710,7 @@ namespace Map {
                                                 DAT_GameSynchronyState::instance.currentPlayerSlotID);
                                             if (BVar11) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             } else {
                                                 *_pConditionIsMet = 0;
                                             }
@@ -724,15 +724,15 @@ namespace Map {
                                             do {
                                                 if ((pUVar12[-1] == Map::Units::ULS_NORMAL)
                                                     && (*pUVar12 == Map::Units::UT_LIONSHWOLF)) {
-                                                    iVar18 = iVar18 + 1;
+                                                    iVar18++;
                                                 }
-                                                pUVar12 = pUVar12 + 0x248;
-                                                iVar22 = iVar22 + -1;
+                                                pUVar12 += 0x248;
+                                                iVar22--;
                                             } while (iVar22);
                                             if (iVar18)
                                                 goto LAB_004c37cd;
                                             *_pConditionIsMet = 1;
-                                            local_a0 = local_a0 + 1;
+                                            local_a0++;
                                             break;
                                         case 0xb:
                                             if (DAT_GameState::instance
@@ -741,7 +741,7 @@ namespace Map {
                                                     .totalEnemyUnitsCount
                                                 != 0) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             } else {
                                                 *_pConditionIsMet = 0;
                                             }
@@ -769,13 +769,13 @@ namespace Map {
                                                         && UVar6 != Map::Units::UT_S_CATAPULT
                                                         && UVar6 != Map::Units::UT_S_FBALLISTA
                                                         && UVar6 != Map::Units::UT_S_TREBUCHET) {
-                                                        iVar18 = iVar18 + 1;
+                                                        iVar18++;
                                                     }
                                                 }
                                             }
                                             if (iVar18 == 0) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             } else {
                                                 *_pConditionIsMet = 0;
                                             }
@@ -794,7 +794,7 @@ namespace Map {
                                                     DAT_GameState::instance.mapAndTime
                                                         .hitsDealtToPlayerArray[cVar17 + 1] = 0;
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 }
                                             } else {
                                                 if (DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[8]
@@ -819,7 +819,7 @@ namespace Map {
                                                     DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[7] = 0;
                                                     DAT_GameState::instance.mapAndTime.hitsDealtToPlayerArray[8] = 0;
                                                     this->SEC_EventsExtra[_eventIndex].conditionIsTrue[_subIndex] = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 }
                                             }
                                             break;
@@ -835,7 +835,7 @@ namespace Map {
                                                             .value)) {
                                                     DAT_GameState::instance.mapAndTime.emenyHitArray[cVar17 + 1] = 0;
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 }
                                             } else {
                                                 if (DAT_GameState::instance.mapAndTime.emenyHitArray[8]
@@ -860,7 +860,7 @@ namespace Map {
                                                     DAT_GameState::instance.mapAndTime.emenyHitArray[7] = 0;
                                                     DAT_GameState::instance.mapAndTime.emenyHitArray[8] = 0;
                                                     this->SEC_EventsExtra[_eventIndex].conditionIsTrue[_subIndex] = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 }
                                             }
                                             break;
@@ -874,7 +874,7 @@ namespace Map {
                                                         .value;
                                             if (sVar7 >= sVar8) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             }
                                             break;
                                         case 0x16:
@@ -886,7 +886,7 @@ namespace Map {
                                                     .data.scenario.conditions[_subIndex]
                                                     .value) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             }
                                             break;
                                         case 0x17:
@@ -899,7 +899,7 @@ namespace Map {
                                                          .fearFactorLevel;
                                             if (iVar18 >= iVar22) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             }
                                             break;
                                         case 0x15:
@@ -911,7 +911,7 @@ namespace Map {
                                                          .value;
                                             if (iVar18 >= iVar22) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             }
                                             break;
                                         case 0x27:
@@ -929,7 +929,7 @@ namespace Map {
                                                 this->SEC_Section1081 = 1;
                                                 if (this->SEC_Section1080 <= 0) {
                                                     *_pConditionIsMet = 1;
-                                                    local_a0 = local_a0 + 1;
+                                                    local_a0++;
                                                 }
                                             } else {
                                                 if (this->SEC_Section1081) {
@@ -943,7 +943,7 @@ namespace Map {
                                         case 0x10:
                                             if (DAT_GameState::instance.mapAndTime.cathedralRelated1 == 1) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             }
                                             break;
                                         case 0x12:
@@ -959,12 +959,12 @@ namespace Map {
                                                     && DAT_BuildingsState::instance.buildings[iVar22]
                                                             .currentlyNeededEmployeeCount
                                                         == 0) {
-                                                    iVar18 = iVar18 + 1;
+                                                    iVar18++;
                                                 }
                                             }
                                             if (iVar18 >= 4) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             } else {
                                                 *_pConditionIsMet = 0;
                                             }
@@ -985,12 +985,12 @@ namespace Map {
                                                     && DAT_BuildingsState::instance.buildings[iVar22]
                                                             .flagonsOfAleOrCheeseOrReleaseDogs
                                                         > 0) {
-                                                    iVar18 = iVar18 + 1;
+                                                    iVar18++;
                                                 }
                                             }
                                             if (iVar18 >= 2) {
                                                 *_pConditionIsMet = 1;
-                                                local_a0 = local_a0 + 1;
+                                                local_a0++;
                                             } else {
                                                 *_pConditionIsMet = 0;
                                             }
@@ -1358,7 +1358,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_TIME_OFF:
@@ -1439,7 +1439,7 @@ namespace Map {
                                         if (6000 < iVar22) {
                                             DAT_GameState::instance
                                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                                .popularity = (iVar22 + -6000) / 2 + 6000;
+                                                .popularity = (iVar22 - 6000) / 2 + 6000;
                                         }
                                         MACRO_CALL_MEMBER(Game::GameStateStructures_Func::
                                                               spawnPoisonCloudsAtRandomStorageOrArmyBuilding,
@@ -1476,7 +1476,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_WHEAT_DISEASE:
@@ -1522,7 +1522,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_HOPS_WEEVIL:
@@ -1568,7 +1568,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_APPLE_BLIGHT:
@@ -1619,7 +1619,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_TREE_FUNGUS:
@@ -1657,7 +1657,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_RABBIT_EXPLOSION:
@@ -1717,7 +1717,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_LION_ATTACK: {
@@ -1738,7 +1738,7 @@ namespace Map {
                                             iVar22 = DAT_GameState::instance.playerDataArray[iVar18].popularity;
                                             if (6000 < iVar22) {
                                                 DAT_GameState::instance.playerDataArray[iVar18].popularity
-                                                    = (iVar22 + -6000) / 2 + 6000;
+                                                    = (iVar22 - 6000) / 2 + 6000;
                                             }
                                             iVar18 = 0;
                                             if (0 < this->scenarioEvents[_eventIndex].data.scenario.actionData) {
@@ -1756,7 +1756,7 @@ namespace Map {
                                                                 + 0x1d32c38 + uStack_78))));
                                                     MACRO_CALL_MEMBER(UI::MinimapViewState_Func::setSpawnMoment,
                                                         DAT_MinimapViewState::ptr)(uStack_78, (int)((int)(uStack_7c)));
-                                                    iVar18 = iVar18 + 1;
+                                                    iVar18++;
                                                     DAT_TribesState::instance.tribes[dVar14].unknownBool02 = 0;
                                                     DAT_TribesState::instance.tribes[dVar14].unknownBool01 = 1;
                                                 } while (iVar18
@@ -1794,7 +1794,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     }
@@ -1837,7 +1837,7 @@ namespace Map {
                                                         Map::Units::TribesState_Func::getUnitIDForIndexInTribe,
                                                         DAT_TribesState::ptr)(dVar14, iVar18);
                                                     sVar7 = DAT_TribesState::instance.tribes[dVar14].size;
-                                                    iVar18 = iVar18 + 1;
+                                                    iVar18++;
                                                     DAT_UnitsState::instance.units[iVar22].calculatedOwnerPlayerIndex
                                                         = 5;
                                                     DAT_UnitsState::instance.units[iVar22].logicalState
@@ -1876,7 +1876,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_MAD_COWS:
@@ -1930,7 +1930,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_ARCHERS:
@@ -1968,7 +1968,7 @@ namespace Map {
                                                         Map::Units::TribesState_Func::getUnitIDForIndexInTribe,
                                                         DAT_TribesState::ptr)(dVar14, iVar22);
                                                     sVar7 = DAT_TribesState::instance.tribes[dVar14].size;
-                                                    iVar22 = iVar22 + 1;
+                                                    iVar22++;
                                                     DAT_UnitsState::instance.units[iVar18].calculatedOwnerPlayerIndex
                                                         = 8;
                                                     DAT_UnitsState::instance.units[iVar18].logicalState
@@ -1985,7 +1985,7 @@ namespace Map {
                                                         = 8;
                                                     DAT_UnitsState::instance.units[iVar22].logicalState
                                                         = Map::Units::ULS_NORMAL;
-                                                    iVar18 = iVar18 + 1;
+                                                    iVar18++;
                                                 } while (iVar18 < DAT_TribesState::instance.tribes[tribeID].size);
                                             }
                                             iVar18 = DAT_GameState::instance
@@ -2070,7 +2070,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_MARRIAGE:
@@ -2175,7 +2175,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_FIRE:
@@ -2241,7 +2241,7 @@ namespace Map {
                                             this->scenarioEvents[_eventIndex].header.month
                                                 = this->scenarioEvents[_eventIndex].header.month - 12;
                                         }
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
                                         break;
                                     case SET_MISSION_SPECIAL:
@@ -2291,7 +2291,7 @@ namespace Map {
                                                     this->scenarioEvents[iVar18].header.done = 1;
                                                     this->scenarioEvents[iVar18].header.year = 1181;
                                                 }
-                                                iVar18 = iVar18 + 1;
+                                                iVar18++;
                                             } while (iVar18 < this->eventsCount);
                                         }
                                     default:
@@ -2533,7 +2533,7 @@ namespace Map {
                                                         .y,
                                                     iVar18 + 2, (UnitType)((int)(_unitType)), ((UnitType)0),
                                                     _spawnUnitCount, 0);
-                                                local_88 = local_88 + 1;
+                                                local_88++;
                                                 _amplifiedUnitTotalForUnitType
                                                     = _amplifiedUnitTotalForUnitType - _spawnUnitCount;
                                                 if (local_88 >= signpostCount) {
@@ -2542,7 +2542,7 @@ namespace Map {
                                             }
                                         }
                                     LAB_004c5db4:
-                                        _subIndex = _subIndex + 1;
+                                        _subIndex++;
                                     } while (_subIndex < 0x19);
                                     iVar18 = DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray
                                                  [DAT_TroopValueState::instance.attackInfo.inv_count];
@@ -2602,23 +2602,23 @@ namespace Map {
                                         iVar22 = this->scenarioEvents[_eventIndex].header.month;
                                         this->scenarioEvents[_eventIndex].header.pre_done = 0;
                                         if (iVar22 >= 12) {
-                                            this->scenarioEvents[_eventIndex].header.month = iVar22 + -0xc;
+                                            this->scenarioEvents[_eventIndex].header.month = iVar22 - 0xc;
                                             this->scenarioEvents[_eventIndex].header.year = iVar18 + 1;
                                         }
                                         MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sortEventsByDate, this)();
-                                        _eventIndex = _eventIndex + -1;
+                                        _eventIndex--;
                                     }
                                     break;
                                 }
                             LAB_004c5f28:
-                                _eventIndex = _eventIndex + 1;
+                                _eventIndex++;
                             } while (_eventIndex < this->eventsCount);
                         }
                         local_88 = DAT_GameState::instance.mapAndTime.year;
                         iVar18 = DAT_GameState::instance.mapAndTime.month + 3;
                         if (iVar18 >= 12) {
-                            iVar18 = iVar18 - 12;
-                            local_88 = local_88 + 1;
+                            iVar18 -= 12;
+                            local_88++;
                         }
                         invasionVideoPlayed[0] = 0;
                         invasionVideoPlayed[1] = 0;
@@ -2654,11 +2654,11 @@ namespace Map {
                                 }
                                 if (iVar20 >= 25) {
                                     if (iVar20 < 75) {
-                                        numInGroup = numInGroup + 1;
+                                        numInGroup++;
                                     } else if (iVar20 < 150) {
-                                        numInGroup = numInGroup + 2;
+                                        numInGroup += 2;
                                     } else {
-                                        numInGroup = numInGroup + 3;
+                                        numInGroup += 3;
                                     }
                                 }
                                 invasionVideoPlayed[iVar22] = 1;
@@ -2688,8 +2688,8 @@ namespace Map {
                             iVar22 = DAT_GameState::instance.mapAndTime.month + 1;
                             iVar18 = DAT_GameState::instance.mapAndTime.year;
                             if (iVar22 >= 12) {
-                                iVar22 = iVar22 - 12;
-                                iVar18 = iVar18 + 1;
+                                iVar22 -= 12;
+                                iVar18++;
                             }
                             for (iVar21 = 0; iVar21 < this->eventsCount; iVar21++) {
                                 if (iVar18 == this->scenarioEvents[iVar21].header.year

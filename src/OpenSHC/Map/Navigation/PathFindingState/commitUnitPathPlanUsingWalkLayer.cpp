@@ -71,7 +71,7 @@ namespace Map {
                             if ((distance & 0x8000) != 0) {
                                 continue;
                             }
-                            distance = distance & 0x3fff;
+                            distance &= 0x3fff;
                             if (distance < threshold) {
                                 continue;
                             }
@@ -94,7 +94,7 @@ namespace Map {
                             if ((distance & 0x4000) != 0) {
                                 continue;
                             }
-                            distance = distance & 0x3fff;
+                            distance &= 0x3fff;
                             if (distance > threshold) {
                                 continue;
                             }
@@ -126,7 +126,7 @@ namespace Map {
                         phase = 1;
                         continue;
                     }
-                    tile = tile + DAT_TileMapState::instance.directionTranslationMatrix[y][bestDirection];
+                    tile += DAT_TileMapState::instance.directionTranslationMatrix[y][bestDirection];
                     y = y
                         + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection]
                               .int_.yOffset;
@@ -138,7 +138,7 @@ namespace Map {
                         this->searchQueue.ptrPathPlan[this->searchQueue.pathPlanIndex / 2] &= 0xf;
                         this->searchQueue.ptrPathPlan[this->searchQueue.pathPlanIndex / 2] += bestDirection << 4;
                     }
-                    this->searchQueue.pathPlanIndex = this->searchQueue.pathPlanIndex + 1;
+                    this->searchQueue.pathPlanIndex++;
                     if (this->searchQueue.pathPlanIndex >= 800) {
                         break;
                     }

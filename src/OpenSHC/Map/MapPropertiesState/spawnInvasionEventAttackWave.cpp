@@ -26,7 +26,7 @@ namespace Map {
     {
         int tribe = 0;
         int edge = 0;
-        DAT_TroopValueState::instance.attackInfo.inv_count = DAT_TroopValueState::instance.attackInfo.inv_count + 1;
+        DAT_TroopValueState::instance.attackInfo.inv_count++;
         if (DAT_TroopValueState::instance.attackInfo.inv_count >= 50) {
             DAT_TroopValueState::instance.attackInfo.inv_count = 1;
         }
@@ -200,9 +200,9 @@ namespace Map {
                         troopType, DAT_GameState::instance.mapAndTime.signpostsMapEdge[signpost][edge].x,
                         DAT_GameState::instance.mapAndTime.signpostsMapEdge[signpost][edge].y,
                         this->invasionEventContent.crusaderArabian + 2, (UnitType)unitType, (UnitType)0, perTribe, 0);
-                    tribe = tribe + 1;
-                    edge = edge + 1;
-                    remaining = remaining - perTribe;
+                    tribe++;
+                    edge++;
+                    remaining -= perTribe;
                     if (edge >= DAT_GameState::instance.mapAndTime.signpostsMapEdgeDataCounter) {
                         edge = 0;
                     }

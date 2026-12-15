@@ -34,8 +34,8 @@ namespace Map {
             _tracker = 0;
             _tracker_3 = 0;
             _index_3 = 1;
-            this->calculations = this->calculations + 1;
-            this->searchGeneration = this->searchGeneration + 1;
+            this->calculations++;
+            this->searchGeneration++;
             if (32000 < this->searchGeneration) {
                 this->searchGeneration = 1;
                 MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
@@ -64,7 +64,7 @@ namespace Map {
                             int _currentTile
                                 = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile_2;
                             if (DAT_TileMapState::instance.WalkLayer[_currentTile] != this->searchGeneration) {
-                                _tracker = _tracker + 1;
+                                _tracker++;
                                 if (_tracker >= brushTileIndex) {
                                     this->resultY = DAT_TerrainDefinedData::instance
                                                         .clockwiseCardinalTranslationMatrix[_direction]
@@ -79,20 +79,19 @@ namespace Map {
                                           .int_.yOffset
                                     + _y;
                                 _tileArray[_index_3] = _currentTile;
-                                _index_3 = _index_3 + 1;
+                                _index_3++;
                                 if (_index_3 >= 80400) {
                                     _index_3 = 0;
                                 }
                             }
                         }
                     }
-                    _tracker_3 = _tracker_3 + 1;
+                    _tracker_3++;
                     if (_tracker_3 >= 80400) {
                         _tracker_3 = 0;
                     }
                 }
             }
-            return;
         }
 
     }

@@ -52,7 +52,7 @@ namespace Audio {
             }
             // Without source compares it is unclear if the actual functions are the same, but the structure now is.
             int _computedVolume = (int)(float)sqrt((double)(x * x + y * y));
-            _computedVolume = _computedVolume * 2;
+            _computedVolume *= 2;
             if (70 < _computedVolume) {
                 _computedVolume = 70;
             }

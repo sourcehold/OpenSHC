@@ -284,7 +284,7 @@ namespace Rendering {
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::resetBatchedRender, this)();
         _tile = this->screenPointToTileNumber[_yOffset_01 * 401 + layerTileIndex];
         tileIndex = this->tileTranslationMatrix_YComponent[_tile];
-        _tile = _tile - this->translationMatrix[tileIndex].addXgetTile;
+        _tile -= this->translationMatrix[tileIndex].addXgetTile;
         offsetX = this->viewportState.someXOffset;
         offsetY = this->viewportState.someYOffset;
         if (DAT_TileMapState::instance.mapOrientation == 6) {
@@ -327,8 +327,8 @@ namespace Rendering {
                     psVar17[2] = 0;
                     psVar17[3] = 0;
                 }
-                iVar31 = iVar31 + 1;
-                psVar17 = psVar17 + 584;
+                iVar31++;
+                psVar17 += 584;
             } while (iVar31 < DAT_UnitsState::instance.maxUnitCount);
         }
         iVar31 = 1;
@@ -336,8 +336,8 @@ namespace Rendering {
             psVar17 = &DAT_BuildingsState::instance.buildings[1].surfaceAreaUnk;
             do {
                 *psVar17 = 0;
-                iVar31 = iVar31 + 1;
-                psVar17 = psVar17 + 406;
+                iVar31++;
+                psVar17 += 406;
             } while (iVar31 < DAT_BuildingsState::instance.maxBuildingsCount);
         }
         while (local_1c < iVar28
@@ -395,12 +395,12 @@ namespace Rendering {
                                         DAT_DirectionAlgorithmState::ptr)((byte)_displayLayerLogicalValue, 2);
                                 }
                                 if ((int)_displayLayerLogicalValue >= 256) {
-                                    _displayLayerLogicalValue = _displayLayerLogicalValue - 256;
+                                    _displayLayerLogicalValue -= 256;
                                 }
                                 DAT_GmImageAddressToBeRendered::instance
                                     = GMFirstPictureIndex::instance[38] + 64 + _displayLayerLogicalValue;
                             } else {
-                                _displayLayerLogicalValue = _displayLayerLogicalValue & 0x3f;
+                                _displayLayerLogicalValue &= 0x3f;
                                 DAT_GmImageAddressToBeRendered::instance
                                     = GMFirstPictureIndex::instance[38] + _displayLayerLogicalValue;
                             }
@@ -424,7 +424,7 @@ namespace Rendering {
                                                                                                                 : 0;
                                 INT_00ed314c::instance = this->animationFrame16 + INT_00ed314c::instance;
                                 if (INT_00ed314c::instance >= 16) {
-                                    INT_00ed314c::instance = INT_00ed314c::instance - 16;
+                                    INT_00ed314c::instance -= 16;
                                 }
                                 DAT_GmImageAddressToBeRendered::instance
                                     = DAT_TileMapState::instance.GfxLayer[layerTileIndex] + INT_00ed314c::instance;
@@ -492,8 +492,8 @@ namespace Rendering {
                                                 if (layerTileIndex == piVar21[-56]) {
                                                     local_2c = piVar21[4] + 1 + (uVar32 & 3) * 8;
                                                 }
-                                                piVar21 = piVar21 + 5;
-                                                _yOffset_01 = _yOffset_01 - 1;
+                                                piVar21 += 5;
+                                                _yOffset_01--;
                                             } while (_yOffset_01 != 0);
                                         }
                                     }
@@ -598,7 +598,7 @@ namespace Rendering {
                             uVar32 = (uint)DAT_TileMapState::instance.HeightLayer[layerTileIndex];
                             if ((DAT_00ed3148::instance & 0x200) != 0
                                 && (DAT_TileMapState::instance.MiscDisplayLayer[layerTileIndex] & 0x3c0) != 0) {
-                                uVar32 = uVar32 - 8;
+                                uVar32 -= 8;
                             }
                             DAT_RenderMap_YOffset::instance
                                 = DAT_TileMapState::instance.heightBasedScreenYOffset[uVar32];
@@ -615,7 +615,7 @@ namespace Rendering {
                         uVar32 = (uint)DAT_TileMapState::instance.HeightLayer[layerTileIndex];
                         if ((DAT_00ed3148::instance & 0x200) != 0
                             && (DAT_TileMapState::instance.MiscDisplayLayer[layerTileIndex] & 0x3c0) != 0) {
-                            uVar32 = uVar32 - 8;
+                            uVar32 -= 8;
                         }
                         DAT_RenderMap_YOffset::instance = DAT_TileMapState::instance.heightBasedScreenYOffset[uVar32];
                         if ((DAT_TileMapState::instance.MiscDisplayLayer[layerTileIndex] & 0x20) == 0
@@ -641,7 +641,7 @@ namespace Rendering {
                             if (local_54 == 0 || (DAT_00ed3148::instance & 0x40000000) != 0) {
                                 if ((DAT_00ed3148::instance & 0x100) != 0) {
                                     if ((DAT_00ed3148::instance & 0x800) != 0) {
-                                        DAT_00ed3148::instance = DAT_00ed3148::instance & 1;
+                                        DAT_00ed3148::instance &= 1;
                                         if ((DAT_GmImageAddressToBeRendered::instance
                                                 == GMFirstPictureIndex::instance[12] + 134U)
                                             || (DAT_GmImageAddressToBeRendered::instance
@@ -652,7 +652,7 @@ namespace Rendering {
                                         }
                                     } else {
                                         if ((DAT_00ed3148::instance & 0x200) != 0) {
-                                            DAT_00ed3148::instance = DAT_00ed3148::instance & 1;
+                                            DAT_00ed3148::instance &= 1;
                                             if (DAT_TileMapState::instance.DamageLayer[layerTileIndex] != 0) {
                                                 DAT_GmImageAddressToBeRendered::instance
                                                     = (uVar32 & 1) + 44 + _yOffset_01;
@@ -662,7 +662,7 @@ namespace Rendering {
                                             }
                                         } else {
                                             if (DAT_TileMapState::instance.DamageLayer[layerTileIndex] != 0) {
-                                                DAT_00ed3148::instance = DAT_00ed3148::instance & 1;
+                                                DAT_00ed3148::instance &= 1;
                                                 DAT_GmImageAddressToBeRendered::instance
                                                     = (uVar32 & 1) + 44 + _yOffset_01;
                                             }
@@ -672,7 +672,7 @@ namespace Rendering {
                                     if ((DAT_00ed3148::instance & 0x80) != 0) {
                                         _yOffset_01 = DAT_TileMapState::instance.OrganismLayer[layerTileIndex];
                                         if (_yOffset_01 >= 2000) {
-                                            _yOffset_01 = _yOffset_01 - 2000;
+                                            _yOffset_01 -= 2000;
                                             if (DAT_LandscapeState::instance.rocks[_yOffset_01].size > 1) {
                                                 iVar26 = MACRO_CALL_MEMBER(
                                                     OpenSHC::Map::LandscapeState_Func::getRandomRockImageOffset,
@@ -884,7 +884,7 @@ namespace Rendering {
                                 iVar26 = MACRO_CALL_MEMBER(
                                     OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                                     DAT_BuildingsState::ptr)(local_54);
-                                _yOffset_01 = _yOffset_01 + iVar26;
+                                _yOffset_01 += iVar26;
                             } else {
                                 if ((DAT_TileMapState::instance.LogicLayer[layerTileIndex]
                                         & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
@@ -979,7 +979,7 @@ namespace Rendering {
                                     iVar18 = MACRO_CALL_MEMBER(
                                         OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                                         DAT_BuildingsState::ptr)(local_54);
-                                    iVar26 = iVar26 + iVar18;
+                                    iVar26 += iVar18;
                                 } else {
                                     if ((DAT_TileMapState::instance.LogicLayer[layerTileIndex]
                                             & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
@@ -1321,35 +1321,35 @@ namespace Rendering {
                                                         switch (DAT_UnitsState::instance.units[unitID]
                                                                 .facingDirectionMapOrientationCorrected) {
                                                         case 0:
-                                                            flagX = flagX + 34;
+                                                            flagX += 34;
                                                             break;
                                                         case 1:
-                                                            flagX = flagX + 47;
-                                                            flagY = flagY - 12;
+                                                            flagX += 47;
+                                                            flagY -= 12;
                                                             break;
                                                         case 2:
-                                                            flagX = flagX + 75;
-                                                            flagY = flagY - 19;
+                                                            flagX += 75;
+                                                            flagY -= 19;
                                                             break;
                                                         case 3:
-                                                            flagX = flagX + 101;
-                                                            flagY = flagY - 10;
+                                                            flagX += 101;
+                                                            flagY -= 10;
                                                             break;
                                                         case 4:
-                                                            flagX = flagX + 112;
-                                                            flagY = flagY + 2;
+                                                            flagX += 112;
+                                                            flagY += 2;
                                                             break;
                                                         case 5:
-                                                            flagX = flagX + 100;
-                                                            flagY = flagY + 20;
+                                                            flagX += 100;
+                                                            flagY += 20;
                                                             break;
                                                         case 6:
-                                                            flagX = flagX + 70;
-                                                            flagY = flagY + 19;
+                                                            flagX += 70;
+                                                            flagY += 19;
                                                             break;
                                                         case 7:
-                                                            flagX = flagX + 44;
-                                                            flagY = flagY + 23;
+                                                            flagX += 44;
+                                                            flagY += 23;
                                                         }
                                                     } else {
                                                         if ((UVar7 != OpenSHC::Map::Units::UT_S_BATTERINGRAM)
@@ -1361,29 +1361,29 @@ namespace Rendering {
                                                                 .facingDirectionMapOrientationCorrected) {
                                                         case 0:
                                                         case 1:
-                                                            flagX = flagX + 44;
-                                                            flagY = flagY - 20;
+                                                            flagX += 44;
+                                                            flagY -= 20;
                                                             break;
                                                         case 2:
-                                                            flagX = flagX + 49;
-                                                            flagY = flagY - 17;
+                                                            flagX += 49;
+                                                            flagY -= 17;
                                                             break;
                                                         case 3:
-                                                            flagX = flagX + 41;
-                                                            flagY = flagY - 15;
+                                                            flagX += 41;
+                                                            flagY -= 15;
                                                             break;
                                                         case 4:
-                                                            flagX = flagX + 34;
-                                                            flagY = flagY - 17;
+                                                            flagX += 34;
+                                                            flagY -= 17;
                                                             break;
                                                         case 5:
                                                         case 6:
-                                                            flagX = flagX + 32;
-                                                            flagY = flagY - 20;
+                                                            flagX += 32;
+                                                            flagY -= 20;
                                                             break;
                                                         case 7:
-                                                            flagX = flagX + 40;
-                                                            flagY = flagY - 23;
+                                                            flagX += 40;
+                                                            flagY -= 23;
                                                         }
                                                     }
                                                     DAT_RenderedUnitOwner::instance
@@ -1563,35 +1563,35 @@ namespace Rendering {
                                                         switch (DAT_UnitsState::instance.units[unitID]
                                                                 .facingDirectionMapOrientationCorrected) {
                                                         case 0:
-                                                            flagXB = flagXB + 34;
+                                                            flagXB += 34;
                                                             break;
                                                         case 1:
-                                                            flagXB = flagXB + 47;
-                                                            flagYB = flagYB - 12;
+                                                            flagXB += 47;
+                                                            flagYB -= 12;
                                                             break;
                                                         case 2:
-                                                            flagXB = flagXB + 75;
-                                                            flagYB = flagYB - 19;
+                                                            flagXB += 75;
+                                                            flagYB -= 19;
                                                             break;
                                                         case 3:
-                                                            flagXB = flagXB + 101;
-                                                            flagYB = flagYB - 10;
+                                                            flagXB += 101;
+                                                            flagYB -= 10;
                                                             break;
                                                         case 4:
-                                                            flagXB = flagXB + 112;
-                                                            flagYB = flagYB + 2;
+                                                            flagXB += 112;
+                                                            flagYB += 2;
                                                             break;
                                                         case 5:
-                                                            flagXB = flagXB + 100;
-                                                            flagYB = flagYB + 20;
+                                                            flagXB += 100;
+                                                            flagYB += 20;
                                                             break;
                                                         case 6:
-                                                            flagXB = flagXB + 70;
-                                                            flagYB = flagYB + 19;
+                                                            flagXB += 70;
+                                                            flagYB += 19;
                                                             break;
                                                         case 7:
-                                                            flagXB = flagXB + 44;
-                                                            flagYB = flagYB + 23;
+                                                            flagXB += 44;
+                                                            flagYB += 23;
                                                         }
                                                     } else {
                                                         if ((UVar7 != OpenSHC::Map::Units::UT_S_BATTERINGRAM)
@@ -1603,29 +1603,29 @@ namespace Rendering {
                                                                 .facingDirectionMapOrientationCorrected) {
                                                         case 0:
                                                         case 1:
-                                                            flagXB = flagXB + 44;
-                                                            flagYB = flagYB - 20;
+                                                            flagXB += 44;
+                                                            flagYB -= 20;
                                                             break;
                                                         case 2:
-                                                            flagXB = flagXB + 49;
-                                                            flagYB = flagYB - 17;
+                                                            flagXB += 49;
+                                                            flagYB -= 17;
                                                             break;
                                                         case 3:
-                                                            flagXB = flagXB + 41;
-                                                            flagYB = flagYB - 15;
+                                                            flagXB += 41;
+                                                            flagYB -= 15;
                                                             break;
                                                         case 4:
-                                                            flagXB = flagXB + 34;
-                                                            flagYB = flagYB - 17;
+                                                            flagXB += 34;
+                                                            flagYB -= 17;
                                                             break;
                                                         case 5:
                                                         case 6:
-                                                            flagXB = flagXB + 32;
-                                                            flagYB = flagYB - 20;
+                                                            flagXB += 32;
+                                                            flagYB -= 20;
                                                             break;
                                                         case 7:
-                                                            flagXB = flagXB + 40;
-                                                            flagYB = flagYB - 23;
+                                                            flagXB += 40;
+                                                            flagYB -= 23;
                                                         }
                                                     }
                                                     DAT_RenderedUnitOwner::instance
@@ -1858,7 +1858,7 @@ namespace Rendering {
                     _yOffset_01 = DAT_RenderMap_YOffset::instance;
                     if (entityID != 0) {
                         do {
-                            local_24 = local_24 + 1;
+                            local_24++;
                             if ((local_24 >= 10) || (DAT_EntityState::instance.entityArray[entityID].logicalState == 0))
                                 break;
                             if (DAT_EntityState::instance.entityArray[entityID].graphicType2 != 0) {
@@ -1867,7 +1867,7 @@ namespace Rendering {
                                 if ((DAT_CurrentlyRenderedSpriteID::instance == OpenSHC::IO::Graphics::GID_BODY_FIRE)
                                     || (DAT_CurrentlyRenderedSpriteID::instance
                                         == OpenSHC::IO::Graphics::GID_BODY_FIRE_2)) {
-                                    local_8 = local_8 + 1;
+                                    local_8++;
                                     if ((DAT_EntityState::instance.entityArray[entityID].fireIntensity == 0)
                                         && (local_8 >= 80)) {
                                         if (local_8 < 200) {
@@ -1929,7 +1929,7 @@ namespace Rendering {
                                     uVar32 = DAT_TileMapState::instance.LogicLayer[layerTileIndex]
                                         & Map::LogicHelpers::L_CRENEL_VARIATIONUnk;
                                     if (uVar32 != 0) {
-                                        iVar26 = iVar26 + 18;
+                                        iVar26 += 18;
                                     }
                                     if (DAT_TileMapState::instance.refreshRelatedOne == 0) {
                                         iVar26 = _yOffset_01 + 20;
@@ -1937,7 +1937,7 @@ namespace Rendering {
                                             iVar26 = _yOffset_01;
                                         }
                                         if (uVar32 != 0) {
-                                            iVar26 = iVar26 + 18;
+                                            iVar26 += 18;
                                         }
                                     } else if (_flatView != 0) {
                                         skipEntity = 1;
@@ -2038,7 +2038,7 @@ namespace Rendering {
                     _yOffset_01 = 0;
                     if (entityID != 0) {
                         do {
-                            _yOffset_01 = _yOffset_01 + 1;
+                            _yOffset_01++;
                             if (_yOffset_01 >= 10)
                                 break;
                             if (DAT_EntityState::instance.entityArray[entityID].tile != layerTileIndex) {
@@ -2216,7 +2216,7 @@ namespace Rendering {
                                 } else {
                                     layerTileIndex = DAT_GmImageAddressToBeRendered::instance + this->animationFrame16;
                                     if (layerTileIndex >= 51) {
-                                        layerTileIndex = layerTileIndex - 16;
+                                        layerTileIndex -= 16;
                                     }
                                     DAT_GmImageAddressToBeRendered::instance
                                         = layerTileIndex - 1 + GMFirstPictureIndex::instance[9];
@@ -2251,7 +2251,7 @@ namespace Rendering {
                         }
                     }
                 }
-                DAT_RenderMap_DrawSomeX::instance = DAT_RenderMap_DrawSomeX::instance + 32;
+                DAT_RenderMap_DrawSomeX::instance += 32;
             }
             iVar31 = _zoomOffset;
             if (_vpWidthPlus1 == _viewportHeight) {
@@ -2307,7 +2307,7 @@ namespace Rendering {
                         } else {
                             if ((DAT_00ed3148::instance & 0x100) != 0) {
                                 if ((DAT_00ed3148::instance & 0x800) != 0) {
-                                    DAT_00ed3148::instance = DAT_00ed3148::instance & 1;
+                                    DAT_00ed3148::instance &= 1;
                                     if ((DAT_GmImageAddressToBeRendered::instance
                                             == GMFirstPictureIndex::instance[12] + 134U)
                                         || (DAT_GmImageAddressToBeRendered::instance
@@ -2320,7 +2320,7 @@ namespace Rendering {
                                     }
                                 } else {
                                     if ((DAT_00ed3148::instance & 0x200) != 0) {
-                                        DAT_00ed3148::instance = DAT_00ed3148::instance & 1;
+                                        DAT_00ed3148::instance &= 1;
                                         DAT_GmImageAddressToBeRendered::instance
                                             = (INT_00ed314c::instance & 3) + 36 + GMFirstPictureIndex::instance[157];
                                     }
@@ -2329,7 +2329,7 @@ namespace Rendering {
                                 if ((char)DAT_00ed3148::instance < '\0') {
                                     iVar23 = DAT_TileMapState::instance.OrganismLayer[_yOffset_01];
                                     if (iVar23 >= 2000) {
-                                        iVar23 = iVar23 - 2000;
+                                        iVar23 -= 2000;
                                         if (DAT_LandscapeState::instance.rocks[iVar23].size > 1) {
                                             iVar26 = MACRO_CALL_MEMBER(
                                                 OpenSHC::Map::LandscapeState_Func::getRandomRockImageOffset,
@@ -2455,7 +2455,7 @@ namespace Rendering {
                                 iVar26 = MACRO_CALL_MEMBER(
                                     OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                                     DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_yOffset_01]);
-                                iVar23 = iVar23 + iVar26;
+                                iVar23 += iVar26;
                             } else {
                                 if ((DAT_TileMapState::instance.LogicLayer[_yOffset_01]
                                         & Map::LogicHelpers::L_WALL_OR_GATEHOUSE)
@@ -2541,7 +2541,7 @@ namespace Rendering {
                     DAT_TileMapState::instance.ConstructionGFXLayer[_yOffset_01] = 0;
                     *puVar1 = *puVar1 & 0x7fff;
                 }
-                DAT_RenderMap_DrawSomeX::instance = DAT_RenderMap_DrawSomeX::instance + 32;
+                DAT_RenderMap_DrawSomeX::instance += 32;
             }
             if (layerTileIndex == _viewportHeight) {
                 _vpWidthPlus1_1 = _viewportHeight;
@@ -2602,14 +2602,14 @@ namespace Rendering {
                             }
                         }
                     }
-                    local_20 = local_20 + 1;
-                    DAT_RenderMap_DrawSomeX::instance = DAT_RenderMap_DrawSomeX::instance + 32;
-                    local_48 = local_48 + 1;
+                    local_20++;
+                    DAT_RenderMap_DrawSomeX::instance += 32;
+                    local_48++;
                 } while (local_48 < _vpWidthPlus1_1);
             }
-            iVar2 = iVar2 + local_c;
-            DAT_RenderMap_DrawSomeY::instance = DAT_RenderMap_DrawSomeY::instance + 8;
-            local_1c = local_1c + 1;
+            iVar2 += local_c;
+            DAT_RenderMap_DrawSomeY::instance += 8;
+            local_1c++;
         }
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::renderUnits, this)();
         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::renderUnits, this)();
@@ -2767,7 +2767,6 @@ namespace Rendering {
             DAT_TextureRenderCoreObject::ptr)();
         DAT_TextureRenderCoreObject::instance.isZoom2 = 0;
         DAT_TileMapState::instance.field_0x5549b8 = 0;
-        return;
     }
 
 }

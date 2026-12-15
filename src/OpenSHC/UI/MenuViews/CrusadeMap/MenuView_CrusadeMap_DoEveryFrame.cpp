@@ -48,7 +48,7 @@ namespace UI {
         void CrusadeMap::MenuView_CrusadeMap_DoEveryFrame()
         {
             if (!(BOOLEnum_00ed313c::instance & TRUE)) {
-                BOOLEnum_00ed313c::instance = BOOLEnum_00ed313c::instance | TRUE;
+                BOOLEnum_00ed313c::instance |= TRUE;
                 DWORD_00ed3138::instance = timeGetTime();
             }
             DWORD const now = timeGetTime();
@@ -118,7 +118,7 @@ namespace UI {
                     }
                     if (DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[i] != -1200) {
                         if (i == 0x12 || i == 0x22) {
-                            iconShift = iconShift + 4;
+                            iconShift += 4;
                         }
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_SKIRMISH_TRAIL_ICONS,

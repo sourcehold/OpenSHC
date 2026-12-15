@@ -212,7 +212,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (*_hBinkPtr != (HBINK)0x0) {
                 BinkPause(*_hBinkPtr, 0);
             }
-            _hBinkPtr = _hBinkPtr + 1;
+            _hBinkPtr++;
         } while ((int)_hBinkPtr < 0x2157570);
         break;
     case WM_KILLFOCUS:
@@ -222,7 +222,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (*_hBinkPtr != (HBINK)0x0) {
                 BinkPause(*_hBinkPtr, 1);
             }
-            _hBinkPtr = _hBinkPtr + 1;
+            _hBinkPtr++;
         } while ((int)_hBinkPtr < 0x2157570);
         break;
     case WM_CLOSE:
@@ -395,7 +395,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             /*
               VK_INSERT
              */
-            DAT_InsertKeyState::instance.insert = DAT_InsertKeyState::instance.insert ^ 1;
+            DAT_InsertKeyState::instance.insert ^= 1;
             break;
         case VK_DELETE:
             /*
@@ -820,7 +820,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     && (DAT_GameCore::instance.gameMode_2 != Game::GM_EDITOR))
                 && ((DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT
                     && (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_MULTIPLAYER)))) {
-                DAT_GameCore::instance.gamePausedLogical = DAT_GameCore::instance.gamePausedLogical ^ 1;
+                DAT_GameCore::instance.gamePausedLogical ^= 1;
                 if (DAT_GameCore::instance.gamePausedLogical) {
                     MACRO_CALL(UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
                         UI::Enums::DEID_GAME_PAUSED_TEXT, 1);
@@ -945,18 +945,18 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         DAT_ViewportRenderState::ptr)((short)DAT_BuildingsState::instance.buildings[iVar4].x + 1,
                         (int)((short)DAT_BuildingsState::instance.buildings[iVar4].y + 1));
                 }
-                DAT_00df5538::instance = DAT_00df5538::instance + 1;
+                DAT_00df5538::instance++;
                 if ((int)DAT_00df5538::instance >= 8) {
                     DAT_00df5538::instance = 0;
                 }
                 iVar3 = 1;
                 iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
                 while (!iVar4) {
-                    DAT_00df5538::instance = DAT_00df5538::instance + 1;
+                    DAT_00df5538::instance++;
                     if ((int)DAT_00df5538::instance >= 8) {
                         DAT_00df5538::instance = 0;
                     }
-                    iVar3 = iVar3 + 1;
+                    iVar3++;
                     if (iVar3 >= 8)
                         break;
                     iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
@@ -1088,7 +1088,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                                 DAT_ViewportRenderState::ptr)(DAT_UnitsState::instance.units[iVar3].tile);
                             break;
                         }
-                        iVar4 = iVar4 + 1;
+                        iVar4++;
                     } while (iVar4 < 8);
                 }
             }
@@ -1375,7 +1375,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             /*
               numpad numbers
              */
-            wParam = wParam - '0';
+            wParam -= '0';
         case '0':
         case '1':
         case '2':
@@ -1522,7 +1522,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                         int unitID;
                         int i = 0;
                         while ((unitID = DAT_GameState::instance.hotkeyTribes[iVar4].units[i].id) == -1) {
-                            i = i + 1;
+                            i++;
                             if (i >= 2500) {
                                 break;
                             }
@@ -1545,7 +1545,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 || DAT_GameCore::instance.gameSpeedLevel >= 90) {
                 break;
             }
-            DAT_GameCore::instance.gameSpeedLevel = DAT_GameCore::instance.gameSpeedLevel + 5;
+            DAT_GameCore::instance.gameSpeedLevel += 5;
             if (DAT_GameCore::instance.gameSpeedLevel > 90) {
                 DAT_GameCore::instance.gameSpeedLevel = 90;
             }
@@ -1561,7 +1561,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 || DAT_GameCore::instance.gameSpeedLevel <= 10) {
                 break;
             }
-            DAT_GameCore::instance.gameSpeedLevel = DAT_GameCore::instance.gameSpeedLevel - 5;
+            DAT_GameCore::instance.gameSpeedLevel -= 5;
             if (DAT_GameCore::instance.gameSpeedLevel < 20) {
                 DAT_GameCore::instance.gameSpeedLevel = 20;
             }
@@ -1760,7 +1760,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         case VK_NUMPAD7:
         case VK_NUMPAD8:
         case VK_NUMPAD9:
-            wParam = wParam - '0';
+            wParam -= '0';
         case '0':
         case '1':
         case '2':
@@ -1828,7 +1828,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[7] = 1;
                 DAT_GameSynchronyState::instance.DAT_ChatMessageReceiverArray[8] = 1;
                 if (DAT_ModifierKeyState::instance.ctrl) {
-                    wParam = wParam + (VK_BACK | VK_RBUTTON);
+                    wParam += (VK_BACK | VK_RBUTTON);
                 }
                 DAT_GameSynchronyState::instance.DAT_ChatTauntOrMessage = wParam - VK_DIVIDE;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(

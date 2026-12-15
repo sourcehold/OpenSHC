@@ -852,7 +852,8 @@ namespace Map {
                             if (this->ChangedLayer[this->DAT_SomeTile] == 0) {
                                 continue;
                             }
-                            this->ChangedLayer[this->DAT_SomeTile] = this->ChangedLayer[this->DAT_SomeTile] - 1;
+                            // -= 1, not --: the decrement compiles to different code here
+                            this->ChangedLayer[this->DAT_SomeTile] -= 1;
                             tileXTmp = this->DAT_SomeX;
                             if ((this->LogicLayer[this->DAT_SomeTile] & L_SEA) != 0) {
                                 this->Logic2Layer[this->DAT_SomeTile] &= ~L2_PLATEAU_HIGH;

@@ -193,7 +193,7 @@ namespace Map {
                                 DAT_TribesState::instance.tribes[_tribeID1].unknownAttackRelatedUpdateCounter = 0x32;
                             } while (DAT_GameState::instance.mapAndTime.startGoods[_siegeInfoSubIndex + 0x19] != 0);
                         }
-                        _siegeInfoSubIndex = _siegeInfoSubIndex + 1;
+                        _siegeInfoSubIndex++;
                     } while (_siegeInfoSubIndex < 20);
                     iVar3 = DAT_MapPropertiesState::instance.SEC_Section1067.tunnelersCount;
                     while (iVar3) {
@@ -201,7 +201,7 @@ namespace Map {
                         if (9 < iVar3) {
                             iVar6 = 9;
                         }
-                        iVar3 = iVar3 - iVar6;
+                        iVar3 -= iVar6;
                         iVar5 = _destinationIndexTracker;
                         if (0x27 < _destinationIndexTracker) {
                             iVar5 = 0;
@@ -288,12 +288,12 @@ namespace Map {
                                                 = 0x32;
                                             bVar2 = TRUE;
                                         }
-                                        _playerID = _playerID + 1;
-                                        piVar7 = piVar7 + 0xe7d;
+                                        _playerID++;
+                                        piVar7 += 0xe7d;
                                     } while (_playerID < 9);
                                     break;
                                 }
-                                iVar3 = iVar3 + 1;
+                                iVar3++;
                             } while (iVar3 < 10);
                             iVar3 = 10;
                             do {
@@ -354,12 +354,12 @@ namespace Map {
                                                 = 0x32;
                                             bVar2 = TRUE;
                                         }
-                                        iVar5 = iVar5 + 1;
-                                        piVar7 = piVar7 + 0xe7d;
+                                        iVar5++;
+                                        piVar7 += 0xe7d;
                                     } while (iVar5 < 9);
                                     break;
                                 }
-                                iVar3 = iVar3 + 1;
+                                iVar3++;
                             } while (iVar3 < 0x14);
                             if (!bVar2) {
                                 DAT_GameState::instance.mapAndTime.countUpTo201 = -1;
@@ -478,12 +478,12 @@ namespace Map {
                                             bVar1 = TRUE;
                                             break;
                                         }
-                                        iVar3 = iVar3 + 1;
+                                        iVar3++;
                                     } while (iVar3 < 0x14);
                                 }
-                                _unitType1Count = _unitType1Count + 0x14;
-                                piVar7 = piVar7 + 0xe7d;
-                                local_4 = local_4 + 1;
+                                _unitType1Count += 0x14;
+                                piVar7 += 0xe7d;
+                                local_4++;
                             } while (local_4 < 9);
                             if (!bVar1) {
                                 DAT_GameState::instance.mapAndTime.countUpTo201 = -1;

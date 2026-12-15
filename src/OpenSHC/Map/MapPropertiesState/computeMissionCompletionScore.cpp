@@ -97,7 +97,7 @@ namespace Map {
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[17].enabled) {
@@ -139,7 +139,7 @@ namespace Map {
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[5].enabled) {
@@ -181,7 +181,7 @@ namespace Map {
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[7].enabled) {
@@ -223,7 +223,7 @@ namespace Map {
                     break;
                 }
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[4].enabled) {
@@ -236,7 +236,7 @@ namespace Map {
                 this->objectiveGoodsScore[this->objectiveGoodsCount]
                     = this->objectiveGoodsSurplus[this->objectiveGoodsCount];
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[1].enabled) {
@@ -249,7 +249,7 @@ namespace Map {
                 this->objectiveGoodsScore[this->objectiveGoodsCount]
                     = this->objectiveGoodsSurplus[this->objectiveGoodsCount];
                 if (this->objectiveGoodsSurplus[this->objectiveGoodsCount] > 0) {
-                    this->objectiveGoodsCount = this->objectiveGoodsCount + 1;
+                    this->objectiveGoodsCount++;
                 }
             }
         }
@@ -266,7 +266,7 @@ namespace Map {
             + DAT_MissionAestheticsDefinedData::instance
                   .MissionScoreByDifficulty[DAT_GameState::instance.mapAndTime.difficulty];
         for (int i = 0; i < this->objectiveGoodsCount; i++) {
-            this->missionScore = this->missionScore + this->objectiveGoodsScore[i];
+            this->missionScore += this->objectiveGoodsScore[i];
         }
         this->troopSurvivalScore = 0;
         // the original reads the global instance here rather than this
@@ -290,7 +290,7 @@ namespace Map {
             if (total != 0) {
                 this->troopLossPercent = lost * 100 / total;
                 this->troopSurvivalScore = (100 - this->troopLossPercent) * 100;
-                this->missionScore = this->missionScore + this->troopSurvivalScore;
+                this->missionScore += this->troopSurvivalScore;
             }
         }
         if (DAT_GameCore::instance.mapU4Int1) {

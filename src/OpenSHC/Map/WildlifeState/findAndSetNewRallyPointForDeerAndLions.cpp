@@ -84,13 +84,13 @@ namespace Map {
                     this->grid[neighbourX][neighbourY].casDisRelated2 = level;
                     this->DAT_X10_Array_Section1034[this->candidateIndex2] = (short)neighbourX;
                     this->DAT_Y10_Array_Section1034[this->candidateIndex2] = (short)neighbourY;
-                    this->candidateIndex2 = this->candidateIndex2 + 1;
+                    this->candidateIndex2++;
                     if (this->candidateIndex2 >= 1600) {
                         this->candidateIndex2 = 0;
                     }
                 }
             }
-            this->candidateIndex = this->candidateIndex + 1;
+            this->candidateIndex++;
             if (this->candidateIndex >= 1600) {
                 this->candidateIndex = 0;
             }
@@ -108,7 +108,7 @@ namespace Map {
             for (int k = 0; k < 8; k++) {
                 int direction = rng + k;
                 if (direction >= 8) {
-                    direction = direction - 8;
+                    direction -= 8;
                 }
                 uint const neighbourX
                     = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset

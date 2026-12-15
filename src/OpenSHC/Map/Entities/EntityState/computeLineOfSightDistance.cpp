@@ -30,7 +30,7 @@ namespace Map {
             int curY = y;
             int const startTile = DAT_ViewportRenderState::instance.translationMatrix[y / 8].addXgetTile + x / 8;
             if (DAT_TileMapState::instance.LogicLayer[startTile] & 0x10000000) {
-                height = height + 10;
+                height += 10;
             }
             if (DAT_TileMapState::instance.BuildingLayer[startTile] != 0) {
                 building = DAT_TileMapState::instance.BuildingLayer[startTile];
@@ -59,7 +59,7 @@ namespace Map {
                         clearance = 28;
                     }
                     this->lineOfSightClearanceSteps = clearance;
-                    clearance = clearance / 2;
+                    clearance /= 2;
                     mode = 0;
                 } else {
                     mode = 4;
@@ -86,7 +86,7 @@ namespace Map {
                         }
                     }
                     this->lineOfSightClearanceSteps = clearance;
-                    clearance = clearance / 2;
+                    clearance /= 2;
                     mode = 1;
                 } else {
                     twoD = dY * 2;
@@ -108,7 +108,7 @@ namespace Map {
                         }
                     }
                     this->lineOfSightClearanceSteps = clearance;
-                    clearance = clearance / 2;
+                    clearance /= 2;
                     mode = 2;
                 }
             } else {
@@ -116,7 +116,7 @@ namespace Map {
                     clearance = 28;
                 }
                 this->lineOfSightClearanceSteps = clearance;
-                clearance = clearance / 2;
+                clearance /= 2;
                 mode = 3;
             }
 

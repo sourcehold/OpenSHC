@@ -32,8 +32,8 @@ namespace Map {
             return;
         }
         if (DAT_GameState::instance.mapAndTime.month >= 12) {
-            DAT_GameState::instance.mapAndTime.month = DAT_GameState::instance.mapAndTime.month - 12;
-            DAT_GameState::instance.mapAndTime.year = DAT_GameState::instance.mapAndTime.year + 1;
+            DAT_GameState::instance.mapAndTime.month -= 12;
+            DAT_GameState::instance.mapAndTime.year++;
         }
     }
 

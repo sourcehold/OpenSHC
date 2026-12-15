@@ -252,7 +252,7 @@ namespace Map {
                     if ((buildingType == Map::Buildings::BT_TOWER
                             || (uint)(buildingType - Map::Buildings::BT_TOWER1) <= 4)
                         && (this->entityArray[entityID].rng_1 & 4)) {
-                        groundHeight = groundHeight + 20;
+                        groundHeight += 20;
                     }
                 }
                 short height;

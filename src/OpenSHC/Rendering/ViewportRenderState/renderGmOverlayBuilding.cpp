@@ -1310,23 +1310,23 @@ namespace Rendering {
                     DAT_BuildingsState::instance.buildings[tileIndex].currentHealth, sVar1);
             switch (DAT_BuildingsState::instance.buildings[tileIndex].buildingType) {
             case OpenSHC::Map::Buildings::BT_TOWER2:
-                barYOffset = barYOffset + 80;
+                barYOffset += 80;
                 break;
             case OpenSHC::Map::Buildings::BT_TOWER3:
             case OpenSHC::Map::Buildings::BT_TOWER4:
-                barYOffset = barYOffset + 90;
+                barYOffset += 90;
                 break;
             case OpenSHC::Map::Buildings::BT_TOWER5:
-                barYOffset = barYOffset + 100;
+                barYOffset += 100;
                 break;
             case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
-                barYOffset = barYOffset + 30;
+                barYOffset += 30;
                 break;
             case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
-                barYOffset = barYOffset + 20;
+                barYOffset += 20;
                 break;
             case OpenSHC::Map::Buildings::BT_SIEGETOWER_PLACED:
-                barYOffset = barYOffset - 30;
+                barYOffset -= 30;
                 break;
             }
             int const healthImage = healthPercent / 10;

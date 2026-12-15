@@ -16,7 +16,7 @@ namespace Map {
             while (_unitSelectionIndex < this->tribes[tribeID].size) {
                 int const _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     tribeID, _unitSelectionIndex);
-                _unitSelectionIndex = _unitSelectionIndex + 1;
+                _unitSelectionIndex++;
                 if (DAT_UnitsState::instance.units[_unitID].logicalState == Map::Units::ULS_NORMAL
                     && !DAT_UnitsState::instance.units[_unitID].dying) {
                     short _tribeTargetUnitID = this->tribes[tribeID].selectionTargetUnitID;

@@ -92,11 +92,11 @@ namespace Rendering {
 
             int quadrant = DAT_MapRenderDefinedData::instance.field_0xc24[tileRowY][quadrantX];
             if (quadrant == 1) {
-                lookupIndex = lookupIndex + 200;
+                lookupIndex += 200;
             } else if (quadrant == 2) {
-                lookupIndex = lookupIndex + 201;
+                lookupIndex += 201;
             } else if (quadrant == 3) {
-                lookupIndex = lookupIndex + 401;
+                lookupIndex += 401;
             }
 
             int tile = this->screenPointToTileNumber[lookupIndex];
@@ -115,7 +115,7 @@ namespace Rendering {
             }
             zoomedOut = this->viewportState.isZoomedOutUnk;
             if (zoomedOut != 0) {
-                tileHeightOffset = tileHeightOffset / 2;
+                tileHeightOffset /= 2;
             }
 
             if ((probeOffset - tileHeightOffset) + 8 + screenY <= screenY
@@ -124,9 +124,9 @@ namespace Rendering {
                 foundTile = tile;
             }
 
-            probeScreenY = probeScreenY + 1;
-            probeDoubledY = probeDoubledY + 2;
-            probeOffset = probeOffset + 1;
+            probeScreenY++;
+            probeDoubledY += 2;
+            probeOffset++;
         } while (probeOffset < 255);
 
         this->viewportState.mouseAtomRefFloorTile = foundTile;

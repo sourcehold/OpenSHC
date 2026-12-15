@@ -191,7 +191,7 @@ namespace Game {
             s_FlLim__005a50dc, x + 64, rowY, Text::TTA_LEFT, 0xffffff, 18, TRUE, 0);
         MACRO_CALL_MEMBER(Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
             DAT_EntityState::instance.maxEntityCount, x + 74, rowY, Text::TTA_LEFT, 0x80ff, 18, TRUE, 0);
-        y = y + 210;
+        y += 210;
         MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
             s_MoLim__005a50d4, textX, y, Text::TTA_LEFT, 0xffffff, 18, FALSE, 0);
         MACRO_CALL_MEMBER(Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(

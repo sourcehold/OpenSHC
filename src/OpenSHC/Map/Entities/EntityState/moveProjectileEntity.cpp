@@ -57,7 +57,7 @@ namespace Map {
                 heightStep = (targetHeight - height) / remaining;
             }
             while (this->entityArray[entityID].travelledDistance < dx) {
-                this->entityArray[entityID].travelledDistance = this->entityArray[entityID].travelledDistance + 1;
+                this->entityArray[entityID].travelledDistance++;
                 this->entityArray[entityID].clearanceStepsRemaining
                     = this->entityArray[entityID].clearanceStepsRemaining - 1;
                 if (entityID != 0) {
@@ -71,7 +71,7 @@ namespace Map {
                     && DAT_EntityDefinedData::instance
                             .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                         != 10) {
-                    height = height + heightStep;
+                    height += heightStep;
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
                         entityID, height, (long)angle, 1);
                 }
@@ -90,9 +90,9 @@ namespace Map {
                     .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                 == 9) {
                 if (this->entityArray[entityID].height < this->entityArray[entityID].targetZ) {
-                    this->entityArray[entityID].height = this->entityArray[entityID].height + 1;
+                    this->entityArray[entityID].height++;
                 } else if (this->entityArray[entityID].height > this->entityArray[entityID].targetZ) {
-                    this->entityArray[entityID].height = this->entityArray[entityID].height - 8;
+                    this->entityArray[entityID].height -= 8;
                     if (this->entityArray[entityID].height <= 0) {
                         int const microY = this->entityArray[entityID].microY;
                         int const microX = this->entityArray[entityID].microX;
@@ -109,7 +109,7 @@ namespace Map {
             } else if (DAT_EntityDefinedData::instance
                            .EntityArrayCurveTypeForProjectileType[this->entityArray[entityID].entityType]
                 == 10) {
-                this->entityArray[entityID].height = this->entityArray[entityID].height + 1;
+                this->entityArray[entityID].height++;
             } else {
                 MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateProjectileHeightAndCollision, this)(
                     entityID, targetHeight, (long)angle, 0);

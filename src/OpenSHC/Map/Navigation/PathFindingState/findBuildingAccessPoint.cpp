@@ -72,9 +72,9 @@ namespace Map {
                             break;
                         }
                     }
-                    validCount = validCount + 1;
+                    validCount++;
                 }
-                accessibleIndex = accessibleIndex + 1;
+                accessibleIndex++;
                 if (accessibleIndex >= accessibleTilesCount) {
                     accessibleIndex = 0;
                 }

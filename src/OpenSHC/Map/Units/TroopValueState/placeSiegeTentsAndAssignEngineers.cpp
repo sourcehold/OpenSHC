@@ -54,7 +54,7 @@ namespace Map {
                         .engineerCount = engineers;
                     DAT_TroopValueState::instance.attackInfo.createTribeAmount
                         = DAT_TroopValueState::instance.attackInfo.createTribeAmount + 1;
-                    engineerTotal = engineerTotal + engineers;
+                    engineerTotal += engineers;
                     if (DAT_TroopValueState::instance.attackInfo.createTribeAmount >= 250) {
                         break;
                     }
@@ -75,7 +75,7 @@ namespace Map {
                     .engineerCount = engineers;
                 DAT_TroopValueState::instance.attackInfo.createTribeAmount
                     = DAT_TroopValueState::instance.attackInfo.createTribeAmount + 1;
-                engineerTotal = engineerTotal + engineers;
+                engineerTotal += engineers;
             }
             int tribeID = 1;
             DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = 0;
@@ -97,7 +97,7 @@ namespace Map {
                 tribeID = DAT_TroopValueState::instance.attackInfo.tribeIDArray[i];
                 while (DAT_TribesState::instance.tribes[tribeID].size && engineerTotal > 0) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::popUnitFromTribe, DAT_TribesState::ptr)(tribeID);
-                    engineerTotal = engineerTotal - 1;
+                    engineerTotal--;
                 }
             }
             int unitID = 0;
@@ -122,17 +122,17 @@ namespace Map {
                         && !DAT_UnitsState::instance.units[unitID].tribeID) {
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
                             unitID, newTribeID);
-                        remaining = remaining - 1;
+                        remaining--;
                         if (remaining <= 0) {
                             break;
                         }
                     }
-                    unitID = unitID + 1;
+                    unitID++;
                     if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                         return;
                     }
                 }
-                unitID = unitID + 1;
+                unitID++;
                 if (unitID >= DAT_UnitsState::instance.maxUnitCount) {
                     return;
                 }

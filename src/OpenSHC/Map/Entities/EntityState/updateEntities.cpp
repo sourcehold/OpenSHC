@@ -31,7 +31,7 @@ namespace Map {
                     continue;
                 }
                 newMaxEntityCount = DAT_CurrentEntityID::instance + 1;
-                this->totalEntityCount = this->totalEntityCount + 1;
+                this->totalEntityCount++;
                 switch (this->entityArray[DAT_CurrentEntityID::instance].logicalState) {
                 case 1:
                     this->entityArray[DAT_CurrentEntityID::instance].logicalState = Enums::ELS_ACTIVE;

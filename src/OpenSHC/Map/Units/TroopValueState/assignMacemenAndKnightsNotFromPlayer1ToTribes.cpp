@@ -33,9 +33,9 @@ namespace Map {
                     continue;
                 }
                 if (DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_E_MACE) {
-                    macemenCount = macemenCount + 1;
+                    macemenCount++;
                 } else if (DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_E_KNIGHT) {
-                    knightCount = knightCount + 1;
+                    knightCount++;
                 } else {
                     continue;
                 }
@@ -87,18 +87,18 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.macemenTribeArray[tribeIndex] = tribeID;
                 DAT_TribesState::instance.tribes[tribeID].tribeType = AI::Tribes::AITT_MACEMEN;
                 for (int assigned = 0; assigned < macemenLimit;) {
-                    macemenUnitID = macemenUnitID + 1;
+                    macemenUnitID++;
                     if (DAT_UnitsState::instance.units[macemenUnitID].logicalState != Map::Units::ULS_INVISIBLE
                         && MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
                             DAT_UnitsState::instance.units[macemenUnitID].owner)
                         && DAT_UnitsState::instance.units[macemenUnitID].unitType == Map::Units::UT_E_MACE) {
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
                             macemenUnitID, tribeID);
-                        macemenCount = macemenCount - 1;
+                        macemenCount--;
                         if (macemenCount <= 0) {
                             break;
                         }
-                        assigned = assigned + 1;
+                        assigned++;
                     }
                 }
                 if (macemenCount <= 0) {
@@ -112,18 +112,18 @@ namespace Map {
                 DAT_TroopValueState::instance.attackInfo.knightTribeArray[tribeIndex] = tribeID;
                 DAT_TribesState::instance.tribes[tribeID].tribeType = AI::Tribes::AITT_KNIGHTS;
                 for (int assigned = 0; assigned < knightLimit;) {
-                    knightUnitID = knightUnitID + 1;
+                    knightUnitID++;
                     if (DAT_UnitsState::instance.units[knightUnitID].logicalState != Map::Units::ULS_INVISIBLE
                         && MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
                             DAT_UnitsState::instance.units[knightUnitID].owner)
                         && DAT_UnitsState::instance.units[knightUnitID].unitType == Map::Units::UT_E_KNIGHT) {
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
                             knightUnitID, tribeID);
-                        knightCount = knightCount - 1;
+                        knightCount--;
                         if (knightCount <= 0) {
                             return;
                         }
-                        assigned = assigned + 1;
+                        assigned++;
                     }
                 }
                 if (knightCount <= 0) {

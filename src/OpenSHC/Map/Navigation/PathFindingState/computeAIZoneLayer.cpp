@@ -90,7 +90,7 @@ namespace Map {
                                   .short_.yOffset
                             + y;
                         this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = neighbour;
-                        this->searchQueue.writeIndex = this->searchQueue.writeIndex + 1;
+                        this->searchQueue.writeIndex++;
                         if (this->searchQueue.writeIndex >= 80400) {
                             full = TRUE;
                             break;
@@ -99,7 +99,7 @@ namespace Map {
                     if (full) {
                         break;
                     }
-                    this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
+                    this->searchQueue.readIndex++;
                     if (this->searchQueue.readIndex >= 80400) {
                         this->searchQueue.readIndex = 0;
                     }
@@ -152,12 +152,12 @@ namespace Map {
                             DAT_TileMapState::instance.AIZoneLayer[neighbour] = (byte)this->searchQueue.currentDistance;
                         }
                     }
-                    this->searchQueue.readIndex = this->searchQueue.readIndex + 1;
+                    this->searchQueue.readIndex++;
                     if (this->searchQueue.readIndex >= 80400) {
                         this->searchQueue.readIndex = 0;
                     }
                 }
-                parity = parity + 1;
+                parity++;
                 if (parity >= 2) {
                     parity = 0;
                 }

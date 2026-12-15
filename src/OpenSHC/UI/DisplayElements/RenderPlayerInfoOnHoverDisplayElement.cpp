@@ -57,11 +57,11 @@ namespace UI {
         int hoveredOwner = 0;
         if (DAT_GameCore::instance.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
             if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
-                posY = posY + -0x28;
+                posY -= 0x28;
             } else if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
-                posY = posY + -0x28;
+                posY -= 0x28;
             } else {
-                posY = posY + -0x14;
+                posY -= 0x14;
             }
         }
         if ((DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID == 0)
@@ -121,7 +121,7 @@ namespace UI {
                 OpenSHC::Text::TextManager_Func::computeTextWidthForTextGroup, DAT_TextManagerObject::ptr)(
                 OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, DAT_00df5530::instance + 0xcc, 0x10);
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText, DAT_TextManagerObject::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, DAT_00df5530::instance + 0xcc, posX, posY + -0x14,
+                OpenSHC::DE::SHCDE::TEXT_BUBBLE_HELP_TEXT, DAT_00df5530::instance + 0xcc, posX, posY - 0x14,
                 OpenSHC::Text::TTA_CENTER, 0xc2f0eb, 0, 0x10, FALSE);
             return;
         }
@@ -138,7 +138,7 @@ namespace UI {
                 aiIndex = DAT_GameSynchronyState::instance.currentAIArray[DAT_00df5530::instance];
             }
             posX += -0x30 - halfWidth;
-            int iconY = posY + -0x26;
+            int iconY = posY - 0x26;
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
                 OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, DAT_00df5530::instance + 0x222, posX, iconY);
             if (aiIndex == 0) {
@@ -152,7 +152,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 0x21d, posX, iconY);
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawBitmapFace,
-                        DAT_TextureRenderCoreObject::ptr)(DAT_00df5530::instance + 0x13, posX + 4, posY + -0x22);
+                        DAT_TextureRenderCoreObject::ptr)(DAT_00df5530::instance + 0x13, posX + 4, posY - 0x22);
                 }
             } else {
                 MACRO_CALL_MEMBER(
@@ -174,7 +174,7 @@ namespace UI {
                 aiIndex = DAT_GameSynchronyState::instance.currentAIArray[DAT_00df5530::instance];
             }
             posX += -0x30 - halfWidth;
-            int iconY = posY + -0x26;
+            int iconY = posY - 0x26;
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                 DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
                 DAT_00df5530::instance + 0x222, posX, iconY, (int)(blendStrength));
@@ -193,7 +193,7 @@ namespace UI {
                         OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2, 0x21d, posX, iconY, (int)(blendStrength));
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawBitmapFaceWithBlendUnk,
                         DAT_TextureRenderCoreObject::ptr)(
-                        DAT_00df5530::instance + 0x13, posX + 4, posY + -0x22, (int)(blendStrength));
+                        DAT_00df5530::instance + 0x13, posX + 4, posY - 0x22, (int)(blendStrength));
                 }
             } else {
                 MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,

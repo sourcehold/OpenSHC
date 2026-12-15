@@ -27,13 +27,13 @@ namespace Map {
                 }
                 if (DAT_TileMapState::instance.mapOrientation) {
                 rotate:
-                    x = x << 4;
-                    y = y * 2;
+                    x <<= 4;
+                    y *= 2;
                     goto lookup;
                 }
             }
-            x = x << 1;
-            y = y << 4;
+            x <<= 1;
+            y <<= 4;
         lookup:
             this->entityArray[entityID].x1 = DAT_EntityDefinedData::instance.EntitySubTileDrawOffsets[y + x].x;
             this->entityArray[entityID].y1 = DAT_EntityDefinedData::instance.EntitySubTileDrawOffsets[y + x + 1].x;

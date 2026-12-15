@@ -44,7 +44,7 @@ namespace Game {
             lossValue = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
                 DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[unitID].unitType);
         }
-        this->playerDataArray[playerID].weightedLosses = this->playerDataArray[playerID].weightedLosses + lossValue;
+        this->playerDataArray[playerID].weightedLosses += lossValue;
         if (lossValue > 0) {
             if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
                 MACRO_CALL(Map::Version_Func::UpdateUnitLossData)(

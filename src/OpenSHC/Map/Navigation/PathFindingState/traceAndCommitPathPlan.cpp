@@ -98,7 +98,7 @@ namespace Map {
                             /*
                               I guess this increment means "total recomputes of the path linkage layer"
                              */
-                            this->DAT_lWys = this->DAT_lWys + 1;
+                            this->DAT_lWys++;
                             this->searchQueue.pathPlanIndex = 0;
                             MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                   updatePathLinkageLayerForEachBuildingAtEachTile,
@@ -123,11 +123,11 @@ namespace Map {
                                 || DAT_BuildingDefinedData::instance.BuildingIsGateHouseArray
                                         [(short)DAT_BuildingsState::instance.buildings[building].buildingType]
                                     == 0)) {
-                            DAT_PathFindingState::instance.field_0x94 = DAT_PathFindingState::instance.field_0x94 + 1;
+                            DAT_PathFindingState::instance.field_0x94++;
                         }
-                        best = best + 4;
+                        best += 4;
                         if (best > 7) {
-                            best = best - 8;
+                            best -= 8;
                         }
                         /*
                           commit path plan
@@ -141,12 +141,11 @@ namespace Map {
                                 = this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2]
                                 + (byte)best * '\x10';
                         }
-                        this->searchQueue.pathPlanIndex = this->searchQueue.pathPlanIndex + 1;
+                        this->searchQueue.pathPlanIndex++;
                     } while ((int)this->searchQueue.pathPlanIndex < 800 && tileUnk != start);
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::reverseCurrentPathPlan, this)();
             }
-            return;
         }
 
     }
