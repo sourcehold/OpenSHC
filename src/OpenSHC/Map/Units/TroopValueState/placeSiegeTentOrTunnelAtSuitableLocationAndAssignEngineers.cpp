@@ -57,7 +57,7 @@ namespace Map {
                     return FALSE;
                 }
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(
-                    DAT_TribesState::instance.tribes[tribeID].owner, x, y, commandBuildingType, 3, 0xf);
+                    DAT_TribesState::instance.tribes[tribeID].owner, x, y, commandBuildingType, 3, 15);
                 if (DAT_TileMapState::instance.buildingPlacementFail) {
                     return FALSE;
                 }

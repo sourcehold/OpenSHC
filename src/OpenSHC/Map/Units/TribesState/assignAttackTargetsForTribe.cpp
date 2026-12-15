@@ -165,7 +165,7 @@ namespace Map {
                     x = DAT_TroopValueState::instance.x;
                     y = DAT_TroopValueState::instance.y;
                     tile = DAT_TroopValueState::instance.tile;
-                    DAT_UnitsState::instance.units[unitID].state.generic = (UnitState)0x67;
+                    DAT_UnitsState::instance.units[unitID].state.generic = (UnitState)103;
                 } else {
                     DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
                     if (targetType == Map::Units::STBT_0x414) {

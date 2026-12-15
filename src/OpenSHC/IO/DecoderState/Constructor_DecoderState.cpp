@@ -7,7 +7,7 @@ namespace IO {
     DecoderState::DecoderState()
     {
         this->implodingType = 0;
-        this->implodingTypeSize = 0x1000; // 4096
+        this->implodingTypeSize = 4096; // 4096
     }
 
     // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).

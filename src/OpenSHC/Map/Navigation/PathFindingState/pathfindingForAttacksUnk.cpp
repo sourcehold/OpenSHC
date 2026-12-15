@@ -58,7 +58,7 @@ namespace Map {
                                       .translationMatrix[_buildingY + DAT_BuildingsState::instance.DAT_TempYOffset]
                                       .addXgetTile
                     + DAT_BuildingsState::instance.DAT_TempXOffset + _buildingX;
-                if (abs(_foundationHeight - DAT_TileMapState::instance.HeightLayer[_tile]) < 0x20
+                if (abs(_foundationHeight - DAT_TileMapState::instance.HeightLayer[_tile]) < 32
                     && (DAT_TileMapState::instance.PathConnectionLayer[_tile] == area
                         || MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                  calculateCanPlayerUnitsNavigateToAreaFromArea,
@@ -72,7 +72,7 @@ namespace Map {
                                 != FALSE))
                     && abs(DAT_BuildingsState::instance.buildings[buildingID].terrainHeightUnk
                            - DAT_TileMapState::instance.HeightLayer[_tile])
-                        < 0x10) {
+                        < 16) {
                     this->searchQueue.destinationsArray[_destIndex].tile1 = _tile;
                     this->searchQueue.destinationsArray[_destIndex].tile2OrAHelper = 0;
                     for (int _direction = 0; _direction < 4; _direction++) {
@@ -107,7 +107,7 @@ namespace Map {
             _size++;
             // the explicit guard keeps the tolerance's first store behind the loop entry test, as in the original
             if (_size < 14) {
-                int _heightTolerance = 0x20;
+                int _heightTolerance = 32;
                 for (; _size < 14; _size++) {
                     _count = DAT_BuildingDefinedData::instance.BuildingAccessibleTilesCount[_size];
                     int _ringIndex = 0;
@@ -123,7 +123,7 @@ namespace Map {
                         }
                         int const _tile = DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile
                             + DAT_BuildingsState::instance.DAT_TempXOffset + _buildingX;
-                        if (abs(_foundationHeight - DAT_TileMapState::instance.HeightLayer[_tile]) < 0x20
+                        if (abs(_foundationHeight - DAT_TileMapState::instance.HeightLayer[_tile]) < 32
                             && (DAT_TileMapState::instance.PathConnectionLayer[_tile] == area
                                 || MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
                                                          calculateCanPlayerUnitsNavigateToAreaFromArea,
@@ -151,7 +151,7 @@ namespace Map {
                             _ringIndex = 0;
                         }
                     }
-                    _heightTolerance += 0x10;
+                    _heightTolerance += 16;
                 }
             }
             this->searchQueue.destinationsArray[_destIndex].tile1 = 0;

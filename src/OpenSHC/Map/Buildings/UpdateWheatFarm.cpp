@@ -33,7 +33,7 @@ namespace Map {
         short* renderPtr = &DAT_BuildingsState::instance.buildings[buildingID].renderAnimation;
         *renderPtr = 0;
         DAT_BuildingsState::instance.buildings[buildingID].growCounter += 1;
-        if (DAT_BuildingsState::instance.buildings[buildingID].growCounter > 0x96) {
+        if (DAT_BuildingsState::instance.buildings[buildingID].growCounter > 150) {
             DAT_BuildingsState::instance.buildings[buildingID].growCounter = 0;
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::growWheat, DAT_BuildingsState::ptr)(
                 buildingID);

@@ -42,18 +42,18 @@ namespace Map {
                               .addXgetTile;
                     MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                         DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                        (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
+                        (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 655394);
                     MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                         DAT_ViewportRenderState::ptr)((GmID)DAT_BuildingDefinedData::instance.field_0x9e1c[i][0],
                         DAT_BuildingDefinedData::instance.field_0x9e1c[i][1],
                         DAT_BuildingDefinedData::instance.field_0x9e1c[i][2] + 41,
-                        DAT_BuildingDefinedData::instance.field_0x9e1c[i][3] - 40, tile, 0xc0006);
+                        DAT_BuildingDefinedData::instance.field_0x9e1c[i][3] - 40, tile, 786438);
                     if (i == 6) {
                         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                             DAT_ViewportRenderState::ptr)((GmID)DAT_BuildingDefinedData::instance.field_0x9e8c[0],
                             DAT_BuildingDefinedData::instance.field_0x9e8c[1],
                             DAT_BuildingDefinedData::instance.field_0x9e8c[2] + 41,
-                            DAT_BuildingDefinedData::instance.field_0x9e8c[3] - 40, tile, 0xc0006);
+                            DAT_BuildingDefinedData::instance.field_0x9e8c[3] - 40, tile, 786438);
                     }
                 }
                 return;
@@ -75,18 +75,18 @@ namespace Map {
                               .addXgetTile;
                     MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                         DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                        (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
+                        (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 655394);
                     MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                         DAT_ViewportRenderState::ptr)((GmID)DAT_BuildingDefinedData::instance.field_0x9e9c[i][0],
                         DAT_BuildingDefinedData::instance.field_0x9e9c[i][1],
                         DAT_BuildingDefinedData::instance.field_0x9e9c[i][2] + 41,
-                        DAT_BuildingDefinedData::instance.field_0x9e9c[i][3] - 40, tile, 0xc0006);
+                        DAT_BuildingDefinedData::instance.field_0x9e9c[i][3] - 40, tile, 786438);
                     if (i == 1) {
                         MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                             DAT_ViewportRenderState::ptr)((GmID)DAT_BuildingDefinedData::instance.field_0x9e8c[0],
                             DAT_BuildingDefinedData::instance.field_0x9e8c[1],
                             DAT_BuildingDefinedData::instance.field_0x9e8c[2] + 41,
-                            DAT_BuildingDefinedData::instance.field_0x9e8c[3] - 40, tile, 0xc0006);
+                            DAT_BuildingDefinedData::instance.field_0x9e8c[3] - 40, tile, 786438);
                     }
                 }
                 return;
@@ -111,12 +111,12 @@ namespace Map {
                               .addXgetTile;
                     MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                         DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                        (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
+                        (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 655394);
                     MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                         DAT_ViewportRenderState::ptr)((GmID)DAT_BuildingDefinedData::instance.field_0x9f1c[i][0],
                         DAT_BuildingDefinedData::instance.field_0x9f1c[i][1],
                         DAT_BuildingDefinedData::instance.field_0x9f1c[i][2] + 41,
-                        DAT_BuildingDefinedData::instance.field_0x9f1c[i][3] - 40, tile, 0xc0006);
+                        DAT_BuildingDefinedData::instance.field_0x9f1c[i][3] - 40, tile, 786438);
                 }
                 return;
             }
@@ -138,9 +138,9 @@ namespace Map {
                           .addXgetTile;
                 MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                     DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                    (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
+                    (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 655394);
                 MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_BODY_TUNNELOR, 3, 14, -40, tile, 0xc0006);
+                    DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_BODY_TUNNELOR, 3, 14, -40, tile, 786438);
                 return;
             }
             if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_CATHEDRAL) {
@@ -161,10 +161,10 @@ namespace Map {
                           .addXgetTile;
                 MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                     DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                    (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
+                    (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 655394);
                 MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                     DAT_ViewportRenderState::ptr)(
-                    OpenSHC::IO::Graphics::GID_BODY_FIGHTING_MONK, 3, 14, -40, tile, 0xc0006);
+                    OpenSHC::IO::Graphics::GID_BODY_FIGHTING_MONK, 3, 14, -40, tile, 786438);
             }
         }
 

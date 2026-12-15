@@ -48,13 +48,13 @@ namespace Map {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                         attackID, 2, tribeSizeSumLimit, Map::Units::STBT_0x3f5);
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                        Map::Units::STBT_0x3f5, Map::Units::STBT_1, 0, 0x14);
+                        Map::Units::STBT_0x3f5, Map::Units::STBT_1, 0, 20);
                 }
                 if (DAT_TroopValueState::instance.attackInfo.people3) {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                         attackID, 2, DAT_TroopValueState::instance.attackInfo.people3, Map::Units::STBT_0x3fb);
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                        Map::Units::STBT_0x3fb, Map::Units::STBT_1, 5, 0x1e);
+                        Map::Units::STBT_0x3fb, Map::Units::STBT_1, 5, 30);
                 }
             }
             DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackID]++;

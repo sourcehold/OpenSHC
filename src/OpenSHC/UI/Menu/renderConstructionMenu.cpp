@@ -30,7 +30,7 @@ namespace UI {
         DWORD const now = timeGetTime();
         MenuItem* const item = this->hoveredItem;
         // the text's index is the low word of textMessageLookupIndex, read as a dword and masked, as the original does
-        int const indexMask = 0xffff;
+        int const indexMask = 65535;
         if (item != NULL && (*(int*)&item->textMessageLookupIndex & indexMask) != 0) {
             // in the building menus, only these tabs show texts
             if (DAT_GameCore::instance.currentMenuViewType != MVT_BUILDING_AND_STATUS_MENU

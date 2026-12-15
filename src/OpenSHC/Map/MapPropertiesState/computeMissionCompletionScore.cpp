@@ -76,14 +76,14 @@ namespace Map {
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
                     break;
-                case 0x11:
-                case 0x12:
-                case 0x13:
-                case 0x14:
-                case 0x15:
-                case 0x16:
-                case 0x17:
-                case 0x18:
+                case 17:
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
                     break;
@@ -118,14 +118,14 @@ namespace Map {
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
                     break;
-                case 0x11:
-                case 0x12:
-                case 0x13:
-                case 0x14:
-                case 0x15:
-                case 0x16:
-                case 0x17:
-                case 0x18:
+                case 17:
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
                     break;
@@ -160,14 +160,14 @@ namespace Map {
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
                     break;
-                case 0x11:
-                case 0x12:
-                case 0x13:
-                case 0x14:
-                case 0x15:
-                case 0x16:
-                case 0x17:
-                case 0x18:
+                case 17:
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
                     break;
@@ -202,14 +202,14 @@ namespace Map {
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 5;
                     break;
-                case 0x11:
-                case 0x12:
-                case 0x13:
-                case 0x14:
-                case 0x15:
-                case 0x16:
-                case 0x17:
-                case 0x18:
+                case 17:
+                case 18:
+                case 19:
+                case 20:
+                case 21:
+                case 22:
+                case 23:
+                case 24:
                     this->objectiveGoodsScore[this->objectiveGoodsCount]
                         = this->objectiveGoodsSurplus[this->objectiveGoodsCount] * 50;
                     break;
@@ -227,10 +227,10 @@ namespace Map {
                 }
             }
             if (this->scenarioEvents[i].data.scenario.conditions[4].enabled) {
-                this->objectiveGoodsType[this->objectiveGoodsCount] = 0xf;
+                this->objectiveGoodsType[this->objectiveGoodsCount] = 15;
                 this->objectiveGoodsSurplus[this->objectiveGoodsCount]
                     = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                          .currentResources[0xf]
+                          .currentResources[15]
                     - MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::getDifficultyMultipliedValue, this)(
                         this->scenarioEvents[i].data.scenario.conditions[4].value);
                 this->objectiveGoodsScore[this->objectiveGoodsCount]

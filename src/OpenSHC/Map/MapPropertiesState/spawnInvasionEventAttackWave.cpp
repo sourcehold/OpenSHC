@@ -86,104 +86,104 @@ namespace Map {
                 divisor = 10;
                 break;
             case 8:
-                troopType = 0xb;
+                troopType = 11;
                 unitType = Map::Units::UT_E_ENGINEER;
                 divisor = 10;
                 break;
             case 9:
-                troopType = 0x16;
+                troopType = 22;
                 unitType = Map::Units::UT_S_CATAPULT;
                 divisor = 10;
                 break;
             case 10:
-                troopType = 0x17;
+                troopType = 23;
                 unitType = Map::Units::UT_S_TREBUCHET;
                 divisor = 10;
                 break;
-            case 0xb:
-                troopType = 0x13;
+            case 11:
+                troopType = 19;
                 unitType = Map::Units::UT_S_BATTERINGRAM;
                 divisor = 10;
                 break;
-            case 0xc:
-                troopType = 0x14;
+            case 12:
+                troopType = 20;
                 unitType = Map::Units::UT_S_TOWER;
                 divisor = 10;
                 break;
-            case 0xd:
-                troopType = 0x15;
+            case 13:
+                troopType = 21;
                 unitType = Map::Units::UT_S_SHIELD;
                 divisor = 10;
                 break;
-            case 0xe:
-                troopType = 0xc;
+            case 14:
+                troopType = 12;
                 unitType = Map::Units::UT_E_MONK;
                 divisor = 10;
                 break;
-            case 0xf:
+            case 15:
                 troopType = 2;
                 unitType = Map::Units::UT_TUNNELER;
                 divisor = 10;
                 break;
-            case 0x10:
-                troopType = 0x19;
+            case 16:
+                troopType = 25;
                 unitType = Map::Units::UT_A_ARCHER;
                 divisor = 10;
                 break;
-            case 0x11:
-                troopType = 0x1a;
+            case 17:
+                troopType = 26;
                 unitType = Map::Units::UT_A_SLAVE;
                 divisor = 10;
                 break;
-            case 0x12:
-                troopType = 0x1b;
+            case 18:
+                troopType = 27;
                 unitType = Map::Units::UT_A_SLINGER;
                 divisor = 10;
                 break;
-            case 0x13:
-                troopType = 0x1c;
+            case 19:
+                troopType = 28;
                 unitType = Map::Units::UT_A_ASSASSIN;
                 divisor = 10;
                 break;
-            case 0x14:
-                troopType = 0x1d;
+            case 20:
+                troopType = 29;
                 unitType = Map::Units::UT_A_HARCHER;
                 divisor = 10;
                 break;
-            case 0x15:
-                troopType = 0x1e;
+            case 21:
+                troopType = 30;
                 unitType = Map::Units::UT_A_SWORDSMAN;
                 divisor = 10;
                 break;
-            case 0x16:
-                troopType = 0x1f;
+            case 22:
+                troopType = 31;
                 unitType = Map::Units::UT_A_FIRETHROWER;
                 divisor = 10;
                 break;
-            case 0x17:
-                troopType = 0x18;
+            case 23:
+                troopType = 24;
                 unitType = Map::Units::UT_S_FBALLISTA;
                 divisor = 10;
                 break;
             }
             int remaining = count;
             // siege engines are only counted
-            if (troopType == 0x16) {
+            if (troopType == 22) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][0] += count;
-            } else if (troopType == 0x17) {
+            } else if (troopType == 23) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][1] += count;
-            } else if (troopType == 0x13) {
+            } else if (troopType == 19) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][2] += count;
-            } else if (troopType == 0x14) {
+            } else if (troopType == 20) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][3] += count;
-            } else if (troopType == 0x15) {
+            } else if (troopType == 21) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][4] += count;
-            } else if (troopType == 0x18) {
+            } else if (troopType == 24) {
                 DAT_TroopValueState::instance.attackInfo
                     .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][8] += count;
             } else {

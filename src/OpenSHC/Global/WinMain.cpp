@@ -142,7 +142,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     MACRO_CALL_MEMBER(OpenSHC::IO::SettingsFileState_Func::readUserConfig, DAT_SettingsFileState::ptr)();
     MACRO_CALL(OpenSHC::IO_Func::ReadSkMasters2)();
     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::createCrusaderWindow,
-        DAT_WindowAndDirectDraw::ptr)(hInstance, s_Crusader_005a22b8, 0x65);
+        DAT_WindowAndDirectDraw::ptr)(hInstance, s_Crusader_005a22b8, 101);
     DAT_MouseState::instance.waitCursorToggle = 1;
     MACRO_CALL(OpenSHC::UI::Helpers_Func::SetCursorDependingOnProgramState)();
     MACRO_CALL_MEMBER(
@@ -152,7 +152,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     MACRO_CALL_MEMBER(OpenSHC::IO::BitMapState_Func::loadFacesBMP, DAT_BitMapState::ptr)();
     MACRO_CALL_MEMBER(OpenSHC::AI::AIVState_Func::setAvailableAIV, DAT_AIVState::ptr)();
     MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::loadAndSetCursor, DAT_MouseState::ptr)(
-        0x68, 0x69, 0x72, 0, 0, 0, 0, 0);
+        104, 105, 114, 0, 0, 0, 0, 0);
     DAT_GameCore::instance.canBeginMainLoop = 0;
     MACRO_CALL_MEMBER(OpenSHC::UI::MenuHandlerState_Func::initializeUI, DAT_MenuHandlerState::ptr)(
         DAT_RenderingDefinedData::instance.MenuViewIDMenuMapping,
@@ -187,12 +187,11 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
         (DAT_WindowAndDirectDraw::instance.resolutionY - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
             / 2);
     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
-        DAT_MenuHandlerState::instance.x + 0xe7, DAT_MenuHandlerState::instance.y + 0x236,
-        DAT_MenuHandlerState::instance.x + 0x239, DAT_MenuHandlerState::instance.y + 0x248, 0x14);
+        DAT_MenuHandlerState::instance.x + 231, DAT_MenuHandlerState::instance.y + 566,
+        DAT_MenuHandlerState::instance.x + 569, DAT_MenuHandlerState::instance.y + 584, 20);
     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-        DAT_MenuHandlerState::instance.x + 0xe7, DAT_MenuHandlerState::instance.y + 0x236,
-        DAT_MenuHandlerState::instance.x + 0x239, DAT_MenuHandlerState::instance.y + 0x248,
-        COL_BLACK::instance.shortValue);
+        DAT_MenuHandlerState::instance.x + 231, DAT_MenuHandlerState::instance.y + 566,
+        DAT_MenuHandlerState::instance.x + 569, DAT_MenuHandlerState::instance.y + 584, COL_BLACK::instance.shortValue);
     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::renderBltAndFlip, DAT_WindowAndDirectDraw::ptr)(
         0);
     MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::setupVolumeAndSoundID, DAT_SoundSystemState::ptr)(

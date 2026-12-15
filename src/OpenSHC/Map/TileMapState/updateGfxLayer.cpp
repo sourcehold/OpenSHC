@@ -1774,7 +1774,7 @@ namespace Map {
                                             if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH
                                                 || this->mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                                                 this->AlphaGFXLayer[this->DAT_SomeTile]
-                                                    = 0x3e - this->DAT_SomeY % 8 + alphaBaseCur;
+                                                    = 62 - this->DAT_SomeY % 8 + alphaBaseCur;
                                             } else {
                                                 this->AlphaGFXLayer[this->DAT_SomeTile]
                                                     = this->DAT_SomeY % 8 + alphaBaseCur + 55;

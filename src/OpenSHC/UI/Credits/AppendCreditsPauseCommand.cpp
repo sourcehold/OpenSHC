@@ -11,7 +11,7 @@ namespace UI {
         void AppendCreditsPauseCommand()
         {
             if ((int)DAT_UnknownBinkCount::instance < 288) {
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].commandType = 0x1c;
+                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].commandType = 28;
                 DAT_UnknownBinkCount::instance += 1;
             }
         }

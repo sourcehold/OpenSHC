@@ -17,7 +17,7 @@ namespace UI {
                     return;
                 }
                 if (DAT_GameCore::instance.popularityMessagePage == 1) {
-                    DAT_CurrentButtonGmDataIndex::instance = 0x73;
+                    DAT_CurrentButtonGmDataIndex::instance = 115;
                 }
                 MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();

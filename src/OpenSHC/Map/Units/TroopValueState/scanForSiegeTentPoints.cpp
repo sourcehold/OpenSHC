@@ -68,7 +68,7 @@ namespace Map {
                 }
                 int const _x = _candidateTile - DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile;
                 if (MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findAIZoneWithFlags,
-                        DAT_PathFindingState::ptr)(6, _x, _y, 0x80)) {
+                        DAT_PathFindingState::ptr)(6, _x, _y, 128)) {
                     continue;
                 }
                 // AIInfoLayer bit 0x80: a tent point, also what findAIZoneWithFlags looks for above

@@ -66,7 +66,8 @@ namespace UI {
                         OpenSHC::Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                             DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MAPEDIT, 37),
-                        textX, textY, 456, 0xccfaff, OpenSHC::Rendering::Colors::COL_000000, 17, 0);
+                        textX, textY, 456, Rendering::Colors::COL_CCFAFF, OpenSHC::Rendering::Colors::COL_000000, 17,
+                        0);
                 }
                 // "'Siege That' Builder - " and the map's name
                 int const titleY = DAT_MenuHandlerState::instance.y + 35;

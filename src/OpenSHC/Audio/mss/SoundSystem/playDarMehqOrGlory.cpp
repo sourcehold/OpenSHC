@@ -11,14 +11,14 @@ namespace Audio {
         void SoundSystem::playDarMehqOrGlory()
         {
             if (*INT_00b95954::ptr == 1) {
-                MACRO_CALL_MEMBER(SoundSystem_Func::openSound, this)(DAT_SFXDefinedData::ptr->Pointers[0x26].musicFile);
+                MACRO_CALL_MEMBER(SoundSystem_Func::openSound, this)(DAT_SFXDefinedData::ptr->Pointers[38].musicFile);
                 return;
             }
-            if (this->sec_Section1055_0x3274 != 0xf) {
+            if (this->sec_Section1055_0x3274 != 15) {
                 MACRO_CALL_MEMBER(SoundSystem_Func::setupVolumeAndSoundID, this)(DE::SHCDE::MUSIC_TUNE_OFF);
                 return;
             }
-            MACRO_CALL_MEMBER(SoundSystem_Func::openSound, this)(DAT_SFXDefinedData::ptr->Pointers[0x10].musicFile);
+            MACRO_CALL_MEMBER(SoundSystem_Func::openSound, this)(DAT_SFXDefinedData::ptr->Pointers[16].musicFile);
             this->sec_Section1055_0x3274 = 0;
         }
 

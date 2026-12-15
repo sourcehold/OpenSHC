@@ -101,7 +101,7 @@ namespace Map {
                         this->entityArray[entityID].someMicroX = 0;
                         this->entityArray[entityID].height = 0;
                         MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(
-                            0, 0, 0, microX, microY, 0, microX, microY, 0, ((EntityType)0x1f), 0);
+                            0, 0, 0, microX, microY, 0, microX, microY, 0, ((EntityType)31), 0);
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                             this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                             DE::SHCDE::FX_GULL_DIVE);

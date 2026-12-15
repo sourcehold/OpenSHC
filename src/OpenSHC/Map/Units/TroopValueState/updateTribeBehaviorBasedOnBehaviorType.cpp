@@ -221,7 +221,7 @@ namespace Map {
                         && DAT_UnitsState::instance
                                 .units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID]
                                 .closestEnemyMicroDistance
-                            > 0x60) {
+                            > 96) {
                         MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
                             tribeID, rallyX, rallyY, 0, 0, Map::Units::Instructions::UMSE_0);
                     }

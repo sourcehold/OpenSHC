@@ -139,134 +139,131 @@ namespace Synchrony {
         hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
             DAT_DirectionAlgorithmState::ptr)(0x330, (int*)&DAT_AIVState::instance.mapExtraInfo.totalWoodAvailable);
         subTotal += hash;
-        this->HASH_Section1023[this->currentPlayerSlotID][0x13] = hash;
+        this->HASH_Section1023[this->currentPlayerSlotID][19] = hash;
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[5] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;
         subTotal = 0;
         // every tile layer is hashed in blocks of 0x9d0 bytes
         for (int row = 0; row < 128; row = row + 1) {
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(2512, DAT_TileMapState::instance.LogicLayer + row * 0x274);
+                DAT_DirectionAlgorithmState::ptr)(2512, DAT_TileMapState::instance.LogicLayer + row * 628);
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0].componentArray[row] = hash;
         }
         for (int row = 0; row < 64; row = row + 1) {
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[1].componentArray[row] = 0;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[2].componentArray[row] = 0;
-            hash = MACRO_CALL_MEMBER(
-                Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.OrganismLayer + row * 0x4e8));
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(2512, (int*)(DAT_TileMapState::instance.OrganismLayer + row * 1256));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[3].componentArray[row] = hash;
-            hash = MACRO_CALL_MEMBER(
-                Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.BuildingLayer + row * 0x4e8));
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(2512, (int*)(DAT_TileMapState::instance.BuildingLayer + row * 1256));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[4].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.UnitLayer + row * 0x4e8));
+                DAT_DirectionAlgorithmState::ptr)(2512, (int*)(DAT_TileMapState::instance.UnitLayer + row * 1256));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[5].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.EntityLayer + row * 0x4e8));
+                DAT_DirectionAlgorithmState::ptr)(2512, (int*)(DAT_TileMapState::instance.EntityLayer + row * 1256));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[6].componentArray[row] = hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[7].componentArray[row] = 0;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.PathConnectionLayer + row * 0x4e8));
+                2512, (int*)(DAT_TileMapState::instance.PathConnectionLayer + row * 1256));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[8].componentArray[row] = hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[9].componentArray[row] = 0;
         }
         for (int row = 0; row < 32; row = row + 1) {
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.DamageLayer + row * 0x9d0));
+                DAT_DirectionAlgorithmState::ptr)(2512, (int*)(DAT_TileMapState::instance.DamageLayer + row * 2512));
             subTotal += hash;
             this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[10].componentArray[row] = hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0xb].componentArray[row] = 0;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[11].componentArray[row] = 0;
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeMaskedBitAccumulator,
                 DAT_DirectionAlgorithmState::ptr)(
-                2512, (uint*)(DAT_TileMapState::instance.WallOwnerLayer + row * 0x9d0), 0x7070707);
+                2512, (uint*)(DAT_TileMapState::instance.WallOwnerLayer + row * 2512), 0x7070707);
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0xc].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[12].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.PathLinkageLayer + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.PathLinkageLayer + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0xd].componentArray[row] = hash;
-            hash = MACRO_CALL_MEMBER(
-                Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.OccupancyLayer + row * 0x9d0));
-            subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0xe].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[13].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.HeightLayer + row * 0x9d0));
+                DAT_DirectionAlgorithmState::ptr)(2512, (int*)(DAT_TileMapState::instance.OccupancyLayer + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0xf].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[14].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.AIInfoLayer + row * 0x9d0));
+                DAT_DirectionAlgorithmState::ptr)(2512, (int*)(DAT_TileMapState::instance.HeightLayer + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x10].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[15].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(0x9d0, (int*)(DAT_TileMapState::instance.AIZoneLayer + row * 0x9d0));
+                DAT_DirectionAlgorithmState::ptr)(2512, (int*)(DAT_TileMapState::instance.AIInfoLayer + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x11].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[16].componentArray[row] = hash;
+            hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
+                DAT_DirectionAlgorithmState::ptr)(2512, (int*)(DAT_TileMapState::instance.AIZoneLayer + row * 2512));
+            subTotal += hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[17].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_TileMap1104 + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.SEC_TileMap1104 + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x12].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[18].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.unitDeathHeatMap + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.unitDeathHeatMap + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x13].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[19].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[0] + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[0] + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x14].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[20].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[1] + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[1] + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x15].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[21].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[2] + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[2] + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x16].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[22].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[3] + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[3] + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x17].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[23].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[4] + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[4] + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x18].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[24].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[5] + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[5] + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x19].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[25].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[6] + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[6] + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x1a].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[26].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[7] + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[7] + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x1b].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[27].componentArray[row] = hash;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x9d0, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[8] + row * 0x9d0));
+                2512, (int*)(DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[8] + row * 2512));
             subTotal += hash;
-            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[0x1c].componentArray[row] = hash;
+            this->HASH_LogicalTileMap[this->currentPlayerSlotID].hashDataArray[28].componentArray[row] = hash;
         }
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[6] = subTotal;
         this->HASH_HashTotal[this->currentPlayerSlotID] += subTotal;

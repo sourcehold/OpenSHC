@@ -44,7 +44,7 @@ namespace Audio {
             }
             AIL_close_stream(this->stream_0xc[sndStreamIndex]);
             this->streamActiveUnk_0x20[sndStreamIndex] = 0;
-            this->stream_0xc[sndStreamIndex] = 0x0;
+            this->stream_0xc[sndStreamIndex] = 0;
         }
 
     }

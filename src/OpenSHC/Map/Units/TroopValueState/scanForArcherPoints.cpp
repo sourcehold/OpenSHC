@@ -44,7 +44,7 @@ namespace Map {
                             uint const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
                             BOOLEnum hasArcherZoneFlag
                                 = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findAIZoneWithFlags,
-                                    DAT_PathFindingState::ptr)(_searchRadius, x, y, 0x10);
+                                    DAT_PathFindingState::ptr)(_searchRadius, x, y, 16);
                             if (!hasArcherZoneFlag) {
                                 DAT_TileMapState::instance.AIInfoLayer[tile]
                                     = DAT_TileMapState::instance.AIInfoLayer[tile] | 0x10;

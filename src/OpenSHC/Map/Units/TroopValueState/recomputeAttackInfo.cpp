@@ -128,7 +128,7 @@ namespace Map {
                 sizeof(DAT_TroopValueState::instance.attackInfo.arch2ValuesArray), '\0',
                 (void*)((int)(DAT_TroopValueState::instance.attackInfo.arch2ValuesArray)));
             _startCon = DAT_TroopValueState::instance.attackInfo.startCon;
-            for (_tile = 0; _tile < 0x13a10; _tile++) {
+            for (_tile = 0; _tile < 80400; _tile++) {
                 _unitID = DAT_TileMapState::instance.UnitLayer[_tile];
                 _logic = DAT_TileMapState::instance.LogicLayer[_tile];
                 if (_unitID || (_logic & 0x50000700)) {
@@ -194,7 +194,7 @@ namespace Map {
                                             + _tile;
                                         uint _height1 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                             DAT_TileMapState::ptr)(_neighbourTile);
-                                        if ((int)_defaultHeight <= (int)(_height1 + 0x10)
+                                        if ((int)_defaultHeight <= (int)(_height1 + 16)
                                             && (int)_defaultHeight >= (int)(_height1 - 0x10)) {
                                             DAT_TroopValueState::instance.attackInfo
                                                 .peopleValuesArray[DAT_TroopValueState::instance.attackInfo.people2]
@@ -293,7 +293,7 @@ namespace Map {
                                                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                     DAT_TileMapState::ptr)(_candidateTile),
                                                 _someY = DAT_TileMapState::instance.DAT_SomeY,
-                                                _tileDefaultHeight <= (int)(_totalHeight + 0x10)
+                                                _tileDefaultHeight <= (int)(_totalHeight + 16)
                                                     && (_tileDefaultHeight >= (int)(_totalHeight - 0x10)))) {
                                             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                 .moatValuesArray[DAT_TroopValueState::instance.attackInfo
@@ -334,7 +334,7 @@ namespace Map {
                                 < DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[attackedPlayerID][_tile]
                             && (DAT_TileMapState::instance.WallOwnerLayer[_tile] & 7) + 1 == attackedPlayerID
                             && (_totalHeight = (uint)DAT_TileMapState::instance.DefaultHeightLayer[_tile],
-                                0x14 < (int)(DAT_TileMapState::instance.HeightLayer[_tile] - _totalHeight))
+                                20 < (int)(DAT_TileMapState::instance.HeightLayer[_tile] - _totalHeight))
                             && !_buildingID) {
                             DAT_TileMapState::instance.DAT_SomeTile = _tile;
                             DAT_TileMapState::instance.DAT_SomeY
@@ -389,7 +389,7 @@ namespace Map {
                                             || (_neighbourTotalHeight
                                                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                     DAT_TileMapState::ptr)(_directionStep),
-                                                (int)_totalHeight > (int)(_neighbourTotalHeight + 0x10)
+                                                (int)_totalHeight > (int)(_neighbourTotalHeight + 16)
                                                     || ((int)_totalHeight < (int)(_neighbourTotalHeight - 0x10)))) {
                                             continue;
                                         }
@@ -455,7 +455,7 @@ namespace Map {
                                         && (_neighbourTotalHeight
                                             = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                 DAT_TileMapState::ptr)(_candidateTile),
-                                            (int)_totalHeight <= (int)(_neighbourTotalHeight + 0x10)
+                                            (int)_totalHeight <= (int)(_neighbourTotalHeight + 16)
                                                 && ((int)_totalHeight >= (int)(_neighbourTotalHeight - 0x10)))) {
                                         DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                             .hackValuesArray[DAT_TroopValueState::instance.attackInfo
@@ -534,7 +534,7 @@ namespace Map {
                                             && (_neighbourTotalHeight
                                                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                     DAT_TileMapState::ptr)(_candidateTile),
-                                                (int)_totalHeight <= (int)(_neighbourTotalHeight + 0x10)
+                                                (int)_totalHeight <= (int)(_neighbourTotalHeight + 16)
                                                     && ((int)_totalHeight >= (int)(_neighbourTotalHeight - 0x10)))) {
                                             DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                 .scaleValuesArray[DAT_TroopValueState::instance.attackInfo
@@ -617,7 +617,7 @@ namespace Map {
                                             || (_neighbourTotalHeight
                                                 = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAtTile,
                                                     DAT_TileMapState::ptr)(_candidateTile),
-                                                (int)_totalHeight > (int)(_neighbourTotalHeight + 0x10)
+                                                (int)_totalHeight > (int)(_neighbourTotalHeight + 16)
                                                     || ((int)_totalHeight < (int)(_neighbourTotalHeight - 0x10)))) {
                                             continue;
                                         }
@@ -692,7 +692,7 @@ namespace Map {
                                                     .directionTranslationMatrix[DAT_TileMapState::instance.DAT_SomeY]
                                                                                [_directionStep]
                                                 + _tile);
-                                            if ((int)_totalHeight <= (int)(_heightTown + 0x10)
+                                            if ((int)_totalHeight <= (int)(_heightTown + 16)
                                                 && (int)_totalHeight >= (int)(_heightTown - 0x10)) {
                                                 DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1]
                                                     .townValuesArray[DAT_TroopValueState::instance.attackInfo

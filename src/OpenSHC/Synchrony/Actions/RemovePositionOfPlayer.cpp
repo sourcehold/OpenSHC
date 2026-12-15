@@ -10,7 +10,7 @@ namespace Synchrony {
     {
         for (int position = 0; position < 8; ++position) {
             if ((char)DAT_GameSynchronyState::instance.playerPositionsArray[position] + 1 == playerID) {
-                DAT_GameSynchronyState::instance.playerPositionsArray[position] = 0xf6;
+                DAT_GameSynchronyState::instance.playerPositionsArray[position] = 246;
             }
         }
     }

@@ -56,9 +56,9 @@ namespace Map {
                                             continue;
                                         int heightN = DAT_TileMapState::instance.HeightLayer[n];
                                         int high = DAT_TileMapState::instance.HeightLayer[tileUnk];
-                                        if (high > heightN + 0x10)
+                                        if (high > heightN + 16)
                                             continue;
-                                        if (high < heightN - 0x10)
+                                        if (high < heightN - 16)
                                             continue;
                                     } else if ((DAT_TileMapState::instance.LogicLayer[n] & 0x40000000) == 0) {
                                         continue;

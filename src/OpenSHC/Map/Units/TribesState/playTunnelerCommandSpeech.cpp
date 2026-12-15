@@ -15,7 +15,7 @@ namespace Map {
         void TribesState::playTunnelerCommandSpeech()
         {
             MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
-                OpenSHC::Map::Units::UT_TUNNELER, 0x27);
+                OpenSHC::Map::Units::UT_TUNNELER, 39);
         }
 
     }

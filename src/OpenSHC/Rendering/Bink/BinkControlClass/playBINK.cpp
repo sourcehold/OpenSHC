@@ -29,7 +29,7 @@ namespace Rendering {
             HBINK _binkObjPtr;
             MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
                 OpenSHC::IO::FRT_BINKS, (char const*)((int)(binkFileName)));
-            if (this->binkObjPtrArray[binkObjIndex] != (HBINK)0x0) {
+            if (this->binkObjPtrArray[binkObjIndex] != (HBINK)0) {
                 MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, this)(
                     binkObjIndex);
             }

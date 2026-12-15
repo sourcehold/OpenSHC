@@ -77,7 +77,7 @@ namespace UI {
         this->lastClickedListIndex = 0xffffffff;
         this->DAT_ArrayOfMapU3EndInt2 = 0;
         this->previewedListIndex = 0xffffffff;
-        this->fileListVisibleRowCount = 0x10;
+        this->fileListVisibleRowCount = 16;
         if (action == 9) {
             MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateModalDialogAndClearText, this)(
                 UI::Enums::MMT_LOAD_MAP);

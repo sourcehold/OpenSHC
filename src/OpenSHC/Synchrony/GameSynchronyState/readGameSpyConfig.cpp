@@ -30,7 +30,7 @@ namespace Synchrony {
                 }
                 strcat(this->shellExecuteTarget, s_aphex_exe_005a6f54);
                 FILE* _file = MACRO_CALL(OS_Func::_fopen)(this->shellExecuteTarget, s_rb_005a4e18);
-                if (_file != (FILE*)0x0) {
+                if (_file != (FILE*)0) {
                     this->gameSpyArcadeAvailable = 1;
                     MACRO_CALL(OS_Func::_fclose)(_file);
                 }

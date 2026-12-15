@@ -11,7 +11,7 @@ namespace Map {
     {
         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
         DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIncrement = 1;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 0x21;
+        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 33;
     }
 
 }

@@ -30,7 +30,7 @@ namespace Rendering {
                 this->unknown01_zero[binkObjIndex] = 0;
                 this->unknown02_zero[binkObjIndex] = 0;
 
-                if (this->binkObjPtrArray[binkObjIndex] == (HBINK)0x0)
+                if (this->binkObjPtrArray[binkObjIndex] == (HBINK)0)
                     continue;
                 if (BinkWait(this->binkObjPtrArray[binkObjIndex]) != 0)
                     continue;

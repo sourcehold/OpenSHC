@@ -231,7 +231,7 @@ namespace Game {
         case UI::Enums::MVT_HISTORIC_CAMPAIGN_OUTRO:
             MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setSomeSoundTime, DAT_SoundSystemState::ptr)();
             MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setupVolumeAndSoundID, DAT_SoundSystemState::ptr)(
-                (DE::SHCDE::eMusicIDs)(DAT_GameCore::instance.historicCampaignNumber + 0x42));
+                (DE::SHCDE::eMusicIDs)(DAT_GameCore::instance.historicCampaignNumber + 66));
             return;
         case UI::Enums::MVT_CREDITS:
             MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setSomeSoundTime, DAT_SoundSystemState::ptr)();

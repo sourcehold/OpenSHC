@@ -24,25 +24,25 @@ namespace Audio {
             switch (unitType) {
 
             case Map::Units::UT_A_ARCHER:
-                _soundSet = 0xb;
+                _soundSet = 11;
                 break;
             case Map::Units::UT_A_SLINGER:
-                _soundSet = 0xc;
+                _soundSet = 12;
                 break;
             case Map::Units::UT_A_ASSASSIN:
-                _soundSet = 0xd;
+                _soundSet = 13;
                 break;
             case Map::Units::UT_A_SLAVE:
-                _soundSet = 0xe;
+                _soundSet = 14;
                 break;
             case Map::Units::UT_A_FIRETHROWER:
-                _soundSet = 0xf;
+                _soundSet = 15;
                 break;
             case Map::Units::UT_A_SWORDSMAN:
-                _soundSet = 0x10;
+                _soundSet = 16;
                 break;
             case Map::Units::UT_A_HARCHER:
-                _soundSet = 0x11;
+                _soundSet = 17;
                 break;
             case Map::Units::UT_E_ARCHER:
                 _soundSet = 0;
@@ -86,8 +86,8 @@ namespace Audio {
                     MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(7);
                     return;
                 }
-                if (actionID == 0x10) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(0x10);
+                if (actionID == 16) {
+                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(16);
                     return;
                 }
                 _soundSet = 10;
@@ -97,8 +97,8 @@ namespace Audio {
                     MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(2);
                     return;
                 }
-                if (actionID == 0x11) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(0x11);
+                if (actionID == 17) {
+                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(17);
                     return;
                 }
                 if (actionID == 6) {
@@ -111,8 +111,8 @@ namespace Audio {
                     MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(0);
                     return;
                 }
-                if (actionID == 0xf) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(0xf);
+                if (actionID == 15) {
+                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(15);
                     return;
                 }
                 if (actionID == 6) {
@@ -140,8 +140,8 @@ namespace Audio {
                     MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(9);
                     return;
                 }
-                if (actionID == 0x13) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(0x13);
+                if (actionID == 19) {
+                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(19);
                     return;
                 }
                 _soundSet = 10;
@@ -163,8 +163,8 @@ namespace Audio {
                     MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(6);
                     return;
                 }
-                if (actionID == 0x12) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(0x12);
+                if (actionID == 18) {
+                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(18);
                     return;
                 }
                 if (actionID == 6) {

@@ -209,7 +209,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::resumeAudioSample, DAT_SoundSystemState::ptr)();
         _hBinkPtr = DAT_BinkControlState::instance.binkObjPtrArray;
         do {
-            if (*_hBinkPtr != (HBINK)0x0) {
+            if (*_hBinkPtr != (HBINK)0) {
                 BinkPause(*_hBinkPtr, 0);
             }
             _hBinkPtr++;
@@ -219,7 +219,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::pauseAudioSample, DAT_SoundSystemState::ptr)();
         _hBinkPtr = DAT_BinkControlState::instance.binkObjPtrArray;
         do {
-            if (*_hBinkPtr != (HBINK)0x0) {
+            if (*_hBinkPtr != (HBINK)0) {
                 BinkPause(*_hBinkPtr, 1);
             }
             _hBinkPtr++;
@@ -242,7 +242,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         break;
     case WM_DESTROY:
         DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 3;
-        DAT_WindowAndDirectDraw::instance.windowHandle = (HWND__*)0x0;
+        DAT_WindowAndDirectDraw::instance.windowHandle = (HWND__*)0;
         PostQuitMessage(0);
         break;
     case WM_KEYDOWN:
@@ -275,7 +275,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
             if (!(lParam & 0x40000000U)) {
                 if (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL) {
                     _tutorialStep = MACRO_CALL(UI::Helpers_Func::GetCurrentTutorialStep)();
-                    if (_tutorialStep >= 0x1d) {
+                    if (_tutorialStep >= 29) {
                         MACRO_CALL_MEMBER(Map::TileMapState_Func::toggleFlatView, DAT_TileMapState::ptr)(
                             DAT_TileMapState::instance.flatViewToggleValue1 ^ 1);
                     }
@@ -312,12 +312,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     DAT_ScrollingHandler::instance.rightKeyDown_0x18 = TRUE;
                 }
                 MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf3);
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(243);
             } else {
                 _newMapRotation = (DAT_TileMapState::instance.mapOrientation + 6) % 8;
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(_newMapRotation);
                 MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf3);
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(243);
             }
             break;
         case VK_LEFT:
@@ -336,12 +336,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     DAT_ScrollingHandler::instance.leftKeyDown_0x1c = TRUE;
                 }
                 MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf2);
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(242);
             } else {
                 uVar10 = (DAT_TileMapState::instance.mapOrientation + 2) % 8;
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(uVar10);
                 MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf2);
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(242);
             }
             break;
         case VK_DOWN:
@@ -356,12 +356,12 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     DAT_ScrollingHandler::instance.downKeyDown_0x20 = TRUE;
                 }
                 MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf5);
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(245);
             } else {
                 MACRO_CALL_MEMBER(Map::TileMapState_Func::triggerLoweredView, DAT_TileMapState::ptr)(3);
                 DAT_ModifierKeyState::instance.downArrow = 1;
                 MACRO_CALL_MEMBER(
-                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf5);
+                    Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(245);
             }
             break;
         case VK_UP:
@@ -389,7 +389,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 DAT_ScrollingHandler::instance.upKeyDown_0x24 = TRUE;
             }
             MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf4);
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(244);
             break;
         case VK_INSERT:
             /*
@@ -403,7 +403,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleDeleteKey, DAT_UserTextHandlerState::ptr)();
             MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf9);
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(249);
             break;
         case VK_BACK:
             /*
@@ -411,21 +411,21 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleBackspace, DAT_UserTextHandlerState::ptr)();
             MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf8);
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(248);
             break;
         case VK_PRIOR:
             /*
               VK_PRIOR (Page Up)
              */
             MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xfa);
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(250);
             break;
         case VK_NEXT:
             /*
               VK_NEXT (Page Down)
              */
             MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xfb);
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(251);
             break;
         case VK_RETURN:
             /*
@@ -433,7 +433,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::handleReturnKey, DAT_UserTextHandlerState::ptr)();
             MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf1);
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(241);
             if ((((DAT_GameCore::instance.gameMode_2 == Game::GM_SKIRMISH_AND_MULTIPLAYER)
                      && (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_CHAT))
                     && (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER))
@@ -473,7 +473,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     MACRO_CALL_MEMBER(Text::UserTextHandler_Func::clearTextAndCursor, DAT_UserTextHandlerState::ptr)();
                 }
             } else if (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_IDENTITY_OPTIONS) {
-                MACRO_CALL(UI::MenuItems::IdentityOptions_Func::MenuItemActionHandler_IdentityOptions_Confirm)(0x11);
+                MACRO_CALL(UI::MenuItems::IdentityOptions_Func::MenuItemActionHandler_IdentityOptions_Confirm)(17);
             }
             break;
         case VK_HOME:
@@ -482,7 +482,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetCursorToStart, DAT_UserTextHandlerState::ptr)();
             MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf6);
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(246);
             break;
         case VK_END:
             /*
@@ -490,7 +490,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             MACRO_CALL_MEMBER(Text::UserTextHandler_Func::moveCursorToEnd, DAT_UserTextHandlerState::ptr)();
             MACRO_CALL_MEMBER(
-                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(0xf7);
+                Text::UserTextHandler_Func::handleCharacterIntoInputBuffer, DAT_UserTextHandlerState::ptr)(247);
             break;
         case VK_F1:
             /*
@@ -558,7 +558,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 goto LAB_004b38a3;
             }
             if (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_QUIT_DIALOG) {
-                if (DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter == 0x2f)
+                if (DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter == 47)
                     goto LAB_004b38a3;
             } else {
                 if (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_ONLINE_VOTE_QUIT_GAME) {
@@ -571,8 +571,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     goto LAB_004b33a8;
                 }
                 if (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_NEW_EVENT_CONDITION) {
-                    MACRO_CALL(UI::MenuItems::NewEventCondition_Func::MenuItemActionHandler_NewEventCondition_Main)(
-                        0x25);
+                    MACRO_CALL(UI::MenuItems::NewEventCondition_Func::MenuItemActionHandler_NewEventCondition_Main)(37);
                     LVar1 = 0;
                     ;
                     return LVar1;
@@ -590,8 +589,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             DAT_GameSynchronyState::ptr)(Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
                     }
                 } else if (DAT_MenuModalComposition1::instance.activeModalDialogID == UI::Enums::MMT_IDENTITY_OPTIONS) {
-                    MACRO_CALL(UI::MenuItems::IdentityOptions_Func::MenuItemActionHandler_IdentityOptions_Confirm)(
-                        0x11);
+                    MACRO_CALL(UI::MenuItems::IdentityOptions_Func::MenuItemActionHandler_IdentityOptions_Confirm)(17);
                     LVar1 = 0;
                     ;
                     return LVar1;
@@ -697,7 +695,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             ;
                             return LVar1;
                         }
-                        if (DAT_GameCore::instance.currentMenuViewType == ((MenuViewType)0x18)) {
+                        if (DAT_GameCore::instance.currentMenuViewType == ((MenuViewType)24)) {
                             MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog,
                                 DAT_MenuModalComposition1::ptr)(UI::Enums::MMT_NONE, FALSE);
                             MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
@@ -1692,7 +1690,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 && (DAT_GameCore::instance.cheatModeFlag)) {
                 DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID].popularity
                     = 10000;
-                _pGold = DAT_GameState::instance.playerDataArray[_currentPlayerSlotID].currentResources + 0xf;
+                _pGold = DAT_GameState::instance.playerDataArray[_currentPlayerSlotID].currentResources + 15;
                 *_pGold = *_pGold + 1000;
             }
             break;
@@ -1788,11 +1786,11 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 _screenOffset = 8;
                 if (DAT_TileMapState::instance.mapOrientation) {
                     if (DAT_TileMapState::instance.mapOrientation == 6) {
-                        _screenOffset = 0x13a18;
+                        _screenOffset = 80408;
                     } else if (DAT_TileMapState::instance.mapOrientation == 4) {
-                        _screenOffset = 0x27428;
+                        _screenOffset = 160808;
                     } else if (DAT_TileMapState::instance.mapOrientation == 2) {
-                        _screenOffset = 0x3ae38;
+                        _screenOffset = 241208;
                     }
                 }
                 DAT_GameState::instance.playerDataArray[8].specialBuildingAssemblyPoints[wParam - 6]

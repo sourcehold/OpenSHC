@@ -60,7 +60,7 @@ namespace Map {
                         MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::createFloatingLayerElement,
                             DAT_ViewportRenderState::ptr)(IO::Graphics::GID_FLOATS_NEW,
                             (x + (int)DAT_TileMapState::instance.flagAnimationFrame + rallyIndex + y) % 10 + 97, 18, -1,
-                            DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x, 0xa0022);
+                            DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x, 655394);
                         rallyIndex++;
                         rallyPoint++;
                     } while (rallyIndex < this->tribes[tribeID].rallyPointCount);

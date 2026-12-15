@@ -262,7 +262,7 @@ namespace Map {
                 }
                 short hitType;
                 hitType = this->entityArray[entityID].entityType;
-                if (hitType == ((EntityType)0x20)) {
+                if (hitType == ((EntityType)32)) {
                     if (height < DAT_TileMapState::instance.DefaultHeightLayer[tile]) {
                         this->entityArray[entityID].someCounter_OR_hitGround = 1;
                         if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x10000100)
@@ -302,7 +302,7 @@ namespace Map {
                             int const splashHeight
                                 = DAT_TileMapState::instance.HeightLayer[this->entityArray[entityID].tile] + 2;
                             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(1, 0, 0,
-                                microX, microY, splashHeight, microX, microY, splashHeight, ((EntityType)0x1f), 0);
+                                microX, microY, splashHeight, microX, microY, splashHeight, ((EntityType)31), 0);
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                                 this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition,
                                 DE::SHCDE::FX_MED_PLOP);
@@ -343,7 +343,7 @@ namespace Map {
                             int const splashHeight
                                 = DAT_TileMapState::instance.HeightLayer[this->entityArray[entityID].tile] + 2;
                             MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(1, 0, 0,
-                                microX, microY, splashHeight, microX, microY, splashHeight, ((EntityType)0x1f), 0);
+                                microX, microY, splashHeight, microX, microY, splashHeight, ((EntityType)31), 0);
                             this->entityArray[entityID].logicalState = Enums::ELS_REMOVE;
                             result = 0;
                             MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
@@ -468,7 +468,7 @@ namespace Map {
                                     int const microX = this->entityArray[entityID].microX;
                                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(0,
                                         0, 0, microX, microY, splashHeight, microX, microY, splashHeight,
-                                        ((EntityType)0x1f), 0);
+                                        ((EntityType)31), 0);
                                 }
                             }
                         } else {

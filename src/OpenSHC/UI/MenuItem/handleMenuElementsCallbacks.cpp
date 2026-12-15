@@ -87,13 +87,13 @@ namespace UI {
                     if ((uint)(sound - 2) <= 5) {
                         this->menuPointer->someMenuItemPtr_0x3c = this;
                         MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                            (SoundEffectID)(this->textMessageLookupIndex.field_0x2 + 0x7f));
+                            (SoundEffectID)(this->textMessageLookupIndex.field_0x2 + 127));
                         this->menuPointer->field_0x40 = 1;
                     }
                 } else {
                     this->menuPointer->someMenuItemPtr_0x3c = this;
                     MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                        ((SoundEffectID)0x88));
+                        ((SoundEffectID)136));
                     this->menuPointer->field_0x40 = 1;
                 }
             }
@@ -129,7 +129,7 @@ namespace UI {
                 int const elapsed = now - this->secondItemTypeData.buttonState.someTimestamp_1_0x0;
                 this->clicked = 1;
                 BOOL_CurrentMenuClickState::instance = TRUE;
-                if (elapsed < 0x28) {
+                if (elapsed < 40) {
                     return 0;
                 }
                 this->secondItemTypeData.buttonState.someTimestamp_1_0x0

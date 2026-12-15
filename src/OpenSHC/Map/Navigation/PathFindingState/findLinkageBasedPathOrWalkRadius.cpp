@@ -119,24 +119,24 @@ namespace Map {
                 mov esi, _linkage
                 mov bl, byte ptr [esi + edx]
             }
-            MACRO_LINKAGE_PUSH(1, w, _writeIndex, -2, 0x40, MACRO_ASM_SAME, MACRO_ASM_DEC, MACRO_ASM_SAME)
-            MACRO_LINKAGE_PUSH(1, e, _writeIndex, +2, 0x04, MACRO_ASM_SAME, MACRO_ASM_INC, MACRO_ASM_SAME)
+            MACRO_LINKAGE_PUSH(1, w, _writeIndex, -2, 64, MACRO_ASM_SAME, MACRO_ASM_DEC, MACRO_ASM_SAME)
+            MACRO_LINKAGE_PUSH(1, e, _writeIndex, +2, 4, MACRO_ASM_SAME, MACRO_ASM_INC, MACRO_ASM_SAME)
             __asm mov eax, _cY
             __asm shl eax, 3
             __asm mov esi, _dirMatrix
             __asm add edx, dword ptr [esi + eax*4]
-            MACRO_LINKAGE_PUSH(1, n, _writeIndex, 0, 0x01, MACRO_ASM_SAME, MACRO_ASM_SAME, MACRO_ASM_DEC)
-            MACRO_LINKAGE_PUSH(1, nw, _writeIndex, -2, 0x80, MACRO_ASM_DIAGONAL, MACRO_ASM_DEC, MACRO_ASM_DEC)
-            MACRO_LINKAGE_PUSH(1, ne, _writeIndex, +2, 0x02, MACRO_ASM_DIAGONAL, MACRO_ASM_INC, MACRO_ASM_DEC)
+            MACRO_LINKAGE_PUSH(1, n, _writeIndex, 0, 1, MACRO_ASM_SAME, MACRO_ASM_SAME, MACRO_ASM_DEC)
+            MACRO_LINKAGE_PUSH(1, nw, _writeIndex, -2, 128, MACRO_ASM_DIAGONAL, MACRO_ASM_DEC, MACRO_ASM_DEC)
+            MACRO_LINKAGE_PUSH(1, ne, _writeIndex, +2, 2, MACRO_ASM_DIAGONAL, MACRO_ASM_INC, MACRO_ASM_DEC)
             __asm mov edx, _tile
             __asm mov eax, _cY
             __asm shl eax, 3
             __asm add eax, 4
             __asm mov esi, _dirMatrix
             __asm add edx, dword ptr [esi + eax*4]
-            MACRO_LINKAGE_PUSH(1, s, _writeIndex, 0, 0x10, MACRO_ASM_SAME, MACRO_ASM_SAME, MACRO_ASM_INC)
-            MACRO_LINKAGE_PUSH(1, sw, _writeIndex, -2, 0x20, MACRO_ASM_DIAGONAL, MACRO_ASM_DEC, MACRO_ASM_INC)
-            MACRO_LINKAGE_PUSH(1, se, _writeIndex, +2, 0x08, MACRO_ASM_DIAGONAL, MACRO_ASM_INC, MACRO_ASM_INC)
+            MACRO_LINKAGE_PUSH(1, s, _writeIndex, 0, 16, MACRO_ASM_SAME, MACRO_ASM_SAME, MACRO_ASM_INC)
+            MACRO_LINKAGE_PUSH(1, sw, _writeIndex, -2, 32, MACRO_ASM_DIAGONAL, MACRO_ASM_DEC, MACRO_ASM_INC)
+            MACRO_LINKAGE_PUSH(1, se, _writeIndex, +2, 8, MACRO_ASM_DIAGONAL, MACRO_ASM_INC, MACRO_ASM_INC)
             __asm {
                 add dword ptr _readIndex, 1
                 jmp flr_loop

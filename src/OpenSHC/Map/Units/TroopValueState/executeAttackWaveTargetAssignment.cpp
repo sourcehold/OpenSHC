@@ -86,7 +86,7 @@ namespace Map {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                         param_1, 1000, _tribeSizeSumLimit, Map::Units::STBT_0x3f5);
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                        Map::Units::STBT_0x3f5, Map::Units::STBT_1, 0, 0x14);
+                        Map::Units::STBT_0x3f5, Map::Units::STBT_1, 0, 20);
                 }
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(param_1,
                     1000, DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].hack3,
@@ -107,7 +107,7 @@ namespace Map {
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                     param_1, 1, 10000, Map::Units::STBT_0x401);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                    Map::Units::STBT_0x401, Map::Units::STBT_1, 0, 0x32);
+                    Map::Units::STBT_0x401, Map::Units::STBT_1, 0, 50);
             }
             if ((DAT_TroopValueState::instance.attackInfo.lord2)
                 && (2 < DAT_TroopValueState::instance.attackInfo.value10
@@ -132,7 +132,7 @@ namespace Map {
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(param_1,
                     DAT_TroopValueState::instance.attackInfo.maxTownAttackTribes, _limit, Map::Units::STBT_0x3f5);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                    Map::Units::STBT_0x3f5, Map::Units::STBT_1, 0, 0x14);
+                    Map::Units::STBT_0x3f5, Map::Units::STBT_1, 0, 20);
             }
             _canReachSignpostZone
                 = MACRO_CALL_MEMBER(Game::GameStateStructures_Func::canKeepReachSignpostZoneViaPathfinder,
@@ -141,7 +141,7 @@ namespace Map {
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(param_1,
                     DAT_TroopValueState::instance.attackInfo.maxWallScaleTribes, 10000, Map::Units::STBT_0x3fa);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                    Map::Units::STBT_7, Map::Units::STBT_1, 10, 0x14);
+                    Map::Units::STBT_7, Map::Units::STBT_1, 10, 20);
             }
             if (0 < DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].moat3
                 && 2 < DAT_TroopValueState::instance.attackInfo.value10
@@ -161,21 +161,21 @@ namespace Map {
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                 param_1, 1000, 10000, Map::Units::STBT_0x418);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                Map::Units::STBT_0x418, Map::Units::STBT_1, 0x14, 0x46);
+                Map::Units::STBT_0x418, Map::Units::STBT_1, 20, 70);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                 param_1, 1000, 10000, Map::Units::STBT_0x419);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                Map::Units::STBT_0x419, Map::Units::STBT_1, 0x14, 0x46);
+                Map::Units::STBT_0x419, Map::Units::STBT_1, 20, 70);
             if (DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].gate2 != 0) {
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                     param_1, 2, 10000, Map::Units::STBT_0x41a);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                    Map::Units::STBT_0x41a, Map::Units::STBT_1, 10, 0x1e);
+                    Map::Units::STBT_0x41a, Map::Units::STBT_1, 10, 30);
             }
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                 param_1, 1000, 10000, Map::Units::STBT_0x41b);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                Map::Units::STBT_0x41b, Map::Units::STBT_1, 0x14, 0x14);
+                Map::Units::STBT_0x41b, Map::Units::STBT_1, 20, 20);
             if ((0 < DAT_TroopValueState::instance.attackInfo.archerPoints)
                 && (DAT_TroopValueState::instance.attackInfo.value10
                         - DAT_TroopValueState::instance.attackInfo.reservedTroopBudget
@@ -192,7 +192,7 @@ namespace Map {
                     DAT_TroopValueState::instance.attackInfo.maxPeopleAttackTribes,
                     DAT_TroopValueState::instance.attackInfo.people3, Map::Units::STBT_0x3fb);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                    Map::Units::STBT_0x3fb, Map::Units::STBT_1, 5, 0x1e);
+                    Map::Units::STBT_0x3fb, Map::Units::STBT_1, 5, 30);
             }
             if (DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].gate2 != 0
                 && 3 < DAT_TroopValueState::instance.attackInfo.value10
@@ -209,19 +209,19 @@ namespace Map {
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                     param_1, _limit, 10000, Map::Units::STBT_0x413);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                    Map::Units::STBT_0x413, Map::Units::STBT_1, 0, 0x28);
+                    Map::Units::STBT_0x413, Map::Units::STBT_1, 0, 40);
             }
             _limit = DAT_TroopValueState::instance.attackInfo.playerInfo[_playerID - 1].wide3;
             if (_limit) {
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                     param_1, _limit, 10000, Map::Units::STBT_0x414);
                 MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                    Map::Units::STBT_0x414, Map::Units::STBT_1, 0, 0x28);
+                    Map::Units::STBT_0x414, Map::Units::STBT_1, 0, 40);
             }
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                 param_1, 1000, 10000, Map::Units::STBT_0x411);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::assignBehaviorTypeAndLinkSupportTribe, this)(
-                param_1, _playerID, Map::Units::STBT_0x411, 0, 0x14);
+                param_1, _playerID, Map::Units::STBT_0x411, 0, 20);
             if ((5 < DAT_TroopValueState::instance.attackInfo.aiTribeSizesPerTribeType[AI::Tribes::AITT_LADDERMEN])
                 && (2 < DAT_TroopValueState::instance.attackInfo.value10
                         - DAT_TroopValueState::instance.attackInfo.reservedTroopBudget)) {
@@ -241,14 +241,14 @@ namespace Map {
                             param_1, 4, 10000, Map::Units::STBT_0x3f4);
                     }
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                        Map::Units::STBT_0x3f4, Map::Units::STBT_5, 0, 0x19);
+                        Map::Units::STBT_0x3f4, Map::Units::STBT_5, 0, 25);
                 }
                 if (DAT_TroopValueState::instance.attackInfo.tribesToSortCount) {
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                         param_1, DAT_TroopValueState::instance.attackInfo.tribesToSortCount, 10000,
                         Map::Units::STBT_0x3f4);
                     MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                        Map::Units::STBT_0x3fc, Map::Units::STBT_1, 0, 0x14);
+                        Map::Units::STBT_0x3fc, Map::Units::STBT_1, 0, 20);
                 }
             }
             if (DAT_TroopValueState::instance.attackInfo.value10
@@ -281,7 +281,7 @@ namespace Map {
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
                 param_1, 1000, 10000, Map::Units::STBT_0x41e);
             MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                Map::Units::STBT_0x41e, Map::Units::STBT_1, 10, 0x28);
+                Map::Units::STBT_0x41e, Map::Units::STBT_1, 10, 40);
         }
 
     }

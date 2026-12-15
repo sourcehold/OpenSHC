@@ -18,7 +18,7 @@ namespace IO {
     void LowLevelMemory::fillMemory_ShortValue(size_t size, unsigned short value, void* destination)
     {
         this->size = size;
-        this->value = value * 0x00010001;
+        this->value = value * 65537;
         this->destination = destination;
         MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x100, this)();
         MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x010, this)();
