@@ -9,26 +9,16 @@
 #pragma once
 
 #include "OpenSHC/IO/Base64State.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace IO {
 
     using OpenSHC::IO::Base64State;
-    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
-
-    void __cdecl SwapInts(int* param_1, int* param_2);
 
     void __cdecl Base64EncodeInit(Base64State* state);
 
     char __cdecl Base64Encode_CharacterLookup(char param_1);
 
     int __cdecl Base64Encode(char* input, int length, char* output, Base64State* state);
-
-    BOOLEnum __cdecl FileExists(char* param_1);
-
-    void __cdecl ReadSkMasters2();
-
-    void __cdecl WriteSkMasters2();
 
 } // namespace IO
 } // namespace OpenSHC

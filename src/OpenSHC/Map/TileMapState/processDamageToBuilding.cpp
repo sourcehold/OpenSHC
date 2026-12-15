@@ -2,13 +2,13 @@
 
 #include "OpenSHC/AI/AICState.func.hpp"
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
+#include "OpenSHC/Audio/SFX.func.hpp"
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Map/Entities.func.hpp"
 #include "OpenSHC/Map/Entities/EntityState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
-#include "OpenSHC/Map/Version.func.hpp"
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -172,7 +172,7 @@ namespace Map {
             if (remaining <= 0) {
                 if (DAT_BuildingsState::instance.buildings[buildingID].owner
                     == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    MACRO_CALL(OpenSHC::Map::Version_Func::UpdateDestroyedBuildingCountData)(1);
+                    MACRO_CALL(OpenSHC::Audio::SFX_Func::VersionUpgradeDestroyedBuildingCountData)(1);
                 }
                 if (aiBuildDelayRelated == TRUE
                     && DAT_GameState::instance.playerDataArray[DAT_BuildingsState::instance.buildings[buildingID].owner]

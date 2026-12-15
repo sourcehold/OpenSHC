@@ -17,6 +17,18 @@ namespace Audio {
             &OpenSHC::Audio::SFX::ComputePlayerPoints1)
         ComputePlayerPoints1;
 
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int value), false, Address::SHC_3BB0A8C1_0x0044AA70,
+            &OpenSHC::Audio::SFX::ProcessUnitValueLoss)
+        ProcessUnitValueLoss;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int lossValue, int playerID), false, Address::SHC_3BB0A8C1_0x0044AA80,
+            &OpenSHC::Audio::SFX::ProcessUnitLossData)
+        ProcessUnitLossData;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x0044AAA0,
+            &OpenSHC::Audio::SFX::VersionUpgradeDestroyedBuildingCountData)
+        VersionUpgradeDestroyedBuildingCountData;
+
         MACRO_FUNCTION_RESOLVER(int(__cdecl*)(int larger, int smaller), false, Address::SHC_3BB0A8C1_0x0044AAB0,
             &OpenSHC::Audio::SFX::UpdateUnitLossSpeechFeedback_RelativeValueForGenie)
         UpdateUnitLossSpeechFeedback_RelativeValueForGenie;

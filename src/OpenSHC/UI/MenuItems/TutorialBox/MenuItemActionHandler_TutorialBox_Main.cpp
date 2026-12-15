@@ -7,6 +7,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -74,12 +75,12 @@ namespace UI {
                     > 0) {
                 DAT_00df5558::instance = 2;
             }
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::ResetTutorialActionTrackers)();
+            MACRO_CALL(OpenSHC::UI::Tutorial_Func::ResetTutorialActionTrackers)();
             if (DAT_00df5558::instance < DAT_00df555c::instance) {
                 return;
             }
             --DAT_00df5558::instance;
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::InitTutorialStepTransition)(2);
+            MACRO_CALL(OpenSHC::UI::Tutorial_Func::InitTutorialStepTransition)(2);
             DAT_00df5560::instance = FALSE;
             // the original compares the step counters signed
             if ((int)DAT_TutorialCurrentStep::instance >= (int)INT_00df5554::instance - 1) {

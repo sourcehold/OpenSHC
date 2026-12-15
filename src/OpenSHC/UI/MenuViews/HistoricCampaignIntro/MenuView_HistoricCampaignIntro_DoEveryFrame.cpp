@@ -6,6 +6,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -43,7 +44,7 @@ namespace UI {
                         DAT_00ed2780::instance = 2;
                     }
                 }
-                if (MACRO_CALL(UI::Helpers_Func::TicksSinceCounterStart)() == 0) {
+                if (MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)() == 0) {
                     return;
                 }
                 MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);

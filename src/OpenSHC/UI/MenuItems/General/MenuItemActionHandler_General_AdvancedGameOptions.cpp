@@ -8,6 +8,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -59,7 +60,7 @@ namespace UI {
                         DAT_MenuModalComposition2::ptr)(0, 10000, DAT_GameSynchronyState::instance.skirmishStartGold,
                         (undefined*)&DAT_GameSynchronyState::instance.skirmishStartGold,
                         (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(
-                            Synchrony::Commands_Func::QueueChangeGameIntensityOrBalance));
+                            OpenSHC::UI::MenuItems::LobbyMenu_Func::QueueChangeGameIntensityOrBalance));
                     MACRO_CALL_MEMBER(
                         UI::MenuModalComposition_Func::setExtraActiveModalDialog, DAT_MenuModalComposition2::ptr)(
                         (UI::Enums::MenuModalType)23, DAT_ButtonX::instance + 72, DAT_ButtonY::instance + 4);
@@ -69,7 +70,7 @@ namespace UI {
                     100, DAT_GameSynchronyState::instance.skirmishDefaultPopularity,
                     (undefined*)&DAT_GameSynchronyState::instance.skirmishDefaultPopularity,
                     (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(
-                        Synchrony::Commands_Func::QueueChangeGameIntensityOrBalance));
+                        OpenSHC::UI::MenuItems::LobbyMenu_Func::QueueChangeGameIntensityOrBalance));
                 MACRO_CALL_MEMBER(
                     UI::MenuModalComposition_Func::setExtraActiveModalDialog, DAT_MenuModalComposition2::ptr)(
                     (UI::Enums::MenuModalType)23, DAT_ButtonX::instance + 23, DAT_ButtonY::instance + 35);
@@ -90,13 +91,13 @@ namespace UI {
                 if (DAT_GameSynchronyState::instance.skirmishTechLevel > 5) {
                     DAT_GameSynchronyState::instance.skirmishTechLevel = 0;
                 }
-                MACRO_CALL(Game::Skirmish_Func::SetupSkirmishBalanceAndOrIntensity)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::SetupSkirmishBalanceAndOrIntensity)();
             } else if (param_1 == 36) {
                 MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::setModalSliderParameters,
                     DAT_MenuModalComposition1::ptr)(79, 51, 2, DAT_GameSynchronyState::instance.skirmishWinCondition,
                     (int*)&DAT_GameSynchronyState::instance.skirmishWinCondition,
                     (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(
-                        Synchrony::Commands_Func::QueueChangeGameIntensityOrBalance));
+                        OpenSHC::UI::MenuItems::LobbyMenu_Func::QueueChangeGameIntensityOrBalance));
                 MACRO_CALL_MEMBER(
                     UI::MenuModalComposition_Func::setExtraActiveModalDialog, DAT_MenuModalComposition1::ptr)(
                     (UI::Enums::MenuModalType)24, DAT_ButtonX::instance + 5, DAT_ButtonY::instance + 35);
@@ -205,7 +206,7 @@ namespace UI {
                     2000, 150000, DAT_GameSynchronyState::instance.skirmishPoints,
                     (undefined*)&DAT_GameSynchronyState::instance.skirmishPoints,
                     (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(
-                        Synchrony::Commands_Func::QueueChangeGameIntensityOrBalance));
+                        OpenSHC::UI::MenuItems::LobbyMenu_Func::QueueChangeGameIntensityOrBalance));
                 DAT_MenuModalComposition2::instance.textGroup = DE::SHCDE::TEXT_XPLAY_WAITING_ROOM;
                 DAT_MenuModalComposition2::instance.textIndex = 88;
                 MACRO_CALL_MEMBER(

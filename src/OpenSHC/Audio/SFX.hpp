@@ -14,6 +14,12 @@ namespace Audio {
 
         int __cdecl ComputePlayerPoints1(int playerID);
 
+        void __cdecl ProcessUnitValueLoss(int value);
+
+        void __cdecl ProcessUnitLossData(int lossValue, int playerID);
+
+        void __cdecl VersionUpgradeDestroyedBuildingCountData(int param_1);
+
         int __cdecl UpdateUnitLossSpeechFeedback_RelativeValueForGenie(int larger, int smaller);
 
         int __cdecl ComputePlayerRanking(int playerID);

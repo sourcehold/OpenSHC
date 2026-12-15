@@ -1,8 +1,8 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Audio/SFX.func.hpp"
 #include "OpenSHC/Game.func.hpp"
 #include "OpenSHC/Map/Units/TroopValueState.func.hpp"
-#include "OpenSHC/Map/Version.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 
@@ -47,12 +47,12 @@ namespace Game {
         this->playerDataArray[playerID].weightedLosses += lossValue;
         if (lossValue > 0) {
             if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                MACRO_CALL(Map::Version_Func::UpdateUnitLossData)(
+                MACRO_CALL(OpenSHC::Audio::SFX_Func::ProcessUnitLossData)(
                     -lossValue, DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID);
             }
             if (DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID
                 == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                MACRO_CALL(Game_Func::UpdateUnitValueLoss)(lossValue);
+                MACRO_CALL(OpenSHC::Audio::SFX_Func::ProcessUnitValueLoss)(lossValue);
             }
         }
         if (DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID != 0) {

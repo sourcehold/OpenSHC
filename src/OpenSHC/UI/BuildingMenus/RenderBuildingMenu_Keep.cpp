@@ -7,6 +7,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -238,7 +239,7 @@ namespace UI {
         MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
             DAT_MenuHandlerState::instance.x + 460 + overhang, DAT_MenuHandlerState::instance.y + 567, popularityEffect,
             FALSE);
-        MACRO_CALL(OpenSHC::Synchrony::Commands_Func::QueueChangeTaxes)();
+        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::ActionQueueChangeTaxes)();
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }
 

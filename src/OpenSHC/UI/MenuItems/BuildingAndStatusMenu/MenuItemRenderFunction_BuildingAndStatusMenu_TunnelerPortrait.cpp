@@ -40,7 +40,8 @@ namespace UI {
                 if (DAT_EnoughGoldForRequestedUnit::instance) {
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    if (MACRO_CALL(Helpers_Func::CheckGoldResource)((Map::Units::UnitType)unitType)) {
+                    if (MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::CheckGoldResource)(
+                            (Map::Units::UnitType)unitType)) {
                         ButtonGmData* const buttonGmData
                             = &DAT_UIButtonDefinedData::instance
                                    .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];

@@ -47,7 +47,7 @@ namespace UI {
                     DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = unitType;
                     MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
                         Synchrony::GCT_RECRUIT_UNIT);
-                    MACRO_CALL(Helpers_Func::CheckIfEnoughGoldForTunneler)();
+                    MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::CheckIfEnoughGoldForTunneler)();
                     MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
                         Audio::SFX::SEID_BUTTON_CLICK_01);
                     // The tunneler answers at most every eight seconds.

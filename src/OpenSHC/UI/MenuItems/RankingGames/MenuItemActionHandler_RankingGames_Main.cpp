@@ -98,7 +98,7 @@ namespace UI {
                     // (!descending: quick_diff 0.9506 -> 0.9354)
                     DAT_MissionDefinedData::instance.descending = 1 - DAT_MissionDefinedData::instance.descending;
                 }
-                MACRO_CALL(OpenSHC::Game::Skirmish_Func::Skirmish_PrepareLeaderboardView)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::RankingGames_Func::Skirmish_PrepareLeaderboardView)();
                 int lastFirstRow = INT_00eb9b60::instance - 8;
                 if (lastFirstRow < 0) {
                     lastFirstRow = 0;
@@ -124,7 +124,7 @@ namespace UI {
             } else {
                 return;
             }
-            MACRO_CALL(OpenSHC::Game::Skirmish_Func::Skirmish_PrepareLeaderboardView)();
+            MACRO_CALL(OpenSHC::UI::MenuItems::RankingGames_Func::Skirmish_PrepareLeaderboardView)();
             int lastFirstRow = INT_00eb9b60::instance - 8;
             if (lastFirstRow < 0) {
                 lastFirstRow = 0;

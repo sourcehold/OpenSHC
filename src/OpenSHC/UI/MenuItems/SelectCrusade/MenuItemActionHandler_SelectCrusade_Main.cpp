@@ -8,6 +8,7 @@
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -42,7 +43,7 @@ namespace UI {
                 DAT_GameCore::instance.menuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
                 MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
                     OpenSHC::UI::Enums::MVT_LOBBY_MENU, 0);
-                MACRO_CALL(OpenSHC::Synchrony_Func::InitSkirmishLobbyData)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::InitSkirmishLobbyData)();
                 Menu_LobbyMenu::instance.thousand = 0;
                 MACRO_CALL_MEMBER(
                     OpenSHC::Synchrony::GameSynchronyState_Func::setupSkirmishLobby, DAT_GameSynchronyState::ptr)();

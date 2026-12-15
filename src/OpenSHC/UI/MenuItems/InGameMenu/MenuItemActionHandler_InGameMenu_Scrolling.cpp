@@ -4,6 +4,7 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/ScrollingHandler.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementID.hpp"
 
@@ -76,7 +77,7 @@ namespace UI {
                 DAT_ViewportRenderState::ptr)();
             // tutorial action 1: the player scrolled the view
             if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::RecordTutorialPlayerAction)(1);
+                MACRO_CALL(OpenSHC::UI::Tutorial_Func::RecordTutorialPlayerAction)(1);
             }
         }
 

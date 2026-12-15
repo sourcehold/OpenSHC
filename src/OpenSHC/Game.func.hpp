@@ -9,19 +9,20 @@
 #pragma once
 
 #include "OpenSHC/Game.hpp"
-#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace Game_Func {
 
-    using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+    MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0045ACC0,
+        &OpenSHC::Game::VersionUpgradeValidateLadyAndJesterUnitRefs)
+    VersionUpgradeValidateLadyAndJesterUnitRefs;
+
+    MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0045AD10,
+        &OpenSHC::Game::VersionUpgradeInitPopularityAndRecruitableDefaults)
+    VersionUpgradeInitPopularityAndRecruitableDefaults;
 
     MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(int value), false, Address::SHC_3BB0A8C1_0x0044AA70, &OpenSHC::Game::UpdateUnitValueLoss)
-    UpdateUnitValueLoss;
-
-    MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(undefined4 actionType, int actionParam), false,
-        Address::SHC_3BB0A8C1_0x004BD800, &OpenSHC::Game::Tutorial_IsActionAllowed)
-    Tutorial_IsActionAllowed;
+        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0045AE00, &OpenSHC::Game::VersionUpgradeResetTeams)
+    VersionUpgradeResetTeams;
 
 } // namespace Game_Func
 } // namespace OpenSHC

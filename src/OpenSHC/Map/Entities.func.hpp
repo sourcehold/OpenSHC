@@ -105,6 +105,18 @@ namespace Map {
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00402AB0, &OpenSHC::Map::Entities::UpdateBrazierEntity)
         UpdateBrazierEntity;
 
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004038A0,
+            &OpenSHC::Map::Entities::VersionUpgradeSetCurrentEntityID3000)
+        VersionUpgradeSetCurrentEntityID3000;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004038B0,
+            &OpenSHC::Map::Entities::VersionUpgradeSetFlagEntityColor)
+        VersionUpgradeSetFlagEntityColor;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00404A70,
+            &OpenSHC::Map::Entities::VersionUpgradeDeleteSeagull)
+        VersionUpgradeDeleteSeagull;
+
         MACRO_FUNCTION_RESOLVER(uint(__cdecl*)(int param_1, int x, int y, int param_4, int param_5), false,
             Address::SHC_3BB0A8C1_0x00405130, &OpenSHC::Map::Entities::SomeFireSpreadFunction)
         SomeFireSpreadFunction;
@@ -141,6 +153,10 @@ namespace Map {
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int playerID, int x, int y, int height, int param_5), false,
             Address::SHC_3BB0A8C1_0x00407160, &OpenSHC::Map::Entities::SetPlaceOnFire)
         SetPlaceOnFire;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00408250,
+            &OpenSHC::Map::Entities::VersionUpgradeFirst25Entities)
+        VersionUpgradeFirst25Entities;
 
     } // namespace Entities_Func
 } // namespace Map

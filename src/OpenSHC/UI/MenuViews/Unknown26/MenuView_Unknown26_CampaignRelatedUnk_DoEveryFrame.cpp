@@ -4,6 +4,7 @@
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -22,7 +23,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004E1E70
             void MenuView_Unknown26_CampaignRelatedUnk_DoEveryFrame()
             {
-                if (!MACRO_CALL(OpenSHC::UI::Helpers_Func::TicksSinceCounterStart)()) {
+                if (!MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
                     return;
                 }
                 if (DAT_MouseState::instance.rightClickStop) {
@@ -31,9 +32,9 @@ namespace UI {
                 if (DAT_MouseState::instance.leftClickStart) {
                     MACRO_CALL(OpenSHC::UI::Credits_Func::EndCreditsSegmentAndAdvanceToNext)();
                 }
-                MACRO_CALL(OpenSHC::Rendering_Func::ProcessCreditsScriptCommands)();
+                MACRO_CALL(OpenSHC::UI::Credits_Func::ProcessCreditsScriptCommands)();
                 if (DAT_UnknownBinkIndex::instance < DAT_UnknownBinkCount::instance) {
-                    MACRO_CALL(OpenSHC::Rendering_Func::RenderActiveCreditsElements)();
+                    MACRO_CALL(OpenSHC::UI::Credits_Func::RenderActiveCreditsElements)();
                 }
                 ++INT_00ed3144::instance;
                 if (DAT_UnknownBinkIndex::instance < DAT_UnknownBinkCount::instance) {

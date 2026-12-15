@@ -8,7 +8,12 @@
 
 #pragma once
 
+#include "OpenSHC/Game/Player/Enums/StorageMarketFailStateEnum.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
+#include "OpenSHC/Map/Buildings/Enums/GateCommand.hpp"
+#include "OpenSHC/Map/Units/EuroRecruitableState.hpp"
+#include "OpenSHC/Map/Units/UnitType.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "WinDef.h"
 namespace OpenSHC {
@@ -16,7 +21,12 @@ namespace UI {
     namespace MenuItems {
         namespace BuildingAndStatusMenu {
 
+            using OpenSHC::Game::Player::Enums::StorageMarketFailStateEnum;
             using OpenSHC::Game::Resources::ResourceType;
+            using OpenSHC::Map::Buildings::Enums::GateCommand;
+            using OpenSHC::Map::Units::EuroRecruitableState;
+            using OpenSHC::Map::Units::UnitType;
+            using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback();
 
@@ -61,18 +71,42 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_UnknownMin1Unk();
 
+            EuroRecruitableState __cdecl IsEuroUnitRecruitableUnk(int barrackUnitIdUnk);
+
+            EuroRecruitableState __cdecl GetUnitRecruitPermission(UnitType unitType);
+
+            void __cdecl ActionRecruitUnit(int playerID, int unitType, undefined4 recruitmentBuildingID);
+
+            BOOLEnum __cdecl HasEnoughGold(int param_1);
+
+            void __cdecl CheckIfEnoughGoldForLadderman();
+
+            void __cdecl CheckIfEnoughGoldForMonk();
+
+            BOOLEnum __cdecl CheckGoldResource(UnitType param_1);
+
+            void __cdecl CheckIfEnoughGoldForTunneler();
+
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_WorkshopWeaponSelection(
                 ResourceType _weapon, ...);
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_WorkshopWeaponSelection(ResourceType weapon, ...);
 
+            void __cdecl ActionSetBuildingProductionType(
+                undefined4 playerID, int buildingID, int producedItemType, int buildingUID);
+
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_DrawbridgeOpenClose(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_DrawbridgeOpenClose(int param_1, ...);
 
+            void __cdecl ActionOpenOrCloseDrawbridge(undefined4 param_1, int buildingID, int value, int buildingUID);
+
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_GatehouseOpenClose(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_GatehouseOpenClose(int param_1, ...);
+
+            void __cdecl ActionGateOpenOrClose(
+                undefined4 playerID, int buildingID, GateCommand newGateState, int buildingUID);
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_TaxSlider(
                 int param_1, int param_2, int* minValue, int* maxValue, int* currentValue);
@@ -82,9 +116,15 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_TaxArrowButtons(int param_1, ...);
 
+            void __cdecl ActionQueueChangeTaxes();
+
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_TaxArrowButtons(int param_1, ...);
 
+            void __cdecl ActionChangeTaxes(int playerID, int taxesSetting);
+
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_ChangeRations(int param_1, ...);
+
+            void __cdecl ActionChangeRations(int playerID, int rationsSetting);
 
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender(int param_1, ...);
 
@@ -96,11 +136,26 @@ namespace UI {
 
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_BuySellMenuButtonsAndHands(int param_1, ...);
 
+            void __cdecl SetStorageMarketFailState(StorageMarketFailStateEnum state, ResourceType resource);
+
+            void __cdecl ActionBuyOrSell(int playerID, int buyOrSell, ResourceType resourceType);
+
+            void __cdecl ActionAcquireAmmunitionOrPlanToBuyStone(int param_1, int param_2);
+
+            short* __cdecl ActionSelectionReplenishAmmo(int playerID, int param_2);
+
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep();
+
+            void __cdecl ActionSetBuildingSleepState(int playerID, int buildingType);
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_RepairBuildingButton();
 
+            void __cdecl ActionRepairTower(
+                int playerID, int buildingID, int requiredWood, int requiredStone, int gameObjectID);
+
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton(int param_1, ...);
+
+            void __cdecl ActionReleaseDogs(int displayColor, int buildingID, int buildingUID);
 
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_OutpostUnitSelection(int param_1, ...);
 

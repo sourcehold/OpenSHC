@@ -16,8 +16,8 @@ OpenSHC::Map::Entities::EntityState::angleToRotationFrameIndex
     OpenSHC::Map::Entities::EntityState::computeLineOfSightDistance
     OpenSHC::Map::Entities::EntityState::calculateEntityDrawOffset
     OpenSHC::Map::Entities::EntityState::initializeSeagullMovementVector
-    OpenSHC::Map::Version::UpgradeSetCurrentEntityID3000
-    OpenSHC::Map::Version::SetFlagEntityColor
+    OpenSHC::Map::Entities::VersionUpgradeSetCurrentEntityID3000
+    OpenSHC::Map::Entities::VersionUpgradeSetFlagEntityColor
     OpenSHC::Map::Entities::EntityState::removeEntityFromTileLinkedList
     OpenSHC::Map::Entities::EntityState::EntityState
     OpenSHC::Map::Entities::EntityState::activateProjectileEntity
@@ -25,7 +25,7 @@ OpenSHC::Map::Entities::EntityState::angleToRotationFrameIndex
     OpenSHC::Map::Entities::EntityState::initializeProjectileVelocities
     OpenSHC::Map::Entities::EntityState::handleProjectileWallBounce
     OpenSHC::Map::Entities::EntityState::arrowShootingRelated
-    OpenSHC::Map::Version::DeleteSeagull
+    OpenSHC::Map::Entities::VersionUpgradeDeleteSeagull
     OpenSHC::Map::Entities::EntityState::spawnProjectileEntity
     OpenSHC::Map::Entities::SomeFireSpreadFunction
     OpenSHC::Map::Entities::IgniteFireAtMiniTile
@@ -227,26 +227,26 @@ OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingTyp
     OpenSHC::Map::Buildings::BuildingsState::updateEnemyBuildings
     OpenSHC::Map::Buildings::BuildingsState::aiFindBuildingToAttack
     OpenSHC::Map::Buildings::BuildingsState::findClosestEnemyBuildingWithinRadius
-    OpenSHC::Map::Version::SetUndamagedBuildingHealthToValue
-    OpenSHC::Map::Version::UpgradeFirst9Buildings
-    OpenSHC::Map::Version::UpgradeBuildingField1
-    OpenSHC::Map::Version::UpgradeBuildingFlag1
-    OpenSHC::Map::Version::UpgradeBuildingProperties1
-    OpenSHC::Map::Version::SetDairyCheeseToZero
-    OpenSHC::Map::Version::UpgradeTowerLogicLayer
-    OpenSHC::Map::Version::SetHovelBuildOrder
-    OpenSHC::Map::Version::SetBuildingsEmployeeCountToValue
-    OpenSHC::Map::Version::UpgradeBuildingField2
-    OpenSHC::Map::Version::UpgradeSolitaryMapBuildingField3
-    OpenSHC::Map::Version::UpgradeLogicAndDisplayLayerForDairyFarms
-    OpenSHC::Map::Version::UpgradeDestroyDrawbridgesInFirst10Buildings
-    OpenSHC::Map::Version::UpgradePitchDitchBuildingIntoPitchDitchObject
-    OpenSHC::Map::Version::UpgradeKillingPitField
-    OpenSHC::Map::Version::UpgradeBuildingField4
-    OpenSHC::Map::Version::UpgradeClearBuildings1000AndHigher
-    OpenSHC::Map::Version::UpgradeKnightsAndStables
-    OpenSHC::Map::Version::UpgradeOutpostField
-    OpenSHC::IO::SwapInts
+    OpenSHC::Map::Buildings::VersionUpgradeSetUndamagedBuildingHealthToValue
+    OpenSHC::Map::Buildings::VersionUpgradeFirst9Buildings
+    OpenSHC::Map::Buildings::VersionUpgradeBuildingField1
+    OpenSHC::Map::Buildings::VersionUpgradeBuildingFlag1
+    OpenSHC::Map::Buildings::VersionUpgradeBuildingProperties1
+    OpenSHC::Map::Buildings::VersionUpgradeSetDairyCheeseToZero
+    OpenSHC::Map::Buildings::VersionUpgradeTowerLogicLayer
+    OpenSHC::Map::Buildings::VersionUpgradeSetHovelBuildOrder
+    OpenSHC::Map::Buildings::VersionUpgradeSetBuildingsEmployeeCountToValue
+    OpenSHC::Map::Buildings::VersionUpgradeUpgradeBuildingField2
+    OpenSHC::Map::Buildings::VersionUpgradeSolitaryMapBuildingField3
+    OpenSHC::Map::Buildings::VersionUpgradeLogicAndDisplayLayerForDairyFarms
+    OpenSHC::Map::Buildings::VersionUpgradeDestroyDrawbridgesInFirst10Buildings
+    OpenSHC::Map::Buildings::VersionUpgradePitchDitchBuildingIntoPitchDitchObject
+    OpenSHC::Map::Buildings::VersionUpgradeKillingPitField
+    OpenSHC::Map::Buildings::VersionUpgradeBuildingField4
+    OpenSHC::Map::Buildings::VersionUpgradeClearBuildings1000AndHigher
+    OpenSHC::Map::Buildings::VersionUpgradeKnightsAndStables
+    OpenSHC::Map::Buildings::VersionUpgradeOutpostField
+    OpenSHC::Map::Buildings::SwapInts
     OpenSHC::Map::Buildings::BuildingsState::BuildingsState
     OpenSHC::Map::Buildings::BuildingsState::destroyBuilding
     OpenSHC::Map::Buildings::BuildingsState::destroyBuildings
@@ -465,9 +465,9 @@ OpenSHC::Audio::SFX::SFXState::Constructor_SFXState_resetAmbientEventCounters
     OpenSHC::Audio::SFX::SFXState::playSFXWeAreUnderAttack
     OpenSHC::Audio::ResetGreatestLordGenieSpeechState
     OpenSHC::Audio::SFX::ComputePlayerPoints1
-    OpenSHC::Game::UpdateUnitValueLoss
-    OpenSHC::Map::Version::UpdateUnitLossData
-    OpenSHC::Map::Version::UpdateDestroyedBuildingCountData
+    OpenSHC::Audio::SFX::ProcessUnitValueLoss
+    OpenSHC::Audio::SFX::ProcessUnitLossData
+    OpenSHC::Audio::SFX::VersionUpgradeDestroyedBuildingCountData
     OpenSHC::Audio::SFX::UpdateUnitLossSpeechFeedback_RelativeValueForGenie
     OpenSHC::Audio::SFX::SFXState::SFXState
 # span 5: 44 functions with a .cpp, 0 without
@@ -548,9 +548,9 @@ OpenSHC::Game::GameStateStructures::getSellResourceAmount
     OpenSHC::Game::GameStateStructures::computeArmySizeLimit
     OpenSHC::Game::GameStateStructures::handleActivateTacticalPowers
     OpenSHC::Game::GameStateStructures::renderDebugDataCurrentPlayerData
-    OpenSHC::Map::Version::ValidateLadyAndJesterUnitRefs
-    OpenSHC::Map::Version::InitPopularityAndRecruitableDefaults
-    OpenSHC::Map::Version::ResetTeams
+    OpenSHC::Game::VersionUpgradeValidateLadyAndJesterUnitRefs
+    OpenSHC::Game::VersionUpgradeInitPopularityAndRecruitableDefaults
+    OpenSHC::Game::VersionUpgradeResetTeams
     OpenSHC::Game::GameStateStructures::addBuildingInRegistry
     OpenSHC::Game::GameStateStructures::resetBuildingsCurrentIndexCounter
     OpenSHC::Game::GameStateStructures::selectARandomBuildingOwnedByPlayer
@@ -612,46 +612,46 @@ OpenSHC::UI::Drawing::ButtonGmData::getPictureNumberInGm
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Min1
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_UnknownMin1Unk
-    OpenSHC::UI::Helpers::IsEuroUnitRecruitableUnk
-    OpenSHC::UI::Helpers::GetUnitRecruitPermission
-    OpenSHC::Synchrony::Actions::ProcessRecruitUnit
-    OpenSHC::UI::Helpers::HasEnoughGold
-    OpenSHC::UI::Helpers::CheckIfEnoughGoldForLadderman
-    OpenSHC::UI::Helpers::CheckIfEnoughGoldForMonk
-    OpenSHC::UI::Helpers::CheckGoldResource
-    OpenSHC::UI::Helpers::CheckIfEnoughGoldForTunneler
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::IsEuroUnitRecruitableUnk
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::GetUnitRecruitPermission
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionRecruitUnit
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::HasEnoughGold
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForLadderman
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForMonk
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckGoldResource
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForTunneler
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_WorkshopWeaponSelection
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_WorkshopWeaponSelection
-    OpenSHC::Synchrony::Actions::SetBuildingProductionType
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionSetBuildingProductionType
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_DrawbridgeOpenClose
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_DrawbridgeOpenClose
-    OpenSHC::Synchrony::Actions::OpenOrCloseDrawbridge
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionOpenOrCloseDrawbridge
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_GatehouseOpenClose
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_GatehouseOpenClose
-    OpenSHC::Synchrony::Actions::GateOpenOrClose
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionGateOpenOrClose
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_TaxSlider
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_HorizontalSlider
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_TaxArrowButtons
-    OpenSHC::Synchrony::Commands::QueueChangeTaxes
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionQueueChangeTaxes
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_TaxArrowButtons
-    OpenSHC::Synchrony::Actions::ChangeTaxes
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionChangeTaxes
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_ChangeRations
-    OpenSHC::Synchrony::Actions::ChangeRations
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionChangeRations
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_SelectBuySellGoods
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_SelectBuySellGoods
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_BuySellMenuButtonsAndHands
-    OpenSHC::UI::Actions::SetStorageMarketFailState
-    OpenSHC::Synchrony::Actions::ProcessBuyOrSell
-    OpenSHC::Synchrony::Actions::TryAcquireAmmunitionOrPlanToBuyStone
-    OpenSHC::Synchrony::Actions::SelectionReplenishAmmo
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetStorageMarketFailState
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionBuyOrSell
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionAcquireAmmunitionOrPlanToBuyStone
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionSelectionReplenishAmmo
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep
-    OpenSHC::Synchrony::Actions::ProcessBuildingSleepUpdate
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionSetBuildingSleepState
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_RepairBuildingButton
-    OpenSHC::Synchrony::Actions::ProcessTowerRepair
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionRepairTower
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton
-    OpenSHC::Synchrony::Actions::ProcessReleaseDogs
+    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::ActionReleaseDogs
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_OutpostUnitSelection
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_OutpostUnitSelection
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_OutpostSliderSize
@@ -720,8 +720,8 @@ OpenSHC::IO::LowLevelMemory::fillMemory_setMemoryToValue_0x001
     OpenSHC::Util::Timing::Stopwatch::Stopwatch
     OpenSHC::Util::Timing::Stopwatch::start
     OpenSHC::Util::Timing::Stopwatch::stop
-    OpenSHC::Rendering::TicksStartCounter
-    OpenSHC::UI::Helpers::TicksSinceCounterStart
+    OpenSHC::Util::Timing::TicksStartCounter
+    OpenSHC::Util::Timing::TicksSinceCounterStart
     OpenSHC::IO::FilePackager::FilePackager
     OpenSHC::IO::FilePackager::copyFromOldToNewMapDirectory
     OpenSHC::IO::DecoderState::DecoderState
@@ -952,7 +952,7 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::Commands::ActiveTacticalPowers
     OpenSHC::Synchrony::GameSynchronyState::checkSkirmishGameDefeat
     OpenSHC::Synchrony::GameSynchronyState::getLordTypeForPlayer
-    OpenSHC::Map::Version::UpgradeOldSection1124
+    OpenSHC::Synchrony::VersionUpgradeOldSection1124
     OpenSHC::Game::Skirmish::SkirmishLobbySetupStructure::commitSkirmishSettings
     OpenSHC::Synchrony::GameSynchronyState::initializeFinalResultsForActivePlayers
     OpenSHC::IO::Base64EncodeInit
@@ -969,7 +969,7 @@ OpenSHC::Synchrony::GameSynchronyState::computeLatencyAdjustmentFromMatchTimes
     OpenSHC::Synchrony::GameSynchronyState::processSyncPacket
     OpenSHC::Synchrony::GameSynchronyState::sendSyncPacket126
     OpenSHC::Synchrony::GameSynchronyState::computeAndSetLatencyInformation
-    OpenSHC::Synchrony::MemCopyFromParameter
+    OpenSHC::Synchrony::Commands::MemCopyFromParameter
     OpenSHC::Synchrony::GameSynchronyState::renderDebugDataNetwork
     OpenSHC::Synchrony::GameSynchronyState::queueCommand
     OpenSHC::Synchrony::GameSynchronyState::processWaitingCommands
@@ -1187,10 +1187,10 @@ OpenSHC::Map::LandscapeState::getValueFrom0UpTo3ForTreeTypeAndTreeStage
     OpenSHC::Map::LandscapeState::selectClosestAppleTree
     OpenSHC::Map::LandscapeState::resetWind
     OpenSHC::Map::LandscapeState::updateWind
-    OpenSHC::Map::Version::UpdateFixTrees2
-    OpenSHC::Map::Version::UpgradeRemoveCertainRockTypesUnk
-    OpenSHC::Map::Version::UpdateTreesOfCertainTypes
-    OpenSHC::Map::Version::UpgradeRemoveRocksBeyond1000
+    OpenSHC::Map::Trees::VersionUpgradeFixTrees2
+    OpenSHC::Map::Rocks::VersionUpgradeRemoveCertainRockTypesUnk
+    OpenSHC::Map::Trees::VersionUpgradeOfCertainTypes
+    OpenSHC::Map::Rocks::UpgradeRemoveRocksBeyond1000
     OpenSHC::Map::LandscapeState::LandscapeState
     OpenSHC::Map::LandscapeState::updateTreeStage
 # span 16: 200 functions with a .cpp, 0 without
@@ -1314,15 +1314,15 @@ OpenSHC::Map::TileMapState::setupLogicalMapBorders
     OpenSHC::UI::HoveredState::createHoverStateElement
     OpenSHC::Map::TileMapState::spreadFlagPlacementAlgorithm
     OpenSHC::Map::TileMapState::spreadBrazierPlacementAlgorithm
-    OpenSHC::Map::Version::UpgradeMapLogicToVersion_125
-    OpenSHC::Map::Version::UpgradeMapLogicToVersion_Unknown1
-    OpenSHC::Map::Version::UpgradeMapLogicToVersion_Unknown2
-    OpenSHC::Map::Version::UpgradeMapLogicToVersion_128
-    OpenSHC::Map::Version::UpgradeMapLogicToVersion_102
-    OpenSHC::Map::Version::UpgradeMapLogicToVersion_120
-    OpenSHC::Map::Version::UpgradeMapLogicToVersion_145
-    OpenSHC::Map::Version::UpgradeMapLogicToVersion_147
-    OpenSHC::Map::Version::UpgradeMapLogicToVersion_Unknown3
+    OpenSHC::Map::UpgradeMapLogicToVersion_125
+    OpenSHC::Map::UpgradeMapLogicToVersion_Unknown1
+    OpenSHC::Map::UpgradeMapLogicToVersion_Unknown2
+    OpenSHC::Map::UpgradeMapLogicToVersion_128
+    OpenSHC::Map::UpgradeMapLogicToVersion_102
+    OpenSHC::Map::UpgradeMapLogicToVersion_120
+    OpenSHC::Map::UpgradeMapLogicToVersion_145
+    OpenSHC::Map::UpgradeMapLogicToVersion_147
+    OpenSHC::Map::UpgradeMapLogicToVersion_Unknown3
     OpenSHC::Map::TileMapState::forceFullTileMapRedraw
     OpenSHC::Map::TileMapState::useEraserBrush
     OpenSHC::Map::TileMapState::updateShowHiLayerOrResetChangedLayer
@@ -1471,7 +1471,7 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UnitsState::transferNonCourtUnitsToPlayer
     OpenSHC::Map::Units::UnitsState::makeCourtMemberUnitsDisappearAndSwapAllOtherUnitsOwnership
     OpenSHC::Map::Units::UnitsState::makeUnitsDisappearThatCannotReachTheKeep
-    OpenSHC::Map::Navigation::UpdateLadderman_SetClimbData
+    OpenSHC::Map::Units::UpdateLaddermanSetClimbData
     OpenSHC::Map::Units::DetachLadderman
     OpenSHC::Map::Units::UpdateSiegeTent
     OpenSHC::Map::Units::UnitsState::setRandomNumberOnCows
@@ -1605,19 +1605,19 @@ OpenSHC::Map::Units::UnitsState::makeUnitStopWalkingByClearingPathProgressState
     OpenSHC::Map::Units::UnitsState::findActiveSiegeEngineForTribe
     OpenSHC::Map::Units::UnitsState::getLivingSelectableUnit
     OpenSHC::Map::Units::UnitsState::renderDebugDataUnitData
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_117
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_UnknownVersion2
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_114
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_112
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_100
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_UnknownVersion1
-    OpenSHC::Map::Version::UpgradeMapUnitsAttackTileLogicTo_122
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_130
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_149
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_154
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_155
-    OpenSHC::Map::Version::UpgradeMapUnitsLordHealthTo_169
-    OpenSHC::Map::Version::UpgradeMapUnitsTo_170
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_117
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_UnknownVersion2
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_114
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_112
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_100
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_UnknownVersion1
+    OpenSHC::Map::Units::UpgradeMapUnitsAttackTileLogicTo_122
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_130
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_149
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_154
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_155
+    OpenSHC::Map::Units::VersionUpgradeMapUnitsLordHealthTo_169
+    OpenSHC::Map::Units::UpgradeMapUnitsTo_170
     OpenSHC::Map::Units::UnitsState::UnitsState
     OpenSHC::Map::Units::UnitsState::setUnitValues
     OpenSHC::Map::Units::UnitsState::commitPendingUnitPosition

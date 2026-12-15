@@ -9,9 +9,6 @@
 #pragma once
 
 #include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
-#include "OpenSHC/Map/Buildings/BuildingType.hpp"
-#include "OpenSHC/Map/Units/EuroRecruitableState.hpp"
-#include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "WinDef.h"
@@ -20,9 +17,6 @@ namespace UI {
     namespace Helpers {
 
         using OpenSHC::Map::Buildings::BuildingFailReasonEnum;
-        using OpenSHC::Map::Buildings::BuildingType;
-        using OpenSHC::Map::Units::EuroRecruitableState;
-        using OpenSHC::Map::Units::UnitType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         void __cdecl LoadTGX_shc_back();
@@ -63,31 +57,13 @@ namespace UI {
 
         HCURSOR __cdecl SetCursorDependingOnProgramState();
 
-        EuroRecruitableState __cdecl IsEuroUnitRecruitableUnk(int barrackUnitIdUnk);
-
-        EuroRecruitableState __cdecl GetUnitRecruitPermission(UnitType unitType);
-
-        BOOLEnum __cdecl HasEnoughGold(int param_1);
-
-        void __cdecl CheckIfEnoughGoldForLadderman();
-
-        void __cdecl CheckIfEnoughGoldForMonk();
-
-        BOOLEnum __cdecl CheckGoldResource(UnitType param_1);
-
-        void __cdecl CheckIfEnoughGoldForTunneler();
-
         void __cdecl SetEnoughGoldForRequestedUnitToTrueUnk();
 
         void __cdecl DisableMercPostPortraits();
 
-        BOOLEnum __cdecl TicksSinceCounterStart();
-
         void __cdecl SetupPreviewMinimapDataUnk();
 
         void __cdecl ShowProgressBarSaveLoadDialog(int param_1);
-
-        void __cdecl BuildEnemyPlayerList();
 
         void __cdecl ClearLobbyHoveredAI();
 
@@ -98,22 +74,6 @@ namespace UI {
         void __cdecl RestoreScenarioGold();
 
         void __cdecl CaptureCurrentTimeToUnknownTime01();
-
-        void __cdecl InitTutorialStepTransition(int param_1);
-
-        undefined4 __cdecl GetCurrentTutorialStep();
-
-        void __cdecl RecordTutorialPlayerAction(int param_1);
-
-        void __cdecl SetTutorialBuildingActionState(int param_1, BuildingType buildingType);
-
-        void __cdecl ResetTutorialActionTrackers();
-
-        void __cdecl InitTutorialState();
-
-        void __cdecl SetTutorialHintActiveWithTimestamp();
-
-        void __cdecl UpdateTutorialStepAndProgress();
 
         void __cdecl ParseCampaignMapHotspotBitmap();
 

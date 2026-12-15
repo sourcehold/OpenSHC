@@ -3,6 +3,7 @@
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed278c.hpp"
 #include "OpenSHC/Globals/DAT_MouseState.hpp"
@@ -18,7 +19,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004E1AA0
         void UnusedExtremeAd::MenuView_UnusedExtremeAd_DoEveryFrame()
         {
-            if (!MACRO_CALL(UI::Helpers_Func::TicksSinceCounterStart)()) {
+            if (!MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
                 return;
             }
             if (DAT_MouseState::instance.rightClickStop) {
@@ -32,9 +33,9 @@ namespace UI {
                     DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 1;
                 }
             }
-            MACRO_CALL(Rendering_Func::ProcessCreditsScriptCommands)();
+            MACRO_CALL(OpenSHC::UI::Credits_Func::ProcessCreditsScriptCommands)();
             if (DAT_UnknownBinkIndex::instance < DAT_UnknownBinkCount::instance) {
-                MACRO_CALL(Rendering_Func::RenderActiveCreditsElements)();
+                MACRO_CALL(OpenSHC::UI::Credits_Func::RenderActiveCreditsElements)();
             }
             ++INT_00ed3140::instance;
             if (DAT_UnknownBinkIndex::instance >= DAT_UnknownBinkCount::instance) {

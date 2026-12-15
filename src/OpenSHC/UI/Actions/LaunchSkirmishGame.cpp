@@ -22,6 +22,7 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/AI/AIType.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -260,7 +261,7 @@ namespace UI {
             DAT_GameState::instance.playerDataArray[playerID].aiType = AI::AIT_NULL;
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1
                 || DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0) {
-                int const position = MACRO_CALL(Synchrony_Func::GetPlayerPosition)(playerID);
+                int const position = MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::GetPlayerPosition)(playerID);
                 swapTargets[playerID] = position;
                 if (playerID == position) {
                     MACRO_CALL_MEMBER(Game::GameStateStructures_Func::swapOwnership, DAT_GameState::ptr)(
@@ -292,7 +293,7 @@ namespace UI {
 
         for (; playerID < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++playerID) {
             if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
-                int const position = MACRO_CALL(Synchrony_Func::GetPlayerPosition)(playerID);
+                int const position = MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::GetPlayerPosition)(playerID);
                 int const x = keepPositions[position].x;
                 int const y = keepPositions[position].y;
                 DAT_GameState::instance.playerDataArray[playerID].tacticalPowersBarLevel = 0;
@@ -319,7 +320,7 @@ namespace UI {
                         DAT_BuildingsState::instance.buildings[keep].y + 2);
                 }
             } else if (DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0) {
-                int const position = MACRO_CALL(Synchrony_Func::GetPlayerPosition)(playerID);
+                int const position = MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::GetPlayerPosition)(playerID);
                 DAT_GameState::instance.playerDataArray[playerID].field_0x229c
                     = DAT_GameSynchronyState::instance.skirmishPoints;
                 DAT_TileMapState::instance.clearKeepFootprintOnPlace = 1;
@@ -493,7 +494,7 @@ namespace UI {
         DAT_GameState::instance.mapAndTime.euroRecruitableCopy_index_1_a = TRUE;
         DAT_GameState::instance.mapAndTime.euroRecruitableCopy_index_3_a_and_6_b = TRUE;
         DAT_GameState::instance.mapAndTime.euroRecruitableCopy_index_6_c = TRUE;
-        MACRO_CALL(Synchrony_Func::SetAIPlayerNickNames)();
+        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::SetAIPlayerNickNames)();
         if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER
             && DAT_GameSynchronyState::instance.currentPlayerSlotID == 0) {
             DAT_GameState::instance.playerDataArray[0].playerDeathRelated = 1;

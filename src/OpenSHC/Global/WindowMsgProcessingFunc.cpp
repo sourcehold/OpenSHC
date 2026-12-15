@@ -24,6 +24,7 @@
 #include "OpenSHC/UI/MenuItems/NewEventCondition.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Coordinates/XYPairShort.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -283,7 +284,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
              */
             if (!(lParam & 0x40000000U)) {
                 if (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL) {
-                    _tutorialStep = MACRO_CALL(UI::Helpers_Func::GetCurrentTutorialStep)();
+                    _tutorialStep = MACRO_CALL(OpenSHC::UI::Tutorial_Func::GetCurrentTutorialStep)();
                     if (_tutorialStep >= 29) {
                         MACRO_CALL_MEMBER(Map::TileMapState_Func::toggleFlatView, DAT_TileMapState::ptr)(
                             DAT_TileMapState::instance.flatViewToggleValue1 ^ 1);

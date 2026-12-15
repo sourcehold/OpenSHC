@@ -47,7 +47,7 @@ namespace Game {
         if (DAT_SkMasters2Data::instance.count < 250) {
             DAT_SkMasters2Data::instance.count++;
         }
-        MACRO_CALL(IO_Func::WriteSkMasters2)();
+        MACRO_CALL(OpenSHC::Game::Skirmish_Func::WriteSkMasters2)();
     }
 
 }

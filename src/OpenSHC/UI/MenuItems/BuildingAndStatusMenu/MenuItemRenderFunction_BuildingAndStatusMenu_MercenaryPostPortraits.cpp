@@ -43,7 +43,8 @@ namespace UI {
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     Map::Units::EuroRecruitableState const permission
-                        = MACRO_CALL(Helpers_Func::GetUnitRecruitPermission)((Map::Units::UnitType)unitType);
+                        = MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::GetUnitRecruitPermission)(
+                            (Map::Units::UnitType)unitType);
                     if (DAT_ButtonCurrentlyInteracting::instance) {
                         INT_00df3350::instance = unitType - Map::Units::UT_A_ARCHER;
                     }

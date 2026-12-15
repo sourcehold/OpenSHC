@@ -10,6 +10,10 @@
 
 #include "OpenSHC/UI/Drawing.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
+
+#include "WinDef.h"
+#include "ddraw.h"
+#include "winnt.h"
 namespace OpenSHC {
 namespace UI {
     namespace Drawing_Func {
@@ -68,6 +72,10 @@ namespace UI {
             &OpenSHC::UI::Drawing::TransformToCurrentModeColor)
         TransformToCurrentModeColor;
 
+        MACRO_FUNCTION_RESOLVER(HRESULT(__stdcall*)(DDSURFACEDESC* displayDesc, LPVOID userParam), false,
+            Address::SHC_3BB0A8C1_0x00467BC0, &OpenSHC::UI::Drawing::EnumDisplayModesCallback)
+        EnumDisplayModesCallback;
+
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int progressValueUnk), false, Address::SHC_3BB0A8C1_0x00493690,
             &OpenSHC::UI::Drawing::RenderLoadAndSaveBar)
         RenderLoadAndSaveBar;
@@ -75,14 +83,6 @@ namespace UI {
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int textNumInGroup), false, Address::SHC_3BB0A8C1_0x004BA910,
             &OpenSHC::UI::Drawing::RenderScenarioButtonWithText)
         RenderScenarioButtonWithText;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, int param_2), false, Address::SHC_3BB0A8C1_0x004BC790,
-            &OpenSHC::UI::Drawing::RenderAnimatedTutorialFloatOverlay)
-        RenderAnimatedTutorialFloatOverlay;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x004BC910,
-            &OpenSHC::UI::Drawing::RenderTutorialFloatForUIElement)
-        RenderTutorialFloatForUIElement;
 
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004D5810, &OpenSHC::UI::Drawing::RenderGreatestLordScreen)

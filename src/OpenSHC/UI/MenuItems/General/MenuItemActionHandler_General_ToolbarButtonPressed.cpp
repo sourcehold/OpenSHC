@@ -12,6 +12,7 @@
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Audio/SFX/ResourceLackSFX.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -73,14 +74,14 @@ namespace UI {
                 return;
             }
             if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                if (!MACRO_CALL(OpenSHC::Game_Func::Tutorial_IsActionAllowed)(1,
+                if (!MACRO_CALL(OpenSHC::UI::Tutorial_Func::Tutorial_IsActionAllowed)(1,
                         MACRO_CALL_MEMBER(
                             OpenSHC::Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
                             DAT_BuildingsState::ptr)(buttonID))) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTutorialHintActiveWithTimestamp)();
+                    MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialHintActiveWithTimestamp)();
                     return;
                 }
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTutorialBuildingActionState)(6,
+                MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(6,
                     MACRO_CALL_MEMBER(
                         OpenSHC::Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
                         DAT_BuildingsState::ptr)(buttonID));

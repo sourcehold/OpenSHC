@@ -8,13 +8,10 @@
 
 #pragma once
 
+#include "crtdefs.h"
 namespace OpenSHC {
 namespace Synchrony {
     namespace Commands {
-
-        void __cdecl QueueChangeGameIntensityOrBalance();
-
-        void __cdecl QueueChangeTaxes();
 
         void __cdecl InitialAnnounceReply();
 
@@ -173,6 +170,8 @@ namespace Synchrony {
         void __cdecl UpdateSkirmishGameMenuFaceBitmap();
 
         void __cdecl ActiveTacticalPowers();
+
+        void __cdecl MemCopyFromParameter(char* dest, size_t size, undefined4 playerID);
 
         void __cdecl InitialAnnounceToHost();
 

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
@@ -52,7 +53,7 @@ namespace Synchrony {
             .DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState::instance.DAT_GameCommandParam0]
             = DAT_GameSynchronyState::instance.currentAIArray[DAT_GameSynchronyState::instance.DAT_GameCommandParam0]
             > 0;
-        MACRO_CALL(OpenSHC::Synchrony_Func::PutPlayerIntoRandomSlot)(
+        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::PutPlayerIntoRandomSlot)(
             DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
     }
 

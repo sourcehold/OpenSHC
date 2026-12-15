@@ -838,12 +838,12 @@ enum {
     // location: OpenSHC/Map/Entities/EntityState
     // type: function
     SHC_3BB0A8C1_0x00403790 = 0x00403790,
-    // label: UpgradeSetCurrentEntityID3000
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeSetCurrentEntityID3000
+    // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x004038A0 = 0x004038A0,
-    // label: SetFlagEntityColor
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeSetFlagEntityColor
+    // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x004038B0 = 0x004038B0,
     // label: removeEntityFromTileLinkedList
@@ -1506,8 +1506,8 @@ enum {
     // location: OpenSHC/Map/Entities/EntityState
     // type: function
     SHC_3BB0A8C1_0x00404A10 = 0x00404A10,
-    // label: DeleteSeagull
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeDeleteSeagull
+    // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x00404A70 = 0x00404A70,
     // label: spawnProjectileEntity
@@ -2802,8 +2802,8 @@ enum {
     // location: OpenSHC/Map/Entities/EntityState
     // type: function
     SHC_3BB0A8C1_0x004081E0 = 0x004081E0,
-    // label: UpgradeFirst25Entities
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeFirst25Entities
+    // location: OpenSHC/Map/Entities
     // type: function
     SHC_3BB0A8C1_0x00408250 = 0x00408250,
     // label: spawnEntityEffect2
@@ -6586,26 +6586,26 @@ enum {
     // location: OpenSHC/Map/Buildings/BuildingsState
     // type: function
     SHC_3BB0A8C1_0x00419FA0 = 0x00419FA0,
-    // label: SetUndamagedBuildingHealthToValue
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeSetUndamagedBuildingHealthToValue
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A060 = 0x0041A060,
-    // label: UpgradeFirst9Buildings
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeFirst9Buildings
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A0A0 = 0x0041A0A0,
     // type: function
     SHC_3BB0A8C1_0x0041A0B0 = 0x0041A0B0,
-    // label: UpgradeBuildingField1
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeBuildingField1
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A0D0 = 0x0041A0D0,
-    // label: UpgradeBuildingFlag1
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeBuildingFlag1
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A100 = 0x0041A100,
-    // label: UpgradeBuildingProperties1
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeBuildingProperties1
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A140 = 0x0041A140,
     // type: /pointer
@@ -6822,66 +6822,66 @@ enum {
     SHC_3BB0A8C1_0x0041A2AE = 0x0041A2AE,
     // type: /byte
     SHC_3BB0A8C1_0x0041A2AF = 0x0041A2AF,
-    // label: SetDairyCheeseToZero
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeSetDairyCheeseToZero
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A2B0 = 0x0041A2B0,
-    // label: UpgradeTowerLogicLayer
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeTowerLogicLayer
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A2E0 = 0x0041A2E0,
-    // label: SetHovelBuildOrder
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeSetHovelBuildOrder
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A340 = 0x0041A340,
-    // label: SetBuildingsEmployeeCountToValue
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeSetBuildingsEmployeeCountToValue
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A390 = 0x0041A390,
-    // label: UpgradeBuildingField2
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeUpgradeBuildingField2
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A3C0 = 0x0041A3C0,
-    // label: UpgradeSolitaryMapBuildingField3
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeSolitaryMapBuildingField3
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A3F0 = 0x0041A3F0,
-    // label: UpgradeLogicAndDisplayLayerForDairyFarms
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeLogicAndDisplayLayerForDairyFarms
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A420 = 0x0041A420,
-    // label: UpgradeDestroyDrawbridgesInFirst10Buildings
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeDestroyDrawbridgesInFirst10Buildings
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A460 = 0x0041A460,
-    // label: UpgradePitchDitchBuildingIntoPitchDitchObject
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradePitchDitchBuildingIntoPitchDitchObject
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A520 = 0x0041A520,
-    // label: UpgradeKillingPitField
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeKillingPitField
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A5C0 = 0x0041A5C0,
-    // label: UpgradeBuildingField4
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeBuildingField4
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A5F0 = 0x0041A5F0,
-    // label: UpgradeClearBuildings1000AndHigher
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeClearBuildings1000AndHigher
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A620 = 0x0041A620,
-    // label: UpgradeKnightsAndStables
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeKnightsAndStables
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A650 = 0x0041A650,
     // type: function
     SHC_3BB0A8C1_0x0041A680 = 0x0041A680,
-    // label: UpgradeOutpostField
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeOutpostField
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A710 = 0x0041A710,
     // label: SwapInts
-    // location: OpenSHC/IO
+    // location: OpenSHC/Map/Buildings
     // type: function
     SHC_3BB0A8C1_0x0041A740 = 0x0041A740,
     // label: Constructor_BuildingsState
@@ -7882,7 +7882,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00427320 = 0x00427320,
     // label: InitSkirmishLobbyData
-    // location: OpenSHC/Synchrony
+    // location: OpenSHC/UI/MenuItems/LobbyMenu
     // type: function
     SHC_3BB0A8C1_0x004274F0 = 0x004274F0,
     // label: MenuView_General_DoInitial_DefaultMainMenuStructure
@@ -7937,7 +7937,7 @@ enum {
     // type: /byte
     SHC_3BB0A8C1_0x0042804F = 0x0042804F,
     // label: ResetAiVariationArrayValue
-    // location: OpenSHC/Synchrony
+    // location: OpenSHC/UI/MenuItems/LobbyMenu
     // type: function
     SHC_3BB0A8C1_0x00428050 = 0x00428050,
     // label: MenuItemRenderFunction_General_MenuMiniMap
@@ -7945,13 +7945,13 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00428150 = 0x00428150,
     // label: PutPlayerIntoRandomSlot
-    // location: OpenSHC/Synchrony
+    // location: OpenSHC/UI/MenuItems/LobbyMenu
     // type: function
     SHC_3BB0A8C1_0x00428480 = 0x00428480,
     // type: function
     SHC_3BB0A8C1_0x00428590 = 0x00428590,
     // label: RemovePositionOfPlayer
-    // location: OpenSHC/Synchrony/Actions
+    // location: OpenSHC/UI/MenuItems/LobbyMenu
     // type: function
     SHC_3BB0A8C1_0x004285C0 = 0x004285C0,
     // label: MenuItemRenderFunction_LobbyMenu_MapDesc
@@ -7985,7 +7985,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00428AC0 = 0x00428AC0,
     // label: QueueChangeGameIntensityOrBalance
-    // location: OpenSHC/Synchrony/Commands
+    // location: OpenSHC/UI/MenuItems/LobbyMenu
     // type: function
     SHC_3BB0A8C1_0x00429630 = 0x00429630,
     // label: CallbackSetMultiplayerSpeedLevel
@@ -7993,7 +7993,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00429650 = 0x00429650,
     // label: SetupSkirmishBalanceAndOrIntensity
-    // location: OpenSHC/Game/Skirmish
+    // location: OpenSHC/UI/MenuItems/LobbyMenu
     // type: function
     SHC_3BB0A8C1_0x00429710 = 0x00429710,
     // type: function
@@ -8045,7 +8045,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0042A840 = 0x0042A840,
     // label: SetAIPlayerNickNames
-    // location: OpenSHC/Synchrony
+    // location: OpenSHC/UI/MenuItems/LobbyMenu
     // type: function
     SHC_3BB0A8C1_0x0042A8E0 = 0x0042A8E0,
     // type: /undefined *32
@@ -8085,7 +8085,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0042AC40 = 0x0042AC40,
     // label: GetPlayerPosition
-    // location: OpenSHC/Synchrony
+    // location: OpenSHC/UI/MenuItems/LobbyMenu
     // type: function
     SHC_3BB0A8C1_0x0042AC60 = 0x0042AC60,
     // type: function
@@ -18278,16 +18278,16 @@ enum {
     // location: OpenSHC/Audio/SFX
     // type: function
     SHC_3BB0A8C1_0x0044A830 = 0x0044A830,
-    // label: UpdateUnitValueLoss
-    // location: OpenSHC/Game
+    // label: ProcessUnitValueLoss
+    // location: OpenSHC/Audio/SFX
     // type: function
     SHC_3BB0A8C1_0x0044AA70 = 0x0044AA70,
-    // label: UpdateUnitLossData
-    // location: OpenSHC/Map/Version
+    // label: ProcessUnitLossData
+    // location: OpenSHC/Audio/SFX
     // type: function
     SHC_3BB0A8C1_0x0044AA80 = 0x0044AA80,
-    // label: UpdateDestroyedBuildingCountData
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeDestroyedBuildingCountData
+    // location: OpenSHC/Audio/SFX
     // type: function
     SHC_3BB0A8C1_0x0044AAA0 = 0x0044AAA0,
     // label: UpdateUnitLossSpeechFeedback_RelativeValueForGenie
@@ -19962,16 +19962,16 @@ enum {
     // location: OpenSHC/Game/GameStateStructures
     // type: function
     SHC_3BB0A8C1_0x0045A060 = 0x0045A060,
-    // label: ValidateLadyAndJesterUnitRefs
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeValidateLadyAndJesterUnitRefs
+    // location: OpenSHC/Game
     // type: function
     SHC_3BB0A8C1_0x0045ACC0 = 0x0045ACC0,
-    // label: InitPopularityAndRecruitableDefaults
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeInitPopularityAndRecruitableDefaults
+    // location: OpenSHC/Game
     // type: function
     SHC_3BB0A8C1_0x0045AD10 = 0x0045AD10,
-    // label: ResetTeams
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeResetTeams
+    // location: OpenSHC/Game
     // type: function
     SHC_3BB0A8C1_0x0045AE00 = 0x0045AE00,
     // label: addBuildingInRegistry
@@ -21973,35 +21973,35 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00464D90 = 0x00464D90,
     // label: IsEuroUnitRecruitableUnk
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00464DA0 = 0x00464DA0,
     // label: GetUnitRecruitPermission
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00464E80 = 0x00464E80,
-    // label: ProcessRecruitUnit
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionRecruitUnit
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00464EF0 = 0x00464EF0,
     // label: HasEnoughGold
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465040 = 0x00465040,
     // label: CheckIfEnoughGoldForLadderman
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465080 = 0x00465080,
     // label: CheckIfEnoughGoldForMonk
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x004650A0 = 0x004650A0,
     // label: CheckGoldResource
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x004650C0 = 0x004650C0,
     // label: CheckIfEnoughGoldForTunneler
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x004650F0 = 0x004650F0,
     // label: MenuItemRenderFunction_BuildingAndStatusMenu_WorkshopWeaponSelection
@@ -22012,8 +22012,8 @@ enum {
     // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465200 = 0x00465200,
-    // label: SetBuildingProductionType
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionSetBuildingProductionType
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x004652A0 = 0x004652A0,
     // label: MenuItemRenderFunction_BuildingAndStatusMenu_DrawbridgeOpenClose
@@ -22024,8 +22024,8 @@ enum {
     // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465360 = 0x00465360,
-    // label: OpenOrCloseDrawbridge
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionOpenOrCloseDrawbridge
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x004653B0 = 0x004653B0,
     // label: MenuItemRenderFunction_BuildingAndStatusMenu_GatehouseOpenClose
@@ -22036,8 +22036,8 @@ enum {
     // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465480 = 0x00465480,
-    // label: GateOpenOrClose
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionGateOpenOrClose
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x004654F0 = 0x004654F0,
     // label: MenuItemActionHandler_BuildingAndStatusMenu_TaxSlider
@@ -22064,24 +22064,24 @@ enum {
     // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x004656A0 = 0x004656A0,
-    // label: QueueChangeTaxes
-    // location: OpenSHC/Synchrony/Commands
+    // label: ActionQueueChangeTaxes
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465700 = 0x00465700,
     // label: MenuItemRenderFunction_BuildingAndStatusMenu_TaxArrowButtons
     // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x004657B0 = 0x004657B0,
-    // label: ChangeTaxes
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionChangeTaxes
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465800 = 0x00465800,
     // label: MenuItemActionHandler_BuildingAndStatusMenu_ChangeRations
     // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465820 = 0x00465820,
-    // label: ChangeRations
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionChangeRations
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465890 = 0x00465890,
     // label: MenuItemRenderFunction_BuildingAndStatusMenu_GeneralButtonRender
@@ -22105,43 +22105,43 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00465A20 = 0x00465A20,
     // label: SetStorageMarketFailState
-    // location: OpenSHC/UI/Actions
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465DB0 = 0x00465DB0,
-    // label: ProcessBuyOrSell
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionBuyOrSell
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465E60 = 0x00465E60,
-    // label: TryAcquireAmmunitionOrPlanToBuyStone
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionAcquireAmmunitionOrPlanToBuyStone
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465F20 = 0x00465F20,
-    // label: SelectionReplenishAmmo
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionSelectionReplenishAmmo
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00465F90 = 0x00465F90,
     // label: MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep
     // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x004660B0 = 0x004660B0,
-    // label: ProcessBuildingSleepUpdate
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionSetBuildingSleepState
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x004660F0 = 0x004660F0,
     // label: MenuItemActionHandler_BuildingAndStatusMenu_RepairBuildingButton
     // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00466160 = 0x00466160,
-    // label: ProcessTowerRepair
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionRepairTower
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00466260 = 0x00466260,
     // label: MenuItemRenderFunction_BuildingAndStatusMenu_RepairBuildingButton
     // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00466320 = 0x00466320,
-    // label: ProcessReleaseDogs
-    // location: OpenSHC/Synchrony/Actions
+    // label: ActionReleaseDogs
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00466430 = 0x00466430,
     // type: function
@@ -22307,7 +22307,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00467B40 = 0x00467B40,
     // label: EnumDisplayModesCallback
-    // location: OpenSHC/Synchrony
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00467BC0 = 0x00467BC0,
     // label: releaseSurfacesAndDirectDraw
@@ -23507,11 +23507,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0046CEF0 = 0x0046CEF0,
     // label: TicksStartCounter
-    // location: OpenSHC/Rendering
+    // location: OpenSHC/Util/Timing
     // type: function
     SHC_3BB0A8C1_0x0046CF10 = 0x0046CF10,
     // label: TicksSinceCounterStart
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/Util/Timing
     // type: function
     SHC_3BB0A8C1_0x0046CF90 = 0x0046CF90,
     // label: Constructor_FilePackager
@@ -26416,8 +26416,8 @@ enum {
     SHC_3BB0A8C1_0x00486ACE = 0x00486ACE,
     // type: /byte
     SHC_3BB0A8C1_0x00486ACF = 0x00486ACF,
-    // label: UpgradeOldSection1124
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeOldSection1124
+    // location: OpenSHC/Synchrony
     // type: function
     SHC_3BB0A8C1_0x00486AD0 = 0x00486AD0,
     // type: function
@@ -26498,7 +26498,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004882A0 = 0x004882A0,
     // label: MemCopyFromParameter
-    // location: OpenSHC/Synchrony
+    // location: OpenSHC/Synchrony/Commands
     // type: function
     SHC_3BB0A8C1_0x00488480 = 0x00488480,
     // label: renderDebugDataNetwork
@@ -29805,11 +29805,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004AC4C0 = 0x004AC4C0,
     // label: RecalculateAllies
-    // location: OpenSHC/Game/Skirmish
+    // location: OpenSHC/UI/MenuItems/Allies
     // type: function
     SHC_3BB0A8C1_0x004AC570 = 0x004AC570,
     // label: BuildEnemyPlayerList
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/Allies
     // type: function
     SHC_3BB0A8C1_0x004AC650 = 0x004AC650,
     // label: MenuModalRenderFunction_Allies
@@ -29821,11 +29821,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004AC7A0 = 0x004AC7A0,
     // label: ProcessAllyAcceptsRequest
-    // location: OpenSHC/Synchrony/Actions
+    // location: OpenSHC/UI/MenuItems/Allies
     // type: function
     SHC_3BB0A8C1_0x004AD110 = 0x004AD110,
     // label: ProcessAllyDeniesRequest2
-    // location: OpenSHC/Synchrony/Actions
+    // location: OpenSHC/UI/MenuItems/Allies
     // type: function
     SHC_3BB0A8C1_0x004AD1E0 = 0x004AD1E0,
     // label: MenuModalRenderFunction_AlliesOrder
@@ -29833,7 +29833,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004AD2B0 = 0x004AD2B0,
     // label: ProcessAllyRequestAttackDefense
-    // location: OpenSHC/Synchrony/Actions
+    // location: OpenSHC/UI/MenuItems/Allies
     // type: function
     SHC_3BB0A8C1_0x004AD2F0 = 0x004AD2F0,
     // label: MenuItemRenderFunction_AlliesOrder_Main
@@ -29844,8 +29844,8 @@ enum {
     // location: OpenSHC/UI/MenuModals/AlliesRequestGoods
     // type: function
     SHC_3BB0A8C1_0x004AD780 = 0x004AD780,
-    // label: ProcessAllyRequestingGoods
-    // location: OpenSHC/Synchrony/Actions
+    // label: ProcessPlayerRequestsGoodsFromAlly
+    // location: OpenSHC/UI/MenuItems/Allies
     // type: function
     SHC_3BB0A8C1_0x004AD7C0 = 0x004AD7C0,
     // label: MenuItemRenderFunction_AlliesSendAndRequestGoods_Main
@@ -29856,8 +29856,8 @@ enum {
     // location: OpenSHC/UI/MenuModals/AlliesSendGoods
     // type: function
     SHC_3BB0A8C1_0x004ADD90 = 0x004ADD90,
-    // label: ProcessAllyGoodsRequest
-    // location: OpenSHC/Synchrony/Actions
+    // label: ProcessPlayerSendGoodsToAlly
+    // location: OpenSHC/UI/MenuItems/Allies
     // type: function
     SHC_3BB0A8C1_0x004ADDD0 = 0x004ADDD0,
     // type: /pointer
@@ -29905,7 +29905,7 @@ enum {
     // type: /byte
     SHC_3BB0A8C1_0x004AE002 = 0x004AE002,
     // label: ProcessAllyDeniesRequest
-    // location: OpenSHC/Synchrony/Actions
+    // location: OpenSHC/UI/MenuItems/Allies
     // type: function
     SHC_3BB0A8C1_0x004AE010 = 0x004AE010,
     // label: MenuModalRenderFunction_ChooseRandomNumberOfEnemies
@@ -34423,43 +34423,43 @@ enum {
     // type: /byte
     SHC_3BB0A8C1_0x004BC5A8 = 0x004BC5A8,
     // label: FileExists
-    // location: OpenSHC/IO
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BC5B0 = 0x004BC5B0,
     // label: InitTutorialStepTransition
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BC5F0 = 0x004BC5F0,
     // label: GetCurrentTutorialStep
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BC620 = 0x004BC620,
     // label: RecordTutorialPlayerAction
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BC630 = 0x004BC630,
     // label: SetTutorialBuildingActionState
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BC690 = 0x004BC690,
     // label: ResetTutorialActionTrackers
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BC6C0 = 0x004BC6C0,
     // label: InitTutorialState
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BC6F0 = 0x004BC6F0,
     // label: SetTutorialHintActiveWithTimestamp
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BC770 = 0x004BC770,
     // label: RenderAnimatedTutorialFloatOverlay
-    // location: OpenSHC/UI/Drawing
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BC790 = 0x004BC790,
     // label: RenderTutorialFloatForUIElement
-    // location: OpenSHC/UI/Drawing
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BC910 = 0x004BC910,
     // type: /undefined *32
@@ -34543,7 +34543,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004BD0F0 = 0x004BD0F0,
     // label: UpdateTutorialStepAndProgress
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BD1B0 = 0x004BD1B0,
     // type: /pointer
@@ -34613,7 +34613,7 @@ enum {
     // type: /pointer
     SHC_3BB0A8C1_0x004BD7F4 = 0x004BD7F4,
     // label: Tutorial_IsActionAllowed
-    // location: OpenSHC/Game
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BD800 = 0x004BD800,
     // type: /pointer
@@ -40383,11 +40383,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004D49E0 = 0x004D49E0,
     // label: ReadSkMasters2
-    // location: OpenSHC/IO
+    // location: OpenSHC/Game/Skirmish
     // type: function
     SHC_3BB0A8C1_0x004D5010 = 0x004D5010,
     // label: WriteSkMasters2
-    // location: OpenSHC/IO
+    // location: OpenSHC/Game/Skirmish
     // type: function
     SHC_3BB0A8C1_0x004D5180 = 0x004D5180,
     // label: StoreGameIntoSKMasters
@@ -40899,11 +40899,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004D9270 = 0x004D9270,
     // label: Skirmish_SortAIOpponentOrder
-    // location: OpenSHC/Game/Skirmish
+    // location: OpenSHC/UI/MenuItems/RankingGames
     // type: function
     SHC_3BB0A8C1_0x004D9290 = 0x004D9290,
     // label: Skirmish_PrepareLeaderboardView
-    // location: OpenSHC/Game/Skirmish
+    // location: OpenSHC/UI/MenuItems/RankingGames
     // type: function
     SHC_3BB0A8C1_0x004D9400 = 0x004D9400,
     // type: function
@@ -41301,7 +41301,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004DFB90 = 0x004DFB90,
     // label: ProcessCreditsScriptCommands
-    // location: OpenSHC/Rendering
+    // location: OpenSHC/UI/Credits
     // type: function
     SHC_3BB0A8C1_0x004E0A50 = 0x004E0A50,
     // type: function
@@ -41395,7 +41395,7 @@ enum {
     // type: /undefined *32
     SHC_3BB0A8C1_0x004E12B0 = 0x004E12B0,
     // label: RenderActiveCreditsElements
-    // location: OpenSHC/Rendering
+    // location: OpenSHC/UI/Credits
     // type: function
     SHC_3BB0A8C1_0x004E12C0 = 0x004E12C0,
     // label: WriteMissionToScoresFile
@@ -43863,20 +43863,20 @@ enum {
     // location: OpenSHC/Map/LandscapeState
     // type: function
     SHC_3BB0A8C1_0x004F3730 = 0x004F3730,
-    // label: UpdateFixTrees2
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeFixTrees2
+    // location: OpenSHC/Map/Trees
     // type: function
     SHC_3BB0A8C1_0x004F37B0 = 0x004F37B0,
-    // label: UpgradeRemoveCertainRockTypesUnk
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeRemoveCertainRockTypesUnk
+    // location: OpenSHC/Map/Rocks
     // type: function
     SHC_3BB0A8C1_0x004F3840 = 0x004F3840,
-    // label: UpdateTreesOfCertainTypes
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeOfCertainTypes
+    // location: OpenSHC/Map/Trees
     // type: function
     SHC_3BB0A8C1_0x004F38A0 = 0x004F38A0,
     // label: UpgradeRemoveRocksBeyond1000
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Rocks
     // type: function
     SHC_3BB0A8C1_0x004F3900 = 0x004F3900,
     // label: Constructor_LandscapeState
@@ -47105,27 +47105,27 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x005011A0 = 0x005011A0,
     // label: UpgradeMapLogicToVersion_125
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map
     // type: function
     SHC_3BB0A8C1_0x005011C0 = 0x005011C0,
     // label: UpgradeMapLogicToVersion_Unknown1
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map
     // type: function
     SHC_3BB0A8C1_0x005011F0 = 0x005011F0,
     // label: UpgradeMapLogicToVersion_Unknown2
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map
     // type: function
     SHC_3BB0A8C1_0x00501350 = 0x00501350,
     // label: UpgradeMapLogicToVersion_128
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map
     // type: function
     SHC_3BB0A8C1_0x00501440 = 0x00501440,
     // label: UpgradeMapLogicToVersion_102
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map
     // type: function
     SHC_3BB0A8C1_0x00501490 = 0x00501490,
     // label: UpgradeMapLogicToVersion_120
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map
     // type: function
     SHC_3BB0A8C1_0x005014F0 = 0x005014F0,
     // type: function
@@ -47133,17 +47133,17 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00501550 = 0x00501550,
     // label: UpgradeMapLogicToVersion_145
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map
     // type: function
     SHC_3BB0A8C1_0x005016D0 = 0x005016D0,
     // type: function
     SHC_3BB0A8C1_0x005016E0 = 0x005016E0,
     // label: UpgradeMapLogicToVersion_147
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map
     // type: function
     SHC_3BB0A8C1_0x00501730 = 0x00501730,
     // label: UpgradeMapLogicToVersion_Unknown3
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map
     // type: function
     SHC_3BB0A8C1_0x00501760 = 0x00501760,
     // label: forceFullTileMapRedraw
@@ -52952,15 +52952,15 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00523B00 = 0x00523B00,
     // label: UpgradeMapTribesStateVersionTo_142
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x00523E00 = 0x00523E00,
     // label: UpgradeMapTribesStateVersionTo_Unknown1
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x00523E30 = 0x00523E30,
     // label: UpgradeMapTribesStateVersionTo_Unknown2
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x00523EB0 = 0x00523EB0,
     // label: upgradeTribeArrayLayoutForMapVersion
@@ -55931,8 +55931,8 @@ enum {
     SHC_3BB0A8C1_0x00530650 = 0x00530650,
     // type: function
     SHC_3BB0A8C1_0x00530690 = 0x00530690,
-    // label: UpdateLadderman_SetClimbData
-    // location: OpenSHC/Map/Navigation
+    // label: UpdateLaddermanSetClimbData
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x00530720 = 0x00530720,
     // label: DetachLadderman
@@ -66192,59 +66192,59 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x0053A5B0 = 0x0053A5B0,
     // label: UpgradeMapUnitsTo_117
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B1F0 = 0x0053B1F0,
     // type: function
     SHC_3BB0A8C1_0x0053B210 = 0x0053B210,
     // label: UpgradeMapUnitsTo_UnknownVersion2
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B260 = 0x0053B260,
     // label: UpgradeMapUnitsTo_114
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B310 = 0x0053B310,
     // label: UpgradeMapUnitsTo_112
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B340 = 0x0053B340,
     // label: UpgradeMapUnitsTo_100
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B380 = 0x0053B380,
     // type: function
     SHC_3BB0A8C1_0x0053B390 = 0x0053B390,
     // label: UpgradeMapUnitsTo_UnknownVersion1
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B3E0 = 0x0053B3E0,
     // label: UpgradeMapUnitsAttackTileLogicTo_122
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B4F0 = 0x0053B4F0,
     // label: UpgradeMapUnitsTo_130
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B530 = 0x0053B530,
     // label: UpgradeMapUnitsTo_149
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B570 = 0x0053B570,
     // label: UpgradeMapUnitsTo_154
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B5A0 = 0x0053B5A0,
     // label: UpgradeMapUnitsTo_155
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B5E0 = 0x0053B5E0,
-    // label: UpgradeMapUnitsLordHealthTo_169
-    // location: OpenSHC/Map/Version
+    // label: VersionUpgradeMapUnitsLordHealthTo_169
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B610 = 0x0053B610,
     // label: UpgradeMapUnitsTo_170
-    // location: OpenSHC/Map/Version
+    // location: OpenSHC/Map/Units
     // type: function
     SHC_3BB0A8C1_0x0053B800 = 0x0053B800,
     // label: Constructor_UnitsState

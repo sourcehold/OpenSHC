@@ -9,6 +9,7 @@
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -155,7 +156,7 @@ namespace Synchrony {
                 DAT_GameCore::instance.menuTabToSwitchTo.tabType = 0;
                 MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
                     UI::Enums::MVT_LOBBY_MENU, 0);
-                MACRO_CALL(Synchrony_Func::InitSkirmishLobbyData)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::InitSkirmishLobbyData)();
                 Menu_LobbyMenu::instance.thousand = 0;
                 MACRO_CALL_MEMBER(
                     Synchrony::GameSynchronyState_Func::waitForMultiplayerHost, DAT_GameSynchronyState::ptr)();

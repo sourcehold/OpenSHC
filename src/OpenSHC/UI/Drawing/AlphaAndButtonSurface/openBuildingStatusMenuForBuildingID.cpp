@@ -4,6 +4,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
@@ -459,7 +460,7 @@ namespace UI {
             DAT_BuildingsState::instance.newSelectedBuildingID = buildingID;
             DAT_BuildingsState::instance.newSelectedUnitID = 0;
             if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTutorialBuildingActionState)(
+                MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(
                     8, (BuildingType)DAT_BuildingsState::instance.buildings[buildingID].buildingType);
             }
             DAT_BuildingsState::instance.selectedBuildingID = 0;

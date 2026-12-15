@@ -10,6 +10,7 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
@@ -134,21 +135,21 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::triggerLoweredView, DAT_TileMapState::ptr)(3);
                 DAT_GameCore::instance.field_0x15c = 1;
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::RecordTutorialPlayerAction)(4);
+                    MACRO_CALL(OpenSHC::UI::Tutorial_Func::RecordTutorialPlayerAction)(4);
                 }
             } else if ((!DAT_MouseState::instance.rightClickState || DAT_MouseState::instance.mouseBasedEvent == 2)
                 && (DAT_ModifierKeyState::instance.ctrl == 0 || DAT_ModifierKeyState::instance.downArrow == 0)
                 && DAT_ModifierKeyState::instance.v == 0) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::triggerLoweredView, DAT_TileMapState::ptr)(4);
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::RecordTutorialPlayerAction)(5);
+                    MACRO_CALL(OpenSHC::UI::Tutorial_Func::RecordTutorialPlayerAction)(5);
                 }
             } else if (DAT_MouseState::instance.mouseBasedEvent == 3) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMapRotation, DAT_TileMapState::ptr)(
                     DAT_MouseState::instance.mapOrientationCopy3);
                 DAT_GameCore::instance.field_0x15c = 1;
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::RecordTutorialPlayerAction)(2);
+                    MACRO_CALL(OpenSHC::UI::Tutorial_Func::RecordTutorialPlayerAction)(2);
                 }
             } else if (DAT_MouseState::instance.mouseBasedEvent == 4) {
                 DAT_MouseState::instance.field_0x198 = 2;
@@ -164,7 +165,7 @@ namespace UI {
                 DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
                 DAT_GameCore::instance.field_0x15c = 1;
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::RecordTutorialPlayerAction)(3);
+                    MACRO_CALL(OpenSHC::UI::Tutorial_Func::RecordTutorialPlayerAction)(3);
                 }
             } else if (DAT_MouseState::instance.mouseBasedEvent == 5) {
                 DAT_MouseState::instance.field_0x19c = 2;
@@ -172,7 +173,7 @@ namespace UI {
                     DAT_TileMapState::instance.flatViewToggleValue1 ^ 1);
                 DAT_GameCore::instance.field_0x15c = 1;
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::RecordTutorialPlayerAction)(17);
+                    MACRO_CALL(OpenSHC::UI::Tutorial_Func::RecordTutorialPlayerAction)(17);
                 }
             }
             // the mouse is not over the map

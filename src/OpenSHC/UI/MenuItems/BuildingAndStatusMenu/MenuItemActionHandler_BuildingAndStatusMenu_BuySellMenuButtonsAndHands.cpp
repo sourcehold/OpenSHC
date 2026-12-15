@@ -62,7 +62,8 @@ namespace UI {
                     if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .currentResources[Game::Resources::RT_GOLD]
                         < price) {
-                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(Game::Player::Enums::SMFS_NOT_ENOUGH_GOLD,
+                        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::SetStorageMarketFailState)(
+                            Game::Player::Enums::SMFS_NOT_ENOUGH_GOLD,
                             (ResourceType)DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .marketSelectedResourceType);
@@ -77,7 +78,7 @@ namespace UI {
                             .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .marketSelectedResourceType);
                     if (space == -1) {
-                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(
+                        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::SetStorageMarketFailState)(
                             Game::Player::Enums::SMFS_NO_STORAGE_BUILDING,
                             (ResourceType)DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -109,7 +110,8 @@ namespace UI {
                         return;
                     }
                     if (space < 5) {
-                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(Game::Player::Enums::SMFS_NO_STORAGE_SPACE,
+                        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::SetStorageMarketFailState)(
+                            Game::Player::Enums::SMFS_NO_STORAGE_SPACE,
                             (ResourceType)DAT_GameState::instance
                                 .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .marketSelectedResourceType);
@@ -147,7 +149,7 @@ namespace UI {
                     if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                             .currentResources[resource]
                         <= 0) {
-                        MACRO_CALL(Actions_Func::SetStorageMarketFailState)(
+                        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::SetStorageMarketFailState)(
                             Game::Player::Enums::SMFS_NOT_ENOUGH_GOODS, resource);
                         // "space_warning7.wav": not enough goods
                         MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(

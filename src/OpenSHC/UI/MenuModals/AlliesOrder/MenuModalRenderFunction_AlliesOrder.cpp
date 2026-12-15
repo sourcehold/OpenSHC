@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Allies.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -15,7 +16,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AD2B0
         void AlliesOrder::MenuModalRenderFunction_AlliesOrder(int x, int y, int width, int height)
         {
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::BuildEnemyPlayerList)();
+            MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::BuildEnemyPlayerList)();
             // "Set Orders"
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,

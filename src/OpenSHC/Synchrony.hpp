@@ -11,26 +11,11 @@
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 #include "WinDef.h"
-#include "crtdefs.h"
-#include "ddraw.h"
 #include "dplay.h"
-#include "winnt.h"
 namespace OpenSHC {
 namespace Synchrony {
 
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
-
-    void __cdecl InitSkirmishLobbyData();
-
-    void __cdecl ResetAiVariationArrayValue(int playerID);
-
-    void __cdecl PutPlayerIntoRandomSlot(int param_1);
-
-    void __cdecl SetAIPlayerNickNames();
-
-    int __cdecl GetPlayerPosition(int playerID);
-
-    HRESULT __stdcall EnumDisplayModesCallback(DDSURFACEDESC* displayDesc, LPVOID userParam);
 
     BOOLEnum __stdcall EnumConnectionsCallback(LPCGUID lpguidSP, LPVOID lpConnection, DWORD dwConnectionSize,
         LPCDPNAME lpName, DWORD dwFlags, LPVOID lpContext);
@@ -41,7 +26,7 @@ namespace Synchrony {
     BOOLEnum __stdcall DirectPlayModemRelated_MemoryAllocationCallback(
         GUID* guidDataType, DWORD dataSize, char* data, void* context);
 
-    void __cdecl MemCopyFromParameter(char* dest, size_t size, undefined4 playerID);
+    void __cdecl VersionUpgradeOldSection1124();
 
     void __cdecl ProgressBarRelated();
 

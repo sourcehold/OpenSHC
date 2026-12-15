@@ -48,7 +48,7 @@ namespace Synchrony {
         int const wasSelected
             = DAT_UnitsState::instance.units[DAT_GameSynchronyState::instance.DAT_GameCommandParam0].isSelected;
         DAT_UnitsState::instance.units[DAT_GameSynchronyState::instance.DAT_GameCommandParam0].isSelected = 0;
-        MACRO_CALL(OpenSHC::Synchrony_Func::MemCopyFromParameter)(
+        MACRO_CALL(OpenSHC::Synchrony::Commands_Func::MemCopyFromParameter)(
             (char*)&DAT_UnitsState::instance.units[unitID], sizeof(DAT_UnitsState::instance.units[0]), unitID);
         DAT_UnitsState::instance.units[DAT_GameSynchronyState::instance.DAT_GameCommandParam0].isSelected = wasSelected;
     }

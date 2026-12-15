@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/Skirmish.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/Allies.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Text/TextAlignment.hpp"
@@ -18,7 +19,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AC6E0
         void Allies::MenuModalRenderFunction_Allies(int x, int y, int width, int height)
         {
-            MACRO_CALL(OpenSHC::Game::Skirmish_Func::RecalculateAllies)();
+            MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::RecalculateAllies)();
             DWORD const now = timeGetTime();
             if (500 < now - DAT_Time_Allies1::instance) {
                 DAT_Time_Allies1::instance = now;

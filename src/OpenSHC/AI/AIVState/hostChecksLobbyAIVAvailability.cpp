@@ -1,8 +1,8 @@
 #include "../AIVState.func.hpp"
 
-#include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -81,7 +81,7 @@ namespace AI {
                     continue;
                 }
                 DAT_GameSynchronyState::instance.currentAIArray[player] = 0;
-                MACRO_CALL(Synchrony::Actions_Func::RemovePositionOfPlayer)(player);
+                MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::RemovePositionOfPlayer)(player);
                 removedPlayer = TRUE;
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = player;
                 MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(

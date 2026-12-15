@@ -1,7 +1,7 @@
 #include "../Commands.func.hpp"
 
-#include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
@@ -31,7 +31,7 @@ namespace Synchrony {
                 DAT_GameSynchronyState::ptr)(&readBuffer, 4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
             DAT_GameSynchronyState::instance.currentAIArray[readBuffer] = 0;
-            MACRO_CALL(OpenSHC::Synchrony::Actions_Func::RemovePositionOfPlayer)(readBuffer);
+            MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::RemovePositionOfPlayer)(readBuffer);
             MACRO_CALL_MEMBER(
                 OpenSHC::Synchrony::GameSynchronyState_Func::reorderTeamsAndPositions, DAT_GameSynchronyState::ptr)();
         }

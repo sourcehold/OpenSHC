@@ -6,6 +6,7 @@
 #include "OpenSHC/Input/MouseState.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
@@ -163,7 +164,7 @@ namespace Synchrony {
         }
         // The field and the slot request through the global instance: the original uses its absolute address.
         DAT_GameSynchronyState::instance.field_0x106ee4 = 1;
-        MACRO_CALL(Synchrony_Func::InitSkirmishLobbyData)();
+        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::InitSkirmishLobbyData)();
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::setDirectPlaySessionDescription, this)();
         MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
             Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);

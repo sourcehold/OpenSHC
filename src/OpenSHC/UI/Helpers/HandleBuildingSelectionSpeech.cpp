@@ -1,6 +1,7 @@
 #include "../Helpers.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Map/Units/UnitType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -27,14 +28,14 @@ namespace UI {
         // At most one warning is spoken when the player selects one of their buildings.
         int const buildingType = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
         if (buildingType == Map::Buildings::BT_ENGINEERSGUILD) {
-            MACRO_CALL(UI::Helpers_Func::CheckIfEnoughGoldForLadderman)();
+            MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::CheckIfEnoughGoldForLadderman)();
             if (!DAT_EnoughGoldForRequestedUnit::instance) {
                 MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                     SFX_NotEnoughGoldForApprentices);
                 return;
             }
         } else if (buildingType == Map::Buildings::BT_TUNNELERSGUILD) {
-            MACRO_CALL(UI::Helpers_Func::CheckIfEnoughGoldForTunneler)();
+            MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::CheckIfEnoughGoldForTunneler)();
             if (!DAT_EnoughGoldForRequestedUnit::instance) {
                 MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
                     SFX_NotEnoughGoldForTunneler);

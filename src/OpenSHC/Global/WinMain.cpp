@@ -6,6 +6,7 @@
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
+#include "OpenSHC/Game/Skirmish.func.hpp"
 #include "OpenSHC/IO.func.hpp"
 #include "OpenSHC/IO/BitMapState.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
@@ -140,7 +141,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
         timeBeginPeriod(timerResolution);
     }
     MACRO_CALL_MEMBER(OpenSHC::IO::SettingsFileState_Func::readUserConfig, DAT_SettingsFileState::ptr)();
-    MACRO_CALL(OpenSHC::IO_Func::ReadSkMasters2)();
+    MACRO_CALL(OpenSHC::Game::Skirmish_Func::ReadSkMasters2)();
     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::createCrusaderWindow,
         DAT_WindowAndDirectDraw::ptr)(hInstance, s_Crusader_005a22b8, 101);
     DAT_MouseState::instance.waitCursorToggle = 1;
@@ -483,7 +484,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     }
     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::disconnectDPlay, DAT_GameSynchronyState::ptr)();
     MACRO_CALL_MEMBER(OpenSHC::IO::SettingsFileState_Func::writeUserConfig, DAT_SettingsFileState::ptr)();
-    MACRO_CALL(OpenSHC::IO_Func::WriteSkMasters2)();
+    MACRO_CALL(OpenSHC::Game::Skirmish_Func::WriteSkMasters2)();
     MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::shutdownSoundSystem, DAT_SoundSystemState::ptr)();
     MACRO_CALL_MEMBER(
         OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::finalizeDirectDrawShutdown, DAT_WindowAndDirectDraw::ptr)();

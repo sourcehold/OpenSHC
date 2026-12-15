@@ -253,6 +253,86 @@ namespace Map {
             &OpenSHC::Map::Buildings::UpdateGoodBuildingDancingBear)
         UpdateGoodBuildingDancingBear;
 
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A060,
+            &OpenSHC::Map::Buildings::VersionUpgradeSetUndamagedBuildingHealthToValue)
+        VersionUpgradeSetUndamagedBuildingHealthToValue;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A0A0,
+            &OpenSHC::Map::Buildings::VersionUpgradeFirst9Buildings)
+        VersionUpgradeFirst9Buildings;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A0D0,
+            &OpenSHC::Map::Buildings::VersionUpgradeBuildingField1)
+        VersionUpgradeBuildingField1;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A100,
+            &OpenSHC::Map::Buildings::VersionUpgradeBuildingFlag1)
+        VersionUpgradeBuildingFlag1;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int version), false, Address::SHC_3BB0A8C1_0x0041A140,
+            &OpenSHC::Map::Buildings::VersionUpgradeBuildingProperties1)
+        VersionUpgradeBuildingProperties1;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A2B0,
+            &OpenSHC::Map::Buildings::VersionUpgradeSetDairyCheeseToZero)
+        VersionUpgradeSetDairyCheeseToZero;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A2E0,
+            &OpenSHC::Map::Buildings::VersionUpgradeTowerLogicLayer)
+        VersionUpgradeTowerLogicLayer;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A340,
+            &OpenSHC::Map::Buildings::VersionUpgradeSetHovelBuildOrder)
+        VersionUpgradeSetHovelBuildOrder;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A390,
+            &OpenSHC::Map::Buildings::VersionUpgradeSetBuildingsEmployeeCountToValue)
+        VersionUpgradeSetBuildingsEmployeeCountToValue;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A3C0,
+            &OpenSHC::Map::Buildings::VersionUpgradeUpgradeBuildingField2)
+        VersionUpgradeUpgradeBuildingField2;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A3F0,
+            &OpenSHC::Map::Buildings::VersionUpgradeSolitaryMapBuildingField3)
+        VersionUpgradeSolitaryMapBuildingField3;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A420,
+            &OpenSHC::Map::Buildings::VersionUpgradeLogicAndDisplayLayerForDairyFarms)
+        VersionUpgradeLogicAndDisplayLayerForDairyFarms;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A460,
+            &OpenSHC::Map::Buildings::VersionUpgradeDestroyDrawbridgesInFirst10Buildings)
+        VersionUpgradeDestroyDrawbridgesInFirst10Buildings;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A520,
+            &OpenSHC::Map::Buildings::VersionUpgradePitchDitchBuildingIntoPitchDitchObject)
+        VersionUpgradePitchDitchBuildingIntoPitchDitchObject;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A5C0,
+            &OpenSHC::Map::Buildings::VersionUpgradeKillingPitField)
+        VersionUpgradeKillingPitField;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A5F0,
+            &OpenSHC::Map::Buildings::VersionUpgradeBuildingField4)
+        VersionUpgradeBuildingField4;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A620,
+            &OpenSHC::Map::Buildings::VersionUpgradeClearBuildings1000AndHigher)
+        VersionUpgradeClearBuildings1000AndHigher;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A650,
+            &OpenSHC::Map::Buildings::VersionUpgradeKnightsAndStables)
+        VersionUpgradeKnightsAndStables;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041A710,
+            &OpenSHC::Map::Buildings::VersionUpgradeOutpostField)
+        VersionUpgradeOutpostField;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int* param_1, int* param_2), false, Address::SHC_3BB0A8C1_0x0041A740,
+            &OpenSHC::Map::Buildings::SwapInts)
+        SwapInts;
+
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0041CA00, &OpenSHC::Map::Buildings::UpdateOxTether)
         UpdateOxTether;

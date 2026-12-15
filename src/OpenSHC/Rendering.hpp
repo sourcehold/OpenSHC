@@ -19,13 +19,7 @@ namespace Rendering {
 
     void __cdecl InitializeColors();
 
-    void __cdecl TicksStartCounter();
-
     int __cdecl ViewportBasedTileNumber();
-
-    void __cdecl ProcessCreditsScriptCommands();
-
-    void __cdecl RenderActiveCreditsElements();
 
 } // namespace Rendering
 } // namespace OpenSHC

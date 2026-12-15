@@ -41,6 +41,14 @@ namespace Map {
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004F29C0, &OpenSHC::Map::Trees::UpdatePricklyPear)
         UpdatePricklyPear;
 
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004F37B0, &OpenSHC::Map::Trees::VersionUpgradeFixTrees2)
+        VersionUpgradeFixTrees2;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004F38A0,
+            &OpenSHC::Map::Trees::VersionUpgradeOfCertainTypes)
+        VersionUpgradeOfCertainTypes;
+
     } // namespace Trees_Func
 } // namespace Map
 } // namespace OpenSHC

@@ -7,6 +7,7 @@
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -170,10 +171,10 @@ namespace UI {
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::DisableMercPostPortraits)();
                 break;
             case OpenSHC::UI::Enums::BASMTT_ENGINEERSGUILD:
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::CheckIfEnoughGoldForLadderman)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::CheckIfEnoughGoldForLadderman)();
                 break;
             case OpenSHC::UI::Enums::BASMTT_TUNNELERSGUILD:
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::CheckIfEnoughGoldForTunneler)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::CheckIfEnoughGoldForTunneler)();
                 break;
             case OpenSHC::UI::Enums::BASMTT_FLETCHER:
             case OpenSHC::UI::Enums::BASMTT_BLACKSMITH:

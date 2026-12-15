@@ -77,6 +77,14 @@ namespace Map {
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004F2C00, &OpenSHC::Map::Rocks::UpdateRockFunc16)
         UpdateRockFunc16;
 
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004F3840,
+            &OpenSHC::Map::Rocks::VersionUpgradeRemoveCertainRockTypesUnk)
+        VersionUpgradeRemoveCertainRockTypesUnk;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004F3900,
+            &OpenSHC::Map::Rocks::UpgradeRemoveRocksBeyond1000)
+        UpgradeRemoveRocksBeyond1000;
+
     } // namespace Rocks_Func
 } // namespace Map
 } // namespace OpenSHC

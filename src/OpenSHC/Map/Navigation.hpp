@@ -24,8 +24,6 @@ namespace Map {
 
         void __cdecl UpdateClimbDataState07();
 
-        void __cdecl UpdateLadderman_SetClimbData(int unitID);
-
     } // namespace Navigation
 } // namespace Map
 } // namespace OpenSHC

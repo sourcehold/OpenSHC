@@ -1,7 +1,7 @@
 #include "../Commands.func.hpp"
 
-#include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/Allies.func.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/Resources/ResourceTypeMin1.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
@@ -63,38 +63,38 @@ namespace Synchrony {
             OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         switch (DAT_GameSynchronyState::instance.DAT_GameCommandParam0) {
         case 0:
-            MACRO_CALL(OpenSHC::Synchrony::Actions_Func::ProcessAllyRequestAttackDefense)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::ProcessAllyRequestAttackDefense)(
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam2,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4);
             break;
         case 1:
-            MACRO_CALL(OpenSHC::Synchrony::Actions_Func::ProcessAllyRequestingGoods)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::ProcessPlayerRequestsGoodsFromAlly)(
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
                 (OpenSHC::Game::Resources::ResourceTypeMin1)DAT_GameSynchronyState::instance.DAT_GameCommandParam2,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4);
             break;
         case 2:
-            MACRO_CALL(OpenSHC::Synchrony::Actions_Func::ProcessAllyGoodsRequest)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::ProcessPlayerSendGoodsToAlly)(
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
                 (OpenSHC::Game::Resources::ResourceType)DAT_GameSynchronyState::instance.DAT_GameCommandParam2,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam3,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4);
             break;
         case 3:
-            MACRO_CALL(OpenSHC::Synchrony::Actions_Func::ProcessAllyDeniesRequest)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::ProcessAllyDeniesRequest)(
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4);
             break;
         case 4:
-            MACRO_CALL(OpenSHC::Synchrony::Actions_Func::ProcessAllyAcceptsRequest)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::ProcessAllyAcceptsRequest)(
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4);
             break;
         case 5:
-            MACRO_CALL(OpenSHC::Synchrony::Actions_Func::ProcessAllyDeniesRequest2)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::ProcessAllyDeniesRequest2)(
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam4);
             break;

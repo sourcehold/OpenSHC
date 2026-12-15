@@ -2,7 +2,7 @@
 
 #include "OpenSHC/AI/AIVState.func.hpp"
 #include "OpenSHC/Game/GameCore.func.hpp"
-#include "OpenSHC/Synchrony/Actions.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -43,7 +43,7 @@ namespace Synchrony {
         MACRO_CALL_MEMBER(AI::AIVState_Func::hostChecksLobbyAIVAvailability, DAT_AIVState::ptr)();
         this->isIncludedPlayer[playerID] = FALSE;
         this->DAT_ReceivedAIVFileAvailabilityPerAIArray[playerID][0] = -1;
-        MACRO_CALL(Synchrony::Actions_Func::RemovePositionOfPlayer)(playerID);
+        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::RemovePositionOfPlayer)(playerID);
         this->DAT_MultiplayerGameVersions[playerID] = 0;
         this->slotActionPending[playerID] = 0;
         if ((playerID != DAT_GameSynchronyState::instance.currentPlayerSlotID) && (this->isHost)) {
