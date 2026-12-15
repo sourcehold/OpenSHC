@@ -4,6 +4,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
+#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/Rendering/ColorMode.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
@@ -43,7 +44,7 @@ namespace UI {
             }
 
             this->pointerToIDirectDrawInterface->EnumDisplayModes(
-                0, NULL, NULL, MACRO_CALL(OpenSHC::Synchrony_Func::EnumDisplayModesCallback));
+                0, NULL, NULL, MACRO_CALL(OpenSHC::UI::Drawing_Func::EnumDisplayModesCallback));
 
             if (this->currentGameResolution < 0
                 || this->resolutionSupported_0x68.array[this->currentGameResolution] == 0) {

@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
 
 #include "OpenSHC/Globals/DAT_GameCore.hpp"
@@ -16,7 +17,7 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004D6EF0
             void MenuView_CampaignUnk_DoEveryFrame()
             {
-                if (MACRO_CALL(OpenSHC::UI::Helpers_Func::TicksSinceCounterStart)() == 0) {
+                if (MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)() == 0) {
                     return;
                 }
                 if (DAT_GameCore::instance.missionNumber1to20 == 1) {

@@ -6,8 +6,8 @@
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
-#include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
 #include "OpenSHC/AI/AIUnitBehaviourType.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -589,8 +589,8 @@ namespace Map {
                     } else if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer,
                             DAT_GameSynchronyState::ptr)(owner)) {
-                        MACRO_CALL(OpenSHC::Synchrony::Actions_Func::TryAcquireAmmunitionOrPlanToBuyStone)(
-                            owner, DAT_CurrentUnitSlotID::instance);
+                        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::
+                                ActionAcquireAmmunitionOrPlanToBuyStone)(owner, DAT_CurrentUnitSlotID::instance);
                     }
                 } else {
                     // throwing a diseased cow
@@ -620,8 +620,8 @@ namespace Map {
                         } else if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
                             && MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer,
                                 DAT_GameSynchronyState::ptr)(owner)) {
-                            MACRO_CALL(OpenSHC::Synchrony::Actions_Func::TryAcquireAmmunitionOrPlanToBuyStone)(
-                                owner, DAT_CurrentUnitSlotID::instance);
+                            MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::
+                                    ActionAcquireAmmunitionOrPlanToBuyStone)(owner, DAT_CurrentUnitSlotID::instance);
                         } else {
                             shoot = FALSE;
                         }

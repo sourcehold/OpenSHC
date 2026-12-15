@@ -1,6 +1,6 @@
 #include "../BuildingsState.func.hpp"
 
-#include "OpenSHC/Map/Version.func.hpp"
+#include "OpenSHC/Map/Buildings.func.hpp"
 
 #include "OpenSHC/Globals/DAT_BuildingsState.hpp"
 
@@ -12,10 +12,10 @@ namespace Map {
         void BuildingsState::upgradeBuildingsForMapVersion(
             int receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
-            MACRO_CALL(OpenSHC::Map::Version_Func::SetUndamagedBuildingHealthToValue)();
-            MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeBuildingProperties1)(receivedMapVersion);
-            MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeFirst9Buildings)();
-            MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeKillingPitField)();
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeSetUndamagedBuildingHealthToValue)();
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeBuildingProperties1)(receivedMapVersion);
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeFirst9Buildings)();
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeKillingPitField)();
             MACRO_CALL_MEMBER(
                 OpenSHC::Map::Buildings::BuildingsState_Func::rebuildTileLogicLayerForGatesAndWalls, this)();
             MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::rebuildTileLogicLayerForKeeps, this)();
@@ -28,56 +28,56 @@ namespace Map {
 
             // Upgrades of maps saved with older versions
             if (receivedMapVersion < 103) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeBuildingFlag1)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeBuildingFlag1)();
             }
             if (receivedMapVersion < 116) {
                 MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageLayerForAllBuildings,
                     DAT_BuildingsState::ptr)();
             }
             if (receivedMapVersion < 119) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeBuildingFlag1)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeBuildingFlag1)();
             }
             if (receivedMapVersion < 121) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeBuildingField1)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeBuildingField1)();
             }
             if (receivedMapVersion < 130) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::SetDairyCheeseToZero)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeSetDairyCheeseToZero)();
             }
             if (receivedMapVersion < 133) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeTowerLogicLayer)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeTowerLogicLayer)();
             }
             if (receivedMapVersion < 140) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::SetHovelBuildOrder)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeSetHovelBuildOrder)();
             }
             if (receivedMapVersion < 143) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::SetBuildingsEmployeeCountToValue)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeSetBuildingsEmployeeCountToValue)();
             }
             if (receivedMapVersion < 146) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeBuildingField2)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeUpgradeBuildingField2)();
             }
             if (receivedMapVersion < 149) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeSolitaryMapBuildingField3)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeSolitaryMapBuildingField3)();
             }
             if (receivedMapVersion < 150) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeLogicAndDisplayLayerForDairyFarms)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeLogicAndDisplayLayerForDairyFarms)();
             }
             if (receivedMapVersion < 151) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeDestroyDrawbridgesInFirst10Buildings)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeDestroyDrawbridgesInFirst10Buildings)();
             }
             if (receivedMapVersion < 152) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradePitchDitchBuildingIntoPitchDitchObject)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradePitchDitchBuildingIntoPitchDitchObject)();
             }
             if (receivedMapVersion < 156) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeBuildingField4)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeBuildingField4)();
             }
             if (receivedMapVersion < 161) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeClearBuildings1000AndHigher)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeClearBuildings1000AndHigher)();
             }
             if (receivedMapVersion < 167) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeKnightsAndStables)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeKnightsAndStables)();
             }
             if (receivedMapVersion < 172) {
-                MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeOutpostField)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeOutpostField)();
             }
         }
 

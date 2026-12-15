@@ -1,8 +1,8 @@
 #include "../UnitsState.func.hpp"
 
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
-#include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Map/Entities/EntityType.hpp"
 #include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
@@ -42,8 +42,8 @@ namespace Map {
                     if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer,
                             DAT_GameSynchronyState::ptr)(_playerID)) {
-                        MACRO_CALL(OpenSHC::Synchrony::Actions_Func::TryAcquireAmmunitionOrPlanToBuyStone)(
-                            _playerID, unitID);
+                        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::
+                                ActionAcquireAmmunitionOrPlanToBuyStone)(_playerID, unitID);
                     }
                     return FALSE;
                 }
@@ -54,8 +54,8 @@ namespace Map {
                     if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer,
                             DAT_GameSynchronyState::ptr)(_playerID)) {
-                        MACRO_CALL(OpenSHC::Synchrony::Actions_Func::TryAcquireAmmunitionOrPlanToBuyStone)(
-                            _playerID, unitID);
+                        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::
+                                ActionAcquireAmmunitionOrPlanToBuyStone)(_playerID, unitID);
                     }
                     return FALSE;
                 }

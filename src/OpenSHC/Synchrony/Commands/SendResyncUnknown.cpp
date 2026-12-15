@@ -64,7 +64,7 @@ namespace Synchrony {
             MACRO_CALL(OpenSHC::OS_Func::_sprintf)(partName, s_Glob__d_005a74a0,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 * 14566
                     + offsetof(OpenSHC::Game::State::MapAndTimeState, syncedStateBase));
-            MACRO_CALL(OpenSHC::Synchrony_Func::MemCopyFromParameter)(
+            MACRO_CALL(OpenSHC::Synchrony::Commands_Func::MemCopyFromParameter)(
                 (char*)&DAT_GameState::instance.mapAndTime.syncedStateBase
                     + DAT_GameSynchronyState::instance.DAT_GameCommandParam0 * 14566,
                 14566, DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
@@ -73,13 +73,14 @@ namespace Synchrony {
             MACRO_CALL(OpenSHC::OS_Func::_sprintf)(partName, s_Glob__d_005a74a0,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0 * 14566
                     + offsetof(OpenSHC::Game::State::MapAndTimeState, syncedStateBase));
-            MACRO_CALL(OpenSHC::Synchrony_Func::MemCopyFromParameter)(
+            MACRO_CALL(OpenSHC::Synchrony::Commands_Func::MemCopyFromParameter)(
                 (char*)&DAT_GameState::instance.mapAndTime.syncedStateBase
                     + DAT_GameSynchronyState::instance.DAT_GameCommandParam0 * 14566,
                 16, DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
         } else if (DAT_GameSynchronyState::instance.DAT_GameCommandParam0 == 19) {
-            MACRO_CALL(OpenSHC::Synchrony_Func::MemCopyFromParameter)((char*)&DAT_AIVState::instance.mapExtraInfo,
-                sizeof(DAT_AIVState::instance.mapExtraInfo), DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
+            MACRO_CALL(OpenSHC::Synchrony::Commands_Func::MemCopyFromParameter)(
+                (char*)&DAT_AIVState::instance.mapExtraInfo, sizeof(DAT_AIVState::instance.mapExtraInfo),
+                DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
         }
     }
 

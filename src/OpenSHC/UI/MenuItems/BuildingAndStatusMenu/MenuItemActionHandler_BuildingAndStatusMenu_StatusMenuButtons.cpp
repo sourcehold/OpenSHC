@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Game/GameCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/UI/Enums/BuildingsAndStatusMenuTabType.hpp"
@@ -29,7 +30,7 @@ namespace UI {
                 UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
             if (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL
                 && tabType != UI::Enums::BASMTT_STATUS_OVERVIEW) {
-                MACRO_CALL(UI::Helpers_Func::SetTutorialBuildingActionState)(15, (BuildingType)tabType);
+                MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(15, (BuildingType)tabType);
             }
         }
 

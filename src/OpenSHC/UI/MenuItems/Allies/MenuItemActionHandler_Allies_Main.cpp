@@ -30,7 +30,7 @@ namespace UI {
             }
             if (button <= 6) {
                 // buttons 1 to 6 pick an ally
-                MACRO_CALL(OpenSHC::Game::Skirmish_Func::RecalculateAllies)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::RecalculateAllies)();
                 int const ally = button - 1;
                 if (ally < DAT_AlliesCount::instance) {
                     DAT_LastTeamMemberIndex::instance = ally;

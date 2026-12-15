@@ -19,6 +19,7 @@
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -178,7 +179,7 @@ namespace Map {
         if ((DAT_GameCore::instance.gameMode_2 != Game::GM_EDITOR)
             && (DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT)) {
             if (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL) {
-                MACRO_CALL(UI::Helpers_Func::UpdateTutorialStepAndProgress)();
+                MACRO_CALL(OpenSHC::UI::Tutorial_Func::UpdateTutorialStepAndProgress)();
             }
             if (DAT_GameCore::instance.section1095 != 1) {
                 if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]

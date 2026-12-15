@@ -38,8 +38,8 @@ namespace UI {
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_MercenaryPostPortraits(
             int unitType, ...)
         {
-            EuroRecruitableState const permission
-                = MACRO_CALL(OpenSHC::UI::Helpers_Func::GetUnitRecruitPermission)((UnitType)unitType);
+            EuroRecruitableState const permission = MACRO_CALL(
+                OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::GetUnitRecruitPermission)((UnitType)unitType);
             if (permission == OpenSHC::Map::Units::ERS_CAN_RECRUITUnk) {
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::nonEuroRecruit, DAT_UnitsState::ptr)(
                         (UnitType)unitType,

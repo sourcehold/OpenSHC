@@ -1,6 +1,6 @@
 #include "../TileMapState.func.hpp"
 
-#include "OpenSHC/Map/Version.func.hpp"
+#include "OpenSHC/Map.func.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 
 namespace OpenSHC {
@@ -10,9 +10,9 @@ namespace Map {
     void TileMapState::upgradeMapFormatLogicLayer(
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
     {
-        MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeMapLogicToVersion_Unknown1)();
-        MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeMapLogicToVersion_Unknown2)();
-        MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeMapLogicToVersion_Unknown3)();
+        MACRO_CALL(OpenSHC::Map_Func::UpgradeMapLogicToVersion_Unknown1)();
+        MACRO_CALL(OpenSHC::Map_Func::UpgradeMapLogicToVersion_Unknown2)();
+        MACRO_CALL(OpenSHC::Map_Func::UpgradeMapLogicToVersion_Unknown3)();
         if (this->mapSize == 0) {
             this->mapSize = MC_MAP_XY_LIMIT;
         }
@@ -21,22 +21,22 @@ namespace Map {
         }
 
         if (receivedMapVersion < 102) {
-            MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeMapLogicToVersion_102)();
+            MACRO_CALL(OpenSHC::Map_Func::UpgradeMapLogicToVersion_102)();
         }
         if (receivedMapVersion < 120) {
-            MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeMapLogicToVersion_120)();
+            MACRO_CALL(OpenSHC::Map_Func::UpgradeMapLogicToVersion_120)();
         }
         if (receivedMapVersion < 125) {
-            MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeMapLogicToVersion_125)();
+            MACRO_CALL(OpenSHC::Map_Func::UpgradeMapLogicToVersion_125)();
         }
         if (receivedMapVersion < 128) {
-            MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeMapLogicToVersion_128)();
+            MACRO_CALL(OpenSHC::Map_Func::UpgradeMapLogicToVersion_128)();
         }
         if (receivedMapVersion < 145) {
-            MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeMapLogicToVersion_145)();
+            MACRO_CALL(OpenSHC::Map_Func::UpgradeMapLogicToVersion_145)();
         }
         if (receivedMapVersion < 147) {
-            MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeMapLogicToVersion_147)();
+            MACRO_CALL(OpenSHC::Map_Func::UpgradeMapLogicToVersion_147)();
         }
     }
 

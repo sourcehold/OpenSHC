@@ -9,6 +9,7 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/FontSizeClass.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
@@ -70,7 +71,7 @@ namespace UI {
                 for (int playerID = 1; playerID < 9; ++playerID) {
                     if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1
                         || DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0) {
-                        MACRO_CALL(OpenSHC::Synchrony_Func::PutPlayerIntoRandomSlot)(playerID);
+                        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::PutPlayerIntoRandomSlot)(playerID);
                     }
                 }
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,

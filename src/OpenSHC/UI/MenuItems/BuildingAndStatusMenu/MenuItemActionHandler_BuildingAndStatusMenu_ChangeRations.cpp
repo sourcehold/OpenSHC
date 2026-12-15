@@ -3,6 +3,7 @@
 #include "OpenSHC/Game.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
@@ -21,11 +22,11 @@ namespace UI {
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_ChangeRations(int rations, ...)
         {
             if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                if (!MACRO_CALL(OpenSHC::Game_Func::Tutorial_IsActionAllowed)(3, rations)) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTutorialHintActiveWithTimestamp)();
+                if (!MACRO_CALL(OpenSHC::UI::Tutorial_Func::Tutorial_IsActionAllowed)(3, rations)) {
+                    MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialHintActiveWithTimestamp)();
                     return;
                 }
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTutorialBuildingActionState)(12, (BuildingType)rations);
+                MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(12, (BuildingType)rations);
             }
             DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = rations;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(

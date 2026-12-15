@@ -4,6 +4,7 @@
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
@@ -25,7 +26,7 @@ namespace UI {
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                     DAT_MenuModalComposition3::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 MACRO_CALL(OpenSHC::UI::Helpers_Func::BuildExtremeDemoIntroScript)();
-                MACRO_CALL(OpenSHC::Rendering_Func::TicksStartCounter)();
+                MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
                 DAT_00ed278c::instance = 0;
             }
 

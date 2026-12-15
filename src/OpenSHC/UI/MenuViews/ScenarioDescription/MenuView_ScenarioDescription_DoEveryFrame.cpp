@@ -7,6 +7,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -53,7 +54,7 @@ namespace UI {
                 INT_00ed3130::instance = timeGetTime();
             }
             DWORD const now = timeGetTime();
-            if (!MACRO_CALL(UI::Helpers_Func::TicksSinceCounterStart)()) {
+            if (!MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
                 return;
             }
             MACRO_CALL(UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);

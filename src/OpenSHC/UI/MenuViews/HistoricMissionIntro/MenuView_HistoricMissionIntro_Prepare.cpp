@@ -5,6 +5,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -55,7 +56,7 @@ namespace UI {
             DAT_00ed2780::instance = 1;
             // the story (stored text 2), 740 wide in font size 17
             MACRO_CALL(OpenSHC::UI::Helpers_Func::TrimStoredMenuString)(2, 30, 380, 740, 0, 17);
-            MACRO_CALL(OpenSHC::Rendering_Func::TicksStartCounter)();
+            MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
             MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();
         }
 

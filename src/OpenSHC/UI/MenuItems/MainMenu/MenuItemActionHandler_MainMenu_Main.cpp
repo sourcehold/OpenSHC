@@ -10,6 +10,7 @@
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Rendering/Enums/DirectDrawStatus.hpp"
@@ -135,7 +136,7 @@ namespace UI {
                     OpenSHC::UI::MenuTextInputState_Func::clearModalDialog2to6, DAT_MenuTextInputState::ptr)();
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                     DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_TUTORIAL_BOX, FALSE);
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::InitTutorialState)();
+                MACRO_CALL(OpenSHC::UI::Tutorial_Func::InitTutorialState)();
                 return;
             case 8:
                 // options

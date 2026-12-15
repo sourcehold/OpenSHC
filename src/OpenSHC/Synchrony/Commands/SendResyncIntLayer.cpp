@@ -46,7 +46,7 @@ namespace Synchrony {
             DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam1, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         int const chunkStart = DAT_GameSynchronyState::instance.DAT_GameCommandParam1 * 628;
-        MACRO_CALL(OpenSHC::Synchrony_Func::MemCopyFromParameter)(
+        MACRO_CALL(OpenSHC::Synchrony::Commands_Func::MemCopyFromParameter)(
             (char*)&DAT_TileMapState::instance.LogicLayer[chunkStart], 2512, chunkStart);
     }
 

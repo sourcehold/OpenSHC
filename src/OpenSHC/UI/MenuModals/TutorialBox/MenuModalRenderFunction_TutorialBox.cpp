@@ -6,6 +6,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -142,7 +143,7 @@ namespace UI {
                         blendStrength, 0);
                 }
             }
-            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderTutorialFloatForUIElement)(DAT_TutorialCurrentStep::instance);
+            MACRO_CALL(OpenSHC::UI::Tutorial_Func::RenderTutorialFloatForUIElement)(DAT_TutorialCurrentStep::instance);
         }
 
     }

@@ -5,6 +5,7 @@
 #include "OpenSHC/Map/Buildings/BuildingsState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Game/Resources/ResourceTypeMin1.hpp"
@@ -131,7 +132,7 @@ namespace UI {
                             (OpenSHC::Game::Resources::ResourceType)(DAT_RequestedGoodsByWhoArray::instance[0] + 1));
                         if (space == -1) {
                             // no building to put it in: the fail state says which one is missing
-                            MACRO_CALL(OpenSHC::UI::Actions_Func::SetStorageMarketFailState)(
+                            MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::SetStorageMarketFailState)(
                                 OpenSHC::Game::Player::Enums::SMFS_NO_STORAGE_BUILDING,
                                 (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray::instance[0]);
                             if (DAT_GameState::instance
@@ -160,7 +161,7 @@ namespace UI {
                             }
                         } else if (space < DAT_SentOrRequestedGoodsAmount::instance) {
                             // not enough room in it
-                            MACRO_CALL(OpenSHC::UI::Actions_Func::SetStorageMarketFailState)(
+                            MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::SetStorageMarketFailState)(
                                 OpenSHC::Game::Player::Enums::SMFS_NO_STORAGE_SPACE,
                                 (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray::instance[0]);
                             if (DAT_GameState::instance

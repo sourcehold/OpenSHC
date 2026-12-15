@@ -9,6 +9,7 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/MapType2.hpp"
@@ -64,7 +65,7 @@ namespace UI {
                         DAT_MapPropertiesState::ptr)(DAT_GameCore::instance.missionNumber1to20);
                     MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
                         DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
-                    MACRO_CALL(OpenSHC::Synchrony_Func::SetAIPlayerNickNames)();
+                    MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::SetAIPlayerNickNames)();
                     if (DAT_GameCore::instance.missionNumber1to20 >= 16) {
                         MACRO_CALL_MEMBER(
                             OpenSHC::Synchrony::GameSynchronyState_Func::initializeFinalResultsForActivePlayers,

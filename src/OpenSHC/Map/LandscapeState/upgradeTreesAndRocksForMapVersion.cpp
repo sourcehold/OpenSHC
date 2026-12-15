@@ -1,6 +1,7 @@
 #include "../LandscapeState.func.hpp"
 
-#include "OpenSHC/Map/Version.func.hpp"
+#include "OpenSHC/Map/Rocks.func.hpp"
+#include "OpenSHC/Map/Trees.func.hpp"
 #include "OpenSHC/IO/PackagedFileMagicNum.hpp"
 
 namespace OpenSHC {
@@ -12,11 +13,11 @@ namespace Map {
     void LandscapeState::upgradeTreesAndRocksForMapVersion(
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
     {
-        MACRO_CALL(OpenSHC::Map::Version_Func::UpdateTreesOfCertainTypes)();
-        MACRO_CALL(OpenSHC::Map::Version_Func::UpdateFixTrees2)();
-        MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeRemoveCertainRockTypesUnk)();
+        MACRO_CALL(OpenSHC::Map::Trees_Func::VersionUpgradeOfCertainTypes)();
+        MACRO_CALL(OpenSHC::Map::Trees_Func::VersionUpgradeFixTrees2)();
+        MACRO_CALL(OpenSHC::Map::Rocks_Func::VersionUpgradeRemoveCertainRockTypesUnk)();
         if (receivedMapVersion != packagerMapVersion && (int)receivedMapVersion < 165) {
-            MACRO_CALL(OpenSHC::Map::Version_Func::UpgradeRemoveRocksBeyond1000)();
+            MACRO_CALL(OpenSHC::Map::Rocks_Func::UpgradeRemoveRocksBeyond1000)();
         }
     }
 

@@ -6,6 +6,7 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -63,7 +64,7 @@ namespace Game {
         // the trail mission lists the AI of each player in turn; player 1 is the human
         for (i = 1; i < mission->numberOfPlayers; i++) {
             DAT_GameSynchronyState::instance.currentAIArray[i + 1] = mission->playerAI[i];
-            MACRO_CALL(Synchrony_Func::ResetAiVariationArrayValue)(i + 1);
+            MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::ResetAiVariationArrayValue)(i + 1);
         }
         memset(DAT_GameSynchronyState::instance.playerPositionsArray, -10,
             sizeof(DAT_GameSynchronyState::instance.playerPositionsArray));

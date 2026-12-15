@@ -6,6 +6,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Game/CampaignTrailMission.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -52,9 +53,9 @@ void Synchrony::LoadSkirmishCampaignData(int missionID)
     // the mission lists the AI of every player after the first, which is the human
     for (int i = 1; i < mission->numberOfPlayers; i++) {
         DAT_GameSynchronyState::instance.currentAIArray[i + 1] = mission->playerAI[i];
-        MACRO_CALL(Synchrony_Func::ResetAiVariationArrayValue)(i + 1);
+        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::ResetAiVariationArrayValue)(i + 1);
     }
-    MACRO_CALL(Synchrony_Func::SetAIPlayerNickNames)();
+    MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::SetAIPlayerNickNames)();
     for (int i = 0; i < countof(DAT_GameSynchronyState::instance.DAT_PlayerGroupArray) - 1; i++) {
         DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[i + 1] = mission->teams[i];
         if (i >= mission->numberOfPlayers) {

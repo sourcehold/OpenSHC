@@ -6,8 +6,8 @@
 #include "OpenSHC/IO/DecoderState.func.hpp"
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
-#include "OpenSHC/Map/Version.func.hpp"
 #include "OpenSHC/OS.func.hpp"
+#include "OpenSHC/Synchrony.func.hpp"
 
 #include "OpenSHC/Globals/DAT_AICState.hpp"
 #include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
@@ -262,7 +262,7 @@ namespace IO {
                             sizeof(SkirmishLobbySetupStructureLongName),
                             (void*)((int)this->tempMem + this->directory.offset[this->currentlyReadFileSectionIndex]),
                             DAT_SkirmishLobbySetupStructureLongMapName::ptr);
-                        MACRO_CALL(Map::Version_Func::UpgradeOldSection1124)();
+                        MACRO_CALL(OpenSHC::Synchrony_Func::VersionUpgradeOldSection1124)();
                     } else {
                         MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
                             this->directory.uncompressedSize[this->currentlyReadFileSectionIndex],

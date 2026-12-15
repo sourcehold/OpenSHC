@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/ScenarioEvents/InGameEventExtra.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
@@ -92,7 +93,7 @@ namespace UI {
                     UI::Enums::MMT_NONE, FALSE);
             }
             DAT_VideoBikQueue::instance.storedMessages_0x924 = 0;
-            MACRO_CALL(Rendering_Func::TicksStartCounter)();
+            MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
             if (DAT_GameCore::instance.missionNumber1to20 <= 0) {
                 DAT_GameCore::instance.missionNumber1to20 = 1;
             }

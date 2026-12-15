@@ -1,6 +1,7 @@
 #include "../Unknown26.func.hpp"
 
 #include "OpenSHC/Rendering.func.hpp"
+#include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
@@ -22,7 +23,7 @@ namespace UI {
             DAT_MenuHandlerState::instance.x = borderWidth;
             DAT_MenuHandlerState::instance.y = borderHeight;
             MACRO_CALL(UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
-            MACRO_CALL(Rendering_Func::RenderActiveCreditsElements)();
+            MACRO_CALL(OpenSHC::UI::Credits_Func::RenderActiveCreditsElements)();
         }
 
     }

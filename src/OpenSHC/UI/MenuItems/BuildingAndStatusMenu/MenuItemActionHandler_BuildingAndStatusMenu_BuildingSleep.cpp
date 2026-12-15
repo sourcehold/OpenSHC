@@ -2,6 +2,7 @@
 
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 
@@ -21,7 +22,7 @@ namespace UI {
             void MenuItemActionHandler_BuildingAndStatusMenu_BuildingSleep()
             {
                 if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTutorialHintActiveWithTimestamp)();
+                    MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialHintActiveWithTimestamp)();
                     return;
                 }
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0

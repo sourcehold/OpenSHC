@@ -1,7 +1,7 @@
 #include "../Commands.func.hpp"
 
-#include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
@@ -38,7 +38,7 @@ namespace Synchrony {
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
             DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam1, 1,
             OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL(OpenSHC::Synchrony::Actions_Func::ProcessBuyOrSell)(
+        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::ActionBuyOrSell)(
             DAT_GameSynchronyState::instance.protocolInvokerPlayerID,
             DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
             (OpenSHC::Game::Resources::ResourceType)(DAT_GameSynchronyState::instance.DAT_GameCommandParam1));

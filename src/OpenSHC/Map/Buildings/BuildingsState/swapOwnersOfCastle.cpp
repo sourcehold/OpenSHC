@@ -1,6 +1,7 @@
 #include "../BuildingsState.func.hpp"
 
 #include "OpenSHC/IO.func.hpp"
+#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Map/Buildings/BuildingLogicalState.hpp"
@@ -47,390 +48,420 @@ namespace Map {
             }
 
             // Swap the special buildings as well
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                                                       .id,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
+                    .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                                                       .xEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
+                    .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                                                       .yEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
+                    .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                                                       .tileEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
+                    .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                                                       .areaEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
+                    .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                     .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                     .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                     .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                     .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                     .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
-                                                       .id,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
+                    .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
-                                                       .xEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
+                    .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
-                                                       .yEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
+                    .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
-                                                       .tileEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
+                    .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
-                                                       .areaEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
+                    .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_STOCKPILE]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                                                       .id,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
+                    .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                                                       .xEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
+                    .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                                                       .yEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
+                    .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                                                       .tileEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
+                    .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
-                                                       .areaEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
+                    .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ARMORY]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
-                                                       .id,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
+                    .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
-                                                       .xEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
+                    .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
-                                                       .yEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
+                    .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
-                                                       .tileEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
+                    .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
-                                                       .areaEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
+                    .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_GRANARY]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
-                                                       .id,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
+                    .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
-                                                       .xEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
+                    .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
-                                                       .yEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
+                    .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
-                                                       .tileEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
+                    .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
-                                                       .areaEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
+                    .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
-                                                       .id,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
+                    .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
-                                                       .xEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
+                    .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
-                                                       .yEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
+                    .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
-                                                       .tileEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
+                    .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(&DAT_GameState::instance.playerDataArray[param_2]
-                                                       .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
-                                                       .areaEntry,
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
+                &DAT_GameState::instance.playerDataArray[param_2]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
+                    .areaEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_UNKNOWN6]
                     .areaEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_OILSMELTER]
                     .id,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_OILSMELTER]
                     .id);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_OILSMELTER]
                     .xEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_OILSMELTER]
                     .xEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_OILSMELTER]
                     .yEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_OILSMELTER]
                     .yEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_OILSMELTER]
                     .tileEntry,
                 &DAT_GameState::instance.playerDataArray[param_1]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_OILSMELTER]
                     .tileEntry);
-            MACRO_CALL(OpenSHC::IO_Func::SwapInts)(
+            MACRO_CALL(OpenSHC::Map::Buildings_Func::SwapInts)(
                 &DAT_GameState::instance.playerDataArray[param_2]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_OILSMELTER]
                     .areaEntry,

@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/Text/GameLanguage.hpp"
@@ -267,7 +268,7 @@ namespace UI {
                 12, (char*)s_action_jester_bik_005aa504, 35, 223, 0, 0);
             MACRO_CALL(UI::Credits_Func::AppendCreditsSoundStreamCommand)(24, 0);
             MACRO_CALL(UI::Credits_Func::AppendCreditsClearImageCommand)();
-            MACRO_CALL(Rendering_Func::TicksStartCounter)();
+            MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
             MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
         }
 

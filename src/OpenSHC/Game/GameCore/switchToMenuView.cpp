@@ -8,6 +8,7 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuHandlerState.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 
 #include "OpenSHC/Globals/DAT_BinkControlState.hpp"
 #include "OpenSHC/Globals/DAT_CurrentMenuID_3.hpp"
@@ -50,7 +51,7 @@ namespace Game {
                 break;
             }
             if (DAT_GameCore::instance.gameMode_2 == GM_CRUSADER_TUTORIAL) {
-                MACRO_CALL(UI::Helpers_Func::SetTutorialBuildingActionState)(11, Map::Buildings::BT_HOVEL);
+                MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(11, Map::Buildings::BT_HOVEL);
             }
             if (MACRO_CALL(UI::DisplayElements_Func::GetIfDisplayElementStateNotZero)(
                     UI::Enums::DEID_MISSION_WIN_DEFEAT_BANNER)) {

@@ -1,7 +1,7 @@
 #include "../Commands.func.hpp"
 
-#include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterReadWrite.hpp"
 #include "OpenSHC/Synchrony/GameCommandScheduling.hpp"
@@ -39,12 +39,12 @@ namespace Synchrony {
             OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = (char)readBuffer;
         if (DAT_GameSynchronyState::instance.DAT_GameCommandParam1 == 0) {
-            MACRO_CALL(OpenSHC::Synchrony::Actions_Func::TryAcquireAmmunitionOrPlanToBuyStone)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::ActionAcquireAmmunitionOrPlanToBuyStone)(
                 DAT_GameSynchronyState::instance.protocolInvokerPlayerID,
                 DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
             return;
         }
-        MACRO_CALL(OpenSHC::Synchrony::Actions_Func::SelectionReplenishAmmo)(
+        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::ActionSelectionReplenishAmmo)(
             DAT_GameSynchronyState::instance.protocolInvokerPlayerID,
             DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
     }

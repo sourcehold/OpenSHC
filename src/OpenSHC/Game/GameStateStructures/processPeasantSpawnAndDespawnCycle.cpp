@@ -5,6 +5,7 @@
 #include "OpenSHC/Game/GameStateStructures.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -89,7 +90,8 @@ namespace Game {
                             = DAT_UnitsState::instance.units[peasantUnitID].fixedRng & 0xf;
                         DAT_UnitsState::instance.units[peasantUnitID].isDisappearingUnk = 1;
                         if (DAT_GameCore::instance.gameMode_2 == GM_CRUSADER_TUTORIAL) {
-                            MACRO_CALL(UI::Helpers_Func::SetTutorialBuildingActionState)(9, Map::Buildings::BT_HOVEL);
+                            MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(
+                                9, Map::Buildings::BT_HOVEL);
                         }
                     }
                     // field_0x42 remembers that the last speech was about peasants leaving

@@ -4,6 +4,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -57,7 +58,7 @@ namespace UI {
                 OpenSHC::DE::SHCDE::TEXT_CAMPAIGN_INFO, DAT_GameCore::instance.historicCampaignNumber * 6 - 1));
             FLOAT_00ec0834::instance = 0.0;
             DAT_00ed2780::instance = 1;
-            MACRO_CALL(OpenSHC::Rendering_Func::TicksStartCounter)();
+            MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
         }
 
     }

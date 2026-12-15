@@ -7,6 +7,7 @@
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Audio/SFX/AmbientSFXType.hpp"
 #include "OpenSHC/UI/Enums/MenuFadePhase.hpp"
@@ -59,7 +60,7 @@ namespace UI {
                     DAT_00ed2780::instance = UI::Enums::MFP_FADING_OUT;
                 }
             }
-            if (!MACRO_CALL(UI::Helpers_Func::TicksSinceCounterStart)()) {
+            if (!MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
                 return;
             }
             MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);

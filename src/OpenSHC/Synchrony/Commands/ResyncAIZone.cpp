@@ -37,7 +37,7 @@ namespace Synchrony {
         MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
             DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam0, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL(OpenSHC::Synchrony_Func::MemCopyFromParameter)(
+        MACRO_CALL(OpenSHC::Synchrony::Commands_Func::MemCopyFromParameter)(
             (char*)&DAT_AIVState::instance.heatMaps[DAT_GameSynchronyState::instance.DAT_GameCommandParam0],
             sizeof(DAT_AIVState::instance.heatMaps[0]), DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
     }

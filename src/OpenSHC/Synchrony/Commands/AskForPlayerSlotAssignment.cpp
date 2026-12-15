@@ -3,6 +3,7 @@
 #include "OpenSHC/OS.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/IO/Enums/BitmapConstants.hpp"
 #include "OpenSHC/Synchrony/GameCommandParameterLocation.hpp"
@@ -76,7 +77,7 @@ namespace Synchrony {
                 = MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::addPlayerToCurrentPlayerArray,
                     DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.DPLAYX_ReceivedPlayerID);
         }
-        MACRO_CALL(OpenSHC::Synchrony_Func::PutPlayerIntoRandomSlot)(
+        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::PutPlayerIntoRandomSlot)(
             DAT_GameSynchronyState::instance.protocolInvokerPlayerID);
         // clearing the command entry must not lose the new slot
         int const senderSlot = DAT_GameSynchronyState::instance.protocolInvokerPlayerID;

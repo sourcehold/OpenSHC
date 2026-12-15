@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
-#include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
@@ -27,7 +27,7 @@ namespace UI {
             for (int slot = 2; slot < 9; ++slot) {
                 DAT_GameSynchronyState::instance.currentAIArray[slot] = 0;
                 DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[slot] = 0;
-                MACRO_CALL(OpenSHC::Synchrony::Actions_Func::RemovePositionOfPlayer)(slot);
+                MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::RemovePositionOfPlayer)(slot);
             }
             // i from 1 with slot = i + 1 gives the original's cmp 1 / jl guard (0x004B191F)
             for (int i = 1; i <= enemyCount; ++i) {
@@ -36,9 +36,9 @@ namespace UI {
                     = DAT_GameCore::instance.arrayOfLordIdsWithAIVsUnk[SEC_RNG::instance.currentNumber2
                         % DAT_GameCore::instance.numOfAIsWithCastleUnk];
                 MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-                MACRO_CALL(OpenSHC::Synchrony_Func::ResetAiVariationArrayValue)(slot);
+                MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::ResetAiVariationArrayValue)(slot);
                 DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[slot] = 1;
-                MACRO_CALL(OpenSHC::Synchrony_Func::PutPlayerIntoRandomSlot)(slot);
+                MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::PutPlayerIntoRandomSlot)(slot);
             }
             MACRO_CALL_MEMBER(
                 OpenSHC::Synchrony::GameSynchronyState_Func::reorderTeamsAndPositions, DAT_GameSynchronyState::ptr)();

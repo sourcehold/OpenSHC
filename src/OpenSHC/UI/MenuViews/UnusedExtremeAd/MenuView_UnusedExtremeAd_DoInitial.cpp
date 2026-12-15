@@ -1,6 +1,7 @@
 #include "../UnusedExtremeAd.func.hpp"
 
 #include "OpenSHC/Rendering.func.hpp"
+#include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
@@ -25,7 +26,7 @@ namespace UI {
             menu->yPosition = borderHeight;
             DAT_MenuHandlerState::instance.x = borderWidth;
             DAT_MenuHandlerState::instance.y = borderHeight;
-            MACRO_CALL(Rendering_Func::RenderActiveCreditsElements)();
+            MACRO_CALL(OpenSHC::UI::Credits_Func::RenderActiveCreditsElements)();
         }
 
     }

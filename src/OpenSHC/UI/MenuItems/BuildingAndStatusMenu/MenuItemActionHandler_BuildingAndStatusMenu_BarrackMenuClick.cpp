@@ -37,7 +37,7 @@ namespace UI {
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_BarrackMenuClick(int unitType, ...)
         {
             EuroRecruitableState const permission
-                = MACRO_CALL(OpenSHC::UI::Helpers_Func::IsEuroUnitRecruitableUnk)(unitType);
+                = MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::IsEuroUnitRecruitableUnk)(unitType);
             if (permission == OpenSHC::Map::Units::ERS_CAN_RECRUITUnk) {
                 if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::euroRecruit, DAT_UnitsState::ptr)(unitType,
                         DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]

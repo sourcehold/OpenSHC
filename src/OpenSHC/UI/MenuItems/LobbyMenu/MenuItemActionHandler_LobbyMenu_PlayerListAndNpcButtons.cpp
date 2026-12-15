@@ -2,7 +2,6 @@
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
-#include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
@@ -147,7 +146,7 @@ namespace UI {
             MACRO_CALL(OpenSHC::UI::Helpers_Func::PlayAMessageFromAI)(
                 DAT_GameSynchronyState::instance.currentAIArray[playerID], 21);
             DAT_GameSynchronyState::instance.currentAIArray[playerID] = OpenSHC::AI::AITA_NULL;
-            MACRO_CALL(OpenSHC::Synchrony::Actions_Func::RemovePositionOfPlayer)(playerID);
+            MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::RemovePositionOfPlayer)(playerID);
             MACRO_CALL_MEMBER(
                 OpenSHC::Synchrony::GameSynchronyState_Func::reorderTeamsAndPositions, DAT_GameSynchronyState::ptr)();
             DAT_GameSynchronyState::instance.reparseMaps = TRUE;

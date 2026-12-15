@@ -2,9 +2,9 @@
 
 #include "OpenSHC/Audio/MSS/SoundSystem.func.hpp"
 #include "OpenSHC/IO/ResourceManager.func.hpp"
-#include "OpenSHC/Synchrony/Actions.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Audio/mss/SoundFlagsAndLoopCountBitwiseFlagEnum.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
@@ -61,7 +61,7 @@ namespace Synchrony {
             // an AI player's slot is cleared, tested before the store (a plain store loses the match)
             DAT_GameSynchronyState::instance.currentAIArray[DAT_GameSynchronyState::instance.DAT_GameCommandParam0] = 0;
         }
-        MACRO_CALL(OpenSHC::Synchrony::Actions_Func::RemovePositionOfPlayer)(
+        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::RemovePositionOfPlayer)(
             DAT_GameSynchronyState::instance.DAT_GameCommandParam0);
     }
 

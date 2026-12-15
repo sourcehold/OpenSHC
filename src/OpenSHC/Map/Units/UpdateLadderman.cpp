@@ -237,7 +237,7 @@ namespace Map {
             }
             DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].facingDirection
                 = DAT_DirectionAlgorithmState::instance.orientation;
-            MACRO_CALL(OpenSHC::Map::Navigation_Func::UpdateLadderman_SetClimbData)(DAT_CurrentUnitSlotID::instance);
+            MACRO_CALL(OpenSHC::Map::Units_Func::UpdateLaddermanSetClimbData)(DAT_CurrentUnitSlotID::instance);
             MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x,
                 DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].y, OpenSHC::DE::SHCDE::FX_LADDER_PLACE);

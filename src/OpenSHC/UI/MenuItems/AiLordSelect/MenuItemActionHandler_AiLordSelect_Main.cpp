@@ -4,6 +4,7 @@
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/LobbyMenu.func.hpp"
 #include "OpenSHC/Synchrony/GameCommandType.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
@@ -43,7 +44,7 @@ namespace UI {
                 return;
             }
             DAT_GameSynchronyState::instance.currentAIArray[slot] = DAT_LobbyAddAICurrentlyHoveredAI::instance;
-            MACRO_CALL(OpenSHC::Synchrony_Func::ResetAiVariationArrayValue)(slot);
+            MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::ResetAiVariationArrayValue)(slot);
             DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[slot] = 1;
             DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = slot;
             MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(

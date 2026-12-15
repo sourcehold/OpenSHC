@@ -14,6 +14,7 @@
 #include "OpenSHC/UI/MenuItems/MapEditorLandscaping.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -269,7 +270,7 @@ namespace UI {
                             && statusTab == OpenSHC::UI::Enums::BASMTT_STATUS_OVERVIEW) {
                             // tutorial action 14: the overview tab is open (switchToMenuView on main sets 11, same
                             // building)
-                            MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTutorialBuildingActionState)(
+                            MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(
                                 14, OpenSHC::Map::Buildings::BT_HOVEL);
                         }
                     } else if (DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILD_MENU

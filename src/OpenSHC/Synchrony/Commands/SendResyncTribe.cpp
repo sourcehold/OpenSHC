@@ -47,7 +47,7 @@ namespace Synchrony {
         int const savedTime
             = DAT_TribesState::instance.tribes[DAT_GameSynchronyState::instance.DAT_GameCommandParam0].time;
         DAT_TribesState::instance.tribes[DAT_GameSynchronyState::instance.DAT_GameCommandParam0].time = 0;
-        MACRO_CALL(OpenSHC::Synchrony_Func::MemCopyFromParameter)(
+        MACRO_CALL(OpenSHC::Synchrony::Commands_Func::MemCopyFromParameter)(
             (char*)&DAT_TribesState::instance.tribes[tribeID], sizeof(DAT_TribesState::instance.tribes[0]), tribeID);
         DAT_TribesState::instance.tribes[DAT_GameSynchronyState::instance.DAT_GameCommandParam0].time = savedTime;
     }

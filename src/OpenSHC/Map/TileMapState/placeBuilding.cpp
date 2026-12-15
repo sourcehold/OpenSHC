@@ -9,6 +9,7 @@
 #include "OpenSHC/Map/WallAndPitchState.func.hpp"
 #include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
+#include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -77,11 +78,11 @@ namespace Map {
             DAT_BuildingsState::ptr)(command);
         short shortType = buildingType;
         if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_CRUSADER_TUTORIAL) {
-            if (MACRO_CALL(OpenSHC::Game_Func::Tutorial_IsActionAllowed)(2, shortType) == FALSE) {
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTutorialHintActiveWithTimestamp)();
+            if (MACRO_CALL(OpenSHC::UI::Tutorial_Func::Tutorial_IsActionAllowed)(2, shortType) == FALSE) {
+                MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialHintActiveWithTimestamp)();
                 return;
             }
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTutorialBuildingActionState)(7, (BuildingType)shortType);
+            MACRO_CALL(OpenSHC::UI::Tutorial_Func::SetTutorialBuildingActionState)(7, (BuildingType)shortType);
         }
 
         int index = 0;

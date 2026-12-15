@@ -1,9 +1,10 @@
 #include "../GameStateStructures.func.hpp"
 
+#include "OpenSHC/Game.func.hpp"
+#include "OpenSHC/Map/Buildings.func.hpp"
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Map/Navigation/PathFindingState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
-#include "OpenSHC/Map/Version.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Player/Enums/BuildingEntryInfoEnum.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -32,7 +33,7 @@ namespace Game {
             DAT_GameCore::instance.isSkirmishTrail = FALSE;
             DAT_GameCore::instance.currentTrailType = TT_FIRST_EDITION;
         }
-        MACRO_CALL(Map::Version_Func::ValidateLadyAndJesterUnitRefs)();
+        MACRO_CALL(OpenSHC::Game_Func::VersionUpgradeValidateLadyAndJesterUnitRefs)();
         MACRO_CALL_MEMBER(GameStateStructures_Func::recountStablesAndHorses, this)();
         if (receivedMapVersion >= 154) {
             MACRO_CALL_MEMBER(
@@ -44,10 +45,10 @@ namespace Game {
                     DAT_PathFindingState::ptr)();
             }
             if (receivedMapVersion < 122) {
-                MACRO_CALL(Map::Version_Func::InitPopularityAndRecruitableDefaults)();
+                MACRO_CALL(OpenSHC::Game_Func::VersionUpgradeInitPopularityAndRecruitableDefaults)();
             }
             if (receivedMapVersion < 123) {
-                MACRO_CALL(Map::Version_Func::ResetTeams)();
+                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeResetTeams)();
             }
             if (receivedMapVersion < 127) {
                 for (int buildingType = 0; buildingType < 100; ++buildingType) {

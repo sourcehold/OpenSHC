@@ -23,7 +23,7 @@ namespace Game {
                 DAT_SkMasters2Data::instance.entries[i] = DAT_SkMasters2Data::instance.entries[i + 1];
             }
             DAT_SkMasters2Data::instance.count--;
-            MACRO_CALL(IO_Func::WriteSkMasters2)();
+            MACRO_CALL(OpenSHC::Game::Skirmish_Func::WriteSkMasters2)();
         }
     }
 
