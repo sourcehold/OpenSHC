@@ -176,11 +176,11 @@ namespace UI {
                 briefingIndex = 1;
             }
             int const height = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
-                &DAT_TextManagerObject::instance.fontSizeClassArray[0x12])(
+                &DAT_TextManagerObject::instance.fontSizeClassArray[18])(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     briefingSection, briefingIndex),
                 0, 0, 720, 0, 0, 1);
-            if (height + 0x32 + textOffset > 0x1a4 && INT_00ed27bc::instance != 1) {
+            if (height + 50 + textOffset > 420 && INT_00ed27bc::instance != 1) {
                 DAT_ARRAY_00ed26d0::instance[0].y = 1;
                 return;
             }

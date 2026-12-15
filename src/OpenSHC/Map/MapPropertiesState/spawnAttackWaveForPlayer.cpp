@@ -199,7 +199,7 @@ namespace Map {
             } else {
                 int groupSize = remaining / (remaining / groupSizeDivisor + 1);
                 // a while loop: as a for loop with the subtraction as its step, the sub moves after the signpost update
-                while (remaining > 0) {
+                for (; remaining > 0;) {
                     if (groupSize > remaining) {
                         groupSize = remaining;
                     }

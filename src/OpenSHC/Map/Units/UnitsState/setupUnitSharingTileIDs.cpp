@@ -22,7 +22,7 @@ namespace Map {
             int _currentUnitID = DAT_TileMapState::instance.UnitLayer[unitCurrentTilePosition];
             /* an empty tileUnk falls through and relinks unit 0 */
             int _previousUnitID = _currentUnitID;
-            while (_currentUnitID != 0) {
+            for (; _currentUnitID != 0;) {
                 _previousUnitID = _currentUnitID;
                 _currentUnitID = this->units[_previousUnitID].nextUnitOnTheSameTile;
                 if (_currentUnitID == unitID) {

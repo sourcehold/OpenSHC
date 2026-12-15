@@ -42,7 +42,7 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
                 = this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
                 int _queuedTile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_queuedTile < 0) {
                     return _bestTile;

@@ -30,7 +30,7 @@ namespace Text {
             MACRO_CALL(OS_Func::_fseek)(_File, 2, FILE_BEGIN); // Skip BOM?
 
             int wideChar;
-            while (true) {
+            for (;;) {
                 wideChar = MACRO_CALL(OS_Func::_fgetwc)(_File);
                 if (wideChar != L'<') {
                     if (wideChar == WEOF) {

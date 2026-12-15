@@ -751,7 +751,7 @@ namespace Map {
                         iVar11++;
                         if (DAT_UnitsState::instance.units[iVar12].logicalState == Map::Units::ULS_NORMAL
                             && DAT_UnitsState::instance.units[iVar12].dying == 0
-                            && (int)(short)DAT_UnitsState::instance.units[iVar12].unitType - 0x27U < 2) {
+                            && (int)(short)DAT_UnitsState::instance.units[iVar12].unitType - 39U < 2) {
                             DAT_UnitsState::instance.units[iVar12].field_0x3b0 = 1;
                         }
                     } while (iVar11 < this->tribes[tribeID].size);
@@ -1048,7 +1048,7 @@ namespace Map {
                 }
                 if ((((DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY)
                          || (DAT_GameState::instance.mapAndTime.skirmishStrongWalls == 0))
-                        || (4 < (int)(short)DAT_BuildingsState::instance.buildings[iVar11].buildingType - 0x4aU))
+                        || (4 < (int)(short)DAT_BuildingsState::instance.buildings[iVar11].buildingType - 74U))
                     /*
                       Again the melee counter against zero, which the decompiler rendered
                       as `id | x | id != 0`.
@@ -1056,7 +1056,7 @@ namespace Map {
                     && (id != 0)) {
                     _selTargetUnitID1 = this->tribes[tribeID].selectionTargetUnitID;
                     if (unitInstructionType == Map::Units::UIT_ATTACK_BUILDING
-                        || unitInstructionType == (UnitInstructionType)0x26) {
+                        || unitInstructionType == (UnitInstructionType)38) {
                         iVar12 = (int)DAT_UnitsState::instance.units[_selTargetUnitID1].owner;
                     } else {
                         iVar12 = 0;
@@ -1337,7 +1337,7 @@ namespace Map {
                 if (id != 0) {
                     _selTargetUnitID2 = this->tribes[tribeID].selectionTargetUnitID;
                     if (unitInstructionType == Map::Units::UIT_ATTACK_WALL
-                        || unitInstructionType == (UnitInstructionType)0x25) {
+                        || unitInstructionType == (UnitInstructionType)37) {
                         sVar8 = DAT_UnitsState::instance.units[_selTargetUnitID2].facingDirection;
                         iVar12 = (int)DAT_UnitsState::instance.units[_selTargetUnitID2].owner;
                     } else {

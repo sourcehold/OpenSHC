@@ -653,7 +653,7 @@ namespace Text {
                     for (int i = 0; i < wordLength; ++i) {
                         int wideCharWidth = MACRO_CALL_MEMBER(FontSizeClass_Func::getWideCharWidth, currentFontClass)(
                             textToRender.text[i]);
-                        while (leftPosition + wideCharWidth > this->lineLayoutTable[lineY].rightBorder) {
+                        for (; leftPosition + wideCharWidth > this->lineLayoutTable[lineY].rightBorder;) {
 
                             if (centerCurrentLine) {
                                 this->lineLayoutTable[lineY].widthForCentering

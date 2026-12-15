@@ -25,7 +25,7 @@ namespace Map {
             int microYPosition = tileY * 8;
             int microXPosition = tileX * 8;
             int _remainingUnits = unitCount;
-            while (_remainingUnits) {
+            for (; _remainingUnits; --_remainingUnits) {
                 int const unitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit, DAT_UnitsState::ptr)(
                     spawnOwnerUnk, spawnOwnerUnk, microXPosition, microYPosition, 8, unitType);
                 if (unitID) {
@@ -40,7 +40,6 @@ namespace Map {
                         MACRO_CALL_MEMBER(AI::AICState_Func::addUnitToItsTribe, DAT_AICState::ptr)(unitID, 20);
                     }
                 }
-                --_remainingUnits;
             }
         }
 

@@ -12,7 +12,7 @@ namespace Map {
         void TribesState::applyMovementDistanceToUnitsInTribeBasedOnUnitNumberInTribe(int tribeID)
         {
             int unitSelectionIndex = 0;
-            while (unitSelectionIndex < this->tribes[tribeID].size) {
+            for (; unitSelectionIndex < this->tribes[tribeID].size;) {
                 int const unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     tribeID, unitSelectionIndex);
                 unitSelectionIndex++;

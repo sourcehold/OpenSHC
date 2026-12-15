@@ -15,7 +15,7 @@ namespace Text {
         int quoteActive = FALSE;
         int reachedWEOF = FALSE;
         wchar_t* bufferPtr = HLP_WCHAR_Buffer::instance;
-        while (!reachedWEOF) {
+        for (; !reachedWEOF;) {
             if (finishedParsing) {
                 return HLP_WCHAR_Buffer::instance;
             }
@@ -32,7 +32,7 @@ namespace Text {
             case L'=':
                 if (!quoteActive) {
                     int consumed = FALSE;
-                    while (!reachedWEOF && !consumed) {
+                    for (; !reachedWEOF && !consumed;) {
                         readWChar = MACRO_CALL(OS_Func::_fgetwc)(filePointer);
 
                         if (readWChar == WEOF) {

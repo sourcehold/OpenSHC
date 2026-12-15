@@ -294,7 +294,7 @@ namespace Map {
                         _pConditionIsMet = DAT_GameState::instance.mapAndTime.scenarioEventTimers;
                         do {
                             if ((*_pConditionIsMet != 0)
-                                && (iVar18 = *_pConditionIsMet + 1, *_pConditionIsMet = iVar18, 0x4b0 < iVar18)) {
+                                && (iVar18 = *_pConditionIsMet + 1, *_pConditionIsMet = iVar18, 1200 < iVar18)) {
                                 *_pConditionIsMet = 0;
                             }
                             _pConditionIsMet++;
@@ -2246,8 +2246,8 @@ namespace Map {
                                         break;
                                     case SET_MISSION_SPECIAL:
                                         if (((DAT_GameCore::instance.gameMode_2 != Game::GM_CAMPAIGN_MISSION)
-                                                && (this->scenarioEvents[_eventIndex].header.year == 0x43d))
-                                            && (this->scenarioEvents[_eventIndex].header.month == 0xb)) {
+                                                && (this->scenarioEvents[_eventIndex].header.year == 1085))
+                                            && (this->scenarioEvents[_eventIndex].header.month == 11)) {
                                             dVar14 = MACRO_CALL_MEMBER(
                                                 Map::Units::TribesState_Func::createTribeWithSpawnedUnit,
                                                 DAT_TribesState::ptr)(0, OpenSHC::AI::Tribes::AITT_ARCHERS, 133, 278,
@@ -2512,7 +2512,7 @@ namespace Map {
                                         } else {
                                             _spawnUnitCount = _amplifiedUnitTotalForUnitType
                                                 / (_amplifiedUnitTotalForUnitType / _unitSpawnTotalAdjustment + 1);
-                                            while (0 < _amplifiedUnitTotalForUnitType) {
+                                            for (; 0 < _amplifiedUnitTotalForUnitType;) {
                                                 if (_spawnUnitCount > _amplifiedUnitTotalForUnitType) {
                                                     _spawnUnitCount = _amplifiedUnitTotalForUnitType;
                                                 }

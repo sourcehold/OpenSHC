@@ -58,7 +58,7 @@ namespace Map {
             this->searchQueue.xQueue[0] = (short)startX;
             DAT_TileMapState::instance.CertainPathLayer[tile] = (short)this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
                 // the original reuses the tile parameter for the tile being visited, here and in the second pass (it
                 // lives in the parameter's stack slot)
                 tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];

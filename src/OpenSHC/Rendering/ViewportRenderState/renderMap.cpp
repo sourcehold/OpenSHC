@@ -766,7 +766,7 @@ namespace Rendering {
                         uVar9 = *this->viewportState.ptrColor;
                         *this->viewportState.ptrColor = COL_MAGENTA::instance.shortValue;
                     }
-                    if (DAT_RenderMap_RowsLeft::instance != 0xff && bVar13 != 0
+                    if (DAT_RenderMap_RowsLeft::instance != 255 && bVar13 != 0
                         && (MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderTerrainTilesCenterPiece)(), bVar12 != 0)) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS,
@@ -961,8 +961,9 @@ namespace Rendering {
                     }
                     _yOffset_01 = 0;
                     if (entityID != 0) {
-                        while ((iVar26 = DAT_RenderMap_YOffset::instance, _yOffset_01 = _yOffset_01 + 1,
-                            _yOffset_01 < 10 && (DAT_EntityState::instance.entityArray[entityID].logicalState != 0))) {
+                        for (;
+                            (iVar26 = DAT_RenderMap_YOffset::instance, _yOffset_01 = _yOffset_01 + 1,
+                            _yOffset_01 < 10 && (DAT_EntityState::instance.entityArray[entityID].logicalState != 0));) {
                             if (DAT_EntityState::instance.entityArray[entityID].graphicType2 != 0
                                 && ((EVar3 = DAT_EntityState::instance.entityArray[entityID].entityType,
                                         EVar3 == OpenSHC::Map::Entities::EntityTypeInt__ET_CROW
@@ -1030,8 +1031,9 @@ namespace Rendering {
                                 OpenSHC::Map::Units::UnitsState_Func::triggerDesyncIfTileUnitLinkageInvalid,
                                 DAT_UnitsState::ptr)(layerTileIndex),
                             0 < unitID)) {
-                        while (_yOffset_01 = DAT_RenderMap_DrawSomeX::instance,
-                            DAT_UnitsState::instance.units[unitID].logicalState != OpenSHC::Map::Units::ULS_INVISIBLE) {
+                        for (; _yOffset_01 = DAT_RenderMap_DrawSomeX::instance,
+                               DAT_UnitsState::instance.units[unitID].logicalState
+                                != OpenSHC::Map::Units::ULS_INVISIBLE;) {
                             DAT_CurrentlyRenderedSpriteID::instance
                                 = (GmIDInt)DAT_UnitsState::instance.units[unitID].spriteID;
                             local_2c = 0;

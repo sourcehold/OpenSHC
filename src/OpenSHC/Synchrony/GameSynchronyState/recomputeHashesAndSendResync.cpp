@@ -64,7 +64,7 @@ namespace Synchrony {
             DAT_BuildingsState::instance.buildings[building].wheatFieldIndexToGrow = 0;
             hash = MACRO_CALL_MEMBER(
                 Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-                0x25c, (int*)&DAT_BuildingsState::instance.buildings[building].logicalState);
+                604, (int*)&DAT_BuildingsState::instance.buildings[building].logicalState);
             hash += DAT_BuildingsState::instance.buildings[building].animationIndex;
             hash += DAT_BuildingsState::instance.buildings[building].extraAnimationFrame3
                 + DAT_BuildingsState::instance.buildings[building].extraAnimationFrame2
@@ -133,11 +133,11 @@ namespace Synchrony {
         // the 16 bytes behind the last block
         hash = MACRO_CALL_MEMBER(
             Map::Navigation::DirectionAlgorithmState_Func::computeHash, DAT_DirectionAlgorithmState::ptr)(
-            0x10, (int*)((int)&DAT_GameState::instance.mapAndTime.syncedStateBase + section * 14566));
+            16, (int*)((int)&DAT_GameState::instance.mapAndTime.syncedStateBase + section * 14566));
         subTotal += hash;
         this->HASH_Section1023[this->currentPlayerSlotID][section] = hash;
         hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-            DAT_DirectionAlgorithmState::ptr)(0x330, (int*)&DAT_AIVState::instance.mapExtraInfo.totalWoodAvailable);
+            DAT_DirectionAlgorithmState::ptr)(816, (int*)&DAT_AIVState::instance.mapExtraInfo.totalWoodAvailable);
         subTotal += hash;
         this->HASH_Section1023[this->currentPlayerSlotID][19] = hash;
         this->HASH_PartialHashPerPlayer.player[this->currentPlayerSlotID].domain[5] = subTotal;
@@ -299,7 +299,7 @@ namespace Synchrony {
             DAT_EntityState::instance.entityArray[entity].overlayGmPictureIndex = 0;
             DAT_EntityState::instance.entityArray[entity].overlayGmID = 0;
             hash = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::computeHash,
-                DAT_DirectionAlgorithmState::ptr)(0xe8, (int*)&DAT_EntityState::instance.entityArray[entity]);
+                DAT_DirectionAlgorithmState::ptr)(232, (int*)&DAT_EntityState::instance.entityArray[entity]);
             DAT_EntityState::instance.entityArray[entity].screenDirection = screenDirection;
             DAT_EntityState::instance.entityArray[entity].x1 = x1;
             DAT_EntityState::instance.entityArray[entity].y1 = y1;

@@ -76,7 +76,7 @@ namespace Map {
                     }
                     int entityID = DAT_TileMapState::instance.EntityLayer[tile];
                     int n = 0;
-                    while (entityID != 0 && ++n < 10) {
+                    for (; entityID != 0 && ++n < 10;) {
                         if (DAT_EntityState::instance.entityArray[entityID].entityType
                                 == OpenSHC::Map::Entities::ET_FLAG_1
                             || DAT_EntityState::instance.entityArray[entityID].entityType
@@ -152,7 +152,7 @@ namespace Map {
                                                    .addXgetTile
                                       + DAT_TileMapState::instance.buildingX + gateX];
                         int n = 0;
-                        while (entityID != 0 && ++n < 10) {
+                        for (; entityID != 0 && ++n < 10;) {
                             if (DAT_EntityState::instance.entityArray[entityID].entityType
                                     == OpenSHC::Map::Entities::ET_FLAG_1
                                 || DAT_EntityState::instance.entityArray[entityID].entityType

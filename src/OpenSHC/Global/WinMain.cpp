@@ -235,7 +235,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     DAT_GameCore::instance.canBeginMainLoop = 1;
     DAT_MouseState::instance.waitCursorToggle = 0;
     if (!DAT_WindowAndDirectDraw::instance.postWindowCloseMessage) {
-        while (true) {
+        for (;;) {
             /*
               game loop start
              */

@@ -16,7 +16,7 @@ namespace Map {
         {
             int unitSelectionIndex = 0;
             BOOLEnum _anyRallying = FALSE;
-            while (unitSelectionIndex < this->tribes[tribeID].size) {
+            for (; unitSelectionIndex < this->tribes[tribeID].size;) {
                 int const _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     tribeID, unitSelectionIndex);
                 unitSelectionIndex++;

@@ -60,7 +60,7 @@ namespace Map {
                 DAT_BuildingsState::instance.buildings[buildingID].x,
                 DAT_BuildingsState::instance.buildings[buildingID].y,
                 DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight, BT_DRAWBRIDGE, drawbridgeID);
-            while (drawbridgeID != 0) {
+            for (; drawbridgeID != 0;) {
                 if (!open) {
                     if (DAT_BuildingsState::instance.buildings[drawbridgeID].drawBridgeState1 == 0) {
                         DAT_BuildingsState::instance.buildings[drawbridgeID].drawbridgeState2 = 10;

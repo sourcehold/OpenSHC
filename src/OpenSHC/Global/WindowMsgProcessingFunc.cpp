@@ -949,7 +949,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                 }
                 iVar3 = 1;
                 iVar4 = DAT_GameState::instance.mapAndTime.signpostIDs[DAT_00df5538::instance];
-                while (!iVar4) {
+                for (; !iVar4;) {
                     DAT_00df5538::instance++;
                     if ((int)DAT_00df5538::instance >= 8) {
                         DAT_00df5538::instance = 0;
@@ -1071,8 +1071,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                             DAT_ViewportRenderState::ptr)(DAT_UnitsState::instance.units[iVar4].tile);
                     }
                 } else {
-                    iVar4 = 0;
-                    do {
+                    for (iVar4 = 0; iVar4 < 8; iVar4++) {
                         iVar3 = DAT_ShortcutDefinedData::instance.CyclingLordID;
                         DAT_ShortcutDefinedData::instance.CyclingLordID
                             = DAT_ShortcutDefinedData::instance.CyclingLordID + 1;
@@ -1086,8 +1085,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                                 DAT_ViewportRenderState::ptr)(DAT_UnitsState::instance.units[iVar3].tile);
                             break;
                         }
-                        iVar4++;
-                    } while (iVar4 < 8);
+                    }
                 }
             }
             break;
@@ -1519,7 +1517,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                     } else {
                         int unitID;
                         int i = 0;
-                        while ((unitID = DAT_GameState::instance.hotkeyTribes[iVar4].units[i].id) == -1) {
+                        for (; (unitID = DAT_GameState::instance.hotkeyTribes[iVar4].units[i].id) == -1;) {
                             i++;
                             if (i >= 2500) {
                                 break;

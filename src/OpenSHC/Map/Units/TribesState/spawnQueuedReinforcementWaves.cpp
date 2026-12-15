@@ -196,7 +196,7 @@ namespace Map {
                         _siegeInfoSubIndex++;
                     } while (_siegeInfoSubIndex < 20);
                     iVar3 = DAT_MapPropertiesState::instance.SEC_Section1067.tunnelersCount;
-                    while (iVar3) {
+                    for (; iVar3;) {
                         iVar6 = iVar3;
                         if (9 < iVar3) {
                             iVar6 = 9;

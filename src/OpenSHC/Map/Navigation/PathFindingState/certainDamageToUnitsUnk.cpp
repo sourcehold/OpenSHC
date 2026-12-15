@@ -91,7 +91,7 @@ namespace Map {
                     return FALSE;
                 }
                 int _unitID = DAT_TileMapState::instance.UnitLayer[tile];
-                while (_unitID != 0) {
+                for (; _unitID != 0;) {
                     if (playerID != 0
                         && DAT_GameState::instance.mapAndTime.playerTeams[DAT_UnitsState::instance.units[_unitID].owner]
                             != DAT_GameState::instance.mapAndTime.playerTeams[playerID]

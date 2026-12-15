@@ -32,7 +32,7 @@ namespace Map {
         this->DAT_X10_Array_Section1034[0] = cellX;
         int const areaID = this->grid[cellX][cellY].separateAreaID;
         this->grid[cellX][cellY].casDisRelated2 = 1;
-        while (this->candidateIndex != this->candidateIndex2) {
+        for (; this->candidateIndex != this->candidateIndex2;) {
             cellX = this->DAT_X10_Array_Section1034[this->candidateIndex];
             cellY = this->DAT_Y10_Array_Section1034[this->candidateIndex];
             this->casDisRelated = this->grid[cellX][cellY].casDisRelated2;

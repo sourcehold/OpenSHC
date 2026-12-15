@@ -54,7 +54,7 @@ namespace Map {
             MappersEnum commandBuildingType
                 = (OpenSHC::Map::MappersEnum)(SEC_RNG::instance.currentNumber2 % 5 + OpenSHC::Map::M_MAPPER_STATUE1);
             MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
                 int _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile < 0) {
                     return;

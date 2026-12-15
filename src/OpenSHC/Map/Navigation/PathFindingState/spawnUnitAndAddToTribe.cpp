@@ -22,7 +22,7 @@ namespace Map {
             int lastTile = -1;
             int pairIndex = 0;
             this->searchQueue.readIndex = 0;
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
                 int const y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 int const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;

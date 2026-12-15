@@ -171,8 +171,8 @@ namespace Map {
             }
             BOOLEnum searchGaveUp = FALSE;
             // a for-loop stepping searchBudget instead changes 326 instructions (quick_diff 0.558 -> 0.549)
-            while (!MACRO_CALL_MEMBER(Map::Units::TribesState_Func::anyUnitsOfTribeAreOutsideCoverageOfPathFindingAlg,
-                this)(tribeID, DAT_PathFindingState::instance.searchGeneration)) {
+            for (; !MACRO_CALL_MEMBER(Map::Units::TribesState_Func::anyUnitsOfTribeAreOutsideCoverageOfPathFindingAlg,
+                     this)(tribeID, DAT_PathFindingState::instance.searchGeneration);) {
                 searchBudget += 500;
                 if (searchBudget >= MC_MAP_TILES_COUNT || ((climbing || defensive) && searchBudget >= 8000)) {
                     if (!DAT_PathFindingState::instance.field_0x98) {

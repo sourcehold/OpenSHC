@@ -21,7 +21,7 @@ int IO::Base64Encode(char* input, int length, char* output, Base64State* state)
 
     char carryByte = state->carryByte;
     switch (state->phase) {
-        while (true) {
+        for (;;) {
         case 0: {
             if (input == inputEnd) {
                 state->phase = 0;

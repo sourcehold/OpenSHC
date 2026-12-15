@@ -64,7 +64,7 @@ namespace Map {
             }
             for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize; ++i) {
                 _tribeID = DAT_TroopValueState::instance.attackInfo.tribeIDArray[i];
-                while (DAT_TribesState::instance.tribes[_tribeID].size) {
+                for (; DAT_TribesState::instance.tribes[_tribeID].size;) {
                     MACRO_CALL_MEMBER(Map::Units::TribesState_Func::popUnitFromTribe, DAT_TribesState::ptr)(_tribeID);
                 }
             }

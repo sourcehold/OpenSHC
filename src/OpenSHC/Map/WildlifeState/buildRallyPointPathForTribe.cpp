@@ -46,7 +46,7 @@ namespace Map {
         this->DAT_X10_Array_Section1034[0] = (short)x;
         this->grid[x][y].casDisRelated2 = this->grid[x][y].field_0x50;
         int const areaID = this->grid[x][y].separateAreaID;
-        while (this->candidateIndex != this->candidateIndex2) {
+        for (; this->candidateIndex != this->candidateIndex2;) {
             cellX = this->DAT_X10_Array_Section1034[this->candidateIndex];
             cellY = this->DAT_Y10_Array_Section1034[this->candidateIndex];
             for (int direction = Enums::CD_NORTH; direction < Enums::CD_UPPER_LIMIT; direction++) {

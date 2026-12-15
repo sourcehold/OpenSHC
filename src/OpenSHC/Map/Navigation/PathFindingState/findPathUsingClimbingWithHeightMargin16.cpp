@@ -60,7 +60,7 @@ namespace Map {
                 targetTile = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
             }
             // a while: the read index steps and wraps at the end of the body
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
                 uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile == targetTile) {
                     // both counters through the global, as the original addresses them

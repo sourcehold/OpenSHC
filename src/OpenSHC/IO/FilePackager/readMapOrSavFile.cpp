@@ -232,7 +232,7 @@ namespace IO {
         this->directory.filePayloadSize = 0;
 
         MapSectionAddress* _sectionAddressListStart = mapSectionAddrArray;
-        while (this->currentlyReadFileSectionIndex < this->directory.sectionCount) {
+        for (; this->currentlyReadFileSectionIndex < this->directory.sectionCount;) {
             mapSectionAddrArray = _sectionAddressListStart;
 
             if (this->directory.id[this->currentlyReadFileSectionIndex] == 1095

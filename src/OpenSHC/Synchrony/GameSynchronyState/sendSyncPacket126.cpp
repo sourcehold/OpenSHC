@@ -17,7 +17,7 @@ namespace Synchrony {
     {
         DWORD _now = timeGetTime();
         if (this->currentGameMode != Game::GM_SOLITARY && this->currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
-            && this->DPLAYX_4A != (IDirectPlay4A*)0x0) {
+            && this->DPLAYX_4A != (IDirectPlay4A*)0) {
             BOOLEnum _inGameMenu = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
             if (_inGameMenu) {
                 ++this->syncRelated2;

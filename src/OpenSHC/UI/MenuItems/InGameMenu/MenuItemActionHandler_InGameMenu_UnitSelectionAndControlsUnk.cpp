@@ -1446,7 +1446,7 @@ namespace UI {
                                 BOOLEnum secondPass = FALSE;
                                 // a while loop: secondPass is set before the pass's last exit test (and read after the
                                 // loop), which a for loop's increment would not do
-                                while (true) {
+                                for (;;) {
                                     int const blocked
                                         = DAT_TileMapState::instance
                                               .LogicLayer[DAT_ViewportRenderState::instance.viewportState.cursorTile]
@@ -2228,30 +2228,26 @@ namespace UI {
                                         }
                                         if (DAT_TileMapState::instance.pendingUnitCommand == 1) {
                                             commandType = (Map::Units::UnitInstructionType)36;
-                                        buildingCommand:
-                                            {
-                                                int const buildingID = DAT_ViewportRenderState::instance.viewportState
-                                                                           .mouseRayBuildingID;
+                                        buildingCommand: {
+                                            int const buildingID
+                                                = DAT_ViewportRenderState::instance.viewportState.mouseRayBuildingID;
+                                            MACRO_CALL_MEMBER(
+                                                Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
+                                                DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
+                                                commandType, buildingID,
+                                                DAT_BuildingsState::instance.buildings[buildingID].uid);
+                                            if (buildingID
+                                                && DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                                                    == Map::Buildings::BT_PITCHDITCH) {
+                                                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::playArcherCommandSpeech,
+                                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
+                                            } else {
                                                 MACRO_CALL_MEMBER(
-                                                    Map::Units::UnitsState_Func::queueDisbandAndAttackCommand4Params,
-                                                    DAT_UnitsState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID,
-                                                    commandType, buildingID,
-                                                    DAT_BuildingsState::instance.buildings[buildingID].uid);
-                                                if (buildingID
-                                                    && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                                                        == Map::Buildings::BT_PITCHDITCH) {
-                                                    MACRO_CALL_MEMBER(
-                                                        Map::Units::TribesState_Func::playArcherCommandSpeech,
-                                                        DAT_TribesState::ptr)(
-                                                        DAT_TribesState::instance.DAT_CurrentTribeID);
-                                                } else {
-                                                    MACRO_CALL_MEMBER(
-                                                        Map::Units::TribesState_Func::playAttackCommandFeedback,
-                                                        DAT_TribesState::ptr)(
-                                                        DAT_TribesState::instance.DAT_CurrentTribeID);
-                                                }
-                                                break;
+                                                    Map::Units::TribesState_Func::playAttackCommandFeedback,
+                                                    DAT_TribesState::ptr)(DAT_TribesState::instance.DAT_CurrentTribeID);
                                             }
+                                            break;
+                                        }
                                         }
                                         DAT_UnitsState::instance.unitControlsRelated
                                             = DAT_UnitsState::instance.pendingUnitControlMode;

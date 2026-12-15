@@ -592,7 +592,7 @@ namespace Map {
                     int tile = 0;
                     int x;
                     int y;
-                    while (tile == 0) {
+                    for (; tile == 0;) {
                         int tryX = DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][0]
                             + DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].x;
                         int tryY = DAT_AttackInfoDefinedData::instance.SiegeCrewPositionOffsets[offsetIndex][1]

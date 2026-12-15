@@ -23,7 +23,7 @@ namespace Map {
                     continue;
                 }
                 int const owner = this->units[unitID].owner;
-                while (true) {
+                for (;;) {
                     if (DAT_GameState::instance.mapAndTime.playerTeams[owner]
                             != DAT_GameState::instance.mapAndTime.playerTeams[this->units[_otherUnitID].owner]
                         && owner != 0 && this->units[_otherUnitID].unitType == OpenSHC::Map::Units::UT_E_LADDER

@@ -37,7 +37,7 @@ namespace Map {
             this->searchQueue.currentDistance = 1;
             DAT_TileMapState::instance.CertainPathLayer[tileUnk] = this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
                 tileUnk = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 // one unsigned compare rejects a negative tile and one past the last tile at once
                 if (tileUnk < 0 || tileUnk >= MC_MAP_TILES_COUNT)

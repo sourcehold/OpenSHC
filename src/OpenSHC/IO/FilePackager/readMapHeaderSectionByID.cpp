@@ -38,7 +38,7 @@ namespace IO {
             int _size;
 
             MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
-            while (_size) {
+            for (; _size;) {
                 MACRO_CALL(OS_Func::_ucrt_lseek)(_fileDescriptor, _size, FILE_CURRENT);
                 MACRO_CALL(OS_Func::_ucrt_read)(_fileDescriptor, &_size, sizeof(_size));
             }
@@ -65,10 +65,10 @@ namespace IO {
         this->directory.filePayloadSize = 0;
 
         MapSectionAddress* _sectionAddressListStart = mapSectionAddrArray;
-        while (this->currentlyReadFileSectionIndex < this->directory.sectionCount) {
+        for (; this->currentlyReadFileSectionIndex < this->directory.sectionCount;) {
             mapSectionAddrArray = _sectionAddressListStart;
 
-            while (this->currentlyReadFileSectionIndex < 150) {
+            for (; this->currentlyReadFileSectionIndex < 150;) {
                 this->currentlyReadFileSectionMemory = mapSectionAddrArray->address;
                 this->currentlyReadFileSectionSize = mapSectionAddrArray->size;
                 if (this->currentlyReadFileSectionMemory <= NULL

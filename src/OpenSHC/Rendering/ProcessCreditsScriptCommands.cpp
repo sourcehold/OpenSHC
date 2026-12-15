@@ -297,15 +297,15 @@ void Rendering::ProcessCreditsScriptCommands()
                 return;
             }
             int k = 0;
-            while (!(DAT_ARRAY_00ec0348::instance[k].type == 3
-                && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
-                    >= DAT_ARRAY_00ec0348::instance[k].x
-                && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
-                    < DAT_ARRAY_00ec0348::instance[k].x + DAT_ARRAY_00ec0348::instance[k].width
-                && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
-                    >= DAT_ARRAY_00ec0348::instance[k].y
-                && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
-                    < DAT_ARRAY_00ec0348::instance[k].y + DAT_ARRAY_00ec0348::instance[k].height)) {
+            for (; !(DAT_ARRAY_00ec0348::instance[k].type == 3
+                     && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
+                         >= DAT_ARRAY_00ec0348::instance[k].x
+                     && DAT_MouseState::instance.screenSpaceX - DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth
+                         < DAT_ARRAY_00ec0348::instance[k].x + DAT_ARRAY_00ec0348::instance[k].width
+                     && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
+                         >= DAT_ARRAY_00ec0348::instance[k].y
+                     && DAT_MouseState::instance.screenSpaceY - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight
+                         < DAT_ARRAY_00ec0348::instance[k].y + DAT_ARRAY_00ec0348::instance[k].height);) {
                 k++;
                 if (k >= 24) {
                     return;

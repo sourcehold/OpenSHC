@@ -38,7 +38,7 @@ namespace Game {
         }
         // close the holes by bubbling the remaining signposts to the front
         BOOLEnum signpostMoved = TRUE;
-        while (signpostMoved) {
+        for (; signpostMoved;) {
             signpostMoved = FALSE;
             for (int slot = 0; slot < 7; ++slot) {
                 if (this->mapAndTime.signpostIDs[slot] == 0 && this->mapAndTime.signpostIDs[slot + 1] != 0) {

@@ -58,7 +58,7 @@ namespace Map {
             DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
                 = this->searchQueue.currentDistance;
             DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
-            while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
+            for (; this->searchQueue.readIndex != this->searchQueue.writeIndex;) {
                 int const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (tile < 0) {
                     return FALSE;
@@ -78,7 +78,7 @@ namespace Map {
                 int entityID = DAT_TileMapState::instance.EntityLayer[tile];
                 // at most nine entities per tile, and a self-linked entity ends the list
                 int count = 0;
-                while (entityID != 0) {
+                for (; entityID != 0;) {
                     count++;
                     if (count >= 10) {
                         break;

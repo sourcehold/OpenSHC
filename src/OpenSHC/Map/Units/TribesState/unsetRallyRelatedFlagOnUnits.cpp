@@ -12,7 +12,7 @@ namespace Map {
         void TribesState::unsetRallyRelatedFlagOnUnits(int tribeID)
         {
             int _unitSelectionIndex = 0;
-            while (_unitSelectionIndex < this->tribes[tribeID].size) {
+            for (; _unitSelectionIndex < this->tribes[tribeID].size;) {
                 int const _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
                     tribeID, _unitSelectionIndex);
                 _unitSelectionIndex++;

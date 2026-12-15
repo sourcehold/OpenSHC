@@ -45,7 +45,7 @@ namespace Map {
         if (DAT_BuildingsState::instance.buildings[buildingID].currentHealth
             <= DAT_BuildingsState::instance.buildings[buildingID].maxHealth * 3 / 10) {
             if (DAT_BuildingsState::instance.buildings[buildingID].field_0x2da == 0
-                || DAT_BuildingsState::instance.buildings[buildingID].spriteID != 0x11f) {
+                || DAT_BuildingsState::instance.buildings[buildingID].spriteID != 287) {
                 DAT_BuildingsState::instance.buildings[buildingID].field_0x2da = 1;
                 DAT_BuildingsState::instance.buildings[buildingID].spriteID = 287;
                 MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
