@@ -224,7 +224,9 @@ namespace Map {
                         DAT_GameState::instance.mapAndTime.countUpTo201++;
                         if (200 < DAT_GameState::instance.mapAndTime.countUpTo201) {
                             DAT_GameState::instance.mapAndTime.countUpTo201 = 0;
-                            for (slotIndex = 0; slotIndex < 10; slotIndex++) {
+                            // a do loop: as a for it compiles differently (reccmp normalized 90.2% -> 89.8%)
+                            slotIndex = 0;
+                            do {
                                 if (slotIndex == 7) {
                                     slotIndex = 8;
                                 }
@@ -294,7 +296,8 @@ namespace Map {
                                     } while (_playerID < 9);
                                     break;
                                 }
-                            }
+                                slotIndex++;
+                            } while (slotIndex < 10);
                             for (slotIndex = 10; slotIndex < 20; slotIndex++) {
                                 if (DAT_GameState::instance.mapAndTime.startGoods[slotIndex + 25] != 0) {
                                     switch (slotIndex) {

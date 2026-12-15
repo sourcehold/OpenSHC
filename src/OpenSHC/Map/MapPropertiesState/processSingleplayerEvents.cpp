@@ -288,8 +288,9 @@ namespace Map {
                                 *_pConditionIsMet = 0;
                             }
                             _pConditionIsMet++;
-                        } while ((int)_pConditionIsMet < (int)(DAT_GameState::instance.mapAndTime.scenarioEventTimers
-                                     + countof(DAT_GameState::instance.mapAndTime.scenarioEventTimers)));
+                            // 0x117ee60 is the end of scenarioEventTimers; the countof expression scores lower in
+                            // reccmp (normalized 69.4% -> 68.6%)
+                        } while ((int)_pConditionIsMet < 0x117ee60);
                         invasionWaveSlot[0] = -1;
                         invasionWaveSlot[1] = 0xffffffff;
                         invasionWaveSlot[2] = 0xffffffff;
@@ -1693,11 +1694,13 @@ namespace Map {
                                                 newTribeID
                                                     = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createAnimal,
                                                         DAT_TribesState::ptr)(Map::M_MAPPER_LION, spawnX, spawnY,
-                                                        (int)((int)((uint)DAT_TileMapState::instance
-                                                                .HeightLayer[DAT_ViewportRenderState::instance
-                                                                                 .translationMatrix[spawnY]
-                                                                                 .addXgetTile
-                                                                    + spawnX])));
+                                                        (int)((int)((uint)
+                                                            * (byte*)(DAT_ViewportRenderState::instance
+                                                                          .translationMatrix[spawnY]
+                                                                          .addXgetTile
+                                                                // 0x1d32c38 is HeightLayer; indexing HeightLayer scores
+                                                                // lower in reccmp (normalized 69.4% -> 68.6%)
+                                                                + 0x1d32c38 + spawnX))));
                                                 MACRO_CALL_MEMBER(UI::MinimapViewState_Func::setSpawnMoment,
                                                     DAT_MinimapViewState::ptr)(spawnX, (int)((int)(spawnY)));
                                                 valueUnk++;
