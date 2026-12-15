@@ -28,11 +28,7 @@ namespace Synchrony {
 
     void __cdecl VersionUpgradeOldSection1124();
 
-    void __cdecl ProgressBarRelated();
-
     void __cdecl SyncPlayerGroupArrays();
-
-    void __cdecl LoadSkirmishCampaignData(int missionID);
 
 } // namespace Synchrony
 } // namespace OpenSHC

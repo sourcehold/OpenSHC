@@ -57,16 +57,6 @@ namespace UI {
 
         HCURSOR __cdecl SetCursorDependingOnProgramState();
 
-        void __cdecl SetEnoughGoldForRequestedUnitToTrueUnk();
-
-        void __cdecl DisableMercPostPortraits();
-
-        void __cdecl SetupPreviewMinimapDataUnk();
-
-        void __cdecl ShowProgressBarSaveLoadDialog(int param_1);
-
-        void __cdecl ClearLobbyHoveredAI();
-
         void __cdecl PlayAMessageFromAI(uint aiType, int param_2);
 
         void __cdecl SumUnitPoints();
@@ -101,8 +91,6 @@ namespace UI {
         void __cdecl BuildExtremeDemoIntroScript();
 
         void __cdecl WriteMissionToScoresFile(char* param_1, int param_2);
-
-        void __cdecl PlayJokeVideoBasedOnCurrentTimeAndPlayTime();
 
     } // namespace Helpers
 } // namespace UI

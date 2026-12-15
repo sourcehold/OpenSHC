@@ -24,13 +24,5 @@ namespace Rendering_Func {
         &OpenSHC::Rendering::BlitMapImageWithVerticalClipAndYOffset)
     BlitMapImageWithVerticalClipAndYOffset;
 
-    MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00467890, &OpenSHC::Rendering::InitializeColors)
-    InitializeColors;
-
-    MACRO_FUNCTION_RESOLVER(
-        int(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004B2A60, &OpenSHC::Rendering::ViewportBasedTileNumber)
-    ViewportBasedTileNumber;
-
 } // namespace Rendering_Func
 } // namespace OpenSHC

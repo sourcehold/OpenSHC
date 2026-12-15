@@ -45,6 +45,8 @@ namespace UI {
 
         uint __cdecl TransformToCurrentModeColor(int red, int green, int blue);
 
+        void __cdecl InitializeColors();
+
         HRESULT __stdcall EnumDisplayModesCallback(DDSURFACEDESC* displayDesc, LPVOID userParam);
 
         void __cdecl RenderLoadAndSaveBar(int progressValueUnk);

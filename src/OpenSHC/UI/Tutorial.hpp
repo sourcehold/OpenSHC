@@ -17,6 +17,8 @@ namespace UI {
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        void __cdecl MenuModalRenderFunction_TutorialBox_Thunk(int x, int y, int width, int height);
+
         BOOLEnum __cdecl FileExists(char* param_1);
 
         void __cdecl InitTutorialStepTransition(int param_1);
@@ -36,6 +38,8 @@ namespace UI {
         void __cdecl RenderAnimatedTutorialFloatOverlay(int param_1, int param_2);
 
         void __cdecl RenderTutorialFloatForUIElement(int param_1);
+
+        void __cdecl MenuModalRenderFunction_TutorialBox(int x, int y, int width, int height);
 
         void __cdecl UpdateTutorialStepAndProgress();
 

@@ -72,6 +72,10 @@ namespace UI {
             &OpenSHC::UI::Drawing::TransformToCurrentModeColor)
         TransformToCurrentModeColor;
 
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00467890, &OpenSHC::UI::Drawing::InitializeColors)
+        InitializeColors;
+
         MACRO_FUNCTION_RESOLVER(HRESULT(__stdcall*)(DDSURFACEDESC* displayDesc, LPVOID userParam), false,
             Address::SHC_3BB0A8C1_0x00467BC0, &OpenSHC::UI::Drawing::EnumDisplayModesCallback)
         EnumDisplayModesCallback;

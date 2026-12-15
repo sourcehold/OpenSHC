@@ -27,7 +27,11 @@ namespace Global {
 
     byte __cdecl TestOSVersion();
 
+    int __cdecl ViewportBasedTileNumber();
+
     LRESULT __stdcall WindowMsgProcessingFunc(HWND windowHandle, UINT message, WPARAM wParam, LPARAM lParam);
+
+    void __cdecl PlayJokeVideoBasedOnCurrentTimeAndPlayTime();
 
     int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd);
 

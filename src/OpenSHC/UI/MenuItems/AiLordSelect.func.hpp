@@ -14,6 +14,10 @@ namespace UI {
     namespace MenuItems {
         namespace AiLordSelect_Func {
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004AE7C0,
+                &OpenSHC::UI::MenuItems::AiLordSelect::ClearLobbyHoveredAI)
+            ClearLobbyHoveredAI;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x004AE7D0,
                 &OpenSHC::UI::MenuItems::AiLordSelect::MenuItemActionHandler_AiLordSelect_Main)
             MenuItemActionHandler_AiLordSelect_Main;

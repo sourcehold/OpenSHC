@@ -96,26 +96,6 @@ namespace UI {
             &OpenSHC::UI::Helpers::SetCursorDependingOnProgramState)
         SetCursorDependingOnProgramState;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00466E00,
-            &OpenSHC::UI::Helpers::SetEnoughGoldForRequestedUnitToTrueUnk)
-        SetEnoughGoldForRequestedUnitToTrueUnk;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00466E10, &OpenSHC::UI::Helpers::DisableMercPostPortraits)
-        DisableMercPostPortraits;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00493050,
-            &OpenSHC::UI::Helpers::SetupPreviewMinimapDataUnk)
-        SetupPreviewMinimapDataUnk;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x00495800,
-            &OpenSHC::UI::Helpers::ShowProgressBarSaveLoadDialog)
-        ShowProgressBarSaveLoadDialog;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004AE7C0, &OpenSHC::UI::Helpers::ClearLobbyHoveredAI)
-        ClearLobbyHoveredAI;
-
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(uint aiType, int param_2), false, Address::SHC_3BB0A8C1_0x004B7F60,
             &OpenSHC::UI::Helpers::PlayAMessageFromAI)
         PlayAMessageFromAI;
@@ -184,10 +164,6 @@ namespace UI {
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(char* param_1, int param_2), false, Address::SHC_3BB0A8C1_0x004E1810,
             &OpenSHC::UI::Helpers::WriteMissionToScoresFile)
         WriteMissionToScoresFile;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0057B9C0,
-            &OpenSHC::UI::Helpers::PlayJokeVideoBasedOnCurrentTimeAndPlayTime)
-        PlayJokeVideoBasedOnCurrentTimeAndPlayTime;
 
     } // namespace Helpers_Func
 } // namespace UI
