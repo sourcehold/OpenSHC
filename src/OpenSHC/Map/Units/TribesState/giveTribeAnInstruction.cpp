@@ -10,6 +10,7 @@
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
+#include "OpenSHC/Map/Buildings/Enums/BuildingEntranceSearchResult.hpp"
 #include "OpenSHC/Map/Navigation/PathHelper12.hpp"
 #include "OpenSHC/Map/Units/States/UnitState.hpp"
 #include "OpenSHC/Map/Units/UnitInstructionType.hpp"
@@ -35,6 +36,8 @@ namespace Map {
         using Game::GameMode;
         using Game::GameMode2;
         using Map::Buildings::BuildingType;
+        using Map::Buildings::Enums::BESR_NOT_FOUND;
+        using Map::Buildings::Enums::BuildingEntranceSearchResult;
         using Map::Navigation::PathHelper12;
         using Map::Units::UnitInstructionType;
         using Map::Units::UnitLogicState;
@@ -105,7 +108,7 @@ namespace Map {
             // declared ahead of their first assignment: folding them in changes the code (each one measured)
             BOOLEnum accessPointSearchedUnk;
             Unit* targetUnit;
-            char entryAccessible;
+            BuildingEntranceSearchResult entryAccessible;
             int shortScratchUnk;
             int _unitID_0x04;
             int _targetUnitID;
@@ -143,7 +146,6 @@ namespace Map {
             uint unitOrTileUnk;
             int pathTileUnk;
             int _laddermanID;
-            undefined3 entryAccessibleUpper;
             int _unitID_0x1e;
             BOOLEnum callResult;
             uint _freeTileX;
@@ -1742,17 +1744,7 @@ namespace Map {
                                 DAT_BuildingsState::ptr)(targetIndexUnk, 1,
                                 (int)(DAT_UnitsState::instance.units[unitOrTileUnk].x),
                                 (int)(DAT_UnitsState::instance.units[unitOrTileUnk].y));
-                            /*
-                              The `entryAccessibleUpper` reassembly of the upper three bytes stays,
-                              although it is a decompiler artifact: 0x421be0 really returns
-                              0, 1 or 2 in the whole of EAX (0x421d4f sets ECX to 1 or 2),
-                              and the original's test is `test eax, eax`. Our header
-                              declares the callee `char`, so a plain `entryAccessible != 0` tests only
-                              AL and costs 1.7 points (27.9% -> 26.2%). Fixing it properly
-                              means giving BuildingsState::resolveBuildingEntryAccessibility
-                              an `int` return, which is outside this namespace.
-                             */
-                            if (((((uint)(entryAccessibleUpper) & 0xffffff) << 8) | (uint)(byte)(entryAccessible)) != 0
+                            if (entryAccessible != BESR_NOT_FOUND
                                 && (_buildingUID = MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::
                                                                          calculateCanPlayerUnitsNavigateToAreaFromArea,
                                         DAT_PathFindingState::ptr)(
