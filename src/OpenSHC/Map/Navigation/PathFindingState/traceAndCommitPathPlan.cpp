@@ -126,8 +126,7 @@ namespace Map {
                             return;
                         }
                         tileUnk = next;
-                        curY = curY
-                            + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
+                        curY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[best].int_.yOffset;
                         int const building = DAT_TileMapState::instance.BuildingLayer[tileUnk];
                         if ((DAT_TileMapState::instance.LogicLayer[tileUnk]
                                 & (LogicHelpers::L_WALL_OR_GATEHOUSE | LogicHelpers::L_KEEP_NON_MANOR_HOUSE))
@@ -149,11 +148,9 @@ namespace Map {
                         if ((this->searchQueue.pathPlanIndex & 1) == 0) {
                             this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2] = (byte)best;
                         } else {
+                            this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2] &= 0xf;
                             this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2]
-                                = this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2] & 0xf;
-                            this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2]
-                                = this->searchQueue.ptrPathPlan[(int)this->searchQueue.pathPlanIndex / 2]
-                                + (byte)best * '\x10';
+                                += (byte)best * '\x10';
                         }
                         this->searchQueue.pathPlanIndex++;
                     } while ((int)this->searchQueue.pathPlanIndex < 800 && tileUnk != start);

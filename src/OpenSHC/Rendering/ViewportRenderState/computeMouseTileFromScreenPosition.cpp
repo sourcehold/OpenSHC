@@ -109,8 +109,8 @@ namespace Rendering {
             int tileHeightOffset
                 = DAT_TileMapState::instance.heightBasedScreenYOffset[DAT_TileMapState::instance.HeightLayer[tile]];
             if ((DAT_TileMapState::instance.LogicLayer[tile] & Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE) != 0) {
-                tileHeightOffset = tileHeightOffset
-                    + MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
+                tileHeightOffset
+                    += MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
                         DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[tile]);
             }
             zoomedOut = this->viewportState.isZoomedOutUnk;

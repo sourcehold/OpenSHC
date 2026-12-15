@@ -84,11 +84,9 @@ namespace Map {
                     }
                     this->seagullArray[seagullID].angle -= 360;
                     if (this->seagullArray[seagullID].field_0x1a < 0) {
-                        this->seagullArray[seagullID].unknownCounter_0x16
-                            = this->seagullArray[seagullID].unknownCounter_0x16 + 1;
+                        this->seagullArray[seagullID].unknownCounter_0x16++;
                     } else if (this->seagullArray[seagullID].field_0x1a > 0) {
-                        this->seagullArray[seagullID].unknownCounter_0x16
-                            = this->seagullArray[seagullID].unknownCounter_0x16 - 1;
+                        this->seagullArray[seagullID].unknownCounter_0x16--;
                     }
                     if (this->seagullArray[seagullID].unknownCounter_0x16 < 24) {
                         this->seagullArray[seagullID].unknownCounter_0x16 = 24;
@@ -104,11 +102,9 @@ namespace Map {
                 if (this->seagullArray[seagullID].angle < 0) {
                     this->seagullArray[seagullID].angle += 360;
                     if (this->seagullArray[seagullID].field_0x1a < 0) {
-                        this->seagullArray[seagullID].unknownCounter_0x16
-                            = this->seagullArray[seagullID].unknownCounter_0x16 + 1;
+                        this->seagullArray[seagullID].unknownCounter_0x16++;
                     } else if (this->seagullArray[seagullID].field_0x1a > 0) {
-                        this->seagullArray[seagullID].unknownCounter_0x16
-                            = this->seagullArray[seagullID].unknownCounter_0x16 - 1;
+                        this->seagullArray[seagullID].unknownCounter_0x16--;
                     }
                     if (this->seagullArray[seagullID].unknownCounter_0x16 < 24) {
                         this->seagullArray[seagullID].unknownCounter_0x16 = 24;
@@ -147,8 +143,7 @@ namespace Map {
                     && abs(this->seagullArray[seagullID].y - this->seagullArray[seagullID].y_3) < 2)
                 || this->seagullArray[seagullID].pathMajorLength <= 0) {
                 if (this->seagullArray[seagullID].rngMax799_countdown > 0) {
-                    this->seagullArray[seagullID].rngMax799_countdown
-                        = this->seagullArray[seagullID].rngMax799_countdown - 1;
+                    this->seagullArray[seagullID].rngMax799_countdown--;
                     return;
                 }
                 this->seagullArray[seagullID].rngMax799_countdown = SEC_RNG::instance.currentNumber2 % 400 + 400;
@@ -179,16 +174,14 @@ namespace Map {
                 return;
             }
             if (axisCase == 1) {
-                this->seagullArray[seagullID].y
-                    = this->seagullArray[seagullID].y + this->seagullArray[seagullID].pathStepY;
+                this->seagullArray[seagullID].y += this->seagullArray[seagullID].pathStepY;
                 return;
             }
             if (axisCase == 4) {
                 if (this->seagullArray[seagullID].pathError > 0) {
                     this->seagullArray[seagullID].x
                         = this->seagullArray[seagullID].pathStepX + this->seagullArray[seagullID].x;
-                    this->seagullArray[seagullID].y
-                        = this->seagullArray[seagullID].y + this->seagullArray[seagullID].pathStepY;
+                    this->seagullArray[seagullID].y += this->seagullArray[seagullID].pathStepY;
                     this->seagullArray[seagullID].pathError
                         = this->seagullArray[seagullID].pathErrorStepDiagonal + this->seagullArray[seagullID].pathError;
                     return;
@@ -203,14 +196,12 @@ namespace Map {
                 if (this->seagullArray[seagullID].pathError > 0) {
                     this->seagullArray[seagullID].x
                         = this->seagullArray[seagullID].pathStepX + this->seagullArray[seagullID].x;
-                    this->seagullArray[seagullID].y
-                        = this->seagullArray[seagullID].y + this->seagullArray[seagullID].pathStepY;
+                    this->seagullArray[seagullID].y += this->seagullArray[seagullID].pathStepY;
                     this->seagullArray[seagullID].pathError
                         = this->seagullArray[seagullID].pathErrorStepDiagonal + this->seagullArray[seagullID].pathError;
                     return;
                 }
-                this->seagullArray[seagullID].y
-                    = this->seagullArray[seagullID].y + this->seagullArray[seagullID].pathStepY;
+                this->seagullArray[seagullID].y += this->seagullArray[seagullID].pathStepY;
                 this->seagullArray[seagullID].pathError
                     = this->seagullArray[seagullID].pathErrorStepStraight + this->seagullArray[seagullID].pathError;
             }

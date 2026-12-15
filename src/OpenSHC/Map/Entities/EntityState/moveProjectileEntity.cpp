@@ -59,8 +59,7 @@ namespace Map {
             }
             for (; this->entityArray[entityID].travelledDistance < dx;) {
                 this->entityArray[entityID].travelledDistance++;
-                this->entityArray[entityID].clearanceStepsRemaining
-                    = this->entityArray[entityID].clearanceStepsRemaining - 1;
+                this->entityArray[entityID].clearanceStepsRemaining--;
                 if (entityID != 0) {
                     MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::doSomethingWithOtherEntitiesOnTile, this)(
                         entityID);

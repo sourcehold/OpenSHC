@@ -51,13 +51,12 @@ namespace UI {
                         ? MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeFearFactorComputation)()
                         : MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeGoldRelatedComputation)())),
             19);
-        width = width
-            + MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 40),
-                19);
+        width += MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
+            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 40),
+            19);
         int const widthPopularity = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomePopularityRelatedComputation)();
-        width = width + 12
+        width += 12
             + MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, widthPopularity),

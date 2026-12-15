@@ -127,9 +127,8 @@ namespace Map {
                         continue;
                     }
                     tile += DAT_TileMapState::instance.directionTranslationMatrix[y][bestDirection];
-                    y = y
-                        + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection]
-                              .int_.yOffset;
+                    y += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection]
+                             .int_.yOffset;
                     lastDirection = bestDirection;
                     // two directions per byte, the even step in the low nibble
                     if ((this->searchQueue.pathPlanIndex & 1) == 0) {

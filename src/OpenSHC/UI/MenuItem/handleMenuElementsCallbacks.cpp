@@ -312,8 +312,7 @@ namespace UI {
                 (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7,
                     &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
                     &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &insideThumb);
-                this->secondItemTypeData.buttonState.countTo100
-                    = this->secondItemTypeData.buttonState.countTo100 - insideThumb;
+                this->secondItemTypeData.buttonState.countTo100 -= insideThumb;
                 if (this->secondItemTypeData.buttonState.countTo100
                     < this->secondItemTypeData.buttonState.someTimestamp_1_0x0) {
                     this->secondItemTypeData.buttonState.countTo100
@@ -334,8 +333,7 @@ namespace UI {
                 (*this->menuItemActionHandler.slider)(this->callbackParameter.parameter, 7,
                     &this->secondItemTypeData.buttonState.someTimestamp_1_0x0,
                     &this->secondItemTypeData.buttonState.clickTimestamp_0x4, &insideThumb);
-                this->secondItemTypeData.buttonState.countTo100
-                    = this->secondItemTypeData.buttonState.countTo100 + insideThumb;
+                this->secondItemTypeData.buttonState.countTo100 += insideThumb;
                 if (this->secondItemTypeData.buttonState.countTo100
                     > this->secondItemTypeData.buttonState.clickTimestamp_0x4) {
                     this->secondItemTypeData.buttonState.countTo100

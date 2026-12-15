@@ -262,9 +262,8 @@ namespace Map {
             this->timeBonusScore = this->monthsRemaining * 100;
         }
         this->missionScore = this->timeBonusScore;
-        this->missionScore = this->missionScore
-            + DAT_MissionAestheticsDefinedData::instance
-                  .MissionScoreByDifficulty[DAT_GameState::instance.mapAndTime.difficulty];
+        this->missionScore += DAT_MissionAestheticsDefinedData::instance
+                                  .MissionScoreByDifficulty[DAT_GameState::instance.mapAndTime.difficulty];
         for (int i = 0; i < this->objectiveGoodsCount; i++) {
             this->missionScore += this->objectiveGoodsScore[i];
         }
@@ -278,9 +277,8 @@ namespace Map {
                 if (DAT_UnitsState::instance.units[i].logicalState != Map::Units::ULS_INVISIBLE
                     && DAT_UnitsState::instance.units[i].owner == DAT_GameSynchronyState::instance.currentPlayerSlotID
                     && DAT_UnitsState::instance.units[i].isSelectable_OR_matchTime != 0) {
-                    surviving = surviving
-                        + MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
-                            DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[i].unitType);
+                    surviving += MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
+                        DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[i].unitType);
                 }
             }
             int const lost
@@ -299,9 +297,8 @@ namespace Map {
                 if (DAT_UnitsState::instance.units[i].logicalState != Map::Units::ULS_INVISIBLE
                     && DAT_UnitsState::instance.units[i].owner == 1
                     && DAT_UnitsState::instance.units[i].isSelectable_OR_matchTime != 0) {
-                    surviving = surviving
-                        + MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
-                            DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[i].unitType);
+                    surviving += MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
+                        DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[i].unitType);
                 }
             }
             this->enemyTroopValueSurviving = surviving;
