@@ -41,6 +41,10 @@ import capstone
 
 import common
 
+if os.name != 'nt':
+    # wine path mapping and the preset's compiler environment; importing it builds nothing
+    import build_parallel
+
 # set by main() (or, for -s / -d / --name, by the command line of a script importing this one, as
 # quick_gl.py does); a module importing this one otherwise gets the defaults
 keep_slots = '-s' in sys.argv
@@ -153,11 +157,44 @@ def orig(va):
     return res
 
 
+def win_path(path):
+    """A path as the compiler sees it: unchanged on Windows, mapped into the wine prefix elsewhere.
+
+    Under wine a bare `/home/...` reads as a compiler switch, so every path handed to cl.exe has
+    to be spelled with its drive letter.
+    """
+    return path if os.name == 'nt' else build_parallel.native_to_win(path)
+
+
+def run_under_wine(cmd):
+    """Run one compile command line through wine, the way build.bat would see it.
+
+    The command is a single Windows command line from compile_commands.json, so it goes through a
+    batch file rather than being split into argv here. cl.exe needs the preset's environment
+    (INCLUDE, and PATH as WINEPATH) to find its headers and mspdb80.dll. Output goes to a file, not
+    a pipe: the long-lived mspdbsrv.exe can inherit and hold a pipe open.
+    """
+    bat = out + '/x.bat'
+    log = out + '/x.log'
+    with open(bat, 'w') as fh:
+        fh.write('@echo off\r\n' + cmd + '\r\n')
+    env = build_parallel.preset_environment()
+    env.setdefault('WINEDEBUG', '-all')
+    cwd = build_parallel.win_to_native(base['directory'])
+    with open(log, 'w') as fh:
+        code = subprocess.run(['wine', 'cmd', '/c', win_path(bat)], cwd=str(cwd) if cwd else None, env=env,
+                              stdout=fh, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL).returncode
+    return subprocess.CompletedProcess(cmd, code, open(log, errors='replace').read(), '')
+
+
 def ours(f, cls, name):
     cmd = base['command']
-    cmd = re.sub(r'/Fo\S+', lambda m: '/Fo' + out + '/x.obj /FA /Fa' + out + '/x.asm', cmd)
-    cmd = re.sub(r'-c \S+$', lambda m: '-c ' + f, cmd)
-    r = subprocess.run(cmd, cwd=base['directory'], env=ENV, capture_output=True, text=True)
+    cmd = re.sub(r'/Fo\S+', lambda m: '/Fo' + win_path(out + '/x.obj') + ' /FA /Fa' + win_path(out + '/x.asm'), cmd)
+    cmd = re.sub(r'-c \S+$', lambda m: '-c ' + win_path(f), cmd)
+    if os.name == 'nt':
+        r = subprocess.run(cmd, cwd=base['directory'], env=ENV, capture_output=True, text=True)
+    else:
+        r = run_under_wine(cmd)
     if r.returncode:
         print('\n'.join(l for l in r.stdout.splitlines() if 'error' in l) or r.stdout[-500:])
         return None
