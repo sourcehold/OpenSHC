@@ -52,7 +52,7 @@ namespace Game {
             }
             if (DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID
                 == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                MACRO_CALL(OpenSHC::Game_Func::ProcessUnitValueLoss)(lossValue);
+                MACRO_CALL(OpenSHC::Audio::SFX_Func::ProcessUnitValueLoss)(lossValue);
             }
         }
         if (DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID != 0) {

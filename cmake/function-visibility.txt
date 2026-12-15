@@ -465,7 +465,7 @@ OpenSHC::Audio::SFX::SFXState::Constructor_SFXState_resetAmbientEventCounters
     OpenSHC::Audio::SFX::SFXState::playSFXWeAreUnderAttack
     OpenSHC::Audio::ResetGreatestLordGenieSpeechState
     OpenSHC::Audio::SFX::ComputePlayerPoints1
-    OpenSHC::Game::ProcessUnitValueLoss
+    OpenSHC::Audio::SFX::ProcessUnitValueLoss
     OpenSHC::Audio::SFX::ProcessUnitLossData
     OpenSHC::Audio::SFX::VersionUpgradeDestroyedBuildingCountData
     OpenSHC::Audio::SFX::UpdateUnitLossSpeechFeedback_RelativeValueForGenie
@@ -550,7 +550,7 @@ OpenSHC::Game::GameStateStructures::getSellResourceAmount
     OpenSHC::Game::GameStateStructures::renderDebugDataCurrentPlayerData
     OpenSHC::Game::VersionUpgradeValidateLadyAndJesterUnitRefs
     OpenSHC::Game::VersionUpgradeInitPopularityAndRecruitableDefaults
-    OpenSHC::Map::Buildings::VersionUpgradeResetTeams
+    OpenSHC::Game::VersionUpgradeResetTeams
     OpenSHC::Game::GameStateStructures::addBuildingInRegistry
     OpenSHC::Game::GameStateStructures::resetBuildingsCurrentIndexCounter
     OpenSHC::Game::GameStateStructures::selectARandomBuildingOwnedByPlayer

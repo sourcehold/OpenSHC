@@ -48,7 +48,7 @@ namespace Game {
                 MACRO_CALL(OpenSHC::Game_Func::VersionUpgradeInitPopularityAndRecruitableDefaults)();
             }
             if (receivedMapVersion < 123) {
-                MACRO_CALL(OpenSHC::Map::Buildings_Func::VersionUpgradeResetTeams)();
+                MACRO_CALL(OpenSHC::Game_Func::VersionUpgradeResetTeams)();
             }
             if (receivedMapVersion < 127) {
                 for (int buildingType = 0; buildingType < 100; ++buildingType) {
