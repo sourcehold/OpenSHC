@@ -43,6 +43,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FC9E0
     void TileMapState::updateGFXLayers()
     {
+        // declared ahead of their first assignment: folding them in changes the code (each one measured)
         int rotation;
         int sectorColumn;
         int partIndex;

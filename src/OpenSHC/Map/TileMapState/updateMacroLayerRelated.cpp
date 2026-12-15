@@ -42,6 +42,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FDB00
     void TileMapState::updateMacroLayerRelated(uint logic1, uint logic2, int clearMacroFirst)
     {
+        // declared ahead of their first assignment: folding them in changes the code (each one measured)
         int oldMacro;
         int rotation;
         int sectorColumn;

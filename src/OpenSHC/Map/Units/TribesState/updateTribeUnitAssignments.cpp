@@ -16,6 +16,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00527330
         void TribesState::updateTribeUnitAssignments()
         {
+            // declared ahead of their first assignment: folding them in changes the code (each one measured)
             uint _unitID;
             this->clans = 0;
             this->field_0x8 = 1;
@@ -52,7 +53,7 @@ namespace Map {
                           block. The `<= 0` sense itself is right and stays - see above.
                          */
                         if (0 < _size) {
-                            int local_4 = 0;
+                            int _keptUnitCount = 0;
                             int const _tribeSize = (int)_size;
                             if (0 < _tribeSize) {
                                 do {
@@ -77,10 +78,10 @@ namespace Map {
                                             _unitID, _tribeID);
                                         _tribeID = DAT_CurrentTribeID::instance;
                                     } else {
-                                        local_4++;
+                                        _keptUnitCount++;
                                     }
                                 } while (_tribeUnitIndex < _tribeSize);
-                                if (local_4) {
+                                if (_keptUnitCount) {
                                     this->clans++;
                                     this->field_0x8 = DAT_CurrentTribeID::instance;
                                     continue;

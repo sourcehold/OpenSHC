@@ -1,6 +1,7 @@
 #include "../PathFindingState.func.hpp"
 
 #include "OpenSHC/IO/LowLevelMemory.func.hpp"
+#include "OpenSHC/Map/LogicHelpers/Logic1.hpp"
 
 #include "OpenSHC/Globals/DAT_LowLevelMemory.hpp"
 #include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
@@ -24,14 +25,14 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049BE60
         void PathFindingState::getTileInSquareBrush(int brushTileIndex, uint ySpace, uint y)
         {
+            // declared ahead of their first assignment: folding them in changes the code (each one measured)
             int _index_3;
             int _tracker_3;
-            int _tracker;
             uint _yArray[1000];
             int _tileArray[1000];
             uint _y;
             int _tile_2;
-            _tracker = 0;
+            int _tracker = 0;
             _tracker_3 = 0;
             _index_3 = 1;
             this->calculations++;
@@ -53,13 +54,15 @@ namespace Map {
                     this->resultTile = _tileArray[0];
                     return;
                 }
-                while (_tracker_3 != _index_3) {
+                for (; _tracker_3 != _index_3;) {
                     _tile_2 = _tileArray[_tracker_3];
                     if (_tile_2 < 0 || _tile_2 >= 80400) {
                         break;
                     }
                     _y = _yArray[_tracker_3];
-                    if ((DAT_TileMapState::instance.LogicLayer[_tile_2] & 0x30) == 0) {
+                    if ((DAT_TileMapState::instance.LogicLayer[_tile_2]
+                            & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
+                        == 0) {
                         for (int _direction = 0; _direction < 8; _direction = _direction + 2) {
                             int _currentTile
                                 = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile_2;

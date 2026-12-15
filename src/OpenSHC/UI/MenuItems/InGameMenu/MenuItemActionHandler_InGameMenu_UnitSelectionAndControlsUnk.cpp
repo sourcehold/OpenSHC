@@ -79,6 +79,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004348D0
         void InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk(int unused, ...)
         {
+            // declared ahead of their first assignment: folding them in changes the code (each one measured)
             dword targetArea;
             dword selectionArea;
             UnitTypeShort unitType;
@@ -973,6 +974,7 @@ namespace UI {
                                                                         Map::Units::UnitsState_Func::
                                                                             selectionHasNoRangedUnits,
                                                                         DAT_UnitsState::ptr)();
+                                                                    // -1 or 2916, the mask explained above
                                                                     attackRange
                                                                         = (-(uint)(attackRange) & 0xfffff49b) + 2916;
                                                                 }
@@ -1155,6 +1157,7 @@ namespace UI {
                                                 attackRange = MACRO_CALL_MEMBER(
                                                     Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
                                                     DAT_UnitsState::ptr)();
+                                                // -1 or 2916, the mask explained above
                                                 attackRange = (-(uint)(attackRange) & 0xfffff49b) + 2916;
                                             }
                                             break;
@@ -1318,6 +1321,7 @@ namespace UI {
                                                                 id = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::
                                                                                            selectionHasNoRangedUnits,
                                                                     DAT_UnitsState::ptr)();
+                                                                // -1 or 2916, the mask explained above
                                                                 id = (-(uint)(id) & 0xfffff49b) + 2916;
                                                             }
                                                         } else {
@@ -1347,6 +1351,7 @@ namespace UI {
                                                             id = MACRO_CALL_MEMBER(
                                                                 Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
                                                                 DAT_UnitsState::ptr)();
+                                                            // -1 or 2916, the mask explained above
                                                             id = (-(uint)(id) & 0xfffff49b) + 2916;
                                                         }
                                                         break;
@@ -1739,6 +1744,7 @@ namespace UI {
                                             id = MACRO_CALL_MEMBER(
                                                 Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
                                                 DAT_UnitsState::ptr)();
+                                            // -1 or 2916, the mask explained above
                                             id = (-(uint)(id) & 0xfffff49b) + 2916;
                                         }
                                     } else {
@@ -1765,6 +1771,7 @@ namespace UI {
                                     if (!attackRange) {
                                         id = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionHasNoRangedUnits,
                                             DAT_UnitsState::ptr)();
+                                        // -1 or 2916, the mask explained above
                                         id = (-(uint)(id) & 0xfffff49b) + 2916;
                                     }
                                     break;
