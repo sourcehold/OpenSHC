@@ -25,8 +25,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0054A7B0
         dword UnitsState::findNearestEnemyAndHeadTowardsIt(int unitID)
         {
-            int _microX = this->units[unitID].microXPosition;
             int _microY = this->units[unitID].microYPosition;
+            int _microX = this->units[unitID].microXPosition;
             int _playerID = this->units[unitID].owner;
             dword _area = DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile];
             this->unitDistanceComputationResultUnk = 100000;

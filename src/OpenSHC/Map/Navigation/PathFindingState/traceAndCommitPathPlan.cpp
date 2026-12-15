@@ -32,8 +32,8 @@ namespace Map {
                 int next = 0;
                 int tileUnk = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
                 int generation = DAT_TileMapState::instance.WalkLayer[tileUnk];
-                int start = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
                 int distance = DAT_TileMapState::instance.CertainPathLayer[tileUnk];
+                int start = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + ySpace;
                 DAT_PathFindingState::instance.field_0x94 = 0;
                 if (tileUnk != start) {
                     do {
