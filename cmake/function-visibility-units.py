@@ -61,11 +61,10 @@ the second form:
     OpenSHC::COL_MAGENTA                                        global: starts an entry
         OpenSHC::IO::BitMapState::blitBitmap24BitToSurface565   a function that sees its definition
 
-A global works like a header function: its .cpp is #included at the top of the wrapper of every listed function (a
-function in no group gets a wrapper of its own), and stays in the normal source list. A definition can be in several
-translation units only when it is `__declspec(selectany)`, so the global must be defined that way, in a .cpp of its
-own, or the generator stops with an error. Globals and functions that are not in the build are skipped and printed,
-as above.
+The .cpp that defines the global joins the group of each listed function, like a unit-mate, so the definition stays
+plain C++ and is compiled once. Every global, function and group of one entry therefore becomes one unit, and the
+whole .cpp joins it: a global listed here should have a .cpp of its own (src/OpenSHC/Globals/NAME.cpp), not share
+Globals.cpp with the others. Globals and functions that are not in the build are skipped and printed, as above.
 """
 import io
 import os
@@ -76,7 +75,6 @@ MARK = re.compile(r'// FUNCTION: STRONGHOLDCRUSADER (0x[0-9A-Fa-f]+)[^\n]*\n')
 NAMESPACE = re.compile(r'namespace\s+(\w+)\s*\{|(\{)|\}')
 DEFINITION = re.compile(r'([\w:]+)\s*\(')
 INLINE = 'inline '
-SELECTANY = re.compile(r'__declspec\(selectany\)[^;=(]*?\b(\w+)\s*(?:=|;|\[)')
 
 
 def read(path):
@@ -114,18 +112,26 @@ def is_inline_definition(text, name):
     return False
 
 
-def selectany_names(text):
-    """Fully qualified names of the globals TEXT defines `__declspec(selectany)`."""
-    out = []
-    for m in SELECTANY.finditer(text):
-        stack = []  # namespace name, or None for any other brace
-        for t in NAMESPACE.finditer(text, 0, m.start()):
-            if t.group(1) or t.group(2):
-                stack.append(t.group(1))
-            elif stack:
-                stack.pop()
-        out.append('::'.join([n for n in stack if n] + [m.group(1)]))
-    return out
+def namespace_path(text, end):
+    """The namespaces open at END in TEXT, or None when END is inside any other brace."""
+    stack = []  # namespace name, or None for any other brace
+    for t in NAMESPACE.finditer(text, 0, end):
+        if t.group(1) or t.group(2):
+            stack.append(t.group(1))
+        elif stack:
+            stack.pop()
+    return None if None in stack else stack
+
+
+def defines_global(text, name):
+    """True when TEXT defines the global NAME (fully qualified) at namespace scope, not only declares it."""
+    short = name.rsplit('::', 1)[-1]
+    for m in re.finditer(r'^[ \t]*(?!extern\b|typedef\b|using\b|return\b|//|#)[^;(){}\n]*\b%s[ \t]*(?:=|;|\[)'
+                         % re.escape(short), text, re.M):
+        path = namespace_path(text, m.start())
+        if path is not None and '::'.join(path + [short]) == name:
+            return True
+    return False
 
 
 def parse_data_manifest(manifest):
@@ -213,17 +219,13 @@ def main(argv):
     in_build = dict((key(s), s) for s in sources)
 
     where = {}  # qualified name -> source entry
-    data_where = {}  # qualified name of a selectany global -> source entry
     for d, _, files in os.walk(os.path.join(root, 'src', 'OpenSHC')):
         for f in files:
             if f.endswith('.cpp'):
                 p = os.path.join(d, f)
                 if os.path.normcase(os.path.abspath(p)) in in_build:
-                    text = read(p)
-                    for n in defined_names(text):
+                    for n in defined_names(read(p)):
                         where.setdefault(n, in_build[os.path.normcase(os.path.abspath(p))])
-                    for n in selectany_names(text):
-                        data_where.setdefault(n, in_build[os.path.normcase(os.path.abspath(p))])
 
     entries, headers = parse_manifest(manifest)
 
@@ -265,28 +267,27 @@ def main(argv):
     data_entries = parse_data_manifest(data_manifest) if data_manifest else []
     data_files = set()
     for name, functions in data_entries:
-        if name not in data_where:
-            # a plain definition somewhere in the build is a mistake, not a global left out of a narrowed build
-            short = name.rsplit('::', 1)[-1]
-            plain = [s for s in sources if re.search(r'^(?![ \t]*extern\b)[^/#\n]*\b%s[ \t]*(?:=|;|\[)' % short,
-                                                     read(os.path.join(root, s)), re.M)]
-            if plain:
-                sys.exit('function-visibility: %s is listed in %s but not defined `__declspec(selectany)` in a .cpp of '
-                         'its own, so a wrapper that includes its definition would define it twice: %s'
-                         % (name, data_manifest, ', '.join(plain)))
+        short = name.rsplit('::', 1)[-1]
+        defining = [s for s in sources if s.endswith('.cpp') and short in read(os.path.join(root, s))
+                    and defines_global(read(os.path.join(root, s)), name)]
+        if not defining:
             missing.add(name)
             continue
-        data_files.add(data_where[name])
+        data = defining[0]
+        if data in header_files:
+            sys.exit('function-visibility: %s is defined in %s, the .cpp of a header function, which never joins a '
+                     'group' % (name, data))
+        data_files.add(data)
+        find(data)
         for f in functions:
             if f not in where:
                 missing.add(f)
                 continue
-            find(where[f])  # the function gets a wrapper, alone if no entry joins it to others
-            sees.setdefault(where[f], set()).add(data_where[name])
+            parent[find(where[f])] = find(data)
     if missing:
         print('function-visibility: %d names have no .cpp in this build and are skipped: %s'
               % (len(missing), ', '.join(sorted(missing))))
-    grouped_headers = sorted(f for f in header_files | data_files if f in parent)
+    grouped_headers = sorted(f for f in header_files if f in parent)
     if grouped_headers:
         sys.exit('function-visibility: the .cpp of a header function is also a member of a group (another function '
                  'of that file is listed as a caller or unit-mate): %s' % ', '.join(grouped_headers))
@@ -301,8 +302,6 @@ def main(argv):
     with_headers = with_data = 0
     for g in sorted((sorted(g, key=order.get) for g in groups.values()), key=lambda g: order[g[0]]):
         included = sorted(set(h for f in g for h in sees.get(f, ())), key=order.get)
-        functions = [h for h in included if h not in data_files]
-        data = [h for h in included if h in data_files]
         seen, clash = {}, []
         for f in included + g:
             for n in internal_names(read(os.path.join(root, f))):
@@ -314,20 +313,16 @@ def main(argv):
             continue
         path = os.path.join(out_dir, 'unit_%03d.cpp' % len(units)).replace(os.sep, '/')
         text = '// Generated from cmake/function-visibility.txt by cmake/function-visibility-units.py. Do not edit.\n'
-        if functions:
-            text += '// Header functions (defined inline), seen by members of this unit:\n'
-            text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in functions)
-            with_headers += 1
-        if data:
-            text += '// Data (defined selectany) from cmake/data-visibility.txt, seen by members of this unit:\n'
-            text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in data)
-            with_data += 1
         if included:
+            text += '// Header functions (defined inline), seen by members of this unit:\n'
+            text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in included)
             text += '// Members:\n'
+            with_headers += 1
         text += ''.join('#include "%s"\n' % os.path.join(root, f).replace(os.sep, '/') for f in g)
         if not os.path.exists(path) or read(path) != text:  # unchanged wrappers keep their timestamps
             io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
         units.append(path)
+        with_data += any(f in data_files for f in g)
         members.extend(g)
     with io.open(os.path.join(out_dir, 'units.cmake'), 'w', encoding='utf-8', newline='\n') as o:
         o.write('set(OPENSHC_VISIBILITY_UNIT_FILES\n%s)\n' % ''.join('    "%s"\n' % u for u in units))
@@ -337,7 +332,7 @@ def main(argv):
         print('function-visibility: %d header functions (%d in this build), included by %d units'
               % (len(headers), len(header_files), with_headers))
     if data_entries:
-        print('function-visibility: %d data definitions (%d in this build), included by %d units'
+        print('function-visibility: %d globals (%d .cpp files in this build), defined in %d units'
               % (len(data_entries), len(data_files), with_data))
     return 0
 

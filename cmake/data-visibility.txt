@@ -4,7 +4,7 @@
 # MSVC reads a 16-bit global it sees only `extern` with `mov ax, word ptr [g]` and extends the value later, and one
 # whose definition is in the translation unit with a single `movzx`. The resolvers made every definition visible, so
 # the functions below matched in the DLL build and lost that form in the exe build until they were listed here.
-# Each global is defined `__declspec(selectany)` in src/OpenSHC/Globals/NAME.cpp, so that several units can hold it.
+# Each global is defined in src/OpenSHC/Globals/NAME.cpp, which joins one unit with all the functions listed under it.
 
 OpenSHC::COL_DARK_LIME
     OpenSHC::UI::MenuItems::GameplayOptions::MenuItemRenderFunction_GameplayOptions_SpeedSlider
