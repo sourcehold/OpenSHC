@@ -58,12 +58,11 @@ namespace UI {
                 return;
             }
             case -1100:
-            case 65:
+            case 65: {
                 // start the game
-                // the offset through ptr: that way the relative selection is read first, for the match
-                if (DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
-                        + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
-                    < 0) {
+                // the offset through a pointer: that way the relative selection is read first, for the match
+                OpenSHC::Synchrony::GameSynchronyState* const sync = &DAT_GameSynchronyState;
+                if (sync->DAT_MapSelectionScrollOffset + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected < 0) {
                     return;
                 }
                 if (DAT_MapMissionType == 0 || DAT_MapMissionType == 3) {
@@ -71,6 +70,7 @@ namespace UI {
                 }
                 OpenSHC::UI::Actions::LaunchSinglePlayerGameUnk(0);
                 return;
+            }
             case 66:
                 // castle builder and landscape mode
                 if (DAT_MapMissionType != 0) {
