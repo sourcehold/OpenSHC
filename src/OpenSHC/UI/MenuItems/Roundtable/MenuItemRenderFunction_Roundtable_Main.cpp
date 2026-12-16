@@ -116,18 +116,19 @@ namespace UI {
                     }
                     // the lord's name. Its arguments are read into locals first, in this order: the original has
                     // all five loaded before the first push, and written inline they are loaded one at a time
-                    // between the pushes.
+                    // between the pushes. The text index is a local of its own too: summed inline, the lea takes ecx
+                    // where the original has eax.
                     int const color = DAT_RenderingDefinedData::instance
                                           .ColorTable1[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[playerID]];
                     int const nameY = DAT_ButtonY::instance + 80;
                     int const firstName = DAT_GameSynchronyState::instance.currentAIArray[playerID] * 9;
                     int const nameX = DAT_ButtonX::instance + 32;
                     int const variation = DAT_GameSynchronyState::instance.aiVariationArray[playerID];
+                    int const nameIndex = firstName + 231 + variation;
                     MACRO_CALL_MEMBER(
                         OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                            OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, firstName + 231 + variation),
+                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
+                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, nameIndex),
                         nameX, nameY, OpenSHC::Text::TTA_CENTER, color, 0, 18, FALSE, 0);
                     DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
                         = OpenSHC::Rendering::Enums::RT_MAP_GAME;

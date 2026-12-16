@@ -1905,21 +1905,20 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         }
         break;
         break;
+    case WM_SYSKEYUP:
+        // Matching note: an empty case is folded into the default and leaves WM_KEYUP..WM_SYSKEYDOWN a compare
+        // chain; with this goto the original's 5-entry jump table (WM_KEYUP..WM_SYSKEYUP) is built
+        goto defaultProc;
     case WM_MOUSEMOVE:
         MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
             (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_MOVE);
-        break;
-    case WM_RBUTTONUP:
-        _clickType = Input::Mouse::MCI_RIGHTUP;
-        MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
-            (short)lParam, (short)((uint)lParam >> 0x10), _clickType);
         break;
     case WM_RBUTTONDOWN:
         MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
             (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_RIGHTDOWN);
         break;
-    case WM_LBUTTONUP:
-        _clickType = Input::Mouse::MCI_LEFTUP;
+    case WM_RBUTTONUP:
+        _clickType = Input::Mouse::MCI_RIGHTUP;
         MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
             (short)lParam, (short)((uint)lParam >> 0x10), _clickType);
         break;
@@ -1927,14 +1926,19 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
         MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
             (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_LEFTDOWN);
         break;
-    case WM_MBUTTONUP:
-        _clickType = Input::Mouse::MCI_MIDUP;
+    case WM_LBUTTONUP:
+        _clickType = Input::Mouse::MCI_LEFTUP;
         MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
             (short)lParam, (short)((uint)lParam >> 0x10), _clickType);
         break;
     case WM_MBUTTONDOWN:
         MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
             (short)lParam, (short)((uint)lParam >> 0x10), Input::Mouse::MCI_MIDDOWN);
+        break;
+    case WM_MBUTTONUP:
+        _clickType = Input::Mouse::MCI_MIDUP;
+        MACRO_CALL_MEMBER(Input::MouseState_Func::updateMousePositionAndClicks, DAT_MouseState::ptr)(
+            (short)lParam, (short)((uint)lParam >> 0x10), _clickType);
         break;
     case WM_MOUSEWHEEL:
         MACRO_CALL_MEMBER(Input::MouseState_Func::updateMouseWheelStatus, DAT_MouseState::ptr)(

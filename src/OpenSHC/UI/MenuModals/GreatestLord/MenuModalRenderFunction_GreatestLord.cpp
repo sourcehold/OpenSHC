@@ -170,9 +170,9 @@ namespace UI {
                         if (best == -1
                             || (entries[i].value >= bestValue
                                 && (entries[i].value != bestValue || entries[i].tieBreaker > bestTieBreaker))) {
+                            best = i;
                             bestTieBreaker = entries[i].tieBreaker;
                             bestValue = entries[i].value;
-                            best = i;
                         }
                     }
                     if (best < 0) {
