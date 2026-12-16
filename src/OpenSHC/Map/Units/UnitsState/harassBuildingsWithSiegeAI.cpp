@@ -31,8 +31,6 @@ namespace Map {
         BOOLEnum UnitsState::harassBuildingsWithSiegeAI(int unitID)
         {
             int _playerID = this->units[unitID].owner;
-            uint _defaultHeightAtTarget = 0;
-            uint _heightAtTarget = 0;
             int _siegeKind = OpenSHC::Map::Entities::ET_UNKNOWN;
             int _searchRange = 200;
             BOOLEnum _isFireBallista = FALSE;
@@ -40,7 +38,6 @@ namespace Map {
             case OpenSHC::Map::Units::UT_S_CATAPULT:
                 _siegeKind = OpenSHC::Map::Entities::ET_CATAPULT;
                 _searchRange = 80;
-            checkStoneAmmunition: // the trebuchet shares this check
                 if (this->units[unitID].stoneAmmunition <= 0) {
                     if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
                         && MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer,
@@ -53,9 +50,16 @@ namespace Map {
                 break;
             case OpenSHC::Map::Units::UT_S_TREBUCHET:
                 _siegeKind = OpenSHC::Map::Entities::ET_TREBUCHET;
-                // Matching note: the original's trebuchet case jumps into the catapult's ammunition check (one
-                // predecessor besides the catapult); a copy of the check here grows the function by 22 instructions
-                goto checkStoneAmmunition;
+                if (this->units[unitID].stoneAmmunition <= 0) {
+                    if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
+                        && MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer,
+                            DAT_GameSynchronyState::ptr)(_playerID)) {
+                        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::
+                                ActionAcquireAmmunitionOrPlanToBuyStone)(_playerID, unitID);
+                    }
+                    return FALSE;
+                }
+                break;
             case OpenSHC::Map::Units::UT_S_MANGONEL:
             case OpenSHC::Map::Units::UT_S_BALLISTA:
                 _siegeKind = OpenSHC::Map::Entities::ET_MANGONEL;
@@ -64,6 +68,8 @@ namespace Map {
                 _siegeKind = OpenSHC::Map::Entities::ET_FIREBALLISTA;
                 _isFireBallista = TRUE;
             }
+            uint _defaultHeightAtTarget = 0;
+            uint _heightAtTarget = 0;
             if (this->units[unitID].field_0x3bc > 0) {
                 _defaultHeightAtTarget = DAT_TileMapState::instance.DefaultHeightLayer[this->units[unitID].field_0x3bc];
                 _heightAtTarget = DAT_TileMapState::instance.HeightLayer[this->units[unitID].field_0x3bc];
@@ -103,13 +109,16 @@ namespace Map {
                         .playerTeams[(DAT_TileMapState::instance.WallOwnerLayer[this->units[unitID].field_0x3bc]
                                          & LogicHelpers::WO_OWNER_MASK)
                             + 1]) {
-                int const _tileY = DAT_ViewportRenderState::instance
-                                       .tileTranslationMatrix_YComponent[this->units[unitID].field_0x3bc];
-                _shootAtMicroX = (this->units[unitID].field_0x3bc
-                                     - DAT_ViewportRenderState::instance.translationMatrix[_tileY].addXgetTile)
-                    * 8;
-                _shootAtMicroY = _tileY * 8;
                 _shootAtZ = (int)(_heightAtTarget - _defaultHeightAtTarget) / 2 + _defaultHeightAtTarget;
+                _shootAtMicroY = DAT_ViewportRenderState::instance
+                                     .tileTranslationMatrix_YComponent[this->units[unitID].field_0x3bc]
+                    * 8;
+                _shootAtMicroX = (this->units[unitID].field_0x3bc
+                                     - DAT_ViewportRenderState::instance
+                                         .translationMatrix[DAT_ViewportRenderState::instance
+                                                 .tileTranslationMatrix_YComponent[this->units[unitID].field_0x3bc]]
+                                         .addXgetTile)
+                    * 8;
             } else {
                 DAT_PathFindingState::instance.ALG_TargetTile = 0;
                 int _maxTargetDistance;
