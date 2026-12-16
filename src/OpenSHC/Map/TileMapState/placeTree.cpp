@@ -46,8 +46,8 @@ namespace Map {
                 DAT_LandscapeState::ptr)((OpenSHC::Map::MappersEnum)treeType),
             3);
         int const baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-        int tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
         int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[stage];
+        int tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
         if ((this->LogicLayer[tile]
                 & (L_SEA | L_PLAIN1_AND_FARM | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_WALL_OR_GATEHOUSE | L_BUILDING
                     | L_TREE_VARIATION | L_BOULDERS | L_PEBBLES | L_IRON | L_RIVER | L_FORD | L_KEEP_NON_MANOR_HOUSE
