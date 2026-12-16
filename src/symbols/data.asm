@@ -1625,33 +1625,7 @@ PUBLIC ?instance@?$Extern@K$0OOAPNM@@StructResolver@@2KA
 
 PUBLIC ?instance@?$Extern@H$0OOAPOA@@StructResolver@@2HA
 
-PUBLIC ?instance@?$Extern@I$0OOAPOI@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOAPOM@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOAPPA@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOAPPE@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOAPPI@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOAPPM@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOBAAA@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOBAAE@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOBAAI@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOBAAM@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOBABA@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOBABE@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOBABI@@StructResolver@@2IA
-
-PUBLIC ?instance@?$Extern@I$0OOBABM@@StructResolver@@2IA
+PUBLIC ?instance@?$Extern@$$BY0BA@I$0OOAPOI@@StructResolver@@2PAIA
 
 PUBLIC ?instance@?$Extern@I$0OOBACI@@StructResolver@@2IA
 
@@ -3316,33 +3290,20 @@ _TEXT SEGMENT
 
 ?instance@?$Extern@H$0OOAPOA@@StructResolver@@2HA EQU 00EE0FE0h
 
-?instance@?$Extern@I$0OOAPOI@@StructResolver@@2IA EQU 00EE0FE8h
+?instance@?$Extern@$$BY0BA@I$0OOAPOI@@StructResolver@@2PAIA EQU 00EE0FE8h
 
-?instance@?$Extern@I$0OOAPOM@@StructResolver@@2IA EQU 00EE0FECh
 
-?instance@?$Extern@I$0OOAPPA@@StructResolver@@2IA EQU 00EE0FF0h
 
-?instance@?$Extern@I$0OOAPPE@@StructResolver@@2IA EQU 00EE0FF4h
 
-?instance@?$Extern@I$0OOAPPI@@StructResolver@@2IA EQU 00EE0FF8h
 
-?instance@?$Extern@I$0OOAPPM@@StructResolver@@2IA EQU 00EE0FFCh
 
-?instance@?$Extern@I$0OOBAAA@@StructResolver@@2IA EQU 00EE1000h
 
-?instance@?$Extern@I$0OOBAAE@@StructResolver@@2IA EQU 00EE1004h
 
-?instance@?$Extern@I$0OOBAAI@@StructResolver@@2IA EQU 00EE1008h
 
-?instance@?$Extern@I$0OOBAAM@@StructResolver@@2IA EQU 00EE100Ch
 
-?instance@?$Extern@I$0OOBABA@@StructResolver@@2IA EQU 00EE1010h
 
-?instance@?$Extern@I$0OOBABE@@StructResolver@@2IA EQU 00EE1014h
 
-?instance@?$Extern@I$0OOBABI@@StructResolver@@2IA EQU 00EE1018h
 
-?instance@?$Extern@I$0OOBABM@@StructResolver@@2IA EQU 00EE101Ch
 
 ?instance@?$Extern@I$0OOBACI@@StructResolver@@2IA EQU 00EE1028h
 
