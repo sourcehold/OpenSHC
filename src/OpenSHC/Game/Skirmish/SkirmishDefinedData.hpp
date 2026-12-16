@@ -40,23 +40,23 @@ namespace Game {
 
             UnitTypeInt RangedAndArmoredUnits[7]; // 0x00000000 length: 28
             MaxLordHealthMapEntry MaxLordHealthMapping[17]; // 0x0000001C length: 136
-            char** field_0xa4; // 0x000000A4 length: 4
-            char** field_0xa8; // 0x000000A8 length: 4
-            char** field_0xac; // 0x000000AC length: 4
-            char** field_0xb0; // 0x000000B0 length: 4
-            char** field_0xb4; // 0x000000B4 length: 4
-            char** field_0xb8; // 0x000000B8 length: 4
-            char** field_0xbc; // 0x000000BC length: 4
-            char** field_0xc0; // 0x000000C0 length: 4
-            char** field_0xc4; // 0x000000C4 length: 4
-            char** field_0xc8; // 0x000000C8 length: 4
-            char** field_0xcc; // 0x000000CC length: 4
-            char** field_0xd0; // 0x000000D0 length: 4
-            char** field_0xd4; // 0x000000D4 length: 4
-            char** field_0xd8; // 0x000000D8 length: 4
-            char** field_0xdc; // 0x000000DC length: 4
-            char** field_0xe0; // 0x000000E0 length: 4
-            char** field_0xe4; // 0x000000E4 length: 4
+            char* field_0xa4; // 0x000000A4 length: 4
+            char* field_0xa8; // 0x000000A8 length: 4
+            char* field_0xac; // 0x000000AC length: 4
+            char* field_0xb0; // 0x000000B0 length: 4
+            char* field_0xb4; // 0x000000B4 length: 4
+            char* field_0xb8; // 0x000000B8 length: 4
+            char* field_0xbc; // 0x000000BC length: 4
+            char* field_0xc0; // 0x000000C0 length: 4
+            char* field_0xc4; // 0x000000C4 length: 4
+            char* field_0xc8; // 0x000000C8 length: 4
+            char* field_0xcc; // 0x000000CC length: 4
+            char* field_0xd0; // 0x000000D0 length: 4
+            char* field_0xd4; // 0x000000D4 length: 4
+            char* field_0xd8; // 0x000000D8 length: 4
+            char* field_0xdc; // 0x000000DC length: 4
+            char* field_0xe0; // 0x000000E0 length: 4
+            char* field_0xe4; // 0x000000E4 length: 4
             int AIUnitBehaviourTypeMapping[11]; // 0x000000E8 length: 44
             CampaignTrailMission SkirmishTrailMissions[50]; // 0x00000114 length: 7200
             CampaignTrailMission WarchestTrailMissions[30]; // 0x00001D34 length: 4320
