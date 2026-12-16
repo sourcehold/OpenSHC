@@ -1,0 +1,7 @@
+# Globals whose definition a function must see when it is compiled, read by cmake/function-visibility-units.py
+# (see its docstring). An unindented global starts an entry; the indented functions below it see its definition.
+#
+# MSVC reads a 16-bit global it sees only `extern` with `mov ax, word ptr [g]` and extends the value later, and one
+# whose definition is in the translation unit with a single `movzx`. The resolvers made every definition visible, so
+# the functions below matched in the DLL build and lost that form in the exe build until they were listed here.
+# Each global is defined `__declspec(selectany)` in src/OpenSHC/Globals/NAME.cpp, so that several units can hold it.
