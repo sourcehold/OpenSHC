@@ -133,7 +133,6 @@
 #include "OpenSHC/Globals/DAT_00ee1034.hpp"
 #include "OpenSHC/Globals/DAT_00ee1090.hpp"
 #include "OpenSHC/Globals/DAT_00ee1094.hpp"
-#include "OpenSHC/Globals/DAT_AIVDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_AIVPlacementFit.hpp"
 #include "OpenSHC/Globals/DAT_ARRAY_00618050.hpp"
 #include "OpenSHC/Globals/DAT_ARRAY_00618070.hpp"
@@ -148,11 +147,8 @@
 #include "OpenSHC/Globals/DAT_ArmoryMenuResourceIcons.hpp"
 #include "OpenSHC/Globals/DAT_ArmoryMenuResourceTypes.hpp"
 #include "OpenSHC/Globals/DAT_ArrayOfStoredMenuStrings.hpp"
-#include "OpenSHC/Globals/DAT_AttackInfoDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BlendFilterArrays.hpp"
-#include "OpenSHC/Globals/DAT_BlendingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BottomLeftTextDisplayState.hpp"
-#include "OpenSHC/Globals/DAT_BuildingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_BuildingSizeIndexMapping.hpp"
 #include "OpenSHC/Globals/DAT_ButtonBackgroundBlendStrength.hpp"
 #include "OpenSHC/Globals/DAT_ButtonBlendStrength.hpp"
@@ -164,7 +160,6 @@
 #include "OpenSHC/Globals/DAT_ButtonY.hpp"
 #include "OpenSHC/Globals/DAT_CheatCodeStringTrackerIndex.hpp"
 #include "OpenSHC/Globals/DAT_ClickedMercUnitType.hpp"
-#include "OpenSHC/Globals/DAT_ClimbLogicDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_CopyOfScenarioGold.hpp"
 #include "OpenSHC/Globals/DAT_CounterFoodWarningInterval.hpp"
 #include "OpenSHC/Globals/DAT_CurrentBuildingID.hpp"
@@ -188,7 +183,6 @@
 #include "OpenSHC/Globals/DAT_DisableTutorialRestrictions.hpp"
 #include "OpenSHC/Globals/DAT_EnemyArrayIndex.hpp"
 #include "OpenSHC/Globals/DAT_EnoughGoldForRequestedUnit.hpp"
-#include "OpenSHC/Globals/DAT_EntityDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_FileDoesntExist.hpp"
 #include "OpenSHC/Globals/DAT_FinalResultsOrderByColumn.hpp"
 #include "OpenSHC/Globals/DAT_FoodTypes.hpp"
@@ -214,28 +208,21 @@
 #include "OpenSHC/Globals/DAT_LoadingBarProgress.hpp"
 #include "OpenSHC/Globals/DAT_LobbyAddAICurrentlyHoveredAI.hpp"
 #include "OpenSHC/Globals/DAT_MainMenuSwingSwordBool.hpp"
-#include "OpenSHC/Globals/DAT_MapDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_MapEditorProperties_ClickedButton.hpp"
 #include "OpenSHC/Globals/DAT_MapMissionType.hpp"
 #include "OpenSHC/Globals/DAT_MapNameCache.hpp"
-#include "OpenSHC/Globals/DAT_MapRenderDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_MarketStonksOrder.hpp"
 #include "OpenSHC/Globals/DAT_MenuViewStackTop.hpp"
 #include "OpenSHC/Globals/DAT_MenuView_TriggerPrepare.hpp"
 #include "OpenSHC/Globals/DAT_MillisecCarry.hpp"
-#include "OpenSHC/Globals/DAT_MiniMapDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_MissingResourceState.hpp"
-#include "OpenSHC/Globals/DAT_MissionAestheticsDefinedData.hpp"
-#include "OpenSHC/Globals/DAT_MissionDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_MissionScores.hpp"
 #include "OpenSHC/Globals/DAT_ModalMenuArrayPointerToStackTop.hpp"
 #include "OpenSHC/Globals/DAT_NumberOfStoredMenuStrings.hpp"
-#include "OpenSHC/Globals/DAT_OrganismDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_PerformanceCounterFrequency.hpp"
 #include "OpenSHC/Globals/DAT_PictureNumToGmIDArray_UNUSED.hpp"
 #include "OpenSHC/Globals/DAT_PointerToDisplayElementStackTop.hpp"
 #include "OpenSHC/Globals/DAT_PopularityMessageLayout.hpp"
-#include "OpenSHC/Globals/DAT_ProtocolDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_RawResourceTypes.hpp"
 #include "OpenSHC/Globals/DAT_RenderMap_DrawSomeX.hpp"
 #include "OpenSHC/Globals/DAT_RenderMap_DrawSomeY.hpp"
@@ -248,11 +235,9 @@
 #include "OpenSHC/Globals/DAT_RenderRelatedX.hpp"
 #include "OpenSHC/Globals/DAT_RenderRelatedY.hpp"
 #include "OpenSHC/Globals/DAT_RenderedUnitOwner.hpp"
-#include "OpenSHC/Globals/DAT_RenderingDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_RequestedGoodsByWhoArray.hpp"
 #include "OpenSHC/Globals/DAT_RotateMapOrPullDownTerrain.hpp"
 #include "OpenSHC/Globals/DAT_SFXAmbientEventCountersRescaled.hpp"
-#include "OpenSHC/Globals/DAT_SFXDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_SFXFadeDeltaAccumulator.hpp"
 #include "OpenSHC/Globals/DAT_SFXFadeState.hpp"
 #include "OpenSHC/Globals/DAT_SFX_Cooldown_WeAreUnderAttack.hpp"
@@ -266,32 +251,23 @@
 #include "OpenSHC/Globals/DAT_SiegeRemainingPoints.hpp"
 #include "OpenSHC/Globals/DAT_SkMasterDataEntry.hpp"
 #include "OpenSHC/Globals/DAT_SkMasters2Data.hpp"
-#include "OpenSHC/Globals/DAT_SkirmishDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_SkirmishLobbySetupStructureLongMapName.hpp"
 #include "OpenSHC/Globals/DAT_SkirmishTrailRelated1.hpp"
 #include "OpenSHC/Globals/DAT_SomeTeamMemberPlayerIDArray.hpp"
 #include "OpenSHC/Globals/DAT_SoundEffectsHelperData1.hpp"
-#include "OpenSHC/Globals/DAT_SpeechDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_StockpileIconsPositionNudges.hpp"
 #include "OpenSHC/Globals/DAT_StockpileMenuResourceIcons.hpp"
 #include "OpenSHC/Globals/DAT_StockpileMenuResourceTypes.hpp"
 #include "OpenSHC/Globals/DAT_StopHandlingMenuItems.hpp"
 #include "OpenSHC/Globals/DAT_StoredGameMode.hpp"
 #include "OpenSHC/Globals/DAT_TacticalPowersHelpTextDisplayBool.hpp"
-#include "OpenSHC/Globals/DAT_TerrainDefinedData.hpp"
-#include "OpenSHC/Globals/DAT_TextInputDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TextRelatedTime.hpp"
 #include "OpenSHC/Globals/DAT_TickRateBuffer.hpp"
 #include "OpenSHC/Globals/DAT_Time_Allies1.hpp"
 #include "OpenSHC/Globals/DAT_TotalUnitValueLossesEnemyHistory.hpp"
 #include "OpenSHC/Globals/DAT_Tribe_HighestID.hpp"
-#include "OpenSHC/Globals/DAT_TroopDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_TutorialCurrentStep.hpp"
-#include "OpenSHC/Globals/DAT_UIButtonDefinedData.hpp"
-#include "OpenSHC/Globals/DAT_UIDragDropDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UnitHasBecomeIdle.hpp"
-#include "OpenSHC/Globals/DAT_UnitPropertiesDefinedData.hpp"
-#include "OpenSHC/Globals/DAT_UnitSelectionDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_UnitTypeGroups.hpp"
 #include "OpenSHC/Globals/DAT_UnitTypeRelatedCounter.hpp"
 #include "OpenSHC/Globals/DAT_UnitValueLossesPerEnemyPlayer.hpp"
@@ -300,7 +276,6 @@
 #include "OpenSHC/Globals/DAT_UnknownGFXIndex.hpp"
 #include "OpenSHC/Globals/DAT_UnknownTime_01.hpp"
 #include "OpenSHC/Globals/DAT_UpdateUnitsTracker.hpp"
-#include "OpenSHC/Globals/DAT_UserHelpDefinedData.hpp"
 #include "OpenSHC/Globals/DAT_VictoryMusicVariation.hpp"
 #include "OpenSHC/Globals/DAT_VideoBikQueue.hpp"
 #include "OpenSHC/Globals/DAT_WallAndPitchState.hpp"
@@ -557,12 +532,11 @@ _GUID GUID_DPAID_Modem = { 0xF6DCC200, 0xA2FE, 0x11D0, { 0x9C, 0x4F, 0x00, 0xA0,
 _GUID GUID_DPAID_INet = { 0xC4A54DA0, 0xE0AF, 0x11CF, { 0x9C, 0x4E, 0x00, 0xA0, 0xC9, 0x05, 0x42, 0x5E } };
 _GUID GUID_APP = { 0x1D5E2F48, 0xE8C0, 0x49E5, { 0xAE, 0xD8, 0xB1, 0x24, 0xDA, 0x9E, 0x30, 0x59 } };
 _GUID GUID_NULL = { 0x00000000, 0x0000, 0x0000, { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } };
-OpenSHC::Map::Entities::EntityDefinedData DAT_EntityDefinedData;
-pointer PTR_005b7968;
-pointer PTR_005b7970;
-OpenSHC::Map::Buildings::BuildingDefinedData DAT_BuildingDefinedData;
-pointer PTR_005c2a68;
-OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData;
+// This and the other PTR_ globals set to "bad allocation" are copies of <exception>'s _bad_alloc_Message, a
+// header static that each of the original's translation units holds in front of its own data.
+pointer PTR_005b7968 = (pointer) "bad allocation";
+pointer PTR_005b7970 = (pointer) "bad allocation";
+pointer PTR_005c2a68 = (pointer) "bad allocation";
 OpenSHC::Game::Resources::ResourceTypeInt DAT_StockpileMenuResourceTypes[8] = { 2, 3, 4, 6, 7, 9, 14, 16 };
 int DAT_StockpileMenuResourceIcons[8] = { 46, 48, 50, 54, 58, 60, 70, 74 };
 OpenSHC::UI::Position DAT_StockpileIconsPositionNudges[8]
@@ -584,62 +558,43 @@ int DAT_ARRAY_0061818c[21] = { 12, 11, 10, 13, 66, 64, 62, 68, 2, 0, 0, 0, -4, 0
 OpenSHC::Map::Units::UnitTypeInt DAT_UnitTypeGroups[3][9] = { { 22, 24, 26, 23, 25, 27, 28, 30, 37 },
     { 29, 60, 59, 58, 39, 40, 41, 61, 5 }, { 70, 71, 72, 73, 74, 75, 76, 77, 77 } };
 int INT_0061824c = -1;
-OpenSHC::Audio::Speech::SpeechDefinedData DAT_SpeechDefinedData;
-pointer PTR_00ab5718;
-OpenSHC::Rendering::BlendingDefinedData DAT_BlendingDefinedData;
-pointer PTR_00ab8e10;
-OpenSHC::Game::TroopDefinedData DAT_TroopDefinedData;
-pointer PTR_00ab9168;
-OpenSHC::UI::UserHelpDefinedData DAT_UserHelpDefinedData;
-pointer PTR_00b333a8;
-OpenSHC::UI::UIButtonDefinedData DAT_UIButtonDefinedData;
+pointer PTR_00ab5718 = (pointer) "bad allocation";
+pointer PTR_00ab8e10 = (pointer) "bad allocation";
+pointer PTR_00ab9168 = (pointer) "bad allocation";
+pointer PTR_00b333a8 = (pointer) "bad allocation";
 char DAT_WavEuropeanUnitRecruitment[7][32]
     = { "arch_s2.wav", "cross_s1.wav", "spear_s1.wav", "pike_s1.wav", "mace_s2.wav", "sword_s2.wav", "knight_s4.wav" };
 char DAT_WavArabianUnitRecruitment[7][32] = { "abow_s3.wav", "aslave_m3.wav", "asling_s2.wav", "aassasin_s3.wav",
     "ahorse_s1.wav", "asword_s3.wav", "agrenadier_s6.wav" };
-pointer PTR_00b37cb8;
-OpenSHC::UI::TextInputDefinedData DAT_TextInputDefinedData;
-OpenSHC::Audio::SFX::SFXDefinedData DAT_SFXDefinedData;
-pointer PTR_00b38b78;
-OpenSHC::Synchrony::ProtocolDefinedData DAT_ProtocolDefinedData;
-pointer PTR_00b39074;
-pointer PTR_00b39078;
-OpenSHC::Map::Units::Climbing::ClimbLogicDefinedData DAT_ClimbLogicDefinedData;
-pointer PTR_00b39338;
+pointer PTR_00b37cb8 = (pointer) "bad allocation";
+pointer PTR_00b38b78 = (pointer) "bad allocation";
+pointer PTR_00b39074 = (pointer) "bad allocation";
+pointer PTR_00b39078 = (pointer) "bad allocation";
+pointer PTR_00b39338 = (pointer) "bad allocation";
 OpenSHC::UI::GreatestLordDefinedData DAT_GreatestLordDefinedData = { -1 };
-pointer PTR_00b39340;
+pointer PTR_00b39340 = (pointer) "bad allocation";
 OpenSHC::UI::ShortcutDefinedData DAT_ShortcutDefinedData = { 1, 1, "TRIBLADE2002" };
-pointer PTR_00b39360;
-OpenSHC::UI::MiniMap::MiniMapDefinedData DAT_MiniMapDefinedData;
-pointer PTR_00b39628;
-OpenSHC::Game::MissionAestheticsDefinedData DAT_MissionAestheticsDefinedData;
-pointer PTR_00b3eb30;
-OpenSHC::Game::Skirmish::SkirmishDefinedData DAT_SkirmishDefinedData;
-pointer PTR_00b42b50;
-OpenSHC::Game::MissionDefinedData DAT_MissionDefinedData;
-pointer PTR_00b44218;
-OpenSHC::Rendering::MapRenderDefinedData DAT_MapRenderDefinedData;
-pointer PTR_00b46120;
-OpenSHC::AI::AIV::AIVDefinedData DAT_AIVDefinedData;
-pointer PTR_00b47e10;
-OpenSHC::Map::OrganismDefinedData DAT_OrganismDefinedData;
-pointer PTR_00b48ee0;
-OpenSHC::UI::UIDragDropDefinedData DAT_UIDragDropDefinedData;
-pointer PTR_00b48f50;
-OpenSHC::Map::TerrainDefinedData DAT_TerrainDefinedData;
-pointer PTR_00b4c700;
-OpenSHC::AI::AttackInfo::AttackInfoDefinedData DAT_AttackInfoDefinedData;
+pointer PTR_00b39360 = (pointer) "bad allocation";
+pointer PTR_00b39628 = (pointer) "bad allocation";
+pointer PTR_00b3eb30 = (pointer) "bad allocation";
+pointer PTR_00b42b50 = (pointer) "bad allocation";
+pointer PTR_00b44218 = (pointer) "bad allocation";
+pointer PTR_00b46120 = (pointer) "bad allocation";
+pointer PTR_00b47e10 = (pointer) "bad allocation";
+pointer PTR_00b48ee0 = (pointer) "bad allocation";
+pointer PTR_00b48f50 = (pointer) "bad allocation";
+pointer PTR_00b4c700 = (pointer) "bad allocation";
 int INT_ARRAY_00b4d0f0[9] = { 2, 3, 4, 4, 1, 0, 0, 0, 2 };
-pointer PTR_00b4d138;
-OpenSHC::UI::UnitSelectionDefinedData DAT_UnitSelectionDefinedData;
-pointer PTR_00b4df40;
-pointer PTR_00b4df48;
-OpenSHC::Map::Units::UnitPropertiesDefinedData DAT_UnitPropertiesDefinedData;
-pointer PTR_00b601b8;
-OpenSHC::Map::MapDefinedData DAT_MapDefinedData;
-double DOUBLE_00b941c0;
-undefined4 MSVC_SecurityCookie;
-undefined4 MSVC_SecurityCookie_Inverse;
+pointer PTR_00b4d138 = (pointer) "bad allocation";
+pointer PTR_00b4df40 = (pointer) "bad allocation";
+pointer PTR_00b4df48 = (pointer) "bad allocation";
+pointer PTR_00b601b8 = (pointer) "bad allocation";
+// The C runtime's _HUGE (HUGE_VAL), positive infinity; later CRTs spell it the same way, as an overflowing constant.
+#pragma warning(suppress : 4756)
+double DOUBLE_00b941c0 = 1e+300 * 1e+300;
+// The C runtime's default /GS cookie and its complement, before __security_init_cookie replaces them.
+undefined4 MSVC_SecurityCookie = 0xBB40E64E;
+undefined4 MSVC_SecurityCookie_Inverse = 0x44BF19B1;
 int DAT_CurrentEntityID;
 int DAT_CurrentBuildingID;
 byte UNK_Unused_00b9578c[444];
