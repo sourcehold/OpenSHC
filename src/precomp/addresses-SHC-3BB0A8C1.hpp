@@ -97710,34 +97710,10 @@ enum {
     SHC_3BB0A8C1_0x00EE0FDC = 0x00EE0FDC,
     // type: OpenSHC/WindowsHelper/Enums/BOOLEnum
     SHC_3BB0A8C1_0x00EE0FE0 = 0x00EE0FE0,
-    // type: /undefined4
+    // label: DAT_00ee0fe8
+    // location:
+    // type: /uint[16]
     SHC_3BB0A8C1_0x00EE0FE8 = 0x00EE0FE8,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE0FEC = 0x00EE0FEC,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE0FF0 = 0x00EE0FF0,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE0FF4 = 0x00EE0FF4,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE0FF8 = 0x00EE0FF8,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE0FFC = 0x00EE0FFC,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE1000 = 0x00EE1000,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE1004 = 0x00EE1004,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE1008 = 0x00EE1008,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE100C = 0x00EE100C,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE1010 = 0x00EE1010,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE1014 = 0x00EE1014,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE1018 = 0x00EE1018,
-    // type: /undefined4
-    SHC_3BB0A8C1_0x00EE101C = 0x00EE101C,
     // type: /undefined4
     SHC_3BB0A8C1_0x00EE1028 = 0x00EE1028,
     // type: /undefined4
