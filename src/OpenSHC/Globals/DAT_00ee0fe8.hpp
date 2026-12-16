@@ -13,5 +13,5 @@
 
 namespace OpenSHC {
 
-extern undefined4 DAT_00ee0fe8;
+extern undefined4 DAT_00ee0fe8[16];
 } // namespace OpenSHC
