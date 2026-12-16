@@ -21,7 +21,7 @@ namespace Map {
 
     namespace {
         struct GatehouseTotalHeight : TileMapState {
-            __declspec(noinline) int getTotalHeightAtTile(int tile) { return this->getTotalHeightAtTile(tile); }
+            __declspec(noinline) int getTotalHeightAtTile(int tile) { return TileMapState::getTotalHeightAtTile(tile); }
         };
     }
 

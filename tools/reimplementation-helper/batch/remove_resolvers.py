@@ -212,6 +212,15 @@ def strip_func(path):
     return m.group(1) + m.group(2) + "::" + m.group(3), m.group(3)
 
 
+def enclosing_function(t, pos):
+    """The function whose body contains pos, as written in its header (Class::name out of class, name inside one)."""
+    name = None
+    for m in re.finditer(r"((?:\w+::)*)\b(\w+)\s*\((?:[^;{}()]|\([^;{}()]*\))*\)\s*(?:const\s*)?\{", t[:pos]):
+        if m.group(2) not in ("if", "for", "while", "switch", "catch"):
+            name = m.group(1) + m.group(2)
+    return name
+
+
 def rewrite_calls(t):
     changed = True
     while changed:
@@ -222,8 +231,13 @@ def rewrite_calls(t):
             inner = t[open_ + 1:close]
             if m.group(1):
                 fpath, obj = split_top_comma(inner)
-                _, member = strip_func(fpath)
-                repl = object_access(obj) + member
+                qualified, member = strip_func(fpath)
+                if obj.strip() == "this" and enclosing_function(t, m.start()) == member:
+                    # a member defined in a derived helper's class body, forwarding to the base member of the same
+                    # name: this->m would call the helper itself (Class::m out of class is a real recursion)
+                    repl = qualified
+                else:
+                    repl = object_access(obj) + member
             else:
                 repl, _ = strip_func(inner)
             # MACRO_CALL(...) is wrapped in parens by the macro, the call args follow directly
