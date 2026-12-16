@@ -14,8 +14,7 @@ namespace Map {
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
                 if (this->buildings[buildingID].logicalState != 0
                     && this->buildings[buildingID].logicalState != BLS_REMOVE) {
-                    MACRO_CALL_MEMBER(BuildingsState_Func::buildingIsAccessible, DAT_BuildingsState::ptr)(
-                        buildingID, 0);
+                    DAT_BuildingsState.buildingIsAccessible(buildingID, 0);
                 }
             }
         }

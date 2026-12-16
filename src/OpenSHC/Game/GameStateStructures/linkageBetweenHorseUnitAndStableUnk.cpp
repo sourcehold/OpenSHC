@@ -17,22 +17,21 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00459930
     int GameStateStructures::linkageBetweenHorseUnitAndStableUnk(int playerID, int unitID)
     {
-        for (int buildingID = 1; buildingID < DAT_BuildingsState::instance.maxBuildingsCount; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0
-                && DAT_BuildingsState::instance.buildings[buildingID].logicalState != Map::Buildings::BLS_REMOVE
-                && DAT_BuildingsState::instance.buildings[buildingID].buildingType == Map::Buildings::BT_STABLES
-                && DAT_BuildingsState::instance.buildings[buildingID].owner == playerID
-                && DAT_BuildingsState::instance.buildings[buildingID].numberOfAnimals
-                    > DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField) {
+        for (int buildingID = 1; buildingID < DAT_BuildingsState.maxBuildingsCount; ++buildingID) {
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
+                && DAT_BuildingsState.buildings[buildingID].logicalState != Map::Buildings::BLS_REMOVE
+                && DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_STABLES
+                && DAT_BuildingsState.buildings[buildingID].owner == playerID
+                && DAT_BuildingsState.buildings[buildingID].numberOfAnimals
+                    > DAT_BuildingsState.buildings[buildingID].randomOutpostField) {
                 --this->playerDataArray[playerID].availableHorses;
-                MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::validateBuildingTetheredUnits,
-                    DAT_BuildingsState::ptr)(buildingID);
+                DAT_BuildingsState.validateBuildingTetheredUnits(buildingID);
                 for (int tetherSlot = 0; tetherSlot < 4; ++tetherSlot) {
-                    if (DAT_BuildingsState::instance.buildings[buildingID].insideUnitID[tetherSlot] == 0) {
-                        DAT_BuildingsState::instance.buildings[buildingID].insideUnitID[tetherSlot] = unitID;
-                        DAT_BuildingsState::instance.buildings[buildingID].insideUnitUID[tetherSlot]
-                            = DAT_UnitsState::instance.units[unitID].uid;
-                        DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField++;
+                    if (DAT_BuildingsState.buildings[buildingID].insideUnitID[tetherSlot] == 0) {
+                        DAT_BuildingsState.buildings[buildingID].insideUnitID[tetherSlot] = unitID;
+                        DAT_BuildingsState.buildings[buildingID].insideUnitUID[tetherSlot]
+                            = DAT_UnitsState.units[unitID].uid;
+                        DAT_BuildingsState.buildings[buildingID].randomOutpostField++;
                         return buildingID;
                     }
                 }

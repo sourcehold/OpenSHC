@@ -31,8 +31,8 @@ namespace Rendering {
         case 1:
             if (this->unitRender1 < countof(this->unitBatch1)) {
                 this->unitBatch1[this->unitRender1].unitIDOrStatus = unitIDOrStatus;
-                this->unitBatch1[this->unitRender1].ownerColor = DAT_RenderedUnitOwner::instance;
-                this->unitBatch1[this->unitRender1].spriteID = DAT_CurrentlyRenderedSpriteID::instance;
+                this->unitBatch1[this->unitRender1].ownerColor = DAT_RenderedUnitOwner;
+                this->unitBatch1[this->unitRender1].spriteID = DAT_CurrentlyRenderedSpriteID;
                 this->unitBatch1[this->unitRender1].drawX = drawX;
                 this->unitBatch1[this->unitRender1].drawY = drawY;
                 this->unitBatch1[this->unitRender1].imageID = imageID;
@@ -44,8 +44,8 @@ namespace Rendering {
         case 2:
             if (this->unitRender2 < countof(this->unitBatch2)) {
                 this->unitBatch2[this->unitRender2].unitIDOrStatus = unitIDOrStatus;
-                this->unitBatch2[this->unitRender2].ownerColor = DAT_RenderedUnitOwner::instance;
-                this->unitBatch2[this->unitRender2].spriteID = DAT_CurrentlyRenderedSpriteID::instance;
+                this->unitBatch2[this->unitRender2].ownerColor = DAT_RenderedUnitOwner;
+                this->unitBatch2[this->unitRender2].spriteID = DAT_CurrentlyRenderedSpriteID;
                 this->unitBatch2[this->unitRender2].drawX = drawX;
                 this->unitBatch2[this->unitRender2].drawY = drawY;
                 this->unitBatch2[this->unitRender2].imageID = imageID;
@@ -57,8 +57,8 @@ namespace Rendering {
         case 3:
             if (this->unitRender3 < countof(this->unitBatch3)) {
                 this->unitBatch3[this->unitRender3].unitIDOrStatus = unitIDOrStatus;
-                this->unitBatch3[this->unitRender3].ownerColor = DAT_RenderedUnitOwner::instance;
-                this->unitBatch3[this->unitRender3].spriteID = DAT_CurrentlyRenderedSpriteID::instance;
+                this->unitBatch3[this->unitRender3].ownerColor = DAT_RenderedUnitOwner;
+                this->unitBatch3[this->unitRender3].spriteID = DAT_CurrentlyRenderedSpriteID;
                 this->unitBatch3[this->unitRender3].drawX = drawX;
                 this->unitBatch3[this->unitRender3].drawY = drawY;
                 this->unitBatch3[this->unitRender3].imageID = imageID;
@@ -70,8 +70,8 @@ namespace Rendering {
         case 4:
             if (this->unitRender4 < countof(this->unitBatch4)) {
                 this->unitBatch4[this->unitRender4].unitIDOrStatus = unitIDOrStatus;
-                this->unitBatch4[this->unitRender4].ownerColor = DAT_RenderedUnitOwner::instance;
-                this->unitBatch4[this->unitRender4].spriteID = DAT_CurrentlyRenderedSpriteID::instance;
+                this->unitBatch4[this->unitRender4].ownerColor = DAT_RenderedUnitOwner;
+                this->unitBatch4[this->unitRender4].spriteID = DAT_CurrentlyRenderedSpriteID;
                 this->unitBatch4[this->unitRender4].drawX = drawX;
                 this->unitBatch4[this->unitRender4].drawY = drawY;
                 this->unitBatch4[this->unitRender4].imageID = imageID;
@@ -83,8 +83,8 @@ namespace Rendering {
         case 5:
             if (this->unitRender5 < countof(this->unitBatch5)) {
                 this->unitBatch5[this->unitRender5].unitIDOrStatus = unitIDOrStatus;
-                this->unitBatch5[this->unitRender5].ownerColor = DAT_RenderedUnitOwner::instance;
-                this->unitBatch5[this->unitRender5].spriteID = DAT_CurrentlyRenderedSpriteID::instance;
+                this->unitBatch5[this->unitRender5].ownerColor = DAT_RenderedUnitOwner;
+                this->unitBatch5[this->unitRender5].spriteID = DAT_CurrentlyRenderedSpriteID;
                 this->unitBatch5[this->unitRender5].drawX = drawX;
                 this->unitBatch5[this->unitRender5].drawY = drawY;
                 this->unitBatch5[this->unitRender5].imageID = imageID;

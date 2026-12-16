@@ -10,13 +10,12 @@ namespace UI {
         void Unused::MenuItemActionHandler_UnusedChooseMessageBox_Unknown(int row, ...)
         {
             DWORD const currentTime = timeGetTime();
-            int const absoluteIndex = DAT_MapPropertiesState::instance.offset + row;
-            if (absoluteIndex < (int)DAT_MapPropertiesState::instance.total) {
-                DAT_MapPropertiesState::instance.indexStored = row;
-                DAT_MapPropertiesState::instance.value
-                    = DAT_MapPropertiesState::instance.unknownArray_01[absoluteIndex];
-                DAT_MapPropertiesState::instance.selectedAbsoluteIndex = absoluteIndex;
-                DAT_MapPropertiesState::instance.selectionTime = currentTime;
+            int const absoluteIndex = DAT_MapPropertiesState.offset + row;
+            if (absoluteIndex < (int)DAT_MapPropertiesState.total) {
+                DAT_MapPropertiesState.indexStored = row;
+                DAT_MapPropertiesState.value = DAT_MapPropertiesState.unknownArray_01[absoluteIndex];
+                DAT_MapPropertiesState.selectedAbsoluteIndex = absoluteIndex;
+                DAT_MapPropertiesState.selectionTime = currentTime;
             }
         }
 

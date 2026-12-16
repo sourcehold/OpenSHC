@@ -9,8 +9,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C5F0
         void BuildingsState::getBuildingCost(MappersEnum commandBuildingType, int* pStone, int* pGold)
         {
-            int const buildingType = MACRO_CALL_MEMBER(
-                BuildingsState_Func::convertCommandBuildingTypeToBuildingType, this)(commandBuildingType);
+            int const buildingType = this->convertCommandBuildingTypeToBuildingType(commandBuildingType);
             *pStone = this->buildingCosts[buildingType].requiredStone_0x4;
             *pGold = this->buildingCosts[buildingType].requiredGold;
             switch (commandBuildingType) {

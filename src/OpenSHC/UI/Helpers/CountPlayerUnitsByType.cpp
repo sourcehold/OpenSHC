@@ -17,17 +17,16 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x00440360
     void Helpers::CountPlayerUnitsByType()
     {
-        int const player = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-        MACRO_CALL(OS_Func::_memset)(
-            DAT_UnitTypeRelatedCounter::instance, 0, sizeof(DAT_UnitTypeRelatedCounter::instance));
-        for (int unitID = 1; unitID < DAT_UnitsState::instance.maxUnitCount; ++unitID) {
-            Unit const& unit = DAT_UnitsState::instance.units[unitID];
+        int const player = DAT_GameSynchronyState.currentPlayerSlotID;
+        OS::_memset(DAT_UnitTypeRelatedCounter, 0, sizeof(DAT_UnitTypeRelatedCounter));
+        for (int unitID = 1; unitID < DAT_UnitsState.maxUnitCount; ++unitID) {
+            Unit const& unit = DAT_UnitsState.units[unitID];
             if (unit.logicalState != Map::Units::ULS_INVISIBLE && unit.owner == player && !unit.isStalked) {
                 int const unitType = unit.unitType;
                 // Caged dogs and burning animals are not counted.
                 if (unitType >= Map::Units::UT_PEASANT
                     && (unitType <= Map::Units::UT_FIREEATER || unitType >= Map::Units::UT_A_ARCHER)) {
-                    ++DAT_UnitTypeRelatedCounter::instance[unitType];
+                    ++DAT_UnitTypeRelatedCounter[unitType];
                 }
             }
         }

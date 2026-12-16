@@ -16,27 +16,22 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00411480
     void Buildings::UpdateBarracks()
     {
-        DAT_GameState::instance
-            .playerDataArray[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner]
-            .someCount04 += 10;
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        if (DAT_GameSynchronyState::instance.currentGameMode != 0) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagSlot.overlayImage += 1;
-            if (DAT_BuildingDefinedData::instance.SharedOverlayAnimationFrames
-                    [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagSlot.overlayImage / 2]
+        DAT_GameState.playerDataArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner].someCount04 += 10;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        if (DAT_GameSynchronyState.currentGameMode != 0) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage += 1;
+            if (DAT_BuildingDefinedData.SharedOverlayAnimationFrames
+                    [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage / 2]
                 <= 0) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagSlot.overlayImage = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage = 0;
             }
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].overlayImageID
-                = DAT_BuildingDefinedData::instance.SharedOverlayAnimationFrames
-                      [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagSlot.overlayImage
-                          / 2];
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].overlayImageID
+                = DAT_BuildingDefinedData.SharedOverlayAnimationFrames
+                      [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage / 2];
         } else {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].overlayImageID = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].overlayImageID = 0;
         }
     }
 

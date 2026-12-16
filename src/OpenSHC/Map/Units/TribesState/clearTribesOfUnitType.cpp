@@ -13,26 +13,24 @@ namespace Map {
         void TribesState::clearTribesOfUnitType(int playerID, int unitType)
         {
             char clearedTribes[1250];
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(clearedTribes), '\0', clearedTribes);
-            for (int unitID = 1; unitID < (int)DAT_UnitsState::instance.maxUnitCount; ++unitID) {
-                if (DAT_UnitsState::instance.units[unitID].owner == playerID
-                    && DAT_UnitsState::instance.units[unitID].ifSelectedThenPlayerID != 0) {
-                    if (DAT_UnitsState::instance.units[unitID].unitType == unitType) {
-                        MACRO_CALL_MEMBER(TribesState_Func::removeUnitFromThisTribeIfInTribe, this)(
-                            unitID, DAT_UnitsState::instance.units[unitID].tribeID);
-                        DAT_UnitsState::instance.units[unitID].ifSelectedThenPlayerID = 0;
-                        DAT_UnitsState::instance.unitCountOfSelection[playerID] -= 1;
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(clearedTribes), '\0', clearedTribes);
+            for (int unitID = 1; unitID < (int)DAT_UnitsState.maxUnitCount; ++unitID) {
+                if (DAT_UnitsState.units[unitID].owner == playerID
+                    && DAT_UnitsState.units[unitID].ifSelectedThenPlayerID != 0) {
+                    if (DAT_UnitsState.units[unitID].unitType == unitType) {
+                        this->removeUnitFromThisTribeIfInTribe(unitID, DAT_UnitsState.units[unitID].tribeID);
+                        DAT_UnitsState.units[unitID].ifSelectedThenPlayerID = 0;
+                        DAT_UnitsState.unitCountOfSelection[playerID] -= 1;
                     }
-                    clearedTribes[DAT_UnitsState::instance.units[unitID].tribeID] = 1;
+                    clearedTribes[DAT_UnitsState.units[unitID].tribeID] = 1;
                 }
             }
             for (int tribeID = 1; tribeID < (int)sizeof(clearedTribes); ++tribeID) {
                 if (this->tribes[tribeID].tribeState == 2) {
                     if (this->tribes[tribeID].selectionTargetUnitID == -1) {
-                        MACRO_CALL_MEMBER(TribesState_Func::setTargetUnitForTribe, this)(tribeID);
+                        this->setTargetUnitForTribe(tribeID);
                     }
-                    MACRO_CALL_MEMBER(TribesState_Func::setWhetherTribeContainsAnyUnits, this)(tribeID);
+                    this->setWhetherTribeContainsAnyUnits(tribeID);
                 }
             }
         }

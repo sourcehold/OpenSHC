@@ -21,158 +21,136 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004156F0
     void Buildings::UpdateInn()
     {
-        int const owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 0;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 0;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIncrement = 1;
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        int const workerID = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[0];
+        int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIncrement = 1;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        int const workerID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[0];
         if (workerID == 0) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingIsVisuallyActive = 0;
-        } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                       .flagonsOfAleOrCheeseOrReleaseDogs
-                != 0
-            || DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x28a != 0) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingIsVisuallyActive = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;
+        } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagonsOfAleOrCheeseOrReleaseDogs != 0
+            || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x28a != 0) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 1;
         } else {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingIsVisuallyActive = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive = 0;
         }
-        int const visuallyActive
-            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingIsVisuallyActive;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updateVisuallyActiveState,
-            DAT_BuildingsState::ptr)(DAT_CurrentBuildingID::instance);
+        int const visuallyActive = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive;
+        DAT_BuildingsState.updateVisuallyActiveState(DAT_CurrentBuildingID);
 
         // InnAnimationFrames* are declared byte, but the original reads them signed
         if (visuallyActive != 0) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3 = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4 = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1
-                = (char)DAT_BuildingDefinedData::instance.InnAnimationFrames4
-                      [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock];
-            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 == 0) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1
-                    = (char)DAT_BuildingDefinedData::instance.InnAnimationFrames4[0];
-            } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock += 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
+                = (char)DAT_BuildingDefinedData
+                      .InnAnimationFrames4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock];
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 == 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1
+                    = (char)DAT_BuildingDefinedData.InnAnimationFrames4[0];
+            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock += 1;
             }
             // The original clears the sprite it just animated
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = 0;
-            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x28a != 0) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2
-                    = (char)DAT_BuildingDefinedData::instance
-                          .InnAnimationFrames3[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                                  .extraAnimationFrame1];
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x28a != 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2
+                    = (char)DAT_BuildingDefinedData.InnAnimationFrames3
+                          [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1];
             } else {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2
-                    = (char)DAT_BuildingDefinedData::instance
-                          .InnAnimationFrames2[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                                  .extraAnimationFrame1];
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2
+                    = (char)DAT_BuildingDefinedData.InnAnimationFrames2
+                          [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1];
             }
-            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 == 0) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2
-                    = (char)DAT_BuildingDefinedData::instance.InnAnimationFrames2[0];
-            } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 += 1;
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 == 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2
+                    = (char)DAT_BuildingDefinedData.InnAnimationFrames2[0];
+            } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 += 1;
             }
-            if (DAT_UnitsState::instance.units[workerID].state.generic
-                == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
-                    = (char)DAT_BuildingDefinedData::instance
-                          .InnAnimationFrames1[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                                  .extraAnimationFrame2];
-                if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
-                    == 0) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3
-                        = (char)DAT_BuildingDefinedData::instance.InnAnimationFrames1[0];
-                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive
-                    != 0) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 += 1;
+            if (DAT_UnitsState.units[workerID].state.generic == OpenSHC::Map::Units::States::US_AIM_WEAPONUnk) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3
+                    = (char)DAT_BuildingDefinedData.InnAnimationFrames1
+                          [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2];
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 == 0) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3
+                        = (char)DAT_BuildingDefinedData.InnAnimationFrames1[0];
+                } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 += 1;
                 }
             }
-            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x28a != 0) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x28a -= 1;
-                if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x28a == 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::spawnDrunkard, DAT_GameState::ptr)(
-                        DAT_CurrentBuildingID::instance);
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x28a != 0) {
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x28a -= 1;
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x28a == 0) {
+                    DAT_GameState.spawnDrunkard(DAT_CurrentBuildingID);
                 }
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4
-                    = (char)DAT_BuildingDefinedData::instance
-                          .InnAnimationFrames5[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                                  .extraAnimationFrame3];
-                if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4
-                    == 0) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4
-                        = (char)DAT_BuildingDefinedData::instance.InnAnimationFrames5[0];
-                } else if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive
-                    != 0) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 += 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4
+                    = (char)DAT_BuildingDefinedData.InnAnimationFrames5
+                          [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3];
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 == 0) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4
+                        = (char)DAT_BuildingDefinedData.InnAnimationFrames5[0];
+                } else if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 += 1;
                 }
             }
         } else {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].campgroundVclock = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame1 = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame2 = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationFrame3 = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite2 = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite3 = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite4 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].campgroundVclock = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame1 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame2 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationFrame3 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite2 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite3 = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite4 = 0;
         }
 
         // aleTracker counts the ticks towards the next flagon drunk
-        if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagonsOfAleOrCheeseOrReleaseDogs
-            > 0) {
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagonsOfAleOrCheeseOrReleaseDogs > 0) {
             if (workerID != 0) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].aleTracker += 1;
-                if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].aleTracker
-                    >= DAT_GameState::instance.playerDataArray[owner].aleRate) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].aleTracker = 0;
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                        .flagonsOfAleOrCheeseOrReleaseDogs -= 1;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].aleTracker += 1;
+                if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].aleTracker
+                    >= DAT_GameState.playerDataArray[owner].aleRate) {
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].aleTracker = 0;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagonsOfAleOrCheeseOrReleaseDogs -= 1;
                 }
             }
-            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance]
-                        .flagonsOfAleOrCheeseOrReleaseDogs
-                    > 0
-                && DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].workerID[0] != 0) {
-                DAT_GameState::instance.playerDataArray[owner].workingInnsCount += 1;
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagonsOfAleOrCheeseOrReleaseDogs > 0
+                && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].workerID[0] != 0) {
+                DAT_GameState.playerDataArray[owner].workingInnsCount += 1;
             }
         }
-        DAT_GameState::instance.playerDataArray[owner].countInns += 1;
-        if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingIsVisuallyActive
-            != DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].oldVisualActiveState) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].oldVisualActiveState
-                = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].buildingIsVisuallyActive;
+        DAT_GameState.playerDataArray[owner].countInns += 1;
+        if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive
+            != DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState) {
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].oldVisualActiveState
+                = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].buildingIsVisuallyActive;
         }
-        if (DAT_GameSynchronyState::instance.currentGameMode != 0) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagSlot.overlayImage += 1;
-            if (DAT_BuildingDefinedData::instance.SharedOverlayAnimationFrames
-                    [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagSlot.overlayImage / 2]
+        if (DAT_GameSynchronyState.currentGameMode != 0) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage += 1;
+            if (DAT_BuildingDefinedData.SharedOverlayAnimationFrames
+                    [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage / 2]
                 <= 0) {
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagSlot.overlayImage = 0;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage = 0;
             }
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].overlayImageID
-                = DAT_BuildingDefinedData::instance.SharedOverlayAnimationFrames
-                      [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].flagSlot.overlayImage
-                          / 2];
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].overlayImageID
+                = DAT_BuildingDefinedData.SharedOverlayAnimationFrames
+                      [DAT_BuildingsState.buildings[DAT_CurrentBuildingID].flagSlot.overlayImage / 2];
         } else {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].overlayImageID = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].overlayImageID = 0;
         }
     }
 

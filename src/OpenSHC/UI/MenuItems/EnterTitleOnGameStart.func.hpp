@@ -9,20 +9,3 @@
 #pragma once
 
 #include "OpenSHC/UI/MenuItems/EnterTitleOnGameStart.hpp"
-namespace OpenSHC {
-namespace UI {
-    namespace MenuItems {
-        namespace EnterTitleOnGameStart_Func {
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00491C20,
-                &OpenSHC::UI::MenuItems::EnterTitleOnGameStart::MenuItemActionHandler_EnterTitleOnGameStart_Button)
-            MenuItemActionHandler_EnterTitleOnGameStart_Button;
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00491C50,
-                &OpenSHC::UI::MenuItems::EnterTitleOnGameStart::MenuItemRenderFunction_EnterTitleOnGameStart_Button)
-            MenuItemRenderFunction_EnterTitleOnGameStart_Button;
-
-        } // namespace EnterTitleOnGameStart_Func
-    } // namespace MenuItems
-} // namespace UI
-} // namespace OpenSHC

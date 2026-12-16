@@ -27,7 +27,7 @@ namespace Game {
     void GameStateStructures::handleActivateTacticalPowers(int playerID, int powerType, int tile)
     {
         int const powerCost = (powerType + 1) * 636;
-        if (DAT_GameState::instance.playerDataArray[playerID].tacticalPowersBarLevel < powerCost) {
+        if (DAT_GameState.playerDataArray[playerID].tacticalPowersBarLevel < powerCost) {
             return;
         }
         switch (powerType) {
@@ -62,48 +62,41 @@ namespace Game {
                 unitType = Map::Units::UT_E_KNIGHT;
                 unitCount = 10;
             }
-            int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-            int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-            dword const tribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnUnitsAroundLocation,
-                DAT_TribesState::ptr)((AI::Tribes::AITribeType)1, x, y, playerID, unitType, unitCount);
+            int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+            int const x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
+            dword const tribeID = DAT_TribesState.spawnUnitsAroundLocation(
+                (AI::Tribes::AITribeType)1, x, y, playerID, unitType, unitCount);
             if ((int)tribeID > 0) {
-                DAT_TribesState::instance.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
+                DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_AGGRESSIVE;
             }
-            if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                    ((SoundEffectID)260));
+            if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                DAT_SFXState.setUpSFXToPlayUnk(((SoundEffectID)260));
             }
             break;
         }
         case 1:
-            MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::healUnitsOfPlayerWithinRadius,
-                DAT_PathFindingState::ptr)(tile, 6, playerID, 8000);
-            if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                    Audio::SFX::SEID_CHAPEL_BELL);
+            DAT_PathFindingState.healUnitsOfPlayerWithinRadius(tile, 6, playerID, 8000);
+            if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_CHAPEL_BELL);
             }
             break;
         case 5:
-            DAT_GameState::instance.playerDataArray[playerID].goldDonation
-                += SEC_RNG::instance.currentNumber2 % 1500 + 1000;
-            MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+            DAT_GameState.playerDataArray[playerID].goldDonation += SEC_RNG.currentNumber2 % 1500 + 1000;
+            SEC_RNG.nextRandomNumber2();
             break;
         case 0:
-            MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::certainDamageToUnitsUnk,
-                DAT_PathFindingState::ptr)(tile, 6, playerID, 6000, 1);
+            DAT_PathFindingState.certainDamageToUnitsUnk(tile, 6, playerID, 6000, 1);
             break;
         case 7:
-            MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::certainDamageToUnitsUnk,
-                DAT_PathFindingState::ptr)(tile, 9, playerID, 18000, 0);
-            if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                    ((SoundEffectID)261));
+            DAT_PathFindingState.certainDamageToUnitsUnk(tile, 9, playerID, 18000, 0);
+            if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                DAT_SFXState.setUpSFXToPlayUnk(((SoundEffectID)261));
             }
             break;
         default:
             return;
         }
-        DAT_GameState::instance.playerDataArray[playerID].tacticalPowersBarLevel -= powerCost;
+        DAT_GameState.playerDataArray[playerID].tacticalPowersBarLevel -= powerCost;
     }
 
 }

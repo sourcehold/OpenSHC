@@ -36,8 +36,7 @@ namespace UI {
                 _destinationRect.right = this->gameResolutionX;
                 _destinationRect.bottom = this->gameResolutionY;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
-                &_destinationRect, &_sourceRect);
+            this->adjustForNotExclusiveFullscreenUnk(&_destinationRect, &_sourceRect);
             this->directDrawBackbufferSurfacePointer->Blt(
                 &_destinationRect, this->directDrawOffscreenSurfacePointer_screenMenu, &_sourceRect, DDBLT_WAIT, NULL);
             if (this->NOTSelfBufferOrWindowMode_0xf8 == TRUE) {

@@ -14,15 +14,13 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00466920
             void MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton(int buildingType, ...)
             {
-                if (MACRO_CALL_MEMBER(OpenSHC::Map::MapPropertiesState_Func::isMercRecruitableForBuildingType,
-                        DAT_MapPropertiesState::ptr)(buildingType)
-                    != 0) {
-                    MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
-                            MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
-                    DAT_ButtonUnknownZero::instance = 0;
+                if (DAT_MapPropertiesState.isMercRecruitableForBuildingType(buildingType) != 0) {
+                    OpenSHC::UI::MenuItems::General::
+                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                    DAT_ButtonUnknownZero = 0;
                     return;
                 }
-                DAT_ButtonUnknownZero::instance = 1;
+                DAT_ButtonUnknownZero = 1;
             }
 
         }

@@ -30,9 +30,9 @@ namespace Input {
         this->field_0x198 = 0;
         this->field_0x19c = 0;
 
-        this->mapOrientationCopy1 = DAT_TileMapState::instance.mapOrientation;
-        this->mapOrientationCopy2 = DAT_TileMapState::instance.mapOrientation;
-        this->mapOrientationCopy3 = DAT_TileMapState::instance.mapOrientation;
+        this->mapOrientationCopy1 = DAT_TileMapState.mapOrientation;
+        this->mapOrientationCopy2 = DAT_TileMapState.mapOrientation;
+        this->mapOrientationCopy3 = DAT_TileMapState.mapOrientation;
 
         this->field_0x1b4 = 0;
 

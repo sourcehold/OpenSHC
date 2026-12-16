@@ -14,15 +14,12 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00501B90
     void TileMapState::changeMapOrientation(MapOrientation mapOrientation)
     {
-        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::saveFocusTileAndCenterPreview,
-            DAT_ViewportRenderState::ptr)();
-        DAT_TileMapState::instance.mapOrientation = mapOrientation;
-        MACRO_CALL_MEMBER(
-            OpenSHC::Rendering::ViewportRenderState_Func::restoreFocusTile, DAT_ViewportRenderState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::forceFullTileMapRedraw, this)();
-        MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::refreshAllBuildingTileDisplays, DAT_BuildingsState::ptr)();
-        DAT_BuildingsState::instance.field_0x10 = 5;
+        DAT_ViewportRenderState.saveFocusTileAndCenterPreview();
+        DAT_TileMapState.mapOrientation = mapOrientation;
+        DAT_ViewportRenderState.restoreFocusTile();
+        this->forceFullTileMapRedraw();
+        DAT_BuildingsState.refreshAllBuildingTileDisplays();
+        DAT_BuildingsState.field_0x10 = 5;
         switch (this->mapOrientation) {
         case OpenSHC::Map::Enums::MO_NORTH:
             this->screenSouthEastDirection = OpenSHC::Map::Enums::CD_SOUTHEAST;

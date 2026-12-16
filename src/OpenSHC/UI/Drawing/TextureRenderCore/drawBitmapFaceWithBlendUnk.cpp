@@ -25,8 +25,7 @@ namespace UI {
             int bitmapFaceIndex, int xPos, int yPos, int colorOrBlendOrGammaUnk)
         {
             if (colorOrBlendOrGammaUnk == 0) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawBitmapFace, this)(
-                    bitmapFaceIndex, xPos, yPos);
+                this->drawBitmapFace(bitmapFaceIndex, xPos, yPos);
                 return;
             }
             if (colorOrBlendOrGammaUnk == 32) {
@@ -41,31 +40,31 @@ namespace UI {
             int lineByteWidth;
             switch (this->drawBufferChoiceValue) {
             case OpenSHC::Rendering::Enums::RT_MAP_GAME:
-                surface = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                surface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                 rowSkip = 4056 - 64;
                 lineByteWidth = 4056 * 2;
                 break;
             case OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA:
-                surface = AlphaAndButtonSurfaceObj::instance.surfacePtr;
-                rowSkip = AlphaAndButtonSurfaceObj::instance.currentImageWidth - 64;
-                lineByteWidth = AlphaAndButtonSurfaceObj::instance.currentImageWidth * 2;
+                surface = AlphaAndButtonSurfaceObj.surfacePtr;
+                rowSkip = AlphaAndButtonSurfaceObj.currentImageWidth - 64;
+                lineByteWidth = AlphaAndButtonSurfaceObj.currentImageWidth * 2;
                 break;
             default:
-                surface = DAT_WindowAndDirectDraw::instance.surfacePointer_screenMenu;
-                rowSkip = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine / 2 - 64;
-                lineByteWidth = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
+                surface = DAT_WindowAndDirectDraw.surfacePointer_screenMenu;
+                rowSkip = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine / 2 - 64;
+                lineByteWidth = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
                 break;
             }
-            DAT_TextureRenderCoreObject::instance.currentRenderSurface = surface;
+            DAT_TextureRenderCoreObject.currentRenderSurface = surface;
             ushort* pixel = (ushort*)((byte*)surface + lineByteWidth * yPos + xPos * 2);
-            if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_565) {
+            if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
                 // The face weighs 32 - strength and the surface under it the strength
                 for (int row = 0; row < 66; ++row) {
                     for (int column = 0; column < 64; ++column) {
                         ushort const color = *face;
                         ++face;
                         // ++pixel in both branches (a single ++pixel after the if loses the match)
-                        if (color == (ushort)COL_MAGENTA::instance.shortValue) {
+                        if (color == (ushort)COL_MAGENTA.shortValue) {
                             ++pixel;
                             continue;
                         }
@@ -88,7 +87,7 @@ namespace UI {
                 for (int column = 0; column < 64; ++column) {
                     ushort const color = *face;
                     ++face;
-                    if (color != (ushort)COL_MAGENTA::instance.shortValue) {
+                    if (color != (ushort)COL_MAGENTA.shortValue) {
                         // One local per channel (one expression loses the match: the RGB565 loop then puts red first)
                         int const green = ((color & CCM_RGB555_GREEN) * colorOrBlendOrGammaUnk / 32) & CCM_RGB555_GREEN;
                         int const red = ((color & CCM_RGB555_RED) * colorOrBlendOrGammaUnk / 32) & CCM_RGB555_RED;

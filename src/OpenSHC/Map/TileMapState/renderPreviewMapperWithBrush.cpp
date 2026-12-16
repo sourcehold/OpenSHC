@@ -26,12 +26,12 @@ namespace Map {
         if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
 
-        int brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[this->editorActiveBrush];
-        int const baseTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        int brushSize = DAT_TerrainDefinedData.BrushSizeArray[this->editorActiveBrush];
+        int const baseTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
         this->buildingPlacementFail = FALSE;
         if (mapper == OpenSHC::Map::M_MAPPER_POND1 || mapper == OpenSHC::Map::M_MAPPER_POND2_SMALL
             || mapper == OpenSHC::Map::M_MAPPER_POND3_LARGE1 || mapper == OpenSHC::Map::M_MAPPER_POND4_LARGE2) {
@@ -114,34 +114,31 @@ namespace Map {
         case OpenSHC::Map::M_MAPPER_DUGMOAT:
         case OpenSHC::Map::M_MAPPER_MOAT:
         case OpenSHC::Map::M_MAPPER_ANTIMOAT:
-            if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
-                && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT) {
+            if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
+                && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT) {
                 int enemyRange;
                 int searchRange;
-                if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+                if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                     enemyRange = 15;
                     searchRange = 7;
                 } else {
                     enemyRange = 30;
                     searchRange = 30;
                 }
-                if (MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::PathFindingState_Func::isEnemyTooCloseUnk, DAT_PathFindingState::ptr)(
-                        DAT_GameSynchronyState::instance.currentPlayerSlotID, x, y, enemyRange)
+                if (DAT_PathFindingState.isEnemyTooCloseUnk(
+                        DAT_GameSynchronyState.currentPlayerSlotID, x, y, enemyRange)
                     != FALSE) {
                     gfx = 62;
                 }
-                if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isSignPostWithinDistance,
-                        DAT_PathFindingState::ptr)(x, y, DAT_GameState::instance.mapAndTime.unk_signpostDistance + 5)
+                if (DAT_PathFindingState.isSignPostWithinDistance(
+                        x, y, DAT_GameState.mapAndTime.unk_signpostDistance + 5)
                     != FALSE) {
                     gfx = 62;
                 }
-                if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-                    int const buildRange
-                        = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getCastleBuildRangeForMapSize, this)();
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isOpponentBuildingInRange,
-                            DAT_PathFindingState::ptr)(DAT_GameSynchronyState::instance.currentPlayerSlotID, x, y,
-                            searchRange, -1, -1, buildRange + 5)
+                if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+                    int const buildRange = this->getCastleBuildRangeForMapSize();
+                    if (DAT_PathFindingState.isOpponentBuildingInRange(
+                            DAT_GameSynchronyState.currentPlayerSlotID, x, y, searchRange, -1, -1, buildRange + 5)
                         != 0) {
                         gfx = 62;
                     }
@@ -150,23 +147,21 @@ namespace Map {
         }
 
         uint const tileX = *(uint volatile*)&x;
-        x = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + tileX;
+        x = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + tileX;
         {
             int brushY;
             if (mapper != OpenSHC::Map::M_MAPPER_DUGMOAT && mapper != OpenSHC::Map::M_MAPPER_UNDUGMOAT
                 && mapper != OpenSHC::Map::M_MAPPER_MOAT && mapper != OpenSHC::Map::M_MAPPER_ANTIMOAT) {
                 brushY = y;
                 for (int index = 0; index < brushSize; index++) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                        TRUE, index, (int*)&x, &brushY, baseTile, y);
+                    this->getTileForBrush(TRUE, index, (int*)&x, &brushY, baseTile, y);
                     this->ConstructionGFXLayer[x] = gfx;
                 }
             } else {
                 int index = 0;
                 brushY = y;
                 for (; index < 9; index++) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                        FALSE, index, (int*)&x, &brushY, baseTile, y);
+                    this->getTileForBrush(FALSE, index, (int*)&x, &brushY, baseTile, y);
                     this->ConstructionGFXLayer[x] = gfx;
                 }
             }

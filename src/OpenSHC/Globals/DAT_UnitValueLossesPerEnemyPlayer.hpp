@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B98460
-// StructResolver::Instance<int [9],12158048>::instance
+// OpenSHC::DAT_UnitValueLossesPerEnemyPlayer
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(int[9], false, Address::SHC_3BB0A8C1_0x00B98460) DAT_UnitValueLossesPerEnemyPlayer;
+extern int DAT_UnitValueLossesPerEnemyPlayer[9];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B98460);

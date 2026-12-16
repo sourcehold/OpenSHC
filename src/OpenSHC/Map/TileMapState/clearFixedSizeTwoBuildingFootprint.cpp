@@ -23,15 +23,13 @@ namespace Map {
         int buildingSizeTileIndex = 0;
 
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                buildingSizeTileIndex, 2);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
+            this->getBuildingSizeIndexMappingData(buildingSizeTileIndex, 2);
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
             this->LogicLayer[tile] &= ~(L_STOCKPILEUnk | L_WALL_OR_GATEHOUSE | L_CRENEL | L_BUILDING | L_STAIRS
                 | L_CRENEL_VARIATIONUnk | L_KEEP_NON_MANOR_HOUSE);
             int buildingID = this->BuildingLayer[tile];
             this->BuildingLayer[tile] = 0;
-            if (DAT_BuildingsState::instance.buildings[buildingID].noRubble == 0) {
+            if (DAT_BuildingsState.buildings[buildingID].noRubble == 0) {
                 this->BuildingWasLayer[tile] = 0;
             } else {
                 this->MiscDisplayLayer[tile] |= MD_RUBBLE_INNERUnk;

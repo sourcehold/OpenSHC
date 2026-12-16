@@ -17,17 +17,17 @@ namespace Map {
             int ripe = 0;
             for (int i = 0; i < 24; ++i) {
                 int tile = this->buildings[buildingID].tileRefs[i];
-                if ((char)DAT_TileMapState::instance.DamageLayer[tile] >= 2) {
-                    if ((char)DAT_TileMapState::instance.DamageLayer[tile] > 84) {
-                        DAT_TileMapState::instance.DamageLayer[tile] = 0;
-                    } else if ((char)DAT_TileMapState::instance.DamageLayer[tile] < 80
-                        && (char)DAT_TileMapState::instance.DamageLayer[tile] >= 32) {
-                        DAT_TileMapState::instance.DamageLayer[tile] = 0;
+                if ((char)DAT_TileMapState.DamageLayer[tile] >= 2) {
+                    if ((char)DAT_TileMapState.DamageLayer[tile] > 84) {
+                        DAT_TileMapState.DamageLayer[tile] = 0;
+                    } else if ((char)DAT_TileMapState.DamageLayer[tile] < 80
+                        && (char)DAT_TileMapState.DamageLayer[tile] >= 32) {
+                        DAT_TileMapState.DamageLayer[tile] = 0;
                     } else {
-                        ++DAT_TileMapState::instance.DamageLayer[tile];
+                        ++DAT_TileMapState.DamageLayer[tile];
                     }
                 }
-                char stage = DAT_TileMapState::instance.DamageLayer[tile];
+                char stage = DAT_TileMapState.DamageLayer[tile];
                 if (stage < 2) {
                     ++empty;
                 } else if (stage < 14) {

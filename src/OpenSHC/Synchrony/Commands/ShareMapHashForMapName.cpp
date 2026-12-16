@@ -27,69 +27,56 @@ namespace Synchrony {
         int mapHash;
         char mapName[1008]; // the size of the original's buffer
         // the map's name (1000 characters) and the hash of the map file
-        DAT_GameSynchronyState::instance.DAT_CommandSize = 1004;
-        DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
-            .time = 0;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                    DAT_ResourceManager::ptr)(DAT_GameSynchronyState::instance.DAT_GameCommandParam0),
+        DAT_GameSynchronyState.DAT_CommandSize = 1004;
+        DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+                DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_GameSynchronyState.DAT_GameCommandParam0),
                 1000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             strcpy(mapName,
-                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                    DAT_ResourceManager::ptr)(DAT_GameSynchronyState::instance.DAT_GameCommandParam0));
+                DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(DAT_GameSynchronyState.DAT_GameCommandParam0));
             // ".map"
             strcat(mapName, S__MAP_005A2294);
-            MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
-                OpenSHC::IO::FRT_MAPS, mapName);
-            mapHash = MACRO_CALL_MEMBER(
-                OpenSHC::IO::ResourceManager_Func::fileHashFunctionByteByByte, DAT_ResourceManager::ptr)();
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&mapHash, 4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
+            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapName);
+            mapHash = DAT_ResourceManager.fileHashFunctionByteByByte();
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapHash, 4,
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             // every other player still has to answer; empty slots and this machine's own count as having the map
-            for (int slot = 1; slot < countof(DAT_GameSynchronyState::instance.mapTransferStatePerPlayer); ++slot) {
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[slot] == -1
-                    || slot == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    DAT_GameSynchronyState::instance.mapTransferStatePerPlayer[slot] = 2;
+            for (int slot = 1; slot < countof(DAT_GameSynchronyState.mapTransferStatePerPlayer); ++slot) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] == -1
+                    || slot == DAT_GameSynchronyState.currentPlayerSlotID) {
+                    DAT_GameSynchronyState.mapTransferStatePerPlayer[slot] = 2;
                 } else {
-                    DAT_GameSynchronyState::instance.mapTransferStatePerPlayer[slot] = 0;
+                    DAT_GameSynchronyState.mapTransferStatePerPlayer[slot] = 0;
                 }
             }
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(mapName, 1000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&mapHash, 4, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        if (DAT_GameSynchronyState::instance.isHost) {
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(mapName, 1000,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapHash, 4,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        if (DAT_GameSynchronyState.isHost) {
             return;
         }
-        strcpy(DAT_GameSynchronyState::instance.unknownMapName_01, mapName);
+        strcpy(DAT_GameSynchronyState.unknownMapName_01, mapName);
         // ".map"
         strcat(mapName, S__MAP_005A2294);
-        MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
-            OpenSHC::IO::FRT_MAPS, mapName);
+        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_MAPS, mapName);
         // a client whose own copy of the map hashes differently is asked to quit; one with the same map answers
-        if (MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::fileHashFunctionByteByByte, DAT_ResourceManager::ptr)()
-            != mapHash) {
-            DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 2000;
-            MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
-                DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_QUIT_DIALOG);
+        if (DAT_ResourceManager.fileHashFunctionByteByByte() != mapHash) {
+            DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 2000;
+            DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_QUIT_DIALOG);
             return;
         }
         // parameter 0 is the flag StartSendingMapFile reads: this machine has the map
-        DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 1;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-            OpenSHC::Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
+        DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
+        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_START_OR_STOP_SEND_MAP_FILEUnk);
     }
 
 }

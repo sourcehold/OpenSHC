@@ -46,147 +46,130 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045CD10
     void GameStateStructures::processGameTick()
     {
-        DAT_RotateMapOrPullDownTerrain::instance = 0;
-        if (DAT_GameSynchronyState::instance.saveRelated != 0) {
-            if (DAT_GameSynchronyState::instance.isHost) {
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::checkGameLagStatusAndKickAccordingly,
-                    DAT_GameSynchronyState::ptr)();
+        DAT_RotateMapOrPullDownTerrain = 0;
+        if (DAT_GameSynchronyState.saveRelated != 0) {
+            if (DAT_GameSynchronyState.isHost) {
+                DAT_GameSynchronyState.checkGameLagStatusAndKickAccordingly();
                 return;
             }
             return;
         }
-        if (DAT_GameSynchronyState::instance.syncStatus != 0) {
-            if (DAT_GameSynchronyState::instance.isHost) {
-                if (DAT_GameSynchronyState::instance.syncStatus == 10) {
-                    MACRO_CALL_MEMBER(
-                        Synchrony::GameSynchronyState_Func::checkLagAndSyncStatus, DAT_GameSynchronyState::ptr)();
+        if (DAT_GameSynchronyState.syncStatus != 0) {
+            if (DAT_GameSynchronyState.isHost) {
+                if (DAT_GameSynchronyState.syncStatus == 10) {
+                    DAT_GameSynchronyState.checkLagAndSyncStatus();
                     return;
                 }
-                if (DAT_GameSynchronyState::instance.syncStatus == 1) {
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::broadcastDesyncResyncCommands,
-                        DAT_GameSynchronyState::ptr)();
+                if (DAT_GameSynchronyState.syncStatus == 1) {
+                    DAT_GameSynchronyState.broadcastDesyncResyncCommands();
                     return;
                 }
-                if (DAT_GameSynchronyState::instance.syncStatus == 2) {
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::sendPendingResyncCommandsInBudget,
-                        DAT_GameSynchronyState::ptr)();
+                if (DAT_GameSynchronyState.syncStatus == 2) {
+                    DAT_GameSynchronyState.sendPendingResyncCommandsInBudget();
                     return;
                 }
-                if (DAT_GameSynchronyState::instance.syncStatus > 2) {
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::advanceSyncStatusAndKickLaggers,
-                        DAT_GameSynchronyState::ptr)();
+                if (DAT_GameSynchronyState.syncStatus > 2) {
+                    DAT_GameSynchronyState.advanceSyncStatusAndKickLaggers();
                     return;
                 }
             } else {
-                if (DAT_GameSynchronyState::instance.syncStatus == 10) {
-                    DAT_GameSynchronyState::instance.syncStatus = 11;
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Synchrony::GCT_SHARE_GAME_STATE_PARTIAL_HASHES);
+                if (DAT_GameSynchronyState.syncStatus == 10) {
+                    DAT_GameSynchronyState.syncStatus = 11;
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SHARE_GAME_STATE_PARTIAL_HASHES);
                     return;
                 }
-                if (DAT_GameSynchronyState::instance.syncStatus == 1) {
-                    DAT_GameSynchronyState::instance.syncStatus = 2;
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Synchrony::GCT_SHARE_DESYNC_HASHES);
+                if (DAT_GameSynchronyState.syncStatus == 1) {
+                    DAT_GameSynchronyState.syncStatus = 2;
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SHARE_DESYNC_HASHES);
                     return;
                 }
-                if (DAT_GameSynchronyState::instance.syncStatus == 3) {
-                    DAT_GameSynchronyState::instance.syncStatus = 4;
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                        Synchrony::GCT_SEND_KEEP_ALIVE);
+                if (DAT_GameSynchronyState.syncStatus == 3) {
+                    DAT_GameSynchronyState.syncStatus = 4;
+                    DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SEND_KEEP_ALIVE);
                     return;
                 }
             }
             return;
         }
-        if (DAT_GameSynchronyState::instance.quitGameVoteRelated != 0
-            && timeGetTime() - DAT_GameSynchronyState::instance.quitGameVoteRequestTime > 11000) {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 2;
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Synchrony::GCT_SEND_QUIT_GAME_VOTE);
+        if (DAT_GameSynchronyState.quitGameVoteRelated != 0
+            && timeGetTime() - DAT_GameSynchronyState.quitGameVoteRequestTime > 11000) {
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = 2;
+            DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SEND_QUIT_GAME_VOTE);
         }
-        if (MACRO_CALL_MEMBER(GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()
-            && (DAT_GameCore::instance.gamePausedLogical == 0
-                || (int)DAT_TileMapState::instance.DAT_FutureMapOrientation < 8)
-            && !MACRO_CALL_MEMBER(GameCore_Func::isGameHaltingMenuOpen, DAT_GameCore::ptr)()) {
-            MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-            MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
-            ++DAT_GameCore::instance.mapTimeInTicks;
-            MACRO_CALL_MEMBER(GameStateStructures_Func::processSingleTimeTick, DAT_GameState::ptr)();
+        if (DAT_GameCore.getAreWeInAInGameMenu()
+            && (DAT_GameCore.gamePausedLogical == 0 || (int)DAT_TileMapState.DAT_FutureMapOrientation < 8)
+            && !DAT_GameCore.isGameHaltingMenuOpen()) {
+            SEC_RNG.nextRandomNumber2();
+            SEC_RNG.nextRandomNumber1();
+            ++DAT_GameCore.mapTimeInTicks;
+            DAT_GameState.processSingleTimeTick();
         }
-        if ((int)DAT_TileMapState::instance.DAT_FutureMapOrientation < 8) {
-            DAT_RotateMapOrPullDownTerrain::instance = 1;
+        if ((int)DAT_TileMapState.DAT_FutureMapOrientation < 8) {
+            DAT_RotateMapOrPullDownTerrain = 1;
         }
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::processMapOrientationChange, DAT_TileMapState::ptr)();
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::updateShowHiLayerOrResetChangedLayer, DAT_TileMapState::ptr)();
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::rotateFearFactorBuildingVariations, DAT_TileMapState::ptr)();
-        MACRO_CALL_MEMBER(
-            Map::Buildings::BuildingsState_Func::updatePathLinkageForGatesKeepsSiegeTowers, DAT_BuildingsState::ptr)();
-        MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updateSeparateAreaTileMap, DAT_PathFindingState::ptr)(
-            0);
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::updateLogicalTileMapRelatedSections, DAT_TileMapState::ptr)();
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::updateMacroLayer, DAT_TileMapState::ptr)();
+        DAT_TileMapState.processMapOrientationChange();
+        DAT_TileMapState.updateShowHiLayerOrResetChangedLayer();
+        DAT_TileMapState.rotateFearFactorBuildingVariations();
+        DAT_BuildingsState.updatePathLinkageForGatesKeepsSiegeTowers();
+        DAT_PathFindingState.updateSeparateAreaTileMap(0);
+        DAT_TileMapState.updateLogicalTileMapRelatedSections();
+        DAT_TileMapState.updateMacroLayer();
         // called when rotating the screen
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::updateGfxLayer, DAT_TileMapState::ptr)();
+        DAT_TileMapState.updateGfxLayer();
         // also called when rotating the screen
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::updateGFXLayers, DAT_TileMapState::ptr)();
-        MACRO_CALL_MEMBER(
-            Map::Navigation::PathFindingState_Func::setChangedLayerZeroBasedOn40x40Layer, DAT_PathFindingState::ptr)(0);
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::subtractPitchAndMoatFromStartingGoldInSiegeThatMode,
-            DAT_BuildingsState::ptr)();
-        MACRO_CALL_MEMBER(UI::MinimapViewState_Func::clearOldSpawnMoment, DAT_MinimapViewState::ptr)();
+        DAT_TileMapState.updateGFXLayers();
+        DAT_PathFindingState.setChangedLayerZeroBasedOn40x40Layer(0);
+        DAT_BuildingsState.subtractPitchAndMoatFromStartingGoldInSiegeThatMode();
+        DAT_MinimapViewState.clearOldSpawnMoment();
         // Game ignores pause if certain right-click actions are made
-        if (DAT_RotateMapOrPullDownTerrain::instance == 0) {
-            if ((int)DAT_GameCore::instance.gamePausedLogical > 0) {
+        if (DAT_RotateMapOrPullDownTerrain == 0) {
+            if ((int)DAT_GameCore.gamePausedLogical > 0) {
                 return;
             }
-            if (DAT_GameCore::instance.gamePausedLogical == 0) {
-                if (MACRO_CALL_MEMBER(GameCore_Func::isGameHaltingMenuOpen, DAT_GameCore::ptr)()) {
+            if (DAT_GameCore.gamePausedLogical == 0) {
+                if (DAT_GameCore.isGameHaltingMenuOpen()) {
                     return;
                 }
             } else {
-                DAT_GameCore::instance.gamePausedLogical = 0;
+                DAT_GameCore.gamePausedLogical = 0;
             }
         }
-        if (DAT_GameCore::instance.gameMode_2 == GM_EDITOR && DAT_GameCore::instance.isTimeHalted2 != 0) {
+        if (DAT_GameCore.gameMode_2 == GM_EDITOR && DAT_GameCore.isTimeHalted2 != 0) {
             return;
         }
-        if (!MACRO_CALL_MEMBER(GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+        if (!DAT_GameCore.getAreWeInAInGameMenu()) {
             return;
         }
         // From here on only gets called if game is unpaused
-        MACRO_CALL_MEMBER(GameStateStructures_Func::resetCountsAndStatistics, this)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::resetBuildingsCurrentIndexCounter, this)();
-        MACRO_CALL_MEMBER(Map::LandscapeState_Func::updateWind, DAT_LandscapeState::ptr)();
-        DAT_PathFindingState::instance.field_0x90 = 0;
-        MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updateClimbData, DAT_PathFindingState::ptr)();
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::updateBuildings, DAT_BuildingsState::ptr)();
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::updatePitchDitches, DAT_TileMapState::ptr)();
-        MACRO_CALL_MEMBER(Map::LandscapeState_Func::updateTrees, DAT_LandscapeState::ptr)();
-        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::processSingleplayerEvents, DAT_MapPropertiesState::ptr)();
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::checkSkirmishGameDefeat, DAT_GameSynchronyState::ptr)();
-        MACRO_CALL_MEMBER(AI::AIVState_Func::updateBuildingsStateAndUpdateAIBuildingDecisions, DAT_AIVState::ptr)();
-        MACRO_CALL_MEMBER(
-            Map::Units::TroopValueState_Func::aiControlNonSkirmishUnitMovement, DAT_TroopValueState::ptr)();
-        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::updateUnits, DAT_UnitsState::ptr)();
-        MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::updateEntities, DAT_EntityState::ptr)();
-        MACRO_CALL_MEMBER(
-            Map::Units::UnitsState_Func::removeUnitsSameTileLinkageIfNoLongerApplicable, DAT_UnitsState::ptr)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::processFoodConsumption, this)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::computePopulationStatistics, this)();
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::updateTribeUnitAssignments, DAT_TribesState::ptr)();
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::updateTribes, DAT_TribesState::ptr)();
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::spawnQueuedReinforcementWaves, DAT_TribesState::ptr)();
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::respawnDeer, DAT_TribesState::ptr)();
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::generateDustClouds, DAT_TileMapState::ptr)();
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::updateGameRelatedValue, DAT_TileMapState::ptr)();
+        this->resetCountsAndStatistics();
+        this->resetBuildingsCurrentIndexCounter();
+        DAT_LandscapeState.updateWind();
+        DAT_PathFindingState.field_0x90 = 0;
+        DAT_PathFindingState.updateClimbData();
+        DAT_BuildingsState.updateBuildings();
+        DAT_TileMapState.updatePitchDitches();
+        DAT_LandscapeState.updateTrees();
+        DAT_MapPropertiesState.processSingleplayerEvents();
+        DAT_GameSynchronyState.checkSkirmishGameDefeat();
+        DAT_AIVState.updateBuildingsStateAndUpdateAIBuildingDecisions();
+        DAT_TroopValueState.aiControlNonSkirmishUnitMovement();
+        DAT_UnitsState.updateUnits();
+        DAT_EntityState.updateEntities();
+        DAT_UnitsState.removeUnitsSameTileLinkageIfNoLongerApplicable();
+        this->processFoodConsumption();
+        this->computePopulationStatistics();
+        DAT_TribesState.updateTribeUnitAssignments();
+        DAT_TribesState.updateTribes();
+        DAT_TribesState.spawnQueuedReinforcementWaves();
+        DAT_TribesState.respawnDeer();
+        DAT_TileMapState.generateDustClouds();
+        DAT_TileMapState.updateGameRelatedValue();
         // the original calls this empty function as a TileMapState member (this in ecx); the generated header has it as
         // a global, so pass the object through a one-argument __fastcall pointer
-        ((void(__fastcall*)(Map::TileMapState*))MACRO_CALL(Global_Func::DoNothing))(DAT_TileMapState::ptr);
-        MACRO_CALL_MEMBER(
-            Map::WallAndPitchState_Func::updateDestructionConfirmationCountdown, DAT_WallAndPitchState::ptr)();
-        MACRO_CALL_MEMBER(UI::HoveredState_Func::clearInvalidatedHoverStates, DAT_HoveredState::ptr)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::computeArmySizeLimit, this)();
+        ((void(__fastcall*)(Map::TileMapState*))Global::DoNothing)(&DAT_TileMapState);
+        DAT_WallAndPitchState.updateDestructionConfirmationCountdown();
+        DAT_HoveredState.clearInvalidatedHoverStates();
+        this->computeArmySizeLimit();
     }
 
 }

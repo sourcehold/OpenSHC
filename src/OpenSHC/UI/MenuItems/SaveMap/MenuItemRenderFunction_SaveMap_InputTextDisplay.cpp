@@ -23,23 +23,17 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004932E0
         void SaveMap::MenuItemRenderFunction_SaveMap_InputTextDisplay(int unused, ...)
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges,
-                DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance, DAT_ButtonY::instance,
-                DAT_ButtonW::instance + DAT_ButtonX::instance, DAT_ButtonY::instance + DAT_ButtonH::instance,
-                OpenSHC::UI::Enums::RBERL_SLIGHT);
+            DAT_PencilRenderCore.drawBoxWithRoundedEdges(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
+                DAT_ButtonY + DAT_ButtonH, OpenSHC::UI::Enums::RBERL_SLIGHT);
             // the cursor: a one-pixel line after the text typed so far
-            int const cursorOffset = MACRO_CALL_MEMBER(
-                OpenSHC::Text::UserTextHandler_Func::getTextWidthUntilCurrentCursor, DAT_UserTextHandlerState::ptr)();
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                DAT_ButtonX::instance + 6 + cursorOffset, DAT_ButtonY::instance + 2,
-                DAT_ButtonX::instance + 7 + cursorOffset, DAT_ButtonY::instance + DAT_ButtonH::instance - 4,
-                COL_DARK_LIME::instance.shortValue);
+            int const cursorOffset = DAT_UserTextHandlerState.getTextWidthUntilCurrentCursor();
+            DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 6 + cursorOffset, DAT_ButtonY + 2,
+                DAT_ButtonX + 7 + cursorOffset, DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
             // y, x, then the text, all before the call: x first, or all of them in the call, loses the match
-            int const textY = DAT_ButtonY::instance + 7;
-            int const textX = DAT_ButtonX::instance + 8;
-            char* const text = MACRO_CALL_MEMBER(
-                OpenSHC::Text::UserTextHandler_Func::getCurrentText, DAT_UserTextHandlerState::ptr)();
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
+            int const textY = DAT_ButtonY + 7;
+            int const textX = DAT_ButtonX + 8;
+            char* const text = DAT_UserTextHandlerState.getCurrentText();
+            DAT_TextManagerObject.renderInGameTextWithShadow(
                 text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_FFFFFF, 0, 18, FALSE, 0);
         }
 

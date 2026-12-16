@@ -14,10 +14,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00522BF0
         void TribesState::queueUnitStance(undefined4 stanceID, undefined4 param_2)
         {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = stanceID;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = param_2;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_UNIT_STANCE);
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = stanceID;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = param_2;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNIT_STANCE);
         }
 
     }

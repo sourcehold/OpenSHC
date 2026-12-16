@@ -16,35 +16,32 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB890
     BOOLEnum AICState::shouldDestroyWoodCutterUnk(int playerID)
     {
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == AITA_NULL) {
+        if (DAT_GameState.playerDataArray[playerID].aiType == AITA_NULL) {
             return FALSE;
         }
 
         int buildingID;
-        if (DAT_AIVState::instance.mapExtraInfo.totalWoodAvailable <= 0) {
-            buildingID = MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::findFirstBuildingIDForPlayerAndType,
-                DAT_BuildingsState::ptr)(playerID, Map::Buildings::BT_WOODCUTTERSHUT);
+        if (DAT_AIVState.mapExtraInfo.totalWoodAvailable <= 0) {
+            buildingID
+                = DAT_BuildingsState.findFirstBuildingIDForPlayerAndType(playerID, Map::Buildings::BT_WOODCUTTERSHUT);
         } else {
-            if (DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_WOOD] <= 20) {
+            if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_WOOD] <= 20) {
                 return FALSE;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].noLabourerBuildingCount < 2) {
+            if (DAT_GameState.playerDataArray[playerID].noLabourerBuildingCount < 2) {
                 return FALSE;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].someCount10 < 25) {
+            if (DAT_GameState.playerDataArray[playerID].someCount10 < 25) {
                 return FALSE;
             }
-            buildingID = DAT_GameState::instance.playerDataArray[playerID].someCount11;
+            buildingID = DAT_GameState.playerDataArray[playerID].someCount11;
         }
 
         if (buildingID != 0) {
-            MACRO_CALL_MEMBER(AIVState_Func::resetCountdownInHeatMap, DAT_AIVState::ptr)(
-                DAT_BuildingsState::instance.buildings[buildingID].x,
-                DAT_BuildingsState::instance.buildings[buildingID].y);
-            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::giveBackResourceForDestroyedBuilding,
-                DAT_BuildingsState::ptr)(buildingID, playerID, 50);
-            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::destroyBuilding, DAT_BuildingsState::ptr)(
-                buildingID);
+            DAT_AIVState.resetCountdownInHeatMap(
+                DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y);
+            DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, 50);
+            DAT_BuildingsState.destroyBuilding(buildingID);
             return TRUE;
         }
         return FALSE;

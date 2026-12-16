@@ -17,10 +17,9 @@ namespace Map {
     void Buildings::VersionUpgradeSetDairyCheeseToZero()
     {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0
-                && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                    == OpenSHC::Map::Buildings::BT_DAIRYFARM) {
-                DAT_BuildingsState::instance.buildings[buildingID].flagonsOfAleOrCheeseOrReleaseDogs = 0;
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
+                && DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_DAIRYFARM) {
+                DAT_BuildingsState.buildings[buildingID].flagonsOfAleOrCheeseOrReleaseDogs = 0;
             }
         }
     }

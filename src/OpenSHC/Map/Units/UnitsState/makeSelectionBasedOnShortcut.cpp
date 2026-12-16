@@ -12,30 +12,29 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00535FD0
         void UnitsState::makeSelectionBasedOnShortcut(int section1099ID)
         {
-            for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                ++DAT_CurrentUnitSlotID::instance) {
-                if (this->units[DAT_CurrentUnitSlotID::instance].logicalState == OpenSHC::Map::Units::ULS_NORMAL
-                    && !this->units[DAT_CurrentUnitSlotID::instance].dying) {
-                    this->units[DAT_CurrentUnitSlotID::instance].isSelected = 0;
+            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
+                    && !this->units[DAT_CurrentUnitSlotID].dying) {
+                    this->units[DAT_CurrentUnitSlotID].isSelected = 0;
                 }
             }
             this->totalUnitsInSelection = 0;
-            for (int i = 0; i < countof(DAT_GameState::instance.hotkeyTribes[section1099ID].units); ++i) {
-                int _unitID = DAT_GameState::instance.hotkeyTribes[section1099ID].units[i].id;
+            for (int i = 0; i < countof(DAT_GameState.hotkeyTribes[section1099ID].units); ++i) {
+                int _unitID = DAT_GameState.hotkeyTribes[section1099ID].units[i].id;
                 if (_unitID == -1) {
                     continue;
                 }
-                if (this->units[_unitID].uid == DAT_GameState::instance.hotkeyTribes[section1099ID].units[i].uid
+                if (this->units[_unitID].uid == DAT_GameState.hotkeyTribes[section1099ID].units[i].uid
                     && !this->units[_unitID].unknownTestAgainst0_2
                     && this->units[_unitID].disappearFadeAlphaCountdown == 0) {
                     this->units[_unitID].isSelected = 1;
                     this->totalUnitsInSelection += 1;
                 } else {
-                    DAT_GameState::instance.hotkeyTribes[section1099ID].units[i].id = -1;
+                    DAT_GameState.hotkeyTribes[section1099ID].units[i].id = -1;
                 }
             }
             if (this->totalUnitsInSelection > 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::createTribeFromSelectedUnits, this)();
+                this->createTribeFromSelectedUnits();
             }
         }
 

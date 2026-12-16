@@ -13,8 +13,7 @@ namespace UI {
             void MenuItemActionHandler_NetworkOptions_LeaveButtonUnk(int action, ...)
             {
                 if (action == 17) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::MenuTextInputState_Func::popModalDialog, DAT_MenuTextInputState::ptr)();
+                    DAT_MenuTextInputState.popModalDialog();
                 }
             }
 

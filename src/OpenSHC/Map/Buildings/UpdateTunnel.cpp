@@ -15,41 +15,41 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00417FD0
     void Buildings::UpdateTunnel()
     {
-        int const unitID = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].unitRefID;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIncrement = 1;
+        int const unitID = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].unitRefID;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIncrement = 1;
         // Unit states 3 and 9 have no UnitState constant.
-        if (DAT_UnitsState::instance.units[unitID].state.generic == 3
-            || DAT_UnitsState::instance.units[unitID].state.generic == Units::States::US_RELOAD_WEAPONUnk
-            || DAT_UnitsState::instance.units[unitID].dying != 0) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
+        if (DAT_UnitsState.units[unitID].state.generic == 3
+            || DAT_UnitsState.units[unitID].state.generic == Units::States::US_RELOAD_WEAPONUnk
+            || DAT_UnitsState.units[unitID].dying != 0) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
             return;
         }
-        if (DAT_UnitsState::instance.units[unitID].state.generic != 9) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame
-                = (char)DAT_BuildingDefinedData::instance.TunnelAnimationFrames
-                      [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
+        if (DAT_UnitsState.units[unitID].state.generic != 9) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
+                = (char)DAT_BuildingDefinedData
+                      .TunnelAnimationFrames[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
             return;
         }
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
-        char const frame = (char)DAT_BuildingDefinedData::instance.TunnelAnimationFrames
-                               [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
+        char const frame
+            = (char)DAT_BuildingDefinedData
+                  .TunnelAnimationFrames[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
         if (frame == -1) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
-            DAT_UnitsState::instance.units[unitID].state.generic = 3;
-            DAT_UnitsState::instance.units[unitID].tunnelerFinishedDigging = 2;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
+            DAT_UnitsState.units[unitID].state.generic = 3;
+            DAT_UnitsState.units[unitID].tunnelerFinishedDigging = 2;
             return;
         }
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
-        if ((DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame == 10
-                || DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame == 25)
-            && DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationActive != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x,
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y, OpenSHC::DE::SHCDE::FX_DIG2);
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
+        if ((DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame == 10
+                || DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame == 25)
+            && DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationActive != 0) {
+            DAT_SFXState.playSFXAtLocation(DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x,
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y, OpenSHC::DE::SHCDE::FX_DIG2);
         }
     }
 

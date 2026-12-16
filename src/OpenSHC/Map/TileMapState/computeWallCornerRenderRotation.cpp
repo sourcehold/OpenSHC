@@ -12,8 +12,7 @@ namespace Map {
         int tileUnk = this->DAT_SomeTile;
         int y = this->DAT_SomeY;
         int result = 0;
-        if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isWallConnectionHeightValid, this)(
-                tileUnk, y, OpenSHC::Map::Enums::CD_EAST)) {
+        if (this->isWallConnectionHeightValid(tileUnk, y, OpenSHC::Map::Enums::CD_EAST)) {
             if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH) {
                 if ((x & 0xf) == 0xf) {
                     result = 2;
@@ -39,8 +38,7 @@ namespace Map {
                     result = 32 - (x & 0xf);
                 }
             }
-        } else if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isWallConnectionHeightValid, this)(
-                       tileUnk, y, OpenSHC::Map::Enums::CD_NORTH)) {
+        } else if (this->isWallConnectionHeightValid(tileUnk, y, OpenSHC::Map::Enums::CD_NORTH)) {
             if (this->mapOrientation == OpenSHC::Map::Enums::MO_NORTH) {
                 if ((y & 0xf) == 0xf) {
                     result = 1;
@@ -66,11 +64,9 @@ namespace Map {
                     result = 17 - (y & 0xf);
                 }
             }
-        } else if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getWallFlagForOrientedDirection, this)(
-                       tileUnk, y, OpenSHC::Map::Enums::CD_EAST)) {
+        } else if (this->getWallFlagForOrientedDirection(tileUnk, y, OpenSHC::Map::Enums::CD_EAST)) {
             result = 48;
-        } else if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getWallFlagForOrientedDirection, this)(
-                       tileUnk, y, OpenSHC::Map::Enums::CD_SOUTH)) {
+        } else if (this->getWallFlagForOrientedDirection(tileUnk, y, OpenSHC::Map::Enums::CD_SOUTH)) {
             result = 63;
         } else {
             result = 33;

@@ -18,10 +18,9 @@ namespace Map {
             }
 
             // The repair costs are the share of the building costs matching the missing health, at least 1
-            int const stone = DAT_BuildingsState::instance.buildingCosts[this->buildings[buildingIndex].buildingType]
-                                  .requiredStone_0x4;
-            int const wood
-                = DAT_BuildingsState::instance.buildingCosts[this->buildings[buildingIndex].buildingType].requiredWood;
+            int const stone
+                = DAT_BuildingsState.buildingCosts[this->buildings[buildingIndex].buildingType].requiredStone_0x4;
+            int const wood = DAT_BuildingsState.buildingCosts[this->buildings[buildingIndex].buildingType].requiredWood;
             if (wood != 0) {
                 this->INT_SelectedBuildingStoneWoodCost
                     = (this->buildings[buildingIndex].maxHealth - this->buildings[buildingIndex].currentHealth) * wood

@@ -16,7 +16,7 @@ namespace Synchrony {
                 return existing;
             }
         }
-        if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
+        if (DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER) {
             for (int slot = 1; slot < 9; ++slot) {
                 if (((this->currentPlayerFullIDArray[slot] == -1)
                         || (this->currentPlayerFullIDArray[slot] == playerFullID))

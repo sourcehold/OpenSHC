@@ -23,46 +23,41 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00418F90
     void Buildings::UpdateBadBuildingBurningStake()
     {
-        int const owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].playerColorUnk = 0;
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        int buildingID = DAT_CurrentBuildingID::instance;
+        int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].playerColorUnk = 0;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        int buildingID = DAT_CurrentBuildingID;
         // assignment via a local stack pointer is required for 100% match
-        int* displayOwnerFlagPtr = &DAT_BuildingsState::instance.buildings[buildingID].displayOwnerFlag;
+        int* displayOwnerFlagPtr = &DAT_BuildingsState.buildings[buildingID].displayOwnerFlag;
         *displayOwnerFlagPtr = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].renderBlendStrength = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updateBuildingSignpostCounter,
-            DAT_BuildingsState::ptr)(buildingID, 1);
-        int const fear = DAT_GameState::instance.playerDataArray[owner].fearFactorLevel;
-        DAT_BuildingsState::instance.buildings[buildingID].renderAnimation = fear <= -5;
+        DAT_BuildingsState.buildings[buildingID].renderBlendStrength = 0;
+        DAT_BuildingsState.updateBuildingSignpostCounter(buildingID, 1);
+        int const fear = DAT_GameState.playerDataArray[owner].fearFactorLevel;
+        DAT_BuildingsState.buildings[buildingID].renderAnimation = fear <= -5;
         if (fear <= -5) {
-            DAT_BuildingsState::instance.buildings[buildingID].animationFrame
-                = (char)DAT_BuildingDefinedData::instance.BadBuildingBurningStakeAnimationFrames
-                      [DAT_BuildingsState::instance.buildings[buildingID].animationIndex];
+            DAT_BuildingsState.buildings[buildingID].animationFrame
+                = (char)DAT_BuildingDefinedData
+                      .BadBuildingBurningStakeAnimationFrames[DAT_BuildingsState.buildings[buildingID].animationIndex];
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].animationFrame <= 0) {
-            DAT_BuildingsState::instance.buildings[buildingID].animationIndex = 0;
-            DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 1;
+        if (DAT_BuildingsState.buildings[buildingID].animationFrame <= 0) {
+            DAT_BuildingsState.buildings[buildingID].animationIndex = 0;
+            DAT_BuildingsState.buildings[buildingID].animationFrame = 1;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].animationActive == 0
-            || DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
-            || DAT_GameCore::instance.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_BURNINGSTAKE
-            || buildingID != DAT_BuildingsState::instance.menuSelectedBuildingID) {
+        if (DAT_BuildingsState.buildings[buildingID].animationActive == 0
+            || DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
+            || DAT_GameCore.activeMenuTab.tabType != OpenSHC::UI::Enums::BASMTT_BURNINGSTAKE
+            || buildingID != DAT_BuildingsState.menuSelectedBuildingID) {
             return;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].animationIndex == 47) {
-            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                DAT_BuildingsState::instance.buildings[buildingID].x,
-                DAT_BuildingsState::instance.buildings[buildingID].y, OpenSHC::DE::SHCDE::FX_WITCH_BURN);
-            buildingID = DAT_CurrentBuildingID::instance;
+        if (DAT_BuildingsState.buildings[buildingID].animationIndex == 47) {
+            DAT_SFXState.playSFXAtLocation(DAT_BuildingsState.buildings[buildingID].x,
+                DAT_BuildingsState.buildings[buildingID].y, OpenSHC::DE::SHCDE::FX_WITCH_BURN);
+            buildingID = DAT_CurrentBuildingID;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].animationIndex == 49) {
-            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                DAT_BuildingsState::instance.buildings[buildingID].x,
-                DAT_BuildingsState::instance.buildings[buildingID].y, OpenSHC::DE::SHCDE::FX_WITCH_SCREAM);
+        if (DAT_BuildingsState.buildings[buildingID].animationIndex == 49) {
+            DAT_SFXState.playSFXAtLocation(DAT_BuildingsState.buildings[buildingID].x,
+                DAT_BuildingsState.buildings[buildingID].y, OpenSHC::DE::SHCDE::FX_WITCH_SCREAM);
         }
     }
 

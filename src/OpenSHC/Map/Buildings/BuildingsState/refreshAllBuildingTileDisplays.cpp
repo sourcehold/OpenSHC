@@ -13,10 +13,8 @@ namespace Map {
         {
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
                 if (this->buildings[buildingID].logicalState != 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingDisplayFlagsAndEntities,
-                        DAT_TileMapState::ptr)(buildingID, 0);
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, DAT_TileMapState::ptr)(
-                        buildingID);
+                    DAT_TileMapState.clearBuildingDisplayFlagsAndEntities(buildingID, 0);
+                    DAT_TileMapState.setMiscDisplayLayer(buildingID);
                 }
             }
         }

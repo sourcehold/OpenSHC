@@ -12,15 +12,15 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00518130
         void TroopValueState::clearAttackInfo()
         {
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_IntegerValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TroopValueState::instance.attackInfo), 0, &DAT_TroopValueState::instance.attackInfo);
-            DAT_TroopValueState::instance.attackInfo.nof_fpoints = 0;
-            DAT_TroopValueState::instance.attackInfo.aiTickPhase = 0;
-            DAT_TroopValueState::instance.attackInfo.pendingAttackWaveCount = 0;
-            DAT_TroopValueState::instance.attackInfo.field_0x469d4 = 0;
-            DAT_TroopValueState::instance.attackInfo.tilemapOffset = 0;
-            DAT_TroopValueState::instance.attackInfo.inv_count = 1;
-            DAT_TroopValueState::instance.attackInfo.aiTroops = -1;
+            DAT_LowLevelMemory.fillMemory_IntegerValue(
+                sizeof(DAT_TroopValueState.attackInfo), 0, &DAT_TroopValueState.attackInfo);
+            DAT_TroopValueState.attackInfo.nof_fpoints = 0;
+            DAT_TroopValueState.attackInfo.aiTickPhase = 0;
+            DAT_TroopValueState.attackInfo.pendingAttackWaveCount = 0;
+            DAT_TroopValueState.attackInfo.field_0x469d4 = 0;
+            DAT_TroopValueState.attackInfo.tilemapOffset = 0;
+            DAT_TroopValueState.attackInfo.inv_count = 1;
+            DAT_TroopValueState.attackInfo.aiTroops = -1;
         }
 
     }

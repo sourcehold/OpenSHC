@@ -19,10 +19,10 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0040B260
         void BuildingsState::recomputeAllFearFactors()
         {
-            for (int p = 1; p < countof(DAT_GameState::instance.playerDataArray); ++p) {
-                DAT_GameState::instance.playerDataArray[p].badStuffCount = 0;
-                DAT_GameState::instance.playerDataArray[p].goodStuffCount = 0;
-                DAT_GameState::instance.playerDataArray[p].fearFactorLevel = 0;
+            for (int p = 1; p < countof(DAT_GameState.playerDataArray); ++p) {
+                DAT_GameState.playerDataArray[p].badStuffCount = 0;
+                DAT_GameState.playerDataArray[p].goodStuffCount = 0;
+                DAT_GameState.playerDataArray[p].fearFactorLevel = 0;
             }
 
             // Count the good and bad things of every player
@@ -63,54 +63,53 @@ namespace Map {
                 }
                 int const owner = this->buildings[i].owner;
                 if (goodOrBad < 0) {
-                    ++DAT_GameState::instance.playerDataArray[owner].badStuffCount;
+                    ++DAT_GameState.playerDataArray[owner].badStuffCount;
                 } else if (goodOrBad > 0) {
-                    ++DAT_GameState::instance.playerDataArray[owner].goodStuffCount;
+                    ++DAT_GameState.playerDataArray[owner].goodStuffCount;
                 }
             }
 
             // Every 16 peasants need one more good or bad thing for the next fear factor level
-            for (int p = 1; p < countof(DAT_GameState::instance.playerDataArray); ++p) {
-                int const thingsPerLevel = DAT_GameState::instance.playerDataArray[p].currentPopulation / 16 + 1;
-                int balance = DAT_GameState::instance.playerDataArray[p].goodStuffCount
-                    - DAT_GameState::instance.playerDataArray[p].badStuffCount;
+            for (int p = 1; p < countof(DAT_GameState.playerDataArray); ++p) {
+                int const thingsPerLevel = DAT_GameState.playerDataArray[p].currentPopulation / 16 + 1;
+                int balance
+                    = DAT_GameState.playerDataArray[p].goodStuffCount - DAT_GameState.playerDataArray[p].badStuffCount;
                 if (balance < 0) {
                     balance = -balance;
                     int const level = -(balance / thingsPerLevel);
-                    DAT_GameState::instance.playerDataArray[p].fearFactorLevel = level;
-                    DAT_GameState::instance.playerDataArray[p].objectsLeftUntilNextLevel
+                    DAT_GameState.playerDataArray[p].fearFactorLevel = level;
+                    DAT_GameState.playerDataArray[p].objectsLeftUntilNextLevel
                         = thingsPerLevel - balance % thingsPerLevel;
                     if (level < -5) {
-                        DAT_GameState::instance.playerDataArray[p].fearFactorLevel = -5;
+                        DAT_GameState.playerDataArray[p].fearFactorLevel = -5;
                     }
                 } else if (balance > 0) {
                     int const level = balance / thingsPerLevel;
-                    DAT_GameState::instance.playerDataArray[p].fearFactorLevel = level;
-                    DAT_GameState::instance.playerDataArray[p].objectsLeftUntilNextLevel
+                    DAT_GameState.playerDataArray[p].fearFactorLevel = level;
+                    DAT_GameState.playerDataArray[p].objectsLeftUntilNextLevel
                         = thingsPerLevel - balance % thingsPerLevel;
                     if (level > 5) {
-                        DAT_GameState::instance.playerDataArray[p].fearFactorLevel = 5;
+                        DAT_GameState.playerDataArray[p].fearFactorLevel = 5;
                     }
                 } else {
-                    DAT_GameState::instance.playerDataArray[p].objectsLeftUntilNextLevel = 0;
+                    DAT_GameState.playerDataArray[p].objectsLeftUntilNextLevel = 0;
                 }
 
                 // Track the extremes for the final statistics while the lord is alive
-                int const lordID = DAT_GameState::instance.playerDataArray[p].lordID;
-                if (lordID != 0
-                    && DAT_GameState::instance.playerDataArray[p].lordUID == DAT_UnitsState::instance.units[lordID].uid
-                    && DAT_UnitsState::instance.units[lordID].logicalState == OpenSHC::Map::Units::ULS_NORMAL) {
-                    if (DAT_GameState::instance.playerDataArray[p].fearFactorLevel > 0) {
-                        if (DAT_GameState::instance.playerDataArray[p].fearFactorLevel
-                            > DAT_GameSynchronyState::instance.finalResults.finalMaxGoodThings[p]) {
-                            DAT_GameSynchronyState::instance.finalResults.finalMaxGoodThings[p]
-                                = DAT_GameState::instance.playerDataArray[p].fearFactorLevel;
+                int const lordID = DAT_GameState.playerDataArray[p].lordID;
+                if (lordID != 0 && DAT_GameState.playerDataArray[p].lordUID == DAT_UnitsState.units[lordID].uid
+                    && DAT_UnitsState.units[lordID].logicalState == OpenSHC::Map::Units::ULS_NORMAL) {
+                    if (DAT_GameState.playerDataArray[p].fearFactorLevel > 0) {
+                        if (DAT_GameState.playerDataArray[p].fearFactorLevel
+                            > DAT_GameSynchronyState.finalResults.finalMaxGoodThings[p]) {
+                            DAT_GameSynchronyState.finalResults.finalMaxGoodThings[p]
+                                = DAT_GameState.playerDataArray[p].fearFactorLevel;
                         }
-                    } else if (DAT_GameState::instance.playerDataArray[p].fearFactorLevel < 0) {
-                        if (DAT_GameState::instance.playerDataArray[p].fearFactorLevel
-                            < DAT_GameSynchronyState::instance.finalResults.finalMaxBadThings[p]) {
-                            DAT_GameSynchronyState::instance.finalResults.finalMaxBadThings[p]
-                                = DAT_GameState::instance.playerDataArray[p].fearFactorLevel;
+                    } else if (DAT_GameState.playerDataArray[p].fearFactorLevel < 0) {
+                        if (DAT_GameState.playerDataArray[p].fearFactorLevel
+                            < DAT_GameSynchronyState.finalResults.finalMaxBadThings[p]) {
+                            DAT_GameSynchronyState.finalResults.finalMaxBadThings[p]
+                                = DAT_GameState.playerDataArray[p].fearFactorLevel;
                         }
                     }
                 }

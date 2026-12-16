@@ -18,11 +18,11 @@ namespace Synchrony {
         DWORD _now = timeGetTime();
         if (this->currentGameMode != Game::GM_SOLITARY && this->currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
             && this->DPLAYX_4A != (IDirectPlay4A*)0) {
-            BOOLEnum _inGameMenu = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
+            BOOLEnum _inGameMenu = DAT_GameCore.getAreWeInAInGameMenu();
             if (_inGameMenu) {
                 ++this->syncRelated2;
                 for (int _player = 0; _player < 9; ++_player) {
-                    this->connectionLagInfoArray[_player].mapTimeInTicks = DAT_GameCore::instance.mapTimeInTicks;
+                    this->connectionLagInfoArray[_player].mapTimeInTicks = DAT_GameCore.mapTimeInTicks;
                     this->connectionLagInfoArray[_player].counter = (char)this->syncRelated2;
                     this->connectionLagInfoArray[_player].now = _now;
                 }
@@ -35,7 +35,7 @@ namespace Synchrony {
                     DPSEND_GUARANTEED | DPSEND_ASYNC | DPSEND_NOSENDCOMPLETEMSG, &this->syncPacketType, _packetSize,
                     65000, 0, (void*)0, (DWORD_PTR*)0);
                 if ((this->DPLAYX_SendAndReceiveREsult) && (this->DPLAYX_SendAndReceiveREsult != DPERR_PENDING)) {
-                    MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::handleUnexpectedDPlayXResult, this)();
+                    this->handleUnexpectedDPlayXResult();
                 }
             }
         }

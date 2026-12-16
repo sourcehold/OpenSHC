@@ -25,40 +25,32 @@ namespace UI {
             if (button >= 0) {
                 if (button == 15) {
                     // "Game Speed" is a label, never drawn hovered
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    DAT_ButtonCurrentlyInteracting = FALSE;
+                    AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     // y before x: that schedules the + 7 as the original does (x first: quick_diff 0.9451 -> 0.9341)
-                    int const textY = DAT_ButtonY::instance + 7;
-                    int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button),
+                    int const textY = DAT_ButtonY + 7;
+                    int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button),
                         textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                     return;
                 }
                 // one call per path, which MSVC merges (one call with colour locals: 100.0% -> 58.6%)
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    int const textY = DAT_ButtonY::instance + 7;
-                    int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button),
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    int const textY = DAT_ButtonY + 7;
+                    int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                    DAT_TextManagerObject.renderInGameTextWithShadow(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                         OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button),
                         textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
                         OpenSHC::Rendering::Colors::COL_003E66, 18, FALSE, 0);
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                int const textY = DAT_ButtonY::instance + 7;
-                int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button),
+                AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                int const textY = DAT_ButtonY + 7;
+                int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                DAT_TextManagerObject.renderInGameTextWithShadow(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, button),
                     textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF,
                     OpenSHC::Rendering::Colors::COL_000000, 18, FALSE, 0);
                 return;
@@ -68,7 +60,7 @@ namespace UI {
             switch (button) {
             case -1:
                 // a switch (an if chain: quick_diff 0.9451 -> 0.8901)
-                switch (DAT_MenuTextInputState::instance.pendingSettingBubbleHelp) {
+                switch (DAT_MenuTextInputState.pendingSettingBubbleHelp) {
                 case 1:
                     textIndex = 13;
                     break;
@@ -81,7 +73,7 @@ namespace UI {
                 }
                 break;
             case -2:
-                if (DAT_MenuTextInputState::instance.pendingUnusedOption1) {
+                if (DAT_MenuTextInputState.pendingUnusedOption1) {
                     textIndex = 13;
                 } else {
                     textIndex = 14;
@@ -91,11 +83,10 @@ namespace UI {
                 // other negative buttons draw nothing
                 return;
             }
-            int const textY = DAT_ButtonY::instance + 7;
-            int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textIndex),
+            int const textY = DAT_ButtonY + 7;
+            int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+            DAT_TextManagerObject.renderInGameTextWithShadow(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textIndex),
                 textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB,
                 OpenSHC::Rendering::Colors::COL_000000, 18, FALSE, 0);
         }

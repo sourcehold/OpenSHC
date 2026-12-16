@@ -11,13 +11,11 @@
 #include "OpenSHC/Input/InsertKeyState.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE239C
-// StructResolver::Instance<OpenSHC::Input::InsertKeyState,15606684>::instance
+// OpenSHC::DAT_InsertKeyState
 
 namespace OpenSHC {
 
 using OpenSHC::Input::InsertKeyState;
 
-MACRO_STRUCT_RESOLVER(InsertKeyState, false, Address::SHC_3BB0A8C1_0x00EE239C) DAT_InsertKeyState;
+extern InsertKeyState DAT_InsertKeyState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00EE239C);

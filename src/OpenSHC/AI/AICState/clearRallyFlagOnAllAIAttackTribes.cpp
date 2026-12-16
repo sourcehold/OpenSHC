@@ -13,22 +13,21 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CE790
     void AICState::clearRallyFlagOnAllAIAttackTribes(int playerID)
     {
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
+        if (DAT_GameState.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
             return;
 
-        for (int i = 0; i < countof(DAT_SkirmishDefinedData::instance.MaxAttackTribes1); i++) {
-            int tribeType = DAT_SkirmishDefinedData::instance.MaxAttackTribes1[i].tribeType;
-            int tribeCount = DAT_SkirmishDefinedData::instance.MaxAttackTribes1[i].tribeCount;
+        for (int i = 0; i < countof(DAT_SkirmishDefinedData.MaxAttackTribes1); i++) {
+            int tribeType = DAT_SkirmishDefinedData.MaxAttackTribes1[i].tribeType;
+            int tribeCount = DAT_SkirmishDefinedData.MaxAttackTribes1[i].tribeCount;
             for (int j = 0; j < tribeCount; j++) {
-                int tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[tribeType + j];
+                int tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[tribeType + j];
                 if (tribeID == 0)
                     continue;
-                if (DAT_TribesState::instance.tribes[tribeID].uid
-                    != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[j + tribeType])
+                if (DAT_TribesState.tribes[tribeID].uid
+                    != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[j + tribeType])
                     continue;
 
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::TribesState_Func::unsetRallyRelatedFlagOnUnits, DAT_TribesState::ptr)(tribeID);
+                DAT_TribesState.unsetRallyRelatedFlagOnUnits(tribeID);
             }
         }
     }

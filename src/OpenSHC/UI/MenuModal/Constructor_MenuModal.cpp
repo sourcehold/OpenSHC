@@ -18,8 +18,8 @@ namespace UI {
         this->backgroundColourIndex = backgroundColourIndex;
         this->menuModalRenderFunction = renderFunctionPtr;
         this->pointerToMenu = menuPtr;
-        this->pointerToNextModalMenu = DAT_ModalMenuArrayPointerToStackTop::instance;
-        DAT_ModalMenuArrayPointerToStackTop::instance = this;
+        this->pointerToNextModalMenu = DAT_ModalMenuArrayPointerToStackTop;
+        DAT_ModalMenuArrayPointerToStackTop = this;
     }
 
 }

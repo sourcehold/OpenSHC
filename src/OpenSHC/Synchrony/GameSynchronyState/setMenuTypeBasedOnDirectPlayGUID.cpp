@@ -15,15 +15,15 @@ namespace Synchrony {
     void GameSynchronyState::setMenuTypeBasedOnDirectPlayGUID()
     {
         GUID provider;
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::getGUIDForSelectedProvider, this)(&provider);
-        if (MACRO_CALL(OS_Func::isEqualGUID)(&provider, GUID_DPSPGUID_MODEM::ptr)) {
-            DAT_GameCore::instance.activeMenuTab.tabType = UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM;
-        } else if (MACRO_CALL(OS_Func::isEqualGUID)(&provider, GUID_DPSPGUID_TCPIP::ptr)) {
-            DAT_GameCore::instance.activeMenuTab.tabType = UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP;
-        } else if (MACRO_CALL(OS_Func::isEqualGUID)(&provider, GUID_DPSPGUID_IPX::ptr)) {
-            DAT_GameCore::instance.activeMenuTab.tabType = UI::Enums::BASMTT_INN_OR_MPMMENU_UNK;
+        this->getGUIDForSelectedProvider(&provider);
+        if (OS::isEqualGUID(&provider, &GUID_DPSPGUID_MODEM)) {
+            DAT_GameCore.activeMenuTab.tabType = UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM;
+        } else if (OS::isEqualGUID(&provider, &GUID_DPSPGUID_TCPIP)) {
+            DAT_GameCore.activeMenuTab.tabType = UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP;
+        } else if (OS::isEqualGUID(&provider, &GUID_DPSPGUID_IPX)) {
+            DAT_GameCore.activeMenuTab.tabType = UI::Enums::BASMTT_INN_OR_MPMMENU_UNK;
         } else {
-            DAT_GameCore::instance.activeMenuTab.tabType = UI::Enums::BASMTT_KEEP_OR_MPMENU_IPX;
+            DAT_GameCore.activeMenuTab.tabType = UI::Enums::BASMTT_KEEP_OR_MPMENU_IPX;
         }
     }
 

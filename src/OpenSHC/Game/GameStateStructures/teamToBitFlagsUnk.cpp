@@ -10,10 +10,10 @@ namespace Game {
     uint GameStateStructures::teamToBitFlagsUnk(int unitID)
     {
         uint playerFlags = 255;
-        if (DAT_UnitsState::instance.units[unitID].owner == 0) {
+        if (DAT_UnitsState.units[unitID].owner == 0) {
             return playerFlags;
         }
-        int const team = DAT_GameState::instance.mapAndTime.playerTeams[DAT_UnitsState::instance.units[unitID].owner];
+        int const team = DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[unitID].owner];
 
         // The original unrolls this four wide. A plain 1..8 loop compiles to 33 instructions against the
         // original's 50 (measured: quick_diff 1.0000 -> 0.2892), while an outer loop stepping by 4 with the
@@ -21,7 +21,7 @@ namespace Game {
         // note on unrolling.
         for (int playerID = 1; playerID < 9; playerID += 4) {
             for (int offset = 0; offset < 4; ++offset) {
-                if (DAT_GameState::instance.mapAndTime.playerTeams[playerID + offset] == team) {
+                if (DAT_GameState.mapAndTime.playerTeams[playerID + offset] == team) {
                     playerFlags &= ~(1 << (playerID + offset - 1));
                 }
             }

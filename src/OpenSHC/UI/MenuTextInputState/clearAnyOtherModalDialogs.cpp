@@ -17,19 +17,17 @@ namespace UI {
     void MenuTextInputState::clearAnyOtherModalDialogs()
     {
         // the original reads some fields through the global instance rather than this, so they stay that way
-        DAT_UserTextHandlerState::instance.allowUserTextInput = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
-            DAT_MenuTextInputState::instance.DAT_SomeTextArrayIndex);
-        if (DAT_MenuTextInputState::instance.DAT_SomeTextArrayIndex != 0) {
-            MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::clearTextAndCursor, DAT_UserTextHandlerState::ptr)();
+        DAT_UserTextHandlerState.allowUserTextInput = 0;
+        DAT_UserTextHandlerState.resetToTextIndex(DAT_MenuTextInputState.DAT_SomeTextArrayIndex);
+        if (DAT_MenuTextInputState.DAT_SomeTextArrayIndex != 0) {
+            DAT_UserTextHandlerState.clearTextAndCursor();
         }
         this->currentModalDialog = OpenSHC::UI::Enums::MMT_NO_MENU;
-        MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
-            OpenSHC::UI::Enums::MMT_NONE, TRUE);
-        MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::clearModalDialog2to6, this)();
+        DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, TRUE);
+        this->clearModalDialog2to6();
         if (this->field_0x9c != 0) {
-            DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
-            DAT_WindowAndDirectDraw::instance.unk_resetViewportRelated = 1;
+            DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
+            DAT_WindowAndDirectDraw.unk_resetViewportRelated = 1;
         }
         this->field_0x9c = 0;
     }

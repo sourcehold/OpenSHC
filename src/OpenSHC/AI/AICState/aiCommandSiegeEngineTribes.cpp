@@ -28,73 +28,65 @@ namespace AI {
         shieldTargetTribeIDs[2] = 0;
         int targetCount = 0;
         for (int i = 186; i < 189; i++) {
-            int tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[i];
+            int tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[i];
             if (tribeID == 0)
                 continue;
-            if (DAT_TribesState::instance.tribes[tribeID].uid
-                != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[i])
+            if (DAT_TribesState.tribes[tribeID].uid != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[i])
                 continue;
             shieldTargetTribeIDs[targetCount] = tribeID;
             targetCount++;
         }
 
         int shieldCount = 0;
-        for (int unitID = 1; unitID < countof(DAT_UnitsState::instance.units); unitID++) {
-            if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_INVISIBLE)
+        for (int unitID = 1; unitID < countof(DAT_UnitsState.units); unitID++) {
+            if (DAT_UnitsState.units[unitID].logicalState == ULS_INVISIBLE)
                 continue;
-            if (DAT_UnitsState::instance.units[unitID].unitType != UT_S_TOWER
-                && DAT_UnitsState::instance.units[unitID].unitType != UT_S_BATTERINGRAM
-                && DAT_UnitsState::instance.units[unitID].unitType != UT_S_SHIELD)
+            if (DAT_UnitsState.units[unitID].unitType != UT_S_TOWER
+                && DAT_UnitsState.units[unitID].unitType != UT_S_BATTERINGRAM
+                && DAT_UnitsState.units[unitID].unitType != UT_S_SHIELD)
                 continue;
-            if (DAT_UnitsState::instance.units[unitID].unknownSiegeTentRelated02 != 3)
+            if (DAT_UnitsState.units[unitID].unknownSiegeTentRelated02 != 3)
                 continue;
-            if (DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType == OpenSHC::AI::AIUBT_SIEGE_01)
+            if (DAT_UnitsState.units[unitID].aiUnitBehaviourType == OpenSHC::AI::AIUBT_SIEGE_01)
                 continue;
 
-            if (DAT_UnitsState::instance.units[unitID].unitType == UT_S_TOWER) {
-                int tribeID = DAT_UnitsState::instance.units[unitID].tribeID;
+            if (DAT_UnitsState.units[unitID].unitType == UT_S_TOWER) {
+                int tribeID = DAT_UnitsState.units[unitID].tribeID;
                 if (tribeID == 0)
                     continue;
-                if (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide3 != 0)
-                    MACRO_CALL_MEMBER(TribesState_Func::assignAttackTargetsForTribe, DAT_TribesState::ptr)(
-                        tribeID, STBT_0x414);
-            } else if (DAT_UnitsState::instance.units[unitID].unitType == UT_S_BATTERINGRAM) {
-                int tribeID = DAT_UnitsState::instance.units[unitID].tribeID;
+                if (DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide3 != 0)
+                    DAT_TribesState.assignAttackTargetsForTribe(tribeID, STBT_0x414);
+            } else if (DAT_UnitsState.units[unitID].unitType == UT_S_BATTERINGRAM) {
+                int tribeID = DAT_UnitsState.units[unitID].tribeID;
                 if (tribeID == 0)
                     continue;
-                if (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].gate2 != 0)
-                    MACRO_CALL_MEMBER(TribesState_Func::assignAttackTargetsForTribe, DAT_TribesState::ptr)(
-                        tribeID, STBT_0x3f6);
-                else if (DAT_TroopValueState::instance.attackInfo.playerInfo[playerID - 1].wide3 != 0)
-                    MACRO_CALL_MEMBER(TribesState_Func::assignAttackTargetsForTribe, DAT_TribesState::ptr)(
-                        tribeID, STBT_0x413);
-            } else if (DAT_UnitsState::instance.units[unitID].unitType == UT_S_SHIELD) {
-                int tribeID = DAT_UnitsState::instance.units[unitID].tribeID;
+                if (DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].gate2 != 0)
+                    DAT_TribesState.assignAttackTargetsForTribe(tribeID, STBT_0x3f6);
+                else if (DAT_TroopValueState.attackInfo.playerInfo[playerID - 1].wide3 != 0)
+                    DAT_TribesState.assignAttackTargetsForTribe(tribeID, STBT_0x413);
+            } else if (DAT_UnitsState.units[unitID].unitType == UT_S_SHIELD) {
+                int tribeID = DAT_UnitsState.units[unitID].tribeID;
                 if (tribeID == 0)
                     continue;
                 if (shieldCount >= 3)
                     continue;
 
                 int const targetTribeID = shieldTargetTribeIDs[shieldCount];
-                DAT_TribesState::instance.tribes[tribeID].supportTribeID = targetTribeID;
-                DAT_TribesState::instance.tribes[tribeID].uid2 = DAT_TribesState::instance.tribes[targetTribeID].uid;
-                DAT_TribesState::instance.tribes[targetTribeID].tribeID = tribeID;
-                int const targetUnitID = DAT_TribesState::instance.tribes[targetTribeID].selectionTargetUnitID;
-                int const tile = DAT_UnitsState::instance.units[targetUnitID].tile;
+                DAT_TribesState.tribes[tribeID].supportTribeID = targetTribeID;
+                DAT_TribesState.tribes[tribeID].uid2 = DAT_TribesState.tribes[targetTribeID].uid;
+                DAT_TribesState.tribes[targetTribeID].tribeID = tribeID;
+                int const targetUnitID = DAT_TribesState.tribes[targetTribeID].selectionTargetUnitID;
+                int const tile = DAT_UnitsState.units[targetUnitID].tile;
                 shieldCount++;
                 if (tile <= 0)
                     continue;
 
-                int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-                MACRO_CALL_MEMBER(TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
-                    tribeID, x, y, 0, 0, Instructions::UMSE_0);
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::calculatePreferredRelativeOrientation,
-                    DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[targetUnitID].x,
-                    DAT_UnitsState::instance.units[targetUnitID].y, x, y);
-                DAT_TribesState::instance.tribes[tribeID].orientation
-                    = DAT_DirectionAlgorithmState::instance.orientation;
+                int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                int const x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
+                DAT_TribesState.giveTribeMoveInstruction(tribeID, x, y, 0, 0, Instructions::UMSE_0);
+                DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(
+                    DAT_UnitsState.units[targetUnitID].x, DAT_UnitsState.units[targetUnitID].y, x, y);
+                DAT_TribesState.tribes[tribeID].orientation = DAT_DirectionAlgorithmState.orientation;
             }
         }
     }

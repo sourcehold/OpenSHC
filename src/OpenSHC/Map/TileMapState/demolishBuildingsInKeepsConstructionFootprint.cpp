@@ -22,13 +22,12 @@ namespace Map {
         int const keepX = x;
         int const keepY = y;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
+            this->getBuildingSizeIndexMappingData(index, size);
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
-                    DAT_BuildingsState::ptr)(this->BuildingLayer[tile]);
+                DAT_BuildingsState.destroyBuilding(this->BuildingLayer[tile]);
             }
             index++;
         } while (index < this->constructionTileCount);
@@ -37,83 +36,74 @@ namespace Map {
         // original's lea into a sub.
         {
             int const tile
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix
-                          [DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][0].y + y]
+                = DAT_ViewportRenderState
+                      .translationMatrix[DAT_TerrainDefinedData.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][0].y
+                          + y]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][0].x + x;
+                + DAT_TerrainDefinedData.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][0].x + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
-                    DAT_BuildingsState::ptr)(this->BuildingLayer[tile]);
+                DAT_BuildingsState.destroyBuilding(this->BuildingLayer[tile]);
             }
         }
 
         {
             int const tile
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix
-                          [DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][1].y + y]
+                = DAT_ViewportRenderState
+                      .translationMatrix[DAT_TerrainDefinedData.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][1].y
+                          + y]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][1].x + x;
+                + DAT_TerrainDefinedData.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][1].x + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
-                    DAT_BuildingsState::ptr)(this->BuildingLayer[tile]);
+                DAT_BuildingsState.destroyBuilding(this->BuildingLayer[tile]);
             }
         }
 
         {
             int const tile
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix
-                          [DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][2].y + y]
+                = DAT_ViewportRenderState
+                      .translationMatrix[DAT_TerrainDefinedData.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][2].y
+                          + y]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][2].x + x;
+                + DAT_TerrainDefinedData.keepDoorOffsets[buildingType - BT_MANORHOUSE][0][2].x + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
-                    DAT_BuildingsState::ptr)(this->BuildingLayer[tile]);
+                DAT_BuildingsState.destroyBuilding(this->BuildingLayer[tile]);
             }
         }
 
-        x += DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[buildingType - BT_MANORHOUSE][0].xOffset;
-        y += DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x384[buildingType - BT_MANORHOUSE][0].yOffset;
+        x += DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[buildingType - BT_MANORHOUSE][0].xOffset;
+        y += DAT_TerrainDefinedData.keepOutbuildingOffsets_0x384[buildingType - BT_MANORHOUSE][0].yOffset;
         index = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, 7);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
+            this->getBuildingSizeIndexMappingData(index, 7);
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
-                    DAT_BuildingsState::ptr)(this->BuildingLayer[tile]);
+                DAT_BuildingsState.destroyBuilding(this->BuildingLayer[tile]);
             }
             index++;
         } while (index < this->constructionTileCount);
 
-        x = keepX
-            + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[buildingType - BT_MANORHOUSE][0].xOffset;
-        y = keepY
-            + DAT_TerrainDefinedData::instance.keepOutbuildingOffsets_0x3e4[buildingType - BT_MANORHOUSE][0].yOffset;
+        x = keepX + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[buildingType - BT_MANORHOUSE][0].xOffset;
+        y = keepY + DAT_TerrainDefinedData.keepOutbuildingOffsets_0x3e4[buildingType - BT_MANORHOUSE][0].yOffset;
         index = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, 5);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
+            this->getBuildingSizeIndexMappingData(index, 5);
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
             if (this->BuildingLayer[tile] != 0) {
                 this->showNoRubbleWhenDestroyingBuilding = 1;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
-                    DAT_BuildingsState::ptr)(this->BuildingLayer[tile]);
+                DAT_BuildingsState.destroyBuilding(this->BuildingLayer[tile]);
             }
             index++;
         } while (index < this->constructionTileCount);
 
-        for (int buildingID = 1; buildingID < countof(DAT_BuildingsState::instance.buildings); buildingID++) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState
-                == OpenSHC::Map::Buildings::BLS_REMOVE) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Buildings::BuildingsState_Func::deleteBuilding, DAT_BuildingsState::ptr)(buildingID);
+        for (int buildingID = 1; buildingID < countof(DAT_BuildingsState.buildings); buildingID++) {
+            if (DAT_BuildingsState.buildings[buildingID].logicalState == OpenSHC::Map::Buildings::BLS_REMOVE) {
+                DAT_BuildingsState.deleteBuilding(buildingID);
             }
         }
     }

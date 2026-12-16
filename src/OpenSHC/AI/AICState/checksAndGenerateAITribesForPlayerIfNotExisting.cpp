@@ -16,23 +16,22 @@ namespace AI {
     int AICState::checksAndGenerateAITribesForPlayerIfNotExisting(int playerID, int maxAmount, BOOLEnum checkOnly)
     {
         int offset = 0;
-        int const baseOffset = DAT_SkirmishDefinedData::instance.AITribeIDOffsetForAIVUnitType[1];
+        int const baseOffset = DAT_SkirmishDefinedData.AITribeIDOffsetForAIVUnitType[1];
         for (; offset < maxAmount; offset++) {
             if (offset >= 10) {
                 return 0;
             }
-            int const tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[baseOffset + offset];
+            int const tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[baseOffset + offset];
             if (tribeID == 0
-                || DAT_TribesState::instance.tribes[tribeID].uid
-                    != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[baseOffset + offset]) {
+                || DAT_TribesState.tribes[tribeID].uid
+                    != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[baseOffset + offset]) {
                 if (checkOnly) {
                     return 1;
                 }
-                int const newTribeID = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::TribesState_Func::createTribeForPlayer, DAT_TribesState::ptr)(playerID);
-                DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[baseOffset + offset] = newTribeID;
-                DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[baseOffset + offset]
-                    = DAT_TribesState::instance.tribes[newTribeID].uid;
+                int const newTribeID = DAT_TribesState.createTribeForPlayer(playerID);
+                DAT_GameState.playerDataArray[playerID].aiTribeIDs[baseOffset + offset] = newTribeID;
+                DAT_GameState.playerDataArray[playerID].aiTribeUIDs[baseOffset + offset]
+                    = DAT_TribesState.tribes[newTribeID].uid;
                 return newTribeID;
             }
         }

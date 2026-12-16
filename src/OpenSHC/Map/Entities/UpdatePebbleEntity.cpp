@@ -11,18 +11,18 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00401CC0
     void Entities::UpdatePebbleEntity()
     {
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset;
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround != 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround--;
-            if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround <= 0) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround != 0) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround--;
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround <= 0) {
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState
                     = OpenSHC::Map::Entities::Enums::ELS_FADING_OUT;
             }
         }
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].orientation == 76) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].orientation = 60;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].orientation == 76) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].orientation = 60;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState
                 = OpenSHC::Map::Entities::Enums::ELS_FADING_OUT;
         }
     }

@@ -24,53 +24,46 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0047B890
         void SoundSystem::playRandomAmbientMusic()
         {
-            if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY
-                && MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()
-                && DAT_GameCore::instance.currentMenuViewType != UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
-                if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY && DAT_GameCore.getAreWeInAInGameMenu()
+                && DAT_GameCore.currentMenuViewType != UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
+                if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                             .id
                         <= 0
-                    || DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .lordID
-                        <= 0) {
-                    DAT_TroopValueState::instance.attackInfo.enemyUnitsInsideCastleCount = 0;
+                    || DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordID <= 0) {
+                    DAT_TroopValueState.attackInfo.enemyUnitsInsideCastleCount = 0;
                 } else {
-                    if (0 < DAT_TroopValueState::instance.attackInfo.buildingDamageEventCount
-                        && DAT_TroopValueState::instance.attackInfo.delayedWaveAssignmentCount == 1) {
-                        DAT_TroopValueState::instance.attackInfo.delayedWaveAssignmentCount = 2;
+                    if (0 < DAT_TroopValueState.attackInfo.buildingDamageEventCount
+                        && DAT_TroopValueState.attackInfo.delayedWaveAssignmentCount == 1) {
+                        DAT_TroopValueState.attackInfo.delayedWaveAssignmentCount = 2;
                         /* "the enemy has breached the walls!" */
-                        MACRO_CALL_MEMBER(SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                            s_General_Warning15_wav_005a6ce4);
+                        DAT_SFXState.playWAVSFX(s_General_Warning15_wav_005a6ce4);
                     }
-                    if (DAT_TroopValueState::instance.attackInfo.enemyUnitsInsideCastleCount != 0) {
-                        DAT_TroopValueState::instance.attackInfo.enemyUnitsInsideCastleCount = 0;
+                    if (DAT_TroopValueState.attackInfo.enemyUnitsInsideCastleCount != 0) {
+                        DAT_TroopValueState.attackInfo.enemyUnitsInsideCastleCount = 0;
                         if (90000 < timeGetTime()
-                                - DAT_SoundEffectsHelperData1::instance
-                                    .DAT_enemyInsideCastleSoundWarningCooldownTimer) {
+                                - DAT_SoundEffectsHelperData1.DAT_enemyInsideCastleSoundWarningCooldownTimer) {
                             /* the enemy are inside the castle! */
-                            MACRO_CALL_MEMBER(SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                s_General_Warning4_wav_005a6ccc);
-                            DAT_SoundEffectsHelperData1::instance.DAT_enemyInsideCastleSoundWarningCooldownTimer
-                                = timeGetTime();
+                            DAT_SFXState.playWAVSFX(s_General_Warning4_wav_005a6ccc);
+                            DAT_SoundEffectsHelperData1.DAT_enemyInsideCastleSoundWarningCooldownTimer = timeGetTime();
                         }
                     }
                 }
             }
-            if (200 < DAT_GameCore::instance.mapTimeInTicks - DAT_GameCore::instance.someSoundMatchTime_1) {
-                DAT_GameCore::instance.battleLevel = DAT_GameCore::instance.cowPoisonTrackerUnk;
-                DAT_GameCore::instance.someSoundMatchTime_1 = DAT_GameCore::instance.mapTimeInTicks;
-                DAT_GameCore::instance.cowPoisonTrackerUnk = 0;
+            if (200 < DAT_GameCore.mapTimeInTicks - DAT_GameCore.someSoundMatchTime_1) {
+                DAT_GameCore.battleLevel = DAT_GameCore.cowPoisonTrackerUnk;
+                DAT_GameCore.someSoundMatchTime_1 = DAT_GameCore.mapTimeInTicks;
+                DAT_GameCore.cowPoisonTrackerUnk = 0;
             }
             if (0 < this->sec_Section1055_0x3274 && this->musicFadeState != 0) {
                 if (this->musicFadeState == 2) {
                     unsigned int const transitionPercent = (timeGetTime() - this->someSoundTime_0x158) / 10;
                     if (transitionPercent >= 100) {
-                        MACRO_CALL_MEMBER(SoundSystem_Func::stopMusicPlayback, this)();
+                        this->stopMusicPlayback();
                         this->sec_Section1055_0x3274 = 0;
                         this->musicFadeState = 0;
                     } else {
-                        MACRO_CALL_MEMBER(SoundSystem_Func::setStreamAndSampleVolumeUnk, this)(enums::SND_STR_MUSIC,
+                        this->setStreamAndSampleVolumeUnk(enums::SND_STR_MUSIC,
                             ((100 - transitionPercent) * this->streamFileVolumeNextUnk_0x48[0]) / 100);
                         return;
                     }
@@ -78,11 +71,11 @@ namespace Audio {
                 if (this->musicFadeState == 1) {
                     unsigned int const transitionPercent = (timeGetTime() - this->someSoundTime_0x158) / 200;
                     if (transitionPercent >= 100) {
-                        MACRO_CALL_MEMBER(SoundSystem_Func::setStreamAndSampleVolumeUnk, this)(
+                        this->setStreamAndSampleVolumeUnk(
                             enums::SND_STR_MUSIC, (100 * this->streamFileVolumeNextUnk_0x48[0]) / 100);
                         this->musicFadeState = 0;
                     } else {
-                        MACRO_CALL_MEMBER(SoundSystem_Func::setStreamAndSampleVolumeUnk, this)(
+                        this->setStreamAndSampleVolumeUnk(
                             enums::SND_STR_MUSIC, (transitionPercent * this->streamFileVolumeNextUnk_0x48[0]) / 100);
                         return;
                     }
@@ -94,112 +87,105 @@ namespace Audio {
                     this->someSoundTime_0x158 = timeGetTime();
                     this->mbr_0x3280 = 0;
                 }
-                if (DAT_SFXDefinedData::instance.Pointers[this->currentSoundID_0x3278].unknownFlag_0x4) {
-                    MACRO_CALL_MEMBER(SoundSystem_Func::playOrSetupMusicUnk, this)(
-                        DAT_SFXDefinedData::instance.Pointers[this->currentSoundID_0x3278].musicFile,
+                if (DAT_SFXDefinedData.Pointers[this->currentSoundID_0x3278].unknownFlag_0x4) {
+                    this->playOrSetupMusicUnk(DAT_SFXDefinedData.Pointers[this->currentSoundID_0x3278].musicFile,
                         this->currentSoundIDVolumeUnk_0x327c);
                     this->sec_Section1055_0x3274 = this->currentSoundID_0x3278;
                 } else {
-                    MACRO_CALL_MEMBER(SoundSystem_Func::playOrEndMusicUnk, this)(
-                        DAT_SFXDefinedData::instance.Pointers[this->currentSoundID_0x3278].musicFile,
+                    this->playOrEndMusicUnk(DAT_SFXDefinedData.Pointers[this->currentSoundID_0x3278].musicFile,
                         this->currentSoundIDVolumeUnk_0x327c);
                     this->sec_Section1055_0x3274 = this->currentSoundID_0x3278;
                     this->currentSoundID_0x3278 = 0;
                 }
             }
 
-            if ((MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()
-                    || (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_SCENARIO_DESCRIPTION
-                        && DAT_GameCore::instance.gameSuspended != 0))
-                && DAT_GameCore::instance.gameMode_2 != Game::GM_CRUSADER_TUTORIAL
-                && DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
-                if (DAT_TroopValueState::instance.attackInfo.pendingAttackWaveCount != 0
-                    && 0 < DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            if ((DAT_GameCore.getAreWeInAInGameMenu()
+                    || (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_SCENARIO_DESCRIPTION
+                        && DAT_GameCore.gameSuspended != 0))
+                && DAT_GameCore.gameMode_2 != Game::GM_CRUSADER_TUTORIAL
+                && DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
+                if (DAT_TroopValueState.attackInfo.pendingAttackWaveCount != 0
+                    && 0 < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .totalEnemyUnitsCount) {
-                    if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.field_0x1c) {
-                        MACRO_CALL_MEMBER(SoundSystem_Func::playRandomMusic02, this)(2);
+                    if (DAT_SoundEffectsHelperData1.SEC_Section1079.field_0x1c) {
+                        this->playRandomMusic02(2);
                     } else {
-                        MACRO_CALL_MEMBER(SoundSystem_Func::playRandomMusic02, this)(1);
+                        this->playRandomMusic02(1);
                     }
-                    DAT_TroopValueState::instance.attackInfo.pendingAttackWaveCount = 0;
+                    DAT_TroopValueState.attackInfo.pendingAttackWaveCount = 0;
                 }
-                if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.musicState == 5) {
-                    if ((DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                .totalEnemyUnitsCount
+                if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
+                    if ((DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].totalEnemyUnitsCount
                             == 0)
-                        && (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.field_0x1c == 0)) {
-                        MACRO_CALL_MEMBER(
-                            SoundSystem_Func::handleBattleEndMusicTransition, DAT_SoundSystemState::ptr)();
+                        && (DAT_SoundEffectsHelperData1.SEC_Section1079.field_0x1c == 0)) {
+                        DAT_SoundSystemState.handleBattleEndMusicTransition();
                     }
-                    if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.troopValueLevel != 0
-                        && DAT_SoundEffectsHelperData1::instance.SEC_Section1079.volumeLevel == 2
-                        && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1::instance.DAT_SomeSoundTime2) {
-                        DAT_SoundEffectsHelperData1::instance.DAT_SomeSoundTime2 = timeGetTime();
-                        MACRO_CALL_MEMBER(
-                            Map::Units::TroopValueState_Func::recountTotalTroopValue, DAT_TroopValueState::ptr)();
+                    if (DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel != 0
+                        && DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel == 2
+                        && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1.DAT_SomeSoundTime2) {
+                        DAT_SoundEffectsHelperData1.DAT_SomeSoundTime2 = timeGetTime();
+                        DAT_TroopValueState.recountTotalTroopValue();
 
                         int const currentPlayerTotalTroopValue
-                            = DAT_TroopValueState::instance.attackInfo
-                                  .playerTotalTroopValueArray[DAT_GameSynchronyState::instance.currentPlayerSlotID];
+                            = DAT_TroopValueState.attackInfo
+                                  .playerTotalTroopValueArray[DAT_GameSynchronyState.currentPlayerSlotID];
 
                         int enemyPlayerTotalTroopValue = 0;
                         for (int i = 1; i < 9; ++i) {
-                            if (DAT_GameSynchronyState::instance.currentPlayerSlotID == i) {
+                            if (DAT_GameSynchronyState.currentPlayerSlotID == i) {
                                 continue;
                             }
-                            enemyPlayerTotalTroopValue
-                                += DAT_TroopValueState::instance.attackInfo.playerTotalTroopValueArray[i];
+                            enemyPlayerTotalTroopValue += DAT_TroopValueState.attackInfo.playerTotalTroopValueArray[i];
                         }
 
-                        if (DAT_SoundEffectsHelperData1::instance.playerTroopValueBaseline < 1) {
-                            DAT_SoundEffectsHelperData1::instance.playerTroopValueBaseline = 1;
+                        if (DAT_SoundEffectsHelperData1.playerTroopValueBaseline < 1) {
+                            DAT_SoundEffectsHelperData1.playerTroopValueBaseline = 1;
                         }
                         int somePercentage1 = (currentPlayerTotalTroopValue * 100)
-                            / DAT_SoundEffectsHelperData1::instance.playerTroopValueBaseline;
+                            / DAT_SoundEffectsHelperData1.playerTroopValueBaseline;
                         if (100 < somePercentage1) {
                             somePercentage1 = 100;
                         }
-                        DAT_SoundEffectsHelperData1::instance.playerTroopValue = currentPlayerTotalTroopValue;
+                        DAT_SoundEffectsHelperData1.playerTroopValue = currentPlayerTotalTroopValue;
 
-                        if (DAT_SoundEffectsHelperData1::instance.DAT_Music_TotalTroopValue < 1) {
-                            DAT_SoundEffectsHelperData1::instance.DAT_Music_TotalTroopValue = 1;
+                        if (DAT_SoundEffectsHelperData1.DAT_Music_TotalTroopValue < 1) {
+                            DAT_SoundEffectsHelperData1.DAT_Music_TotalTroopValue = 1;
                         }
                         int somePercentage2 = (enemyPlayerTotalTroopValue * 100)
-                            / DAT_SoundEffectsHelperData1::instance.DAT_Music_TotalTroopValue;
+                            / DAT_SoundEffectsHelperData1.DAT_Music_TotalTroopValue;
                         if (100 < somePercentage2) {
                             somePercentage2 = 100;
                         }
-                        DAT_SoundEffectsHelperData1::instance.enemyTroopValue = enemyPlayerTotalTroopValue;
+                        DAT_SoundEffectsHelperData1.enemyTroopValue = enemyPlayerTotalTroopValue;
 
                         int const someValue = somePercentage1 - somePercentage2;
                         if (someValue > 20) {
-                            DAT_SoundEffectsHelperData1::instance.battleMoodState = 1;
+                            DAT_SoundEffectsHelperData1.battleMoodState = 1;
                         } else if (someValue < -20) {
-                            DAT_SoundEffectsHelperData1::instance.battleMoodState = 2;
+                            DAT_SoundEffectsHelperData1.battleMoodState = 2;
                         } else {
-                            DAT_SoundEffectsHelperData1::instance.battleMoodState = 0;
+                            DAT_SoundEffectsHelperData1.battleMoodState = 0;
                         }
                     }
-                    if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.musicState == 5) {
+                    if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
                         return;
                     }
                 }
-                if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.field_0x1c != 0) {
-                    MACRO_CALL_MEMBER(SoundSystem_Func::playRandomMusic02, this)(2);
+                if (DAT_SoundEffectsHelperData1.SEC_Section1079.field_0x1c != 0) {
+                    this->playRandomMusic02(2);
                 } else if (0
-                        < DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .totalEnemyUnitsCount
-                    && !DAT_TroopValueState::instance.attackInfo.lowTroopValueRelated) {
-                    MACRO_CALL_MEMBER(SoundSystem_Func::playRandomMusic02, this)(1);
-                    MACRO_CALL_MEMBER(SoundSystem_Func::playBattleGloryMusicIfConditionsMet, this)();
+                        < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].totalEnemyUnitsCount
+                    && !DAT_TroopValueState.attackInfo.lowTroopValueRelated) {
+                    this->playRandomMusic02(1);
+                    this->playBattleGloryMusicIfConditionsMet();
                 }
 
-                if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.musicState == 5) {
+                if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
                     return;
                 }
 
                 if (this->sec_Section1055_0x3274 != 0) {
-                    if (!MACRO_CALL_MEMBER(SoundSystem_Func::isSampleOrStreamPlaying, this)(enums::SND_STR_MUSIC)) {
+                    if (!this->isSampleOrStreamPlaying(enums::SND_STR_MUSIC)) {
                         if (9 < this->sec_Section1055_0x3274) {
                             this->lastMusicChangeTime = timeGetTime();
                         }
@@ -217,65 +203,64 @@ namespace Audio {
                     return;
                 }
 
-                if (timeGetTime() - this->lastMusicChangeTime <= DAT_SFXDefinedData::instance
-                        .MusicDelays[DAT_SoundEffectsHelperData1::instance.musicDelayIndex]) {
+                if (timeGetTime() - this->lastMusicChangeTime
+                    <= DAT_SFXDefinedData.MusicDelays[DAT_SoundEffectsHelperData1.musicDelayIndex]) {
                     return;
                 }
 
-                ++DAT_SoundEffectsHelperData1::instance.musicDelayIndex;
-                if (DAT_SoundEffectsHelperData1::instance.musicDelayIndex >= 6) {
-                    DAT_SoundEffectsHelperData1::instance.musicDelayIndex = 0;
+                ++DAT_SoundEffectsHelperData1.musicDelayIndex;
+                if (DAT_SoundEffectsHelperData1.musicDelayIndex >= 6) {
+                    DAT_SoundEffectsHelperData1.musicDelayIndex = 0;
                 }
-                MACRO_CALL_MEMBER(SoundSystem_Func::selectAndPlayMoodBasedMusic, this)();
+                this->selectAndPlayMoodBasedMusic();
             } else {
-                if (!MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
+                if (!DAT_GameCore.getAreWeInAInGameMenu()) {
                     return;
                 }
-                if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
+                if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
                     return;
                 }
 
-                int const battleLevelTemp = DAT_GameCore::instance.battleLevel2 + 2500;
-                int const previousBattleLevel2 = DAT_GameCore::instance.battleLevel2;
-                if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.musicState != 5) {
-                    if (0 < DAT_GameCore::instance.battleLevel2) {
-                        --DAT_GameCore::instance.battleLevel2;
+                int const battleLevelTemp = DAT_GameCore.battleLevel2 + 2500;
+                int const previousBattleLevel2 = DAT_GameCore.battleLevel2;
+                if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState != 5) {
+                    if (0 < DAT_GameCore.battleLevel2) {
+                        --DAT_GameCore.battleLevel2;
                     }
-                    if (DAT_GameCore::instance.battleLevel >= battleLevelTemp) {
-                        MACRO_CALL_MEMBER(SoundSystem_Func::playRandomMusic02, this)(2);
-                        DAT_GameCore::instance.battleLevel2 = 0;
+                    if (DAT_GameCore.battleLevel >= battleLevelTemp) {
+                        this->playRandomMusic02(2);
+                        DAT_GameCore.battleLevel2 = 0;
                     }
                 } else {
-                    if (DAT_GameCore::instance.battleLevel2 < 50000) {
-                        DAT_GameCore::instance.battleLevel2++;
+                    if (DAT_GameCore.battleLevel2 < 50000) {
+                        DAT_GameCore.battleLevel2++;
                     }
                 }
-                if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.musicState == 5) {
-                    if (DAT_GameCore::instance.battleLevel < previousBattleLevel2) {
-                        MACRO_CALL_MEMBER(
-                            SoundSystem_Func::handleBattleEndMusicTransition, DAT_SoundSystemState::ptr)();
+                if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
+                    if (DAT_GameCore.battleLevel < previousBattleLevel2) {
+                        DAT_SoundSystemState.handleBattleEndMusicTransition();
                     }
-                    if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.troopValueLevel != 0
-                        && DAT_SoundEffectsHelperData1::instance.SEC_Section1079.volumeLevel == 2
-                        && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1::instance.DAT_SomeSoundTime2) {
-                        MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber1, SEC_RNG::ptr)();
-                        int const randomNumber = SEC_RNG::instance.currentNumber1 % 3;
+                    if (DAT_SoundEffectsHelperData1.SEC_Section1079.troopValueLevel != 0
+                        && DAT_SoundEffectsHelperData1.SEC_Section1079.volumeLevel == 2
+                        && 30000 < timeGetTime() - DAT_SoundEffectsHelperData1.DAT_SomeSoundTime2) {
+                        SEC_RNG.nextRandomNumber1();
+                        int const randomNumber = SEC_RNG.currentNumber1 % 3;
                         if (randomNumber == 0) {
-                            DAT_SoundEffectsHelperData1::instance.battleMoodState = 1;
+                            DAT_SoundEffectsHelperData1.battleMoodState = 1;
                         } else if (randomNumber == 1) {
-                            DAT_SoundEffectsHelperData1::instance.battleMoodState = 2;
+                            DAT_SoundEffectsHelperData1.battleMoodState = 2;
                         } else {
-                            DAT_SoundEffectsHelperData1::instance.battleMoodState = 0;
+                            DAT_SoundEffectsHelperData1.battleMoodState = 0;
                         }
                     }
                 }
 
-                if (DAT_SoundEffectsHelperData1::instance.SEC_Section1079.musicState == 5) {
+                if (DAT_SoundEffectsHelperData1.SEC_Section1079.musicState == 5) {
                     return;
                 }
 
                 if (this->sec_Section1055_0x3274 != 0) {
-                    if (!MACRO_CALL_MEMBER(SoundSystem_Func::isSampleOrStreamPlaying, this)(enums::SND_STR_MUSIC)) {
+                    if (!this->isSampleOrStreamPlaying(enums::SND_STR_MUSIC)) {
                         if (9 < this->sec_Section1055_0x3274) {
                             this->lastMusicChangeTime = timeGetTime();
                         }
@@ -293,16 +278,16 @@ namespace Audio {
                     return;
                 }
 
-                if (timeGetTime() - this->lastMusicChangeTime <= DAT_SFXDefinedData::instance
-                        .MusicDelays[DAT_SoundEffectsHelperData1::instance.musicDelayIndex]) {
+                if (timeGetTime() - this->lastMusicChangeTime
+                    <= DAT_SFXDefinedData.MusicDelays[DAT_SoundEffectsHelperData1.musicDelayIndex]) {
                     return;
                 }
 
-                ++DAT_SoundEffectsHelperData1::instance.musicDelayIndex;
-                if (DAT_SoundEffectsHelperData1::instance.musicDelayIndex >= 6) {
-                    DAT_SoundEffectsHelperData1::instance.musicDelayIndex = 0;
+                ++DAT_SoundEffectsHelperData1.musicDelayIndex;
+                if (DAT_SoundEffectsHelperData1.musicDelayIndex >= 6) {
+                    DAT_SoundEffectsHelperData1.musicDelayIndex = 0;
                 }
-                MACRO_CALL_MEMBER(SoundSystem_Func::selectAndPlayMoodBasedMusic, this)();
+                this->selectAndPlayMoodBasedMusic();
             }
         }
 

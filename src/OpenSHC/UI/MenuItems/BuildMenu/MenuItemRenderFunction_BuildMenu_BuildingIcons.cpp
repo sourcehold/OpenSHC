@@ -19,15 +19,13 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004668F0
             void MenuItemRenderFunction_BuildMenu_BuildingIcons(int mapper, ...)
             {
-                if (MACRO_CALL_MEMBER(OpenSHC::Map::MapPropertiesState_Func::isMapperAvailable,
-                        DAT_MapPropertiesState::ptr)((MappersEnum)mapper)
-                    != FALSE) {
-                    MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
-                            MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
-                    DAT_ButtonUnknownZero::instance = 0;
+                if (DAT_MapPropertiesState.isMapperAvailable((MappersEnum)mapper) != FALSE) {
+                    OpenSHC::UI::MenuItems::General::
+                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                    DAT_ButtonUnknownZero = 0;
                     return;
                 }
-                DAT_ButtonUnknownZero::instance = 1;
+                DAT_ButtonUnknownZero = 1;
             }
 
         }

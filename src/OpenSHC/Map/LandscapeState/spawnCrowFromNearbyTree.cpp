@@ -28,10 +28,10 @@ namespace Map {
     {
         BOOL playedSound = FALSE;
         for (int direction = 0; direction < 8; direction++) {
-            int const y = DAT_UnitsState::instance.units[unitID].y;
-            short const treeID = DAT_TileMapState::instance
-                                     .OrganismLayer[DAT_TileMapState::instance.directionTranslationMatrix[y][direction]
-                                         + DAT_UnitsState::instance.units[unitID].tile];
+            int const y = DAT_UnitsState.units[unitID].y;
+            short const treeID
+                = DAT_TileMapState.OrganismLayer[DAT_TileMapState.directionTranslationMatrix[y][direction]
+                    + DAT_UnitsState.units[unitID].tile];
             if (treeID == 0 || treeID >= this->maxTreeCount) {
                 continue;
             }
@@ -39,51 +39,50 @@ namespace Map {
                 || this->trees[treeID].rng200till300 != 0) {
                 continue;
             }
-            int const playerID = DAT_UnitsState::instance.units[unitID].owner;
+            int const playerID = DAT_UnitsState.units[unitID].owner;
             int targetX = 0;
             int targetY = 0;
             int closestDistance = 10000;
             for (int keepPlayerID = 1; keepPlayerID < 9; keepPlayerID++) {
                 if (keepPlayerID == playerID
-                    || !DAT_GameState::instance.playerDataArray[keepPlayerID]
+                    || !DAT_GameState.playerDataArray[keepPlayerID]
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                         .id) {
                     continue;
                 }
-                int const distanceX = abs(DAT_UnitsState::instance.units[unitID].x
-                    - DAT_GameState::instance.playerDataArray[keepPlayerID]
+                int const distanceX = abs(DAT_UnitsState.units[unitID].x
+                    - DAT_GameState.playerDataArray[keepPlayerID]
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                         .xEntry);
                 int const distanceY = abs(y
-                    - DAT_GameState::instance.playerDataArray[keepPlayerID]
+                    - DAT_GameState.playerDataArray[keepPlayerID]
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                         .yEntry);
                 int const distance = distanceX > distanceY ? distanceX : distanceY;
                 if (distance < closestDistance) {
-                    targetX = SEC_RNG::instance.currentNumber2 % 5 - 2
-                        + DAT_GameState::instance.playerDataArray[keepPlayerID]
+                    targetX = SEC_RNG.currentNumber2 % 5 - 2
+                        + DAT_GameState.playerDataArray[keepPlayerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                               .xEntry;
-                    targetY = (SEC_RNG::instance.currentNumber2 >> 8) % 5 - 2
-                        + DAT_GameState::instance.playerDataArray[keepPlayerID]
+                    targetY = (SEC_RNG.currentNumber2 >> 8) % 5 - 2
+                        + DAT_GameState.playerDataArray[keepPlayerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                               .yEntry;
                     closestDistance = distance;
                 }
             }
             if (closestDistance == 10000) {
-                targetX = DAT_UnitsState::instance.units[unitID].x - 50 + SEC_RNG::instance.currentNumber2 % 100;
-                targetY = (SEC_RNG::instance.currentNumber2 >> 8) % 100 - 50 + y;
-                MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+                targetX = DAT_UnitsState.units[unitID].x - 50 + SEC_RNG.currentNumber2 % 100;
+                targetY = (SEC_RNG.currentNumber2 >> 8) % 100 - 50 + y;
+                SEC_RNG.nextRandomNumber2();
             }
-            MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(unitID,
-                DAT_UnitsState::instance.units[unitID].owner, 0, this->trees[treeID].xPosition * 8,
-                this->trees[treeID].yPosition * 8,
-                DAT_TileMapState::instance.HeightLayer[this->trees[treeID].tile] + 30, targetX * 8, targetY * 8, 250,
+            DAT_EntityState.spawnProjectileEntity(unitID, DAT_UnitsState.units[unitID].owner, 0,
+                this->trees[treeID].xPosition * 8, this->trees[treeID].yPosition * 8,
+                DAT_TileMapState.HeightLayer[this->trees[treeID].tile] + 30, targetX * 8, targetY * 8, 250,
                 Map::Entities::EntityTypeInt__ET_CROW, 0);
-            this->trees[treeID].rng200till300 = SEC_RNG::instance.currentNumber2 % 100 + 200;
+            this->trees[treeID].rng200till300 = SEC_RNG.currentNumber2 % 100 + 200;
             if (!playedSound) {
-                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
+                DAT_SFXState.playSFXAtLocation(
                     this->trees[treeID].xPosition, this->trees[treeID].yPosition, DE::SHCDE::FX_CROW);
                 playedSound = TRUE;
             }

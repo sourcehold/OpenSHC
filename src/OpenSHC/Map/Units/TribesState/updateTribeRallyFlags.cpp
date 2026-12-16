@@ -17,16 +17,15 @@ namespace Map {
             int unitSelectionIndex = 0;
             BOOLEnum _anyRallying = FALSE;
             while (unitSelectionIndex < this->tribes[tribeID].size) {
-                int const _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
-                    tribeID, unitSelectionIndex);
+                int const _unitID = this->getUnitIDForIndexInTribe(tribeID, unitSelectionIndex);
                 unitSelectionIndex++;
-                if (DAT_UnitsState::instance.units[_unitID].logicalState == Map::Units::ULS_NORMAL
-                    && !DAT_UnitsState::instance.units[_unitID].dying) {
-                    short const _isRallying = DAT_UnitsState::instance.units[_unitID].goToRallyPoint;
-                    DAT_UnitsState::instance.units[_unitID].rallyRelatedFlag = 0;
-                    if (_isRallying != 0 || DAT_UnitsState::instance.units[_unitID].isSelectable_OR_matchTime == 0) {
+                if (DAT_UnitsState.units[_unitID].logicalState == Map::Units::ULS_NORMAL
+                    && !DAT_UnitsState.units[_unitID].dying) {
+                    short const _isRallying = DAT_UnitsState.units[_unitID].goToRallyPoint;
+                    DAT_UnitsState.units[_unitID].rallyRelatedFlag = 0;
+                    if (_isRallying != 0 || DAT_UnitsState.units[_unitID].isSelectable_OR_matchTime == 0) {
                         _anyRallying = TRUE;
-                        DAT_UnitsState::instance.units[_unitID].rallyRelatedFlag = 1;
+                        DAT_UnitsState.units[_unitID].rallyRelatedFlag = 1;
                     }
                 }
             }

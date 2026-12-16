@@ -19,27 +19,24 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051BE60
         void TroopValueState::registerSpottedEnemyTile(int enemyTile)
         {
-            if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
-                || 0 < DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
+                || 0 < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
                         .id) {
                 return;
             }
-            int const unitID = DAT_TileMapState::instance.UnitLayer[enemyTile];
-            if (unitID <= 0
-                || DAT_GameSynchronyState::instance
-                        .currentPlayerFullIDArray[DAT_UnitsState::instance.units[unitID].owner]
-                    == -1
-                || DAT_UnitsState::instance.units[unitID].isSelectable_OR_matchTime == 0) {
+            int const unitID = DAT_TileMapState.UnitLayer[enemyTile];
+            if (unitID <= 0 || DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[unitID].owner] == -1
+                || DAT_UnitsState.units[unitID].isSelectable_OR_matchTime == 0) {
                 return;
             }
-            int const entityID = DAT_TileMapState::instance.EntityLayer[enemyTile];
-            if (entityID && DAT_EntityState::instance.entityArray[entityID].entityType == Map::Entities::ET_FIRE) {
+            int const entityID = DAT_TileMapState.EntityLayer[enemyTile];
+            if (entityID && DAT_EntityState.entityArray[entityID].entityType == Map::Entities::ET_FIRE) {
                 return;
             }
             int freeSlot = -1;
-            for (int slot = 0; slot < countof(DAT_TroopValueState::instance.attackInfo.spottedEnemyTiles); ++slot) {
-                int const tile = DAT_TroopValueState::instance.attackInfo.spottedEnemyTiles[slot].tile;
+            for (int slot = 0; slot < countof(DAT_TroopValueState.attackInfo.spottedEnemyTiles); ++slot) {
+                int const tile = DAT_TroopValueState.attackInfo.spottedEnemyTiles[slot].tile;
                 if (tile == enemyTile) {
                     return;
                 }
@@ -48,8 +45,8 @@ namespace Map {
                 }
             }
             if (-1 < freeSlot) {
-                DAT_TroopValueState::instance.attackInfo.spottedEnemyTiles[freeSlot].tile = enemyTile;
-                DAT_TroopValueState::instance.attackInfo.spottedEnemyTiles[freeSlot].value = 100;
+                DAT_TroopValueState.attackInfo.spottedEnemyTiles[freeSlot].tile = enemyTile;
+                DAT_TroopValueState.attackInfo.spottedEnemyTiles[freeSlot].value = 100;
             }
         }
 

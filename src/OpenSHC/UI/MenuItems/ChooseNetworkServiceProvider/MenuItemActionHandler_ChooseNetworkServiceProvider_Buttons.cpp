@@ -36,46 +36,39 @@ namespace UI {
             // the cases in the original's block order
             switch (action) {
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_NEXT_IP_ADDRESSUnk:
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Text::UserTextHandler_Func::setTextEntryAndUpdateCursor, DAT_UserTextHandlerState::ptr)(
-                    5, DAT_GameSynchronyState::instance.ipRelatedArray[DAT_GameSynchronyState::instance.ipArrayIndex]);
-                ++DAT_GameSynchronyState::instance.ipArrayIndex;
-                if (DAT_GameSynchronyState::instance.ipArrayIndex
-                    >= countof(DAT_GameSynchronyState::instance.ipRelatedArray)) {
-                    DAT_GameSynchronyState::instance.ipArrayIndex = 0;
+                DAT_UserTextHandlerState.setTextEntryAndUpdateCursor(
+                    5, DAT_GameSynchronyState.ipRelatedArray[DAT_GameSynchronyState.ipArrayIndex]);
+                ++DAT_GameSynchronyState.ipArrayIndex;
+                if (DAT_GameSynchronyState.ipArrayIndex >= countof(DAT_GameSynchronyState.ipRelatedArray)) {
+                    DAT_GameSynchronyState.ipArrayIndex = 0;
                 }
                 return;
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_GAMESPY_ARCADEUnk:
-                if (DAT_GameSynchronyState::instance.gameSpyArcadeAvailable != 0) {
-                    DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 1;
-                    DAT_GameSynchronyState::instance.openOnClose = TRUE;
+                if (DAT_GameSynchronyState.gameSpyArcadeAvailable != 0) {
+                    DAT_WindowAndDirectDraw.postWindowCloseMessage = 1;
+                    DAT_GameSynchronyState.openOnClose = TRUE;
                 }
                 return;
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_SCROLL_DOWNUnk:
-                if (DAT_GameSynchronyState::instance.scrollBarItemOffset
-                    < DAT_GameSynchronyState::instance.scrollBarItemCount - 4) {
-                    ++DAT_GameSynchronyState::instance.scrollBarItemOffset;
+                if (DAT_GameSynchronyState.scrollBarItemOffset < DAT_GameSynchronyState.scrollBarItemCount - 4) {
+                    ++DAT_GameSynchronyState.scrollBarItemOffset;
                 }
                 return;
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_SCROLL_UPUnk:
-                if (DAT_GameSynchronyState::instance.scrollBarItemOffset > 0) {
-                    --DAT_GameSynchronyState::instance.scrollBarItemOffset;
+                if (DAT_GameSynchronyState.scrollBarItemOffset > 0) {
+                    --DAT_GameSynchronyState.scrollBarItemOffset;
                 }
                 return;
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_JOIN_GAME:
-                DAT_GameSynchronyState::instance.isHost = FALSE;
-                DAT_GameSynchronyState::instance.kickedAtTime = 0;
+                DAT_GameSynchronyState.isHost = FALSE;
+                DAT_GameSynchronyState.kickedAtTime = 0;
                 // remember a new address: in the first empty slot, or at the end after dropping the oldest
-                if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP
-                    && strlen(MACRO_CALL_MEMBER(
-                           OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(5))
-                        != 0) {
+                if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_GRANARY_OR_MPMENU_TCPIP
+                    && strlen(DAT_UserTextHandlerState.getTextArrayPointer(5)) != 0) {
                     OpenSHC::WindowsHelper::Enums::BOOLEnum known = FALSE;
-                    for (int entry = 0; entry < countof(DAT_GameSynchronyState::instance.ipRelatedArray); ++entry) {
-                        if (MACRO_CALL(OpenSHC::OS_Func::__stricmp)(
-                                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer,
-                                    DAT_UserTextHandlerState::ptr)(5),
-                                DAT_GameSynchronyState::instance.ipRelatedArray[entry])
+                    for (int entry = 0; entry < countof(DAT_GameSynchronyState.ipRelatedArray); ++entry) {
+                        if (OpenSHC::OS::__stricmp(DAT_UserTextHandlerState.getTextArrayPointer(5),
+                                DAT_GameSynchronyState.ipRelatedArray[entry])
                             == 0) {
                             known = TRUE;
                             break;
@@ -83,86 +76,67 @@ namespace UI {
                     }
                     if (!known) {
                         OpenSHC::WindowsHelper::Enums::BOOLEnum stored = FALSE;
-                        for (int slot = 0; slot < countof(DAT_GameSynchronyState::instance.ipRelatedArray); ++slot) {
-                            if (strlen(DAT_GameSynchronyState::instance.ipRelatedArray[slot]) == 0) {
-                                strcpy(DAT_GameSynchronyState::instance.ipRelatedArray[slot],
-                                    MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer,
-                                        DAT_UserTextHandlerState::ptr)(5));
+                        for (int slot = 0; slot < countof(DAT_GameSynchronyState.ipRelatedArray); ++slot) {
+                            if (strlen(DAT_GameSynchronyState.ipRelatedArray[slot]) == 0) {
+                                strcpy(DAT_GameSynchronyState.ipRelatedArray[slot],
+                                    DAT_UserTextHandlerState.getTextArrayPointer(5));
                                 stored = TRUE;
                                 break;
                             }
                         }
                         if (!stored) {
                             // memcpy and memset compile to the original's dword moves
-                            for (int row = 0; row < countof(DAT_GameSynchronyState::instance.ipRelatedArray) - 1;
-                                ++row) {
-                                memcpy(DAT_GameSynchronyState::instance.ipRelatedArray[row],
-                                    DAT_GameSynchronyState::instance.ipRelatedArray[row + 1],
-                                    sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[row]));
+                            for (int row = 0; row < countof(DAT_GameSynchronyState.ipRelatedArray) - 1; ++row) {
+                                memcpy(DAT_GameSynchronyState.ipRelatedArray[row],
+                                    DAT_GameSynchronyState.ipRelatedArray[row + 1],
+                                    sizeof(DAT_GameSynchronyState.ipRelatedArray[row]));
                             }
-                            memset(DAT_GameSynchronyState::instance
-                                       .ipRelatedArray[countof(DAT_GameSynchronyState::instance.ipRelatedArray) - 1],
+                            memset(DAT_GameSynchronyState
+                                       .ipRelatedArray[countof(DAT_GameSynchronyState.ipRelatedArray) - 1],
                                 0,
-                                sizeof(DAT_GameSynchronyState::instance
-                                        .ipRelatedArray[countof(DAT_GameSynchronyState::instance.ipRelatedArray) - 1]));
-                            strcpy(DAT_GameSynchronyState::instance
-                                       .ipRelatedArray[countof(DAT_GameSynchronyState::instance.ipRelatedArray) - 1],
-                                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer,
-                                    DAT_UserTextHandlerState::ptr)(5));
+                                sizeof(DAT_GameSynchronyState
+                                        .ipRelatedArray[countof(DAT_GameSynchronyState.ipRelatedArray) - 1]));
+                            strcpy(DAT_GameSynchronyState
+                                       .ipRelatedArray[countof(DAT_GameSynchronyState.ipRelatedArray) - 1],
+                                DAT_UserTextHandlerState.getTextArrayPointer(5));
                         }
                     }
                 }
-                if (MACRO_CALL_MEMBER(
-                        OpenSHC::Synchrony::GameSynchronyState_Func::initializeDirectPlayAndCreateOrJoinSession,
-                        DAT_GameSynchronyState::ptr)(FALSE)
-                    >= 0) {
-                    DAT_GameSynchronyState::instance.unkEnumerationRelatedBool = false;
-                    DAT_GameSynchronyState::instance.scrollBarIndex = -1;
-                    DAT_GameSynchronyState::instance.scrollBarItemOffset = 0;
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::restartDPlaySessionEnumeration,
-                        DAT_GameSynchronyState::ptr)(FALSE);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                        DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_FINDING_NETWORK_SESSIONS, FALSE);
+                if (DAT_GameSynchronyState.initializeDirectPlayAndCreateOrJoinSession(FALSE) >= 0) {
+                    DAT_GameSynchronyState.unkEnumerationRelatedBool = false;
+                    DAT_GameSynchronyState.scrollBarIndex = -1;
+                    DAT_GameSynchronyState.scrollBarItemOffset = 0;
+                    DAT_GameSynchronyState.restartDPlaySessionEnumeration(FALSE);
+                    DAT_MenuModalComposition1.activateModalDialog(
+                        OpenSHC::UI::Enums::MMT_FINDING_NETWORK_SESSIONS, FALSE);
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
+                DAT_MouseState.resetMouseState2();
                 return;
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_HOST_GAME:
-                DAT_GameSynchronyState::instance.isHost = TRUE;
-                DAT_GameSynchronyState::instance.kickedAtTime = 0;
-                if (MACRO_CALL_MEMBER(
-                        OpenSHC::Synchrony::GameSynchronyState_Func::initializeDirectPlayAndCreateOrJoinSession,
-                        DAT_GameSynchronyState::ptr)(FALSE)
-                    >= 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                        DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-                    DAT_GameSynchronyState::instance.field_0x106ee4 = 1;
-                    DAT_GameCore::instance.menuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
-                    MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        OpenSHC::UI::Enums::MVT_LOBBY_MENU, 0);
-                    MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::InitSkirmishLobbyData)();
-                    Menu_LobbyMenu::instance.thousand = 0;
-                    MACRO_CALL(OpenSHC::OS_Func::_memset)(DAT_GameSynchronyState::instance.DAT_PlayerNames, 0,
-                        sizeof(DAT_GameSynchronyState::instance.DAT_PlayerNames));
-                    strcpy(DAT_GameSynchronyState::instance.DAT_PlayerNames[1],
-                        MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer,
-                            DAT_UserTextHandlerState::ptr)(0));
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::waitForMultiplayerHost,
-                        DAT_GameSynchronyState::ptr)();
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+                DAT_GameSynchronyState.isHost = TRUE;
+                DAT_GameSynchronyState.kickedAtTime = 0;
+                if (DAT_GameSynchronyState.initializeDirectPlayAndCreateOrJoinSession(FALSE) >= 0) {
+                    DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                    DAT_GameSynchronyState.field_0x106ee4 = 1;
+                    DAT_GameCore.menuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
+                    DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_LOBBY_MENU, 0);
+                    OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData();
+                    Menu_LobbyMenu.thousand = 0;
+                    OpenSHC::OS::_memset(
+                        DAT_GameSynchronyState.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState.DAT_PlayerNames));
+                    strcpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
+                    DAT_GameSynchronyState.waitForMultiplayerHost();
+                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
+                DAT_MouseState.resetMouseState2();
                 return;
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_EXIT:
             case OpenSHC::UI::ChooseNetworkServiceProvider::CNSPBA_EXIT_ALTUnk:
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Synchrony::GameSynchronyState_Func::disconnectDPlay, DAT_GameSynchronyState::ptr)();
-                DAT_GameSynchronyState::instance.kickedAtTime = 0;
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
+                DAT_GameSynchronyState.disconnectDPlay();
+                DAT_GameSynchronyState.kickedAtTime = 0;
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
+                DAT_MouseState.resetMouseState2();
                 return;
             }
         }

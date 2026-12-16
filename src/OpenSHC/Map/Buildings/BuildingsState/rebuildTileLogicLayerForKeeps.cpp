@@ -16,25 +16,24 @@ namespace Map {
         void BuildingsState::rebuildTileLogicLayerForKeeps()
         {
             for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != 0
-                    && DAT_BuildingDefinedData::instance
-                            .BuildingIsKeepArray[DAT_BuildingsState::instance.buildings[buildingID].buildingType]
+                if (DAT_BuildingsState.buildings[buildingID].logicalState != 0
+                    && DAT_BuildingDefinedData
+                            .BuildingIsKeepArray[DAT_BuildingsState.buildings[buildingID].buildingType]
                         != 0) {
                     int i = 0;
                     do {
-                        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData,
-                            DAT_TileMapState::ptr)(i, DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight);
-                        int const tile = DAT_ViewportRenderState::instance
-                                             .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].y
-                                                 + DAT_TileMapState::instance.buildingY]
+                        DAT_TileMapState.getBuildingSizeIndexMappingData(
+                            i, DAT_BuildingsState.buildings[buildingID].widthOrHeight);
+                        int const tile = DAT_ViewportRenderState
+                                             .translationMatrix[DAT_BuildingsState.buildings[buildingID].y
+                                                 + DAT_TileMapState.buildingY]
                                              .addXgetTile
-                            + DAT_BuildingsState::instance.buildings[buildingID].x
-                            + DAT_TileMapState::instance.buildingX;
-                        DAT_TileMapState::instance.LogicLayer[tile]
-                            = DAT_TileMapState::instance.LogicLayer[tile] & ~LogicHelpers::L_BUILDING
+                            + DAT_BuildingsState.buildings[buildingID].x + DAT_TileMapState.buildingX;
+                        DAT_TileMapState.LogicLayer[tile]
+                            = DAT_TileMapState.LogicLayer[tile] & ~LogicHelpers::L_BUILDING
                             | LogicHelpers::L_KEEP_NON_MANOR_HOUSE;
                         ++i;
-                    } while (i < DAT_TileMapState::instance.constructionTileCount);
+                    } while (i < DAT_TileMapState.constructionTileCount);
                 }
             }
         }

@@ -13,39 +13,37 @@ namespace UI {
             switch (scrollbarEvent) {
             case 1:
                 *minValue = 0;
-                *maxValue = DAT_MenuTextInputState::instance.fileListEntryCount
-                    - DAT_MenuTextInputState::instance.fileListVisibleRowCount;
-                *currentValue = DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset;
+                *maxValue = DAT_MenuTextInputState.fileListEntryCount - DAT_MenuTextInputState.fileListVisibleRowCount;
+                *currentValue = DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset;
                 return;
             case 2:
             case 3:
-                DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset = *currentValue;
+                DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset = *currentValue;
                 return;
             case 4:
-                *currentValue = DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset;
+                *currentValue = DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset;
                 return;
             case 7:
-                *currentValue = DAT_MenuTextInputState::instance.fileListVisibleRowCount - 1;
+                *currentValue = DAT_MenuTextInputState.fileListVisibleRowCount - 1;
                 return;
             case 5:
                 // Stores and returns here rather than through the shared store below, as the original does.
-                if (DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset > 0) {
-                    --DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset;
-                    *currentValue = DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset;
+                if (DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset > 0) {
+                    --DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset;
+                    *currentValue = DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset;
                     return;
                 }
                 break;
             case 6:
-                if (DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset
-                    < DAT_MenuTextInputState::instance.fileListEntryCount
-                        - DAT_MenuTextInputState::instance.fileListVisibleRowCount) {
-                    ++DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset;
+                if (DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset
+                    < DAT_MenuTextInputState.fileListEntryCount - DAT_MenuTextInputState.fileListVisibleRowCount) {
+                    ++DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset;
                 }
                 break;
             default:
                 return;
             }
-            *currentValue = DAT_MenuTextInputState::instance.menuLoadGameRelativeSelectionOffset;
+            *currentValue = DAT_MenuTextInputState.menuLoadGameRelativeSelectionOffset;
         }
 
     }

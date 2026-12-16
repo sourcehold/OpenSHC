@@ -13,7 +13,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2280
     BOOLEnum LandscapeState::lightUpTree(int tileUnk, int playerID)
     {
-        int const treeID = DAT_TileMapState::instance.OrganismLayer[tileUnk];
+        int const treeID = DAT_TileMapState.OrganismLayer[tileUnk];
         if (treeID >= countof(this->trees)) {
             return FALSE;
         }
@@ -26,18 +26,17 @@ namespace Map {
         case OpenSHC::Map::Trees::TT_TREE_DATE:
         case OpenSHC::Map::Trees::TT_TREE_COCONUT:
         case OpenSHC::Map::Trees::TT_TREE_CHERRY:
-            if (DAT_GameState::instance.mapAndTime.burningTreeCount >= 20) {
+            if (DAT_GameState.mapAndTime.burningTreeCount >= 20) {
                 return FALSE;
             }
             if (this->trees[treeID].stage < 3) {
                 return FALSE;
             }
             this->trees[treeID].stage = 6;
-            this->trees[treeID].stageTracker = DAT_OrganismDefinedData::instance.TreeStageLevels[treeType][treeType];
+            this->trees[treeID].stageTracker = DAT_OrganismDefinedData.TreeStageLevels[treeType][treeType];
             this->trees[treeID].field_0x98 = 20;
             this->trees[treeID].igniterPlayer = playerID;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::igniteFireAtTilesDistanceAway,
-                DAT_PathFindingState::ptr)(tileUnk, 2, playerID);
+            DAT_PathFindingState.igniteFireAtTilesDistanceAway(tileUnk, 2, playerID);
             return TRUE;
         case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
         case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:
@@ -60,8 +59,7 @@ namespace Map {
             this->trees[treeID].stage = 6;
             this->trees[treeID].field_0x98 = 20;
             this->trees[treeID].igniterPlayer = playerID;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::igniteFireAtTilesDistanceAway,
-                DAT_PathFindingState::ptr)(tileUnk, 1, playerID);
+            DAT_PathFindingState.igniteFireAtTilesDistanceAway(tileUnk, 1, playerID);
             return TRUE;
         }
         return FALSE;

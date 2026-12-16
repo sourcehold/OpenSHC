@@ -50,68 +50,58 @@ namespace UI {
         int fontSize = 16;
         BGR24 color = 0;
         TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-        int iconX = DAT_MenuHandlerState::instance.x + 30;
-        int titleX = DAT_MenuHandlerState::instance.x + 25;
-        int const iconY = DAT_MenuHandlerState::instance.y + 507;
-        int titleY = DAT_MenuHandlerState::instance.y + 467;
+        int iconX = DAT_MenuHandlerState.x + 30;
+        int titleX = DAT_MenuHandlerState.x + 25;
+        int const iconY = DAT_MenuHandlerState.y + 507;
+        int titleY = DAT_MenuHandlerState.y + 467;
         // "Armory"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_ARMOURY, 0),
-            titleX, titleY, alignment, color, fontSize, keepOffsetX, blendStrength);
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-        for (int iconIndex = 0; iconIndex < countof(DAT_ArmoryIconsPositionNudges::instance); ++iconIndex) {
-            Position const* const nudge = &DAT_ArmoryIconsPositionNudges::instance[iconIndex];
-            int const stock
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .currentResources[DAT_ArmoryMenuResourceTypes::instance[iconIndex]];
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_ARMOURY, 0), titleX, titleY,
+            alignment, color, fontSize, keepOffsetX, blendStrength);
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+        for (int iconIndex = 0; iconIndex < countof(DAT_ArmoryIconsPositionNudges); ++iconIndex) {
+            Position const* const nudge = &DAT_ArmoryIconsPositionNudges[iconIndex];
+            int const stock = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                  .currentResources[DAT_ArmoryMenuResourceTypes[iconIndex]];
             // an empty stock is drawn faded
             if (stock < 1) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
-                    DAT_ArmoryMenuResourceIcons::instance[iconIndex], nudge->x + iconX, nudge->y + iconY, 16);
+                DAT_TextureRenderCoreObject.renderGMWithBlending(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2,
+                    DAT_ArmoryMenuResourceIcons[iconIndex], nudge->x + iconX, nudge->y + iconY, 16);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                    DAT_ArmoryMenuResourceIcons::instance[iconIndex], nudge->x + iconX, nudge->y + iconY);
+                DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
+                    DAT_ArmoryMenuResourceIcons[iconIndex], nudge->x + iconX, nudge->y + iconY);
             }
             // a click on the icon opens the marketplace's trade tab for this weapon
-            if (DAT_MouseState::instance.leftClickStart) {
-                int const imageIndex = DAT_ArmoryMenuResourceIcons::instance[iconIndex]
-                    + GMFirstPictureIndex::instance[OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2] - 1;
-                BOOLEnum const clicked
-                    = MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
-                        nudge->x + iconX, nudge->y + iconY, DAT_GMImageHeaders::instance.imh[imageIndex].width,
-                        DAT_GMImageHeaders::instance.imh[imageIndex].height);
+            if (DAT_MouseState.leftClickStart) {
+                int const imageIndex = DAT_ArmoryMenuResourceIcons[iconIndex]
+                    + GMFirstPictureIndex[OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2] - 1;
+                BOOLEnum const clicked = DAT_MouseState.isMouseInsideBox(nudge->x + iconX, nudge->y + iconY,
+                    DAT_GMImageHeaders.imh[imageIndex].width, DAT_GMImageHeaders.imh[imageIndex].height);
                 if (clicked
-                    && DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    && DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .buildingEntryInfos[BEIE_MARKETPLACE]
                             .id
                         != 0) {
                     BOOLEnum const tradeable
-                        = MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::isResourceTypeTradeable,
-                            DAT_GameState::ptr)((ResourceType)DAT_ArmoryMenuResourceTypes::instance[iconIndex]);
+                        = DAT_GameState.isResourceTypeTradeable((ResourceType)DAT_ArmoryMenuResourceTypes[iconIndex]);
                     if (tradeable) {
-                        DAT_BuildingsState::instance.newSelectedBuildingID
-                            = DAT_GameState::instance
-                                  .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                        DAT_BuildingsState.newSelectedBuildingID
+                            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                   .buildingEntryInfos[BEIE_MARKETPLACE]
                                   .id;
-                        DAT_GameCore::instance.buildingandstatusmenuMenuTabToSwitchTo
+                        DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo
                             = OpenSHC::UI::Enums::BASMTT_MARKETPLACE_TRADE;
-                        MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                            OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
-                        DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            .marketSelectedResourceType
-                            = (ResourceTypeInt)DAT_ArmoryMenuResourceTypes::instance[iconIndex];
+                        DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
+                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                            .marketSelectedResourceType = (ResourceTypeInt)DAT_ArmoryMenuResourceTypes[iconIndex];
                     }
                 }
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                stock, iconX + 12, DAT_MenuHandlerState::instance.y + 559, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+            DAT_TextManagerObject.renderNumberToScreen2(
+                stock, iconX + 12, DAT_MenuHandlerState.y + 559, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
             iconX += 60;
         }
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }
 
 }

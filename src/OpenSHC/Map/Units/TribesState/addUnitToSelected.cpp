@@ -12,8 +12,8 @@ namespace Map {
         {
             int const bitFlagsIndex = unitID / 16;
             int const bitMaskIndex = unitID % 16;
-            DAT_UnitsState::instance.selectedUnitsBitFlags[bitFlagsIndex]
-                |= DAT_UnitSelectionDefinedData::instance.BitMaskHelper[bitMaskIndex];
+            DAT_UnitsState.selectedUnitsBitFlags[bitFlagsIndex]
+                |= DAT_UnitSelectionDefinedData.BitMaskHelper[bitMaskIndex];
         }
 
     }

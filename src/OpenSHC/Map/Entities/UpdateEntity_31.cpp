@@ -11,32 +11,29 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00402580
     void Entities::UpdateEntity_31()
     {
-        short const variant = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unitID_OR_seaGullID;
+        short const variant = DAT_EntityState.entityArray[DAT_CurrentEntityID].unitID_OR_seaGullID;
         if (variant == 0) {
-            if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
-                >= 16) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated >= 16) {
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState
                     = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 15;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 15;
             }
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-                = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated + 1;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
-                = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated * 2;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+                = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated + 1;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength
+                = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated * 2;
             return;
         }
         if (variant == 1) {
-            if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
-                >= 8) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated >= 8) {
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState
                     = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 7;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 7;
             }
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-                = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated
-                + 17;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
-                = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated * 3;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+                = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated + 17;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength
+                = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated * 3;
         }
     }
 

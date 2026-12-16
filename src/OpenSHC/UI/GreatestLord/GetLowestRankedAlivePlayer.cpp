@@ -12,14 +12,13 @@ namespace UI {
     int GreatestLord::GetLowestRankedAlivePlayer()
     {
         int _aliveLordCount = 0;
-        for (int _playerID = 1; _playerID < countof(DAT_GameState::instance.playerDataArray); ++_playerID) {
-            int const _aliveLord = MACRO_CALL_MEMBER(
-                OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(_playerID);
+        for (int _playerID = 1; _playerID < countof(DAT_GameState.playerDataArray); ++_playerID) {
+            int const _aliveLord = DAT_UnitsState.getAliveLordForPlayer(_playerID);
             if (_aliveLord) {
                 ++_aliveLordCount;
             }
         }
-        return MACRO_CALL(OpenSHC::UI::GreatestLord_Func::GetPlayerAtRank)(_aliveLordCount - 1);
+        return OpenSHC::UI::GreatestLord::GetPlayerAtRank(_aliveLordCount - 1);
     }
 
 }

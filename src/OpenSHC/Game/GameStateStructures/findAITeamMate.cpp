@@ -9,7 +9,7 @@ namespace Game {
     int GameStateStructures::findAITeamMate(int playerID)
     {
         for (int teamMateID = 0; teamMateID < 9; ++teamMateID) {
-            if (teamMateID != playerID && DAT_GameSynchronyState::instance.currentAIArray[teamMateID] != 0
+            if (teamMateID != playerID && DAT_GameSynchronyState.currentAIArray[teamMateID] != 0
                 && this->mapAndTime.playerTeams[playerID] == this->mapAndTime.playerTeams[teamMateID]) {
                 return teamMateID;
             }

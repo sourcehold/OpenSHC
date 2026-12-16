@@ -17,13 +17,13 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x005010E0
     void HoveredState::clearInvalidatedHoverStates()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
             return;
         }
         for (int i = 0; i < 20; ++i) {
             // a signed compare, though mapTimeInTicks is a uint
             if (this->elements[i].type != OpenSHC::Map::M_MAPPER_NULL
-                && (int)DAT_GameCore::instance.mapTimeInTicks >= this->elements[i].time) {
+                && (int)DAT_GameCore.mapTimeInTicks >= this->elements[i].time) {
                 this->elements[i].type = OpenSHC::Map::M_MAPPER_NULL;
             }
         }

@@ -17,12 +17,12 @@ namespace Map {
     void Buildings::VersionUpgradeOutpostField()
     {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0
-                && (DAT_BuildingsState::instance.buildings[buildingID].buildingType
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
+                && (DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_OUTPOST_EUROPEAN
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
+                    || DAT_BuildingsState.buildings[buildingID].buildingType
                         == OpenSHC::Map::Buildings::BT_OUTPOST_ARABIAN)) {
-                DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField = 0;
+                DAT_BuildingsState.buildings[buildingID].randomOutpostField = 0;
             }
         }
     }

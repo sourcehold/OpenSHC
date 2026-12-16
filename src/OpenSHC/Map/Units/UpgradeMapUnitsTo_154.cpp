@@ -13,13 +13,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B5A0
     void Units::UpgradeMapUnitsTo_154()
     {
-        for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < 2500;
-            ++DAT_CurrentUnitSlotID::instance) {
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState == Units::ULS_NORMAL
-                && (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].unitType == Units::UT_S_CATAPULT
-                    || DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].unitType
-                        == Units::UT_S_TREBUCHET)) {
-                DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].stoneAmmunition = 20;
+        for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < 2500; ++DAT_CurrentUnitSlotID) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState == Units::ULS_NORMAL
+                && (DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType == Units::UT_S_CATAPULT
+                    || DAT_UnitsState.units[DAT_CurrentUnitSlotID].unitType == Units::UT_S_TREBUCHET)) {
+                DAT_UnitsState.units[DAT_CurrentUnitSlotID].stoneAmmunition = 20;
             }
         }
     }

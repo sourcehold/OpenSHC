@@ -28,15 +28,14 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00502110
     void TileMapState::useLevelBrush(int tile, int y, uint brush, int unused)
     {
-        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
+        int const brushSize = DAT_TerrainDefinedData.BrushSizeArray[brush];
         int highest = 0;
         int lowest = 200;
         int const baseTile = tile;
         int const baseY = y;
         int index;
         for (index = 0; index < brushSize; index++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, &y, baseTile, baseY);
+            this->getTileForBrush(1, index, &tile, &y, baseTile, baseY);
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) == 0) {
                 int const height = this->HeightLayer[tile];
                 if (height > highest) {
@@ -52,8 +51,7 @@ namespace Map {
         tile = baseTile;
         y = baseY;
         for (index = 0; index < brushSize; index++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, &y, baseTile, baseY);
+            this->getTileForBrush(1, index, &tile, &y, baseTile, baseY);
             int const brushTile = tile;
             uint const logic = this->LogicLayer[brushTile];
             if ((logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
@@ -100,8 +98,7 @@ namespace Map {
             this->DAT_SomeY = brushY;
 
             MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL();
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(brushY, brushTile);
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(brushY, brushTile);
         }
     }
 

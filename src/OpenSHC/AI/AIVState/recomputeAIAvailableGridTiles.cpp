@@ -12,25 +12,25 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004EE830
     void AIVState::recomputeAIAvailableGridTiles(int playerID)
     {
-        DAT_GameState::instance.playerDataArray[playerID].algoTreeCooldownUnk = -1;
-        DAT_GameState::instance.playerDataArray[playerID].algoOasisCooldownUnk = -1;
-        DAT_GameState::instance.playerDataArray[playerID].algoBoulderCooldown = -1;
-        DAT_GameState::instance.playerDataArray[playerID].algoIronCooldown = -1;
-        DAT_GameState::instance.playerDataArray[playerID].algoOilCooldown = -1;
-        DAT_GameState::instance.playerDataArray[playerID].availableTreeGridTiles = 0;
-        DAT_GameState::instance.playerDataArray[playerID].availableOasisGridTiles = 0;
-        DAT_GameState::instance.playerDataArray[playerID].availableBoulderGridTiles = 0;
-        DAT_GameState::instance.playerDataArray[playerID].availableIronGridTiles = 0;
-        DAT_GameState::instance.playerDataArray[playerID].availableOilGridTiles = 0;
+        DAT_GameState.playerDataArray[playerID].algoTreeCooldownUnk = -1;
+        DAT_GameState.playerDataArray[playerID].algoOasisCooldownUnk = -1;
+        DAT_GameState.playerDataArray[playerID].algoBoulderCooldown = -1;
+        DAT_GameState.playerDataArray[playerID].algoIronCooldown = -1;
+        DAT_GameState.playerDataArray[playerID].algoOilCooldown = -1;
+        DAT_GameState.playerDataArray[playerID].availableTreeGridTiles = 0;
+        DAT_GameState.playerDataArray[playerID].availableOasisGridTiles = 0;
+        DAT_GameState.playerDataArray[playerID].availableBoulderGridTiles = 0;
+        DAT_GameState.playerDataArray[playerID].availableIronGridTiles = 0;
+        DAT_GameState.playerDataArray[playerID].availableOilGridTiles = 0;
         this->visitCount = 1;
         this->algBIndex = 1;
         this->algAIndex = 0;
-        int const campX = DAT_GameState::instance.playerDataArray[playerID]
+        int const campX = DAT_GameState.playerDataArray[playerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                               .xEntry
             / 5;
         this->heatMapXArray[0] = campX;
-        int const campY = DAT_GameState::instance.playerDataArray[playerID]
+        int const campY = DAT_GameState.playerDataArray[playerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                               .yEntry
             / 5;
@@ -49,9 +49,9 @@ namespace AI {
             // only the four cardinal directions
             for (int direction = 0; direction < 8; direction += 2) {
                 uint const gridX
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const gridY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
                 if (this->heatMaps[x][y].isNotNearEdgeUnk && (gridX > 79 || gridY > 79)) {
                     continue;
                 }
@@ -70,32 +70,32 @@ namespace AI {
                     if (this->heatMaps[gridX][gridY].highestTerrainHeight
                             - this->heatMaps[gridX][gridY].lowestTerrainHeight
                         < 12) {
-                        ++DAT_GameState::instance.playerDataArray[playerID].availableOilGridTiles;
+                        ++DAT_GameState.playerDataArray[playerID].availableOilGridTiles;
                     }
                 } else if (this->heatMaps[gridX][gridY].ironCount > 6 && blockedCount <= 4) {
                     if (this->heatMaps[gridX][gridY].highestTerrainHeight
                             - this->heatMaps[gridX][gridY].lowestTerrainHeight
                         < 12) {
-                        ++DAT_GameState::instance.playerDataArray[playerID].availableIronGridTiles;
+                        ++DAT_GameState.playerDataArray[playerID].availableIronGridTiles;
                     }
                 } else if (this->heatMaps[gridX][gridY].bouldersCount >= 8 && blockedCount == 0) {
                     if (this->heatMaps[gridX][gridY].highestTerrainHeight
                             - this->heatMaps[gridX][gridY].lowestTerrainHeight
                         < 40) {
-                        ++DAT_GameState::instance.playerDataArray[playerID].availableBoulderGridTiles;
+                        ++DAT_GameState.playerDataArray[playerID].availableBoulderGridTiles;
                     }
                 } else if (this->heatMaps[gridX][gridY].treeCount > 0 && blockedCount < 6) {
                     if (this->heatMaps[gridX][gridY].highestTerrainHeight
                             - this->heatMaps[gridX][gridY].lowestTerrainHeight
                         < 12) {
-                        ++DAT_GameState::instance.playerDataArray[playerID].availableTreeGridTiles;
+                        ++DAT_GameState.playerDataArray[playerID].availableTreeGridTiles;
                     }
                 } else if (this->heatMaps[gridX][gridY].oasisScrubCount >= 25
                     && this->heatMaps[gridX][gridY].oasisThickScrubCount >= 14 && blockedCount == 0
                     && this->heatMaps[gridX][gridY].highestTerrainHeight
                             - this->heatMaps[gridX][gridY].lowestTerrainHeight
                         < 12) {
-                    ++DAT_GameState::instance.playerDataArray[playerID].availableOasisGridTiles;
+                    ++DAT_GameState.playerDataArray[playerID].availableOasisGridTiles;
                 }
                 this->heatMaps[gridX][gridY].algorithmVisitCountUnk = this->visitCount + 1;
                 this->heatMapXArray[this->algBIndex] = gridX;
@@ -112,20 +112,20 @@ namespace AI {
         }
 
         // allow searching right away if there is anything to find
-        if (DAT_GameState::instance.playerDataArray[playerID].availableTreeGridTiles > 0) {
-            DAT_GameState::instance.playerDataArray[playerID].algoTreeCooldownUnk = 0;
+        if (DAT_GameState.playerDataArray[playerID].availableTreeGridTiles > 0) {
+            DAT_GameState.playerDataArray[playerID].algoTreeCooldownUnk = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].availableOasisGridTiles > 0) {
-            DAT_GameState::instance.playerDataArray[playerID].algoOasisCooldownUnk = 0;
+        if (DAT_GameState.playerDataArray[playerID].availableOasisGridTiles > 0) {
+            DAT_GameState.playerDataArray[playerID].algoOasisCooldownUnk = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].availableBoulderGridTiles > 0) {
-            DAT_GameState::instance.playerDataArray[playerID].algoBoulderCooldown = 0;
+        if (DAT_GameState.playerDataArray[playerID].availableBoulderGridTiles > 0) {
+            DAT_GameState.playerDataArray[playerID].algoBoulderCooldown = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].availableIronGridTiles > 0) {
-            DAT_GameState::instance.playerDataArray[playerID].algoIronCooldown = 0;
+        if (DAT_GameState.playerDataArray[playerID].availableIronGridTiles > 0) {
+            DAT_GameState.playerDataArray[playerID].algoIronCooldown = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].availableOilGridTiles > 0) {
-            DAT_GameState::instance.playerDataArray[playerID].algoOilCooldown = 0;
+        if (DAT_GameState.playerDataArray[playerID].availableOilGridTiles > 0) {
+            DAT_GameState.playerDataArray[playerID].algoOilCooldown = 0;
         }
     }
 

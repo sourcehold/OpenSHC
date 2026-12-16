@@ -14,12 +14,10 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00419630
     void Buildings::UpdateGoodBuildingStatue()
     {
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 0;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
     }
 
 }

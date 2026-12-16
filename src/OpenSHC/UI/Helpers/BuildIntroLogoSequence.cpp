@@ -12,23 +12,21 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004DB180
     void Helpers::BuildIntroLogoSequence(undefined4, undefined4)
     {
-        DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+        DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
         // "logo1.tgx"
-        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-            s_logo1_tgx_005a1f74);
+        DAT_TextureRenderCoreObject.loadGfxFile(s_logo1_tgx_005a1f74);
         // "logo2.tgx"
-        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-            s_logo2_tgx_005a1f68);
-        MACRO_CALL(UI::Credits_Func::AppendCreditsSegmentEndCommand)();
-        MACRO_CALL(UI::Credits_Func::AppendCreditsSoundEntry)(1, 0);
-        MACRO_CALL(UI::Credits_Func::AppendCreditsListTerminator)();
-        MACRO_CALL(UI::Credits_Func::AppendCreditsCommand)(18);
-        MACRO_CALL(UI::Credits_Func::AppendCreditsSoundStreamCommand)(20, 0);
-        MACRO_CALL(UI::Credits_Func::AppendCreditsSoundStreamCommand)(1, 60);
-        MACRO_CALL(UI::Credits_Func::AppendCreditsCommand)(19);
-        MACRO_CALL(UI::Credits_Func::AppendCreditsSoundStreamCommand)(20, 0);
-        MACRO_CALL(UI::Credits_Func::AppendCreditsPauseCommand)();
-        MACRO_CALL(UI::Credits_Func::AppendCreditsSoundStreamCommand)(8, 0);
+        DAT_TextureRenderCoreObject.loadGfxFile(s_logo2_tgx_005a1f68);
+        UI::Credits::AppendCreditsSegmentEndCommand();
+        UI::Credits::AppendCreditsSoundEntry(1, 0);
+        UI::Credits::AppendCreditsListTerminator();
+        UI::Credits::AppendCreditsCommand(18);
+        UI::Credits::AppendCreditsSoundStreamCommand(20, 0);
+        UI::Credits::AppendCreditsSoundStreamCommand(1, 60);
+        UI::Credits::AppendCreditsCommand(19);
+        UI::Credits::AppendCreditsSoundStreamCommand(20, 0);
+        UI::Credits::AppendCreditsPauseCommand();
+        UI::Credits::AppendCreditsSoundStreamCommand(8, 0);
     }
 
 }

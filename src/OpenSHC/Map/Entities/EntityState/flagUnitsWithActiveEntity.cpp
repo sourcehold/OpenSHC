@@ -14,7 +14,7 @@ namespace Map {
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
                 if (this->entityArray[entityID].logicalState == OpenSHC::Map::Entities::Enums::ELS_ACTIVE
                     && this->entityArray[entityID].unitID > 0) {
-                    DAT_UnitsState::instance.units[this->entityArray[entityID].unitID].field_0x39a = 1;
+                    DAT_UnitsState.units[this->entityArray[entityID].unitID].field_0x39a = 1;
                 }
             }
         }

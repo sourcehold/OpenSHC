@@ -25,17 +25,17 @@ namespace AI {
     BOOLEnum AICState::sendUnitsToAttackBreachedCastle(int attackingPlayerIndex)
     {
         int vector = 0;
-        if (DAT_GameState::instance.playerDataArray[attackingPlayerIndex].aiType == OpenSHC::AI::AIT_NULL) {
+        if (DAT_GameState.playerDataArray[attackingPlayerIndex].aiType == OpenSHC::AI::AIT_NULL) {
             return TRUE;
         }
 
         BOOLEnum sentUnitsToAttackLord = FALSE;
-        int const defendingLordID = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getAliveLordForPlayer,
-            DAT_UnitsState::ptr)(DAT_GameState::instance.playerDataArray[attackingPlayerIndex].attackedPlayerID);
+        int const defendingLordID = DAT_UnitsState.getAliveLordForPlayer(
+            DAT_GameState.playerDataArray[attackingPlayerIndex].attackedPlayerID);
 
-        for (int i = 0; i < countof(DAT_SkirmishDefinedData::instance.MaxBreachTribes); i++) {
-            int const tribeType = DAT_SkirmishDefinedData::instance.MaxBreachTribes[i].tribeType;
-            int const tribeCount = DAT_SkirmishDefinedData::instance.MaxBreachTribes[i].tribeCount;
+        for (int i = 0; i < countof(DAT_SkirmishDefinedData.MaxBreachTribes); i++) {
+            int const tribeType = DAT_SkirmishDefinedData.MaxBreachTribes[i].tribeType;
+            int const tribeCount = DAT_SkirmishDefinedData.MaxBreachTribes[i].tribeCount;
             if (tribeType == OpenSHC::AI::Tribes::AITI_BREACH_BASIC_07_01
                 || tribeType == OpenSHC::AI::Tribes::AITI_BREACH_BASIC_04_01
                 || tribeType == OpenSHC::AI::Tribes::AITI_BREACH_BASIC_03_01) {
@@ -43,58 +43,49 @@ namespace AI {
             }
 
             for (int j = 0; j < tribeCount; j++) {
-                int const tribeID
-                    = DAT_GameState::instance.playerDataArray[attackingPlayerIndex].aiTribeIDs[tribeType + j];
+                int const tribeID = DAT_GameState.playerDataArray[attackingPlayerIndex].aiTribeIDs[tribeType + j];
                 if (tribeID == 0) {
                     continue;
                 }
-                if (DAT_TribesState::instance.tribes[tribeID].uid
-                    != DAT_GameState::instance.playerDataArray[attackingPlayerIndex].aiTribeUIDs[j + tribeType]) {
+                if (DAT_TribesState.tribes[tribeID].uid
+                    != DAT_GameState.playerDataArray[attackingPlayerIndex].aiTribeUIDs[j + tribeType]) {
                     continue;
                 }
 
-                int const targetUnitID = DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID;
-                DAT_TribesState::instance.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_DEFENSIVE;
+                int const targetUnitID = DAT_TribesState.tribes[tribeID].selectionTargetUnitID;
+                DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_DEFENSIVE;
 
                 if (sentUnitsToAttackLord || defendingLordID == 0
                     || tribeType == OpenSHC::AI::Tribes::AITI_BREACH_08_01) {
-                    if (MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::giveSomeRaidCommand, this)(tribeID, tribeType)
-                        != 0) {
+                    if (this->giveSomeRaidCommand(tribeID, tribeType) != 0) {
                         continue;
                     }
 
                     if (tribeType == OpenSHC::AI::Tribes::AITI_BREACH_08_01) {
                         vector += 4;
                     }
-                    DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = OpenSHC::Map::Units::STBT_8;
-                    DAT_TribesState::instance.tribes[tribeID].unitStance
-                        = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
+                    DAT_TribesState.tribes[tribeID].tribeBehaviorType = OpenSHC::Map::Units::STBT_8;
+                    DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
 
-                    int attackedPlayerID
-                        = DAT_GameState::instance.playerDataArray[attackingPlayerIndex].attackedPlayerID;
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[targetUnitID].x,
-                        DAT_UnitsState::instance.units[targetUnitID].y,
-                        DAT_GameState::instance.mapAndTime.attackVectors[attackedPlayerID][vector].x,
-                        DAT_GameState::instance.mapAndTime.attackVectors[attackedPlayerID][vector].y);
+                    int attackedPlayerID = DAT_GameState.playerDataArray[attackingPlayerIndex].attackedPlayerID;
+                    DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(DAT_UnitsState.units[targetUnitID].x,
+                        DAT_UnitsState.units[targetUnitID].y,
+                        DAT_GameState.mapAndTime.attackVectors[attackedPlayerID][vector].x,
+                        DAT_GameState.mapAndTime.attackVectors[attackedPlayerID][vector].y);
 
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh > 4) {
-                        attackedPlayerID
-                            = DAT_GameState::instance.playerDataArray[attackingPlayerIndex].attackedPlayerID;
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction,
-                            DAT_TribesState::ptr)(tribeID,
-                            DAT_GameState::instance.mapAndTime.attackVectors[attackedPlayerID][vector].x,
-                            DAT_GameState::instance.mapAndTime.attackVectors[attackedPlayerID][vector].y, 0, 0,
+                    if (DAT_DirectionAlgorithmState.distanceHigh > 4) {
+                        attackedPlayerID = DAT_GameState.playerDataArray[attackingPlayerIndex].attackedPlayerID;
+                        DAT_TribesState.giveTribeMoveInstruction(tribeID,
+                            DAT_GameState.mapAndTime.attackVectors[attackedPlayerID][vector].x,
+                            DAT_GameState.mapAndTime.attackVectors[attackedPlayerID][vector].y, 0, 0,
                             OpenSHC::Map::Units::Instructions::UMSE_0);
                     }
                     vector += 1;
                 } else {
                     // Send units to attack lord
-                    int const lordY = DAT_UnitsState::instance.units[defendingLordID].y;
-                    int const lordX = DAT_UnitsState::instance.units[defendingLordID].x;
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction, DAT_TribesState::ptr)(
+                    int const lordY = DAT_UnitsState.units[defendingLordID].y;
+                    int const lordX = DAT_UnitsState.units[defendingLordID].x;
+                    if (DAT_TribesState.giveTribeMoveInstruction(
                             tribeID, lordX, lordY, 0, 0, OpenSHC::Map::Units::Instructions::UMSE_0)
                         == 0) {
                         return FALSE;

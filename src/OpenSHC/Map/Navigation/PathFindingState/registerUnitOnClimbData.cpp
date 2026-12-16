@@ -21,21 +21,21 @@ namespace Map {
                 return -1;
             }
             ++this->climbData[climbDataID].numberOfUnitsUsing;
-            DAT_UnitsState::instance.units[unitID].climbDataRelated = this->climbData[climbDataID].climbDataRelated;
+            DAT_UnitsState.units[unitID].climbDataRelated = this->climbData[climbDataID].climbDataRelated;
             // three tests and stores: one || test makes one store and loses the match
             if (this->climbData[climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_3Unk) {
-                DAT_UnitsState::instance.units[unitID].climbDataRelated = 0;
+                DAT_UnitsState.units[unitID].climbDataRelated = 0;
             }
             if (this->climbData[climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_4Unk) {
-                DAT_UnitsState::instance.units[unitID].climbDataRelated = 0;
+                DAT_UnitsState.units[unitID].climbDataRelated = 0;
             }
             if (this->climbData[climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_5Unk) {
-                DAT_UnitsState::instance.units[unitID].climbDataRelated = 0;
+                DAT_UnitsState.units[unitID].climbDataRelated = 0;
             }
             for (int slot = 0; slot < countof(this->climbData[climbDataID].unitIDs); ++slot) {
                 if (this->climbData[climbDataID].unitIDs[slot] == 0) {
                     this->climbData[climbDataID].unitIDs[slot] = unitID;
-                    this->climbData[climbDataID].unitUIDs[slot] = DAT_UnitsState::instance.units[unitID].uid;
+                    this->climbData[climbDataID].unitUIDs[slot] = DAT_UnitsState.units[unitID].uid;
                     break;
                 }
             }

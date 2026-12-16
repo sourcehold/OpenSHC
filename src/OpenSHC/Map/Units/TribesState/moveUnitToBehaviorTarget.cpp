@@ -23,108 +23,95 @@ namespace Map {
             uint x = 0;
             uint tile = 0;
             BOOLEnum found = FALSE;
-            int const tribeID = DAT_UnitsState::instance.units[unitID].tribeID;
-            if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_NORMAL
-                || DAT_UnitsState::instance.units[unitID].dying
-                || DAT_UnitsState::instance.units[unitID].usingTeleport != 0
-                || DAT_UnitsState::instance.units[unitID].field_0x413 != 0
-                || DAT_GameSynchronyState::instance
-                        .currentPlayerFullIDArray[DAT_UnitsState::instance.units[unitID].owner]
-                    != -1) {
+            int const tribeID = DAT_UnitsState.units[unitID].tribeID;
+            if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_NORMAL
+                || DAT_UnitsState.units[unitID].dying || DAT_UnitsState.units[unitID].usingTeleport != 0
+                || DAT_UnitsState.units[unitID].field_0x413 != 0
+                || DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_UnitsState.units[unitID].owner] != -1) {
                 return FALSE;
             }
             if (behaviorType == Map::Units::STBT_0x3f2) {
-                if (MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::findEnemyWalls, DAT_TroopValueState::ptr)(
-                        unitID)) {
-                    x = DAT_TroopValueState::instance.x;
-                    y = DAT_TroopValueState::instance.y;
-                    tile = DAT_TroopValueState::instance.tile;
+                if (DAT_TroopValueState.findEnemyWalls(unitID)) {
+                    x = DAT_TroopValueState.x;
+                    y = DAT_TroopValueState.y;
+                    tile = DAT_TroopValueState.tile;
                     found = TRUE;
                 }
             } else if (behaviorType == Map::Units::STBT_0x3f5) {
-                if (MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::findEnemyBuildingsClosestToUnit,
-                        DAT_TroopValueState::ptr)(unitID)) {
-                    x = DAT_TroopValueState::instance.x;
-                    y = DAT_TroopValueState::instance.y;
-                    tile = DAT_TroopValueState::instance.tile;
+                if (DAT_TroopValueState.findEnemyBuildingsClosestToUnit(unitID)) {
+                    x = DAT_TroopValueState.x;
+                    y = DAT_TroopValueState.y;
+                    tile = DAT_TroopValueState.tile;
                     found = TRUE;
                 }
             } else if (behaviorType == Map::Units::STBT_0x3fb) {
-                if (MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::calculateTile2PeoplValueClosestToUnit,
-                        DAT_TroopValueState::ptr)(unitID)) {
-                    x = DAT_TroopValueState::instance.x;
-                    y = DAT_TroopValueState::instance.y;
-                    tile = DAT_TroopValueState::instance.tile;
+                if (DAT_TroopValueState.calculateTile2PeoplValueClosestToUnit(unitID)) {
+                    x = DAT_TroopValueState.x;
+                    y = DAT_TroopValueState.y;
+                    tile = DAT_TroopValueState.tile;
                     found = TRUE;
-                } else if (MACRO_CALL_MEMBER(
-                               Map::Units::TroopValueState_Func::findEnemyWalls, DAT_TroopValueState::ptr)(unitID)) {
+                } else if (DAT_TroopValueState.findEnemyWalls(unitID)) {
                     if (this->tribes[tribeID].selectionTargetUnitID == unitID) {
-                        DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = Map::Units::STBT_0x3f2;
+                        DAT_TribesState.tribes[tribeID].tribeBehaviorType = Map::Units::STBT_0x3f2;
                     }
-                    DAT_UnitsState::instance.units[unitID].unknownDigMoatOrWallAttackFlag1015 = Map::Units::STBT_0x3f2;
-                    x = DAT_TroopValueState::instance.x;
-                    y = DAT_TroopValueState::instance.y;
-                    tile = DAT_TroopValueState::instance.tile;
+                    DAT_UnitsState.units[unitID].unknownDigMoatOrWallAttackFlag1015 = Map::Units::STBT_0x3f2;
+                    x = DAT_TroopValueState.x;
+                    y = DAT_TroopValueState.y;
+                    tile = DAT_TroopValueState.tile;
                     found = TRUE;
                 }
             } else if (behaviorType == Map::Units::STBT_0x3fd) {
-                if (MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::findEnemyLord, DAT_TroopValueState::ptr)(
-                        unitID)) {
-                    x = DAT_TroopValueState::instance.x;
-                    y = DAT_TroopValueState::instance.y;
-                    tile = DAT_TroopValueState::instance.tile;
+                if (DAT_TroopValueState.findEnemyLord(unitID)) {
+                    x = DAT_TroopValueState.x;
+                    y = DAT_TroopValueState.y;
+                    tile = DAT_TroopValueState.tile;
                     found = TRUE;
                 }
             } else if (behaviorType == Map::Units::STBT_0x3f6) {
-                if (MACRO_CALL_MEMBER(
-                        Map::Units::TroopValueState_Func::findEnemyTowersOrGates, DAT_TroopValueState::ptr)(unitID)) {
-                    x = DAT_TroopValueState::instance.x;
-                    y = DAT_TroopValueState::instance.y;
-                    tile = DAT_TroopValueState::instance.tile;
+                if (DAT_TroopValueState.findEnemyTowersOrGates(unitID)) {
+                    x = DAT_TroopValueState.x;
+                    y = DAT_TroopValueState.y;
+                    tile = DAT_TroopValueState.tile;
                     found = TRUE;
                 }
             } else if (behaviorType == Map::Units::STBT_0x413) {
-                if (MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getClosestWideValueBasedOnPlayer,
-                        DAT_TroopValueState::ptr)(unitID)) {
-                    x = DAT_TroopValueState::instance.x;
-                    y = DAT_TroopValueState::instance.y;
-                    tile = DAT_TroopValueState::instance.tile;
+                if (DAT_TroopValueState.getClosestWideValueBasedOnPlayer(unitID)) {
+                    x = DAT_TroopValueState.x;
+                    y = DAT_TroopValueState.y;
+                    tile = DAT_TroopValueState.tile;
                     found = TRUE;
                 }
             } else if (behaviorType == Map::Units::STBT_0x414) {
-                if (MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getClosestWideValueBasedOnPlayer,
-                        DAT_TroopValueState::ptr)(unitID)) {
-                    x = DAT_TroopValueState::instance.x;
-                    y = DAT_TroopValueState::instance.y;
-                    tile = DAT_TroopValueState::instance.tile;
+                if (DAT_TroopValueState.getClosestWideValueBasedOnPlayer(unitID)) {
+                    x = DAT_TroopValueState.x;
+                    y = DAT_TroopValueState.y;
+                    tile = DAT_TroopValueState.tile;
                     found = TRUE;
                 }
             } else if (behaviorType == Map::Units::STBT_0x3f7) {
-                if (MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::findNearestDiggableMoatPoint,
-                        DAT_TroopValueState::ptr)(unitID)) {
-                    x = DAT_TroopValueState::instance.x;
-                    y = DAT_TroopValueState::instance.y;
-                    tile = DAT_TroopValueState::instance.tile;
+                if (DAT_TroopValueState.findNearestDiggableMoatPoint(unitID)) {
+                    x = DAT_TroopValueState.x;
+                    y = DAT_TroopValueState.y;
+                    tile = DAT_TroopValueState.tile;
                     found = TRUE;
                 }
             }
-            DAT_UnitsState::instance.units[unitID].targetedBuildingTile = 0;
+            DAT_UnitsState.units[unitID].targetedBuildingTile = 0;
             if (!found) {
                 return FALSE;
             }
-            short const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-            DAT_UnitsState::instance.units[unitID].attackAtTileY = tileY;
-            DAT_UnitsState::instance.units[unitID].targetedBuildingTile = tile;
-            DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
-            DAT_UnitsState::instance.units[unitID].attackAtTileX
-                = tile - DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
-            if (DAT_UnitsState::instance.units[unitID].selectionTargetUnitID == unitID) {
-                this->tribes[tribeID].targetX = DAT_UnitsState::instance.units[unitID].attackAtTileX;
-                this->tribes[tribeID].targetY = DAT_UnitsState::instance.units[unitID].attackAtTileY;
+            short const tileY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+            DAT_UnitsState.units[unitID].attackAtTileY = tileY;
+            DAT_UnitsState.units[unitID].targetedBuildingTile = tile;
+            DAT_UnitsState.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
+            DAT_UnitsState.units[unitID].attackAtTileX
+                = tile - DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile;
+            if (DAT_UnitsState.units[unitID].selectionTargetUnitID == unitID) {
+                this->tribes[tribeID].targetX = DAT_UnitsState.units[unitID].attackAtTileX;
+                this->tribes[tribeID].targetY = DAT_UnitsState.units[unitID].attackAtTileY;
             }
-            if (!MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::stopUnitIfNextToTarget, DAT_UnitsState::ptr)(unitID)) {
-                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
-                    unitID, x, y, 0);
+            if (!DAT_UnitsState.stopUnitIfNextToTarget(unitID)) {
+                DAT_UnitsState.setDestinationForUnit(unitID, x, y, 0);
             }
             return TRUE;
         }

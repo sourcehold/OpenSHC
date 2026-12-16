@@ -14,14 +14,12 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AE010
         void Allies::ProcessAllyDeniesRequest(int fromPlayerID, int toPlayerID)
         {
-            DAT_GameState::instance.playerDataArray[toPlayerID].goodsRequestTypeByPlayer[fromPlayerID] = 0;
-            DAT_GameState::instance.playerDataArray[toPlayerID].goodsRequestAmountByPlayer[fromPlayerID] = 0;
-            if (fromPlayerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                strcpy(DAT_GameSynchronyState::instance.receivedChatMessage,
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        DE::SHCDE::TEXT_ALLIES2, 0));
-                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::addChatMessageToDisplayList,
-                    DAT_GameSynchronyState::ptr)(fromPlayerID, 0);
+            DAT_GameState.playerDataArray[toPlayerID].goodsRequestTypeByPlayer[fromPlayerID] = 0;
+            DAT_GameState.playerDataArray[toPlayerID].goodsRequestAmountByPlayer[fromPlayerID] = 0;
+            if (fromPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                strcpy(DAT_GameSynchronyState.receivedChatMessage,
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_ALLIES2, 0));
+                DAT_GameSynchronyState.addChatMessageToDisplayList(fromPlayerID, 0);
             }
         }
 

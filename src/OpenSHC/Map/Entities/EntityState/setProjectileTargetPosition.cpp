@@ -24,11 +24,9 @@ namespace Map {
             this->entityArray[entityID].targetY = targetY;
             this->entityArray[entityID].targetZ = targetZ;
             this->entityArray[entityID].heightDifference = targetZ - height;
-            MACRO_CALL_MEMBER(Navigation::DirectionAlgorithmState_Func::somethingWithProjectileDistance,
-                DAT_DirectionAlgorithmState::ptr)(x, y, targetX, targetY);
-            this->entityArray[entityID].orientation = DAT_DirectionAlgorithmState::instance.orientation;
-            MACRO_CALL_MEMBER(EntityState_Func::initializeProjectileVelocities, this)(
-                entityID, x, y, height, targetX, targetY, targetZ);
+            DAT_DirectionAlgorithmState.somethingWithProjectileDistance(x, y, targetX, targetY);
+            this->entityArray[entityID].orientation = DAT_DirectionAlgorithmState.orientation;
+            this->initializeProjectileVelocities(entityID, x, y, height, targetX, targetY, targetZ);
         }
 
     }

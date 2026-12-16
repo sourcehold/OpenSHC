@@ -29,10 +29,10 @@ namespace Synchrony {
                     strcat(this->shellExecuteTarget, s___005a6f60);
                 }
                 strcat(this->shellExecuteTarget, s_aphex_exe_005a6f54);
-                FILE* _file = MACRO_CALL(OS_Func::_fopen)(this->shellExecuteTarget, s_rb_005a4e18);
+                FILE* _file = OS::_fopen(this->shellExecuteTarget, s_rb_005a4e18);
                 if (_file != (FILE*)0) {
                     this->gameSpyArcadeAvailable = 1;
-                    MACRO_CALL(OS_Func::_fclose)(_file);
+                    OS::_fclose(_file);
                 }
             }
         }

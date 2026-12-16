@@ -17,21 +17,20 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00464E80
         EuroRecruitableState BuildingAndStatusMenu::GetUnitRecruitPermission(UnitType unitType)
         {
-            if (!DAT_GameState::instance.mapAndTime.mercRecruitable[unitType - Map::Units::UT_A_ARCHER]) {
+            if (!DAT_GameState.mapAndTime.mercRecruitable[unitType - Map::Units::UT_A_ARCHER]) {
                 return Map::Units::ERS_NOT_ALLOWED_TO_RECRUIT;
             }
-            int const player = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-            if (DAT_GameState::instance.playerDataArray[player].armySize
-                    + DAT_GameState::instance.playerDataArray[player].count_2
-                >= DAT_GameState::instance.mapAndTime.armySizeLimit) {
+            int const player = DAT_GameSynchronyState.currentPlayerSlotID;
+            if (DAT_GameState.playerDataArray[player].armySize + DAT_GameState.playerDataArray[player].count_2
+                >= DAT_GameState.mapAndTime.armySizeLimit) {
                 return Map::Units::ERS_UNABLE_BECAUSE_MAX_ARMY;
             }
-            if (DAT_GameState::instance.playerDataArray[player].currentResources[Game::Resources::RT_GOLD]
-                < DAT_TroopDefinedData::instance.NonEuroUnitCost[unitType - Map::Units::UT_A_ARCHER]) {
+            if (DAT_GameState.playerDataArray[player].currentResources[Game::Resources::RT_GOLD]
+                < DAT_TroopDefinedData.NonEuroUnitCost[unitType - Map::Units::UT_A_ARCHER]) {
                 return Map::Units::ERS_CAN_NOT_RECRUIT;
             }
-            if (DAT_GameState::instance.playerDataArray[player].availablePeasantsOrHousedPeasants
-                    - DAT_GameState::instance.playerDataArray[player].count
+            if (DAT_GameState.playerDataArray[player].availablePeasantsOrHousedPeasants
+                    - DAT_GameState.playerDataArray[player].count
                 <= 0) {
                 return Map::Units::ERS_UNABLE_MISSING_PEASANTS;
             }

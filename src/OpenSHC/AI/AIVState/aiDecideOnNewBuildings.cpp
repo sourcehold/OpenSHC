@@ -11,7 +11,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F15C0
     void AIVState::aiDecideOnNewBuildings(int playerID)
     {
-        int const aivID = DAT_GameState::instance.playerDataArray[playerID].aivID;
+        int const aivID = DAT_GameState.playerDataArray[playerID].aivID;
         BOOLEnum isPausing = FALSE;
 
         if (aivID <= 0) {
@@ -20,20 +20,19 @@ namespace AI {
 
         int stepIncrement = 1;
 
-        if (DAT_GameState::instance.playerDataArray[playerID].resourceRebuildDelay != 0) {
-            ++DAT_GameState::instance.playerDataArray[playerID].resourceRebuildDelay;
-            if (DAT_GameState::instance.playerDataArray[playerID].resourceRebuildDelay
-                < MACRO_CALL_MEMBER(AICState_Func::getResourceRebuildDelay, DAT_AICState::ptr)(playerID)) {
+        if (DAT_GameState.playerDataArray[playerID].resourceRebuildDelay != 0) {
+            ++DAT_GameState.playerDataArray[playerID].resourceRebuildDelay;
+            if (DAT_GameState.playerDataArray[playerID].resourceRebuildDelay
+                < DAT_AICState.getResourceRebuildDelay(playerID)) {
                 return;
             }
-            DAT_GameState::instance.playerDataArray[playerID].resourceRebuildDelay = 0;
+            DAT_GameState.playerDataArray[playerID].resourceRebuildDelay = 0;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] > 16000) {
+        if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] > 16000) {
             // rich
             stepIncrement = 2;
-        } else if (DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
-            > 5000) {
+        } else if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] > 5000) {
             stepIncrement = 1;
         } else {
             // poor
@@ -44,53 +43,50 @@ namespace AI {
         }
         this->aivs[aivID].aivPoorCounter = 0;
 
-        ++DAT_GameState::instance.playerDataArray[playerID].aiResourceBuildingFocusIndicator;
-        if (DAT_GameState::instance.playerDataArray[playerID].aiResourceBuildingFocusIndicator >= 5) {
-            DAT_GameState::instance.playerDataArray[playerID].aiResourceBuildingFocusIndicator = 0;
+        ++DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator;
+        if (DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator >= 5) {
+            DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator = 0;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 0) {
-            if (!MACRO_CALL_MEMBER(AICState_Func::shouldDestroyWoodCutterUnk, DAT_AICState::ptr)(playerID)
-                && MACRO_CALL_MEMBER(AICState_Func::aiShouldBuildWoodcutter, DAT_AICState::ptr)(playerID)) {
-                MACRO_CALL_MEMBER(AIVState_Func::aiPlaceWoodcuttershut, this)(playerID);
+        if (DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 0) {
+            if (!DAT_AICState.shouldDestroyWoodCutterUnk(playerID) && DAT_AICState.aiShouldBuildWoodcutter(playerID)) {
+                this->aiPlaceWoodcuttershut(playerID);
             }
-        } else if (DAT_GameState::instance.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 1) {
-            if (MACRO_CALL_MEMBER(AICState_Func::aiShouldBuildFarm, DAT_AICState::ptr)(playerID)
-                && MACRO_CALL_MEMBER(AIVState_Func::aiPlaceFarm, this)(playerID,
-                    (MappersEnum)MACRO_CALL_MEMBER(AICState_Func::aiFarmChoice, DAT_AICState::ptr)(playerID))) {
-                MACRO_CALL_MEMBER(AICState_Func::setNextFarmTypeToBuild, DAT_AICState::ptr)(playerID);
+        } else if (DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 1) {
+            if (DAT_AICState.aiShouldBuildFarm(playerID)
+                && this->aiPlaceFarm(playerID, (MappersEnum)DAT_AICState.aiFarmChoice(playerID))) {
+                DAT_AICState.setNextFarmTypeToBuild(playerID);
             }
-        } else if (DAT_GameState::instance.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 2) {
-            if (MACRO_CALL_MEMBER(AICState_Func::aiShouldBuildQuarry, DAT_AICState::ptr)(playerID)) {
-                MACRO_CALL_MEMBER(AIVState_Func::aiPlaceQuarryAndOxtether, this)(playerID);
+        } else if (DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 2) {
+            if (DAT_AICState.aiShouldBuildQuarry(playerID)) {
+                this->aiPlaceQuarryAndOxtether(playerID);
             }
-            if (MACRO_CALL_MEMBER(AICState_Func::aiRequiresExtraOxtethers, DAT_AICState::ptr)(playerID)) {
-                MACRO_CALL_MEMBER(AIVState_Func::aiPlaceAdditionalOxtether, this)(playerID);
+            if (DAT_AICState.aiRequiresExtraOxtethers(playerID)) {
+                this->aiPlaceAdditionalOxtether(playerID);
             }
-        } else if (DAT_GameState::instance.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 3) {
-            if (MACRO_CALL_MEMBER(AICState_Func::aiShouldBuildIronMine, DAT_AICState::ptr)(playerID)) {
-                MACRO_CALL_MEMBER(AIVState_Func::aiPlaceIronMine, this)(playerID);
+        } else if (DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 3) {
+            if (DAT_AICState.aiShouldBuildIronMine(playerID)) {
+                this->aiPlaceIronMine(playerID);
             }
-        } else if (DAT_GameState::instance.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 4) {
-            if (MACRO_CALL_MEMBER(AICState_Func::aiShouldBuildPitchrig, DAT_AICState::ptr)(playerID)) {
-                MACRO_CALL_MEMBER(AIVState_Func::aiPlacePitchrig, this)(playerID);
+        } else if (DAT_GameState.playerDataArray[playerID].aiResourceBuildingFocusIndicator == 4) {
+            if (DAT_AICState.aiShouldBuildPitchrig(playerID)) {
+                this->aiPlacePitchrig(playerID);
             }
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].aivCurrentPause != 0) {
+        if (DAT_GameState.playerDataArray[playerID].aivCurrentPause != 0) {
             if (stepIncrement > 1) {
-                DAT_GameState::instance.playerDataArray[playerID].aivCurrentPause = 0;
+                DAT_GameState.playerDataArray[playerID].aivCurrentPause = 0;
             } else {
-                --DAT_GameState::instance.playerDataArray[playerID].aivCurrentPause;
+                --DAT_GameState.playerDataArray[playerID].aivCurrentPause;
             }
             isPausing = TRUE;
         } else {
-            int const pauseStep
-                = DAT_GameState::instance.playerDataArray[playerID]
-                      .aivPauses[DAT_GameState::instance.playerDataArray[playerID].aivCurrentPauseIndex];
+            int const pauseStep = DAT_GameState.playerDataArray[playerID]
+                                      .aivPauses[DAT_GameState.playerDataArray[playerID].aivCurrentPauseIndex];
             if (pauseStep > 0 && this->aivs[aivID].currentStepGoal >= pauseStep) {
-                DAT_GameState::instance.playerDataArray[playerID].aivCurrentPause
-                    = DAT_GameState::instance.playerDataArray[playerID].aivPauseDelay;
-                ++DAT_GameState::instance.playerDataArray[playerID].aivCurrentPauseIndex;
+                DAT_GameState.playerDataArray[playerID].aivCurrentPause
+                    = DAT_GameState.playerDataArray[playerID].aivPauseDelay;
+                ++DAT_GameState.playerDataArray[playerID].aivCurrentPauseIndex;
                 return;
             }
             // the step goal can advance by 2 when the player is rich
@@ -98,17 +94,17 @@ namespace AI {
         }
 
         if (this->aivs[aivID].aivSubType == 0) {
-            MACRO_CALL_MEMBER(AIVState_Func::executeDefaultCastleAIV, this)(playerID, isPausing);
-        } else if (!MACRO_CALL_MEMBER(AICState_Func::destroyHouse, DAT_AICState::ptr)(playerID)) {
+            this->executeDefaultCastleAIV(playerID, isPausing);
+        } else if (!DAT_AICState.destroyHouse(playerID)) {
             for (int step = 1; step <= this->aivs[aivID].totalSteps && step <= this->aivs[aivID].currentStepGoal;
                 ++step) {
-                if (MACRO_CALL_MEMBER(AIVState_Func::aiPlaceAIVBuilding, this)(playerID, step, isPausing)) {
+                if (this->aiPlaceAIVBuilding(playerID, step, isPausing)) {
                     break;
                 }
             }
         }
-        MACRO_CALL_MEMBER(AIVState_Func::aiPlaceFlag, this)(playerID);
-        MACRO_CALL_MEMBER(AIVState_Func::aiPlaceBrazier, this)(playerID);
+        this->aiPlaceFlag(playerID);
+        this->aiPlaceBrazier(playerID);
     }
 
 }

@@ -14,14 +14,12 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00471000
         void PencilRenderCore::drawBlendedBlackBox(int left, int top, int right, int bottom, int blendStrengh)
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::setupPencilSurface, this)();
-            BOOLEnum const _drawReady = MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::PencilRenderCore_Func::setupPencil, this)(left, top, right, bottom, 0);
+            this->setupPencilSurface();
+            BOOLEnum const _drawReady = this->setupPencil(left, top, right, bottom, 0);
             if (!_drawReady) {
                 return;
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::TextureRenderCore_Func::renderBlendedBlackBox, DAT_TextureRenderCoreObject::ptr)(
+            DAT_TextureRenderCoreObject.renderBlendedBlackBox(
                 this->drawStartX, this->drawStartY, this->drawEndX, this->drawEndY, blendStrengh);
         }
 

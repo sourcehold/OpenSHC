@@ -9,8 +9,8 @@ namespace UI {
     MenuView::MenuView(MenuViewType menuType)
     {
         this->menuID = menuType;
-        this->nextMenuViewPtr = DAT_MenuViewStackTop::instance;
-        DAT_MenuViewStackTop::instance = this;
+        this->nextMenuViewPtr = DAT_MenuViewStackTop;
+        DAT_MenuViewStackTop = this;
     }
 
 }

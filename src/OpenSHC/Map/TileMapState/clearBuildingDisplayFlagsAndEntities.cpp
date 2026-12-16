@@ -16,19 +16,17 @@ namespace Map {
     void TileMapState::clearBuildingDisplayFlagsAndEntities(int buildingID, int destroyEntities)
     {
         int buildingSizeTileIndex = 0;
-        int buildingX = DAT_BuildingsState::instance.buildings[buildingID].x;
-        int buildingY = DAT_BuildingsState::instance.buildings[buildingID].y;
-        uint widthOrHeight = DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight;
+        int buildingX = DAT_BuildingsState.buildings[buildingID].x;
+        int buildingY = DAT_BuildingsState.buildings[buildingID].y;
+        uint widthOrHeight = DAT_BuildingsState.buildings[buildingID].widthOrHeight;
 
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                buildingSizeTileIndex, widthOrHeight);
-            int tileUnk = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + buildingY].addXgetTile
+            this->getBuildingSizeIndexMappingData(buildingSizeTileIndex, widthOrHeight);
+            int tileUnk = DAT_ViewportRenderState.translationMatrix[this->buildingY + buildingY].addXgetTile
                 + this->buildingX + buildingX;
             this->MiscDisplayLayer[tileUnk] &= ~MD_BUILDING_TILES;
             if (destroyEntities == 1) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Entities::EntityState_Func::destroyEntitiesOnTile, DAT_EntityState::ptr)(tileUnk);
+                DAT_EntityState.destroyEntitiesOnTile(tileUnk);
             }
             buildingSizeTileIndex++;
         } while (buildingSizeTileIndex < this->constructionTileCount);

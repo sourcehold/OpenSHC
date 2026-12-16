@@ -21,11 +21,9 @@ namespace UI {
     void BuildingMenus::RenderBuildingMenu_Ironmine()
     {
         // "Iron Mine"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_IRON_MINE, 0),
-            DAT_MenuHandlerState::instance.x + 25, DAT_MenuHandlerState::instance.y + 467, OpenSHC::Text::TTA_LEFT, 0,
-            16, FALSE, 0);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_IRON_MINE, 0),
+            DAT_MenuHandlerState.x + 25, DAT_MenuHandlerState.y + 467, OpenSHC::Text::TTA_LEFT, 0, 16, FALSE, 0);
     }
 
 }

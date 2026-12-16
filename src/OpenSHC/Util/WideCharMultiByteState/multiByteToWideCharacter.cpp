@@ -9,8 +9,8 @@ namespace Util {
     int WideCharMultiByteState::multiByteToWideCharacter(LPWSTR lpWideCharStr, LPCSTR lpMultiByteStr)
     {
         int const numberOfBytes = strlen(lpMultiByteStr) + 1; // includes null terminator
-        return MultiByteToWideChar(DAT_TextManagerObject::instance.codePage, MB_PRECOMPOSED, lpMultiByteStr,
-            numberOfBytes, lpWideCharStr, numberOfBytes);
+        return MultiByteToWideChar(DAT_TextManagerObject.codePage, MB_PRECOMPOSED, lpMultiByteStr, numberOfBytes,
+            lpWideCharStr, numberOfBytes);
     }
 
 }

@@ -10,21 +10,21 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D48F0
     void AICState::aiBuyAndSellGoods(int playerID)
     {
-        int marketID = DAT_GameState::instance.playerDataArray[playerID]
+        int marketID = DAT_GameState.playerDataArray[playerID]
                            .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MARKETPLACE]
                            .id;
-        DAT_GameState::instance.playerDataArray[playerID].hasMarketUnk = 0;
+        DAT_GameState.playerDataArray[playerID].hasMarketUnk = 0;
         if (marketID != 0)
-            DAT_GameState::instance.playerDataArray[playerID].hasMarketUnk = 1;
-        if (DAT_GameState::instance.playerDataArray[playerID].hasMarketUnk == 0)
+            DAT_GameState.playerDataArray[playerID].hasMarketUnk = 1;
+        if (DAT_GameState.playerDataArray[playerID].hasMarketUnk == 0)
             return;
 
-        DAT_GameState::instance.playerDataArray[playerID].willBuy ^= TRUE;
-        if (!DAT_GameState::instance.playerDataArray[playerID].willBuy) {
-            MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sellExcessGoods, this)(playerID);
+        DAT_GameState.playerDataArray[playerID].willBuy ^= TRUE;
+        if (!DAT_GameState.playerDataArray[playerID].willBuy) {
+            this->sellExcessGoods(playerID);
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::buyRequiredGoods, this)(playerID);
+        this->buyRequiredGoods(playerID);
     }
 
 }

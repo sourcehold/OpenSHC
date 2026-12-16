@@ -14,31 +14,27 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004EFAB0
     void AIVState::aiPlaceWoodcuttershut(int playerID)
     {
-        if (!MACRO_CALL_MEMBER(Game::GameStateStructures_Func::checkRequiredResourcesForBuildingOrPlanToBuy,
-                DAT_GameState::ptr)(Map::M_MAPPER_WOODSMAN, playerID, FALSE)
-            || DAT_BuildingsState::instance.unknownCountdown01 < 20) {
+        if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(Map::M_MAPPER_WOODSMAN, playerID, FALSE)
+            || DAT_BuildingsState.unknownCountdown01 < 20) {
             return;
         }
-        MACRO_CALL_MEMBER(AIVState_Func::findAppropriateWoodCutterGridLocation, this)(playerID);
+        this->findAppropriateWoodCutterGridLocation(playerID);
         if (this->buildingApproriateGridXPosition == -1) {
             return;
         }
         this->heatMaps[(uint)this->buildingApproriateGridXPosition][this->buildingAppropriateGridYPosition]
             .woodRelatedCountdownTo0 = 4;
         // search around the result of the woodcutter search
-        MACRO_CALL_MEMBER(AIVState_Func::findSuitableGridLocationFittingCriteria, this)(
+        this->findSuitableGridLocationFittingCriteria(
             this->buildingApproriateGridXPosition, this->buildingAppropriateGridYPosition);
         if (this->buildingApproriateGridXPosition == -1) {
             return;
         }
         ++this->heatMaps[(uint)this->buildingApproriateGridXPosition][this->buildingAppropriateGridYPosition]
               .structureCount;
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID,
-            this->buildingApproriateGridXPosition * 5, this->buildingAppropriateGridYPosition * 5,
-            Map::M_MAPPER_WOODSMAN,
-            MACRO_CALL_MEMBER(Map::TileMapState_Func::getBuildingSizeForCommandBuildingType, DAT_TileMapState::ptr)(
-                Map::M_MAPPER_WOODSMAN),
-            Map::Enums::MO_NONE);
+        DAT_TileMapState.placeBuilding(playerID, this->buildingApproriateGridXPosition * 5,
+            this->buildingAppropriateGridYPosition * 5, Map::M_MAPPER_WOODSMAN,
+            DAT_TileMapState.getBuildingSizeForCommandBuildingType(Map::M_MAPPER_WOODSMAN), Map::Enums::MO_NONE);
     }
 
 }

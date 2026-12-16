@@ -11,13 +11,11 @@
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF42A0
-// StructResolver::Instance<int,14631584>::instance
+// OpenSHC::BOOL_RelatedToInitialGranaryAndKeepPlacement
 
 namespace OpenSHC {
 
 using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-MACRO_STRUCT_RESOLVER(BOOLEnum, false, Address::SHC_3BB0A8C1_0x00DF42A0) BOOL_RelatedToInitialGranaryAndKeepPlacement;
+extern BOOLEnum BOOL_RelatedToInitialGranaryAndKeepPlacement;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF42A0);

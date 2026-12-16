@@ -15,9 +15,9 @@ namespace UI {
         this->mbr_0x64 = itemCount;
         this->sliderValue = sliderValue;
         this->destination = destination;
-        Menu_OverlaySlider::instance.one = 1;
+        Menu_OverlaySlider.one = 1;
         this->sliderCallbackFunction = sliderCallbackFunction;
-        MenuModal_UnusedWinCondition::instance.height = itemCount * 25;
+        MenuModal_UnusedWinCondition.height = itemCount * 25;
     }
 
 }

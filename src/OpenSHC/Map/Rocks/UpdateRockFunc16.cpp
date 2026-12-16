@@ -7,7 +7,7 @@ namespace OpenSHC {
 namespace Map {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004F2C00
-    void Rocks::UpdateRockFunc16() { DAT_LandscapeState::instance.rocks[DAT_CurrentRockID::instance].gfx = 257; }
+    void Rocks::UpdateRockFunc16() { DAT_LandscapeState.rocks[DAT_CurrentRockID].gfx = 257; }
 
 }
 }

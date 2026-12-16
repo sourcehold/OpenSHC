@@ -24,19 +24,19 @@ namespace Map {
             this->searchGeneration += 1;
             if (Enums::PFC_SEARCH_GENERATION_LIMIT < this->searchGeneration) {
                 this->searchGeneration = 1;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, &DAT_TileMapState::instance.WalkLayer[0]);
+                DAT_LowLevelMemory.fillMemory_ByteValue(
+                    sizeof(DAT_TileMapState.WalkLayer), 0, &DAT_TileMapState.WalkLayer[0]);
             }
-            int _y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tileUnk];
-            int _x = tileUnk - DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile;
+            int _y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tileUnk];
+            int _x = tileUnk - DAT_ViewportRenderState.translationMatrix[_y].addXgetTile;
             this->searchQueue.yQueue[0] = _y;
             this->searchQueue.tilesQueue[0] = tileUnk;
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.xQueue[0] = _x;
             this->searchQueue.currentDistance = 1;
-            DAT_TileMapState::instance.CertainPathLayer[tileUnk] = this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
+            DAT_TileMapState.CertainPathLayer[tileUnk] = this->searchQueue.currentDistance;
+            DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 tileUnk = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 // one unsigned compare rejects a negative tile and one past the last tile at once
@@ -44,7 +44,7 @@ namespace Map {
                     break;
                 int _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[tileUnk];
+                this->searchQueue.currentDistance = DAT_TileMapState.CertainPathLayer[tileUnk];
                 if ((MC_MAP_TILES_COUNT < this->searchQueue.currentDistance)
                     || (this->searchQueue.currentDistance > maxDistance))
                     break;
@@ -52,21 +52,17 @@ namespace Map {
                 _index += 1;
                 // for every direction, queue the tiles that are not a border tile
                 for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
-                    int _candidate = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + tileUnk;
-                    if (DAT_TileMapState::instance.WalkLayer[_candidate] != this->searchGeneration
-                        && (DAT_TileMapState::instance.LogicLayer[_candidate]
+                    int _candidate = DAT_TileMapState.directionTranslationMatrix[_y][_direction] + tileUnk;
+                    if (DAT_TileMapState.WalkLayer[_candidate] != this->searchGeneration
+                        && (DAT_TileMapState.LogicLayer[_candidate]
                                & (LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
                             == 0) {
-                        DAT_TileMapState::instance.CertainPathLayer[_candidate] = this->searchQueue.currentDistance + 1;
-                        DAT_TileMapState::instance.WalkLayer[_candidate] = this->searchGeneration;
+                        DAT_TileMapState.CertainPathLayer[_candidate] = this->searchQueue.currentDistance + 1;
+                        DAT_TileMapState.WalkLayer[_candidate] = this->searchGeneration;
                         this->searchQueue.xQueue[this->searchQueue.writeIndex]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                  .short_.xOffset
-                            + _x;
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].short_.xOffset + _x;
                         this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                  .short_.yOffset
-                            + _y;
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset + _y;
                         this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _candidate;
                         this->searchQueue.writeIndex += 1;
                         if (MC_MAP_TILES_COUNT <= this->searchQueue.writeIndex) {
@@ -82,15 +78,14 @@ namespace Map {
             }
             for (int _index2 = 0; _index2 < _index; ++_index2) {
                 uint _cTile = _tiles[_index2];
-                MACRO_CALL(OpenSHC::Map::Entities_Func::IgniteFireAtMiniTile_Convenience)(playerID,
+                OpenSHC::Map::Entities::IgniteFireAtMiniTile_Convenience(playerID,
                     (_cTile
-                        - DAT_ViewportRenderState::instance
-                            .translationMatrix[DAT_ViewportRenderState::instance
-                                    .tileTranslationMatrix_YComponent[_cTile]]
+                        - DAT_ViewportRenderState
+                            .translationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_cTile]]
                             .addXgetTile)
                         * 8,
-                    DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[_cTile] * 8,
-                    DAT_TileMapState::instance.HeightLayer[_cTile], 2);
+                    DAT_ViewportRenderState.tileTranslationMatrix_YComponent[_cTile] * 8,
+                    DAT_TileMapState.HeightLayer[_cTile], 2);
             }
             return FALSE;
         }

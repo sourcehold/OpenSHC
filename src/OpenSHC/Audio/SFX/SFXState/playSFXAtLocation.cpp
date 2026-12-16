@@ -16,16 +16,16 @@ namespace Audio {
             if (variationCount <= 0) {
                 return;
             }
-            int x = xPosition - DAT_ViewportRenderState::instance.viewportState.tileCenterX;
-            int y = yPosition - DAT_ViewportRenderState::instance.viewportState.tileCenterY;
-            if (DAT_TileMapState::instance.mapOrientation == 2) {
+            int x = xPosition - DAT_ViewportRenderState.viewportState.tileCenterX;
+            int y = yPosition - DAT_ViewportRenderState.viewportState.tileCenterY;
+            if (DAT_TileMapState.mapOrientation == 2) {
                 int t = -x;
                 x = y;
                 y = t;
-            } else if (DAT_TileMapState::instance.mapOrientation == 4) {
+            } else if (DAT_TileMapState.mapOrientation == 4) {
                 x = -x;
                 y = -y;
-            } else if (DAT_TileMapState::instance.mapOrientation == 6) {
+            } else if (DAT_TileMapState.mapOrientation == 6) {
                 int t = x;
                 x = -y;
                 y = t;

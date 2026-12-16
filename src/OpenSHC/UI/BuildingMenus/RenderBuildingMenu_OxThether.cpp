@@ -27,24 +27,22 @@ namespace UI {
         int fontSizeOrWidth = 16;
         BGR24 color = 0;
         TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-        int y = DAT_MenuHandlerState::instance.y + 467;
-        int x = DAT_MenuHandlerState::instance.x + 25;
+        int y = DAT_MenuHandlerState.y + 467;
+        int x = DAT_MenuHandlerState.x + 25;
         // "Ox Tether"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_OXEN_BASE, 0),
-            x, y, alignment, color, fontSizeOrWidth, keepOffsetX, blendStrengthOrFontSize);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_OXEN_BASE, 0), x, y,
+            alignment, color, fontSizeOrWidth, keepOffsetX, blendStrengthOrFontSize);
         int blendStrength = 0;
         blendStrengthOrFontSize = 18;
         uint color2 = 0;
         fontSizeOrWidth = 310;
-        y = DAT_MenuHandlerState::instance.y + 507;
-        x = DAT_MenuHandlerState::instance.x + 175;
+        y = DAT_MenuHandlerState.y + 507;
+        x = DAT_MenuHandlerState.x + 175;
         // "An Ox will transport stone from here to the stockpile."
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_OXEN_BASE, 3),
-            x, y, fontSizeOrWidth, color2, blendStrengthOrFontSize, blendStrength);
+        DAT_TextManagerObject.renderMultilineText5Unk(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_OXEN_BASE, 3), x, y,
+            fontSizeOrWidth, color2, blendStrengthOrFontSize, blendStrength);
     }
 
 }

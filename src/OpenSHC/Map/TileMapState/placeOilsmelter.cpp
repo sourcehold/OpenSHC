@@ -21,7 +21,7 @@ namespace Map {
     void TileMapState::placeOilsmelter(int playerID, uint x, uint y, BuildingTypeShort buildingType, uint buildingSize,
         int orientation, int averageHeight)
     {
-        int const uniqueID = DAT_GameCore::instance.uniqueGameObjectTracker;
+        int const uniqueID = DAT_GameCore.uniqueGameObjectTracker;
         int index = 0;
         int partIndex;
         if (orientation == MO_NONE) {
@@ -29,17 +29,15 @@ namespace Map {
         } else {
             partIndex = orientation / 2;
         }
-        short tileBuildingID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+        short tileBuildingID = DAT_BuildingsState.setupBuildingData(
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, 15);
         int buildingID = tileBuildingID;
         this->placedBuildingID = buildingID;
-        DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
+        DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uniqueID;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                index, buildingSize);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
+            this->getBuildingSizeIndexMappingData(index, buildingSize);
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
             this->HeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] |= L_BUILDING;
             this->BuildingLayer[tile] = tileBuildingID;
@@ -48,37 +46,33 @@ namespace Map {
             index++;
         } while (index < this->constructionTileCount);
         int const smelterID = buildingID;
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
+        this->setMiscDisplayLayer(buildingID);
+        this->updatePathLinkagesForBuilding(buildingID);
 
-        x += DAT_TerrainDefinedData::instance.field_0x19c[partIndex].x;
-        y += DAT_TerrainDefinedData::instance.field_0x19c[partIndex].y;
-        tileBuildingID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+        x += DAT_TerrainDefinedData.field_0x19c[partIndex].x;
+        y += DAT_TerrainDefinedData.field_0x19c[partIndex].y;
+        tileBuildingID = DAT_BuildingsState.setupBuildingData(
             playerID, x, y, averageHeight, OpenSHC::Map::Buildings::BT_CAMPFIRE, 4, playerID, 15);
         buildingID = tileBuildingID;
-        DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
-        DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
-        DAT_BuildingsState::instance.buildings[smelterID].quarryStockpileID = tileBuildingID;
+        DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uniqueID;
+        DAT_BuildingsState.buildings[buildingID].quarryStockpileID = this->placedBuildingID;
+        DAT_BuildingsState.buildings[smelterID].quarryStockpileID = tileBuildingID;
         int campIndex = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                campIndex, DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetTileAndClearMoat, this)(tile);
+            this->getBuildingSizeIndexMappingData(campIndex, DAT_BuildingsState.buildings[buildingID].widthOrHeight);
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
+            this->resetTileAndClearMoat(tile);
             this->HeightLayer[tile] = averageHeight;
             this->BuildingLayer[tile] = tileBuildingID;
             this->BuildingWasLayer[tile] = buildingType;
             this->ChangedLayer[tile] = 2;
             campIndex++;
         } while (campIndex < this->constructionTileCount);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setTileRefsForOilSmelter,
-            DAT_BuildingsState::ptr)(buildingID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-            DAT_PathFindingState::ptr)(8, x, y);
+        DAT_BuildingsState.setTileRefsForOilSmelter(buildingID);
+        this->setMiscDisplayLayer(buildingID);
+        this->updatePathLinkagesForBuilding(buildingID);
+        DAT_PathFindingState.updateWalkAndPathLayer(8, x, y);
     }
 
 }

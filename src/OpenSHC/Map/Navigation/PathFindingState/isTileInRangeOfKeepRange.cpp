@@ -20,34 +20,30 @@ namespace Map {
         BOOLEnum PathFindingState::isTileInRangeOfKeepRange(int playerID, uint x, uint y, int range)
         {
             bool const onMap = x <= MC_MAP_XY_LIMIT_MIN_1 && y <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
             if (!onMap) {
                 return FALSE;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[BEIE_KEEP].id != 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(x, y,
-                    DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[BEIE_KEEP].xEntry,
-                    DAT_GameState::instance.playerDataArray[playerID].buildingEntryInfos[BEIE_KEEP].yEntry);
-                if (DAT_DirectionAlgorithmState::instance.distanceHigh <= range) {
+            if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[BEIE_KEEP].id != 0) {
+                DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(x, y,
+                    DAT_GameState.playerDataArray[playerID].buildingEntryInfos[BEIE_KEEP].xEntry,
+                    DAT_GameState.playerDataArray[playerID].buildingEntryInfos[BEIE_KEEP].yEntry);
+                if (DAT_DirectionAlgorithmState.distanceHigh <= range) {
                     return FALSE;
                 }
             }
-            for (int player = 1; player < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++player) {
-                if (DAT_GameState::instance.mapAndTime.playerTeams[player]
-                        == DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-                    && DAT_GameState::instance.playerDataArray[player].buildingEntryInfos[BEIE_KEEP].id != 0) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(x, y,
-                        DAT_GameState::instance.playerDataArray[player].buildingEntryInfos[BEIE_KEEP].xEntry,
-                        DAT_GameState::instance.playerDataArray[player].buildingEntryInfos[BEIE_KEEP].yEntry);
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh <= range / 2) {
+            for (int player = 1; player < countof(DAT_GameState.mapAndTime.playerTeams); ++player) {
+                if (DAT_GameState.mapAndTime.playerTeams[player] == DAT_GameState.mapAndTime.playerTeams[playerID]
+                    && DAT_GameState.playerDataArray[player].buildingEntryInfos[BEIE_KEEP].id != 0) {
+                    DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(x, y,
+                        DAT_GameState.playerDataArray[player].buildingEntryInfos[BEIE_KEEP].xEntry,
+                        DAT_GameState.playerDataArray[player].buildingEntryInfos[BEIE_KEEP].yEntry);
+                    if (DAT_DirectionAlgorithmState.distanceHigh <= range / 2) {
                         return FALSE;
                     }
                 }
             }
-            DAT_TileMapState::instance.buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_18;
+            DAT_TileMapState.buildingPlacementFailReason = OpenSHC::Map::Buildings::BRE_UNKNOWN_18;
             return TRUE;
         }
 

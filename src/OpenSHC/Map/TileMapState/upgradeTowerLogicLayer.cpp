@@ -15,27 +15,26 @@ namespace Map {
     {
         int buildingSizeTileIndex = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                buildingSizeTileIndex, DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight);
-            int tile = DAT_ViewportRenderState::instance
-                           .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].y + this->buildingY]
+            this->getBuildingSizeIndexMappingData(
+                buildingSizeTileIndex, DAT_BuildingsState.buildings[buildingID].widthOrHeight);
+            int tile = DAT_ViewportRenderState
+                           .translationMatrix[DAT_BuildingsState.buildings[buildingID].y + this->buildingY]
                            .addXgetTile
-                + DAT_BuildingsState::instance.buildings[buildingID].x + this->buildingX;
+                + DAT_BuildingsState.buildings[buildingID].x + this->buildingX;
             this->LogicLayer[tile] &= ~L_BUILDING;
-            if (DAT_TerrainDefinedData::instance
-                    .TowerTileOffsetsBySize[DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight][0]
+            if (DAT_TerrainDefinedData.TowerTileOffsetsBySize[DAT_BuildingsState.buildings[buildingID].widthOrHeight][0]
                 == buildingSizeTileIndex) {
                 this->LogicLayer[tile] |= L_BUILDING;
-            } else if (DAT_TerrainDefinedData::instance
-                           .TowerTileOffsetsBySize[DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight][1]
+            } else if (DAT_TerrainDefinedData
+                           .TowerTileOffsetsBySize[DAT_BuildingsState.buildings[buildingID].widthOrHeight][1]
                 == buildingSizeTileIndex) {
                 this->LogicLayer[tile] |= L_BUILDING;
-            } else if (DAT_TerrainDefinedData::instance
-                           .TowerTileOffsetsBySize[DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight][2]
+            } else if (DAT_TerrainDefinedData
+                           .TowerTileOffsetsBySize[DAT_BuildingsState.buildings[buildingID].widthOrHeight][2]
                 == buildingSizeTileIndex) {
                 this->LogicLayer[tile] |= L_BUILDING;
-            } else if (DAT_TerrainDefinedData::instance
-                           .TowerTileOffsetsBySize[DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight][3]
+            } else if (DAT_TerrainDefinedData
+                           .TowerTileOffsetsBySize[DAT_BuildingsState.buildings[buildingID].widthOrHeight][3]
                 == buildingSizeTileIndex) {
                 this->LogicLayer[tile] |= L_BUILDING;
             } else {
@@ -43,7 +42,7 @@ namespace Map {
             }
             buildingSizeTileIndex++;
         } while (buildingSizeTileIndex < this->constructionTileCount);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
+        this->updatePathLinkagesForBuilding(buildingID);
     }
 
 }

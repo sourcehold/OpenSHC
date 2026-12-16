@@ -17,8 +17,8 @@ namespace UI {
         this->displayDuration_0x14 = -1;
         this->renderFunction_0x18 = renderFunction;
         this->positionModifier_0x1c = positionModifier;
-        this->nextDisplayElement_0x20 = DAT_PointerToDisplayElementStackTop::instance;
-        DAT_PointerToDisplayElementStackTop::instance = this;
+        this->nextDisplayElement_0x20 = DAT_PointerToDisplayElementStackTop;
+        DAT_PointerToDisplayElementStackTop = this;
     }
 
 }

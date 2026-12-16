@@ -11,41 +11,37 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00402A20
     void Entities::UpdateFlag3Entity()
     {
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2RelatedOffset;
-        if ((DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].yPosition & 0x1f)
-            >= DAT_LandscapeState::instance.wind.countdown) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_2
-                = DAT_LandscapeState::instance.wind.value;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2RelatedOffset;
+        if ((DAT_EntityState.entityArray[DAT_CurrentEntityID].yPosition & 0x1f) >= DAT_LandscapeState.wind.countdown) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2 = DAT_LandscapeState.wind.value;
         }
-        switch (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker) {
+        switch (DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker) {
         case 0: {
             int const frameOffset
-                = DAT_EntityDefinedData::instance
-                      .Flag3AnimationFrames1[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
-                              .unknownAnimationFrameRelated];
+                = DAT_EntityDefinedData.Flag3AnimationFrames1[DAT_EntityState.entityArray[DAT_CurrentEntityID]
+                        .unknownAnimationFrameRelated];
             if (frameOffset <= 0) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 0;
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker
-                    = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_2;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker
+                    = DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2;
                 return;
             }
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 += frameOffset - 1;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 += frameOffset - 1;
             return;
         }
         case 1:
         case 2: {
             int const frameOffset
-                = DAT_EntityDefinedData::instance
-                      .Flag3AnimationFrames2[DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance]
-                              .unknownAnimationFrameRelated];
+                = DAT_EntityDefinedData.Flag3AnimationFrames2[DAT_EntityState.entityArray[DAT_CurrentEntityID]
+                        .unknownAnimationFrameRelated];
             if (frameOffset <= 0) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 0;
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someTracker
-                    = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].rng_2;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].someTracker
+                    = DAT_EntityState.entityArray[DAT_CurrentEntityID].rng_2;
                 return;
             }
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 += frameOffset - 1;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 += frameOffset - 1;
             return;
         }
         }

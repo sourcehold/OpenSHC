@@ -20,11 +20,11 @@ namespace Map {
             int paradeGround1 = 0;
             int paradeGround2 = 0;
             int paradeGround3 = 0;
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocations), 0,
-                DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocations);
-            DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocationsTotal = 0;
-            if (DAT_GameState::instance.playerDataArray[playerID]
+            DAT_LowLevelMemory.fillMemory_ByteValue(
+                sizeof(DAT_GameState.playerDataArray[playerID].barracksParadegroundLocations), 0,
+                DAT_GameState.playerDataArray[playerID].barracksParadegroundLocations);
+            DAT_GameState.playerDataArray[playerID].barracksParadegroundLocationsTotal = 0;
+            if (DAT_GameState.playerDataArray[playerID]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_BARRACKS]
                     .id
                 <= 0) {
@@ -43,8 +43,7 @@ namespace Map {
                     continue;
                 }
                 // quarryStockpileID holds the linked building here.
-                if (DAT_BuildingsState::instance
-                        .buildings[DAT_BuildingsState::instance.buildings[buildingID].quarryStockpileID]
+                if (DAT_BuildingsState.buildings[DAT_BuildingsState.buildings[buildingID].quarryStockpileID]
                         .buildingType
                     != BT_BARRACKS) {
                     continue;
@@ -60,12 +59,11 @@ namespace Map {
             if (paradeGround1 == 0 || paradeGround2 == 0 || paradeGround3 == 0) {
                 return;
             }
-            DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocationsTotal = 72;
+            DAT_GameState.playerDataArray[playerID].barracksParadegroundLocationsTotal = 72;
             for (int formation = 0; formation < 6; ++formation) {
-                int const shape = DAT_BuildingDefinedData::instance.PlayerDataUnknownStructureRelatedArray_1[formation];
+                int const shape = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_1[formation];
                 // The loop index above is reused, so an unknown selector keeps the previous building.
-                int const selector0
-                    = DAT_BuildingDefinedData::instance.PlayerDataUnknownStructureRelatedArray_2[formation][0];
+                int const selector0 = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_2[formation][0];
                 if (selector0 == 0) {
                     buildingID = paradeGround1;
                 } else if (selector0 == 1) {
@@ -76,13 +74,12 @@ namespace Map {
                 int const x0 = this->buildings[buildingID].x;
                 int const y0 = this->buildings[buildingID].y;
                 for (int i = 0; i < 24; ++i) {
-                    DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocations[formation][i].x
-                        = DAT_BuildingDefinedData::instance.PlayerDataUnknownStructureRelatedArray_3[shape][i].x + x0;
-                    DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocations[formation][i].y
-                        = DAT_BuildingDefinedData::instance.PlayerDataUnknownStructureRelatedArray_3[shape][i].y + y0;
+                    DAT_GameState.playerDataArray[playerID].barracksParadegroundLocations[formation][i].x
+                        = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].x + x0;
+                    DAT_GameState.playerDataArray[playerID].barracksParadegroundLocations[formation][i].y
+                        = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].y + y0;
                 }
-                int const selector1
-                    = DAT_BuildingDefinedData::instance.PlayerDataUnknownStructureRelatedArray_2[formation][1];
+                int const selector1 = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_2[formation][1];
                 if (selector1 == 0) {
                     buildingID = paradeGround1;
                 } else if (selector1 == 1) {
@@ -93,13 +90,12 @@ namespace Map {
                 int const x1 = this->buildings[buildingID].x;
                 int const y1 = this->buildings[buildingID].y;
                 for (int i = 0; i < 24; ++i) {
-                    DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocations[formation][24 + i].x
-                        = DAT_BuildingDefinedData::instance.PlayerDataUnknownStructureRelatedArray_3[shape][i].x + x1;
-                    DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocations[formation][24 + i].y
-                        = DAT_BuildingDefinedData::instance.PlayerDataUnknownStructureRelatedArray_3[shape][i].y + y1;
+                    DAT_GameState.playerDataArray[playerID].barracksParadegroundLocations[formation][24 + i].x
+                        = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].x + x1;
+                    DAT_GameState.playerDataArray[playerID].barracksParadegroundLocations[formation][24 + i].y
+                        = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].y + y1;
                 }
-                int const selector2
-                    = DAT_BuildingDefinedData::instance.PlayerDataUnknownStructureRelatedArray_2[formation][2];
+                int const selector2 = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_2[formation][2];
                 if (selector2 == 0) {
                     buildingID = paradeGround1;
                 } else if (selector2 == 1) {
@@ -110,10 +106,10 @@ namespace Map {
                 int const x2 = this->buildings[buildingID].x;
                 int const y2 = this->buildings[buildingID].y;
                 for (int i = 0; i < 24; ++i) {
-                    DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocations[formation][48 + i].x
-                        = DAT_BuildingDefinedData::instance.PlayerDataUnknownStructureRelatedArray_3[shape][i].x + x2;
-                    DAT_GameState::instance.playerDataArray[playerID].barracksParadegroundLocations[formation][48 + i].y
-                        = DAT_BuildingDefinedData::instance.PlayerDataUnknownStructureRelatedArray_3[shape][i].y + y2;
+                    DAT_GameState.playerDataArray[playerID].barracksParadegroundLocations[formation][48 + i].x
+                        = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].x + x2;
+                    DAT_GameState.playerDataArray[playerID].barracksParadegroundLocations[formation][48 + i].y
+                        = DAT_BuildingDefinedData.PlayerDataUnknownStructureRelatedArray_3[shape][i].y + y2;
                 }
             }
         }

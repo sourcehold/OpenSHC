@@ -16,8 +16,7 @@ namespace Map {
                     && this->buildings[buildingID].buildingType == BT_WHEATFARM) {
                     for (int tileIndex = 0; tileIndex != 36; ++tileIndex) {
                         int const tile = this->buildings[buildingID].tileRefs[tileIndex];
-                        DAT_TileMapState::instance.DamageLayer[tile]
-                            = (char)DAT_TileMapState::instance.DamageLayer[tile] < 8 ? 0 : 101;
+                        DAT_TileMapState.DamageLayer[tile] = (char)DAT_TileMapState.DamageLayer[tile] < 8 ? 0 : 101;
                     }
                     this->buildings[buildingID].growCounter = -1200;
                     this->buildings[buildingID].farmGrowState = 2;

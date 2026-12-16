@@ -14,21 +14,21 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00523520
         BOOLEnum TribesState::hasAvailableSpawnSlotForWildlifeOrMercs()
         {
-            if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
                 return FALSE;
             }
-            if (DAT_GameState::instance.mapAndTime.wildlifeCount >= 160) {
+            if (DAT_GameState.mapAndTime.wildlifeCount >= 160) {
                 return FALSE;
             }
             for (int i = 0; i < 12; ++i) {
                 if (i < 4) {
-                    uint const spawnX = DAT_GameState::instance.mapAndTime.rabbitSpawnXY[i][0];
-                    uint const spawnY = DAT_GameState::instance.mapAndTime.rabbitSpawnXY[i][1];
+                    uint const spawnX = DAT_GameState.mapAndTime.rabbitSpawnXY[i][0];
+                    uint const spawnY = DAT_GameState.mapAndTime.rabbitSpawnXY[i][1];
                     if (spawnX <= 399 && spawnY <= 399
-                        && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[spawnY * 400 + spawnX] != 0) {
+                        && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[spawnY * 400 + spawnX] != 0) {
                         return TRUE;
                     }
-                } else if (DAT_GameState::instance.mapAndTime.signpostIDs[i - 4] != 0) {
+                } else if (DAT_GameState.mapAndTime.signpostIDs[i - 4] != 0) {
                     return TRUE;
                 }
             }

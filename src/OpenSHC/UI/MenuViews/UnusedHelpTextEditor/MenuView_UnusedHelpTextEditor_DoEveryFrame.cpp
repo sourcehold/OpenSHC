@@ -10,11 +10,7 @@ namespace UI {
         namespace UnusedHelpTextEditor {
 
             // FUNCTION: STRONGHOLDCRUSADER 0x00440400
-            void MenuView_UnusedHelpTextEditor_DoEveryFrame()
-            {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Text::TextEditorState_Func::renderHelpDialogIfOpen, DAT_TextEditorState::ptr)();
-            }
+            void MenuView_UnusedHelpTextEditor_DoEveryFrame() { DAT_TextEditorState.renderHelpDialogIfOpen(); }
 
         }
     }

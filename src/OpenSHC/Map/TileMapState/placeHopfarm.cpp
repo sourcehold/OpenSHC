@@ -23,72 +23,69 @@ namespace Map {
         int variation, int averageHeight)
     {
         int index = 0;
-        int const buildingID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
-            DAT_BuildingsState::ptr)(playerID, x, y, averageHeight, (BuildingType)buildingType, 3, playerID, variation);
+        int const buildingID = DAT_BuildingsState.setupBuildingData(
+            playerID, x, y, averageHeight, (BuildingType)buildingType, 3, playerID, variation);
         this->placedBuildingID = buildingID;
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::markBuildingFootprintFlag, this)(x, y, 9);
-        int const layout = DAT_GameState::instance.playerDataArray[playerID].unkHopFarmVariation;
-        for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.HopFarmProperty1[0]); i++) {
-            DAT_BuildingsState::instance.buildings[buildingID].tileRefs[i]
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance.HopFarmProperty1[layout][i].y + y]
+        this->markBuildingFootprintFlag(x, y, 9);
+        int const layout = DAT_GameState.playerDataArray[playerID].unkHopFarmVariation;
+        for (int i = 0; i < countof(DAT_TerrainDefinedData.HopFarmProperty1[0]); i++) {
+            DAT_BuildingsState.buildings[buildingID].tileRefs[i]
+                = DAT_ViewportRenderState.translationMatrix[DAT_TerrainDefinedData.HopFarmProperty1[layout][i].y + y]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance.HopFarmProperty1[layout][i].x + x;
+                + DAT_TerrainDefinedData.HopFarmProperty1[layout][i].x + x;
         }
-        DAT_BuildingsState::instance.buildings[buildingID].someFarmRelatedState = layout != 0 ? 7 : 81;
+        DAT_BuildingsState.buildings[buildingID].someFarmRelatedState = layout != 0 ? 7 : 81;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, 3);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
+            this->getBuildingSizeIndexMappingData(index, 3);
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
             this->HeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] |= OpenSHC::Map::LogicHelpers::L_BUILDING;
             this->BuildingLayer[tile] = buildingID;
             this->BuildingWasLayer[tile] = buildingType;
             this->ChangedLayer[tile] = 2;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setTerrain, this)(playerID, tile, this->buildingY + y, 2,
-                OpenSHC::Map::LogicHelpers::L_NONE, OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB);
+            this->setTerrain(playerID, tile, this->buildingY + y, 2, OpenSHC::Map::LogicHelpers::L_NONE,
+                OpenSHC::Map::LogicHelpers::L2_THICK_SCRUB);
             index++;
         } while (index < this->constructionTileCount);
-        for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.HopFarmProperty1[0]); i++) {
+        for (int i = 0; i < countof(DAT_TerrainDefinedData.HopFarmProperty1[0]); i++) {
             int const tile
-                = DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_TerrainDefinedData::instance
-                                             .HopFarmProperty1[DAT_GameState::instance.playerDataArray[playerID]
-                                                     .unkHopFarmVariation][i]
-                                             .y
-                          + y]
+                = DAT_ViewportRenderState
+                      .translationMatrix
+                          [DAT_TerrainDefinedData
+                                  .HopFarmProperty1[DAT_GameState.playerDataArray[playerID].unkHopFarmVariation][i]
+                                  .y
+                              + y]
                       .addXgetTile
-                + DAT_TerrainDefinedData::instance
-                      .HopFarmProperty1[DAT_GameState::instance.playerDataArray[playerID].unkHopFarmVariation][i]
+                + DAT_TerrainDefinedData
+                      .HopFarmProperty1[DAT_GameState.playerDataArray[playerID].unkHopFarmVariation][i]
                       .x
                 + x;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetTileAndClearMoat, this)(tile);
+            this->resetTileAndClearMoat(tile);
             this->LogicLayer[tile] |= OpenSHC::Map::LogicHelpers::L_FARM_FIELD_HOP;
             this->BuildingLayer[tile] = buildingID;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(
-                DAT_TerrainDefinedData::instance
-                        .HopFarmProperty1[DAT_GameState::instance.playerDataArray[playerID].unkHopFarmVariation][i]
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(
+                DAT_TerrainDefinedData.HopFarmProperty1[DAT_GameState.playerDataArray[playerID].unkHopFarmVariation][i]
                         .y
                     + y,
                 tile);
             this->BuildingWasLayer[tile] = buildingType;
             this->ChangedLayer[tile] = 2;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
-        DAT_GameState::instance.playerDataArray[playerID].unkHopFarmVariation += 1;
-        if (DAT_GameState::instance.playerDataArray[playerID].unkHopFarmVariation > 1) {
-            DAT_GameState::instance.playerDataArray[playerID].unkHopFarmVariation = 0;
+        this->setMiscDisplayLayer(buildingID);
+        this->updatePathLinkagesForBuilding(buildingID);
+        DAT_GameState.playerDataArray[playerID].unkHopFarmVariation += 1;
+        if (DAT_GameState.playerDataArray[playerID].unkHopFarmVariation > 1) {
+            DAT_GameState.playerDataArray[playerID].unkHopFarmVariation = 0;
         }
-        if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingTypeBasedEmployeeCount
-                > DAT_GameState::instance.playerDataArray[playerID].availablePeasantsAtFire
-            && (DAT_GameState::instance.playerDataArray[playerID].populationCap
-                    <= DAT_GameState::instance.playerDataArray[playerID].currentPopulation
-                || DAT_GameState::instance.playerDataArray[playerID].popularity < 5000)) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                DAT_BottomLeftTextDisplayState::ptr)(1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
+        if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
+            && DAT_BuildingsState.buildings[buildingID].buildingTypeBasedEmployeeCount
+                > DAT_GameState.playerDataArray[playerID].availablePeasantsAtFire
+            && (DAT_GameState.playerDataArray[playerID].populationCap
+                    <= DAT_GameState.playerDataArray[playerID].currentPopulation
+                || DAT_GameState.playerDataArray[playerID].popularity < 5000)) {
+            DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
+                1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
         }
     }
 

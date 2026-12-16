@@ -107,16 +107,15 @@ namespace Map {
 
         if (this->UnitLayer[tile] != 0) {
             int const unitID = this->UnitLayer[tile];
-            if (MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer, DAT_GameSynchronyState::ptr)(
-                    playerID)) {
-                if (DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_LORD) {
+            if (DAT_GameSynchronyState.isAIPlayer(playerID)) {
+                if (DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_LORD) {
                     return BTPR_BLOCKED;
                 }
-                if (DAT_UnitsState::instance.units[unitID].isSelectable_OR_matchTime != 0
-                    && DAT_UnitsState::instance.units[unitID].owner != playerID) {
+                if (DAT_UnitsState.units[unitID].isSelectable_OR_matchTime != 0
+                    && DAT_UnitsState.units[unitID].owner != playerID) {
                     return BTPR_BLOCKED;
                 }
-            } else if (DAT_UnitsState::instance.units[unitID].unitType != OpenSHC::Map::Units::UT_CHICKEN) {
+            } else if (DAT_UnitsState.units[unitID].unitType != OpenSHC::Map::Units::UT_CHICKEN) {
                 return BTPR_BLOCKED;
             }
         }
@@ -168,7 +167,7 @@ namespace Map {
         if ((logic & (L_TREE | L_TREE_VARIATION)) != 0) {
             int const organism = this->OrganismLayer[tile];
             if (organism != 0 && organism < 2000) {
-                switch (DAT_LandscapeState::instance.trees[organism].treeType) {
+                switch (DAT_LandscapeState.trees[organism].treeType) {
                 case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_A:
                 case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_B:
                 case OpenSHC::Map::Trees::TT_SHRUB_NEEDLE_PALM_C:
@@ -185,11 +184,10 @@ namespace Map {
                 case OpenSHC::Map::Trees::TT_SHRUB_PRICKLYPEAR:
                     break;
                 default:
-                    if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+                    if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                         return BTPR_BLOCKED;
                     }
-                    if (!MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::isAIPlayer,
-                            DAT_GameSynchronyState::ptr)(playerID)) {
+                    if (!DAT_GameSynchronyState.isAIPlayer(playerID)) {
                         return BTPR_BLOCKED;
                     }
                 }

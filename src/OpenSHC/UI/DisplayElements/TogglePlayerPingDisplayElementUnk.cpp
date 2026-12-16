@@ -15,7 +15,7 @@ namespace UI {
         void TogglePlayerPingDisplayElementUnk(DisplayElementID displayElementID, uint toggleValue)
         {
             DisplayElement* const displayElement
-                = MACRO_CALL(OpenSHC::UI::DisplayElements_Func::FindDisplayElementWithID)(displayElementID);
+                = OpenSHC::UI::DisplayElements::FindDisplayElementWithID(displayElementID);
             if (displayElement != NULL) {
                 displayElement->displayDuration_0x14 = -1;
                 displayElement->elementStateUnk_0xc = displayElement->elementStateUnk_0xc != 0 ? 0 : toggleValue;

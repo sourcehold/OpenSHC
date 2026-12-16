@@ -13,7 +13,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00401540
         int EntityState::getFireEntityIDAtTile(int tile)
         {
-            for (int entityID = DAT_TileMapState::instance.EntityLayer[tile]; entityID != 0;
+            for (int entityID = DAT_TileMapState.EntityLayer[tile]; entityID != 0;
                 entityID = this->entityArray[entityID].nextEntityOnThisTileByID) {
                 if (this->entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_FIRE) {
                     return entityID;

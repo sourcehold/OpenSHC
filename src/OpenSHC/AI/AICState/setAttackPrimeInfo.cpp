@@ -13,14 +13,14 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CDFD0
     void AICState::setAttackPrimeInfo(int playerID, int attackedPlayerID)
     {
-        int const tile = DAT_GameState::instance.playerDataArray[playerID].shortestDistanceTile;
-        DAT_TroopValueState::instance.attackInfo.startZone = (char)DAT_TileMapState::instance.AIZoneLayer[tile];
-        DAT_TroopValueState::instance.attackInfo.startCon = DAT_TileMapState::instance.PathConnectionLayer[tile];
-        DAT_TroopValueState::instance.attackInfo.zoneSize
-            = DAT_PathFindingState::instance.zoneSizesArray[DAT_TroopValueState::instance.attackInfo.startCon];
-        DAT_TroopValueState::instance.attackInfo.unknownOne_0x20f90 = 1;
-        DAT_TroopValueState::instance.attackInfo.keepCon
-            = DAT_TileMapState::instance.PathConnectionLayer[DAT_GameState::instance.playerDataArray[attackedPlayerID]
+        int const tile = DAT_GameState.playerDataArray[playerID].shortestDistanceTile;
+        DAT_TroopValueState.attackInfo.startZone = (char)DAT_TileMapState.AIZoneLayer[tile];
+        DAT_TroopValueState.attackInfo.startCon = DAT_TileMapState.PathConnectionLayer[tile];
+        DAT_TroopValueState.attackInfo.zoneSize
+            = DAT_PathFindingState.zoneSizesArray[DAT_TroopValueState.attackInfo.startCon];
+        DAT_TroopValueState.attackInfo.unknownOne_0x20f90 = 1;
+        DAT_TroopValueState.attackInfo.keepCon
+            = DAT_TileMapState.PathConnectionLayer[DAT_GameState.playerDataArray[attackedPlayerID]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .tileEntry];
     }

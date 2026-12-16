@@ -25,48 +25,41 @@ namespace UI {
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_DRAGGABLE) != 0
             && (this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_TITLE_BAR) != 0) {
             // the dialog can be dragged by its 12 pixel title bar
-            if (DAT_MouseState::instance.leftClickStart != 0 && this->modalDragDropUnk == 0
-                && DAT_MouseState::instance.screenSpaceX >= this->modalMenu.x
-                && DAT_MouseState::instance.screenSpaceX < this->modalMenu.x + this->modalMenu.width
-                && DAT_MouseState::instance.screenSpaceY >= this->modalMenu.y
-                && DAT_MouseState::instance.screenSpaceY < this->modalMenu.y + 12) {
+            if (DAT_MouseState.leftClickStart != 0 && this->modalDragDropUnk == 0
+                && DAT_MouseState.screenSpaceX >= this->modalMenu.x
+                && DAT_MouseState.screenSpaceX < this->modalMenu.x + this->modalMenu.width
+                && DAT_MouseState.screenSpaceY >= this->modalMenu.y
+                && DAT_MouseState.screenSpaceY < this->modalMenu.y + 12) {
                 this->modalDragDropUnk = 1;
-                this->mouseRelativeX = DAT_MouseState::instance.screenSpaceX - this->modalMenu.x;
-                this->mouseRelativeY = DAT_MouseState::instance.screenSpaceY - this->modalMenu.y;
+                this->mouseRelativeX = DAT_MouseState.screenSpaceX - this->modalMenu.x;
+                this->mouseRelativeY = DAT_MouseState.screenSpaceY - this->modalMenu.y;
             } else if (this->modalDragDropUnk != 0) {
-                if (!DAT_MouseState::instance.leftClickState) {
+                if (!DAT_MouseState.leftClickState) {
                     this->modalDragDropUnk = 0;
                 } else {
-                    this->modalMenu.x = DAT_MouseState::instance.screenSpaceX - this->mouseRelativeX;
-                    this->modalMenu.y = DAT_MouseState::instance.screenSpaceY - this->mouseRelativeY;
+                    this->modalMenu.x = DAT_MouseState.screenSpaceX - this->mouseRelativeX;
+                    this->modalMenu.y = DAT_MouseState.screenSpaceY - this->mouseRelativeY;
                     if (this->modalMenu.x < 0) {
                         this->modalMenu.x = 0;
                     }
                     if (this->modalMenu.y < 0) {
                         this->modalMenu.y = 0;
                     }
-                    if (MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
-                        if (this->modalMenu.x + this->modalMenu.width
-                            >= DAT_WindowAndDirectDraw::instance.gameResolutionX) {
-                            this->modalMenu.x
-                                = DAT_WindowAndDirectDraw::instance.gameResolutionX - this->modalMenu.width;
+                    if (DAT_GameCore.getAreWeInAInGameMenu()) {
+                        if (this->modalMenu.x + this->modalMenu.width >= DAT_WindowAndDirectDraw.gameResolutionX) {
+                            this->modalMenu.x = DAT_WindowAndDirectDraw.gameResolutionX - this->modalMenu.width;
                         }
                         // stay above the 128 pixel high menu bar
                         if (this->modalMenu.y + this->modalMenu.height
-                            >= DAT_WindowAndDirectDraw::instance.gameResolutionY - 128) {
-                            this->modalMenu.y
-                                = DAT_WindowAndDirectDraw::instance.gameResolutionY - this->modalMenu.height - 128;
+                            >= DAT_WindowAndDirectDraw.gameResolutionY - 128) {
+                            this->modalMenu.y = DAT_WindowAndDirectDraw.gameResolutionY - this->modalMenu.height - 128;
                         }
                     } else {
-                        if (this->modalMenu.x + this->modalMenu.width
-                            >= DAT_WindowAndDirectDraw::instance.gameResolutionX) {
-                            this->modalMenu.x
-                                = DAT_WindowAndDirectDraw::instance.gameResolutionX - this->modalMenu.width;
+                        if (this->modalMenu.x + this->modalMenu.width >= DAT_WindowAndDirectDraw.gameResolutionX) {
+                            this->modalMenu.x = DAT_WindowAndDirectDraw.gameResolutionX - this->modalMenu.width;
                         }
-                        if (this->modalMenu.y + this->modalMenu.height
-                            >= DAT_WindowAndDirectDraw::instance.gameResolutionY) {
-                            this->modalMenu.y
-                                = DAT_WindowAndDirectDraw::instance.gameResolutionY - this->modalMenu.height;
+                        if (this->modalMenu.y + this->modalMenu.height >= DAT_WindowAndDirectDraw.gameResolutionY) {
+                            this->modalMenu.y = DAT_WindowAndDirectDraw.gameResolutionY - this->modalMenu.height;
                         }
                     }
                 }
@@ -78,29 +71,28 @@ namespace UI {
             int const y = this->modalMenu.y;
             menu->xPosition = this->modalMenu.x;
             menu->yPosition = y;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Menu_Func::updateMenuButtons, this->modalMenu.pointerToMenu)();
+            this->modalMenu.pointerToMenu->updateMenuButtons();
         }
         if (this->minus1 != -1) {
-            if ((DAT_MouseState::instance.screenSpaceX >= this->modalMenu.x
-                    && DAT_MouseState::instance.screenSpaceX < this->modalMenu.x + this->modalMenu.width
-                    && DAT_MouseState::instance.screenSpaceY >= this->modalMenu.y
-                    && DAT_MouseState::instance.screenSpaceY < this->modalMenu.y + this->modalMenu.height)
+            if ((DAT_MouseState.screenSpaceX >= this->modalMenu.x
+                    && DAT_MouseState.screenSpaceX < this->modalMenu.x + this->modalMenu.width
+                    && DAT_MouseState.screenSpaceY >= this->modalMenu.y
+                    && DAT_MouseState.screenSpaceY < this->modalMenu.y + this->modalMenu.height)
                 || this->modalDragDropUnk != 0) {
                 this->minus1 = 1;
             }
-            if (!MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()
-                && DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION) {
+            if (!DAT_GameCore.getAreWeInAInGameMenu()
+                && DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_SCENARIO_DESCRIPTION) {
                 this->minus1 = 1;
             }
-            if (this->slot == 0
-                && MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::isGameHaltingMenuOpen, DAT_GameCore::ptr)()) {
+            if (this->slot == 0 && DAT_GameCore.isGameHaltingMenuOpen()) {
                 this->minus1 = 1;
             }
         } else {
             this->minus1 = 0;
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_UNNAMED_0x800) != 0) {
-            this->minus1 = DAT_MenuHandlerState::instance.field_0x3c != 0;
+            this->minus1 = DAT_MenuHandlerState.field_0x3c != 0;
         }
         if ((this->modalMenu.borderStyle & OpenSHC::UI::Enums::MMBS_UNNAMED_0x1000) != 0) {
             if (this->minus1 != 0 && this->activeModalDialogID != OpenSHC::UI::Enums::MMT_DISPLAY_SCENARIO_HELP_TEXT) {

@@ -18,18 +18,16 @@ BOOLEnum __stdcall Synchrony::DirectPlayModemRelated_MemoryAllocationCallback(
     GUID* guidDataType, DWORD dataSize, char* data, void* context)
 {
     char* entry = data;
-    if (MACRO_CALL(OS_Func::isEqualGUID)(guidDataType, &GUID_DPAID_Modem::instance)) {
+    if (OS::isEqualGUID(guidDataType, &GUID_DPAID_Modem)) {
         // A for loop with the step in its header compiles differently (95.6%).
         while (strlen(entry) != 0) {
-            if (DAT_GameSynchronyState::instance.modemScrollbarCount >= 30) {
+            if (DAT_GameSynchronyState.modemScrollbarCount >= 30) {
                 return FALSE;
             }
-            DAT_GameSynchronyState::instance.stringPointerArray[DAT_GameSynchronyState::instance.modemScrollbarCount]
-                = (char*)MACRO_CALL(OS_Func::_malloc)(strlen(entry) + 2);
-            strcpy(DAT_GameSynchronyState::instance
-                       .stringPointerArray[DAT_GameSynchronyState::instance.modemScrollbarCount],
-                entry);
-            DAT_GameSynchronyState::instance.modemScrollbarCount += 1;
+            DAT_GameSynchronyState.stringPointerArray[DAT_GameSynchronyState.modemScrollbarCount]
+                = (char*)OS::_malloc(strlen(entry) + 2);
+            strcpy(DAT_GameSynchronyState.stringPointerArray[DAT_GameSynchronyState.modemScrollbarCount], entry);
+            DAT_GameSynchronyState.modemScrollbarCount += 1;
             entry += strlen(entry) + 1;
         }
     }

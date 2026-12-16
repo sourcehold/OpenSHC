@@ -71,25 +71,24 @@ namespace Map {
             this->searchGeneration++;
             if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
+                DAT_LowLevelMemory.fillMemory_ByteValue(
+                    sizeof(DAT_TileMapState.WalkLayer), 0, DAT_TileMapState.WalkLayer);
             }
             this->searchQueue.yQueue[0] = (short)startY;
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             this->searchQueue.currentDistance = 1;
-            this->searchQueue.tilesQueue[0]
-                = DAT_ViewportRenderState::instance.translationMatrix[startY].addXgetTile + startX;
-            DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[0]]
+            this->searchQueue.tilesQueue[0] = DAT_ViewportRenderState.translationMatrix[startY].addXgetTile + startX;
+            DAT_TileMapState.CertainPathLayer[this->searchQueue.tilesQueue[0]]
                 = (short)this->searchQueue.currentDistance;
-            DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
+            DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[0]] = (short)this->searchGeneration;
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint const _tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 if (_tile > MC_MAP_TILES_COUNT_MIN_1) {
                     break;
                 }
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                this->searchQueue.currentDistance = DAT_TileMapState.CertainPathLayer[_tile];
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT) {
                     break;
                 }
@@ -97,36 +96,34 @@ namespace Map {
                     break;
                 }
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
-                    int const _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
-                    if ((DAT_TileMapState::instance.LogicLayer[_next]
+                    int const _next = DAT_TileMapState.directionTranslationMatrix[_y][_direction] + _tile;
+                    if ((DAT_TileMapState.LogicLayer[_next]
                             & (L_SEA | L_BORDER | L_BORDER_EDGE | L_ROCKY | L_BUILDING | L_TREE | L_RIVER
                                 | L_CRENEL_VARIATIONUnk | L_FARM_FIELD_HOP | L_FARM_FIELD_DAIRY | L_MOAT))
                             != 0
-                        || DAT_TileMapState::instance.WalkLayer[_next] == this->searchGeneration) {
+                        || DAT_TileMapState.WalkLayer[_next] == this->searchGeneration) {
                         continue;
                     }
-                    int const _unitID = DAT_TileMapState::instance.UnitLayer[_next];
-                    DAT_TileMapState::instance.CertainPathLayer[_next] = (short)this->searchQueue.currentDistance + 1;
-                    DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                    int const _unitID = DAT_TileMapState.UnitLayer[_next];
+                    DAT_TileMapState.CertainPathLayer[_next] = (short)this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState.WalkLayer[_next] = (short)this->searchGeneration;
                     this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
-                        + _y;
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset + _y;
                     this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
                     this->searchQueue.writeIndex++;
                     if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
                         this->searchQueue.writeIndex = 0;
                     }
                     if (_unitID == 0
-                        || DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-                            == DAT_GameState::instance.mapAndTime
-                                .playerTeams[DAT_UnitsState::instance.units[_unitID].owner]
-                        || DAT_UnitsState::instance.units[_unitID].logicalState == ULS_INVISIBLE
-                        || DAT_UnitsState::instance.units[_unitID].dying != 0
-                        || DAT_UnitsState::instance.units[_unitID].isSelectable_OR_matchTime == 0) {
+                        || DAT_GameState.mapAndTime.playerTeams[playerID]
+                            == DAT_GameState.mapAndTime.playerTeams[DAT_UnitsState.units[_unitID].owner]
+                        || DAT_UnitsState.units[_unitID].logicalState == ULS_INVISIBLE
+                        || DAT_UnitsState.units[_unitID].dying != 0
+                        || DAT_UnitsState.units[_unitID].isSelectable_OR_matchTime == 0) {
                         continue;
                     }
                     // the threat of a visible enemy unit; other unit types keep the previous value
-                    switch (DAT_UnitsState::instance.units[_unitID].unitType) {
+                    switch (DAT_UnitsState.units[_unitID].unitType) {
                     case UT_S_MANGONEL:
                     case UT_S_BALLISTA:
                         _threat = 40;

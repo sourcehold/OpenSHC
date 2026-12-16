@@ -21,8 +21,7 @@ namespace Map {
             int targetY = 0;
             int y = microY & 7;
             int x = microX & 7;
-            uint const wallFlags = MACRO_CALL_MEMBER(Map::TileMapState_Func::setBitFlagBasedOnWallTowerGatehouseOrKeep,
-                DAT_TileMapState::ptr)(microX / 8, microY / 8);
+            uint const wallFlags = DAT_TileMapState.setBitFlagBasedOnWallTowerGatehouseOrKeep(microX / 8, microY / 8);
             switch (this->entityArray[param_1].orientation) {
             case 60:
             case 64:
@@ -311,11 +310,11 @@ namespace Map {
                 break;
             }
             for (int i = 0; i < this->entityArray[param_1].rng_1 % 8 + 5; i++) {
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(0, 0, 0, microX, microY,
-                    this->entityArray[param_1].height, targetX, targetY, 8, Map::Entities::ET_IMPACT_DEBRIS, 0);
+                this->spawnProjectileEntity(0, 0, 0, microX, microY, this->entityArray[param_1].height, targetX,
+                    targetY, 8, Map::Entities::ET_IMPACT_DEBRIS, 0);
             }
             int const height = this->entityArray[param_1].height;
-            MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, this)(
+            this->spawnProjectileEntity(
                 0, 0, 0, microX, microY, height, microX + 1, microY + 1, height, Map::Entities::ET_UNKNOWN_30, 0);
         }
 

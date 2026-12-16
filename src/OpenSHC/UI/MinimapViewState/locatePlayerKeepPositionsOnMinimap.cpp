@@ -28,23 +28,23 @@ namespace UI {
         }
         int const columns = OpenSHC::Map::MC_MAP_XY_LIMIT / widthFactor * scale;
         int const lastRow = scale * OpenSHC::Map::MC_MAP_SIZE_200;
-        if (DAT_TileMapState::instance.mapSize <= OpenSHC::Map::MC_MAP_SIZE_200) {
+        if (DAT_TileMapState.mapSize <= OpenSHC::Map::MC_MAP_SIZE_200) {
             firstRow = (OpenSHC::Map::MC_MAP_XY_LIMIT - OpenSHC::Map::MC_MAP_SIZE_200) / 2;
             divisor = 1;
         }
-        int const viewportHeight = DAT_ViewportRenderState::instance.viewportState.viewportHeight;
+        int const viewportHeight = DAT_ViewportRenderState.viewportState.viewportHeight;
         // the other row parity read on its own (as viewportHeight + 1, the compiler recomputes it and loses the match)
-        int const otherParity = DAT_ViewportRenderState::instance.viewportState.viewportHeight + 1;
+        int const otherParity = DAT_ViewportRenderState.viewportState.viewportHeight + 1;
         int rowParity = otherParity;
         // screenPointToTileNumber holds one table per orientation
-        if (DAT_TileMapState::instance.mapOrientation != OpenSHC::Map::Enums::MO_NORTH) {
-            if (DAT_TileMapState::instance.mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
+        if (DAT_TileMapState.mapOrientation != OpenSHC::Map::Enums::MO_NORTH) {
+            if (DAT_TileMapState.mapOrientation == OpenSHC::Map::Enums::MO_WEST) {
                 orientationOffset = OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_START
                     + OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_SIZE;
-            } else if (DAT_TileMapState::instance.mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
+            } else if (DAT_TileMapState.mapOrientation == OpenSHC::Map::Enums::MO_SOUTH) {
                 orientationOffset = OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_START
                     + 2 * OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_SIZE;
-            } else if (DAT_TileMapState::instance.mapOrientation == OpenSHC::Map::Enums::MO_EAST) {
+            } else if (DAT_TileMapState.mapOrientation == OpenSHC::Map::Enums::MO_EAST) {
                 orientationOffset = OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_START
                     + 3 * OpenSHC::Rendering::Enums::VC_SCREEN_POINT_TABLE_SIZE;
             }
@@ -78,13 +78,13 @@ namespace UI {
                     for (int column = firstRow / 2; column < lastColumn; ++column) {
                         int const x = (column - firstColumn) * widthFactor + rowX;
                         int const buildingID
-                            = DAT_TileMapState::instance.BuildingLayer[DAT_ViewportRenderState::instance
-                                    .screenPointToTileNumber[column + rowBase]];
+                            = DAT_TileMapState
+                                  .BuildingLayer[DAT_ViewportRenderState.screenPointToTileNumber[column + rowBase]];
                         if (buildingID != 0) {
-                            int const type = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
+                            int const type = DAT_BuildingsState.buildings[buildingID].buildingType;
                             if (OpenSHC::Map::Buildings::BT_MANORHOUSE <= type
                                 && type <= OpenSHC::Map::Buildings::BT_KEEPFIVE) {
-                                int const owner = DAT_BuildingsState::instance.buildings[buildingID].owner;
+                                int const owner = DAT_BuildingsState.buildings[buildingID].owner;
                                 if (this->DAT_MapU4B64.keepPositions[owner - 1].x == -1) {
                                     int const y = (row - firstRow) * heightFactor;
                                     int keepX;

@@ -15,31 +15,28 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0052F680
         void UnitsState::triggerDesyncIfTileUnitLinkageInvalid(int tile)
         {
-            if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
-                && (DAT_GameSynchronyState::instance.syncStatus != 0
-                    || DAT_GameSynchronyState::instance.saveRelated != 0)) {
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
+                && (DAT_GameSynchronyState.syncStatus != 0 || DAT_GameSynchronyState.saveRelated != 0)) {
                 return;
             }
-            if (DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow != 0) {
+            if (DAT_GameState.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow != 0) {
                 return;
             }
-            int unitID = DAT_TileMapState::instance.UnitLayer[tile];
+            int unitID = DAT_TileMapState.UnitLayer[tile];
             if (unitID >= 0 && unitID < countof(this->units)) {
                 for (; unitID != 0; unitID = this->units[unitID].nextUnitOnTheSameTile) {
                     if (this->units[unitID].tile != tile && this->units[unitID].usingTeleport == 0
                         && this->units[unitID].field_0x413 == 0) {
-                        DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow = 1;
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
+                        DAT_GameState.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow = 1;
+                        DAT_GameSynchronyState.queueCommand(
                             OpenSHC::Synchrony::GCT_TRIGGER_UNIT_SAME_TILE_LINKAGE_RECALCULATION);
                         return;
                     }
                 }
                 return;
             }
-            DAT_GameState::instance.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_TRIGGER_UNIT_SAME_TILE_LINKAGE_RECALCULATION);
+            DAT_GameState.mapAndTime.multiplayerUnitSameTileLinkageTimeWindow = 1;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_TRIGGER_UNIT_SAME_TILE_LINKAGE_RECALCULATION);
         }
 
     }

@@ -19,20 +19,20 @@ namespace AI {
         int foundCount = 0;
         this->visitCount = 1;
         this->algBIndex = 1;
-        int const campX = DAT_GameState::instance.playerDataArray[playerID]
+        int const campX = DAT_GameState.playerDataArray[playerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                               .xEntry
             / 5;
         this->heatMapXArray[0] = campX;
-        int const campY = DAT_GameState::instance.playerDataArray[playerID]
+        int const campY = DAT_GameState.playerDataArray[playerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                               .yEntry
             / 5;
         this->heatMapYArray[0] = campY;
         this->buildingApproriateGridXPosition = -1;
         this->buildingAppropriateGridYPosition = -1;
-        if (DAT_GameState::instance.playerDataArray[playerID].algoTreeCooldownUnk > 0) {
-            --DAT_GameState::instance.playerDataArray[playerID].algoTreeCooldownUnk;
+        if (DAT_GameState.playerDataArray[playerID].algoTreeCooldownUnk > 0) {
+            --DAT_GameState.playerDataArray[playerID].algoTreeCooldownUnk;
             return;
         }
         ++this->mapExtraInfo.algorithmIterationNumber;
@@ -49,9 +49,9 @@ namespace AI {
             // only the four cardinal directions
             for (int direction = 0; direction < 8; direction += 2) {
                 uint const gridX
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset + x;
                 uint const gridY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
+                    = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset + y;
                 if (this->heatMaps[x][y].isNotNearEdgeUnk && (gridX > 79 || gridY > 79)) {
                     continue;
                 }
@@ -103,7 +103,7 @@ namespace AI {
             this->buildingAppropriateGridYPosition = bestY;
             return;
         }
-        DAT_GameState::instance.playerDataArray[playerID].algoTreeCooldownUnk = 5;
+        DAT_GameState.playerDataArray[playerID].algoTreeCooldownUnk = 5;
     }
 
 }

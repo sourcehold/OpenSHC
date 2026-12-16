@@ -20,36 +20,33 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D4220
     void AICState::sendCertainUnitTribesToAIVSlotsOrKeepIfNervousAndNotEnclosed(int playerID)
     {
-        BOOLEnum const enclosed = MACRO_CALL_MEMBER(
-            OpenSHC::Game::GameStateStructures_Func::checkKeepEnclosed, DAT_GameState::ptr)(playerID);
+        BOOLEnum const enclosed = DAT_GameState.checkKeepEnclosed(playerID);
 
-        for (int i = 0; i < countof(DAT_SkirmishDefinedData::instance.MaxAIVLocationForGroundUnits); i++) {
-            int const count = DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlotLocationCount
-                                  [DAT_SkirmishDefinedData::instance.MaxAIVLocationForGroundUnits[i].aivUnitType];
+        for (int i = 0; i < countof(DAT_SkirmishDefinedData.MaxAIVLocationForGroundUnits); i++) {
+            int const count = DAT_GameState.playerDataArray[playerID].aivUnitLocationSlotLocationCount
+                                  [DAT_SkirmishDefinedData.MaxAIVLocationForGroundUnits[i].aivUnitType];
             for (int j = 0; j < count; j++) {
                 int const tribeID
-                    = DAT_GameState::instance.playerDataArray[playerID]
-                          .aiTribeIDs[DAT_SkirmishDefinedData::instance.MaxAIVLocationForGroundUnits[i].tribeArrayOffset
-                              + j];
+                    = DAT_GameState.playerDataArray[playerID]
+                          .aiTribeIDs[DAT_SkirmishDefinedData.MaxAIVLocationForGroundUnits[i].tribeArrayOffset + j];
                 if (tribeID != 0
-                    && DAT_TribesState::instance.tribes[tribeID].uid
-                        == DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs
-                            [DAT_SkirmishDefinedData::instance.MaxAIVLocationForGroundUnits[i].tribeArrayOffset + j]) {
-                    if (DAT_GameState::instance.playerDataArray[playerID].aiNervousActionsTracker <= 0 || enclosed) {
-                        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendTribeToAIVLocationSlot, this)(tribeID,
-                            (AIVUnitType)DAT_SkirmishDefinedData::instance.MaxAIVLocationForGroundUnits[i].aivUnitType,
-                            j);
+                    && DAT_TribesState.tribes[tribeID].uid
+                        == DAT_GameState.playerDataArray[playerID]
+                            .aiTribeUIDs[DAT_SkirmishDefinedData.MaxAIVLocationForGroundUnits[i].tribeArrayOffset
+                                + j]) {
+                    if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker <= 0 || enclosed) {
+                        this->sendTribeToAIVLocationSlot(tribeID,
+                            (AIVUnitType)DAT_SkirmishDefinedData.MaxAIVLocationForGroundUnits[i].aivUnitType, j);
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendUnitsToKeep, this)(tribeID, playerID);
+                        this->sendUnitsToKeep(tribeID, playerID);
                     }
                 }
 
                 // NOTE: the original sets the stance even when the tribe is invalid (tribeID may be 0)
-                if (DAT_GameState::instance.playerDataArray[playerID].aiNervousActionsTracker <= 0 || enclosed) {
-                    DAT_TribesState::instance.tribes[tribeID].unitStance
-                        = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
+                if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker <= 0 || enclosed) {
+                    DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_AGGRESSIVE;
                 } else {
-                    DAT_TribesState::instance.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_DEFENSIVE;
+                    DAT_TribesState.tribes[tribeID].unitStance = OpenSHC::Map::Units::Behavior::USE_DEFENSIVE;
                 }
             }
         }

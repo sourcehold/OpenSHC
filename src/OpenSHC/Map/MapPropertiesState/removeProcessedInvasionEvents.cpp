@@ -29,7 +29,7 @@ namespace Map {
                     = copy.conditions[condition + 20].subType;
             }
         }
-        MACRO_CALL_MEMBER(MapPropertiesState_Func::pruneInvalidEventTriggerLinks, this)();
+        this->pruneInvalidEventTriggerLinks();
     }
 
 }

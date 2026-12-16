@@ -24,26 +24,23 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DB390
         void RenderScrollingCreditsTextFrame(float frameTime)
         {
-            FLOAT_00eb9b1c::instance -= FLOAT_Between1And5::instance * frameTime;
-            if (FLOAT_00eb9b1c::instance <= 0.0f) {
-                FLOAT_00eb9b1c::instance += 100.0;
-                INT_00eb9b20::instance += 1;
-                if (INT_00eb9b20::instance > INT_00eb9b24::instance) {
-                    DAT_00eb9b28::instance = 1;
+            FLOAT_00eb9b1c -= FLOAT_Between1And5 * frameTime;
+            if (FLOAT_00eb9b1c <= 0.0f) {
+                FLOAT_00eb9b1c += 100.0;
+                INT_00eb9b20 += 1;
+                if (INT_00eb9b20 > INT_00eb9b24) {
+                    DAT_00eb9b28 = 1;
                 }
             }
-            if (DAT_00eb9b28::instance != 0) {
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                    DAT_ArrayOfStoredMenuStrings::instance[DAT_00eb9b2c::instance],
-                    DAT_00eb9b30::instance + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth,
-                    DAT_00eb9b34::instance + DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight,
-                    DAT_00eb9b38::instance, DAT_00eb9b3c::instance, DAT_00eb9b40::instance, 0);
+            if (DAT_00eb9b28 != 0) {
+                DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[DAT_00eb9b2c],
+                    DAT_00eb9b30 + DAT_WindowAndDirectDraw.mainMenuBorderWidth,
+                    DAT_00eb9b34 + DAT_WindowAndDirectDraw.mainMenuBorderHeight, DAT_00eb9b38, DAT_00eb9b3c,
+                    DAT_00eb9b40, 0);
             } else {
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderSomeSpecificTextUnk, DAT_TextManagerObject::ptr)(
-                    INT_00eb9b20::instance, (int)FLOAT_00eb9b1c::instance,
-                    DAT_00eb9b30::instance + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth,
-                    DAT_00eb9b34::instance + DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight,
-                    DAT_00eb9b3c::instance, DAT_00eb9b40::instance);
+                DAT_TextManagerObject.renderSomeSpecificTextUnk(INT_00eb9b20, (int)FLOAT_00eb9b1c,
+                    DAT_00eb9b30 + DAT_WindowAndDirectDraw.mainMenuBorderWidth,
+                    DAT_00eb9b34 + DAT_WindowAndDirectDraw.mainMenuBorderHeight, DAT_00eb9b3c, DAT_00eb9b40);
             }
         }
 

@@ -45,17 +45,16 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00458AD0
     void GameStateStructures::processFoodConsumption()
     {
-        if (DAT_GameCore::instance.gameMode_2 == GM_EDITOR) {
+        if (DAT_GameCore.gameMode_2 == GM_EDITOR) {
             return;
         }
-        if (DAT_GameCore::instance.gameMode_2 == GM_SIEGE_THAT) {
+        if (DAT_GameCore.gameMode_2 == GM_SIEGE_THAT) {
             return;
         }
-        if (DAT_GameCore::instance.gameMode_2 == GM_BUILDERUnk
-            && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+        if (DAT_GameCore.gameMode_2 == GM_BUILDERUnk && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
             return;
         }
-        MACRO_CALL_MEMBER(GameStateStructures_Func::updateFoodTypesInStockForAllPlayers, this)();
+        this->updateFoodTypesInStockForAllPlayers();
         for (int playerID = 1; playerID < countof(this->playerDataArray); ++playerID) {
             if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id <= 0
                 || this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id <= 0) {
@@ -68,10 +67,8 @@ namespace Game {
             }
             int clockSpeed = this->playerDataArray[playerID].currentPopulation * 3;
             this->playerDataArray[playerID].foodClockSpeed = clockSpeed;
-            if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY
-                && MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::isAIPlayer, DAT_GameSynchronyState::ptr)(
-                       playerID)
-                    != FALSE) {
+            if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY
+                && DAT_GameSynchronyState.isAIPlayer(playerID) != FALSE) {
                 // AI players eat at 60% speed
                 this->playerDataArray[playerID].foodClockSpeed = (clockSpeed * 60) / 100;
             }
@@ -96,44 +93,35 @@ namespace Game {
                           * this->playerDataArray[playerID].totalFood)
                     / 800;
             }
-            if (DAT_GameState::instance.mapAndTime.monthChanged != 0) {
+            if (DAT_GameState.mapAndTime.monthChanged != 0) {
                 // the food storage level (stock in 800-tick steps), kept as a short like the two stored levels;
                 // the warnings below fire when it drops to 1 or 0 and differs from two months ago
                 short const leftover = this->playerDataArray[playerID].foodStorageLevel;
                 this->playerDataArray[playerID].foodStorageLevelLastLastMonth
                     = this->playerDataArray[playerID].foodStorageLevelLastMonth;
                 this->playerDataArray[playerID].foodStorageLevelLastMonth = leftover;
-                if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                    && DAT_GameState::instance.mapAndTime.singlePlayerHasKeepAndGranary != FALSE) {
+                if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
+                    && DAT_GameState.mapAndTime.singlePlayerHasKeepAndGranary != FALSE) {
                     if (this->playerDataArray[playerID].totalFood == 0) {
-                        if (DAT_CounterFoodWarningInterval::instance == 0
-                            && MACRO_CALL_MEMBER(
-                                   Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
-                                == FALSE) {
+                        if (DAT_CounterFoodWarningInterval == 0
+                            && DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                             // "No food distributed this month"
-                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                s_food_warning4_wav_005a509c);
+                            DAT_SFXState.playWAVSFX(s_food_warning4_wav_005a509c);
                         }
-                        ++DAT_CounterFoodWarningInterval::instance;
-                        if (DAT_CounterFoodWarningInterval::instance > 2) {
-                            DAT_CounterFoodWarningInterval::instance = 0;
+                        ++DAT_CounterFoodWarningInterval;
+                        if (DAT_CounterFoodWarningInterval > 2) {
+                            DAT_CounterFoodWarningInterval = 0;
                         }
                     } else if (leftover < 2 && leftover != this->playerDataArray[playerID].foodStorageLevelLastLastMonth
                         && this->playerDataArray[playerID].rationsSetting != Player::Enums::RSE_NO_RATIONS) {
                         if (leftover == 1) {
-                            if (MACRO_CALL_MEMBER(
-                                    Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying, DAT_SoundSystemState::ptr)()
-                                == FALSE) {
+                            if (DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                                 // "Granary stocks are very low sire"
-                                MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                    s_food_warning2_wav_005a5088);
+                                DAT_SFXState.playWAVSFX(s_food_warning2_wav_005a5088);
                             }
-                        } else if (MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::shouldSoundXNotBePlaying,
-                                       DAT_SoundSystemState::ptr)()
-                            == FALSE) {
+                        } else if (DAT_SoundSystemState.shouldSoundXNotBePlaying() == FALSE) {
                             // "We are almost out of food sire"
-                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                s_food_warning3_wav_005a5074);
+                            DAT_SFXState.playWAVSFX(s_food_warning3_wav_005a5074);
                         }
                     }
                 }
@@ -151,26 +139,22 @@ namespace Game {
                     }
                     if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_BREAD
                         && this->playerDataArray[playerID].breadCount > 0) {
-                        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
-                            DAT_BuildingsState::ptr)(playerID, Resources::RT_BREAD, 1, 0);
+                        DAT_BuildingsState.processResourceLoss(playerID, Resources::RT_BREAD, 1, 0);
                         break;
                     }
                     if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_CHEESE
                         && this->playerDataArray[playerID].cheeseCount > 0) {
-                        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
-                            DAT_BuildingsState::ptr)(playerID, Resources::RT_CHEESE, 1, 0);
+                        DAT_BuildingsState.processResourceLoss(playerID, Resources::RT_CHEESE, 1, 0);
                         break;
                     }
                     if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_MEAT
                         && this->playerDataArray[playerID].meatCount > 0) {
-                        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
-                            DAT_BuildingsState::ptr)(playerID, Resources::RT_MEAT, 1, 0);
+                        DAT_BuildingsState.processResourceLoss(playerID, Resources::RT_MEAT, 1, 0);
                         break;
                     }
                     if (this->playerDataArray[playerID].foodTypeToBeEatenNext == Resources::FTE_APPLE
                         && this->playerDataArray[playerID].appleCount > 0) {
-                        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::processResourceLoss,
-                            DAT_BuildingsState::ptr)(playerID, Resources::RT_APPLE, 1, 0);
+                        DAT_BuildingsState.processResourceLoss(playerID, Resources::RT_APPLE, 1, 0);
                         break;
                     }
                 }

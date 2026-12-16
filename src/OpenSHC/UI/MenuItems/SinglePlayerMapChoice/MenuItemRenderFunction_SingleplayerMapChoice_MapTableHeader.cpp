@@ -33,31 +33,28 @@ namespace UI {
                 textIndex = 28;
                 break;
             }
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::PencilRenderCore_Func::drawTableCellBackground, DAT_PencilRenderCore::ptr)(
-                DAT_ButtonCurrentlyInteracting::instance, 1, DAT_ButtonBackgroundBlendStrength::instance);
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_PencilRenderCore.drawTableCellBackground(
+                DAT_ButtonCurrentlyInteracting, 1, DAT_ButtonBackgroundBlendStrength);
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             if (textIndex == -1) {
                 return;
             }
             // one variable in two steps: as two const locals the compiler folds the * 32 / 32 away
-            int blendStrength = (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32;
+            int blendStrength = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
             blendStrength = blendStrength / 32 + 32;
             // y before x: x first loses the match
-            int const textY = DAT_ButtonY::instance + 3;
-            int const textX = DAT_ButtonX::instance + 8;
-            if (!DAT_ButtonCurrentlyInteracting::instance) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textIndex),
+            int const textY = DAT_ButtonY + 3;
+            int const textX = DAT_ButtonX + 8;
+            if (!DAT_ButtonCurrentlyInteracting) {
+                DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                             OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textIndex),
                     textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
                     blendStrength);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textIndex),
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textIndex),
                 textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_FFFFFF, 18, FALSE,
                 blendStrength);
         }

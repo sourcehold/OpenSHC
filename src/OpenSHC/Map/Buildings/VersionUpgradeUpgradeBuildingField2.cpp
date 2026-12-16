@@ -15,9 +15,9 @@ namespace Map {
     void Buildings::VersionUpgradeUpgradeBuildingField2()
     {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
-                DAT_BuildingsState::instance.buildings[buildingID].suppressDestroyRefund = 0;
-                DAT_BuildingsState::instance.buildings[buildingID].burningWorkerCountdown = 0;
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
+                DAT_BuildingsState.buildings[buildingID].suppressDestroyRefund = 0;
+                DAT_BuildingsState.buildings[buildingID].burningWorkerCountdown = 0;
             }
         }
     }

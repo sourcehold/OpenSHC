@@ -14,27 +14,25 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051B110
         void TroopValueState::pruneStaleSupportPoints()
         {
-            for (int slot = 1; slot < countof(DAT_TroopValueState::instance.attackInfo.supportPointsArray) - 1;
-                ++slot) {
-                if (DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].someCounter
-                    != DAT_TroopValueState::instance.attackInfo.someCounter1) {
-                    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        sizeof(DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot]), 0,
-                        &DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot]);
+            for (int slot = 1; slot < countof(DAT_TroopValueState.attackInfo.supportPointsArray) - 1; ++slot) {
+                if (DAT_TroopValueState.attackInfo.supportPointsArray[slot].someCounter
+                    != DAT_TroopValueState.attackInfo.someCounter1) {
+                    DAT_LowLevelMemory.fillMemory_ByteValue(
+                        sizeof(DAT_TroopValueState.attackInfo.supportPointsArray[slot]), 0,
+                        &DAT_TroopValueState.attackInfo.supportPointsArray[slot]);
                 } else {
-                    if (DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].tribeID != 0) {
-                        int const tribeUID = DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].tribeUID;
-                        if (MACRO_CALL_MEMBER(TribesState_Func::tribeCorrespondsWithUID, DAT_TribesState::ptr)(
-                                DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].tribeID, tribeUID)
+                    if (DAT_TroopValueState.attackInfo.supportPointsArray[slot].tribeID != 0) {
+                        int const tribeUID = DAT_TroopValueState.attackInfo.supportPointsArray[slot].tribeUID;
+                        if (DAT_TribesState.tribeCorrespondsWithUID(
+                                DAT_TroopValueState.attackInfo.supportPointsArray[slot].tribeID, tribeUID)
                             == FALSE) {
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                                sizeof(DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot]), 0,
-                                &DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot]);
+                            DAT_LowLevelMemory.fillMemory_ByteValue(
+                                sizeof(DAT_TroopValueState.attackInfo.supportPointsArray[slot]), 0,
+                                &DAT_TroopValueState.attackInfo.supportPointsArray[slot]);
                         }
                     }
-                    if (DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].three > 0) {
-                        DAT_TroopValueState::instance.attackInfo.supportPointsArray[slot].three--;
+                    if (DAT_TroopValueState.attackInfo.supportPointsArray[slot].three > 0) {
+                        DAT_TroopValueState.attackInfo.supportPointsArray[slot].three--;
                     }
                 }
             }

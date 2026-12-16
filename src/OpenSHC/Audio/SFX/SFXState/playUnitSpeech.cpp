@@ -79,26 +79,26 @@ namespace Audio {
                 break;
             case Map::Units::UT_S_CATAPULT:
                 if (actionID == 0) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(1);
+                    this->playUnitSpeechEffect(1);
                     return;
                 }
                 if (actionID == 6) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(7);
+                    this->playUnitSpeechEffect(7);
                     return;
                 }
                 if (actionID == 16) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(16);
+                    this->playUnitSpeechEffect(16);
                     return;
                 }
                 _soundSet = 10;
                 break;
             case Map::Units::UT_S_TREBUCHET:
                 if (actionID == 0) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(2);
+                    this->playUnitSpeechEffect(2);
                     return;
                 }
                 if (actionID == 17) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(17);
+                    this->playUnitSpeechEffect(17);
                     return;
                 }
                 if (actionID == 6) {
@@ -108,11 +108,11 @@ namespace Audio {
                 break;
             case Map::Units::UT_S_MANGONEL:
                 if (actionID == 0) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(0);
+                    this->playUnitSpeechEffect(0);
                     return;
                 }
                 if (actionID == 15) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(15);
+                    this->playUnitSpeechEffect(15);
                     return;
                 }
                 if (actionID == 6) {
@@ -122,37 +122,37 @@ namespace Audio {
                 break;
             case Map::Units::UT_S_TOWER:
                 if (actionID == 0) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(3);
+                    this->playUnitSpeechEffect(3);
                     return;
                 }
                 if (actionID == 6) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(8);
+                    this->playUnitSpeechEffect(8);
                     return;
                 }
                 _soundSet = 10;
                 break;
             case Map::Units::UT_S_BATTERINGRAM:
                 if (actionID == 0) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(4);
+                    this->playUnitSpeechEffect(4);
                     return;
                 }
                 if (actionID == 6) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(9);
+                    this->playUnitSpeechEffect(9);
                     return;
                 }
                 if (actionID == 19) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(19);
+                    this->playUnitSpeechEffect(19);
                     return;
                 }
                 _soundSet = 10;
                 break;
             case Map::Units::UT_S_SHIELD:
                 if (actionID == 0) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(5);
+                    this->playUnitSpeechEffect(5);
                     return;
                 }
                 if (actionID == 6) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(10);
+                    this->playUnitSpeechEffect(10);
                     return;
                 }
                 _soundSet = 10;
@@ -160,11 +160,11 @@ namespace Audio {
             case Map::Units::UT_S_BALLISTA:
             case Map::Units::UT_S_FBALLISTA:
                 if (actionID == 0) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(6);
+                    this->playUnitSpeechEffect(6);
                     return;
                 }
                 if (actionID == 18) {
-                    MACRO_CALL_MEMBER(SFXState_Func::playUnitSpeechEffect, this)(18);
+                    this->playUnitSpeechEffect(18);
                     return;
                 }
                 if (actionID == 6) {
@@ -177,29 +177,26 @@ namespace Audio {
             }
 
             if (actionID < 0 || _soundSet >= 18 || actionID >= 42
-                || !DAT_SpeechDefinedData::instance.UnitSpeech[actionID].numberOfVariations) {
+                || !DAT_SpeechDefinedData.UnitSpeech[actionID].numberOfVariations) {
                 return;
             }
 
-            int const numberOfVariations = DAT_SpeechDefinedData::instance.UnitSpeech[actionID].numberOfVariations;
+            int const numberOfVariations = DAT_SpeechDefinedData.UnitSpeech[actionID].numberOfVariations;
             if (1 < numberOfVariations) {
                 /* Calculate action speech variation. */
-                variationIndex = DAT_SpeechDefinedData::instance.UnitSpeech[actionID].variationCounter[_soundSet]++;
-                if (DAT_SpeechDefinedData::instance.UnitSpeech[actionID].variationCounter[_soundSet]
-                    >= numberOfVariations) {
-                    DAT_SpeechDefinedData::instance.UnitSpeech[actionID].variationCounter[_soundSet] = 0;
+                variationIndex = DAT_SpeechDefinedData.UnitSpeech[actionID].variationCounter[_soundSet]++;
+                if (DAT_SpeechDefinedData.UnitSpeech[actionID].variationCounter[_soundSet] >= numberOfVariations) {
+                    DAT_SpeechDefinedData.UnitSpeech[actionID].variationCounter[_soundSet] = 0;
                 }
             }
             char _filename[64];
-            MACRO_CALL(OS_Func::_sprintf)(_filename, s_fx_speech_s_005a4d68,
-                DAT_SpeechDefinedData::instance.UnitSpeech[variationIndex + actionID].filenames[_soundSet]);
-            if (MACRO_CALL(OS_Func::__stricmp)(_filename, DAT_LastSpeechSFXFilename::instance)
-                || (!MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
-                        MSS::enums::SND_STR_SPEECH_1)
-                    && !MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
-                        MSS::enums::SND_STR_SPEECH_2))) {
-                strcpy(DAT_LastSpeechSFXFilename::instance, _filename);
-                MACRO_CALL_MEMBER(MSS::SoundSystem_Func::playSoundOnSpeechStream, DAT_SoundSystemState::ptr)(_filename);
+            OS::_sprintf(_filename, s_fx_speech_s_005a4d68,
+                DAT_SpeechDefinedData.UnitSpeech[variationIndex + actionID].filenames[_soundSet]);
+            if (OS::__stricmp(_filename, DAT_LastSpeechSFXFilename)
+                || (!DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SPEECH_1)
+                    && !DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SPEECH_2))) {
+                strcpy(DAT_LastSpeechSFXFilename, _filename);
+                DAT_SoundSystemState.playSoundOnSpeechStream(_filename);
             }
         }
 

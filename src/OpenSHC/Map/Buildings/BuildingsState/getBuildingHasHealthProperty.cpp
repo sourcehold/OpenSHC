@@ -24,8 +24,7 @@ namespace Map {
             case BT_TOWER5:
                 return TRUE;
             default:
-                return DAT_BuildingDefinedData::instance.BuildingTypeHasHealth[this->buildings[buildingID].buildingType]
-                    != 0;
+                return DAT_BuildingDefinedData.BuildingTypeHasHealth[this->buildings[buildingID].buildingType] != 0;
             }
         }
 

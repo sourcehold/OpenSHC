@@ -20,32 +20,28 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051D730
         void TroopValueState::updateActiveAttackWaveState(int attackWave)
         {
-            int playerID = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackWave];
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk
-                && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+            int playerID = DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[attackWave];
+            if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                 playerID = 2;
             }
-            int const ticker = DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave];
+            int const ticker = DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave];
             int const nextTicker = ticker + 1;
-            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave] = nextTicker;
+            DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave] = nextTicker;
             if (0 < ticker) {
                 if (100 < nextTicker) {
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::applyTribeBehaviorType, DAT_TribesState::ptr)(
-                        attackWave, Map::Units::STBT_0x400);
+                    DAT_TribesState.applyTribeBehaviorType(attackWave, Map::Units::STBT_0x400);
                 }
-                if (1000 < DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave]) {
-                    DAT_TroopValueState::instance.attackInfo.attackWaveTicker[attackWave] = 0;
+                if (1000 < DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave]) {
+                    DAT_TroopValueState.attackInfo.attackWaveTicker[attackWave] = 0;
                 }
                 return;
             }
-            ++DAT_TroopValueState::instance.attackInfo.someCounter1;
-            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::removeSiegeBuildings, DAT_BuildingsState::ptr)(
-                attackWave, playerID);
-            MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::exitSiegeEquipmentForWave, this)(attackWave);
-            MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sortAttackInfoTribeIDArrayBasedOn, this)(
-                attackWave, 1000, 10000, Map::Units::STBT_0x3ff);
-            MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::applyTribeBehaviorTypes, this)(
-                Map::Units::STBT_0x3ff, Map::Units::STBT_1, 0, 10);
+            ++DAT_TroopValueState.attackInfo.someCounter1;
+            DAT_BuildingsState.removeSiegeBuildings(attackWave, playerID);
+            this->exitSiegeEquipmentForWave(attackWave);
+            this->sortAttackInfoTribeIDArrayBasedOn(attackWave, 1000, 10000, Map::Units::STBT_0x3ff);
+            this->applyTribeBehaviorTypes(Map::Units::STBT_0x3ff, Map::Units::STBT_1, 0, 10);
         }
 
     }

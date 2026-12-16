@@ -32,205 +32,172 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B14C0
         void AlliesSendAndRequestGoods::MenuItemActionHandler_AlliesSendAndRequestGoods_Main(int button, ...)
         {
-            int const playerID = DAT_SomeTeamMemberPlayerIDArray::instance[DAT_LastTeamMemberIndex::instance];
+            int const playerID = DAT_SomeTeamMemberPlayerIDArray[DAT_LastTeamMemberIndex];
             if (button == 40) {
                 return;
             }
             if (button <= 20) {
                 // a good's button: the list skips RTM_PARTIALSTONE and RTM_PITCH, and has iron armour in gold's place
-                DAT_RequestedGoodsByWhoArray::instance[0] = button;
+                DAT_RequestedGoodsByWhoArray[0] = button;
                 if (button >= 4) {
-                    DAT_RequestedGoodsByWhoArray::instance[0] = button + 1;
+                    DAT_RequestedGoodsByWhoArray[0] = button + 1;
                 }
                 if (button >= 5) {
-                    DAT_RequestedGoodsByWhoArray::instance[0]++;
+                    DAT_RequestedGoodsByWhoArray[0]++;
                 }
-                if (DAT_RequestedGoodsByWhoArray::instance[0] == OpenSHC::Game::Resources::RTM_GOLD) {
-                    DAT_RequestedGoodsByWhoArray::instance[0] = OpenSHC::Game::Resources::RTM_IRONARMOR;
+                if (DAT_RequestedGoodsByWhoArray[0] == OpenSHC::Game::Resources::RTM_GOLD) {
+                    DAT_RequestedGoodsByWhoArray[0] = OpenSHC::Game::Resources::RTM_IRONARMOR;
                 }
                 return;
             }
             // gold
             if (button == 21) {
-                DAT_RequestedGoodsByWhoArray::instance[0] = OpenSHC::Game::Resources::RTM_GOLD;
+                DAT_RequestedGoodsByWhoArray[0] = OpenSHC::Game::Resources::RTM_GOLD;
                 return;
             }
             // the amount's buttons
             if (button == 50) {
-                DAT_SentOrRequestedGoodsAmount::instance += 10;
+                DAT_SentOrRequestedGoodsAmount += 10;
                 return;
             }
             if (button == 51) {
-                DAT_SentOrRequestedGoodsAmount::instance += 25;
+                DAT_SentOrRequestedGoodsAmount += 25;
                 return;
             }
             if (button == 52) {
-                DAT_SentOrRequestedGoodsAmount::instance += 100;
+                DAT_SentOrRequestedGoodsAmount += 100;
                 return;
             }
             if (button == 53) {
-                DAT_SentOrRequestedGoodsAmount::instance += 5;
+                DAT_SentOrRequestedGoodsAmount += 5;
                 return;
             }
             if (button == 54) {
-                DAT_SentOrRequestedGoodsAmount::instance += 500;
+                DAT_SentOrRequestedGoodsAmount += 500;
                 return;
             }
             // cancel: the choice is cleared, and an ally whose request this dialog answers gets command 3
             if (button == 102) {
-                DAT_RequestedGoodsByWhoArray::instance[0] = -1;
-                DAT_SentOrRequestedGoodsAmount::instance = 0;
-                if (DAT_MenuModalComposition1::instance.activeModalDialogID
-                    != OpenSHC::UI::Enums::MMT_ALLIES_SEND_GOODS) {
+                DAT_RequestedGoodsByWhoArray[0] = -1;
+                DAT_SentOrRequestedGoodsAmount = 0;
+                if (DAT_MenuModalComposition1.activeModalDialogID != OpenSHC::UI::Enums::MMT_ALLIES_SEND_GOODS) {
                     return;
                 }
-                if (!DAT_00df4284::instance) {
+                if (!DAT_00df4284) {
                     return;
                 }
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam4
-                    = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 3;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = playerID;
-                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+                DAT_GameSynchronyState.DAT_GameCommandParam4 = DAT_GameSynchronyState.currentPlayerSlotID;
+                DAT_GameSynchronyState.DAT_GameCommandParam0 = 3;
+                DAT_GameSynchronyState.DAT_GameCommandParam1 = playerID;
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
                 return;
             }
             // confirm, once a good and an amount are chosen
             if (button == 100) {
-                if (DAT_RequestedGoodsByWhoArray::instance[0] <= -1) {
+                if (DAT_RequestedGoodsByWhoArray[0] <= -1) {
                     return;
                 }
-                if (DAT_SentOrRequestedGoodsAmount::instance <= 0) {
+                if (DAT_SentOrRequestedGoodsAmount <= 0) {
                     return;
                 }
-                if (DAT_MenuModalComposition1::instance.activeModalDialogID
-                    == OpenSHC::UI::Enums::MMT_ALLIES_REQUEST_GOODS) {
-                    if (DAT_RequestedGoodsByWhoArray::instance[0] + 1 == OpenSHC::Game::Resources::RT_GOLD) {
-                        if (!MACRO_CALL_MEMBER(
-                                OpenSHC::AI::AICState_Func::isResourceLargerOrEqualThanMinimumGoodsRequiredAfterTrade,
-                                DAT_AICState::ptr)(playerID,
-                                (OpenSHC::Game::Resources::ResourceType)(DAT_RequestedGoodsByWhoArray::instance[0] + 1),
-                                DAT_SentOrRequestedGoodsAmount::instance)) {
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::AI::AICState_Func::playGoodsNotSentBikFromPlayer, DAT_AICState::ptr)(playerID);
+                if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ALLIES_REQUEST_GOODS) {
+                    if (DAT_RequestedGoodsByWhoArray[0] + 1 == OpenSHC::Game::Resources::RT_GOLD) {
+                        if (!DAT_AICState.isResourceLargerOrEqualThanMinimumGoodsRequiredAfterTrade(playerID,
+                                (OpenSHC::Game::Resources::ResourceType)(DAT_RequestedGoodsByWhoArray[0] + 1),
+                                DAT_SentOrRequestedGoodsAmount)) {
+                            DAT_AICState.playGoodsNotSentBikFromPlayer(playerID);
                         } else {
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 1;
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = playerID;
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam2
-                                = DAT_RequestedGoodsByWhoArray::instance[0];
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam3
-                                = DAT_SentOrRequestedGoodsAmount::instance;
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam4
-                                = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-                            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+                            DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
+                            DAT_GameSynchronyState.DAT_GameCommandParam1 = playerID;
+                            DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_RequestedGoodsByWhoArray[0];
+                            DAT_GameSynchronyState.DAT_GameCommandParam3 = DAT_SentOrRequestedGoodsAmount;
+                            DAT_GameSynchronyState.DAT_GameCommandParam4 = DAT_GameSynchronyState.currentPlayerSlotID;
+                            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
                         }
                     } else {
-                        int const space = MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getResourceSpace, DAT_BuildingsState::ptr)(
-                            DAT_GameSynchronyState::instance.currentPlayerSlotID,
-                            (OpenSHC::Game::Resources::ResourceType)(DAT_RequestedGoodsByWhoArray::instance[0] + 1));
+                        int const space
+                            = DAT_BuildingsState.getResourceSpace(DAT_GameSynchronyState.currentPlayerSlotID,
+                                (OpenSHC::Game::Resources::ResourceType)(DAT_RequestedGoodsByWhoArray[0] + 1));
                         if (space == -1) {
                             // no building to put it in: the fail state says which one is missing
-                            MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::SetStorageMarketFailState)(
+                            OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetStorageMarketFailState(
                                 OpenSHC::Game::Player::Enums::SMFS_NO_STORAGE_BUILDING,
-                                (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray::instance[0]);
-                            if (DAT_GameState::instance
-                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray[0]);
+                            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_STOCKPILE) {
                                 // "No stockpile built"
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                    s_space_warning2_wav_005a5950);
+                                DAT_SFXState.playWAVSFX(s_space_warning2_wav_005a5950);
                             }
-                            if (DAT_GameState::instance
-                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_GRANARY) {
                                 // "No granary built"
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                    s_space_warning1_wav_005a593c);
+                                DAT_SFXState.playWAVSFX(s_space_warning1_wav_005a593c);
                             }
-                            if (DAT_GameState::instance
-                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_ARMORY) {
                                 // "No armory built"
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                    s_space_warning3_wav_005a5928);
+                                DAT_SFXState.playWAVSFX(s_space_warning3_wav_005a5928);
                             }
-                        } else if (space < DAT_SentOrRequestedGoodsAmount::instance) {
+                        } else if (space < DAT_SentOrRequestedGoodsAmount) {
                             // not enough room in it
-                            MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::SetStorageMarketFailState)(
+                            OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetStorageMarketFailState(
                                 OpenSHC::Game::Player::Enums::SMFS_NO_STORAGE_SPACE,
-                                (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray::instance[0]);
-                            if (DAT_GameState::instance
-                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                (OpenSHC::Game::Resources::ResourceType)DAT_RequestedGoodsByWhoArray[0]);
+                            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_SPACE_IN_STOCKPILE) {
                                 // "No space in the stockpile"
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                    s_space_warning5_wav_005a50b0);
+                                DAT_SFXState.playWAVSFX(s_space_warning5_wav_005a50b0);
                             }
-                            if (DAT_GameState::instance
-                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_SPACE_IN_GRANARY) {
                                 // "No space in the granary"
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                    s_space_warning4_wav_005a5914);
+                                DAT_SFXState.playWAVSFX(s_space_warning4_wav_005a5914);
                             }
-                            if (DAT_GameState::instance
-                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .storageMarketFailState
                                 == OpenSHC::Game::Player::Enums::SMFS_NO_SPACE_IN_ARMORY) {
                                 // "No space in the armory"
-                                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                                    s_space_warning6_wav_005a5900);
+                                DAT_SFXState.playWAVSFX(s_space_warning6_wav_005a5900);
                             }
-                        } else if (
-                            !MACRO_CALL_MEMBER(
-                                OpenSHC::AI::AICState_Func::isResourceLargerOrEqualThanMinimumGoodsRequiredAfterTrade,
-                                DAT_AICState::ptr)(playerID,
-                                (OpenSHC::Game::Resources::ResourceType)(DAT_RequestedGoodsByWhoArray::instance[0] + 1),
-                                DAT_SentOrRequestedGoodsAmount::instance)) {
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::AI::AICState_Func::playGoodsNotSentBikFromPlayer, DAT_AICState::ptr)(playerID);
+                        } else if (!DAT_AICState.isResourceLargerOrEqualThanMinimumGoodsRequiredAfterTrade(playerID,
+                                       (OpenSHC::Game::Resources::ResourceType)(DAT_RequestedGoodsByWhoArray[0] + 1),
+                                       DAT_SentOrRequestedGoodsAmount)) {
+                            DAT_AICState.playGoodsNotSentBikFromPlayer(playerID);
                         } else {
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 1;
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = playerID;
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam2
-                                = DAT_RequestedGoodsByWhoArray::instance[0];
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam3
-                                = DAT_SentOrRequestedGoodsAmount::instance;
-                            DAT_GameSynchronyState::instance.DAT_GameCommandParam4
-                                = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-                            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                                DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+                            DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
+                            DAT_GameSynchronyState.DAT_GameCommandParam1 = playerID;
+                            DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_RequestedGoodsByWhoArray[0];
+                            DAT_GameSynchronyState.DAT_GameCommandParam3 = DAT_SentOrRequestedGoodsAmount;
+                            DAT_GameSynchronyState.DAT_GameCommandParam4 = DAT_GameSynchronyState.currentPlayerSlotID;
+                            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
                         }
                     }
-                    DAT_MenuModalComposition1::instance.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
+                    DAT_MenuModalComposition1.activeModalDialogID = OpenSHC::UI::Enums::MMT_NONE;
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
                 // sending: the ally needs room for it and the player has to have it; gold needs no room
-                int const resource = DAT_RequestedGoodsByWhoArray::instance[0] + 1;
+                int const resource = DAT_RequestedGoodsByWhoArray[0] + 1;
                 int storedAs = resource;
                 if (resource == OpenSHC::Game::Resources::RT_PARTIALPITCH) {
                     storedAs = resource - 1;
                 }
-                int amount = DAT_SentOrRequestedGoodsAmount::instance;
+                int amount = DAT_SentOrRequestedGoodsAmount;
                 if (resource == OpenSHC::Game::Resources::RT_GOLD) {
-                    if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .currentResources[OpenSHC::Game::Resources::RT_GOLD]
                         < amount) {
                         return;
                     }
                 } else {
-                    int const space = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getResourceSpace,
-                        DAT_BuildingsState::ptr)(playerID, (OpenSHC::Game::Resources::ResourceType)storedAs);
-                    if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    int const space = DAT_BuildingsState.getResourceSpace(
+                        playerID, (OpenSHC::Game::Resources::ResourceType)storedAs);
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .currentResources[storedAs]
                         < amount) {
                         return;
@@ -242,20 +209,16 @@ namespace UI {
                         amount = space;
                     }
                 }
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 2;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = playerID;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = resource;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = amount;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam4
-                    = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                DAT_GameSynchronyState.DAT_GameCommandParam0 = 2;
+                DAT_GameSynchronyState.DAT_GameCommandParam1 = playerID;
+                DAT_GameSynchronyState.DAT_GameCommandParam2 = resource;
+                DAT_GameSynchronyState.DAT_GameCommandParam3 = amount;
+                DAT_GameSynchronyState.DAT_GameCommandParam4 = DAT_GameSynchronyState.currentPlayerSlotID;
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_PLAYER_TO_PLAYER_REQUEST);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
+            DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_ALLIES, FALSE);
         }
 
     }

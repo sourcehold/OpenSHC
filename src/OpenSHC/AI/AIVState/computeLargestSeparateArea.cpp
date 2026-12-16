@@ -12,10 +12,9 @@ namespace AI {
     int AIVState::computeLargestSeparateArea()
     {
         int areaSizes[10000];
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(areaSizes), 0, areaSizes);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(areaSizes), 0, areaSizes);
         for (int tile = 0; tile < 80400; ++tile) {
-            int const areaID = (short)DAT_TileMapState::instance.PathConnectionLayer[tile];
+            int const areaID = (short)DAT_TileMapState.PathConnectionLayer[tile];
             if (areaID > 0) {
                 ++areaSizes[areaID];
             }

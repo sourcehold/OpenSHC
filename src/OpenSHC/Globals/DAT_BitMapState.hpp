@@ -11,13 +11,11 @@
 #include "OpenSHC/IO/BitMapState.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x011BECB0
-// StructResolver::Instance<OpenSHC::IO::BitMapState,18607280>::instance
+// OpenSHC::DAT_BitMapState
 
 namespace OpenSHC {
 
 using OpenSHC::IO::BitMapState;
 
-MACRO_STRUCT_RESOLVER(BitMapState, false, Address::SHC_3BB0A8C1_0x011BECB0) DAT_BitMapState;
+extern BitMapState DAT_BitMapState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x011BECB0);

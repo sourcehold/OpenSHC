@@ -17,29 +17,27 @@ namespace Map {
                 this->field_0x28 = 0;
                 this->mappingYRelated = 0;
                 this->yLimit = 399;
-                DAT_TileMapState::instance.someIndex = 0;
-                DAT_TileMapState::instance.someLimit = 39;
-                DAT_TileMapState::instance.someYLike = 0;
-                DAT_TileMapState::instance.someYLikeLimit = 39;
+                DAT_TileMapState.someIndex = 0;
+                DAT_TileMapState.someLimit = 39;
+                DAT_TileMapState.someYLike = 0;
+                DAT_TileMapState.someYLikeLimit = 39;
                 return;
             }
-            for (int sectionY = DAT_TileMapState::instance.someIndex; sectionY <= DAT_TileMapState::instance.someLimit;
-                ++sectionY) {
-                for (int sectionX = DAT_TileMapState::instance.someYLike;
-                    sectionX <= DAT_TileMapState::instance.someYLikeLimit; ++sectionX) {
-                    if (DAT_TileMapState::instance.mapping40x40[sectionY][sectionX] == 0) {
+            for (int sectionY = DAT_TileMapState.someIndex; sectionY <= DAT_TileMapState.someLimit; ++sectionY) {
+                for (int sectionX = DAT_TileMapState.someYLike; sectionX <= DAT_TileMapState.someYLikeLimit;
+                    ++sectionX) {
+                    if (DAT_TileMapState.mapping40x40[sectionY][sectionX] == 0) {
                         continue;
                     }
-                    DAT_TileMapState::instance.mapping40x40[sectionY][sectionX] = 0;
+                    DAT_TileMapState.mapping40x40[sectionY][sectionX] = 0;
                     for (int dy = 0; dy < 10; ++dy) {
                         int const y = sectionY * 10 + dy;
                         for (int dx = 0; dx < 10; ++dx) {
                             int const x = sectionX * 10 + dx;
                             if (x >= 0 && x < 400 && y >= 0 && y < 400
-                                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] != 0) {
-                                DAT_TileMapState::instance
-                                    .ChangedLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile
-                                        + x] = 0;
+                                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] != 0) {
+                                DAT_TileMapState
+                                    .ChangedLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x] = 0;
                             }
                         }
                     }
@@ -47,10 +45,10 @@ namespace Map {
             }
             this->mappingYRelated = 1000;
             this->yLimit = 0;
-            DAT_TileMapState::instance.someIndex = 1000;
-            DAT_TileMapState::instance.someLimit = 0;
-            DAT_TileMapState::instance.someYLike = 1000;
-            DAT_TileMapState::instance.someYLikeLimit = 0;
+            DAT_TileMapState.someIndex = 1000;
+            DAT_TileMapState.someLimit = 0;
+            DAT_TileMapState.someYLike = 1000;
+            DAT_TileMapState.someYLikeLimit = 0;
         }
 
     }

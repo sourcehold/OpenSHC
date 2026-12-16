@@ -10,19 +10,19 @@ namespace UI {
         TextureRenderCore::~TextureRenderCore()
         {
             if (this->gmProcessedImageData != NULL) {
-                MACRO_CALL(OS_Func::_free_base)(this->gmProcessedImageData);
+                OS::_free_base(this->gmProcessedImageData);
             }
             if (this->unknownMemPtr_1_0x80 != NULL) {
-                MACRO_CALL(OS_Func::_free_base)(this->unknownMemPtr_1_0x80);
+                OS::_free_base(this->unknownMemPtr_1_0x80);
             }
             if (this->address2 != NULL) {
-                MACRO_CALL(OS_Func::_free_base)(this->address2);
+                OS::_free_base(this->address2);
             }
             if (this->bitmapsFaces_0x94 != NULL) {
-                MACRO_CALL(OS_Func::_free_base)(this->bitmapsFaces_0x94);
+                OS::_free_base(this->bitmapsFaces_0x94);
             }
             if (this->gmAndGfxImageDataBuffer != NULL) {
-                MACRO_CALL(OS_Func::_free_base)(this->gmAndGfxImageDataBuffer);
+                OS::_free_base(this->gmAndGfxImageDataBuffer);
             }
         }
 

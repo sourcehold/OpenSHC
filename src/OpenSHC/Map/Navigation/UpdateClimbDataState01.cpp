@@ -14,43 +14,41 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004A4D60
     void __cdecl Navigation::UpdateClimbDataState01()
     {
-        int const unitID = DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].unitID;
+        int const unitID = DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].unitID;
         bool const ladderStillHeld
-            = DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].sourceUID
-                == DAT_UnitsState::instance.units[unitID].uid
-            && DAT_UnitsState::instance.units[unitID].state.generic == OpenSHC::Map::Units::States::US_STATE_3Unk
-            && !DAT_UnitsState::instance.units[unitID].dying;
+            = DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].sourceUID == DAT_UnitsState.units[unitID].uid
+            && DAT_UnitsState.units[unitID].state.generic == OpenSHC::Map::Units::States::US_STATE_3Unk
+            && !DAT_UnitsState.units[unitID].dying;
         if (!ladderStillHeld) {
-            DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].canBeUsed = FALSE;
+            DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].canBeUsed = FALSE;
             return;
         }
-        DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].isRecognizedByPathfinding = TRUE;
-        DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].ladderDirection
-            = DAT_UnitsState::instance.units[unitID].facingDirection;
-        DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].topXPosition
-            = DAT_TerrainDefinedData::instance
-                  .clockwiseCardinalTranslationMatrix
-                      [DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].ladderDirection]
+        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].isRecognizedByPathfinding = TRUE;
+        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].ladderDirection
+            = DAT_UnitsState.units[unitID].facingDirection;
+        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topXPosition
+            = DAT_TerrainDefinedData
+                  .clockwiseCardinalTranslationMatrix[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID]
+                          .ladderDirection]
                   .int_.xOffset
-            + DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].bottomXPosition;
-        DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].topYPosition
-            = DAT_TerrainDefinedData::instance
-                  .clockwiseCardinalTranslationMatrix
-                      [DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].ladderDirection]
+            + DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].bottomXPosition;
+        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topYPosition
+            = DAT_TerrainDefinedData
+                  .clockwiseCardinalTranslationMatrix[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID]
+                          .ladderDirection]
                   .int_.yOffset
-            + DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].bottomYPosition;
-        DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].topTilePositionUnk
-            = DAT_TileMapState::instance.directionTranslationMatrix
-                  [DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].bottomYPosition]
-                  [DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].ladderDirection]
-            + DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].bottomTilePosition;
-        DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].area
-            = DAT_TileMapState::instance.PathConnectionLayer
-                  [DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].bottomTilePosition];
-        DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].wallGroupAreaID
-            = DAT_TileMapState::instance.PathConnectionLayer
-                  [DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].topTilePositionUnk];
-        DAT_PathFindingState::instance.climbData[DAT_CurrentClimbDataID::instance].buildingArea = -1;
+            + DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].bottomYPosition;
+        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topTilePositionUnk
+            = DAT_TileMapState.directionTranslationMatrix[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID]
+                      .bottomYPosition][DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].ladderDirection]
+            + DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].bottomTilePosition;
+        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].area
+            = DAT_TileMapState
+                  .PathConnectionLayer[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].bottomTilePosition];
+        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].wallGroupAreaID
+            = DAT_TileMapState
+                  .PathConnectionLayer[DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].topTilePositionUnk];
+        DAT_PathFindingState.climbData[DAT_CurrentClimbDataID].buildingArea = -1;
     }
 
 }

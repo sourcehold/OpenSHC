@@ -12,17 +12,15 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004FAEE0
     BOOLEnum TileMapState::isUnitBlockingSizeFiveFootprint(int buildingID)
     {
-        int const buildingX = DAT_BuildingsState::instance.buildings[buildingID].x;
-        int const buildingY = DAT_BuildingsState::instance.buildings[buildingID].y;
-        int const variation = DAT_BuildingsState::instance.buildings[buildingID].buildingVariation / 2;
+        int const buildingX = DAT_BuildingsState.buildings[buildingID].x;
+        int const buildingY = DAT_BuildingsState.buildings[buildingID].y;
+        int const variation = DAT_BuildingsState.buildings[buildingID].buildingVariation / 2;
         int buildingSizeTileIndex = 0;
-        int const* mapping = DAT_TerrainDefinedData::instance.field_0x21ec[variation];
+        int const* mapping = DAT_TerrainDefinedData.field_0x21ec[variation];
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                buildingSizeTileIndex, 5);
+            this->getBuildingSizeIndexMappingData(buildingSizeTileIndex, 5);
             if (*mapping == 0
-                && this->UnitLayer[DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + buildingY]
-                                       .addXgetTile
+                && this->UnitLayer[DAT_ViewportRenderState.translationMatrix[this->buildingY + buildingY].addXgetTile
                        + this->buildingX + buildingX]
                     != 0) {
                 return TRUE;

@@ -24,17 +24,15 @@ namespace Map {
             short _destinationX = this->units[unitID].destinationX_2Unk;
             this->units[unitID].state = this->units[unitID].state_3;
             this->units[unitID].tunnelerFinishedDigging = 0;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(
-                unitID, _destinationX, _destinationY, 0);
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::changeDestinationByLeftover, this)(unitID);
+            this->setDestinationForUnit(unitID, _destinationX, _destinationY, 0);
+            this->changeDestinationByLeftover(unitID);
             if (this->units[unitID].unitType != OpenSHC::Map::Units::UT_LIONSHWOLF
                 && this->units[unitID].unitType != OpenSHC::Map::Units::UT_CAGEDOG) {
                 return;
             }
-            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].state.generic
+            DAT_UnitsState.units[DAT_CurrentUnitSlotID].state.generic
                 = OpenSHC::Map::Units::States::US_MOVE_TO_DESTINATION;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::makeUnitStopWalkingByClearingPathProgressState,
-                DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance);
+            DAT_UnitsState.makeUnitStopWalkingByClearingPathProgressState(DAT_CurrentUnitSlotID);
         }
 
     }

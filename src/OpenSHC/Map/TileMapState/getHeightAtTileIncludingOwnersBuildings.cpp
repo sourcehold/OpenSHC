@@ -21,39 +21,36 @@ namespace Map {
 
     namespace {
         struct GatehouseTotalHeight : TileMapState {
-            __declspec(noinline) int getTotalHeightAtTile(int tile)
-            {
-                return MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTotalHeightAtTile, this)(tile);
-            }
+            __declspec(noinline) int getTotalHeightAtTile(int tile) { return this->getTotalHeightAtTile(tile); }
         };
     }
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004FFF10
     uint TileMapState::getHeightAtTileIncludingOwnersBuildings(int tile, int playerID)
     {
-        if (!DAT_TileMapState::instance.PathConnectionLayer[tile]) {
+        if (!DAT_TileMapState.PathConnectionLayer[tile]) {
             return 0;
         }
-        if (DAT_TileMapState::instance.MiscDisplayLayer[tile] & MD_DECORATION_ENTITY) {
+        if (DAT_TileMapState.MiscDisplayLayer[tile] & MD_DECORATION_ENTITY) {
             return 0;
         }
 
-        if (DAT_TileMapState::instance.LogicLayer[tile] & L_WALL_OR_GATEHOUSE) {
+        if (DAT_TileMapState.LogicLayer[tile] & L_WALL_OR_GATEHOUSE) {
             if (playerID && (this->WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 != playerID) {
                 return 0;
             }
-            return DAT_TileMapState::instance.HeightLayer[tile];
+            return DAT_TileMapState.HeightLayer[tile];
         }
 
-        if (!DAT_TileMapState::instance.BuildingLayer[tile]) {
+        if (!DAT_TileMapState.BuildingLayer[tile]) {
             return 0;
         }
-        int const building = DAT_TileMapState::instance.BuildingLayer[tile];
-        if (playerID && DAT_BuildingsState::instance.buildings[building].owner != playerID) {
+        int const building = DAT_TileMapState.BuildingLayer[tile];
+        if (playerID && DAT_BuildingsState.buildings[building].owner != playerID) {
             return 0;
         }
 
-        switch (DAT_BuildingsState::instance.buildings[building].buildingType) {
+        switch (DAT_BuildingsState.buildings[building].buildingType) {
         case OpenSHC::Map::Buildings::BT_STONEKEEP:
         case OpenSHC::Map::Buildings::BT_STRONGHOLD:
         case OpenSHC::Map::Buildings::BT_KEEPFOUR:
@@ -63,34 +60,33 @@ namespace Map {
         case OpenSHC::Map::Buildings::BT_TOWER3:
         case OpenSHC::Map::Buildings::BT_TOWER4:
         case OpenSHC::Map::Buildings::BT_TOWER5: {
-            int const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-            for (int direction = 0; direction < countof(DAT_TileMapState::instance.directionTranslationMatrix[tileY]);
+            int const tileY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+            for (int direction = 0; direction < countof(DAT_TileMapState.directionTranslationMatrix[tileY]);
                 direction++) {
-                if (this->BuildingLayer[DAT_TileMapState::instance.directionTranslationMatrix[tileY][direction] + tile]
+                if (this->BuildingLayer[DAT_TileMapState.directionTranslationMatrix[tileY][direction] + tile]
                     != building) {
                     return 0;
                 }
             }
-            return MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTotalHeightAtTile, this)(tile);
+            return this->getTotalHeightAtTile(tile);
         }
         case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
         case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL: {
             int firstDirection;
             int secondDirection;
-            if (DAT_BuildingsState::instance.buildings[building].buildingVariation == 80) {
+            if (DAT_BuildingsState.buildings[building].buildingVariation == 80) {
                 firstDirection = CD_EAST;
                 secondDirection = CD_WEST;
             } else {
                 firstDirection = CD_NORTH;
                 secondDirection = CD_SOUTH;
             }
-            int const tileY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-            if (this->BuildingLayer[DAT_TileMapState::instance.directionTranslationMatrix[tileY][firstDirection] + tile]
+            int const tileY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+            if (this->BuildingLayer[DAT_TileMapState.directionTranslationMatrix[tileY][firstDirection] + tile]
                 != building) {
                 return 0;
             }
-            if (this->BuildingLayer[DAT_TileMapState::instance.directionTranslationMatrix[tileY][secondDirection]
-                    + tile]
+            if (this->BuildingLayer[DAT_TileMapState.directionTranslationMatrix[tileY][secondDirection] + tile]
                 != building) {
                 return 0;
             }

@@ -25,7 +25,7 @@ namespace Map {
             // For a trade, amount is the traded amount and resourceType selects the icon.
             short const& owner = this->buildings[buildingID].owner;
             int const playerID = this->buildings[buildingID].owner;
-            if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+            if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
                 return;
             }
 
@@ -57,39 +57,36 @@ namespace Map {
                 return;
             }
 
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::playerHasEntityOfType,
-                    DAT_EntityState::ptr)(owner, entityType)) {
+            if (DAT_EntityState.playerHasEntityOfType(owner, entityType)) {
                 return;
             }
             int const halfSize = this->buildings[buildingID].widthOrHeight / 2;
             int const tile
-                = DAT_ViewportRenderState::instance.translationMatrix[this->buildings[buildingID].y + halfSize]
-                      .addXgetTile
+                = DAT_ViewportRenderState.translationMatrix[this->buildings[buildingID].y + halfSize].addXgetTile
                 + this->buildings[buildingID].x + halfSize;
-            uint const entityID = MACRO_CALL_MEMBER(
-                OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, owner, 0,
+            uint const entityID = DAT_EntityState.spawnProjectileEntity(0, owner, 0,
                 (this->buildings[buildingID].x + halfSize) * 8, (this->buildings[buildingID].y + halfSize) * 8,
-                DAT_TileMapState::instance.HeightLayer[tile] + heightOffset, 0, 0, 0, entityType, 0);
+                DAT_TileMapState.HeightLayer[tile] + heightOffset, 0, 0, 0, entityType, 0);
             if (entityID == 0) {
                 return;
             }
 
             if (entityType == OpenSHC::Map::Entities::ET_GOLD_POPUP) {
-                int const gold = DAT_GameState::instance.playerDataArray[playerID]
-                                     .currentResources[OpenSHC::Game::Resources::RT_GOLD];
-                DAT_EntityState::instance.entityArray[entityID].displayValue = gold;
+                int const gold
+                    = DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD];
+                DAT_EntityState.entityArray[entityID].displayValue = gold;
                 if (gold < 0) {
-                    DAT_EntityState::instance.entityArray[entityID].displayValue = 0;
+                    DAT_EntityState.entityArray[entityID].displayValue = 0;
                 }
             } else if (entityType == OpenSHC::Map::Entities::ET_POPULARITY_POPUP) {
-                DAT_EntityState::instance.entityArray[entityID].displayValue
-                    = DAT_GameState::instance.playerDataArray[playerID].popularity / 100;
+                DAT_EntityState.entityArray[entityID].displayValue
+                    = DAT_GameState.playerDataArray[playerID].popularity / 100;
             } else if (entityType == OpenSHC::Map::Entities::ET_TRADE_BUY_POPUP) {
-                DAT_EntityState::instance.entityArray[entityID].displayValue = amount;
-                DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex = (short)resourceType * 2 + 141;
+                DAT_EntityState.entityArray[entityID].displayValue = amount;
+                DAT_EntityState.entityArray[entityID].overlayGmPictureIndex = (short)resourceType * 2 + 141;
             } else if (entityType == OpenSHC::Map::Entities::ET_TRADE_SELL_POPUP) {
-                DAT_EntityState::instance.entityArray[entityID].displayValue = amount;
-                DAT_EntityState::instance.entityArray[entityID].overlayGmPictureIndex = (short)resourceType * 2 + 141;
+                DAT_EntityState.entityArray[entityID].displayValue = amount;
+                DAT_EntityState.entityArray[entityID].overlayGmPictureIndex = (short)resourceType * 2 + 141;
             }
         }
 

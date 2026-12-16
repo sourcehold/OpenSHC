@@ -24,40 +24,37 @@ namespace UI {
         {
             // the index is advanced right after the lookup, as in the original
             int i = 0;
-            while (i < DAT_TribesState::instance.tribes[tribeID].size) {
-                int unitID = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::TribesState_Func::getUnitIDForIndexInTribe, DAT_TribesState::ptr)(tribeID, i);
+            while (i < DAT_TribesState.tribes[tribeID].size) {
+                int unitID = DAT_TribesState.getUnitIDForIndexInTribe(tribeID, i);
                 i++;
-                if (DAT_UnitsState::instance.units[unitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
-                    && DAT_UnitsState::instance.units[unitID].dying == 0
-                    && (DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_S_CATAPULT
-                        || DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET)) {
-                    int missingAmmo = 20 - DAT_UnitsState::instance.units[unitID].stoneAmmunition;
+                if (DAT_UnitsState.units[unitID].logicalState == OpenSHC::Map::Units::ULS_NORMAL
+                    && DAT_UnitsState.units[unitID].dying == 0
+                    && (DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_CATAPULT
+                        || DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TREBUCHET)) {
+                    int missingAmmo = 20 - DAT_UnitsState.units[unitID].stoneAmmunition;
                     if (missingAmmo > 0) {
                         int stoneNeeded = (missingAmmo + 1) / 2;
                         // the stone stock is read again at every use: a local for it changes the register allocation
-                        if (DAT_GameState::instance.playerDataArray[playerID]
-                                .currentResources[OpenSHC::Game::Resources::RT_STONE]
+                        if (DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_STONE]
                             < stoneNeeded) {
-                            if (DAT_GameState::instance.playerDataArray[playerID]
+                            if (DAT_GameState.playerDataArray[playerID]
                                     .currentResources[OpenSHC::Game::Resources::RT_STONE]
                                 > 0) {
-                                int ammo = DAT_GameState::instance.playerDataArray[playerID]
+                                int ammo = DAT_GameState.playerDataArray[playerID]
                                                .currentResources[OpenSHC::Game::Resources::RT_STONE]
                                     * 2;
-                                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processResourceLoss,
-                                    DAT_BuildingsState::ptr)(playerID, OpenSHC::Game::Resources::RT_STONE,
-                                    DAT_GameState::instance.playerDataArray[playerID]
+                                DAT_BuildingsState.processResourceLoss(playerID, OpenSHC::Game::Resources::RT_STONE,
+                                    DAT_GameState.playerDataArray[playerID]
                                         .currentResources[OpenSHC::Game::Resources::RT_STONE],
                                     0);
-                                DAT_UnitsState::instance.units[unitID].stoneAmmunition += ammo;
-                                return &DAT_UnitsState::instance.units[unitID].stoneAmmunition;
+                                DAT_UnitsState.units[unitID].stoneAmmunition += ammo;
+                                return &DAT_UnitsState.units[unitID].stoneAmmunition;
                             }
                             break;
                         }
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processResourceLoss,
-                            DAT_BuildingsState::ptr)(playerID, OpenSHC::Game::Resources::RT_STONE, stoneNeeded, 0);
-                        DAT_UnitsState::instance.units[unitID].stoneAmmunition += missingAmmo;
+                        DAT_BuildingsState.processResourceLoss(
+                            playerID, OpenSHC::Game::Resources::RT_STONE, stoneNeeded, 0);
+                        DAT_UnitsState.units[unitID].stoneAmmunition += missingAmmo;
                     }
                 }
             }

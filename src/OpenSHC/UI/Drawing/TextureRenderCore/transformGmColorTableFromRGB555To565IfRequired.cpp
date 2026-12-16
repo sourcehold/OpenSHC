@@ -11,7 +11,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044C8F0
         void TextureRenderCore::transformGmColorTableFromRGB555To565IfRequired(int gmID)
         {
-            if (DAT_WindowAndDirectDraw::instance.colorBitMode != OpenSHC::Rendering::RGB_565) {
+            if (DAT_WindowAndDirectDraw.colorBitMode != OpenSHC::Rendering::RGB_565) {
                 return;
             }
             ushort* color = (ushort*)this->gmFileHeaderColorpaletteArray[gmID].colorPalette;

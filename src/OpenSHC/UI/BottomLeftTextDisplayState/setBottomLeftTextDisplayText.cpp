@@ -42,14 +42,14 @@ namespace UI {
             if (messageTypeUnk == 2) {
                 messageType = OpenSHC::UI::Enums::TMBLLSTE_BUILDING_TEXT;
             }
-            for (; DAT_RenderingDefinedData::instance.TextMessageLookupTable[i].messageType != -1; ++i) {
-                if (messageType == DAT_RenderingDefinedData::instance.TextMessageLookupTable[i].messageType
+            for (; DAT_RenderingDefinedData.TextMessageLookupTable[i].messageType != -1; ++i) {
+                if (messageType == DAT_RenderingDefinedData.TextMessageLookupTable[i].messageType
                     && associatedTypeUnk
-                        == DAT_RenderingDefinedData::instance.TextMessageLookupTable[i].associatedType.buildingType) {
+                        == DAT_RenderingDefinedData.TextMessageLookupTable[i].associatedType.buildingType) {
                     this->currentlyDisplayedUnkTextGroupIndex_0x4
-                        = DAT_RenderingDefinedData::instance.TextMessageLookupTable[i].textGroupIndex;
+                        = DAT_RenderingDefinedData.TextMessageLookupTable[i].textGroupIndex;
                     this->currentlyDisplayedUnkTextNumInGroup_0x8
-                        = DAT_RenderingDefinedData::instance.TextMessageLookupTable[i].textIndexInGroup;
+                        = DAT_RenderingDefinedData.TextMessageLookupTable[i].textIndexInGroup;
                     break;
                 }
             }
@@ -60,8 +60,7 @@ namespace UI {
             if (messageTypeUnk == 1 && textGroupIndex == OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK
                 && textNumInGroup == OpenSHC::Map::Buildings::BFRE_NOT_ENOUGH_WORKERS) {
                 // "placement_warning1.wav"
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(
-                    s_placement_warning1_wav_005ab8f4);
+                DAT_SFXState.playWAVSFX(s_placement_warning1_wav_005ab8f4);
             }
         }
         this->currentlyDisplayedUnktextExtraObject.buildingType = (MappersEnum)associatedTypeUnk;

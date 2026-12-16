@@ -29,9 +29,7 @@ namespace Text {
             } else {
                 pictureOffset = 43;
             }
-            return DAT_GMImageHeaders::instance
-                       .imh[GMFirstPictureIndex::instance[IO::Graphics::GID_FONT_SLANTED] + pictureOffset]
-                       .width
+            return DAT_GMImageHeaders.imh[GMFirstPictureIndex[IO::Graphics::GID_FONT_SLANTED] + pictureOffset].width
                 - 2;
         }
         int const divisors[] = { 100000, 10000, 1000, 100, 10 };
@@ -48,9 +46,8 @@ namespace Text {
             } else if (fontSet == SFS_SMALL_ALT) {
                 numberPicOffset += 33;
             }
-            fullWidth += DAT_GMImageHeaders::instance
-                             .imh[GMFirstPictureIndex::instance[IO::Graphics::GID_FONT_SLANTED] + numberPicOffset]
-                             .width
+            fullWidth
+                += DAT_GMImageHeaders.imh[GMFirstPictureIndex[IO::Graphics::GID_FONT_SLANTED] + numberPicOffset].width
                 - 2;
         }
         int numberPicOffset = number % 10;
@@ -62,10 +59,7 @@ namespace Text {
             numberPicOffset += 33;
         }
         return fullWidth
-            + DAT_GMImageHeaders::instance
-                  .imh[GMFirstPictureIndex::instance[IO::Graphics::GID_FONT_SLANTED] + numberPicOffset]
-                  .width
-            - 2;
+            + DAT_GMImageHeaders.imh[GMFirstPictureIndex[IO::Graphics::GID_FONT_SLANTED] + numberPicOffset].width - 2;
     }
 
 }

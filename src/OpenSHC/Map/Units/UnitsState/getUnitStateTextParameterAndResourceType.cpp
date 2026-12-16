@@ -44,7 +44,7 @@ namespace Map {
 
                 return 12;
             }
-            if (_state == 121 || MACRO_CALL(OpenSHC::Map::Units_Func::CheckUnitProductionPaused)(unitIndex)) {
+            if (_state == 121 || OpenSHC::Map::Units::CheckUnitProductionPaused(unitIndex)) {
                 /*
                   This is an optimized % 4, producing -3 to 3
                  */
@@ -206,9 +206,8 @@ namespace Map {
                     *pResourceType = OpenSHC::Game::Resources::RT_BOW;
                     return 10;
                 case OpenSHC::Map::Units::States::USF_WAITING_OR_RESTING:
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
-                            DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_WOOD, 1, this->units[unitIndex].owner)
+                    if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
+                            OpenSHC::Game::Resources::RT_WOOD, 1, this->units[unitIndex].owner)
                         != 0) {
                         return 4;
                     }
@@ -272,12 +271,12 @@ namespace Map {
                 case OpenSHC::Map::Units::States::USH_RESTING_7:
                     return 4;
                 case OpenSHC::Map::Units::States::USH_STALKING_AND_FIGHTING:
-                    if (this->units[DAT_UnitsState::instance.units[unitIndex].shootTargetedUnit].isStalked != 0) {
+                    if (this->units[DAT_UnitsState.units[unitIndex].shootTargetedUnit].isStalked != 0) {
                         return 112;
                     }
                     return 115;
                 case OpenSHC::Map::Units::States::USH_HUNTING_AND_FIGHTING:
-                    if (this->units[DAT_UnitsState::instance.units[unitIndex].shootTargetedUnit].isStalked == 0) {
+                    if (this->units[DAT_UnitsState.units[unitIndex].shootTargetedUnit].isStalked == 0) {
                         return 115;
                     }
                     return 113;
@@ -302,7 +301,7 @@ namespace Map {
                 }
                 break;
             case OpenSHC::Map::Units::UT_GHOST:
-                return (DAT_GameState::instance.mapAndTime.drunkenManStatus & 3U) + 153;
+                return (DAT_GameState.mapAndTime.drunkenManStatus & 3U) + 153;
             case OpenSHC::Map::Units::UT_QUARRYMASON:
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_MELEE_ATTACK:
@@ -549,8 +548,8 @@ namespace Map {
                 case 7:
                     return 2;
                 case 8:
-                    *pResourceType = (ResourceType)(short)DAT_BuildingsState::instance
-                                         .buildings[DAT_UnitsState::instance.units[unitIndex].workplaceBuildingID_1]
+                    *pResourceType = (ResourceType)(short)DAT_BuildingsState
+                                         .buildings[DAT_UnitsState.units[unitIndex].workplaceBuildingID_1]
                                          .producedItemTypeNext;
                     return 10;
                 }
@@ -576,14 +575,13 @@ namespace Map {
                 case 7:
                     return 2;
                 case 8:
-                    *pResourceType = (ResourceType)(short)DAT_BuildingsState::instance
-                                         .buildings[DAT_UnitsState::instance.units[unitIndex].workplaceBuildingID_1]
+                    *pResourceType = (ResourceType)(short)DAT_BuildingsState
+                                         .buildings[DAT_UnitsState.units[unitIndex].workplaceBuildingID_1]
                                          .producedItemTypeNext;
                     return 10;
                 case 9:
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
-                            DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_IRON, 1, this->units[unitIndex].owner)
+                    if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
+                            OpenSHC::Game::Resources::RT_IRON, 1, this->units[unitIndex].owner)
                         != 0) {
                         return 4;
                     }
@@ -614,9 +612,8 @@ namespace Map {
                     *pResourceType = OpenSHC::Game::Resources::RT_IRONARMOR;
                     return 10;
                 case 9:
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
-                            DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_IRON, 1, this->units[unitIndex].owner)
+                    if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
+                            OpenSHC::Game::Resources::RT_IRON, 1, this->units[unitIndex].owner)
                         != 0) {
                         return 4;
                     }
@@ -715,7 +712,7 @@ namespace Map {
                     return 48;
                 }
             case OpenSHC::Map::Units::UT_DRUNK:
-                return DAT_GameState::instance.mapAndTime.drunkenManStatus + 117;
+                return DAT_GameState.mapAndTime.drunkenManStatus + 117;
             case OpenSHC::Map::Units::UT_INNKEEPER:
                 *pResourceType = OpenSHC::Game::Resources::RT_ALE;
                 switch (_state) {
@@ -846,11 +843,9 @@ namespace Map {
                     return 8;
                 case 101: {
                     int const _buildingID = this->units[unitIndex].targetID_OR_targetBuildingID;
-                    if (DAT_BuildingsState::instance.buildings[_buildingID].buildingType
-                            != OpenSHC::Map::Buildings::BT_CHAPEL
-                        && DAT_BuildingsState::instance.buildings[_buildingID].buildingType
-                            != OpenSHC::Map::Buildings::BT_CHURCH
-                        && DAT_BuildingsState::instance.buildings[_buildingID].buildingType
+                    if (DAT_BuildingsState.buildings[_buildingID].buildingType != OpenSHC::Map::Buildings::BT_CHAPEL
+                        && DAT_BuildingsState.buildings[_buildingID].buildingType != OpenSHC::Map::Buildings::BT_CHURCH
+                        && DAT_BuildingsState.buildings[_buildingID].buildingType
                             != OpenSHC::Map::Buildings::BT_CATHEDRAL) {
                         return 79;
                     }

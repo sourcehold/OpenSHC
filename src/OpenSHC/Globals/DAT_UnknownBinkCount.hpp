@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00EB9B50
-// StructResolver::Instance<int,15440720>::instance
+// OpenSHC::DAT_UnknownBinkCount
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(int, false, Address::SHC_3BB0A8C1_0x00EB9B50) DAT_UnknownBinkCount;
+extern int DAT_UnknownBinkCount;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00EB9B50);

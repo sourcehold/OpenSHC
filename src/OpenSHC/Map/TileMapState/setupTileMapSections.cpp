@@ -13,70 +13,42 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00511DF0
     void TileMapState::setupTileMapSections()
     {
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->GfxLayer), 0, this->GfxLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->AlphaGFXLayer), 0, this->AlphaGFXLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->ConstructionGFXLayer), 0, this->ConstructionGFXLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->PillarGFXLayer), 0, this->PillarGFXLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->WallGFXLayer), 0, this->WallGFXLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->FloatingLayer), 0, this->FloatingLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->UnitLayer), 0, this->UnitLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->EntityLayer), 0, this->EntityLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->EntityLayerLT25), 0, this->EntityLayerLT25);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->BuildingLayer), 0, this->BuildingLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->LogicLayer), 0, this->LogicLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->Logic2Layer), 0, this->Logic2Layer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->ChangedLayer), 0, this->ChangedLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->OrganismLayer), 0, this->OrganismLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->DamageLayer), 0, this->DamageLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->MacroLayer), 0, this->MacroLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->HeightLayer), 0, this->HeightLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->DefaultHeightLayer), 0, this->DefaultHeightLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->ShowHiLayer), 0, this->ShowHiLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->MiscDisplayLayer), 0, this->MiscDisplayLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->LuminesenceLayer), 0, this->LuminesenceLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->WallOwnerLayer), 0, this->WallOwnerLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->BuildingWasLayer), 0, this->BuildingWasLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->OccupancyLayer), 0, this->OccupancyLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->AIZoneLayer), 0, this->AIZoneLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->AIInfoLayer), 0, this->AIInfoLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->unitDeathHeatMap), 0, this->unitDeathHeatMap);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->SEC_TileMap1104), 0, this->SEC_TileMap1104);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->GfxLayer), 0, this->GfxLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->AlphaGFXLayer), 0, this->AlphaGFXLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->ConstructionGFXLayer), 0, this->ConstructionGFXLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->PillarGFXLayer), 0, this->PillarGFXLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->WallGFXLayer), 0, this->WallGFXLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->FloatingLayer), 0, this->FloatingLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->UnitLayer), 0, this->UnitLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->EntityLayer), 0, this->EntityLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->EntityLayerLT25), 0, this->EntityLayerLT25);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->BuildingLayer), 0, this->BuildingLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->LogicLayer), 0, this->LogicLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->Logic2Layer), 0, this->Logic2Layer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->ChangedLayer), 0, this->ChangedLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->OrganismLayer), 0, this->OrganismLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->DamageLayer), 0, this->DamageLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->MacroLayer), 0, this->MacroLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->HeightLayer), 0, this->HeightLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->DefaultHeightLayer), 0, this->DefaultHeightLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->ShowHiLayer), 0, this->ShowHiLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->MiscDisplayLayer), 0, this->MiscDisplayLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->LuminesenceLayer), 0, this->LuminesenceLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->WallOwnerLayer), 0, this->WallOwnerLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->BuildingWasLayer), 0, this->BuildingWasLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->OccupancyLayer), 0, this->OccupancyLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->AIZoneLayer), 0, this->AIZoneLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->AIInfoLayer), 0, this->AIInfoLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->unitDeathHeatMap), 0, this->unitDeathHeatMap);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->SEC_TileMap1104), 0, this->SEC_TileMap1104);
+        DAT_LowLevelMemory.fillMemory_ByteValue(
             sizeof(this->SEC_PathfindingCostTileMap1105), 0, this->SEC_PathfindingCostTileMap1105);
 
         for (int tile = 0; tile < countof(this->RandomLayer); tile++) {
-            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-            this->RandomLayer[tile] = SEC_RNG::instance.currentNumber2;
+            SEC_RNG.nextRandomNumber2();
+            this->RandomLayer[tile] = SEC_RNG.currentNumber2;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::changeMapOrientation, this)(OpenSHC::Map::Enums::MO_NORTH);
+        this->changeMapOrientation(OpenSHC::Map::Enums::MO_NORTH);
         this->DAT_FutureMapOrientation = OpenSHC::Map::Enums::MO_UPPER_LIMIT;
     }
 

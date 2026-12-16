@@ -21,8 +21,8 @@ namespace UI {
         void PlayAMessageFromAI(uint messageIndex, int speakerIndex)
         {
             if (messageIndex <= 16 && speakerIndex - 1U <= 32) {
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)((char const*)
-                        DAT_MissionAestheticsDefinedData::instance.field_0x170[speakerIndex * 17 + messageIndex - 12]);
+                DAT_SFXState.playWAVSFX(
+                    (char const*)DAT_MissionAestheticsDefinedData.field_0x170[speakerIndex * 17 + messageIndex - 12]);
             }
         }
 

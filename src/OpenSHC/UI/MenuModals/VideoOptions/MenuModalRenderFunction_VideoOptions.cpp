@@ -13,10 +13,8 @@ namespace UI {
         void VideoOptions::MenuModalRenderFunction_VideoOptions(int x, int y, int width, int height)
         {
             // "Video Options"
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner, DAT_PencilRenderCore::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 4, x, y, width, height);
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
-                x + 102, y + 213, x + 178, y + 252, 16);
+            DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 4, x, y, width, height);
+            DAT_PencilRenderCore.drawBlendedBlackBox(x + 102, y + 213, x + 178, y + 252, 16);
         }
 
     }

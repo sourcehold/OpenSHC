@@ -18,30 +18,29 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CB940
     BOOLEnum AICState::destroyBuildingIfNoWorker(int buildingID)
     {
-        short const countdown = DAT_BuildingsState::instance.buildings[buildingID].unknownTickRelatedValue;
-        int const owner = DAT_BuildingsState::instance.buildings[buildingID].owner;
+        short const countdown = DAT_BuildingsState.buildings[buildingID].unknownTickRelatedValue;
+        int const owner = DAT_BuildingsState.buildings[buildingID].owner;
         if (countdown <= 0)
             return FALSE;
-        if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[owner] != -1)
+        if (DAT_GameSynchronyState.currentPlayerFullIDArray[owner] != -1)
             return FALSE;
-        if (DAT_GameSynchronyState::instance.currentAIArray[owner] == 0)
+        if (DAT_GameSynchronyState.currentAIArray[owner] == 0)
             return FALSE;
-        if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY)
+        if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY)
             return FALSE;
 
-        if (DAT_BuildingsState::instance.buildings[buildingID].workers[0] != 0) {
-            if (DAT_GameState::instance.mapAndTime.monthTicks == owner)
-                DAT_BuildingsState::instance.buildings[buildingID].unknownTickRelatedValue = countdown - 1;
+        if (DAT_BuildingsState.buildings[buildingID].workers[0] != 0) {
+            if (DAT_GameState.mapAndTime.monthTicks == owner)
+                DAT_BuildingsState.buildings[buildingID].unknownTickRelatedValue = countdown - 1;
             return FALSE;
         }
         if (countdown < 20)
             return FALSE;
 
-        MACRO_CALL_MEMBER(AIVState_Func::resetCountdownInHeatMap, DAT_AIVState::ptr)(
-            DAT_BuildingsState::instance.buildings[buildingID].x, DAT_BuildingsState::instance.buildings[buildingID].y);
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::giveBackResourceForDestroyedBuilding,
-            DAT_BuildingsState::ptr)(buildingID, owner, 50);
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::destroyBuilding, DAT_BuildingsState::ptr)(buildingID);
+        DAT_AIVState.resetCountdownInHeatMap(
+            DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y);
+        DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, owner, 50);
+        DAT_BuildingsState.destroyBuilding(buildingID);
         return TRUE;
     }
 }

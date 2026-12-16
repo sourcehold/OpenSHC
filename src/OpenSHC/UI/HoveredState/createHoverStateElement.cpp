@@ -11,7 +11,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x00501110
     void HoveredState::createHoverStateElement(int x, int y, MappersEnum type, int size, int flag)
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
             return;
         }
         for (int i = 0; i < countof(this->elements); ++i) {
@@ -20,8 +20,7 @@ namespace UI {
                 this->elements[i].y = y;
                 this->elements[i].type = type;
                 this->elements[i].size = size;
-                this->elements[i].time
-                    = DAT_GameCore::instance.mapTimeInTicks + DAT_GameSynchronyState::instance.commandDelay + 5;
+                this->elements[i].time = DAT_GameCore.mapTimeInTicks + DAT_GameSynchronyState.commandDelay + 5;
                 if (flag >= 80) {
                     flag = 15;
                 }

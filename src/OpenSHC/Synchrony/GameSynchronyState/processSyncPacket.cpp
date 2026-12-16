@@ -10,8 +10,7 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00488010
     void GameSynchronyState::processSyncPacket(int param_1)
     {
-        uint _player = MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::translateMultiplayerIDsIntoPlayerIDs,
-            this)(this->DPLAYX_ReceivedPlayerID);
+        uint _player = this->translateMultiplayerIDsIntoPlayerIDs(this->DPLAYX_ReceivedPlayerID);
         this->matchTimes[_player]
             = this->receivedCommandMapTimeInTicks + this->connectionLagInfoArray[_player].average1;
         int _countDown = this->commandDelay;
@@ -23,7 +22,7 @@ namespace Synchrony {
             }
             this->commandDelay = _delay;
         }
-        uint _difference = (DAT_GameCore::instance.mapTimeInTicks - this->receivedCommandMapTimeInTicks)
+        uint _difference = (DAT_GameCore.mapTimeInTicks - this->receivedCommandMapTimeInTicks)
             - this->connectionLagInfoArray[_player].average1;
         int _absoluteDifference = abs((int)_difference);
         if (this->clTimeDiff < _absoluteDifference) {

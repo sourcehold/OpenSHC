@@ -17,13 +17,13 @@ namespace UI {
             void MenuItemRenderFunction_SelectCrusade_Main(int skirmishType, ...)
             {
                 if (skirmishType == -1) {
-                    DAT_HighlightedSkirmishType::instance = 0;
+                    DAT_HighlightedSkirmishType = 0;
                 }
-                if (DAT_ButtonCurrentlyInteracting::instance != FALSE) {
-                    DAT_HighlightedSkirmishType::instance = skirmishType;
+                if (DAT_ButtonCurrentlyInteracting != FALSE) {
+                    DAT_HighlightedSkirmishType = skirmishType;
                 }
-                MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                OpenSHC::UI::MenuItems::General::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             }
 
         }

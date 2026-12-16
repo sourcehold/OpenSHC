@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE1004
-// StructResolver::Instance<unsigned int,15601668>::instance
+// OpenSHC::DAT_00ee1004
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(undefined4, false, Address::SHC_3BB0A8C1_0x00EE1004) DAT_00ee1004;
+extern undefined4 DAT_00ee1004;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00EE1004);

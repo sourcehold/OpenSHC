@@ -26,7 +26,7 @@ namespace Map {
             this->buildings[buildingID].currentEmployeeCount = 0;
             for (int workerSlot = 0; workerSlot < this->buildings[buildingID].buildingTypeBasedEmployeeCount;
                 ++workerSlot) {
-                if (MACRO_CALL_MEMBER(BuildingsState_Func::hasWorker, this)(buildingID, workerSlot) == FALSE) {
+                if (this->hasWorker(buildingID, workerSlot) == FALSE) {
                     this->buildings[buildingID].workerUID[workerSlot] = 0;
                     this->buildings[buildingID].workerID[workerSlot] = 0;
                 } else {
@@ -36,7 +36,7 @@ namespace Map {
             this->buildings[buildingID].currentlyNeededEmployeeCount
                 = this->buildings[buildingID].buildingTypeBasedEmployeeCount
                 - this->buildings[buildingID].currentEmployeeCount;
-            DAT_GameState::instance.playerDataArray[owner].countEconomyBuilding_fixme
+            DAT_GameState.playerDataArray[owner].countEconomyBuilding_fixme
                 += this->buildings[buildingID].currentlyNeededEmployeeCount;
         }
 

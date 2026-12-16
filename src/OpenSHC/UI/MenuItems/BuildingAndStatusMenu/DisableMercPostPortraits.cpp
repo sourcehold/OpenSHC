@@ -7,7 +7,7 @@ namespace UI {
     namespace MenuItems {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00466E10
-        void BuildingAndStatusMenu::DisableMercPostPortraits() { DAT_DisableMercPostPortraits::instance = 1; }
+        void BuildingAndStatusMenu::DisableMercPostPortraits() { DAT_DisableMercPostPortraits = 1; }
 
     }
 }

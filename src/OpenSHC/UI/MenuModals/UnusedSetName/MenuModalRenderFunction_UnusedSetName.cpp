@@ -19,13 +19,11 @@ namespace UI {
         {
             // a 400 pixel wide title box in the middle of the dialog
             int const margin = (width - 400) / 2;
-            MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges, DAT_PencilRenderCore::ptr)(
+            DAT_PencilRenderCore.drawBoxWithRoundedEdges(
                 margin + x, y + 10, x - margin + width, y + 60, OpenSHC::UI::Enums::RBERL_STRONG);
             // "Enter Your Title"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 6),
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MAINOPTIONS, 6),
                 width / 2 + x, y + 15, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 15, FALSE, 0);
         }
 

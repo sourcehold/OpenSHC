@@ -15,14 +15,14 @@ namespace AI {
     int AICState::smallestTribeOfUnitType(int playerID, AIVUnitType unitType)
     {
         int smallestTribeID = 0;
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == AITA_NULL) {
+        if (DAT_GameState.playerDataArray[playerID].aiType == AITA_NULL) {
             return 0;
         }
 
         int i = 0;
-        int aicIndex = DAT_GameState::instance.playerDataArray[playerID].aiType - 1;
+        int aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
         int smallestIndex = 0;
-        int count = DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlotLocationCount[unitType];
+        int count = DAT_GameState.playerDataArray[playerID].aivUnitLocationSlotLocationCount[unitType];
         int smallestSize = 1000;
         // the wall patrol units are limited to the AIC's number of patrol groups
         if (count > this->aics[aicIndex].defWallPatrolGroups
@@ -30,7 +30,7 @@ namespace AI {
             count = this->aics[aicIndex].defWallPatrolGroups;
         }
 
-        int offset = DAT_SkirmishDefinedData::instance.AITribeIDOffsetForAIVUnitType[unitType];
+        int offset = DAT_SkirmishDefinedData.AITribeIDOffsetForAIVUnitType[unitType];
         // the count test sits inside the loop on purpose: `i < count` in the for with the empty-result test after
         // the loop compiles four instructions longer
         for (;; i++) {
@@ -42,25 +42,24 @@ namespace AI {
             }
 
             // a missing tribe is created and taken at once
-            int tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[offset + i];
+            int tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[offset + i];
             if (tribeID == 0
-                || DAT_TribesState::instance.tribes[tribeID].uid
-                    != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[offset + i]) {
-                smallestTribeID = MACRO_CALL_MEMBER(
-                    Map::Units::TribesState_Func::createTribeForPlayer, DAT_TribesState::ptr)(playerID);
+                || DAT_TribesState.tribes[tribeID].uid
+                    != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[offset + i]) {
+                smallestTribeID = DAT_TribesState.createTribeForPlayer(playerID);
                 smallestIndex = i;
                 break;
             }
-            if (DAT_TribesState::instance.tribes[tribeID].size < smallestSize) {
-                smallestSize = DAT_TribesState::instance.tribes[tribeID].size;
+            if (DAT_TribesState.tribes[tribeID].size < smallestSize) {
+                smallestSize = DAT_TribesState.tribes[tribeID].size;
                 smallestTribeID = tribeID;
                 smallestIndex = i;
             }
         }
 
-        DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[offset + smallestIndex] = smallestTribeID;
-        DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[offset + smallestIndex]
-            = DAT_TribesState::instance.tribes[smallestTribeID].uid;
+        DAT_GameState.playerDataArray[playerID].aiTribeIDs[offset + smallestIndex] = smallestTribeID;
+        DAT_GameState.playerDataArray[playerID].aiTribeUIDs[offset + smallestIndex]
+            = DAT_TribesState.tribes[smallestTribeID].uid;
         return smallestTribeID;
     }
 }

@@ -10,8 +10,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00522550
         BOOLEnum TribesState::unitIsSelectedByPlayer(uint unitID)
         {
-            return (DAT_UnitsState::instance.selectedUnitsBitFlags[(int)unitID / 16]
-                       & DAT_UnitSelectionDefinedData::instance.BitMaskHelper[(int)unitID % 16])
+            return (DAT_UnitsState.selectedUnitsBitFlags[(int)unitID / 16]
+                       & DAT_UnitSelectionDefinedData.BitMaskHelper[(int)unitID % 16])
                 != 0;
         }
 

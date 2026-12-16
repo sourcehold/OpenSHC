@@ -14,14 +14,12 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0051BE20
     int Units::FindFirstOpponentWithKeep()
     {
-        if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
-            && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE) {
+        if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_BUILDERUnk
+            && DAT_MapPropertiesState.SEC_U3_MapType2_1 == OpenSHC::Map::MT_SIEGE) {
             return 1;
         }
         for (int playerID = 2; playerID < 6; ++playerID) {
-            if (DAT_GameState::instance.playerDataArray[playerID]
-                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                    .id
+            if (DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP].id
                 > 0) {
                 return playerID;
             }

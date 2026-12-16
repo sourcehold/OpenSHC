@@ -19,15 +19,13 @@ namespace Map {
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint y = (uint)this->searchQueue.yQueue[this->searchQueue.readIndex];
                 int tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                uint x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-                if (DAT_TileMapState::instance.CertainPathLayer[tile] != 100) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::PathFindingState_Func::budgetFloodFillOnCertainPathLayer, this)(
-                        x, y, 100, 100);
-                    DAT_GameState::instance.mapAndTime.attackVectors[playerID][attackVectorIndex].x = x;
-                    DAT_GameState::instance.mapAndTime.attackVectors[playerID][attackVectorIndex].y = y;
-                    DAT_GameState::instance.mapAndTime.attackVectors[playerID][attackVectorIndex].tribeUIDUnk = 0;
-                    DAT_GameState::instance.mapAndTime.attackVectors[playerID][attackVectorIndex].tribeID = 0;
+                uint x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
+                if (DAT_TileMapState.CertainPathLayer[tile] != 100) {
+                    this->budgetFloodFillOnCertainPathLayer(x, y, 100, 100);
+                    DAT_GameState.mapAndTime.attackVectors[playerID][attackVectorIndex].x = x;
+                    DAT_GameState.mapAndTime.attackVectors[playerID][attackVectorIndex].y = y;
+                    DAT_GameState.mapAndTime.attackVectors[playerID][attackVectorIndex].tribeUIDUnk = 0;
+                    DAT_GameState.mapAndTime.attackVectors[playerID][attackVectorIndex].tribeID = 0;
                     attackVectorIndex += 1;
                 }
                 if (attackVectorIndex >= 50) {

@@ -10,9 +10,9 @@ namespace Map {
         void BuildingsState::assignWorkerToBuilding(int buildingID, int unitID, int workerIndex)
         {
             this->buildings[buildingID].workerID[workerIndex] = unitID;
-            this->buildings[buildingID].workerUID[workerIndex] = DAT_UnitsState::instance.units[unitID].uid;
-            DAT_UnitsState::instance.units[unitID].workerIndex = workerIndex;
-            DAT_UnitsState::instance.units[unitID].buildingID = buildingID;
+            this->buildings[buildingID].workerUID[workerIndex] = DAT_UnitsState.units[unitID].uid;
+            DAT_UnitsState.units[unitID].workerIndex = workerIndex;
+            DAT_UnitsState.units[unitID].buildingID = buildingID;
         }
 
     }

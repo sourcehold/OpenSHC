@@ -32,17 +32,15 @@ namespace UI {
                 if (button == -10) {
                     picture = 85;
                 }
-                if (DAT_ButtonCurrentlyInteracting::instance) {
+                if (DAT_ButtonCurrentlyInteracting) {
                     ++picture;
                 }
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, picture, DAT_ButtonX::instance, DAT_ButtonY::instance);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_TextureRenderCoreObject.renderGM(
+                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS3, picture, DAT_ButtonX, DAT_ButtonY);
                 // a frame from one pixel above and left of the arrow to 20 pixels below and right of it
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderBox,
-                    DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance - 1, DAT_ButtonY::instance - 1,
-                    DAT_ButtonX::instance + 20, DAT_ButtonY::instance + 20, COL_VERY_SOFT_YELLOW::instance.shortValue);
+                DAT_PencilRenderCore.drawBorderBox(DAT_ButtonX - 1, DAT_ButtonY - 1, DAT_ButtonX + 20, DAT_ButtonY + 20,
+                    COL_VERY_SOFT_YELLOW.shortValue);
                 return;
             }
             // buttons 0 to 7 are the rows, which draw nothing here
@@ -53,34 +51,29 @@ namespace UI {
             if (button >= 20 && button <= 31) {
                 // button 20 clears the hovered header, and the hovered one stores itself
                 if (button == 20) {
-                    DAT_00ed27a0::instance = 0;
+                    DAT_00ed27a0 = 0;
                 }
-                if (DAT_ButtonCurrentlyInteracting::instance) {
-                    DAT_00ed27a0::instance = button;
+                if (DAT_ButtonCurrentlyInteracting) {
+                    DAT_00ed27a0 = button;
                 }
                 // headers 20 to 29 sort by columns 1 to 10; 30 and 31 toggle DAT_00ed3124 to 1 and 2 and back to 0: the
                 // header in use draws the picture two after its own
-                if ((button < 30 && button - 19 == DAT_MissionDefinedData::instance.sortColumn)
-                    || (button == 30 && DAT_00ed3124::instance == 1) || (button == 31 && DAT_00ed3124::instance == 2)) {
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                if ((button < 30 && button - 19 == DAT_MissionDefinedData.sortColumn)
+                    || (button == 30 && DAT_00ed3124 == 1) || (button == 31 && DAT_00ed3124 == 2)) {
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                     int const picture
-                        = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                              .pictureInGm_0x4
-                        + 2;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
-                                                              .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                                              .gmId_0x0,
-                        picture, DAT_ButtonX::instance, DAT_ButtonY::instance);
-                    DAT_CurrentButtonPictureInGm::instance = picture;
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                        = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4 + 2;
+                    DAT_TextureRenderCoreObject.renderGM(
+                        (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
+                            .gmId_0x0,
+                        picture, DAT_ButtonX, DAT_ButtonY);
+                    DAT_CurrentButtonPictureInGm = picture;
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 }
             }
-            MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
-                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+            OpenSHC::UI::MenuItems::General::
+                MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
         }
 
     }

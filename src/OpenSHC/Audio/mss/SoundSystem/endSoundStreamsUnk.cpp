@@ -9,8 +9,8 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x00467830
         void SoundSystem::endSoundStreamsUnk()
         {
-            MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, this)(enums::SND_STR_SPEECH_1);
-            MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, this)(enums::SND_STR_SPEECH_2);
+            this->endSoundStream(enums::SND_STR_SPEECH_1);
+            this->endSoundStream(enums::SND_STR_SPEECH_2);
         }
 
     }

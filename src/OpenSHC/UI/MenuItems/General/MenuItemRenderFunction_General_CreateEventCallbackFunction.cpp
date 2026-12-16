@@ -81,14 +81,12 @@ namespace UI {
             switch (textNumInGroup) {
             case 221:
             case 222:
-                if (DAT_MapPropertiesState::instance.invasionEventContent.crusaderArabian == option) {
-                    DAT_ButtonCurrentlyInteracting::instance = TRUE;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup,
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
+                if (DAT_MapPropertiesState.invasionEventContent.crusaderArabian == option) {
+                    DAT_ButtonCurrentlyInteracting = TRUE;
+                    AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup,
+                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE);
                     return;
                 }
                 break;
@@ -98,39 +96,33 @@ namespace UI {
                 iconOffset = 0;
                 // fall through
             case 146: {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // "Bandits"; each path reads its own text position, y first, for the original's merged call
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    int const textY = DAT_ButtonY::instance + 6;
-                    int const textX = DAT_ButtonW::instance / 2 - 15 + DAT_ButtonX::instance;
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup),
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    int const textY = DAT_ButtonY + 6;
+                    int const textX = DAT_ButtonW / 2 - 15 + DAT_ButtonX;
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup),
                         textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                 } else {
-                    int const textY = DAT_ButtonY::instance + 6;
-                    int const textX = DAT_ButtonW::instance / 2 - 15 + DAT_ButtonX::instance;
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup),
+                    int const textY = DAT_ButtonY + 6;
+                    int const textX = DAT_ButtonW / 2 - 15 + DAT_ButtonX;
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 OpenSHC::DE::SHCDE::TEXT_SCENARIO, textNumInGroup),
                         textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 }
-                int const nameWidth = DAT_TextManagerObject::instance.currentXOffset_0x0;
+                int const nameWidth = DAT_TextManagerObject.currentXOffset_0x0;
                 // " - "
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    s___005a2304, nameWidth / 2 - 15 + DAT_ButtonW::instance / 2 + DAT_ButtonX::instance,
-                    DAT_ButtonY::instance + 6, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18,
-                    FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, iconOffset + 128,
-                    DAT_ButtonW::instance / 2 - 9 + (DAT_TextManagerObject::instance.currentXOffset_0x0 + nameWidth) / 2
-                        + DAT_ButtonX::instance,
-                    DAT_ButtonY::instance + 3);
+                DAT_TextManagerObject.renderTextToScreen(s___005a2304,
+                    nameWidth / 2 - 15 + DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_LEFT,
+                    OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, iconOffset + 128,
+                    DAT_ButtonW / 2 - 9 + (DAT_TextManagerObject.currentXOffset_0x0 + nameWidth) / 2 + DAT_ButtonX,
+                    DAT_ButtonY + 3);
                 return;
             }
             }
-            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(textNumInGroup);
+            OpenSHC::UI::Drawing::RenderScenarioButtonWithText(textNumInGroup);
         }
 
     }

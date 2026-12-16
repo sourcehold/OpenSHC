@@ -8,8 +8,8 @@ namespace UI {
         void TextureRenderCore::drawGfxOnFlaggedSurface(int gfxIndex, int xPos, int yPos)
         {
             // The pixels follow the 8-byte header (width and height)
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::drawTgxOnFlaggedSurface, this)(xPos, yPos,
-                this->loadedGfxArray[gfxIndex].width, this->loadedGfxArray[gfxIndex].height,
+            this->drawTgxOnFlaggedSurface(xPos, yPos, this->loadedGfxArray[gfxIndex].width,
+                this->loadedGfxArray[gfxIndex].height,
                 (ushort*)(this->gmAndGfxImageDataBuffer + this->loadedGfxArray[gfxIndex].offsetInBuffer + 8));
         }
 

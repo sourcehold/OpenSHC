@@ -21,13 +21,10 @@ namespace Map {
             if (_unitType >= UT_LORD && _unitType <= UT_JESTER) {
                 return;
             }
-            if ((DAT_TileMapState::instance.LogicLayer[this->units[unitID].tile] & LogicHelpers::L_WALL_OR_GATEHOUSE)
-                == 0) {
+            if ((DAT_TileMapState.LogicLayer[this->units[unitID].tile] & LogicHelpers::L_WALL_OR_GATEHOUSE) == 0) {
                 return;
             }
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::someBinaryAlgFunctionPathFinding,
-                    DAT_PathFindingState::ptr)(unitID)
-                == 0) {
+            if (DAT_PathFindingState.someBinaryAlgFunctionPathFinding(unitID) == 0) {
                 return;
             }
             this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;

@@ -25,86 +25,66 @@ namespace Synchrony {
     void Commands::CommandSpawnEntity()
     {
         // the player, the position (x, y and height), the entity type and the owner colour
-        DAT_GameSynchronyState::instance.DAT_CommandSize = 9;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam0, 1,
-                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+        DAT_GameSynchronyState.DAT_CommandSize = 9;
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
+                1, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam1, 2,
-                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam1,
+                2, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam2, 2,
-                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam2,
+                2, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam3, 2,
-                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam3,
+                2, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam4, 1,
-                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam4,
+                1, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam5, 1,
-                OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam5,
+                1, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
         int readBuffer;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&readBuffer, 1, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = (char)readBuffer;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&readBuffer, 2, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = (short)readBuffer;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&readBuffer, 2, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = (short)readBuffer;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&readBuffer, 2, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = (short)readBuffer;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&readBuffer, 1, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = (char)readBuffer;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&readBuffer, 1, OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        DAT_GameSynchronyState::instance.DAT_GameCommandParam5 = (char)readBuffer;
-        int const entityID = MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity,
-            DAT_EntityState::ptr)(0, DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam5,
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam2,
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam3,
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1,
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam2,
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam3,
-            (OpenSHC::Map::Entities::EntityType)DAT_GameSynchronyState::instance.DAT_GameCommandParam4, 0);
-        if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT
-            && DAT_GameSynchronyState::instance.DAT_GameCommandParam4 == OpenSHC::Map::Entities::ET_BRAZIER) {
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&readBuffer, 1,
+            OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.DAT_GameCommandParam0 = (char)readBuffer;
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&readBuffer, 2,
+            OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.DAT_GameCommandParam1 = (short)readBuffer;
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&readBuffer, 2,
+            OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.DAT_GameCommandParam2 = (short)readBuffer;
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&readBuffer, 2,
+            OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.DAT_GameCommandParam3 = (short)readBuffer;
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&readBuffer, 1,
+            OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.DAT_GameCommandParam4 = (char)readBuffer;
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&readBuffer, 1,
+            OpenSHC::Synchrony::GCPL_DYNAMIC_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.DAT_GameCommandParam5 = (char)readBuffer;
+        int const entityID = DAT_EntityState.spawnProjectileEntity(0, DAT_GameSynchronyState.DAT_GameCommandParam0,
+            DAT_GameSynchronyState.DAT_GameCommandParam5, DAT_GameSynchronyState.DAT_GameCommandParam1,
+            DAT_GameSynchronyState.DAT_GameCommandParam2, DAT_GameSynchronyState.DAT_GameCommandParam3,
+            DAT_GameSynchronyState.DAT_GameCommandParam1, DAT_GameSynchronyState.DAT_GameCommandParam2,
+            DAT_GameSynchronyState.DAT_GameCommandParam3,
+            (OpenSHC::Map::Entities::EntityType)DAT_GameSynchronyState.DAT_GameCommandParam4, 0);
+        if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_SIEGE_THAT
+            && DAT_GameSynchronyState.DAT_GameCommandParam4 == OpenSHC::Map::Entities::ET_BRAZIER) {
             // readBuffer also receives the gold cost (a local of its own adds a stack slot)
             int stoneCost;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingCost, DAT_BuildingsState::ptr)(
-                OpenSHC::Map::M_MAPPER_BRAZIER, &stoneCost, &readBuffer);
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processResourceLoss,
-                DAT_BuildingsState::ptr)(DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
-                OpenSHC::Game::Resources::RT_GOLD, readBuffer, 0);
+            DAT_BuildingsState.getBuildingCost(OpenSHC::Map::M_MAPPER_BRAZIER, &stoneCost, &readBuffer);
+            DAT_BuildingsState.processResourceLoss(
+                DAT_GameSynchronyState.DAT_GameCommandParam0, OpenSHC::Game::Resources::RT_GOLD, readBuffer, 0);
         }
-        if (DAT_GameSynchronyState::instance.protocolInvokerPlayerID
-            == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::WallAndPitchState_Func::startEntityDestructionConfirmation,
-                DAT_WallAndPitchState::ptr)(entityID);
+        if (DAT_GameSynchronyState.protocolInvokerPlayerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+            DAT_WallAndPitchState.startEntityDestructionConfirmation(entityID);
         }
     }
 

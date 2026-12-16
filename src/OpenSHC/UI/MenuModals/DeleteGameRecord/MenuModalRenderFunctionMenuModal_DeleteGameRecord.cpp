@@ -17,21 +17,18 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004D9CC0
         void DeleteGameRecord::MenuModalRenderFunctionMenuModal_DeleteGameRecord(int x, int y, int width, int height)
         {
-            if ((DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_FRENCH)
-                && (DAT_TextManagerObject::instance.gameLanguage != OpenSHC::Text::GL_SPANISH)) {
+            if ((DAT_TextManagerObject.gameLanguage != OpenSHC::Text::GL_FRENCH)
+                && (DAT_TextManagerObject.gameLanguage != OpenSHC::Text::GL_SPANISH)) {
                 // "Delete Game Record?"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                    DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 13, x, y, width, height);
+                DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 13, x, y, width, height);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderBanner, DAT_PencilRenderCore::ptr)(
-                x, y, width, height);
+            DAT_PencilRenderCore.drawHeaderBanner(x, y, width, height);
             int const centerX = width / 2 + x;
             // "Delete Game Record?"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 13),
-                centerX, y + 27, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SKMASTERS, 13), centerX,
+                y + 27, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
         }
 
     }

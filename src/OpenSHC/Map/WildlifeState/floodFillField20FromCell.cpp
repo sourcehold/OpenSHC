@@ -25,10 +25,8 @@ namespace Map {
             }
             int const nextValue = this->casDisRelated - 1;
             for (int dir = OpenSHC::Map::Enums::CD_NORTH; dir < OpenSHC::Map::Enums::CD_UPPER_LIMIT; dir++) {
-                uint const x
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[dir].int_.xOffset + seedX;
-                uint const y
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[dir].int_.yOffset + seedY;
+                uint const x = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[dir].int_.xOffset + seedX;
+                uint const y = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[dir].int_.yOffset + seedY;
                 if (x <= countof(this->grid) - 1 && y <= countof(this->grid[0]) - 1 && this->grid[x][y].firstMember > 0
                     && this->grid[x][y].field_0x50 < nextValue) {
                     this->grid[x][y].field_0x50 = nextValue;

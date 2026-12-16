@@ -19,8 +19,8 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00477710
     static bool string_prependUserPathToString(std::string& out, char const* path, int csidl)
     {
-        if (DAT_ResourceManager::instance.configPathLoadedUnk_0x7da) {
-            std::string localStr(DAT_ResourceManager::instance.configPathUnk_0x7db);
+        if (DAT_ResourceManager.configPathLoadedUnk_0x7da) {
+            std::string localStr(DAT_ResourceManager.configPathUnk_0x7db);
             out = localStr;
             out.append(path);
         } else {
@@ -34,8 +34,8 @@ namespace IO {
             GetShortPathNameW(pszPath, _wideCharStr, sizeof(_wideCharStr) / sizeof(WCHAR));
 
             CHAR _multiByteStr[2000];
-            MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                DAT_WideCharMultiByteState::ptr)(_multiByteStr, _wideCharStr, sizeof(_multiByteStr) - 1);
+            DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(
+                _multiByteStr, _wideCharStr, sizeof(_multiByteStr) - 1);
 
             out.append(_multiByteStr);
             out.append(path);

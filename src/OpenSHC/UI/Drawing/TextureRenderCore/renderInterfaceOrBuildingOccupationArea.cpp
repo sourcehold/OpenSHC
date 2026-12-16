@@ -35,28 +35,27 @@ namespace UI {
                 return;
             }
             // The last filter entry is still zero until the filter arrays are built
-            if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::InitBlendFilterArraysUnk)();
+            if (DAT_BlendFilterArrays[32][31][0] == 0) {
+                OpenSHC::UI::Drawing::InitBlendFilterArraysUnk();
             }
-            short* const dstFilter = DAT_BlendFilterArrays::instance[blendStrengthUnk][0];
-            short* const srcFilter = DAT_BlendFilterArrays::instance[32 - blendStrengthUnk][0];
-            if (!DAT_TextureRenderCoreObject::instance.isZoom2) {
+            short* const dstFilter = DAT_BlendFilterArrays[blendStrengthUnk][0];
+            short* const srcFilter = DAT_BlendFilterArrays[32 - blendStrengthUnk][0];
+            if (!DAT_TextureRenderCoreObject.isZoom2) {
                 // Map arm first (== with the arms swapped: quick_diff 0.8270 -> 0.8228)
                 if (this->drawBufferChoiceValue != OpenSHC::Rendering::Enums::RT_SCREEN_MENU) {
-                    DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                        = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                    DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                     // The map surface is 4056 pixels wide
                     lineJump = (4056 - width) * 2;
                     heightStart = this->mapGameSurfaceHeightRange.start;
                     heightEnd = this->mapGameSurfaceHeightRange.end;
                     lineBytes = 4056 * 2;
                 } else {
-                    DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                        = DAT_WindowAndDirectDraw::instance.surfacePointer_screenMenu;
-                    lineJump = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine - width * 2;
+                    DAT_TextureRenderCoreObject.currentRenderSurface
+                        = DAT_WindowAndDirectDraw.surfacePointer_screenMenu;
+                    lineJump = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine - width * 2;
                     heightStart = this->screenMenuSurfaceHeightRange.start;
                     heightEnd = this->screenMenuSurfaceHeightRange.end;
-                    lineBytes = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
+                    lineBytes = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
                 }
                 if (height + y > heightEnd) {
                     height = heightEnd - y;
@@ -64,11 +63,11 @@ namespace UI {
                         return;
                     }
                 }
-                if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_555) {
+                if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_555) {
                     // clang-format off
                     __asm {
                         mov esi, imageDataPtr
-                        mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                        mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                         mov eax, x
                         cmp eax, 0
                         jl done_555
@@ -252,7 +251,7 @@ namespace UI {
                 // clang-format off
                 __asm {
                     mov esi, imageDataPtr
-                    mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                    mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                     mov eax, x
                     cmp eax, 0
                     jl done_565
@@ -408,8 +407,7 @@ namespace UI {
             } else {
                 // Written by the asm only; declared in this branch (at function scope: quick_diff 1.0000 -> 0.9702)
                 int columnOffset;
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                 // A whole row here: the zoomed-out loops keep edi at the row's start and add columnOffset
                 lineJump = 4056 * 2;
                 lineBytes = 4056 * 2;
@@ -421,11 +419,11 @@ namespace UI {
                         return;
                     }
                 }
-                if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_555) {
+                if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_555) {
                     // clang-format off
                     __asm {
                         mov esi, imageDataPtr
-                        mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                        mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                         mov eax, x
                         cmp eax, 0
                         jl zoom_done_555
@@ -650,7 +648,7 @@ namespace UI {
                 // clang-format off
                 __asm {
                     mov esi, imageDataPtr
-                    mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                    mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                     mov eax, x
                     cmp eax, 0
                     jl zoom_done_565

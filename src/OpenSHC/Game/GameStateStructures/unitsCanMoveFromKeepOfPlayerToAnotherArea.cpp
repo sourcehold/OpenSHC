@@ -18,19 +18,18 @@ namespace Game {
         int const keepTile
             = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].tileEntry;
         int const signpostTile = this->mapAndTime.signpostEntryData[0].tile;
-        if (DAT_TileMapState::instance.PathConnectionLayer[keepTile] == 0) {
+        if (DAT_TileMapState.PathConnectionLayer[keepTile] == 0) {
             return FALSE;
         }
-        if (DAT_TileMapState::instance.PathConnectionLayer[signpostTile] == 0) {
+        if (DAT_TileMapState.PathConnectionLayer[signpostTile] == 0) {
             return FALSE;
         }
-        if (DAT_TileMapState::instance.PathConnectionLayer[signpostTile]
-            == DAT_TileMapState::instance.PathConnectionLayer[keepTile]) {
+        if (DAT_TileMapState.PathConnectionLayer[signpostTile] == DAT_TileMapState.PathConnectionLayer[keepTile]) {
             return TRUE;
         }
-        return MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                   DAT_PathFindingState::ptr)(playerID, DAT_TileMapState::instance.PathConnectionLayer[keepTile],
-                   DAT_TileMapState::instance.PathConnectionLayer[signpostTile], 0)
+        return DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(playerID,
+                   DAT_TileMapState.PathConnectionLayer[keepTile], DAT_TileMapState.PathConnectionLayer[signpostTile],
+                   0)
             != 0;
     }
 

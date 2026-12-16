@@ -11,14 +11,11 @@ namespace IO {
     dword DecoderState::decodeData(void* source, void* destination)
     {
         void* sourcePtr = source;
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-            4, sourcePtr, &this->sizeUncompressed);
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-            4, (void*)((int)sourcePtr + 4), &this->sizeCompressed);
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
-            4, (void*)((int)sourcePtr + 8), &source);
-        MACRO_CALL_MEMBER(DecoderState_Func::doExplode, this)((int*)&this->crc32, (undefined*)((int)sourcePtr + 12),
-            this->sizeCompressed, (undefined*)destination, this->sizeUncompressed);
+        DAT_LowLevelMemory.copyData(4, sourcePtr, &this->sizeUncompressed);
+        DAT_LowLevelMemory.copyData(4, (void*)((int)sourcePtr + 4), &this->sizeCompressed);
+        DAT_LowLevelMemory.copyData(4, (void*)((int)sourcePtr + 8), &source);
+        this->doExplode((int*)&this->crc32, (undefined*)((int)sourcePtr + 12), this->sizeCompressed,
+            (undefined*)destination, this->sizeUncompressed);
         /* source became hash */
         if (source != (void*)this->crc32) {
             return 0;

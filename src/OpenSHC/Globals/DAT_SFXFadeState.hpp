@@ -11,13 +11,11 @@
 #include "OpenSHC/Audio/SFX/SFXFadeStateInt.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B986FC
-// StructResolver::Instance<int,12158716>::instance
+// OpenSHC::DAT_SFXFadeState
 
 namespace OpenSHC {
 
 using OpenSHC::Audio::SFX::SFXFadeStateInt;
 
-MACRO_STRUCT_RESOLVER(SFXFadeStateInt, false, Address::SHC_3BB0A8C1_0x00B986FC) DAT_SFXFadeState;
+extern SFXFadeStateInt DAT_SFXFadeState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B986FC);

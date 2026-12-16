@@ -16,10 +16,10 @@ namespace Map {
     void Buildings::VersionUpgradeSetBuildingsEmployeeCountToValue()
     {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
-                DAT_BuildingsState::instance.buildings[buildingID].buildingTypeBasedEmployeeCount
-                    = DAT_BuildingDefinedData::instance
-                          .EmployeeCountPerBuildingType[DAT_BuildingsState::instance.buildings[buildingID].buildingType]
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0) {
+                DAT_BuildingsState.buildings[buildingID].buildingTypeBasedEmployeeCount
+                    = DAT_BuildingDefinedData
+                          .EmployeeCountPerBuildingType[DAT_BuildingsState.buildings[buildingID].buildingType]
                           .shortValue;
             }
         }

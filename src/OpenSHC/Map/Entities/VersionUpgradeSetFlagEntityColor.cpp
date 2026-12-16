@@ -12,19 +12,14 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004038B0
     void Entities::VersionUpgradeSetFlagEntityColor()
     {
-        for (DAT_CurrentEntityID::instance = 1; (int)DAT_CurrentEntityID::instance < 3000;
-            ++DAT_CurrentEntityID::instance) {
-            if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState == 2
-                && (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].entityType
-                        == Entities::ET_FLAG_1
-                    || DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].entityType
-                        == Entities::ET_FLAG_4
-                    || DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].entityType
-                        == Entities::ET_FLAG_2
-                    || DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].entityType
-                        == Entities::ET_FLAG_3)) {
-                DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].colorUnk
-                    = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].owner;
+        for (DAT_CurrentEntityID = 1; (int)DAT_CurrentEntityID < 3000; ++DAT_CurrentEntityID) {
+            if (DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState == 2
+                && (DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_FLAG_1
+                    || DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_FLAG_4
+                    || DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_FLAG_2
+                    || DAT_EntityState.entityArray[DAT_CurrentEntityID].entityType == Entities::ET_FLAG_3)) {
+                DAT_EntityState.entityArray[DAT_CurrentEntityID].colorUnk
+                    = DAT_EntityState.entityArray[DAT_CurrentEntityID].owner;
             }
         }
     }

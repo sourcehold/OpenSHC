@@ -9,7 +9,7 @@ namespace Map {
         {
             if (this->units[unitID].unknownTestAgainst0_2 != 0) {
                 this->units[unitID].unknownTestAgainst0_2 = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::commitPendingUnitPosition, this)(unitID);
+                this->commitPendingUnitPosition(unitID);
             }
         }
 

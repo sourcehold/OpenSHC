@@ -13,7 +13,7 @@ namespace UI {
         BOOLEnum WindowAndDirectDraw::createWindow(LPCSTR windowName, uint iconResource)
         {
             WNDCLASSA wndClass;
-            wndClass.lpfnWndProc = MACRO_CALL(Global_Func::WindowMsgProcessingFunc);
+            wndClass.lpfnWndProc = Global::WindowMsgProcessingFunc;
             wndClass.style = 0;
             wndClass.cbClsExtra = 0;
             wndClass.cbWndExtra = 0;

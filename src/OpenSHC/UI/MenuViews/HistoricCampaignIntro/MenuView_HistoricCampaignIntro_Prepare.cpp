@@ -23,42 +23,36 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DBAF0
         void HistoricCampaignIntro::MenuView_HistoricCampaignIntro_Prepare()
         {
-            MACRO_CALL(UI::Helpers_Func::PrepareHistoryBook)();
+            UI::Helpers::PrepareHistoryBook();
             // the campaign's picture
-            switch (DAT_GameCore::instance.historicCampaignNumber) {
+            switch (DAT_GameCore.historicCampaignNumber) {
             case 1:
                 // "c1pic.tgx"
-                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                    DAT_TextureRenderCoreObject::ptr)(s_c1pic_tgx_005ab0ec);
+                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(s_c1pic_tgx_005ab0ec);
                 break;
             case 2:
                 // "c2pic.tgx"
-                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                    DAT_TextureRenderCoreObject::ptr)(s_c2pic_tgx_005ab0e0);
+                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(s_c2pic_tgx_005ab0e0);
                 break;
             case 3:
                 // "c3pic.tgx"
-                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                    DAT_TextureRenderCoreObject::ptr)(s_c3pic_tgx_005ab0d4);
+                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(s_c3pic_tgx_005ab0d4);
                 break;
             case 4:
                 // "c4pic.tgx"
-                DAT_00eb0b20::instance = MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                    DAT_TextureRenderCoreObject::ptr)(s_c4pic_tgx_005ab0c8);
+                DAT_00eb0b20 = DAT_TextureRenderCoreObject.loadGfxFile(s_c4pic_tgx_005ab0c8);
                 break;
             }
             // the campaign's title and opening text, the first two of its six in TEXT_CAMPAIGN_INFO
-            DAT_NumberOfStoredMenuStrings::instance = 0;
-            MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                    DE::SHCDE::TEXT_CAMPAIGN_INFO, DAT_GameCore::instance.historicCampaignNumber * 6 - 5));
-            MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
-                MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                    DE::SHCDE::TEXT_CAMPAIGN_INFO, DAT_GameCore::instance.historicCampaignNumber * 6 - 4));
-            MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
-            FLOAT_00ec0834::instance = 0.0;
-            DAT_00ed2780::instance = 1;
-            MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
+            DAT_NumberOfStoredMenuStrings = 0;
+            UI::Helpers::StoreStringInMenuStringArray(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                DE::SHCDE::TEXT_CAMPAIGN_INFO, DAT_GameCore.historicCampaignNumber * 6 - 5));
+            UI::Helpers::StoreStringInMenuStringArray(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                DE::SHCDE::TEXT_CAMPAIGN_INFO, DAT_GameCore.historicCampaignNumber * 6 - 4));
+            UI::Helpers::LoadTGX_shc_back();
+            FLOAT_00ec0834 = 0.0;
+            DAT_00ed2780 = 1;
+            OpenSHC::Util::Timing::TicksStartCounter();
         }
 
     }

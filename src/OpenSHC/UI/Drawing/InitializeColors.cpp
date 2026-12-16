@@ -28,42 +28,38 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x00467890
     void Drawing::InitializeColors()
     {
-        COL_BLUE::instance.shortValue = 31;
-        COL_BLACK::instance.shortValue = 0;
-        if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_555) {
-            COL_RED::instance.shortValue = (short)64512;
-            COL_LIME::instance.shortValue = 992;
-            COL_DARK_GREEN::instance.shortValue = 480;
-            COL_WHITE::instance.shortValue = 32767;
-            COL_BRIGHT_YELLOW::instance.shortValue = 29447;
-            COL_MODERATE_GREEN::instance.shortValue = 13063;
-            COL_DARK_CYAN_GREY::instance.shortValue = 13807;
-            COL_VERY_DARK_GREY::instance.shortValue = 7399;
-            COL_MAGENTA::instance.shortValue = 31775;
-            COL_VIVID_BLUE::instance.shortValue = 4703;
-            COL_VERY_SOFT_YELLOW::instance.shortValue = 30647;
+        COL_BLUE.shortValue = 31;
+        COL_BLACK.shortValue = 0;
+        if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_555) {
+            COL_RED.shortValue = (short)64512;
+            COL_LIME.shortValue = 992;
+            COL_DARK_GREEN.shortValue = 480;
+            COL_WHITE.shortValue = 32767;
+            COL_BRIGHT_YELLOW.shortValue = 29447;
+            COL_MODERATE_GREEN.shortValue = 13063;
+            COL_DARK_CYAN_GREY.shortValue = 13807;
+            COL_VERY_DARK_GREY.shortValue = 7399;
+            COL_MAGENTA.shortValue = 31775;
+            COL_VIVID_BLUE.shortValue = 4703;
+            COL_VERY_SOFT_YELLOW.shortValue = 30647;
         } else {
-            COL_RED::instance.shortValue = (short)63488;
-            COL_LIME::instance.shortValue = 1984;
-            COL_DARK_GREEN::instance.shortValue = 960;
-            COL_WHITE::instance.shortValue = (short)65535;
-            COL_BRIGHT_YELLOW::instance.shortValue = (short)50695;
-            COL_MODERATE_GREEN::instance.shortValue = 17927;
-            COL_DARK_CYAN_GREY::instance.shortValue = 31695;
-            COL_VERY_DARK_GREY::instance.shortValue = 14791;
-            COL_MAGENTA::instance.shortValue = (short)63519;
-            COL_VIVID_BLUE::instance.shortValue = 9407;
-            COL_VERY_SOFT_YELLOW::instance.shortValue = (short)61303;
+            COL_RED.shortValue = (short)63488;
+            COL_LIME.shortValue = 1984;
+            COL_DARK_GREEN.shortValue = 960;
+            COL_WHITE.shortValue = (short)65535;
+            COL_BRIGHT_YELLOW.shortValue = (short)50695;
+            COL_MODERATE_GREEN.shortValue = 17927;
+            COL_DARK_CYAN_GREY.shortValue = 31695;
+            COL_VERY_DARK_GREY.shortValue = 14791;
+            COL_MAGENTA.shortValue = (short)63519;
+            COL_VIVID_BLUE.shortValue = 9407;
+            COL_VERY_SOFT_YELLOW.shortValue = (short)61303;
         }
-        COL_LIGHT_GREY::instance.shortValue
-            = (short)MACRO_CALL(UI::Drawing_Func::TransformToCurrentModeColor)(192, 192, 192);
-        COL_GREYISH_YELLOW::instance.shortValue
-            = (short)MACRO_CALL(UI::Drawing_Func::TransformToCurrentModeColor)(215, 210, 164);
-        COL_DARK_LIME::instance.shortValue
-            = (short)MACRO_CALL(UI::Drawing_Func::TransformToCurrentModeColor)(41, 117, 32);
-        COL_DARK_GRAYISH_GREEN::instance.shortValue
-            = (short)MACRO_CALL(UI::Drawing_Func::TransformToCurrentModeColor)(104, 116, 88);
-        COL_DARK_RED::instance.shortValue = (short)MACRO_CALL(UI::Drawing_Func::TransformToCurrentModeColor)(140, 0, 0);
+        COL_LIGHT_GREY.shortValue = (short)UI::Drawing::TransformToCurrentModeColor(192, 192, 192);
+        COL_GREYISH_YELLOW.shortValue = (short)UI::Drawing::TransformToCurrentModeColor(215, 210, 164);
+        COL_DARK_LIME.shortValue = (short)UI::Drawing::TransformToCurrentModeColor(41, 117, 32);
+        COL_DARK_GRAYISH_GREEN.shortValue = (short)UI::Drawing::TransformToCurrentModeColor(104, 116, 88);
+        COL_DARK_RED.shortValue = (short)UI::Drawing::TransformToCurrentModeColor(140, 0, 0);
     }
 
 }

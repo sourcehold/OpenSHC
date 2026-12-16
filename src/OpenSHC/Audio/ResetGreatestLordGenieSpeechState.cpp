@@ -23,29 +23,27 @@ namespace Audio {
     // FUNCTION: STRONGHOLDCRUSADER 0x0044A720
     void ResetGreatestLordGenieSpeechState()
     {
-        DAT_CurrentPlayerRanking::instance = -1;
-        INT_00b98698::instance = -1;
-        INT_00b98484::instance = -1;
-        DAT_IsKeepEnclosed::instance = 0;
+        DAT_CurrentPlayerRanking = -1;
+        INT_00b98698 = -1;
+        INT_00b98484 = -1;
+        DAT_IsKeepEnclosed = 0;
 
         unsigned int currentTime = timeGetTime();
-        DWORD_KeepEnclosementTimer::instance = currentTime;
-        DWORD_LatestPLayerStatusMessageTime::instance = currentTime;
-        DAT_KeepEnclosementCooldown::instance = currentTime;
+        DWORD_KeepEnclosementTimer = currentTime;
+        DWORD_LatestPLayerStatusMessageTime = currentTime;
+        DAT_KeepEnclosementCooldown = currentTime;
 
-        DAT_CurrentPlayerUnitLosses::instance = 0;
+        DAT_CurrentPlayerUnitLosses = 0;
         for (int i = 0; i < 9; i++) {
-            DAT_UnitValueLossesPerEnemyPlayer::instance[i] = 0;
+            DAT_UnitValueLossesPerEnemyPlayer[i] = 0;
         }
-        memset(DAT_CurrentPlayerUnitLossesHistory::instance, 0, sizeof(DAT_CurrentPlayerUnitLossesHistory::instance));
-        memset(
-            DAT_TotalUnitValueLossesEnemyHistory::instance, 0, sizeof(DAT_TotalUnitValueLossesEnemyHistory::instance));
-        MACRO_CALL(OS_Func::_memset)(Dat_UnitValueLossesHistoryPerEnemyPlayer::ptr, 0,
-            sizeof(Dat_UnitValueLossesHistoryPerEnemyPlayer::instance));
+        memset(DAT_CurrentPlayerUnitLossesHistory, 0, sizeof(DAT_CurrentPlayerUnitLossesHistory));
+        memset(DAT_TotalUnitValueLossesEnemyHistory, 0, sizeof(DAT_TotalUnitValueLossesEnemyHistory));
+        OS::_memset(&Dat_UnitValueLossesHistoryPerEnemyPlayer, 0, sizeof(Dat_UnitValueLossesHistoryPerEnemyPlayer));
 
-        INT_00b98664::instance = 1;
+        INT_00b98664 = 1;
 
-        memset(DAT_DestroyedBuildingsCountHistory::instance, 0, sizeof(DAT_DestroyedBuildingsCountHistory::instance));
+        memset(DAT_DestroyedBuildingsCountHistory, 0, sizeof(DAT_DestroyedBuildingsCountHistory));
     }
 
 }

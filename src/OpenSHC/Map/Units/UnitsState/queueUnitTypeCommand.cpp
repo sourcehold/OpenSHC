@@ -12,10 +12,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00536C90
         void UnitsState::queueUnitTypeCommand(undefined4 unitType)
         {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = -1;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = unitType;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_ESCAPE);
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = -1;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = unitType;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ESCAPE);
         }
 
     }

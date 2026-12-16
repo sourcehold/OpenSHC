@@ -11,11 +11,10 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00472270
     void BitMapState::loadBitmapHeader()
     {
-        char* fileName
-            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
-        int fileHandle = MACRO_CALL(OS_Func::_ucrt_open)(fileName, _O_BINARY, 0);
-        MACRO_CALL(OS_Func::_ucrt_read)(fileHandle, &this->bitmapFileHeader, 0xe);
-        MACRO_CALL(OS_Func::_ucrt_read)(fileHandle, &this->bitmapInfoHeader, 0x28);
+        char* fileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
+        int fileHandle = OS::_ucrt_open(fileName, _O_BINARY, 0);
+        OS::_ucrt_read(fileHandle, &this->bitmapFileHeader, 0xe);
+        OS::_ucrt_read(fileHandle, &this->bitmapInfoHeader, 0x28);
         this->mbr_0x0 = 0;
         this->mbr_0x4 = 0;
         this->total = this->bitmapInfoHeader.biWidth;
@@ -37,7 +36,7 @@ namespace IO {
         } else {
             this->size = 0;
         }
-        MACRO_CALL(OS_Func::_ucrt_close)(fileHandle);
+        OS::_ucrt_close(fileHandle);
         if (this->biBitCount != 8) {
             return;
         }
@@ -48,12 +47,11 @@ namespace IO {
             this->paletteSize = 768;
         }
         this->paletteStart = this->bitmapFileHeader.bfOffBits - this->paletteSize;
-        char* fileNameForReOpen
-            = MACRO_CALL_MEMBER(ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
-        int fileHandleReOpen = MACRO_CALL(OS_Func::_ucrt_open)(fileNameForReOpen, _O_BINARY, 0);
-        MACRO_CALL(OS_Func::_ucrt_lseek)(fileHandleReOpen, this->paletteStart, FILE_BEGIN);
-        MACRO_CALL(OS_Func::_ucrt_read)(fileHandleReOpen, this->palette, this->paletteSize);
-        MACRO_CALL(OS_Func::_ucrt_close)(fileHandleReOpen);
+        char* fileNameForReOpen = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
+        int fileHandleReOpen = OS::_ucrt_open(fileNameForReOpen, _O_BINARY, 0);
+        OS::_ucrt_lseek(fileHandleReOpen, this->paletteStart, FILE_BEGIN);
+        OS::_ucrt_read(fileHandleReOpen, this->palette, this->paletteSize);
+        OS::_ucrt_close(fileHandleReOpen);
     }
 
 }

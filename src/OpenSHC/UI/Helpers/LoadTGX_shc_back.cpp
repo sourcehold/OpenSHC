@@ -10,11 +10,7 @@ namespace UI {
     namespace Helpers {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00424BD0
-        void LoadTGX_shc_back()
-        {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                DAT_TextureRenderCoreObject::ptr)(s_shc_back_tgx_005a1f8c);
-        }
+        void LoadTGX_shc_back() { DAT_TextureRenderCoreObject.loadGfxFile(s_shc_back_tgx_005a1f8c); }
 
     }
 }

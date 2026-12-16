@@ -14,8 +14,8 @@ namespace UI {
         void TextureRenderCore::renderGMWithBlending(GmID GmID, int imageID, int drawX, int drawY, int blendStrengthUnk)
         {
             // picture imageID of the gm file, counted from 1; a blend strength of 32 draws nothing, 0 draws unblended
-            int const imageIndex = GMFirstPictureIndex::instance[GmID] + imageID - 1;
-            ushort* const source = (ushort*)(this->gmProcessedImageData + DAT_GMImageOffsets::instance[imageIndex]);
+            int const imageIndex = GMFirstPictureIndex[GmID] + imageID - 1;
+            ushort* const source = (ushort*)(this->gmProcessedImageData + DAT_GMImageOffsets[imageIndex]);
             if (blendStrengthUnk == 32) {
                 return;
             }
@@ -23,37 +23,29 @@ namespace UI {
             if (blendStrengthUnk == 0) {
                 if (this->gmFileHeaderColorpaletteArray[GmID].ImageType
                     == OpenSHC::IO::Graphics::GIT_InterfaceElement) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderFunctionResponsibleForManyGameObjects,
-                        this)(drawX, drawY, DAT_GMImageHeaders::instance.imh[imageIndex].width,
-                        DAT_GMImageHeaders::instance.imh[imageIndex].height, source);
+                    this->renderFunctionResponsibleForManyGameObjects(drawX, drawY,
+                        DAT_GMImageHeaders.imh[imageIndex].width, DAT_GMImageHeaders.imh[imageIndex].height, source);
                 } else if (this->gmFileHeaderColorpaletteArray[GmID].ImageType
                     == OpenSHC::IO::Graphics::GIT_CompressedImage) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderFunctionResponsibleForManyGameObjects,
-                        this)(drawX, drawY, DAT_GMImageHeaders::instance.imh[imageIndex].width,
-                        DAT_GMImageHeaders::instance.imh[imageIndex].height, source);
+                    this->renderFunctionResponsibleForManyGameObjects(drawX, drawY,
+                        DAT_GMImageHeaders.imh[imageIndex].width, DAT_GMImageHeaders.imh[imageIndex].height, source);
                 } else if (this->gmFileHeaderColorpaletteArray[GmID].ImageType
                     == OpenSHC::IO::Graphics::GIT_Animation) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationUnk, this)(drawX,
-                        drawY, DAT_GMImageHeaders::instance.imh[imageIndex].width,
-                        DAT_GMImageHeaders::instance.imh[imageIndex].height, (byte*)source);
+                    this->renderUnitAnimationUnk(drawX, drawY, DAT_GMImageHeaders.imh[imageIndex].width,
+                        DAT_GMImageHeaders.imh[imageIndex].height, (byte*)source);
                 }
                 return;
             }
             if (this->gmFileHeaderColorpaletteArray[GmID].ImageType == OpenSHC::IO::Graphics::GIT_InterfaceElement) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderInterfaceOrBuildingOccupationArea,
-                    this)(drawX, drawY, DAT_GMImageHeaders::instance.imh[imageIndex].width,
-                    DAT_GMImageHeaders::instance.imh[imageIndex].height, source, blendStrengthUnk);
+                this->renderInterfaceOrBuildingOccupationArea(drawX, drawY, DAT_GMImageHeaders.imh[imageIndex].width,
+                    DAT_GMImageHeaders.imh[imageIndex].height, source, blendStrengthUnk);
             } else if (this->gmFileHeaderColorpaletteArray[GmID].ImageType
                 == OpenSHC::IO::Graphics::GIT_CompressedImage) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderInterfaceOrBuildingOccupationArea,
-                    this)(drawX, drawY, DAT_GMImageHeaders::instance.imh[imageIndex].width,
-                    DAT_GMImageHeaders::instance.imh[imageIndex].height, source, blendStrengthUnk);
+                this->renderInterfaceOrBuildingOccupationArea(drawX, drawY, DAT_GMImageHeaders.imh[imageIndex].width,
+                    DAT_GMImageHeaders.imh[imageIndex].height, source, blendStrengthUnk);
             } else if (this->gmFileHeaderColorpaletteArray[GmID].ImageType == OpenSHC::IO::Graphics::GIT_Animation) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderUnitAnimationWithBlendingUnk,
-                    this)(drawX, drawY, DAT_GMImageHeaders::instance.imh[imageIndex].width,
-                    DAT_GMImageHeaders::instance.imh[imageIndex].height, (byte*)source, blendStrengthUnk);
+                this->renderUnitAnimationWithBlendingUnk(drawX, drawY, DAT_GMImageHeaders.imh[imageIndex].width,
+                    DAT_GMImageHeaders.imh[imageIndex].height, (byte*)source, blendStrengthUnk);
             }
         }
 

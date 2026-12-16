@@ -13,13 +13,12 @@ namespace Map {
                 return;
             }
             this->units[unitID].unitOrderWhenOnSameTile = 0;
-            if (DAT_TileMapState::instance.UnitLayer[unitCurrentTilePosition] == unitID) {
-                DAT_TileMapState::instance.UnitLayer[unitCurrentTilePosition]
-                    = this->units[unitID].nextUnitOnTheSameTile;
+            if (DAT_TileMapState.UnitLayer[unitCurrentTilePosition] == unitID) {
+                DAT_TileMapState.UnitLayer[unitCurrentTilePosition] = this->units[unitID].nextUnitOnTheSameTile;
                 this->units[unitID].nextUnitOnTheSameTile = 0;
                 return;
             }
-            int _currentUnitID = DAT_TileMapState::instance.UnitLayer[unitCurrentTilePosition];
+            int _currentUnitID = DAT_TileMapState.UnitLayer[unitCurrentTilePosition];
             /* an empty tileUnk falls through and relinks unit 0 */
             int _previousUnitID = _currentUnitID;
             while (_currentUnitID != 0) {

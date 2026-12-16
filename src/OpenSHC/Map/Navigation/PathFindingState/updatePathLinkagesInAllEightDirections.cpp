@@ -18,23 +18,18 @@ namespace Map {
         void PathFindingState::updatePathLinkagesInAllEightDirections(int y, int tile)
         {
             BOOLEnum _someLinkageResult = FALSE;
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageLayerBasedOnBuildingsUnk, this)(
-                y, tile);
+            this->updatePathLinkageLayerBasedOnBuildingsUnk(y, tile);
             for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
-                int _nextTile = DAT_TileMapState::instance.directionTranslationMatrix[y][_direction] + tile;
-                int _nextY
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + y;
-                BOOLEnum _tileIsKeepUnk = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageLayerBasedOnBuildingsUnk, this)(
-                    _nextY, _nextTile);
+                int _nextTile = DAT_TileMapState.directionTranslationMatrix[y][_direction] + tile;
+                int _nextY = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + y;
+                BOOLEnum _tileIsKeepUnk = this->updatePathLinkageLayerBasedOnBuildingsUnk(_nextY, _nextTile);
                 if (_tileIsKeepUnk) {
                     _someLinkageResult = TRUE;
                 }
             }
 
             if (_someLinkageResult) {
-                DAT_BuildingsState::instance.pathLinkageKeepWasUpdatedUnk = 1;
+                DAT_BuildingsState.pathLinkageKeepWasUpdatedUnk = 1;
             }
         }
 

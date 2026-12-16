@@ -14,7 +14,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00534460
         BOOLEnum UnitsState::unitIsInMoat(int unitID)
         {
-            return (DAT_TileMapState::instance.LogicLayer[this->units[unitID].tile] & LogicHelpers::L_MOAT) != 0;
+            return (DAT_TileMapState.LogicLayer[this->units[unitID].tile] & LogicHelpers::L_MOAT) != 0;
         }
 
     }

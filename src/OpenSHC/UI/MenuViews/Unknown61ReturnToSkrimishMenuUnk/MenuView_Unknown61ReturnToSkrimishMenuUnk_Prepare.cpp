@@ -19,31 +19,24 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004409C0
         void Unknown61ReturnToSkrimishMenuUnk::MenuView_Unknown61ReturnToSkrimishMenuUnk_Prepare()
         {
-            DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+            DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_combat3.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-                s_frontend_combat3_tgx_005a2134);
-            MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
-            int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-            int const borderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-            Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+            DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat3_tgx_005a2134);
+            UI::Helpers::LoadTGX_shc_back();
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            Menu* const menu = DAT_MenuHandlerState.currentMenu;
             menu->xPosition = borderWidth;
             menu->yPosition = borderHeight;
-            DAT_MenuHandlerState::instance.x = borderWidth;
-            DAT_MenuHandlerState::instance.y = borderHeight;
-            MACRO_CALL(UI::Drawing_Func::DrawOuterMenuBorder)();
-            MACRO_CALL_MEMBER(
-                UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface, DAT_TextureRenderCoreObject::ptr)(0,
-                (DAT_WindowAndDirectDraw::instance.resolutionX
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
-                    / 2,
-                (DAT_WindowAndDirectDraw::instance.resolutionY
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
-                    / 2);
+            DAT_MenuHandlerState.x = borderWidth;
+            DAT_MenuHandlerState.y = borderHeight;
+            UI::Drawing::DrawOuterMenuBorder();
+            DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
+                (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2,
+                (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height) / 2);
             // 2 is the Custom Game button
-            MACRO_CALL(UI::MenuItems::SelectCrusade_Func::MenuItemActionHandler_SelectCrusade_Main)(2);
-            MACRO_CALL_MEMBER(Game::Skirmish::SkirmishLobbySetupStructure_Func::restoreSkirmishLobbySetup,
-                SEC_SkirmishLobbySetupStructure::ptr)();
+            UI::MenuItems::SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(2);
+            SEC_SkirmishLobbySetupStructure.restoreSkirmishLobbySetup();
         }
 
     }

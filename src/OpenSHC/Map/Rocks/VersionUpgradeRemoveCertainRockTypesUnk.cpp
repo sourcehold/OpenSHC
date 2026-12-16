@@ -13,11 +13,11 @@ namespace Map {
     void Rocks::VersionUpgradeRemoveCertainRockTypesUnk()
     {
         for (int rockID = 1; rockID < 4000; ++rockID) {
-            if (DAT_LandscapeState::instance.rocks[rockID].one != 0) {
-                uint tile = DAT_LandscapeState::instance.rocks[rockID].tile;
-                if (DAT_TileMapState::instance.OrganismLayer[tile] != rockID + 2000
-                    || (DAT_TileMapState::instance.LogicLayer[tile] & LogicHelpers::L_ROCKY) == 0) {
-                    MACRO_CALL_MEMBER(LandscapeState_Func::removeRock, DAT_LandscapeState::ptr)(rockID);
+            if (DAT_LandscapeState.rocks[rockID].one != 0) {
+                uint tile = DAT_LandscapeState.rocks[rockID].tile;
+                if (DAT_TileMapState.OrganismLayer[tile] != rockID + 2000
+                    || (DAT_TileMapState.LogicLayer[tile] & LogicHelpers::L_ROCKY) == 0) {
+                    DAT_LandscapeState.removeRock(rockID);
                 }
             }
         }

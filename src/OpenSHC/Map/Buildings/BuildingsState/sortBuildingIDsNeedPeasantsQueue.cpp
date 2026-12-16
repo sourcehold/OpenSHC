@@ -13,9 +13,7 @@ namespace Map {
             if (this->DAT_CountOfBuildingsNeedPeasants <= 1) {
                 return;
             }
-            BOOLEnum const hasBurningBuilding
-                = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::playerHasBurningBuilding,
-                    DAT_BuildingsState::ptr)(playerID);
+            BOOLEnum const hasBurningBuilding = DAT_BuildingsState.playerHasBurningBuilding(playerID);
             for (BOOLEnum swapped = TRUE; swapped;) {
                 swapped = FALSE;
                 for (int i = 0; i < this->DAT_CountOfBuildingsNeedPeasants - 1; ++i) {
@@ -25,10 +23,8 @@ namespace Map {
                         this->DAT_BuildingIDsNeedPeasantsQueue[i] = current;
                         this->DAT_BuildingIDsNeedPeasantsQueue[i + 1] = previous;
                         swapped = TRUE;
-                    } else if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingPriority,
-                                   this)(this->buildings[current].buildingType, hasBurningBuilding)
-                            < MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingPriority,
-                                this)(this->buildings[previous].buildingType, hasBurningBuilding)
+                    } else if (this->getBuildingPriority(this->buildings[current].buildingType, hasBurningBuilding)
+                            < this->getBuildingPriority(this->buildings[previous].buildingType, hasBurningBuilding)
                         && this->buildings[current].idleTimerUnk <= this->buildings[previous].idleTimerUnk) {
                         this->DAT_BuildingIDsNeedPeasantsQueue[i] = current;
                         this->DAT_BuildingIDsNeedPeasantsQueue[i + 1] = previous;

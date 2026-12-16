@@ -13,12 +13,11 @@ namespace Map {
         {
             int _unitSelectionIndex = 0;
             while (_unitSelectionIndex < this->tribes[tribeID].size) {
-                int const _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getUnitIDForIndexInTribe, this)(
-                    tribeID, _unitSelectionIndex);
+                int const _unitID = this->getUnitIDForIndexInTribe(tribeID, _unitSelectionIndex);
                 _unitSelectionIndex++;
-                if (DAT_UnitsState::instance.units[_unitID].logicalState == Map::Units::ULS_NORMAL
-                    && !DAT_UnitsState::instance.units[_unitID].dying) {
-                    DAT_UnitsState::instance.units[_unitID].rallyRelatedFlag = 0;
+                if (DAT_UnitsState.units[_unitID].logicalState == Map::Units::ULS_NORMAL
+                    && !DAT_UnitsState.units[_unitID].dying) {
+                    DAT_UnitsState.units[_unitID].rallyRelatedFlag = 0;
                 }
             }
         }

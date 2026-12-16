@@ -13,16 +13,15 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D0CF0
     void AICState::playNervous1BikFromPlayer(int playerID)
     {
-        if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(playerID) == 0) {
+        if (DAT_UnitsState.getAliveLordForPlayer(playerID) == 0) {
             return;
         }
-        if (DAT_GameState::instance.playerDataArray[playerID].someAiCountdown5 != 0) {
+        if (DAT_GameState.playerDataArray[playerID].someAiCountdown5 != 0) {
             return;
         }
 
-        DAT_GameState::instance.playerDataArray[playerID].someAiCountdown5 = 48;
-        MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playBikVideoFromPlayer, DAT_VideoBikQueue::ptr)(
-            playerID, DAT_GameState::instance.playerDataArray[playerID].aiType - 1, 8);
+        DAT_GameState.playerDataArray[playerID].someAiCountdown5 = 48;
+        DAT_VideoBikQueue.playBikVideoFromPlayer(playerID, DAT_GameState.playerDataArray[playerID].aiType - 1, 8);
     }
 }
 }

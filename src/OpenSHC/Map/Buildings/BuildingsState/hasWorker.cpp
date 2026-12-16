@@ -15,16 +15,16 @@ namespace Map {
             if (unitID <= 0) {
                 return FALSE;
             }
-            if (DAT_UnitsState::instance.units[unitID].logicalState == Units::ULS_REMOVE) {
+            if (DAT_UnitsState.units[unitID].logicalState == Units::ULS_REMOVE) {
                 return FALSE;
             }
-            if (DAT_UnitsState::instance.units[unitID].logicalState == Units::ULS_INVISIBLE) {
+            if (DAT_UnitsState.units[unitID].logicalState == Units::ULS_INVISIBLE) {
                 return FALSE;
             }
-            if (DAT_UnitsState::instance.units[unitID].buildingID != buildingID) {
+            if (DAT_UnitsState.units[unitID].buildingID != buildingID) {
                 return FALSE;
             }
-            return DAT_UnitsState::instance.units[unitID].uid == this->buildings[buildingID].workerUID[workerSlot];
+            return DAT_UnitsState.units[unitID].uid == this->buildings[buildingID].workerUID[workerSlot];
         }
 
     }

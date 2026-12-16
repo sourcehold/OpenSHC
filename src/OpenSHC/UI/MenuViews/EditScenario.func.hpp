@@ -9,20 +9,3 @@
 #pragma once
 
 #include "OpenSHC/UI/MenuViews/EditScenario.hpp"
-namespace OpenSHC {
-namespace UI {
-    namespace MenuViews {
-        namespace EditScenario_Func {
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004B8080,
-                &OpenSHC::UI::MenuViews::EditScenario::MenuView_EditScenario_DoEveryFrame)
-            MenuView_EditScenario_DoEveryFrame;
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BEC10,
-                &OpenSHC::UI::MenuViews::EditScenario::MenuView_EditScenario_Prepare)
-            MenuView_EditScenario_Prepare;
-
-        } // namespace EditScenario_Func
-    } // namespace MenuViews
-} // namespace UI
-} // namespace OpenSHC

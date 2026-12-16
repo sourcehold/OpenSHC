@@ -20,60 +20,50 @@ namespace Map {
             int param_1, uint param_2, uint param_3, uint param_4, uint param_5)
         {
             bool const startOnMap = param_2 <= MC_MAP_XY_LIMIT_MIN_1 && param_3 <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[param_3 * MC_MAP_XY_LIMIT + param_2] != 0;
+                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[param_3 * MC_MAP_XY_LIMIT + param_2] != 0;
             if (!startOnMap) {
                 return FALSE;
             }
             bool const targetOnMap = param_4 <= MC_MAP_XY_LIMIT_MIN_1 && param_5 <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[param_5 * MC_MAP_XY_LIMIT + param_4] != 0;
+                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[param_5 * MC_MAP_XY_LIMIT + param_4] != 0;
             if (!targetOnMap) {
                 return FALSE;
             }
             BOOLEnum found = FALSE;
             int closestDistance = 1000;
-            int const targetTile = DAT_ViewportRenderState::instance.translationMatrix[param_5].addXgetTile + param_4;
+            int const targetTile = DAT_ViewportRenderState.translationMatrix[param_5].addXgetTile + param_4;
             int const startArea
-                = DAT_TileMapState::instance
-                      .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[param_3].addXgetTile
-                          + param_2];
-            int targetHeight = DAT_TileMapState::instance.HeightLayer[targetTile];
-            if (DAT_TileMapState::instance.BuildingLayer[targetTile] != 0) {
+                = DAT_TileMapState
+                      .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[param_3].addXgetTile + param_2];
+            int targetHeight = DAT_TileMapState.HeightLayer[targetTile];
+            if (DAT_TileMapState.BuildingLayer[targetTile] != 0) {
                 targetHeight
-                    += MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[targetTile]);
+                    += DAT_BuildingsState.getBuildingHeightForBuildingID(DAT_TileMapState.BuildingLayer[targetTile]);
             }
             for (int _direction = 0; _direction < Enums::PFC_DIRECTIONS; ++_direction) {
-                int const _neighbour
-                    = DAT_TileMapState::instance.directionTranslationMatrix[param_5][_direction] + targetTile;
-                if (MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                        this)(param_1, startArea, DAT_TileMapState::instance.PathConnectionLayer[_neighbour], 0)
+                int const _neighbour = DAT_TileMapState.directionTranslationMatrix[param_5][_direction] + targetTile;
+                if (this->calculateCanPlayerUnitsNavigateToAreaFromArea(
+                        param_1, startArea, DAT_TileMapState.PathConnectionLayer[_neighbour], 0)
                     == 0) {
                     continue;
                 }
-                int _height = DAT_TileMapState::instance.HeightLayer[_neighbour];
-                if (DAT_TileMapState::instance.BuildingLayer[_neighbour] != 0) {
-                    _height += MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(DAT_TileMapState::instance.BuildingLayer[_neighbour]);
+                int _height = DAT_TileMapState.HeightLayer[_neighbour];
+                if (DAT_TileMapState.BuildingLayer[_neighbour] != 0) {
+                    _height += DAT_BuildingsState.getBuildingHeightForBuildingID(
+                        DAT_TileMapState.BuildingLayer[_neighbour]);
                 }
                 if (targetHeight > _height + 16 || targetHeight < _height - 16) {
                     continue;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(param_2, param_3,
-                    DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset
-                        + param_4,
-                    DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset
-                        + param_5);
-                if (DAT_DirectionAlgorithmState::instance.distanceHigh < closestDistance) {
-                    closestDistance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(param_2, param_3,
+                    DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset + param_4,
+                    DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + param_5);
+                if (DAT_DirectionAlgorithmState.distanceHigh < closestDistance) {
+                    closestDistance = DAT_DirectionAlgorithmState.distanceHigh;
                     this->climbX
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset
-                        + param_4;
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset + param_4;
                     this->climbY
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset
-                        + param_5;
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + param_5;
                     found = TRUE;
                 }
             }

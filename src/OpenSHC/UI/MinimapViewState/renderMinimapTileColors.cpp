@@ -56,26 +56,26 @@ namespace UI {
         }
         int const columns = Map::MC_MAP_XY_LIMIT / widthFactor * scale;
         int const rowCount = scale * Map::MC_MAP_SIZE_200;
-        if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_565) {
+        if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
             isRGB565 = TRUE;
         }
-        if (DAT_TileMapState::instance.mapSize <= Map::MC_MAP_SIZE_200) {
+        if (DAT_TileMapState.mapSize <= Map::MC_MAP_SIZE_200) {
             firstRow = (Map::MC_MAP_XY_LIMIT - Map::MC_MAP_SIZE_200) / 2;
             columnDivisor = 1;
         }
-        int const viewportHeight = DAT_ViewportRenderState::instance.viewportState.viewportHeight;
+        int const viewportHeight = DAT_ViewportRenderState.viewportState.viewportHeight;
         // The global again (viewportHeight + 1 is added up anew in every row).
-        int const otherParity = DAT_ViewportRenderState::instance.viewportState.viewportHeight + 1;
+        int const otherParity = DAT_ViewportRenderState.viewportState.viewportHeight + 1;
         int rowParity = otherParity;
         // rowBase first holds the orientation's offset into the screen tile table (a variable of its own for the
         // offset takes another stack slot); north sets the table's start again (left out, the match is lost).
-        if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_NORTH) {
+        if (DAT_TileMapState.mapOrientation == Map::Enums::MO_NORTH) {
             rowBase = VC_SCREEN_POINT_TABLE_START;
-        } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_WEST) {
+        } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_WEST) {
             rowBase = VC_SCREEN_POINT_TABLE_START + VC_SCREEN_POINT_TABLE_SIZE;
-        } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_SOUTH) {
+        } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_SOUTH) {
             rowBase = VC_SCREEN_POINT_TABLE_START + 2 * VC_SCREEN_POINT_TABLE_SIZE;
-        } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_EAST) {
+        } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_EAST) {
             rowBase = VC_SCREEN_POINT_TABLE_START + 3 * VC_SCREEN_POINT_TABLE_SIZE;
         }
         int const firstColumn = firstRow / 2;
@@ -109,57 +109,55 @@ namespace UI {
             for (int column = firstRow / 2; column < lastColumn; ++column) {
                 // The tile before x (after x, the two stepping values are set up and advanced in the other
                 // order); y in here (declared per row, the match is lost).
-                int const tile = DAT_ViewportRenderState::instance.screenPointToTileNumber[column + rowBase];
+                int const tile = DAT_ViewportRenderState.screenPointToTileNumber[column + rowBase];
                 int const x = (column - firstColumn) * widthFactor + rowX;
                 int const y = (row - firstRow) * heightFactor;
-                int const logic = DAT_TileMapState::instance.LogicLayer[tile];
-                int const logic2 = DAT_TileMapState::instance.Logic2Layer[tile];
-                int const random = DAT_TileMapState::instance.RandomLayer[tile];
-                int const groundHeight = DAT_TileMapState::instance.HeightLayer[tile];
-                int const luminescence = DAT_TileMapState::instance.LuminesenceLayer[tile];
+                int const logic = DAT_TileMapState.LogicLayer[tile];
+                int const logic2 = DAT_TileMapState.Logic2Layer[tile];
+                int const random = DAT_TileMapState.RandomLayer[tile];
+                int const groundHeight = DAT_TileMapState.HeightLayer[tile];
+                int const luminescence = DAT_TileMapState.LuminesenceLayer[tile];
                 // 16 bits wide (as a uint, the two colour modes below end in one shared block).
                 ushort color;
                 if (logic & (L_BORDER | L_BORDER_EDGE)) {
                     color = 0;
                 } else if (logic & L_SEA) {
-                    color = DAT_MiniMapDefinedData::instance.SeaMinimapColors[isRGB565 + (random & 7) * 2];
+                    color = DAT_MiniMapDefinedData.SeaMinimapColors[isRGB565 + (random & 7) * 2];
                 } else if (logic & L_FORD) {
                     // & 7 on an 8-entry table, as in the original (its entries run on into field_0x64).
-                    color = DAT_MiniMapDefinedData::instance.FordMinimapColors[isRGB565 + (random & 7) * 2];
+                    color = DAT_MiniMapDefinedData.FordMinimapColors[isRGB565 + (random & 7) * 2];
                 } else if (logic & L_RIVER) {
-                    color = DAT_MiniMapDefinedData::instance.RiverMinimapColors[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.RiverMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (logic & L_BOULDERS) {
-                    color = DAT_MiniMapDefinedData::instance.BouldersMinimapColors[isRGB565 + (random & 7) * 2];
+                    color = DAT_MiniMapDefinedData.BouldersMinimapColors[isRGB565 + (random & 7) * 2];
                 } else if (logic & L_ROCKY) {
-                    color = DAT_MiniMapDefinedData::instance.MinimapColorArray[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.MinimapColorArray[isRGB565 + (random & 3) * 2];
                 } else if (logic & L_PEBBLES) {
-                    color = DAT_MiniMapDefinedData::instance.PebblesMinimapColors[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.PebblesMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (logic2 & L2_STONES_OR_DRIVEN_SANDUnk) {
-                    color
-                        = DAT_MiniMapDefinedData::instance.StonesOrDrivenSandMinimapColors[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.StonesOrDrivenSandMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (logic2 & L2_BEACH) {
-                    color = DAT_MiniMapDefinedData::instance.BeachMinimapColors[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.BeachMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if ((logic2 & L2_OASIS_GRASS) && (logic & L_DEFAULT_EARTH_OR_TEXTURE)) {
-                    color = DAT_MiniMapDefinedData::instance.OasisGrassMinimapColors[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.OasisGrassMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if ((logic2 & L2_THICK_SCRUB) && (logic & L_DEFAULT_EARTH_OR_TEXTURE)) {
-                    color = DAT_MiniMapDefinedData::instance.ThickScrubMinimapColors[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.ThickScrubMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if ((logic2 & L2_SCRUB) && (logic & L_DEFAULT_EARTH_OR_TEXTURE)) {
-                    color = DAT_MiniMapDefinedData::instance.ScrubMinimapColors[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.ScrubMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (logic & L_IRON) {
-                    color = DAT_MiniMapDefinedData::instance.IronMinimapColors[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.IronMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (logic & (L_MARSH | L_OIL)) {
-                    color = DAT_MiniMapDefinedData::instance.MarshOrOilMinimapColors[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.MarshOrOilMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (groundHeight > 16) {
-                    color
-                        = DAT_MiniMapDefinedData::instance.StonesOrDrivenSandMinimapColors[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.StonesOrDrivenSandMinimapColors[isRGB565 + (random & 3) * 2];
                 } else if (!(logic2 & L2_EARTH_AND_STONES) && !(logic & L_PLAIN2_AND_PITCH)) {
-                    color = DAT_MiniMapDefinedData::instance.EarthMinimapColors[isRGB565 + (random & 7) * 2];
+                    color = DAT_MiniMapDefinedData.EarthMinimapColors[isRGB565 + (random & 7) * 2];
                 } else {
-                    color = DAT_MiniMapDefinedData::instance.EarthAndStonesMinimapColors[isRGB565 + (random & 7) * 2];
+                    color = DAT_MiniMapDefinedData.EarthAndStonesMinimapColors[isRGB565 + (random & 7) * 2];
                 }
                 // entry 2 is 100%: the colour as it is
                 if (luminescence != 2) {
-                    int const brightness = DAT_MiniMapDefinedData::instance.LuminescenceBrightnessPercent[luminescence];
+                    int const brightness = DAT_MiniMapDefinedData.LuminescenceBrightnessPercent[luminescence];
                     // Set in this order (the mix takes green and red in the order they are first set).
                     int blue = 0;
                     int green = 0;

@@ -9,9 +9,9 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00418500
     void Buildings::UpdateParadeGround4()
     {
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIncrement = 1;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = 33;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIncrement = 1;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = 33;
     }
 
 }

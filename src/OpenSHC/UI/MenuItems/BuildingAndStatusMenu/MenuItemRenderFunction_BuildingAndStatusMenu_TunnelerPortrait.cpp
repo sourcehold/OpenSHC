@@ -29,46 +29,37 @@ namespace UI {
             void MenuItemRenderFunction_BuildingAndStatusMenu_TunnelerPortrait(int unitType, ...)
             {
                 // Outside solitary and single-player skirmish the portrait stays hidden while the no-rush time runs.
-                if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
-                    && DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
-                    && DAT_GameState::instance.mapAndTime.skirmishNoRushTicks != 0) {
-                    DAT_ButtonUnknownZero::instance = 1;
+                if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
+                    && DAT_GameSynchronyState.currentGameMode != Game::GM_SKIRMISH_SINGLE_PLAYER
+                    && DAT_GameState.mapAndTime.skirmishNoRushTicks != 0) {
+                    DAT_ButtonUnknownZero = 1;
                     return;
                 }
-                DAT_ButtonUnknownZero::instance = 0;
+                DAT_ButtonUnknownZero = 0;
                 // Guarded, not an early return: the original keeps the return block at the end (96.0 the other way).
-                if (DAT_EnoughGoldForRequestedUnit::instance) {
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    if (MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::CheckGoldResource)(
+                if (DAT_EnoughGoldForRequestedUnit) {
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                    if (OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckGoldResource(
                             (Map::Units::UnitType)unitType)) {
                         ButtonGmData* const buttonGmData
-                            = &DAT_UIButtonDefinedData::instance
-                                   .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                        MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                            (DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                            MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                                DAT_ButtonCurrentlyInteracting::instance),
-                            DAT_ButtonX::instance, DAT_ButtonY::instance);
+                            = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                        DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                            buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX,
+                            DAT_ButtonY);
                     } else {
                         // Without the gold the portrait is drawn faded and can't be pressed.
                         ButtonGmData* const buttonGmData
-                            = &DAT_UIButtonDefinedData::instance
-                                   .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                        DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                        MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGMWithBlending,
-                            DAT_TextureRenderCoreObject::ptr)((IO::Graphics::GmID)buttonGmData->gmId_0x0,
-                            MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(FALSE),
-                            DAT_ButtonX::instance, DAT_ButtonY::instance, 22);
+                            = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                        DAT_ButtonCurrentlyInteracting = FALSE;
+                        DAT_TextureRenderCoreObject.renderGMWithBlending((IO::Graphics::GmID)buttonGmData->gmId_0x0,
+                            buttonGmData->getPictureNumberInGm(FALSE), DAT_ButtonX, DAT_ButtonY, 22);
                     }
-                    DAT_CurrentButtonPictureInGm::instance
-                        = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                              .pictureInGm_0x4;
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                    DAT_CurrentButtonPictureInGm
+                        = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 }
-                DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                DAT_ButtonCurrentlyInteracting = FALSE;
             }
 
         }

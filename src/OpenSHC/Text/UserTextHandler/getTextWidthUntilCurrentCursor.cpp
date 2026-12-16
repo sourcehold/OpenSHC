@@ -10,9 +10,8 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00471570
     int UserTextHandler::getTextWidthUntilCurrentCursor()
     {
-        return MACRO_CALL_MEMBER(TextManager_Func::getTextWidthTillCursorUnk, DAT_TextManagerObject::ptr)(
-            this->textArray[this->textArrayIndex], this->textCursorIndexArray[this->textArrayIndex],
-            this->textArrayFontSizes[this->textArrayIndex]);
+        return DAT_TextManagerObject.getTextWidthTillCursorUnk(this->textArray[this->textArrayIndex],
+            this->textCursorIndexArray[this->textArrayIndex], this->textArrayFontSizes[this->textArrayIndex]);
     }
 
 }

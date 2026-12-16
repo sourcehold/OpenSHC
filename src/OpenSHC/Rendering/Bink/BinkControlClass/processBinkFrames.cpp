@@ -19,8 +19,8 @@ namespace Rendering {
         {
             for (int binkObjIndex = 0; binkObjIndex < 2; binkObjIndex++) {
                 if (this->soundStreamIndex[binkObjIndex] != OpenSHC::Audio::MSS::enums::SND_STR_MUSIC) {
-                    if (MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying,
-                            DAT_SoundSystemState::ptr)((SHC_SoundStream)this->soundStreamIndex[binkObjIndex])
+                    if (DAT_SoundSystemState.isSampleOrStreamPlaying(
+                            (SHC_SoundStream)this->soundStreamIndex[binkObjIndex])
                             == FALSE
                         || timeGetTime() - this->startTime[binkObjIndex] > 20000) {
                         this->soundStreamIndex[binkObjIndex] = OpenSHC::Audio::MSS::enums::SND_STR_MUSIC;
@@ -42,8 +42,7 @@ namespace Rendering {
                     if (this->soundStreamIndex[binkObjIndex] == OpenSHC::Audio::MSS::enums::SND_STR_MUSIC) {
                         if (this->unknownParam07[binkObjIndex] != 2) {
                             this->unknown01_zero[binkObjIndex] = 1;
-                            MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, this)(
-                                binkObjIndex);
+                            this->stopBinkPlayback(binkObjIndex);
                             continue;
                         }
                         this->unknown02_zero[binkObjIndex] = 1;

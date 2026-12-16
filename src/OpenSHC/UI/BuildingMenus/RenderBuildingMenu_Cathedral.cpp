@@ -32,29 +32,26 @@ namespace UI {
         int fontSizeOrWidth = 16;
         BGR24 color = 0;
         TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-        int y = DAT_MenuHandlerState::instance.y + 467;
-        int x = DAT_MenuHandlerState::instance.x + 25;
+        int y = DAT_MenuHandlerState.y + 467;
+        int x = DAT_MenuHandlerState.x + 25;
         // "Cathedral"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_CATHEDRAL, 0),
-            x, y, alignment, color, fontSizeOrWidth, keepOffsetX, blendStrengthOrFontSize);
-        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::CheckIfEnoughGoldForMonk)();
-        if (DAT_EnoughGoldForRequestedUnit::instance == FALSE) {
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_CATHEDRAL, 0), x, y,
+            alignment, color, fontSizeOrWidth, keepOffsetX, blendStrengthOrFontSize);
+        OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForMonk();
+        if (DAT_EnoughGoldForRequestedUnit == FALSE) {
             int blendStrength = 0;
             blendStrengthOrFontSize = 17;
             uint color2 = 0;
             fontSizeOrWidth = 340;
-            y = DAT_MenuHandlerState::instance.y + 508;
-            x = DAT_MenuHandlerState::instance.x + 150;
+            y = DAT_MenuHandlerState.y + 508;
+            x = DAT_MenuHandlerState.x + 150;
             // "You do not have enough gold for monks"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_CATHEDRAL, 1),
-                x, y, fontSizeOrWidth, color2, blendStrengthOrFontSize, blendStrength);
+            DAT_TextManagerObject.renderMultilineText5Unk(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_CATHEDRAL, 1), x, y,
+                fontSizeOrWidth, color2, blendStrengthOrFontSize, blendStrength);
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::createEntityForAssemblyPointsForActiveTabType,
-            DAT_BuildingsState::ptr)();
+        DAT_BuildingsState.createEntityForAssemblyPointsForActiveTabType();
     }
 
 }

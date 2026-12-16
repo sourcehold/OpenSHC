@@ -13,14 +13,14 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00401620
         void EntityState::recountActiveFires()
         {
-            DAT_EntityState::instance.fireCount = 0;
+            DAT_EntityState.fireCount = 0;
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
                 if (this->entityArray[entityID].logicalState != OpenSHC::Map::Entities::Enums::ELS_UNUSED
                     && this->entityArray[entityID].logicalState == OpenSHC::Map::Entities::Enums::ELS_ACTIVE
                     && this->entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_FIRE) {
-                    DAT_TileMapState::instance.OccupancyLayer[this->entityArray[entityID].tile] |= 1
+                    DAT_TileMapState.OccupancyLayer[this->entityArray[entityID].tile] |= 1
                         << (this->entityArray[entityID].owner - 1);
-                    DAT_EntityState::instance.fireCount++;
+                    DAT_EntityState.fireCount++;
                 }
             }
         }

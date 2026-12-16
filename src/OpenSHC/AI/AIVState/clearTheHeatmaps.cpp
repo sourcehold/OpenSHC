@@ -10,8 +10,7 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004EDC90
     void AIVState::clearTheHeatmaps()
     {
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->heatMaps), 0, this->heatMaps);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->heatMaps), 0, this->heatMaps);
     }
 
 }

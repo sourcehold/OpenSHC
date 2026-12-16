@@ -12,8 +12,7 @@ namespace Map {
         void TribesState::giveUnitSelectionMoveInstructionNoMatchedSpeed(
             int tribeID, uint x, uint y, int rallyBool, int doRally)
         {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(
-                tribeID, x, y, rallyBool, doRally, Units::Instructions::UMSE_0);
+            this->giveTribeMoveInstruction(tribeID, x, y, rallyBool, doRally, Units::Instructions::UMSE_0);
         }
 
     }

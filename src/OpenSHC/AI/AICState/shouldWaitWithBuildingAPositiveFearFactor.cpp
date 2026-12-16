@@ -39,11 +39,11 @@ namespace AI {
         case Map::M_MAPPER_POND2_SMALL:
         case Map::M_MAPPER_POND3_LARGE1:
         case Map::M_MAPPER_POND4_LARGE2:
-            DAT_GameState::instance.playerDataArray[playerID].aivPositiveFearFactorDelay += 1;
-            if (DAT_GameState::instance.playerDataArray[playerID].aivPositiveFearFactorDelay < 200) {
+            DAT_GameState.playerDataArray[playerID].aivPositiveFearFactorDelay += 1;
+            if (DAT_GameState.playerDataArray[playerID].aivPositiveFearFactorDelay < 200) {
                 return TRUE;
             }
-            DAT_GameState::instance.playerDataArray[playerID].aivPositiveFearFactorDelay = 0;
+            DAT_GameState.playerDataArray[playerID].aivPositiveFearFactorDelay = 0;
         }
         return FALSE;
     }

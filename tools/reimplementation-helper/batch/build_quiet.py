@@ -1,4 +1,4 @@
-"""Build OpenSHC.dll and print only compiler and cmake errors (full log: build-RelWithDebInfo/batch/build.log).
+"""Build OpenSHC.dll (or $OPENSHC_TARGET) and print only compiler and cmake errors (full log: build-RelWithDebInfo/batch/build.log).
 
 usage: build_quiet.py [--keep-going] [--max N]
 
@@ -35,7 +35,7 @@ import re
 import subprocess
 import sys
 
-from common import PDB_ERROR_RE, TMP, build_env, fresh_pdb_endpoint, kill_pdb_server, win_cmd
+from common import PDB_ERROR_RE, TARGET, TMP, build_env, fresh_pdb_endpoint, kill_pdb_server, win_cmd
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--keep-going", action="store_true")
@@ -51,11 +51,11 @@ CONFIGURE_FAILED_RE = re.compile(r"\[ERROR\] CMake configure failed")
 
 def run_build(endpoint=None):
     with open(log, "w") as out:
-        subprocess.run(win_cmd(r".\build.bat RelWithDebInfo OpenSHC.dll"),
+        subprocess.run(win_cmd(r".\build.bat RelWithDebInfo " + TARGET),
                        stdout=out, stderr=subprocess.STDOUT, env=build_env(endpoint))
     if args.keep_going and not CONFIGURE_FAILED_RE.search(log.read_text(errors="replace")):
         with open(log, "w") as out:
-            subprocess.run(win_cmd(r".\cmakew --build --preset RelWithDebInfo --target OpenSHC.dll -- /K"),
+            subprocess.run(win_cmd(r".\cmakew --build --preset RelWithDebInfo --target " + TARGET + " -- /K"),
                            stdout=out, stderr=subprocess.STDOUT, env=build_env(endpoint))
     return log.read_text(errors="replace")
 

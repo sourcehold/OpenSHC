@@ -21,11 +21,11 @@ namespace Map {
     {
         int budget = 0;
         if (x1 > MC_MAP_XY_LIMIT_INCLUSIVE || y1 > MC_MAP_XY_LIMIT_INCLUSIVE
-            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1] == 0) {
+            || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1] == 0) {
             return;
         }
         if (x2 > MC_MAP_XY_LIMIT_INCLUSIVE || y2 > MC_MAP_XY_LIMIT_INCLUSIVE
-            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0) {
+            || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2] == 0) {
             return;
         }
 
@@ -34,8 +34,8 @@ namespace Map {
         if (command == OpenSHC::Map::M_MAPPER_STAIR) {
             budget = this->maxWallHeightInPath;
             if (this->field_0x554920 == 0) {
-                this->ConstructionGFXLayer[DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile + x1]
-                    = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
+                this->ConstructionGFXLayer[DAT_ViewportRenderState.translationMatrix[y1].addXgetTile + x1]
+                    = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
                 return;
             }
         }
@@ -48,7 +48,7 @@ namespace Map {
         int leftX = x1 - x2;
         int downY = y2 - y1;
         int rightX = x2 - x1;
-        int* translation = &DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile;
+        int* translation = &DAT_ViewportRenderState.translationMatrix[y1].addXgetTile;
         do {
             if (command == OpenSHC::Map::M_MAPPER_STAIR && budget < 24) {
                 break;
@@ -74,33 +74,27 @@ namespace Map {
                 }
                 if (this->illegalBuild != FALSE) {
                     if (command == OpenSHC::Map::M_MAPPER_WALL) {
-                        this->ConstructionGFXLayer[tile]
-                            = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
+                        this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
                     } else if (command == OpenSHC::Map::M_MAPPER_WOODWALL) {
-                        this->ConstructionGFXLayer[tile]
-                            = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
+                        this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
                     } else if (command == OpenSHC::Map::M_MAPPER_CRENAL) {
-                        this->ConstructionGFXLayer[tile]
-                            = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 20;
+                        this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 20;
                     } else if (command == OpenSHC::Map::M_MAPPER_STAIR) {
-                        this->ConstructionGFXLayer[tile]
-                            = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
+                        this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 19;
                     }
                 } else if (command == OpenSHC::Map::M_MAPPER_WALL) {
-                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1];
+                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_BUILDINGS1];
                 } else if (command == OpenSHC::Map::M_MAPPER_WOODWALL) {
-                    this->ConstructionGFXLayer[tile]
-                        = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 1;
+                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 1;
                 } else if (command == OpenSHC::Map::M_MAPPER_CRENAL) {
-                    this->ConstructionGFXLayer[tile]
-                        = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 4;
+                    this->ConstructionGFXLayer[tile] = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 4;
                 } else if (command == OpenSHC::Map::M_MAPPER_STAIR) {
                     int steps = (budget - this->HeightLayer[tile]) / 8 - 1;
                     if (steps <= 0) {
                         this->DAT_WallTileCountCurrentDrag -= 1;
                     } else {
-                        this->ConstructionGFXLayer[tile] = (steps > 10 ? 10 : steps)
-                            + GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 8;
+                        this->ConstructionGFXLayer[tile]
+                            = (steps > 10 ? 10 : steps) + GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_BUILDINGS1] + 8;
                     }
                 }
             }
@@ -176,12 +170,10 @@ namespace Map {
             return;
         }
         if (command == OpenSHC::Map::M_MAPPER_WOODWALL) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processWallBuildingLoss,
-                DAT_BuildingsState::ptr)(playerID, 0, this->DAT_WallTileCountCurrentDrag, 1);
+            DAT_BuildingsState.processWallBuildingLoss(playerID, 0, this->DAT_WallTileCountCurrentDrag, 1);
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processWallBuildingLoss,
-            DAT_BuildingsState::ptr)(playerID, this->DAT_WallTileCountCurrentDrag, 0, 1);
+        DAT_BuildingsState.processWallBuildingLoss(playerID, this->DAT_WallTileCountCurrentDrag, 0, 1);
     }
 
 }

@@ -18,10 +18,8 @@ namespace Map {
     void MapPropertiesState::openEventTriggerMenu(undefined4 eventType)
     {
         this->eventType = eventType;
-        MACRO_CALL_MEMBER(OpenSHC::Game::ScenarioEvents::InGameEventUnionVersion_Func::resetEvent,
-            (InGameEventUnionVersion*)&DAT_MapPropertiesState::instance.invasionEvent)();
-        MACRO_CALL_MEMBER(OpenSHC::UI::MenuTextInputState_Func::activateModalDialogAndClearText,
-            DAT_MenuTextInputState::ptr)(OpenSHC::UI::Enums::MMT_TRIGGER_EVENT_OR_INVASION);
+        ((InGameEventUnionVersion*)&DAT_MapPropertiesState.invasionEvent)->resetEvent();
+        DAT_MenuTextInputState.activateModalDialogAndClearText(OpenSHC::UI::Enums::MMT_TRIGGER_EVENT_OR_INVASION);
     }
 
 }

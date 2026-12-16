@@ -16,25 +16,24 @@ namespace Map {
         uint UnitsState::getSelectedEngineerCarryingResource()
         {
             /* Does not dirty EDX. -TheRedDaemon */
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::selectionContainsEngineersOnly, this)()) {
-                int _currentPlayerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-                for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                    ++DAT_CurrentUnitSlotID::instance) {
-                    if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
+            if (this->selectionContainsEngineersOnly()) {
+                int _currentPlayerSlotID = DAT_GameSynchronyState.currentPlayerSlotID;
+                for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                    if (this->units[DAT_CurrentUnitSlotID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                         continue;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID::instance].dying) {
+                    if (this->units[DAT_CurrentUnitSlotID].dying) {
                         continue;
                     }
-                    if (!this->units[DAT_CurrentUnitSlotID::instance].isSelected) {
+                    if (!this->units[DAT_CurrentUnitSlotID].isSelected) {
                         continue;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID::instance].owner != _currentPlayerSlotID) {
+                    if (this->units[DAT_CurrentUnitSlotID].owner != _currentPlayerSlotID) {
                         break;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID::instance].unitType == OpenSHC::Map::Units::UT_E_ENGINEER
-                        && DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].resourceToDeposit != 0) {
-                        return DAT_CurrentUnitSlotID::instance;
+                    if (this->units[DAT_CurrentUnitSlotID].unitType == OpenSHC::Map::Units::UT_E_ENGINEER
+                        && DAT_UnitsState.units[DAT_CurrentUnitSlotID].resourceToDeposit != 0) {
+                        return DAT_CurrentUnitSlotID;
                     }
                 }
             }

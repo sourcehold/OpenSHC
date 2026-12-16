@@ -12,14 +12,14 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00459B50
     void GameStateStructures::playSFXNoSpaceInTheStockPile(int playerID)
     {
-        if (playerID != DAT_GameSynchronyState::instance.currentPlayerSlotID) {
+        if (playerID != DAT_GameSynchronyState.currentPlayerSlotID) {
             return;
         }
         DWORD const currentTime = timeGetTime();
         if (this->playerDataArray[playerID].lastTimeSFXNoPlaceInStockpile == 0
             || currentTime - timeGetTime() >= 10000) {
             // "No space in the stockpile"
-            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playWAVSFX, DAT_SFXState::ptr)(s_space_warning5_wav_005a50b0);
+            DAT_SFXState.playWAVSFX(s_space_warning5_wav_005a50b0);
             this->playerDataArray[playerID].lastTimeSFXNoPlaceInStockpile = currentTime;
         }
     }

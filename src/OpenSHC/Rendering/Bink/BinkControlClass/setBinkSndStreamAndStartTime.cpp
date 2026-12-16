@@ -14,8 +14,7 @@ namespace Rendering {
         // FUNCTION: STRONGHOLDCRUSADER 0x00408E70
         void BinkControlClass::setBinkSndStreamAndStartTime(int binkObjIndex, SHC_SoundStream soundStreamIndexUnk)
         {
-            if ((DAT_SoundSystemState::instance.waveOutOpenUnk_0x8)
-                && (DAT_SoundSystemState::instance.soundActiveUnk_0x0 != 0)) {
+            if ((DAT_SoundSystemState.waveOutOpenUnk_0x8) && (DAT_SoundSystemState.soundActiveUnk_0x0 != 0)) {
                 this->soundStreamIndex[binkObjIndex] = soundStreamIndexUnk;
                 this->startTime[binkObjIndex] = timeGetTime();
             }

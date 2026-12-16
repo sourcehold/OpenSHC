@@ -10,10 +10,10 @@ namespace UI {
     void Helpers::ClearSiegeInformationArray2()
     {
         for (int setup = 0; setup < 4; ++setup) {
-            INT_ARRAY_00b960b8::instance[setup] = 0;
+            INT_ARRAY_00b960b8[setup] = 0;
             // The original clears only the first 11 of each setup's 21 values.
             for (int value = 0; value < 11; ++value) {
-                DAT_SiegeInformationArray_2::instance[setup][0][value] = 0;
+                DAT_SiegeInformationArray_2[setup][0][value] = 0;
             }
         }
     }

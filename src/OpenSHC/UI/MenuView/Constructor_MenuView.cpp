@@ -13,8 +13,8 @@ namespace UI {
         this->prepare = prepareMenuView;
         this->doInitial = doInitial;
         this->doEveryFrame = doEveryFrame;
-        this->nextMenuViewPtr = DAT_MenuViewStackTop::instance;
-        DAT_MenuViewStackTop::instance = this;
+        this->nextMenuViewPtr = DAT_MenuViewStackTop;
+        DAT_MenuViewStackTop = this;
     }
 
     // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).

@@ -27,61 +27,60 @@ namespace UI {
             void MenuItemRenderFunction_EditorMapTypeQuickChange_Main(int button, ...)
             {
                 // The button of the map's current setting is drawn pressed; hovering only changes the text colour.
-                BOOLEnum const hovered = DAT_ButtonCurrentlyInteracting::instance;
-                DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                BOOLEnum const hovered = DAT_ButtonCurrentlyInteracting;
+                DAT_ButtonCurrentlyInteracting = FALSE;
                 if (button < 3) {
                     // 0 to 2: editable, playable, mission
-                    if (button == DAT_GameCore::instance.U3_mapLockedState) {
-                        DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                    if (button == DAT_GameCore.U3_mapLockedState) {
+                        DAT_ButtonCurrentlyInteracting = TRUE;
                     }
                 } else if (button < 7) {
                     // 3 to 6: siege, invasion, economic, just build
-                    if (button == DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 + 3) {
-                        DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                    if (button == DAT_MapPropertiesState.SEC_U3_MapType2_1 + 3) {
+                        DAT_ButtonCurrentlyInteracting = TRUE;
                     }
                 } else if (button >= 20) {
                     // 20 to 23: the map's size
                     switch (button) {
                     case 20:
-                        if (DAT_TileMapState::instance.mapSize == OpenSHC::Map::MC_MAP_SIZE_160) {
-                            DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                        if (DAT_TileMapState.mapSize == OpenSHC::Map::MC_MAP_SIZE_160) {
+                            DAT_ButtonCurrentlyInteracting = TRUE;
                         }
                         break;
                     case 21:
-                        if (DAT_TileMapState::instance.mapSize == OpenSHC::Map::MC_MAP_SIZE_200) {
-                            DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                        if (DAT_TileMapState.mapSize == OpenSHC::Map::MC_MAP_SIZE_200) {
+                            DAT_ButtonCurrentlyInteracting = TRUE;
                         }
                         break;
                     case 22:
-                        if (DAT_TileMapState::instance.mapSize == OpenSHC::Map::MC_MAP_SIZE_300) {
-                            DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                        if (DAT_TileMapState.mapSize == OpenSHC::Map::MC_MAP_SIZE_300) {
+                            DAT_ButtonCurrentlyInteracting = TRUE;
                         }
                         break;
                     case 23:
-                        if (DAT_TileMapState::instance.mapSize == OpenSHC::Map::MC_MAP_SIZE_400) {
-                            DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                        if (DAT_TileMapState.mapSize == OpenSHC::Map::MC_MAP_SIZE_400) {
+                            DAT_ButtonCurrentlyInteracting = TRUE;
                         }
                         break;
                     }
                 } else if (button == 12) {
                     // King of the Hill: only on a multiplayer map, where it is drawn at all
-                    if (DAT_GameCore::instance.U2_mapType_singleOrMulti == 0) {
+                    if (DAT_GameCore.U2_mapType_singleOrMulti == 0) {
                         return;
                     }
-                    if (DAT_GameCore::instance.mapU4Int0) {
-                        DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                    if (DAT_GameCore.mapU4Int0) {
+                        DAT_ButtonCurrentlyInteracting = TRUE;
                     }
                 } else if (button == 10) {
-                    if (DAT_GameCore::instance.U2_mapType_singleOrMulti == 0) {
-                        DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                    if (DAT_GameCore.U2_mapType_singleOrMulti == 0) {
+                        DAT_ButtonCurrentlyInteracting = TRUE;
                     }
                 } else if (button == 11) {
-                    if (DAT_GameCore::instance.U2_mapType_singleOrMulti >= 1) {
-                        DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                    if (DAT_GameCore.U2_mapType_singleOrMulti >= 1) {
+                        DAT_ButtonCurrentlyInteracting = TRUE;
                     }
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // ""
                 char const* text = s__005a5339;
                 switch (button) {
@@ -144,13 +143,11 @@ namespace UI {
                 }
                 // two calls, one per colour (one call with a colour local: 100.0% -> 88.0%)
                 if (hovered) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        text, DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 4,
+                    DAT_TextManagerObject.renderTextToScreen(text, DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 4,
                         OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(text,
-                    DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 4,
+                DAT_TextManagerObject.renderTextToScreen(text, DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 4,
                     OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 17, FALSE, 0);
             }
 

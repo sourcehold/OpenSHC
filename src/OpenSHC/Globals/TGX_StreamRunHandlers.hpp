@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00D7D250
-// StructResolver::Instance<void * [32],14144080>::instance
+// OpenSHC::TGX_StreamRunHandlers
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(pointer[32], false, Address::SHC_3BB0A8C1_0x00D7D250) TGX_StreamRunHandlers;
+extern pointer TGX_StreamRunHandlers[32];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00D7D250);

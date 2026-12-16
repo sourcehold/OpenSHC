@@ -10,12 +10,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004B7AB0
     int MapPropertiesState::getDifficultyMultipliedValue(int value)
     {
-        if (DAT_GameCore::instance.gameMode_2 == 0 && DAT_GameCore::instance.missionNumber1to20 == 8) {
+        if (DAT_GameCore.gameMode_2 == 0 && DAT_GameCore.missionNumber1to20 == 8) {
             return value;
         }
-        return DAT_MissionAestheticsDefinedData::instance
-                   .DifficultyEventMultipliers[DAT_GameState::instance.mapAndTime.difficulty]
-            * value / 100;
+        return DAT_MissionAestheticsDefinedData.DifficultyEventMultipliers[DAT_GameState.mapAndTime.difficulty] * value
+            / 100;
     }
 
 }

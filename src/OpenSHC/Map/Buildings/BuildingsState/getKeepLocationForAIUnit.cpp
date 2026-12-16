@@ -28,18 +28,18 @@ namespace Map {
             // group is the mercenary group (10 to 16); it is remapped while mercenaryType keeps the original value.
             int const mercenaryType = group;
             // AI units in multiplayer gather at the keep
-            if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
-                && DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1
-                && DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0
-                && DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType != OpenSHC::AI::AIUBT_DEFENSE) {
-                int const keepID = DAT_GameState::instance.playerDataArray[playerID]
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
+                && DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
+                && DAT_GameSynchronyState.currentAIArray[playerID] != 0
+                && DAT_UnitsState.units[unitID].aiUnitBehaviourType != OpenSHC::AI::AIUBT_DEFENSE) {
+                int const keepID = DAT_GameState.playerDataArray[playerID]
                                        .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                                        .id;
                 if (keepID == 0) {
                     return FALSE;
                 }
-                this->DAT_TempXOffset = DAT_BuildingsState::instance.buildings[keepID].someX;
-                this->DAT_TempYOffset = DAT_BuildingsState::instance.buildings[keepID].someY;
+                this->DAT_TempXOffset = DAT_BuildingsState.buildings[keepID].someX;
+                this->DAT_TempYOffset = DAT_BuildingsState.buildings[keepID].someY;
                 return TRUE;
             }
 
@@ -47,41 +47,34 @@ namespace Map {
                 group = 13;
             }
             // Note: indexes past the declared size of rallySearchOffsetsUnk
-            int searchOffset = DAT_GameState::instance.playerDataArray[playerID].rallySearchOffsetsUnk[group];
-            if (DAT_GameState::instance.playerDataArray[playerID].mercenaryAssemblyPoints[mercenaryType - 10][0] != 0) {
+            int searchOffset = DAT_GameState.playerDataArray[playerID].rallySearchOffsetsUnk[group];
+            if (DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[mercenaryType - 10][0] != 0) {
                 // Search around the rally point
                 if (mercenaryType == 16) {
-                    searchOffset = DAT_GameState::instance.playerDataArray[playerID].someCount23;
+                    searchOffset = DAT_GameState.playerDataArray[playerID].someCount23;
                     group = mercenaryType;
                 } else if (mercenaryType == 13) {
-                    searchOffset -= DAT_GameState::instance.playerDataArray[playerID].someCount23;
+                    searchOffset -= DAT_GameState.playerDataArray[playerID].someCount23;
                 }
-                int const pointX
-                    = DAT_GameState::instance.playerDataArray[playerID].mercenaryAssemblyPoints[group - 10][0];
-                int const pointY
-                    = DAT_GameState::instance.playerDataArray[playerID].mercenaryAssemblyPoints[group - 10][1];
-                for (; searchOffset < countof(DAT_BuildingDefinedData::instance.SearchRelatedXYOffsets_1);
-                    ++searchOffset) {
-                    int const x = DAT_BuildingDefinedData::instance.SearchRelatedXYOffsets_1[searchOffset].x + pointX;
-                    int const y = DAT_BuildingDefinedData::instance.SearchRelatedXYOffsets_1[searchOffset].y + pointY;
-                    int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-                    int const unitOnTile = DAT_TileMapState::instance.UnitLayer[tile];
-                    if (unitOnTile != 0 && unitOnTile != unitID
-                        && DAT_UnitsState::instance.units[unitID].movementRelated == 8) {
+                int const pointX = DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[group - 10][0];
+                int const pointY = DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[group - 10][1];
+                for (; searchOffset < countof(DAT_BuildingDefinedData.SearchRelatedXYOffsets_1); ++searchOffset) {
+                    int const x = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[searchOffset].x + pointX;
+                    int const y = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[searchOffset].y + pointY;
+                    int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+                    int const unitOnTile = DAT_TileMapState.UnitLayer[tile];
+                    if (unitOnTile != 0 && unitOnTile != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
                         continue;
                     }
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
-                                              calculateCanPlayerUnitsNavigateToAreaFromArea,
-                            DAT_PathFindingState::ptr)(playerID,
-                            DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile],
-                            DAT_TileMapState::instance.PathConnectionLayer[tile], 0)
+                    if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(playerID,
+                            DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[unitID].tile],
+                            DAT_TileMapState.PathConnectionLayer[tile], 0)
                         == 0) {
                         continue;
                     }
                     this->DAT_TempXOffset = x;
                     this->DAT_TempYOffset = y;
-                    if (x == DAT_UnitsState::instance.units[unitID].x
-                        && y == DAT_UnitsState::instance.units[unitID].y) {
+                    if (x == DAT_UnitsState.units[unitID].x && y == DAT_UnitsState.units[unitID].y) {
                         return FALSE;
                     }
                     return TRUE;
@@ -90,39 +83,37 @@ namespace Map {
             }
 
             // No rally point, use the parade ground of the mercenary post
-            if (DAT_GameState::instance.playerDataArray[playerID]
+            if (DAT_GameState.playerDataArray[playerID]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_MERCENARYPOST]
                     .id
                 <= 0) {
                 return FALSE;
             }
             if (mercenaryType == 16) {
-                if (DAT_GameState::instance.playerDataArray[playerID].mercenaryAssemblyPoints[3][0] != 0) {
-                    searchOffset = DAT_GameState::instance.playerDataArray[playerID].someCount23;
+                if (DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[3][0] != 0) {
+                    searchOffset = DAT_GameState.playerDataArray[playerID].someCount23;
                 }
             } else if (mercenaryType == 13
                 // Note: the original reads index 16 instead of 16 - 10
-                && DAT_GameState::instance.playerDataArray[playerID].mercenaryAssemblyPoints[16][0] != 0) {
-                searchOffset -= DAT_GameState::instance.playerDataArray[playerID].someCount23;
+                && DAT_GameState.playerDataArray[playerID].mercenaryAssemblyPoints[16][0] != 0) {
+                searchOffset -= DAT_GameState.playerDataArray[playerID].someCount23;
             }
             // The 3 x 24 locations of one group are read as one run of 72
             for (int i = searchOffset; i < 72; ++i) {
-                int const x = DAT_GameState::instance.playerDataArray[playerID]
+                int const x = DAT_GameState.playerDataArray[playerID]
                                   .structure.mercenaryOutpostCampgroundLocations[group - 10][0][i]
                                   .x;
-                int const y = DAT_GameState::instance.playerDataArray[playerID]
+                int const y = DAT_GameState.playerDataArray[playerID]
                                   .structure.mercenaryOutpostCampgroundLocations[group - 10][0][i]
                                   .y;
                 int const unitOnTile
-                    = DAT_TileMapState::instance
-                          .UnitLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
-                if (unitOnTile != 0 && unitOnTile != unitID
-                    && DAT_UnitsState::instance.units[unitID].movementRelated == 8) {
+                    = DAT_TileMapState.UnitLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x];
+                if (unitOnTile != 0 && unitOnTile != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
                     continue;
                 }
                 this->DAT_TempXOffset = x;
                 this->DAT_TempYOffset = y;
-                if (x == DAT_UnitsState::instance.units[unitID].x && y == DAT_UnitsState::instance.units[unitID].y) {
+                if (x == DAT_UnitsState.units[unitID].x && y == DAT_UnitsState.units[unitID].y) {
                     return FALSE;
                 }
                 return TRUE;

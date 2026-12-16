@@ -13,14 +13,14 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x0043F2C0
             void MenuItemRenderFunction_BuildingAndStatusMenu_PopularityMenuSwitchButton(int param_1, ...)
             {
-                if (DAT_GameCore::instance.popularityMessagePageCount == 1) {
+                if (DAT_GameCore.popularityMessagePageCount == 1) {
                     return;
                 }
-                if (DAT_GameCore::instance.popularityMessagePage == 1) {
-                    DAT_CurrentButtonGmDataIndex::instance = 115;
+                if (DAT_GameCore.popularityMessagePage == 1) {
+                    DAT_CurrentButtonGmDataIndex = 115;
                 }
-                MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                OpenSHC::UI::MenuItems::General::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             }
 
         }

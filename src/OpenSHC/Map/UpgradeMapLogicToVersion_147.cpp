@@ -10,9 +10,9 @@ namespace OpenSHC {
 void Map::UpgradeMapLogicToVersion_147()
 {
     for (int tile = 0; tile < OpenSHC::Map::MC_MAP_TILES_COUNT; ++tile) {
-        if (DAT_TileMapState::instance.DefaultHeightLayer[tile] > 156) {
-            DAT_TileMapState::instance.HeightLayer[tile] += 156 - DAT_TileMapState::instance.DefaultHeightLayer[tile];
-            DAT_TileMapState::instance.DefaultHeightLayer[tile] = 156;
+        if (DAT_TileMapState.DefaultHeightLayer[tile] > 156) {
+            DAT_TileMapState.HeightLayer[tile] += 156 - DAT_TileMapState.DefaultHeightLayer[tile];
+            DAT_TileMapState.DefaultHeightLayer[tile] = 156;
         }
     }
 }

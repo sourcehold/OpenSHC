@@ -19,7 +19,7 @@ namespace Map {
             }
             int const building = this->BuildingLayer[tile];
             if (building != 0) {
-                if (DAT_BuildingsState::instance.buildings[building].owner != newOwner) {
+                if (DAT_BuildingsState.buildings[building].owner != newOwner) {
                     continue;
                 }
             } else if ((this->WallOwnerLayer[tile] & WO_OWNER_MASK) + 1 != playerID) {

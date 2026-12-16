@@ -60,50 +60,48 @@ namespace Map {
             _unitType = ((UnitType)0);
             int _destinationIndexTracker = 0;
             BOOLEnum goodsSpawned = FALSE;
-            if (DAT_GameCore::instance.gameMode_2 != Game::GM_EDITOR
-                && DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT
-                && (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
-                    || (((DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk
-                             || (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL))
-                        || (0 < DAT_GameState::instance
-                                .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            if (DAT_GameCore.gameMode_2 != Game::GM_EDITOR && DAT_GameCore.gameMode_2 != Game::GM_SIEGE_THAT
+                && (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
+                    || (((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                             || (DAT_GameCore.gameMode_2 == Game::GM_CRUSADER_TUTORIAL))
+                        || (0 < DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                 .buildingEntryInfos[Game::Player::Enums::BEIE_KEEP]
                                 .id))))
-                && 0 <= DAT_GameState::instance.mapAndTime.countUpTo201) {
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::updateTribeUnitAssignments, this)();
-                if ((DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk)
-                    || (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL)) {
-                    siegeCountField = &DAT_GameState::instance.mapAndTime.siegeInformation;
+                && 0 <= DAT_GameState.mapAndTime.countUpTo201) {
+                this->updateTribeUnitAssignments();
+                if ((DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk)
+                    || (DAT_GameCore.gameMode_2 == Game::GM_CRUSADER_TUTORIAL)) {
+                    siegeCountField = &DAT_GameState.mapAndTime.siegeInformation;
                     do {
                         percent = 100;
-                        switch (DAT_GameState::instance.mapAndTime.difficulty) {
+                        switch (DAT_GameState.mapAndTime.difficulty) {
                         case 0:
-                            if (DAT_GameSynchronyState::instance.currentPlayerSlotID == 1) {
+                            if (DAT_GameSynchronyState.currentPlayerSlotID == 1) {
                                 percent = 67;
-                            } else if (!DAT_SH1_SiegeAdvancedMode::instance) {
+                            } else if (!DAT_SH1_SiegeAdvancedMode) {
                                 percent = 167;
                             }
                             break;
                         case 2:
-                            if (DAT_GameSynchronyState::instance.currentPlayerSlotID == 1) {
+                            if (DAT_GameSynchronyState.currentPlayerSlotID == 1) {
                                 percent = 133;
-                            } else if (!DAT_SH1_SiegeAdvancedMode::instance) {
+                            } else if (!DAT_SH1_SiegeAdvancedMode) {
                                 percent = 75;
                             }
                             break;
                         case 3:
-                            if (DAT_GameSynchronyState::instance.currentPlayerSlotID == 1) {
+                            if (DAT_GameSynchronyState.currentPlayerSlotID == 1) {
                                 percent = 167;
-                            } else if (!DAT_SH1_SiegeAdvancedMode::instance) {
+                            } else if (!DAT_SH1_SiegeAdvancedMode) {
                                 percent = 50;
                             }
                             break;
                         }
                         siegeCountField->archers = (siegeCountField->archers * percent) / 100;
                         siegeCountField = (SiegeUnitCounts*)&siegeCountField->crossbowmen;
-                    } while ((int)siegeCountField < (int)(&DAT_GameState::instance.mapAndTime.siegeInformation + 1));
+                    } while ((int)siegeCountField < (int)(&DAT_GameState.mapAndTime.siegeInformation + 1));
                     for (int _siegeInfoSubIndex = 0; _siegeInfoSubIndex < 20; _siegeInfoSubIndex++) {
-                        if ((&DAT_GameState::instance.mapAndTime.siegeInformation.archers)[_siegeInfoSubIndex] != 0) {
+                        if ((&DAT_GameState.mapAndTime.siegeInformation.archers)[_siegeInfoSubIndex] != 0) {
                             switch (_siegeInfoSubIndex) {
                             case 0:
                                 _tribeType = AI::Tribes::AITT_ARCHERS;
@@ -178,27 +176,25 @@ namespace Map {
                                 _unitType = Map::Units::UT_S_FBALLISTA;
                             }
                             do {
-                                int _nUnits = DAT_GameState::instance.mapAndTime.startGoods[_siegeInfoSubIndex + 25];
+                                int _nUnits = DAT_GameState.mapAndTime.startGoods[_siegeInfoSubIndex + 25];
                                 if (9 < _nUnits) {
                                     _nUnits = 9;
                                 }
-                                DAT_GameState::instance.mapAndTime.startGoods[_siegeInfoSubIndex + 25] -= _nUnits;
+                                DAT_GameState.mapAndTime.startGoods[_siegeInfoSubIndex + 25] -= _nUnits;
                                 _destinationIndex = _destinationIndexTracker;
                                 if (39 < _destinationIndexTracker) {
                                     _destinationIndex = 0;
                                 }
-                                _tribeID1 = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribeWithSpawnedUnit,
-                                    &DAT_TribesState::instance)(_destinationIndexTracker++, _tribeType,
-                                    DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[0][_destinationIndex]
-                                        .x,
-                                    DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[0][_destinationIndex]
-                                        .y,
-                                    2, (UnitType)((int)(_unitType)), _nUnits);
-                                DAT_TribesState::instance.tribes[_tribeID1].unknownAttackRelatedUpdateCounter = 50;
-                            } while (DAT_GameState::instance.mapAndTime.startGoods[_siegeInfoSubIndex + 25] != 0);
+                                _tribeID1
+                                    = DAT_TribesState.createTribeWithSpawnedUnit(_destinationIndexTracker++, _tribeType,
+                                        DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[0][_destinationIndex].x,
+                                        DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[0][_destinationIndex].y, 2,
+                                        (UnitType)((int)(_unitType)), _nUnits);
+                                DAT_TribesState.tribes[_tribeID1].unknownAttackRelatedUpdateCounter = 50;
+                            } while (DAT_GameState.mapAndTime.startGoods[_siegeInfoSubIndex + 25] != 0);
                         }
                     }
-                    tunnelersLeft = DAT_MapPropertiesState::instance.SEC_Section1067.tunnelersCount;
+                    tunnelersLeft = DAT_MapPropertiesState.SEC_Section1067.tunnelersCount;
                     while (tunnelersLeft) {
                         batchSize = tunnelersLeft;
                         if (9 < tunnelersLeft) {
@@ -209,28 +205,28 @@ namespace Map {
                         if (39 < _destinationIndexTracker) {
                             destination = 0;
                         }
-                        newTribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribeWithSpawnedUnit,
-                            &DAT_TribesState::instance)(_destinationIndexTracker++, AI::Tribes::AITT_TUNNELERS,
-                            DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[0][destination].x,
-                            DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[0][destination].y, 2,
+                        newTribeID = DAT_TribesState.createTribeWithSpawnedUnit(_destinationIndexTracker++,
+                            AI::Tribes::AITT_TUNNELERS,
+                            DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[0][destination].x,
+                            DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[0][destination].y, 2,
                             Map::Units::UT_TUNNELER, batchSize);
-                        DAT_TribesState::instance.tribes[newTribeID].unknownAttackRelatedUpdateCounter = 50;
+                        DAT_TribesState.tribes[newTribeID].unknownAttackRelatedUpdateCounter = 50;
                     }
-                    DAT_GameState::instance.mapAndTime.countUpTo201 = -1;
-                } else if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY
-                    || DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER
-                    || !DAT_GameState::instance.mapAndTime.skirmishNoRushTicks) {
-                    if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
-                        DAT_GameState::instance.mapAndTime.countUpTo201++;
-                        if (200 < DAT_GameState::instance.mapAndTime.countUpTo201) {
-                            DAT_GameState::instance.mapAndTime.countUpTo201 = 0;
+                    DAT_GameState.mapAndTime.countUpTo201 = -1;
+                } else if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY
+                    || DAT_GameSynchronyState.currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER
+                    || !DAT_GameState.mapAndTime.skirmishNoRushTicks) {
+                    if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
+                        DAT_GameState.mapAndTime.countUpTo201++;
+                        if (200 < DAT_GameState.mapAndTime.countUpTo201) {
+                            DAT_GameState.mapAndTime.countUpTo201 = 0;
                             // a do loop: as a for it compiles differently (reccmp normalized 90.2% -> 89.8%)
                             slotIndex = 0;
                             do {
                                 if (slotIndex == 7) {
                                     slotIndex = 8;
                                 }
-                                if (DAT_GameState::instance.mapAndTime.startGoods[slotIndex + 25] != 0) {
+                                if (DAT_GameState.mapAndTime.startGoods[slotIndex + 25] != 0) {
                                     switch (slotIndex) {
                                     case 0:
                                         _tribeType = AI::Tribes::AITT_ARCHERS;
@@ -268,27 +264,24 @@ namespace Map {
                                         _tribeType = AI::Tribes::AITT_HOPS_FARMER_UNK;
                                         _unitType = Map::Units::UT_E_MONK;
                                     }
-                                    goodsCount = DAT_GameState::instance.mapAndTime.startGoods[slotIndex + 25];
+                                    goodsCount = DAT_GameState.mapAndTime.startGoods[slotIndex + 25];
                                     _unitType1Count = goodsCount;
                                     if (9 < goodsCount) {
                                         _unitType1Count = 9;
                                     }
                                     int _playerID = 1;
-                                    DAT_GameState::instance.mapAndTime.startGoods[slotIndex + 25]
-                                        = goodsCount - _unitType1Count;
-                                    campgroundEntry = &DAT_GameState::instance.playerDataArray[1]
+                                    DAT_GameState.mapAndTime.startGoods[slotIndex + 25] = goodsCount - _unitType1Count;
+                                    campgroundEntry = &DAT_GameState.playerDataArray[1]
                                                            .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                                            .xEntry;
                                     do {
-                                        if ((DAT_GameSynchronyState::instance.currentPlayerFullIDArray[_playerID] != -1)
-                                            || (DAT_GameSynchronyState::instance.currentAIArray[_playerID] != 0)) {
-                                            newTribeID = MACRO_CALL_MEMBER(
-                                                Map::Units::TribesState_Func::spawnUnitsIntoNewTribe,
-                                                &DAT_TribesState::instance)(_destinationIndexTracker++, _tribeType,
-                                                (int)(*campgroundEntry), (int)(campgroundEntry[1]), _playerID,
-                                                (UnitType)((int)(_unitType)), ((UnitType)0), _unitType1Count, 0);
-                                            DAT_TribesState::instance.tribes[newTribeID]
-                                                .unknownAttackRelatedUpdateCounter = 50;
+                                        if ((DAT_GameSynchronyState.currentPlayerFullIDArray[_playerID] != -1)
+                                            || (DAT_GameSynchronyState.currentAIArray[_playerID] != 0)) {
+                                            newTribeID = DAT_TribesState.spawnUnitsIntoNewTribe(
+                                                _destinationIndexTracker++, _tribeType, (int)(*campgroundEntry),
+                                                (int)(campgroundEntry[1]), _playerID, (UnitType)((int)(_unitType)),
+                                                ((UnitType)0), _unitType1Count, 0);
+                                            DAT_TribesState.tribes[newTribeID].unknownAttackRelatedUpdateCounter = 50;
                                             goodsSpawned = TRUE;
                                         }
                                         _playerID++;
@@ -299,7 +292,7 @@ namespace Map {
                                 slotIndex++;
                             } while (slotIndex < 10);
                             for (slotIndex = 10; slotIndex < 20; slotIndex++) {
-                                if (DAT_GameState::instance.mapAndTime.startGoods[slotIndex + 25] != 0) {
+                                if (DAT_GameState.mapAndTime.startGoods[slotIndex + 25] != 0) {
                                     switch (slotIndex) {
                                     case 10:
                                         _tribeType = AI::Tribes::AITT_ARAB_ARCHER;
@@ -333,27 +326,24 @@ namespace Map {
                                         _tribeType = AI::Tribes::AITT_FIRE_BALLISTA;
                                         _unitType = Map::Units::UT_S_FBALLISTA;
                                     }
-                                    goodsCount = DAT_GameState::instance.mapAndTime.startGoods[slotIndex + 25];
+                                    goodsCount = DAT_GameState.mapAndTime.startGoods[slotIndex + 25];
                                     _unitType1Count = goodsCount;
                                     if (9 < goodsCount) {
                                         _unitType1Count = 9;
                                     }
                                     playerID = 1;
-                                    DAT_GameState::instance.mapAndTime.startGoods[slotIndex + 25]
-                                        = goodsCount - _unitType1Count;
-                                    campgroundEntry = &DAT_GameState::instance.playerDataArray[1]
+                                    DAT_GameState.mapAndTime.startGoods[slotIndex + 25] = goodsCount - _unitType1Count;
+                                    campgroundEntry = &DAT_GameState.playerDataArray[1]
                                                            .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                                            .xEntry;
                                     do {
-                                        if ((DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1)
-                                            || (DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0)) {
-                                            newTribeID = MACRO_CALL_MEMBER(
-                                                Map::Units::TribesState_Func::spawnUnitsIntoNewTribe,
-                                                &DAT_TribesState::instance)(_destinationIndexTracker++, _tribeType,
-                                                (int)(*campgroundEntry), (int)(campgroundEntry[1]), playerID,
-                                                (UnitType)((int)(_unitType)), ((UnitType)0), _unitType1Count, 0);
-                                            DAT_TribesState::instance.tribes[newTribeID]
-                                                .unknownAttackRelatedUpdateCounter = 50;
+                                        if ((DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1)
+                                            || (DAT_GameSynchronyState.currentAIArray[playerID] != 0)) {
+                                            newTribeID = DAT_TribesState.spawnUnitsIntoNewTribe(
+                                                _destinationIndexTracker++, _tribeType, (int)(*campgroundEntry),
+                                                (int)(campgroundEntry[1]), playerID, (UnitType)((int)(_unitType)),
+                                                ((UnitType)0), _unitType1Count, 0);
+                                            DAT_TribesState.tribes[newTribeID].unknownAttackRelatedUpdateCounter = 50;
                                             goodsSpawned = TRUE;
                                         }
                                         playerID++;
@@ -363,32 +353,32 @@ namespace Map {
                                 }
                             }
                             if (!goodsSpawned) {
-                                DAT_GameState::instance.mapAndTime.countUpTo201 = -1;
+                                DAT_GameState.mapAndTime.countUpTo201 = -1;
                             }
                         }
                     } else {
-                        DAT_GameState::instance.mapAndTime.countUpTo201++;
+                        DAT_GameState.mapAndTime.countUpTo201++;
                         waveInterval = 200;
-                        if (DAT_GameCore::instance.gameMode_2 == Game::GM_SKIRMISH_AND_MULTIPLAYER
-                            && DAT_GameCore::instance.isSkirmishTrail == TRUE
-                            && DAT_GameCore::instance.currentTrailType == Game::TT_EXTREME) {
+                        if (DAT_GameCore.gameMode_2 == Game::GM_SKIRMISH_AND_MULTIPLAYER
+                            && DAT_GameCore.isSkirmishTrail == TRUE
+                            && DAT_GameCore.currentTrailType == Game::TT_EXTREME) {
                             waveInterval = 50;
                         }
-                        if (DAT_GameState::instance.mapAndTime.countUpTo201 > waveInterval) {
-                            DAT_GameState::instance.mapAndTime.countUpTo201 = 0;
+                        if (DAT_GameState.mapAndTime.countUpTo201 > waveInterval) {
+                            DAT_GameState.mapAndTime.countUpTo201 = 0;
                             siegePlayerID = 1;
                             _unitType1Count = 20;
-                            campgroundEntry = &DAT_GameState::instance.playerDataArray[1]
+                            campgroundEntry = &DAT_GameState.playerDataArray[1]
                                                    .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                                    .xEntry;
                             do {
-                                if ((DAT_GameSynchronyState::instance.currentPlayerFullIDArray[siegePlayerID] != -1)
-                                    || (DAT_GameSynchronyState::instance.currentAIArray[siegePlayerID] != 0)) {
+                                if ((DAT_GameSynchronyState.currentPlayerFullIDArray[siegePlayerID] != -1)
+                                    || (DAT_GameSynchronyState.currentAIArray[siegePlayerID] != 0)) {
                                     for (slotIndex = 0; slotIndex < 20; slotIndex++) {
                                         if (slotIndex == 7) {
                                             slotIndex = 8;
                                         }
-                                        if (*(int*)(DAT_GameState::instance.mapAndTime.unused_0x3ff00
+                                        if (*(int*)(DAT_GameState.mapAndTime.unused_0x3ff00
                                                 + (_unitType1Count + slotIndex) * 4)
                                             != 0) {
                                             switch (slotIndex) {
@@ -460,20 +450,18 @@ namespace Map {
                                                 _tribeType = AI::Tribes::AITT_FIRE_BALLISTA;
                                                 _unitType = Map::Units::UT_S_FBALLISTA;
                                             }
-                                            siegeCount = *(int*)(DAT_GameState::instance.mapAndTime.unused_0x3ff00
+                                            siegeCount = *(int*)(DAT_GameState.mapAndTime.unused_0x3ff00
                                                 + (_unitType1Count + slotIndex) * 4);
                                             if (9 < siegeCount) {
                                                 siegeCount = 9;
                                             }
-                                            *(int*)(DAT_GameState::instance.mapAndTime.unused_0x3ff00
+                                            *(int*)(DAT_GameState.mapAndTime.unused_0x3ff00
                                                 + (_unitType1Count + slotIndex) * 4) -= siegeCount;
-                                            newTribeID = MACRO_CALL_MEMBER(
-                                                Map::Units::TribesState_Func::spawnUnitsIntoNewTribe,
-                                                &DAT_TribesState::instance)(_destinationIndexTracker++, _tribeType,
-                                                (int)(*campgroundEntry), (int)(campgroundEntry[1]), siegePlayerID,
-                                                (UnitType)((int)(_unitType)), ((UnitType)0), siegeCount, 0);
-                                            DAT_TribesState::instance.tribes[newTribeID]
-                                                .unknownAttackRelatedUpdateCounter = 50;
+                                            newTribeID = DAT_TribesState.spawnUnitsIntoNewTribe(
+                                                _destinationIndexTracker++, _tribeType, (int)(*campgroundEntry),
+                                                (int)(campgroundEntry[1]), siegePlayerID, (UnitType)((int)(_unitType)),
+                                                ((UnitType)0), siegeCount, 0);
+                                            DAT_TribesState.tribes[newTribeID].unknownAttackRelatedUpdateCounter = 50;
                                             siegeSpawned = TRUE;
                                             break;
                                         }
@@ -484,7 +472,7 @@ namespace Map {
                                 siegePlayerID++;
                             } while (siegePlayerID < 9);
                             if (!siegeSpawned) {
-                                DAT_GameState::instance.mapAndTime.countUpTo201 = -1;
+                                DAT_GameState.mapAndTime.countUpTo201 = -1;
                             }
                         }
                     }

@@ -16,26 +16,24 @@ namespace AI {
     void AICState::sendAITribe_0xf_toAttackPatrol(int playerID)
     {
         int tribeIndex = OpenSHC::AI::Tribes::AITI_BREACH_BASIC_05_01;
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == AITA_NULL) {
+        if (DAT_GameState.playerDataArray[playerID].aiType == AITA_NULL) {
             return;
         }
 
         // Bug: only tribe 15 is sent, although tribe 16 can also exist if 'AIC: AttUnitPatrolGroupsCount' is 2
-        int const tribeID = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[tribeIndex];
+        int const tribeID = DAT_GameState.playerDataArray[playerID].aiTribeIDs[tribeIndex];
         if (tribeID == 0) {
             return;
         }
-        if (DAT_TribesState::instance.tribes[tribeID].uid
-            != DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[tribeIndex]) {
+        if (DAT_TribesState.tribes[tribeID].uid != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[tribeIndex]) {
             return;
         }
-        if (DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID == 0) {
+        if (DAT_TribesState.tribes[tribeID].selectionTargetUnitID == 0) {
             return;
         }
 
-        DAT_TribesState::instance.tribes[tribeID].unitStance = Map::Units::Behavior::USE_DEFENSIVE;
-        MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::sendAttackingPatrolTribeToComputedDestination,
-            DAT_TroopValueState::ptr)(tribeID);
+        DAT_TribesState.tribes[tribeID].unitStance = Map::Units::Behavior::USE_DEFENSIVE;
+        DAT_TroopValueState.sendAttackingPatrolTribeToComputedDestination(tribeID);
     }
 }
 }

@@ -16,18 +16,17 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004D91D0
         void CrusadeEndscreen::MenuView_CrusadeEndscreen_DoInitial()
         {
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0, 0,
-                DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
-                COL_BLACK::instance.shortValue);
-            MACRO_CALL(UI::Drawing_Func::DrawOuterMenuBorder)();
-            int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-            int const borderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-            Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+            DAT_PencilRenderCore.drawColorBox(
+                0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
+            UI::Drawing::DrawOuterMenuBorder();
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            Menu* const menu = DAT_MenuHandlerState.currentMenu;
             menu->xPosition = borderWidth;
             menu->yPosition = borderHeight;
-            DAT_MenuHandlerState::instance.x = borderWidth;
-            DAT_MenuHandlerState::instance.y = borderHeight;
-            INT_00ed27b8::instance = FALSE;
+            DAT_MenuHandlerState.x = borderWidth;
+            DAT_MenuHandlerState.y = borderHeight;
+            INT_00ed27b8 = FALSE;
         }
 
     }

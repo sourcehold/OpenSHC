@@ -22,7 +22,7 @@ namespace Map {
                 }
                 if (this->seagullArray[seagullID].entityUID
                     != this->entityArray[this->seagullArray[seagullID].entityID].uid) {
-                    MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                    DAT_LowLevelMemory.fillMemory_ByteValue(
                         sizeof(this->seagullArray[seagullID]), 0, &this->seagullArray[seagullID]);
                 }
                 if (seagullID >= countof(this->seagullArray) - 1) {
@@ -36,19 +36,18 @@ namespace Map {
             this->seagullArray[seagullID].x_2 = x;
             this->seagullArray[seagullID].y = y;
             this->seagullArray[seagullID].y_2 = y;
-            this->seagullArray[seagullID].angle = SEC_RNG::instance.currentNumber2 % 360;
-            this->seagullArray[seagullID].angle_2 = (char)(SEC_RNG::instance.currentNumber2 >> 8) % 360;
-            MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-            this->seagullArray[seagullID].unknownCounter_0x16 = SEC_RNG::instance.currentNumber2 % 16 + 24;
-            this->seagullArray[seagullID].numberBetween60And100
-                = (char)(SEC_RNG::instance.currentNumber2 >> 8) % 40 + 60;
-            MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-            if (SEC_RNG::instance.currentNumber2 & 1) {
+            this->seagullArray[seagullID].angle = SEC_RNG.currentNumber2 % 360;
+            this->seagullArray[seagullID].angle_2 = (char)(SEC_RNG.currentNumber2 >> 8) % 360;
+            SEC_RNG.nextRandomNumber2();
+            this->seagullArray[seagullID].unknownCounter_0x16 = SEC_RNG.currentNumber2 % 16 + 24;
+            this->seagullArray[seagullID].numberBetween60And100 = (char)(SEC_RNG.currentNumber2 >> 8) % 40 + 60;
+            SEC_RNG.nextRandomNumber2();
+            if (SEC_RNG.currentNumber2 & 1) {
                 this->seagullArray[seagullID].someAngle = 1;
             } else {
                 this->seagullArray[seagullID].someAngle = -1;
             }
-            if (SEC_RNG::instance.currentNumber2 & 2) {
+            if (SEC_RNG.currentNumber2 & 2) {
                 this->seagullArray[seagullID].angleStep = 1;
             } else {
                 this->seagullArray[seagullID].angleStep = -1;
@@ -68,15 +67,14 @@ namespace Map {
             this->seagullArray[seagullID].rngMax799_countdown = 400;
             this->seagullArray[seagullID].x_3 = x;
             this->seagullArray[seagullID].y_3 = y;
-            MACRO_CALL_MEMBER(EntityState_Func::initializeSeagullMovementVector, this)(seagullID,
-                this->seagullArray[seagullID].x, this->seagullArray[seagullID].y, this->seagullArray[seagullID].x_3,
-                this->seagullArray[seagullID].y_3);
+            this->initializeSeagullMovementVector(seagullID, this->seagullArray[seagullID].x,
+                this->seagullArray[seagullID].y, this->seagullArray[seagullID].x_3, this->seagullArray[seagullID].y_3);
             this->seagullArray[seagullID].pathStepDelay = 5;
-            this->seagullArray[seagullID].entityID = MACRO_CALL_MEMBER(EntityState_Func::spawnProjectileEntity, this)(
+            this->seagullArray[seagullID].entityID = this->spawnProjectileEntity(
                 seagullID, 0, 0, x, y, 250, x + offsetX, y + offsetY, 250, ET_SEAGULLUnk, 0);
             this->seagullArray[seagullID].entityUID = this->entityArray[this->seagullArray[seagullID].entityID].uid;
-            this->seagullArray[seagullID].randomNumber = SEC_RNG::instance.currentNumber2;
-            MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+            this->seagullArray[seagullID].randomNumber = SEC_RNG.currentNumber2;
+            SEC_RNG.nextRandomNumber2();
             return seagullID;
         }
 

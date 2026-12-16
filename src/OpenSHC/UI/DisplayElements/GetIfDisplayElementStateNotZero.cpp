@@ -17,7 +17,7 @@ namespace UI {
         BOOLEnum GetIfDisplayElementStateNotZero(DisplayElementID displayElementID)
         {
             DisplayElement* const displayElement
-                = MACRO_CALL(OpenSHC::UI::DisplayElements_Func::FindDisplayElementWithID)(displayElementID);
+                = OpenSHC::UI::DisplayElements::FindDisplayElementWithID(displayElementID);
             if (displayElement != NULL) {
                 return displayElement->elementStateUnk_0xc != 0;
             }

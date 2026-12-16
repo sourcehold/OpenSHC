@@ -12,10 +12,10 @@ namespace Game {
     {
         for (int fromPlayerID = 1; fromPlayerID < 9; ++fromPlayerID) {
             if (fromPlayerID != playerID) {
-                MACRO_CALL_MEMBER(GameStateStructures_Func::changePlayerOwnership, this)(fromPlayerID, playerID);
+                this->changePlayerOwnership(fromPlayerID, playerID);
             }
         }
-        MACRO_CALL_MEMBER(AI::AICState_Func::recomputeAIZonerLayer, DAT_AICState::ptr)();
+        DAT_AICState.recomputeAIZonerLayer();
     }
 
 }

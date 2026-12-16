@@ -22,19 +22,18 @@ namespace UI {
     void Helpers::TrimStoredMenuString(int storedMenuStringIndex, undefined4 param_2, undefined4 param_3,
         int allowedWidth, undefined4 param_5, int fontSize)
     {
-        FLOAT_00eb9b1c::instance = 100.0;
-        INT_00eb9b20::instance = 1;
-        INT_00eb9b24::instance = strlen(DAT_ArrayOfStoredMenuStrings::instance[storedMenuStringIndex]);
+        FLOAT_00eb9b1c = 100.0;
+        INT_00eb9b20 = 1;
+        INT_00eb9b24 = strlen(DAT_ArrayOfStoredMenuStrings[storedMenuStringIndex]);
         // In the order of the globals' addresses, as the original stores them; other orders move the registers.
-        DAT_00eb9b30::instance = param_2;
-        DAT_00eb9b34::instance = param_3;
-        DAT_00eb9b3c::instance = param_5;
-        DAT_00eb9b28::instance = 0;
-        DAT_00eb9b38::instance = allowedWidth;
-        DAT_00eb9b40::instance = fontSize;
-        DAT_00eb9b2c::instance = storedMenuStringIndex;
-        MACRO_CALL_MEMBER(Text::TextManager_Func::trimText, DAT_TextManagerObject::ptr)(
-            DAT_ArrayOfStoredMenuStrings::instance[storedMenuStringIndex], allowedWidth, fontSize);
+        DAT_00eb9b30 = param_2;
+        DAT_00eb9b34 = param_3;
+        DAT_00eb9b3c = param_5;
+        DAT_00eb9b28 = 0;
+        DAT_00eb9b38 = allowedWidth;
+        DAT_00eb9b40 = fontSize;
+        DAT_00eb9b2c = storedMenuStringIndex;
+        DAT_TextManagerObject.trimText(DAT_ArrayOfStoredMenuStrings[storedMenuStringIndex], allowedWidth, fontSize);
     }
 
 }

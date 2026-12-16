@@ -9,7 +9,7 @@ namespace Audio {
     void SFX::ProcessUnitValueLoss(int value)
     {
         if (value > 0) {
-            DAT_CurrentPlayerUnitLosses::instance += value;
+            DAT_CurrentPlayerUnitLosses += value;
         }
     }
 

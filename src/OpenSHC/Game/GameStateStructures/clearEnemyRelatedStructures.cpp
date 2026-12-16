@@ -16,16 +16,16 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045B1C0
     void GameStateStructures::clearEnemyRelatedStructures()
     {
-        DAT_BuildingsState::instance.unknownCountdown01 = 2000;
+        DAT_BuildingsState.unknownCountdown01 = 2000;
         this->gameTicksLoadBalancer = 0;
-        MACRO_CALL_MEMBER(GameStateStructures_Func::computeSignPostEntryData, this)();
-        MACRO_CALL_MEMBER(AI::AICState_Func::clearPlayerDataInformationChunk, DAT_AICState::ptr)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::resetVariousCountsAndStatisticsAndStartGoodsAndResources, this)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::setVariousGameStateToInitialValues, this)();
-        MACRO_CALL_MEMBER(GameStateStructures_Func::resetSomethingBuildingRelatedForAllPlayers, this)();
-        MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::commitBuildingAvailability, DAT_MapPropertiesState::ptr)();
-        DAT_GameCore::instance.isTimeHalted = FALSE;
-        DAT_GameCore::instance.section1076 = 0;
+        this->computeSignPostEntryData();
+        DAT_AICState.clearPlayerDataInformationChunk();
+        this->resetVariousCountsAndStatisticsAndStartGoodsAndResources();
+        this->setVariousGameStateToInitialValues();
+        this->resetSomethingBuildingRelatedForAllPlayers();
+        DAT_MapPropertiesState.commitBuildingAvailability();
+        DAT_GameCore.isTimeHalted = FALSE;
+        DAT_GameCore.section1076 = 0;
         // the four ten-entry arrays are reset together, exactly as the original binary does
         for (int index = 0; index < 10; ++index) {
             this->mapAndTime.field_0x8[index] = 0;
@@ -47,7 +47,7 @@ namespace Game {
                 this->mapAndTime.playerEnemenyUnitUIDShortList[playerID][unitSlot] = 0;
             }
         }
-        MACRO_CALL_MEMBER(GameStateStructures_Func::fillWith0xFF, DAT_GameState::ptr)();
+        DAT_GameState.fillWith0xFF();
     }
 
 }

@@ -11,21 +11,20 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004711B0
         void PencilRenderCore::drawBorderBox(int left, int top, int right, int bottom, short color)
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::setupPencilSurface, this)();
-            BOOLEnum const _drawReady = MACRO_CALL_MEMBER(
-                OpenSHC::UI::Drawing::PencilRenderCore_Func::setupPencil, this)(left, top, right, bottom, color);
+            this->setupPencilSurface();
+            BOOLEnum const _drawReady = this->setupPencil(left, top, right, bottom, color);
             if (!_drawReady) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHorizontalLine, this)();
+            this->drawHorizontalLine();
             dword const _savedStartY = this->drawStartY;
             this->drawStartY = this->drawEndY;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHorizontalLine, this)();
+            this->drawHorizontalLine();
             this->drawStartY = _savedStartY;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawVerticalLine, this)();
+            this->drawVerticalLine();
             dword const _savedStartX = this->drawStartX;
             this->drawStartX = this->drawEndX;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawVerticalLine, this)();
+            this->drawVerticalLine();
             this->drawStartX = _savedStartX;
         }
 

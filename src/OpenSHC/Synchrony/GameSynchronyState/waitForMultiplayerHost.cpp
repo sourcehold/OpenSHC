@@ -17,28 +17,25 @@ namespace Synchrony {
     void GameSynchronyState::waitForMultiplayerHost()
     {
         this->currentGameMode = Game::GM_MULTIPLAYER;
-        DAT_GameCore::instance.solitaryAllBuildingsAreFree = FALSE;
-        DAT_GameCore::instance.solitaryAltUDungeon = FALSE;
+        DAT_GameCore.solitaryAllBuildingsAreFree = FALSE;
+        DAT_GameCore.solitaryAltUDungeon = FALSE;
         if (this->isHost) {
             this->DAT_HostAnnounced = TRUE;
             return;
         }
         this->DAT_HostAnnounced = FALSE;
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, this)(
-            Synchrony::GCT_MULTIPLAYER_INITIATE_ANNOUNCE_HOST);
+        this->queueCommand(Synchrony::GCT_MULTIPLAYER_INITIATE_ANNOUNCE_HOST);
         // Wait up to 20 seconds for the host to announce itself.
         this->DAT_TickCount = GetTickCount();
         for (DWORD waited = GetTickCount() - this->DAT_TickCount; waited < 20000 && !this->DAT_HostAnnounced;
             waited = GetTickCount() - this->DAT_TickCount) {
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::receiveAllTransmittedCommands, this)();
+            this->receiveAllTransmittedCommands();
         }
         if (!this->DAT_HostAnnounced) {
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::disconnectDPlay, this)();
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::initializeMultiplayerLobby, this)();
-            MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                UI::Enums::MVT_MP_CONNECTION, 0);
-            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
-                UI::Enums::MMT_CHOOSE_NETWORK_SERVICE_PROVIDER, FALSE);
+            this->disconnectDPlay();
+            this->initializeMultiplayerLobby();
+            DAT_GameCore.switchToMenuView(UI::Enums::MVT_MP_CONNECTION, 0);
+            DAT_MenuModalComposition1.activateModalDialog(UI::Enums::MMT_CHOOSE_NETWORK_SERVICE_PROVIDER, FALSE);
         }
     }
 

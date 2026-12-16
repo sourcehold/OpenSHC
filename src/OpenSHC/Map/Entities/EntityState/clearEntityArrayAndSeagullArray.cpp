@@ -14,11 +14,11 @@ namespace Map {
         {
             this->totalEntityCount = 0;
             for (int entityID = 0; entityID < countof(this->entityArray); ++entityID) {
-                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                DAT_LowLevelMemory.fillMemory_ByteValue(
                     sizeof(this->entityArray[entityID]), 0, &this->entityArray[entityID]);
             }
             for (int seagullID = 0; seagullID < countof(this->seagullArray); ++seagullID) {
-                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                DAT_LowLevelMemory.fillMemory_ByteValue(
                     sizeof(this->seagullArray[seagullID]), 0, &this->seagullArray[seagullID]);
             }
             this->maxEntityCount = 3000;

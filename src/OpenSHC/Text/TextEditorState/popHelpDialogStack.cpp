@@ -15,9 +15,9 @@ namespace Text {
 
         this->currentHelpSectionID = sectionId;
         if (sectionId == -1) {
-            MACRO_CALL_MEMBER(TextEditorState_Func::closeHelpDialogAndReturnToMenu, this)();
+            this->closeHelpDialogAndReturnToMenu();
         } else {
-            MACRO_CALL_MEMBER(TextEditorState_Func::loadAndLayoutHelpContent, this)();
+            this->loadAndLayoutHelpContent();
         }
     }
 

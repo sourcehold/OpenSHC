@@ -11,13 +11,11 @@
 #include "OpenSHC/Game/TroopDefinedData.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00AB8E14
-// StructResolver::Instance<OpenSHC::Game::TroopDefinedData,11243028>::instance
+// OpenSHC::DAT_TroopDefinedData
 
 namespace OpenSHC {
 
 using OpenSHC::Game::TroopDefinedData;
 
-MACRO_STRUCT_RESOLVER(TroopDefinedData, false, Address::SHC_3BB0A8C1_0x00AB8E14) DAT_TroopDefinedData;
+extern TroopDefinedData DAT_TroopDefinedData;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00AB8E14);

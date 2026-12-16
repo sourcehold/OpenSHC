@@ -15,10 +15,10 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D52A0
     void Skirmish::StoreGameIntoSKMasters(int score)
     {
-        if (!MACRO_CALL(Game::Skirmish_Func::StoreCurrentGameIntoTemporarySKMasterEntry)(score)) {
+        if (!Game::Skirmish::StoreCurrentGameIntoTemporarySKMasterEntry(score)) {
             return;
         }
-        int count = DAT_SkMasters2Data::instance.count;
+        int count = DAT_SkMasters2Data.count;
         int insertIndex = -1;
         if (count <= 0) {
             insertIndex = 0;
@@ -28,8 +28,7 @@ namespace Game {
         }
         if (insertIndex != 0) {
             for (int i = 0; i < count; i++) {
-                if (DAT_SkMasterDataEntry::instance.skMasterScore
-                    > DAT_SkMasters2Data::instance.entries[i].skMasterScore) {
+                if (DAT_SkMasterDataEntry.skMasterScore > DAT_SkMasters2Data.entries[i].skMasterScore) {
                     insertIndex = i;
                     break;
                 }
@@ -40,14 +39,14 @@ namespace Game {
         }
         for (; count > insertIndex; count--) {
             if (count <= 249) {
-                DAT_SkMasters2Data::instance.entries[count] = DAT_SkMasters2Data::instance.entries[count - 1];
+                DAT_SkMasters2Data.entries[count] = DAT_SkMasters2Data.entries[count - 1];
             }
         }
-        DAT_SkMasters2Data::instance.entries[insertIndex] = DAT_SkMasterDataEntry::instance;
-        if (DAT_SkMasters2Data::instance.count < 250) {
-            DAT_SkMasters2Data::instance.count++;
+        DAT_SkMasters2Data.entries[insertIndex] = DAT_SkMasterDataEntry;
+        if (DAT_SkMasters2Data.count < 250) {
+            DAT_SkMasters2Data.count++;
         }
-        MACRO_CALL(OpenSHC::Game::Skirmish_Func::WriteSkMasters2)();
+        OpenSHC::Game::Skirmish::WriteSkMasters2();
     }
 
 }

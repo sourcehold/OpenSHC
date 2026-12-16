@@ -15,7 +15,7 @@ namespace Map {
             this->units[unitID].field_0xe8 = FALSE;
             this->units[unitID].movementCooldown = 0;
             if (_wasPositionPending != 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::commitPendingUnitPosition, this)(unitID);
+                this->commitPendingUnitPosition(unitID);
             }
         }
 

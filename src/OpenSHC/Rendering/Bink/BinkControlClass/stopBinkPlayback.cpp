@@ -15,8 +15,8 @@ namespace Rendering {
                 BinkClose(this->binkObjPtrArray[binkObjIndex]);
                 this->binkObjPtrArray[binkObjIndex] = NULL;
                 if (binkObjIndex == 1) {
-                    DAT_GameCore::instance.isBinkVideoPlaying = 0;
-                    DAT_GameCore::instance.countdown = binkObjIndex;
+                    DAT_GameCore.isBinkVideoPlaying = 0;
+                    DAT_GameCore.countdown = binkObjIndex;
                 }
             }
         }

@@ -8,7 +8,7 @@ namespace Map {
         EntityState::EntityState()
         {
             this->classConstructionTime = timeGetTime();
-            MACRO_CALL_MEMBER(EntityState_Func::clearEntityArrayAndSeagullArray, this)();
+            this->clearEntityArrayAndSeagullArray();
             this->fireCount = 0;
         }
 

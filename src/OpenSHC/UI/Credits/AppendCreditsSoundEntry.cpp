@@ -10,11 +10,11 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA7A0
         void AppendCreditsSoundEntry(SHC_SoundStreamInt soundStream, int x)
         {
-            if (DAT_UnknownBinkCount::instance < countof(DAT_ARRAY_00eb9b68::instance)) {
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].commandType = 17;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].soundStream = soundStream;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].x = x;
-                DAT_UnknownBinkCount::instance += 1;
+            if (DAT_UnknownBinkCount < countof(DAT_ARRAY_00eb9b68)) {
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].commandType = 17;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].soundStream = soundStream;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].x = x;
+                DAT_UnknownBinkCount += 1;
             }
         }
 

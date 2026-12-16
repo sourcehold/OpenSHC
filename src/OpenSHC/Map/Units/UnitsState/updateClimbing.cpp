@@ -23,18 +23,16 @@ namespace Map {
             if (_climbDataID == 200) {
                 return FALSE;
             }
-            if (DAT_PathFindingState::instance.climbData[_climbDataID].climbDataRelated
-                != this->units[unitID].climbDataRelated) {
+            if (DAT_PathFindingState.climbData[_climbDataID].climbDataRelated != this->units[unitID].climbDataRelated) {
                 this->units[unitID].climbDataID = 0;
                 return FALSE;
             }
             this->units[unitID].climbingState = -1;
-            if (DAT_PathFindingState::instance.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_LADDER) {
+            if (DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_LADDER) {
                 int _ladderUnitID
-                    = DAT_TileMapState::instance
-                          .UnitLayer[DAT_PathFindingState::instance.climbData[_climbDataID].bottomTilePosition];
+                    = DAT_TileMapState.UnitLayer[DAT_PathFindingState.climbData[_climbDataID].bottomTilePosition];
                 for (; _ladderUnitID != 0; _ladderUnitID = this->units[_ladderUnitID].nextUnitOnTheSameTile) {
-                    if (DAT_PathFindingState::instance.climbData[_climbDataID].unitID == _ladderUnitID) {
+                    if (DAT_PathFindingState.climbData[_climbDataID].unitID == _ladderUnitID) {
                         break;
                     }
                 }
@@ -43,7 +41,7 @@ namespace Map {
                 }
                 short _climbDirection = this->units[unitID].climbDirection;
                 this->units[unitID].facingDirection = this->units[_ladderUnitID].facingDirection;
-                this->units[unitID].usingTeleport = DAT_PathFindingState::instance.climbData[_climbDataID].type;
+                this->units[unitID].usingTeleport = DAT_PathFindingState.climbData[_climbDataID].type;
                 this->units[unitID].field_0x35c = 0;
                 this->units[unitID].climbingState = 0;
                 if (_climbDirection == 0) {
@@ -57,40 +55,33 @@ namespace Map {
                 this->units[unitID].unknownStateCopyClimbRelated = this->units[unitID].state.generic;
                 this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_CLIMBING_LADDER;
                 this->units[unitID].animationCycleNumber = 0;
-            } else if (DAT_PathFindingState::instance.climbData[_climbDataID].type
-                == OpenSHC::Map::Enums::CDT_BUILDING_7Unk) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::exitLadder, this)(unitID);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(
+            } else if (DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_7Unk) {
+                this->exitLadder(unitID);
+                this->setDestinationForUnit(
                     unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::changeDestinationByLeftover, this)(unitID);
-            } else if (DAT_PathFindingState::instance.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_6Unk) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::exitLadder, this)(unitID);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(
+                this->changeDestinationByLeftover(unitID);
+            } else if (DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_6Unk) {
+                this->exitLadder(unitID);
+                this->setDestinationForUnit(
                     unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::changeDestinationByLeftover, this)(unitID);
-            } else if (DAT_PathFindingState::instance.climbData[_climbDataID].type
-                    == OpenSHC::Map::Enums::CDT_BUILDING_5Unk
-                || DAT_PathFindingState::instance.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_4Unk
-                || DAT_PathFindingState::instance.climbData[_climbDataID].type
-                    == OpenSHC::Map::Enums::CDT_BUILDING_3Unk) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::exitLadder, this)(unitID);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(
+                this->changeDestinationByLeftover(unitID);
+            } else if (DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_5Unk
+                || DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_4Unk
+                || DAT_PathFindingState.climbData[_climbDataID].type == OpenSHC::Map::Enums::CDT_BUILDING_3Unk) {
+                this->exitLadder(unitID);
+                this->setDestinationForUnit(
                     unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::changeDestinationByLeftover, this)(unitID);
+                this->changeDestinationByLeftover(unitID);
             }
             if (this->units[unitID].climbDirection == 0) {
                 /* Climb up */
-                this->units[unitID].mimicCurrentXPosition
-                    = DAT_PathFindingState::instance.climbData[_climbDataID].topXPosition;
-                this->units[unitID].mimicCurrentYPosition
-                    = DAT_PathFindingState::instance.climbData[_climbDataID].topYPosition;
+                this->units[unitID].mimicCurrentXPosition = DAT_PathFindingState.climbData[_climbDataID].topXPosition;
+                this->units[unitID].mimicCurrentYPosition = DAT_PathFindingState.climbData[_climbDataID].topYPosition;
                 return TRUE;
             }
             /* Climb down */
-            this->units[unitID].mimicCurrentXPosition
-                = DAT_PathFindingState::instance.climbData[_climbDataID].bottomXPosition;
-            this->units[unitID].mimicCurrentYPosition
-                = DAT_PathFindingState::instance.climbData[_climbDataID].bottomYPosition;
+            this->units[unitID].mimicCurrentXPosition = DAT_PathFindingState.climbData[_climbDataID].bottomXPosition;
+            this->units[unitID].mimicCurrentYPosition = DAT_PathFindingState.climbData[_climbDataID].bottomYPosition;
             return TRUE;
         }
 

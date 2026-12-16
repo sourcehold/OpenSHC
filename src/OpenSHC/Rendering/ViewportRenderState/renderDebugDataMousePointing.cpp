@@ -24,50 +24,42 @@ namespace Rendering {
 
         int textX = x + 2;
 
-        MACRO_CALL(OpenSHC::OS_Func::_sprintf)
-        (text, s_Mouse_Atom_Ref___d_005ab8a4, this->viewportState.mouseAtomRefFloorTile);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)
-        (text, textX, y, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
+        OpenSHC::OS::_sprintf(text, s_Mouse_Atom_Ref___d_005ab8a4, this->viewportState.mouseAtomRefFloorTile);
+        DAT_TextManagerObject.renderTextToScreen(
+            text, textX, y, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
 
-        MACRO_CALL(OpenSHC::OS_Func::_sprintf)
-        (text, s_Mouse__x_d__y_d__off_d_005ab88c, DAT_ViewportRenderState::instance.viewportState.mouseX,
-            DAT_ViewportRenderState::instance.viewportState.mouseY,
-            DAT_ViewportRenderState::instance.viewportState.mouseFlatTile);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)
-        (text, textX, y + 16, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
+        OpenSHC::OS::_sprintf(text, s_Mouse__x_d__y_d__off_d_005ab88c, DAT_ViewportRenderState.viewportState.mouseX,
+            DAT_ViewportRenderState.viewportState.mouseY, DAT_ViewportRenderState.viewportState.mouseFlatTile);
+        DAT_TextManagerObject.renderTextToScreen(
+            text, textX, y + 16, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
 
-        MACRO_CALL(OpenSHC::OS_Func::_sprintf)
-        (text, s_Tile_centre__x_d_y_d_005ab874, DAT_ViewportRenderState::instance.viewportState.tileCenterX,
-            DAT_ViewportRenderState::instance.viewportState.tileCenterY);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)
-        (text, textX, y + 32, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
+        OpenSHC::OS::_sprintf(text, s_Tile_centre__x_d_y_d_005ab874, DAT_ViewportRenderState.viewportState.tileCenterX,
+            DAT_ViewportRenderState.viewportState.tileCenterY);
+        DAT_TextManagerObject.renderTextToScreen(
+            text, textX, y + 32, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
 
-        MACRO_CALL(OpenSHC::OS_Func::_sprintf)
-        (text, s_Chimp___d_Struct___d_Fly___d_005ab854, this->viewportState.mouseRayUnitID,
+        OpenSHC::OS::_sprintf(text, s_Chimp___d_Struct___d_Fly___d_005ab854, this->viewportState.mouseRayUnitID,
             this->viewportState.mouseRayBuildingID, this->viewportState.mouseRayEntityID);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)
-        (text, textX, y + 64, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
+        DAT_TextManagerObject.renderTextToScreen(
+            text, textX, y + 64, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
 
-        MACRO_CALL(OpenSHC::OS_Func::_sprintf)
-        (text, s_Logic_Layer___x__x_005ab840,
-            DAT_TileMapState::instance.LogicLayer[this->viewportState.mouseAtomRefFloorTile],
-            DAT_TileMapState::instance.LogicLayer[this->viewportState.mouseFlatTile]);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)
-        (text, textX, y + 80, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
+        OpenSHC::OS::_sprintf(text, s_Logic_Layer___x__x_005ab840,
+            DAT_TileMapState.LogicLayer[this->viewportState.mouseAtomRefFloorTile],
+            DAT_TileMapState.LogicLayer[this->viewportState.mouseFlatTile]);
+        DAT_TextManagerObject.renderTextToScreen(
+            text, textX, y + 80, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
 
-        MACRO_CALL(OpenSHC::OS_Func::_sprintf)
-        (text, s_Logic2_Layer___x__x_005ab828,
-            DAT_TileMapState::instance.Logic2Layer[this->viewportState.mouseAtomRefFloorTile],
-            DAT_TileMapState::instance.Logic2Layer[this->viewportState.mouseFlatTile]);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)
-        (text, textX + 20, y + 80, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, TRUE, 0);
+        OpenSHC::OS::_sprintf(text, s_Logic2_Layer___x__x_005ab828,
+            DAT_TileMapState.Logic2Layer[this->viewportState.mouseAtomRefFloorTile],
+            DAT_TileMapState.Logic2Layer[this->viewportState.mouseFlatTile]);
+        DAT_TextManagerObject.renderTextToScreen(
+            text, textX + 20, y + 80, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, TRUE, 0);
 
-        MACRO_CALL(OpenSHC::OS_Func::_sprintf)
-        (text, s_Damage_Layer___d__d_005ab810,
-            DAT_TileMapState::instance.DamageLayer[this->viewportState.mouseAtomRefFloorTile],
-            DAT_TileMapState::instance.DamageLayer[this->viewportState.mouseFlatTile]);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)
-        (text, textX, y + 96, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
+        OpenSHC::OS::_sprintf(text, s_Damage_Layer___d__d_005ab810,
+            DAT_TileMapState.DamageLayer[this->viewportState.mouseAtomRefFloorTile],
+            DAT_TileMapState.DamageLayer[this->viewportState.mouseFlatTile]);
+        DAT_TextManagerObject.renderTextToScreen(
+            text, textX, y + 96, OpenSHC::Text::TTA_LEFT, Colors::COL_FFFFFF, 18, FALSE, 0);
     }
 
 }

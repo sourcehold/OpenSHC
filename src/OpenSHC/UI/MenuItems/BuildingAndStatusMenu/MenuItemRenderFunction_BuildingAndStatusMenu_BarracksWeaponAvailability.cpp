@@ -34,19 +34,14 @@ namespace UI {
                 // fixme: the horses' button (-1) falls through to the item part, which reads euroRecruitable[-11] and
                 // currentResources[-1]
                 if (resourceType == -1) {
-                    if (!DAT_EnoughGoldForRequestedUnit::instance
-                        || !DAT_GameState::instance.mapAndTime.euroRecruitableCopy_index_6_c) {
-                        DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                    if (!DAT_EnoughGoldForRequestedUnit || !DAT_GameState.mapAndTime.euroRecruitableCopy_index_6_c) {
+                        DAT_ButtonCurrentlyInteracting = FALSE;
                     } else {
-                        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                            = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                        if ((int)INT_00df3350::instance >= 0) {
-                            for (int i = 0; i < countof(DAT_UnitPropertiesDefinedData::instance
-                                                    .EuroUnitResourceCosts[INT_00df3350::instance]);
-                                ++i) {
-                                if (DAT_UnitPropertiesDefinedData::instance
-                                        .EuroUnitResourceCosts[INT_00df3350::instance][i]
-                                    == -1) {
+                        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                        if ((int)INT_00df3350 >= 0) {
+                            for (int i = 0;
+                                i < countof(DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[INT_00df3350]); ++i) {
+                                if (DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[INT_00df3350][i] == -1) {
                                     neededByHoveredUnit = TRUE;
                                 }
                             }
@@ -54,121 +49,89 @@ namespace UI {
                         if (neededByHoveredUnit) {
                             // 287 pictures on: the icon marked as needed by the unit under the mouse.
                             ButtonGmData* const buttonGmData
-                                = &DAT_UIButtonDefinedData::instance
-                                       .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                            MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                                MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                                    DAT_ButtonCurrentlyInteracting::instance)
-                                    + 287,
-                                DAT_ButtonX::instance, DAT_ButtonY::instance);
+                                = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                            DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                                buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting) + 287, DAT_ButtonX,
+                                DAT_ButtonY);
                             short const horses
-                                = DAT_GameState::instance
-                                      .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                       .availableHorses;
                             if (horses != 0) {
-                                MACRO_CALL_MEMBER(Text::TextManager_Func::renderNumberToScreen2,
-                                    DAT_TextManagerObject::ptr)(horses, DAT_ButtonX::instance + 8,
-                                    DAT_ButtonY::instance + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
+                                DAT_TextManagerObject.renderNumberToScreen2(
+                                    horses, DAT_ButtonX + 8, DAT_ButtonY + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
                             }
-                        } else if (DAT_GameState::instance
-                                       .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                        } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                        .availableHorses
                             != 0) {
                             ButtonGmData* const buttonGmData
-                                = &DAT_UIButtonDefinedData::instance
-                                       .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                            MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                                MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                                    DAT_ButtonCurrentlyInteracting::instance),
-                                DAT_ButtonX::instance, DAT_ButtonY::instance);
-                            MACRO_CALL_MEMBER(
-                                Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                                DAT_GameState::instance
-                                    .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                                = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                            DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                                buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX,
+                                DAT_ButtonY);
+                            DAT_TextManagerObject.renderNumberToScreen2(
+                                DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                     .availableHorses,
-                                DAT_ButtonX::instance + 8, DAT_ButtonY::instance + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
+                                DAT_ButtonX + 8, DAT_ButtonY + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
                         } else {
                             // None left: the greyed picture, 9 on, which can't be pressed.
                             ButtonGmData* const buttonGmData
-                                = &DAT_UIButtonDefinedData::instance
-                                       .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                            DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                            MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM,
-                                DAT_TextureRenderCoreObject::ptr)((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                                MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(FALSE)
-                                    + 9,
-                                DAT_ButtonX::instance, DAT_ButtonY::instance);
+                                = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                            DAT_ButtonCurrentlyInteracting = FALSE;
+                            DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                                buttonGmData->getPictureNumberInGm(FALSE) + 9, DAT_ButtonX, DAT_ButtonY);
                         }
-                        DAT_CurrentButtonPictureInGm::instance
-                            = DAT_UIButtonDefinedData::instance
-                                  .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                  .pictureInGm_0x4;
-                        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                            = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                        DAT_CurrentButtonPictureInGm
+                            = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
+                        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     }
                 }
-                if (!DAT_EnoughGoldForRequestedUnit::instance
-                    || !DAT_GameState::instance.mapAndTime.euroRecruitable[resourceType - 10]) {
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                if (!DAT_EnoughGoldForRequestedUnit || !DAT_GameState.mapAndTime.euroRecruitable[resourceType - 10]) {
+                    DAT_ButtonCurrentlyInteracting = FALSE;
                     return;
                 }
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                if ((int)INT_00df3350::instance >= 0) {
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                if ((int)INT_00df3350 >= 0) {
                     // The item part tests only the first three cost slots, as the original does.
                     for (int i = 0; i < 3; ++i) {
-                        if (DAT_UnitPropertiesDefinedData::instance.EuroUnitResourceCosts[INT_00df3350::instance][i]
-                            == resourceType) {
+                        if (DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[INT_00df3350][i] == resourceType) {
                             neededByHoveredUnit = TRUE;
                         }
                     }
                 }
                 if (neededByHoveredUnit) {
                     ButtonGmData* const buttonGmData
-                        = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                    MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                        (DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                        MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                            DAT_ButtonCurrentlyInteracting::instance)
-                            + 287,
-                        DAT_ButtonX::instance, DAT_ButtonY::instance);
-                    int const stock
-                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .currentResources[resourceType];
+                        = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                    DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                        buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting) + 287, DAT_ButtonX,
+                        DAT_ButtonY);
+                    int const stock = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                          .currentResources[resourceType];
                     if (stock != 0) {
-                        MACRO_CALL_MEMBER(Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                            stock, DAT_ButtonX::instance + 8, DAT_ButtonY::instance + 40, Text::TTA_LEFT, 0, 18, FALSE,
-                            0);
+                        DAT_TextManagerObject.renderNumberToScreen2(
+                            stock, DAT_ButtonX + 8, DAT_ButtonY + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
                     }
-                } else if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                } else if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                .currentResources[resourceType]
                     != 0) {
                     ButtonGmData* const buttonGmData
-                        = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                    MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                        (DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                        MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                            DAT_ButtonCurrentlyInteracting::instance),
-                        DAT_ButtonX::instance, DAT_ButtonY::instance);
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                        DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                        = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                    DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                        buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX, DAT_ButtonY);
+                    DAT_TextManagerObject.renderNumberToScreen2(
+                        DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .currentResources[resourceType],
-                        DAT_ButtonX::instance + 8, DAT_ButtonY::instance + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
+                        DAT_ButtonX + 8, DAT_ButtonY + 40, Text::TTA_LEFT, 0, 18, FALSE, 0);
                 } else {
                     // None left: the greyed picture, 9 on, which can't be pressed.
                     ButtonGmData* const buttonGmData
-                        = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                        (DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                        MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(FALSE) + 9,
-                        DAT_ButtonX::instance, DAT_ButtonY::instance);
+                        = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                    DAT_ButtonCurrentlyInteracting = FALSE;
+                    DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                        buttonGmData->getPictureNumberInGm(FALSE) + 9, DAT_ButtonX, DAT_ButtonY);
                 }
-                DAT_CurrentButtonPictureInGm::instance
-                    = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                          .pictureInGm_0x4;
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_CurrentButtonPictureInGm
+                    = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             }
 
         }

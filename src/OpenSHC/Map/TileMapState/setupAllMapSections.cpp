@@ -45,93 +45,73 @@ namespace Map {
         this->SEC_Section1052 = 0;
         this->SEC_Section1053 = 0;
         this->SEC_Section1054 = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setupTileMapSections, this)();
-        DAT_WallAndPitchState::instance.countdown = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::setTileSystemMemoryLookupArrays,
-            DAT_ViewportRenderState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::tweakValidTilesToExcludeMapBorders,
-            DAT_ViewportRenderState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::setupViewport, DAT_ViewportRenderState::ptr)(
-            0, 0, DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY - 128);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setupLogicalMapBorders, this)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateShowHiLayerOrResetChangedLayer, this)();
+        this->setupTileMapSections();
+        DAT_WallAndPitchState.countdown = 0;
+        DAT_ViewportRenderState.setTileSystemMemoryLookupArrays();
+        DAT_ViewportRenderState.tweakValidTilesToExcludeMapBorders();
+        DAT_ViewportRenderState.setupViewport(
+            0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY - 128);
+        this->setupLogicalMapBorders();
+        this->updateShowHiLayerOrResetChangedLayer();
 
         for (int tile = 0; tile < countof(this->LogicLayer); tile++) {
             if (this->LogicLayer[tile] == L_BORDER) {
-                this->GfxLayer[tile] = GMFirstPictureIndex::instance[2];
+                this->GfxLayer[tile] = GMFirstPictureIndex[2];
             } else if (this->LogicLayer[tile] == L_BORDER_EDGE) {
-                this->GfxLayer[tile] = GMFirstPictureIndex::instance[2] + 1;
+                this->GfxLayer[tile] = GMFirstPictureIndex[2] + 1;
             } else {
-                this->GfxLayer[tile] = GMFirstPictureIndex::instance[2] + 2;
+                this->GfxLayer[tile] = GMFirstPictureIndex[2] + 2;
             }
         }
 
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ShortValue, DAT_LowLevelMemory::ptr)(
-            MC_MAP_TILES_COUNT, 1, this->PillarGFXLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->HeightLayer), 8, this->HeightLayer);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->DefaultHeightLayer), 8, this->DefaultHeightLayer);
-        DAT_PathFindingState::instance.searchGeneration = 1;
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::setChangedLayerZeroBasedOn40x40Layer,
-            DAT_PathFindingState::ptr)(0);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateLogicalTileMapRelatedSections, this)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateGfxLayer, this)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateGFXLayers, this)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetMoatArray, this)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetPitchDitchArray, this)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::toggleFlatView, this)(FALSE);
-        DAT_TileMapState::instance.field_0x5548d0 = 0;
-        DAT_TileMapState::instance.flatViewToggleValue2 = FALSE;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::clearBuildings, DAT_BuildingsState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::clearRocksAndTrees, DAT_LandscapeState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::resetWind, DAT_LandscapeState::ptr)();
-        ((void(__fastcall*)(OpenSHC::Map::Units::UnitsState*))MACRO_CALL(OpenSHC::Global_Func::DoNothing))(
-            DAT_UnitsState::ptr);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::clearAllUnits, DAT_UnitsState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::clearAllTribes, DAT_TribesState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::clearMapAndTimeAndPlayerData, DAT_GameState::ptr)();
-        MACRO_CALL_MEMBER(
-            OpenSHC::Game::GameStateStructures_Func::resetVariousCountsAndStatisticsAndStartGoodsAndResources,
-            DAT_GameState::ptr)();
-        MACRO_CALL_MEMBER(
-            OpenSHC::Game::GameStateStructures_Func::clearCurrentResourcesAndStrongWalls, DAT_GameState::ptr)();
-        MACRO_CALL_MEMBER(
-            OpenSHC::Game::GameStateStructures_Func::initializeGameStateAfterMapLoad, DAT_GameState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::fillWith0xFF, DAT_GameState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::clearAnimalSpawnLocationsUnk, DAT_TribesState::ptr)();
+        DAT_LowLevelMemory.fillMemory_ShortValue(MC_MAP_TILES_COUNT, 1, this->PillarGFXLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->HeightLayer), 8, this->HeightLayer);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->DefaultHeightLayer), 8, this->DefaultHeightLayer);
+        DAT_PathFindingState.searchGeneration = 1;
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TileMapState.WalkLayer), 0, DAT_TileMapState.WalkLayer);
+        DAT_PathFindingState.setChangedLayerZeroBasedOn40x40Layer(0);
+        this->updateLogicalTileMapRelatedSections();
+        this->updateGfxLayer();
+        this->updateGFXLayers();
+        this->resetMoatArray();
+        this->resetPitchDitchArray();
+        this->toggleFlatView(FALSE);
+        DAT_TileMapState.field_0x5548d0 = 0;
+        DAT_TileMapState.flatViewToggleValue2 = FALSE;
+        DAT_BuildingsState.clearBuildings();
+        DAT_LandscapeState.clearRocksAndTrees();
+        DAT_LandscapeState.resetWind();
+        ((void(__fastcall*)(OpenSHC::Map::Units::UnitsState*))OpenSHC::Global::DoNothing)(&DAT_UnitsState);
+        DAT_UnitsState.clearAllUnits();
+        DAT_TribesState.clearAllTribes();
+        DAT_GameState.clearMapAndTimeAndPlayerData();
+        DAT_GameState.resetVariousCountsAndStatisticsAndStartGoodsAndResources();
+        DAT_GameState.clearCurrentResourcesAndStrongWalls();
+        DAT_GameState.initializeGameStateAfterMapLoad();
+        DAT_GameState.fillWith0xFF();
+        DAT_TribesState.clearAnimalSpawnLocationsUnk();
 
-        for (int tribe = 0; tribe < countof(DAT_AICState::instance.tribeIDArray); tribe++) {
-            DAT_AICState::instance.tribeIDArray[tribe] = 0;
-            DAT_AICState::instance.tribeUIDArray[tribe] = 0;
+        for (int tribe = 0; tribe < countof(DAT_AICState.tribeIDArray); tribe++) {
+            DAT_AICState.tribeIDArray[tribe] = 0;
+            DAT_AICState.tribeUIDArray[tribe] = 0;
         }
-        ((void(__fastcall*)(OpenSHC::Map::Units::UnitsState*))MACRO_CALL(OpenSHC::Global_Func::DoNothing))(
-            DAT_UnitsState::ptr);
-        ((void(__fastcall*)(OpenSHC::Map::LandscapeState*))MACRO_CALL(OpenSHC::Global_Func::DoNothing))(
-            DAT_LandscapeState::ptr);
-        MACRO_CALL_MEMBER(
-            OpenSHC::Map::Entities::EntityState_Func::clearEntityArrayAndSeagullArray, DAT_EntityState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setChangedLayerToThreeAndMapping0x40x40, this)();
+        ((void(__fastcall*)(OpenSHC::Map::Units::UnitsState*))OpenSHC::Global::DoNothing)(&DAT_UnitsState);
+        ((void(__fastcall*)(OpenSHC::Map::LandscapeState*))OpenSHC::Global::DoNothing)(&DAT_LandscapeState);
+        DAT_EntityState.clearEntityArrayAndSeagullArray();
+        this->setChangedLayerToThreeAndMapping0x40x40();
         this->forceUpdateLogicalAndMiscDisplayLayers = TRUE;
         this->forceUpdateTextureTilemap = TRUE;
         this->forceUpdateGFXLayers = TRUE;
         this->forceUpdateMacroLayerFlag = TRUE;
         this->field_0x55487c = 200;
-        MACRO_CALL_MEMBER(
-            OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkageLayerForEachBuildingAtEachTile,
-            DAT_PathFindingState::ptr)();
-        MACRO_CALL_MEMBER(
-            OpenSHC::Map::Navigation::PathFindingState_Func::updateSeparateAreaTileMap, DAT_PathFindingState::ptr)(1);
+        DAT_PathFindingState.updatePathLinkageLayerForEachBuildingAtEachTile();
+        DAT_PathFindingState.updateSeparateAreaTileMap(1);
         this->forceUpdateMacroLayerFlag = TRUE;
         this->field_0x55487c = 500;
-        MACRO_CALL_MEMBER(
-            OpenSHC::UI::MinimapViewState_Func::setTileColorsDependingOnMapSize, DAT_MinimapViewState::ptr)(0, 100);
-        MACRO_CALL_MEMBER(
-            OpenSHC::UI::MinimapViewState_Func::setMapPropertyDependingOnMapSize, DAT_MinimapViewState::ptr)(0, 100);
-        DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
-        MACRO_CALL(OpenSHC::Map_Func::ResetSomeValuesFunctionUnk)();
+        DAT_MinimapViewState.setTileColorsDependingOnMapSize(0, 100);
+        DAT_MinimapViewState.setMapPropertyDependingOnMapSize(0, 100);
+        DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+        OpenSHC::Map::ResetSomeValuesFunctionUnk();
     }
 
 }

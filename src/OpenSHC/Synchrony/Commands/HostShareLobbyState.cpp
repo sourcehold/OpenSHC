@@ -14,73 +14,60 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x0048FAA0
     void Commands::HostShareLobbyState()
     {
-        DAT_GameSynchronyState::instance.DAT_CommandSize = 170;
-        DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
-            .time = 0;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.currentPlayerFullIDArray,
-                sizeof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray),
+        DAT_GameSynchronyState.DAT_CommandSize = 170;
+        DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+                DAT_GameSynchronyState.currentPlayerFullIDArray,
+                sizeof(DAT_GameSynchronyState.currentPlayerFullIDArray),
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.field_0x109e80,
-                sizeof(DAT_GameSynchronyState::instance.field_0x109e80),
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.field_0x109e80,
+                sizeof(DAT_GameSynchronyState.field_0x109e80), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.field_0x75c, 9,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.field_0x75c, 9,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+                DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue,
+                sizeof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue),
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue,
-                sizeof(DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue),
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.currentAIArray,
+                sizeof(DAT_GameSynchronyState.currentAIArray), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.aiVariationArray,
+                sizeof(DAT_GameSynchronyState.aiVariationArray), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.playerPositionsArray,
+                sizeof(DAT_GameSynchronyState.playerPositionsArray),
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.currentAIArray,
-                sizeof(DAT_GameSynchronyState::instance.currentAIArray),
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.aiVariationArray,
-                sizeof(DAT_GameSynchronyState::instance.aiVariationArray),
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.playerPositionsArray,
-                sizeof(DAT_GameSynchronyState::instance.playerPositionsArray),
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
+            DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.currentPlayerFullIDArray,
-            sizeof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray),
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.currentPlayerFullIDArray,
+            sizeof(DAT_GameSynchronyState.currentPlayerFullIDArray),
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.field_0x109e80,
-            sizeof(DAT_GameSynchronyState::instance.field_0x109e80),
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.field_0x109e80,
+            sizeof(DAT_GameSynchronyState.field_0x109e80), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.field_0x75c, 9,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.field_0x75c, 9,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(
+            DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue,
+            sizeof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue),
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue,
-            sizeof(DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue),
-            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.currentAIArray,
-            sizeof(DAT_GameSynchronyState::instance.currentAIArray),
-            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.aiVariationArray,
-            sizeof(DAT_GameSynchronyState::instance.aiVariationArray),
-            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(DAT_GameSynchronyState::instance.playerPositionsArray,
-            sizeof(DAT_GameSynchronyState::instance.playerPositionsArray),
-            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(
-            OpenSHC::Synchrony::GameSynchronyState_Func::reorderTeamsAndPositions, DAT_GameSynchronyState::ptr)();
-        DAT_GameSynchronyState::instance.lobbyStateReceived = 1;
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.currentAIArray,
+            sizeof(DAT_GameSynchronyState.currentAIArray), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.aiVariationArray,
+            sizeof(DAT_GameSynchronyState.aiVariationArray), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(DAT_GameSynchronyState.playerPositionsArray,
+            sizeof(DAT_GameSynchronyState.playerPositionsArray), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.reorderTeamsAndPositions();
+        DAT_GameSynchronyState.lobbyStateReceived = 1;
     }
 
 }

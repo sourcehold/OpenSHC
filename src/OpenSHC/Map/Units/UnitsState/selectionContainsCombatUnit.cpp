@@ -22,16 +22,14 @@ namespace Map {
                 selectedUnitsMap[i] = 0;
             }
             BOOLEnum hasMatch = FALSE;
-            int const currentPlayerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-            for (DAT_CurrentUnitSlotID::instance = unitID; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                ++DAT_CurrentUnitSlotID::instance) {
-                if (this->units[DAT_CurrentUnitSlotID::instance].logicalState == ULS_NORMAL
-                    && !this->units[DAT_CurrentUnitSlotID::instance].dying
-                    && this->units[DAT_CurrentUnitSlotID::instance].owner == currentPlayerSlotID
-                    && this->units[DAT_CurrentUnitSlotID::instance].isSelected
-                    && selectedUnitsMap[this->units[DAT_CurrentUnitSlotID::instance].unitType] == 0) {
-                    selectedUnitsMap[this->units[DAT_CurrentUnitSlotID::instance].unitType]
-                        = DAT_CurrentUnitSlotID::instance;
+            int const currentPlayerSlotID = DAT_GameSynchronyState.currentPlayerSlotID;
+            for (DAT_CurrentUnitSlotID = unitID; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].logicalState == ULS_NORMAL
+                    && !this->units[DAT_CurrentUnitSlotID].dying
+                    && this->units[DAT_CurrentUnitSlotID].owner == currentPlayerSlotID
+                    && this->units[DAT_CurrentUnitSlotID].isSelected
+                    && selectedUnitsMap[this->units[DAT_CurrentUnitSlotID].unitType] == 0) {
+                    selectedUnitsMap[this->units[DAT_CurrentUnitSlotID].unitType] = DAT_CurrentUnitSlotID;
                     hasMatch = TRUE;
                 }
             }

@@ -9,17 +9,3 @@
 #pragma once
 
 #include "OpenSHC/UI/MenuModals/Roundtable.hpp"
-namespace OpenSHC {
-namespace UI {
-    namespace MenuModals {
-        namespace Roundtable_Func {
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int x, int y, int width, int height), false,
-                Address::SHC_3BB0A8C1_0x004B1AC0,
-                &OpenSHC::UI::MenuModals::Roundtable::MenuModalRenderFunction_Roundtable)
-            MenuModalRenderFunction_Roundtable;
-
-        } // namespace Roundtable_Func
-    } // namespace MenuModals
-} // namespace UI
-} // namespace OpenSHC

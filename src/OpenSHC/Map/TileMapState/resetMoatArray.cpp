@@ -14,8 +14,7 @@ namespace Map {
     void TileMapState::resetMoatArray()
     {
         for (int i = 0; i < 16000; ++i) {
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(this->moats[i]), 0, &this->moats[i]);
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->moats[i]), 0, &this->moats[i]);
         }
         this->moatTileCount = 0;
     }

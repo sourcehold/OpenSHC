@@ -21,11 +21,11 @@ namespace Map {
             int _bestUnitID = 0;
             if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
             } else if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            } else if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             } else {
                 dword _areaOfOrigin
-                    = DAT_TileMapState::instance
-                          .PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
+                    = DAT_TileMapState
+                          .PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x];
                 this->unusedUnitIDArrayIndex = 0;
                 for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {
                     if (this->units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
@@ -43,18 +43,17 @@ namespace Map {
                     if (this->units[unitID].isStalked != 0) {
                         continue;
                     }
-                    if (DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-                        == DAT_GameState::instance.mapAndTime.playerTeams[this->units[unitID].owner]) {
+                    if (DAT_GameState.mapAndTime.playerTeams[playerID]
+                        == DAT_GameState.mapAndTime.playerTeams[this->units[unitID].owner]) {
                         continue;
                     }
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(x, y, this->units[unitID].x, this->units[unitID].y);
-                    int _distance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                    DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
+                        x, y, this->units[unitID].x, this->units[unitID].y);
+                    int _distance = DAT_DirectionAlgorithmState.distanceHigh;
                     if (_distance > range) {
                         continue;
                     }
-                    if (DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile] != _areaOfOrigin) {
+                    if (DAT_TileMapState.PathConnectionLayer[this->units[unitID].tile] != _areaOfOrigin) {
                         continue;
                     }
                     _distance += this->units[unitID].huntedBy * 3;

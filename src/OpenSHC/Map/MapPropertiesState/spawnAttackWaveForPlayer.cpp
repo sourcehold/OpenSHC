@@ -16,16 +16,15 @@ namespace Map {
     void MapPropertiesState::spawnAttackWaveForPlayer(
         int playerID, int unitType1, int unitCount1, int unitType2, int unitCount2, undefined4 spawnParameterUnk)
     {
-        int const signpostCount = DAT_GameState::instance.mapAndTime.signpostsMapEdgeDataCounter;
+        int const signpostCount = DAT_GameState.mapAndTime.signpostsMapEdgeDataCounter;
         int signpostIndex = 0;
-        DAT_TroopValueState::instance.attackInfo.inv_count += 1;
-        if (DAT_TroopValueState::instance.attackInfo.inv_count >= 50) {
-            DAT_TroopValueState::instance.attackInfo.inv_count = 1;
+        DAT_TroopValueState.attackInfo.inv_count += 1;
+        if (DAT_TroopValueState.attackInfo.inv_count >= 50) {
+            DAT_TroopValueState.attackInfo.inv_count = 1;
         }
-        MACRO_CALL_MEMBER(Units::TroopValueState_Func::initializeAttackWaveSlot, DAT_TroopValueState::ptr)(
-            DAT_TroopValueState::instance.attackInfo.inv_count, 0);
-        DAT_TroopValueState::instance.attackInfo
-            .attackWavePlayerIDArray[DAT_TroopValueState::instance.attackInfo.inv_count] = (byte)playerID;
+        DAT_TroopValueState.initializeAttackWaveSlot(DAT_TroopValueState.attackInfo.inv_count, 0);
+        DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[DAT_TroopValueState.attackInfo.inv_count]
+            = (byte)playerID;
         // fixme: an unknown unit type leaves these uninitialized (the original happens to hold the player ID)
         int tribeType;
         int unitType;
@@ -166,7 +165,7 @@ namespace Map {
                 break;
             }
             int difficultyPercent = 100;
-            switch (DAT_GameState::instance.mapAndTime.difficulty) {
+            switch (DAT_GameState.mapAndTime.difficulty) {
             case 0:
                 difficultyPercent = 50;
                 break;
@@ -179,23 +178,23 @@ namespace Map {
             }
             int remaining = difficultyPercent * unitCount / 100;
             if (tribeType == 22) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][0] += remaining;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][0]
+                    += remaining;
             } else if (tribeType == 23) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][1] += remaining;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][1]
+                    += remaining;
             } else if (tribeType == 19) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][2] += remaining;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][2]
+                    += remaining;
             } else if (tribeType == 20) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][3] += remaining;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][3]
+                    += remaining;
             } else if (tribeType == 21) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][4] += remaining;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][4]
+                    += remaining;
             } else if (tribeType == 24) {
-                DAT_TroopValueState::instance.attackInfo
-                    .someSinglePlayerScore[DAT_TroopValueState::instance.attackInfo.inv_count][8] += remaining;
+                DAT_TroopValueState.attackInfo.someSinglePlayerScore[DAT_TroopValueState.attackInfo.inv_count][8]
+                    += remaining;
             } else {
                 int groupSize = remaining / (remaining / groupSizeDivisor + 1);
                 // a while loop: as a for loop with the subtraction as its step, the sub moves after the signpost update
@@ -203,16 +202,15 @@ namespace Map {
                     if (groupSize > remaining) {
                         groupSize = remaining;
                     }
-                    MACRO_CALL_MEMBER(Units::TribesState_Func::spawnUnitsForAITribe, DAT_TribesState::ptr)(
-                        (AI::Tribes::AITribeType)tribeType,
-                        DAT_GameState::instance.mapAndTime
-                            .signpostsMapEdge[DAT_TroopValueState::instance.attackInfo
-                                    .unknownSignpostRelatedArray[DAT_TroopValueState::instance.attackInfo.inv_count]]
+                    DAT_TribesState.spawnUnitsForAITribe((AI::Tribes::AITribeType)tribeType,
+                        DAT_GameState.mapAndTime
+                            .signpostsMapEdge[DAT_TroopValueState.attackInfo
+                                    .unknownSignpostRelatedArray[DAT_TroopValueState.attackInfo.inv_count]]
                                              [signpostIndex]
                             .x,
-                        DAT_GameState::instance.mapAndTime
-                            .signpostsMapEdge[DAT_TroopValueState::instance.attackInfo
-                                    .unknownSignpostRelatedArray[DAT_TroopValueState::instance.attackInfo.inv_count]]
+                        DAT_GameState.mapAndTime
+                            .signpostsMapEdge[DAT_TroopValueState.attackInfo
+                                    .unknownSignpostRelatedArray[DAT_TroopValueState.attackInfo.inv_count]]
                                              [signpostIndex]
                             .y,
                         playerID, (UnitType)unitType, groupSize, spawnParameterUnk);

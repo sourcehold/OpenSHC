@@ -15,8 +15,8 @@ namespace IO {
             return false;
         }
 
-        MACRO_CALL(OS_Func::__strlwr)(playerLordNameUnk);
-        MACRO_CALL(OS_Func::__strlwr)(callableLordName);
+        OS::__strlwr(playerLordNameUnk);
+        OS::__strlwr(callableLordName);
 
         if (diff <= 1) {
             //

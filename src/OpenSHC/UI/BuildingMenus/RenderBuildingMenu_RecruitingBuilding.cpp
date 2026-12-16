@@ -12,9 +12,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0043A8D0
         void RenderBuildingMenu_RecruitingBuilding()
         {
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::createEntityForAssemblyPointsForActiveTabType,
-                DAT_BuildingsState::ptr)();
+            DAT_BuildingsState.createEntityForAssemblyPointsForActiveTabType();
         }
 
     }

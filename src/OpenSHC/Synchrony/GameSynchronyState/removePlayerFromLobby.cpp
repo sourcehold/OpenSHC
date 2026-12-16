@@ -20,17 +20,15 @@ namespace Synchrony {
     void GameSynchronyState::removePlayerFromLobby(int playerID)
     {
         this->syncRelatedStatusArray[playerID] = 1;
-        BOOLEnum _inGameMenu = MACRO_CALL_MEMBER(Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)();
-        if ((_inGameMenu) && (playerID != DAT_GameSynchronyState::instance.currentPlayerSlotID)) {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = playerID;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = this->kickDueToLagStatusUnk;
+        BOOLEnum _inGameMenu = DAT_GameCore.getAreWeInAInGameMenu();
+        if ((_inGameMenu) && (playerID != DAT_GameSynchronyState.currentPlayerSlotID)) {
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = playerID;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = this->kickDueToLagStatusUnk;
             if ((!this->syncStatus) && (!this->saveRelated)) {
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    (Synchrony::GameCommandType)(Synchrony::GCT_SEND_RESYNC_TILEMAPDATA2
-                        | Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS));
+                DAT_GameSynchronyState.queueCommand((Synchrony::GameCommandType)(Synchrony::GCT_SEND_RESYNC_TILEMAPDATA2
+                    | Synchrony::GCT_HOST_ANNOUNCE_TEAMS_AND_POSITIONS));
             } else {
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                    Synchrony::GCT_LEAVE_GAME);
+                DAT_GameSynchronyState.queueCommand(Synchrony::GCT_LEAVE_GAME);
             }
             this->unknownIncrementBy40_01 += 40;
             this->unknownPlayerInfo_03[playerID] = 1;
@@ -39,15 +37,15 @@ namespace Synchrony {
         this->DAT_PlayerNames[playerID][0] = '\0';
         this->currentPlayerFullIDArray[playerID] = -1;
         this->DAT_PlayerSlotArraySomeValue[playerID] = 0;
-        DAT_GameSynchronyState::instance.reparseMaps = TRUE;
-        MACRO_CALL_MEMBER(AI::AIVState_Func::hostChecksLobbyAIVAvailability, DAT_AIVState::ptr)();
+        DAT_GameSynchronyState.reparseMaps = TRUE;
+        DAT_AIVState.hostChecksLobbyAIVAvailability();
         this->isIncludedPlayer[playerID] = FALSE;
         this->DAT_ReceivedAIVFileAvailabilityPerAIArray[playerID][0] = -1;
-        MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::RemovePositionOfPlayer)(playerID);
+        OpenSHC::UI::MenuItems::LobbyMenu::RemovePositionOfPlayer(playerID);
         this->DAT_MultiplayerGameVersions[playerID] = 0;
         this->slotActionPending[playerID] = 0;
-        if ((playerID != DAT_GameSynchronyState::instance.currentPlayerSlotID) && (this->isHost)) {
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::reorderTeamsAndPositions, this)();
+        if ((playerID != DAT_GameSynchronyState.currentPlayerSlotID) && (this->isHost)) {
+            this->reorderTeamsAndPositions();
         }
     }
 

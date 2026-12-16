@@ -22,23 +22,20 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004934F0
             void MenuItemRenderFunction_General_GameOptionsTextButton(int textIndex, ...)
             {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                    AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // one call and position per path, which MSVC merges (colour local: 100.0% -> 62.5%; x, y above: 97.2%)
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                    int const textY = DAT_ButtonY::instance + 7;
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textIndex),
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                    int const textY = DAT_ButtonY + 7;
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textIndex),
                         textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
                     return;
                 }
-                int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                int const textY = DAT_ButtonY::instance + 7;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textIndex),
+                int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                int const textY = DAT_ButtonY + 7;
+                DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                             OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textIndex),
                     textX, textY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
             }
 

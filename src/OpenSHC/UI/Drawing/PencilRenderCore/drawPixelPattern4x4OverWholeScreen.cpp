@@ -9,14 +9,11 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004712E0
         void PencilRenderCore::drawPixelPattern4x4OverWholeScreen()
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::setupPencilSurface, this)();
+            this->setupPencilSurface();
             // The 4x4 pattern tiled over the whole screen
-            for (this->currentY = 0; this->currentY < DAT_WindowAndDirectDraw::instance.resolutionY;
-                this->currentY += 4) {
-                for (this->currentX = 0; this->currentX < DAT_WindowAndDirectDraw::instance.resolutionX;
-                    this->currentX += 4) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawPixelPattern4x4, this)(
-                        this->currentX, this->currentY);
+            for (this->currentY = 0; this->currentY < DAT_WindowAndDirectDraw.resolutionY; this->currentY += 4) {
+                for (this->currentX = 0; this->currentX < DAT_WindowAndDirectDraw.resolutionX; this->currentX += 4) {
+                    this->drawPixelPattern4x4(this->currentX, this->currentY);
                 }
             }
         }

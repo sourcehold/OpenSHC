@@ -12,12 +12,11 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x005370C0
         void UnitsState::extendRallyPoint(int tribeID, int mouseX, int mouseY, int rallyCount)
         {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = tribeID;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = mouseX;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = mouseY;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = rallyCount;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_UNIT_EXTEND_RALLY_POINT);
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = tribeID;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = mouseX;
+            DAT_GameSynchronyState.DAT_GameCommandParam2 = mouseY;
+            DAT_GameSynchronyState.DAT_GameCommandParam3 = rallyCount;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNIT_EXTEND_RALLY_POINT);
         }
 
     }

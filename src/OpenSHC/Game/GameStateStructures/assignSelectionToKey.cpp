@@ -17,17 +17,16 @@ namespace Game {
         // right after the call, not at the bottom of the body, so the increment has to stay where it is.
         int tribeIndex = 0;
         int slotID = 0;
-        while (tribeIndex < DAT_TribesState::instance.tribes[tribeID].size) {
-            int const unitID = MACRO_CALL_MEMBER(
-                Map::Units::TribesState_Func::getUnitIDForIndexInTribe, DAT_TribesState::ptr)(tribeID, tribeIndex);
+        while (tribeIndex < DAT_TribesState.tribes[tribeID].size) {
+            int const unitID = DAT_TribesState.getUnitIDForIndexInTribe(tribeID, tribeIndex);
             tribeIndex++;
-            if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_NORMAL
-                || DAT_UnitsState::instance.units[unitID].dying != 0
-                || DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_LORD) {
+            if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_NORMAL
+                || DAT_UnitsState.units[unitID].dying != 0
+                || DAT_UnitsState.units[unitID].unitType == Map::Units::UT_LORD) {
                 continue;
             }
             this->hotkeyTribes[number].units[slotID].id = unitID;
-            this->hotkeyTribes[number].units[slotID].uid = DAT_UnitsState::instance.units[unitID].uid;
+            this->hotkeyTribes[number].units[slotID].uid = DAT_UnitsState.units[unitID].uid;
             ++slotID;
             // If unit already bound to other key, delete it from key array and shift the array elements after that to
             // fill the hole.

@@ -19,33 +19,26 @@ namespace Game {
         int signpostSlot;
         for (signpostSlot = 0; signpostSlot < 8; ++signpostSlot) {
             if (this->mapAndTime.signpostIDs[signpostSlot] == 0
-                || DAT_BuildingsState::instance.buildings[this->mapAndTime.signpostIDs[signpostSlot]].buildingType
+                || DAT_BuildingsState.buildings[this->mapAndTime.signpostIDs[signpostSlot]].buildingType
                     != Map::Buildings::BT_SIGNPOST) {
                 this->mapAndTime.signpostIDs[signpostSlot] = buildingID;
                 break;
             }
         }
         if (signpostSlot >= 8) {
-            MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::deleteBuilding, DAT_BuildingsState::ptr)(
-                this->mapAndTime.signpostIDs[7]);
+            DAT_BuildingsState.deleteBuilding(this->mapAndTime.signpostIDs[7]);
             signpostSlot = 7;
             this->mapAndTime.signpostIDs[7] = buildingID;
         }
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::determineBuildingEntranceFromKeepArea,
-            DAT_BuildingsState::ptr)(buildingID, 1, FALSE);
-        this->mapAndTime.signpostEntryData[signpostSlot].x
-            = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
-        this->mapAndTime.signpostEntryData[signpostSlot].y
-            = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY;
-        this->mapAndTime.signpostEntryData[signpostSlot].tile
-            = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX
-            + DAT_ViewportRenderState::instance
-                  .translationMatrix[DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY]
+        DAT_BuildingsState.determineBuildingEntranceFromKeepArea(buildingID, 1, FALSE);
+        this->mapAndTime.signpostEntryData[signpostSlot].x = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
+        this->mapAndTime.signpostEntryData[signpostSlot].y = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
+        this->mapAndTime.signpostEntryData[signpostSlot].tile = DAT_BuildingsState.buildings[buildingID].buildingEntryX
+            + DAT_ViewportRenderState.translationMatrix[DAT_BuildingsState.buildings[buildingID].buildingEntryY]
                   .addXgetTile;
-        MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findMapBorderEdgeTileAndStoreInSignpostData,
-            DAT_PathFindingState::ptr)(signpostSlot, Map::MC_MAP_TILES_COUNT,
-            DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX,
-            DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY);
+        DAT_PathFindingState.findMapBorderEdgeTileAndStoreInSignpostData(signpostSlot, Map::MC_MAP_TILES_COUNT,
+            DAT_BuildingsState.buildings[buildingID].buildingEntryX,
+            DAT_BuildingsState.buildings[buildingID].buildingEntryY);
     }
 
 }

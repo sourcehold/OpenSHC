@@ -13,21 +13,16 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004272C0
         void Unknown61ReturnToSkrimishMenuUnk::MenuView_Unknown61ReturnToSkrimishMenuUnk_DoEveryFrame()
         {
-            int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-            int const borderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-            Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            Menu* const menu = DAT_MenuHandlerState.currentMenu;
             menu->yPosition = borderHeight;
             menu->xPosition = borderWidth;
-            DAT_MenuHandlerState::instance.y = borderHeight;
-            DAT_MenuHandlerState::instance.x = borderWidth;
-            MACRO_CALL_MEMBER(
-                UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface, DAT_TextureRenderCoreObject::ptr)(0,
-                (DAT_WindowAndDirectDraw::instance.resolutionX
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
-                    / 2,
-                (DAT_WindowAndDirectDraw::instance.resolutionY
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
-                    / 2);
+            DAT_MenuHandlerState.y = borderHeight;
+            DAT_MenuHandlerState.x = borderWidth;
+            DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
+                (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2,
+                (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height) / 2);
         }
 
     }

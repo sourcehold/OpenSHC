@@ -19,9 +19,8 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AFA50
         void RenderUnknownDisplayElement7(int posX, int posY, DWORD elementState)
         {
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                DAT_UnknownStopwatch::instance.duration_0x0, posX, posY + 5, OpenSHC::Text::TTA_RIGHT,
-                Rendering::Colors::COL_0080FF, 0, 15, FALSE, 0);
+            DAT_TextManagerObject.renderNumber2(DAT_UnknownStopwatch.duration_0x0, posX, posY + 5,
+                OpenSHC::Text::TTA_RIGHT, Rendering::Colors::COL_0080FF, 0, 15, FALSE, 0);
         }
 
     }

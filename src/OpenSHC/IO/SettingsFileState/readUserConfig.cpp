@@ -27,54 +27,53 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00495A30
     void SettingsFileState::readUserConfig()
     {
-        DAT_GameCore::instance.missionDifficulty = 1;
-        DAT_GameCore::instance.missionDifficulty2 = 1;
-        DAT_GameCore::instance.missionDifficulty_2 = 1;
-        DAT_GameCore::instance.missionDifficulty_3 = 1;
-        DAT_GameCore::instance.missionDifficulty_1 = 1;
-        DAT_GameCore::instance.missionDifficulty_0 = 1;
+        DAT_GameCore.missionDifficulty = 1;
+        DAT_GameCore.missionDifficulty2 = 1;
+        DAT_GameCore.missionDifficulty_2 = 1;
+        DAT_GameCore.missionDifficulty_3 = 1;
+        DAT_GameCore.missionDifficulty_1 = 1;
+        DAT_GameCore.missionDifficulty_0 = 1;
 
-        MACRO_CALL(OS_Func::_memset)(DAT_GameSynchronyState::instance.ipRelatedArray, 0,
-            sizeof(DAT_GameSynchronyState::instance.ipRelatedArray));
+        OS::_memset(DAT_GameSynchronyState.ipRelatedArray, 0, sizeof(DAT_GameSynchronyState.ipRelatedArray));
 
-        DAT_GameCore::instance.furthestSkirmishTrailMission = 0;
-        DAT_GameCore::instance.furthestWarchestTrailMission = 0;
-        DAT_GameCore::instance.furthestExtremeTrailMission = 0;
+        DAT_GameCore.furthestSkirmishTrailMission = 0;
+        DAT_GameCore.furthestWarchestTrailMission = 0;
+        DAT_GameCore.furthestExtremeTrailMission = 0;
 
-        DAT_GameCore::instance.skirmishTrailProgress = 0;
-        DAT_GameCore::instance.warchestTrailProgress = 0;
-        DAT_GameCore::instance.extremeTrailProgress = 0;
+        DAT_GameCore.skirmishTrailProgress = 0;
+        DAT_GameCore.warchestTrailProgress = 0;
+        DAT_GameCore.extremeTrailProgress = 0;
 
-        DAT_GameCore::instance.lordIconUnk = 2;
-        DAT_GameCore::instance.selectedLordTypeUnk = 0;
+        DAT_GameCore.lordIconUnk = 2;
+        DAT_GameCore.selectedLordTypeUnk = 0;
 
-        DAT_GameCore::instance.genieVoiceActive = TRUE;
-        DAT_GameCore::instance.tacticalPowersDisplayFlag = 0;
-        DAT_GameCore::instance.unusedOption1 = 0;
+        DAT_GameCore.genieVoiceActive = TRUE;
+        DAT_GameCore.tacticalPowersDisplayFlag = 0;
+        DAT_GameCore.unusedOption1 = 0;
 
-        DAT_GameCore::instance.skirmishTrailYearReached = 13200;
-        DAT_GameCore::instance.warchestTrailYearReached = 13560;
-        DAT_GameCore::instance.extremeTrailYearReached = 13920;
+        DAT_GameCore.skirmishTrailYearReached = 13200;
+        DAT_GameCore.warchestTrailYearReached = 13560;
+        DAT_GameCore.extremeTrailYearReached = 13920;
 
-        for (int i = 0; i < sizeof(DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken)
-                / sizeof(DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[0]);
+        for (int i = 0; i < sizeof(DAT_GameCore.skirmishTrailMonthsTakenOrChicken)
+                / sizeof(DAT_GameCore.skirmishTrailMonthsTakenOrChicken[0]);
             ++i) {
-            DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[i] = -1;
+            DAT_GameCore.skirmishTrailMonthsTakenOrChicken[i] = -1;
         }
 
         for (int i = 0; i < 30; ++i) {
-            DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken[i] = -1;
+            DAT_GameCore.warchestTrailMonthsTakenOrChicken[i] = -1;
         }
 
         for (int i = 0; i < 20; ++i) {
-            DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken[i] = -1;
+            DAT_GameCore.extremeTrailMonthsTakenOrChicken[i] = -1;
         }
 
         char configPath[1000];
         // NOTE: Requires direct, non-resolved call due to copy elision.
-        strcpy(configPath, DAT_ResourceManager::ptr->paths_getDocumentsFolderString(true).c_str());
+        strcpy(configPath, DAT_ResourceManager.paths_getDocumentsFolderString(true).c_str());
         strcat(configPath, s_crusader_cfg_005a75bc);
-        FILE* _File = MACRO_CALL(OS_Func::_fopen)(configPath, s_rb_005a4e18);
+        FILE* _File = OS::_fopen(configPath, s_rb_005a4e18);
 
         unsigned int configVersionUnk = 0xffffffff;
 
@@ -83,225 +82,184 @@ namespace IO {
         WCHAR wideCharBuffer[266];
         char charBuffer[512];
         if (_File) {
-            MACRO_CALL(OS_Func::_fseek)(_File, 0, FILE_END);
-            long _fileLength = MACRO_CALL(OS_Func::_ftell)(_File);
-            MACRO_CALL(OS_Func::_fseek)(_File, 0, FILE_BEGIN);
+            OS::_fseek(_File, 0, FILE_END);
+            long _fileLength = OS::_ftell(_File);
+            OS::_fseek(_File, 0, FILE_BEGIN);
 
             char multiByteBuffer[268];
             if (_fileLength < 1000) {
 
                 memset(charBuffer, 0, 20);
-                MACRO_CALL(OS_Func::_fread)(charBuffer, sizeof(char), 15, _File);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(5);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                    charBuffer);
+                OS::_fread(charBuffer, sizeof(char), 15, _File);
+                DAT_UserTextHandlerState.resetToTextIndex(5);
+                DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
 
                 memset(charBuffer, 0, 20);
-                MACRO_CALL(OS_Func::_fread)(charBuffer, sizeof(char), 5, _File);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(6);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                    charBuffer);
+                OS::_fread(charBuffer, sizeof(char), 5, _File);
+                DAT_UserTextHandlerState.resetToTextIndex(6);
+                DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
 
                 memset(charBuffer, 0, 20);
-                MACRO_CALL(OS_Func::_fread)(charBuffer, sizeof(char), 15, _File);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(7);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                    charBuffer);
+                OS::_fread(charBuffer, sizeof(char), 15, _File);
+                DAT_UserTextHandlerState.resetToTextIndex(7);
+                DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
 
                 memset(charBuffer, 0, 20);
-                MACRO_CALL(OS_Func::_fread)(charBuffer, sizeof(char), 256, _File);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(0);
+                OS::_fread(charBuffer, sizeof(char), 256, _File);
+                DAT_UserTextHandlerState.resetToTextIndex(0);
 
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                    charBuffer);
+                DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
             } else {
 
                 memset(wideCharBuffer, 0, 20 * sizeof(WCHAR));
-                MACRO_CALL(OS_Func::_fread)(wideCharBuffer, sizeof(WCHAR), 15, _File);
-                MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                    DAT_WideCharMultiByteState::ptr)(multiByteBuffer, wideCharBuffer, 15);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(5);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                    multiByteBuffer);
+                OS::_fread(wideCharBuffer, sizeof(WCHAR), 15, _File);
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(multiByteBuffer, wideCharBuffer, 15);
+                DAT_UserTextHandlerState.resetToTextIndex(5);
+                DAT_UserTextHandlerState.copyIntoTextArray(multiByteBuffer);
 
                 memset(wideCharBuffer, 0, 20 * sizeof(WCHAR));
-                MACRO_CALL(OS_Func::_fread)(wideCharBuffer, sizeof(WCHAR), 5, _File);
-                MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                    DAT_WideCharMultiByteState::ptr)(multiByteBuffer, wideCharBuffer, 5);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(6);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                    multiByteBuffer);
+                OS::_fread(wideCharBuffer, sizeof(WCHAR), 5, _File);
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(multiByteBuffer, wideCharBuffer, 5);
+                DAT_UserTextHandlerState.resetToTextIndex(6);
+                DAT_UserTextHandlerState.copyIntoTextArray(multiByteBuffer);
 
                 memset(wideCharBuffer, 0, 20 * sizeof(WCHAR));
-                MACRO_CALL(OS_Func::_fread)(wideCharBuffer, sizeof(WCHAR), 15, _File);
-                MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                    DAT_WideCharMultiByteState::ptr)(multiByteBuffer, wideCharBuffer, 15);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(7);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                    multiByteBuffer);
+                OS::_fread(wideCharBuffer, sizeof(WCHAR), 15, _File);
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(multiByteBuffer, wideCharBuffer, 15);
+                DAT_UserTextHandlerState.resetToTextIndex(7);
+                DAT_UserTextHandlerState.copyIntoTextArray(multiByteBuffer);
 
                 memset(wideCharBuffer, 0, 20 * sizeof(WCHAR));
-                MACRO_CALL(OS_Func::_fread)(wideCharBuffer, sizeof(WCHAR), 256, _File);
-                MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                    DAT_WideCharMultiByteState::ptr)(multiByteBuffer, wideCharBuffer, 256);
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(0);
+                OS::_fread(wideCharBuffer, sizeof(WCHAR), 256, _File);
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(multiByteBuffer, wideCharBuffer, 256);
+                DAT_UserTextHandlerState.resetToTextIndex(0);
 
-                MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(
-                    multiByteBuffer);
+                DAT_UserTextHandlerState.copyIntoTextArray(multiByteBuffer);
             }
 
-            MACRO_CALL(OS_Func::_fread)(
-                &DAT_GameCore::instance.gameSpeedLevel, sizeof(DAT_GameCore::instance.gameSpeedLevel), 1, _File);
+            OS::_fread(&DAT_GameCore.gameSpeedLevel, sizeof(DAT_GameCore.gameSpeedLevel), 1, _File);
 
-            MACRO_CALL(OS_Func::_fread)(
-                &DAT_GameCore::instance.settingBubbleHelp, sizeof(DAT_GameCore::instance.settingBubbleHelp), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&configVersionUnk, sizeof(configVersionUnk), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk,
-                sizeof(DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_ScrollingHandler::instance.scrollSpeedSetting_0x38,
-                sizeof(DAT_ScrollingHandler::instance.scrollSpeedSetting_0x38), 1, _File);
+            OS::_fread(&DAT_GameCore.settingBubbleHelp, sizeof(DAT_GameCore.settingBubbleHelp), 1, _File);
+            OS::_fread(&configVersionUnk, sizeof(configVersionUnk), 1, _File);
+            OS::_fread(&DAT_ViewportRenderState.viewportState.isZoomedOutUnk,
+                sizeof(DAT_ViewportRenderState.viewportState.isZoomedOutUnk), 1, _File);
+            OS::_fread(&DAT_ScrollingHandler.scrollSpeedSetting_0x38,
+                sizeof(DAT_ScrollingHandler.scrollSpeedSetting_0x38), 1, _File);
 
-            MACRO_CALL(OS_Func::_fread)(&DAT_SoundSystemState::instance.soundActiveUnk_0x0,
-                sizeof(DAT_SoundSystemState::instance.soundActiveUnk_0x0), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_SoundSystemState::instance.streamVolume[0],
-                sizeof(DAT_SoundSystemState::instance.streamVolume[0]), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_SoundSystemState::instance.streamVolume[1],
-                sizeof(DAT_SoundSystemState::instance.streamVolume[1]), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_SoundSystemState::instance.streamVolume[3],
-                sizeof(DAT_SoundSystemState::instance.streamVolume[3]), 1, _File);
-            DAT_SoundSystemState::instance.streamVolume[4] = DAT_SoundSystemState::instance.streamVolume[3];
-            DAT_SoundSystemState::instance.sampleVolume = DAT_SoundSystemState::instance.streamVolume[3];
+            OS::_fread(
+                &DAT_SoundSystemState.soundActiveUnk_0x0, sizeof(DAT_SoundSystemState.soundActiveUnk_0x0), 1, _File);
+            OS::_fread(&DAT_SoundSystemState.streamVolume[0], sizeof(DAT_SoundSystemState.streamVolume[0]), 1, _File);
+            OS::_fread(&DAT_SoundSystemState.streamVolume[1], sizeof(DAT_SoundSystemState.streamVolume[1]), 1, _File);
+            OS::_fread(&DAT_SoundSystemState.streamVolume[3], sizeof(DAT_SoundSystemState.streamVolume[3]), 1, _File);
+            DAT_SoundSystemState.streamVolume[4] = DAT_SoundSystemState.streamVolume[3];
+            DAT_SoundSystemState.sampleVolume = DAT_SoundSystemState.streamVolume[3];
 
-            MACRO_CALL(OS_Func::_fread)(
-                &DAT_GameCore::instance.scenarioProgress, sizeof(DAT_GameCore::instance.scenarioProgress), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(
-                &DAT_GameCore::instance.furthestMission, sizeof(DAT_GameCore::instance.furthestMission), 1, _File);
+            OS::_fread(&DAT_GameCore.scenarioProgress, sizeof(DAT_GameCore.scenarioProgress), 1, _File);
+            OS::_fread(&DAT_GameCore.furthestMission, sizeof(DAT_GameCore.furthestMission), 1, _File);
 
-            MACRO_CALL(OS_Func::_fread)(
-                &DAT_GameCore::instance.unused1, sizeof(DAT_GameCore::instance.unused1), 1, _File);
+            OS::_fread(&DAT_GameCore.unused1, sizeof(DAT_GameCore.unused1), 1, _File);
 
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes,
-                sizeof(DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes), 1, _File);
+            OS::_fread(&DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes,
+                sizeof(DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes), 1, _File);
 
-            MACRO_CALL(OS_Func::_fread)(
-                &DAT_GameCore::instance.missionDifficulty, sizeof(DAT_GameCore::instance.missionDifficulty), 1, _File);
+            OS::_fread(&DAT_GameCore.missionDifficulty, sizeof(DAT_GameCore.missionDifficulty), 1, _File);
 
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.missionDifficulty2,
-                sizeof(DAT_GameCore::instance.missionDifficulty2), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.missionDifficulty_2,
-                sizeof(DAT_GameCore::instance.missionDifficulty_2), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.missionDifficulty_3,
-                sizeof(DAT_GameCore::instance.missionDifficulty_3), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.missionDifficulty_1,
-                sizeof(DAT_GameCore::instance.missionDifficulty_1), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.missionDifficulty_0,
-                sizeof(DAT_GameCore::instance.missionDifficulty_0), 1, _File);
+            OS::_fread(&DAT_GameCore.missionDifficulty2, sizeof(DAT_GameCore.missionDifficulty2), 1, _File);
+            OS::_fread(&DAT_GameCore.missionDifficulty_2, sizeof(DAT_GameCore.missionDifficulty_2), 1, _File);
+            OS::_fread(&DAT_GameCore.missionDifficulty_3, sizeof(DAT_GameCore.missionDifficulty_3), 1, _File);
+            OS::_fread(&DAT_GameCore.missionDifficulty_1, sizeof(DAT_GameCore.missionDifficulty_1), 1, _File);
+            OS::_fread(&DAT_GameCore.missionDifficulty_0, sizeof(DAT_GameCore.missionDifficulty_0), 1, _File);
 
-            MACRO_CALL(OS_Func::_fread)(
-                &DAT_MouseState::instance.cursorType, sizeof(DAT_MouseState::instance.cursorType), 1, _File);
+            OS::_fread(&DAT_MouseState.cursorType, sizeof(DAT_MouseState.cursorType), 1, _File);
 
             if (_fileLength < 1000) {
-                MACRO_CALL(OS_Func::_fread)(DAT_GameSynchronyState::instance.ipRelatedArray, 1,
-                    sizeof(DAT_GameSynchronyState::instance.ipRelatedArray), _File);
+                OS::_fread(
+                    DAT_GameSynchronyState.ipRelatedArray, 1, sizeof(DAT_GameSynchronyState.ipRelatedArray), _File);
             } else {
                 WCHAR ipRelatedArrayWideChar[4][20];
 
-                MACRO_CALL(OS_Func::_fread)(
+                OS::_fread(
                     ipRelatedArrayWideChar, sizeof(WCHAR), sizeof(ipRelatedArrayWideChar) / sizeof(WCHAR), _File);
-                MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                    DAT_WideCharMultiByteState::ptr)(DAT_GameSynchronyState::instance.ipRelatedArray[0],
-                    ipRelatedArrayWideChar[0], sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[0]));
-                MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                    DAT_WideCharMultiByteState::ptr)(DAT_GameSynchronyState::instance.ipRelatedArray[1],
-                    ipRelatedArrayWideChar[1], sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[1]));
-                MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                    DAT_WideCharMultiByteState::ptr)(DAT_GameSynchronyState::instance.ipRelatedArray[2],
-                    ipRelatedArrayWideChar[2], sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[2]));
-                MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::wideCharToMultiByteWithSize,
-                    DAT_WideCharMultiByteState::ptr)(DAT_GameSynchronyState::instance.ipRelatedArray[3],
-                    ipRelatedArrayWideChar[3], sizeof(DAT_GameSynchronyState::instance.ipRelatedArray[3]));
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.ipRelatedArray[0],
+                    ipRelatedArrayWideChar[0], sizeof(DAT_GameSynchronyState.ipRelatedArray[0]));
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.ipRelatedArray[1],
+                    ipRelatedArrayWideChar[1], sizeof(DAT_GameSynchronyState.ipRelatedArray[1]));
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.ipRelatedArray[2],
+                    ipRelatedArrayWideChar[2], sizeof(DAT_GameSynchronyState.ipRelatedArray[2]));
+                DAT_WideCharMultiByteState.wideCharToMultiByteWithSize(DAT_GameSynchronyState.ipRelatedArray[3],
+                    ipRelatedArrayWideChar[3], sizeof(DAT_GameSynchronyState.ipRelatedArray[3]));
             }
 
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.furthestSkirmishTrailMission,
-                sizeof(DAT_GameCore::instance.furthestSkirmishTrailMission), 1, _File);
-
-            MACRO_CALL(OS_Func::_fread)(
-                &DAT_GameCore::instance.lordIconUnk, sizeof(DAT_GameCore::instance.lordIconUnk), 1, _File);
-            if (DAT_GameCore::instance.lordIconUnk < 2) {
-                DAT_GameCore::instance.lordIconUnk = 2;
-            }
-
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.skirmishTrailProgress,
-                sizeof(DAT_GameCore::instance.skirmishTrailProgress), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.selectedLordTypeUnk,
-                sizeof(DAT_GameCore::instance.selectedLordTypeUnk), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.skirmishTrailYearReached,
-                sizeof(DAT_GameCore::instance.skirmishTrailYearReached), 1, _File);
-
-            MACRO_CALL(OS_Func::_fread)(DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken,
-                sizeof(DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[0]),
-                sizeof(DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken)
-                    / sizeof(DAT_GameCore::instance.skirmishTrailMonthsTakenOrChicken[0]),
+            OS::_fread(&DAT_GameCore.furthestSkirmishTrailMission, sizeof(DAT_GameCore.furthestSkirmishTrailMission), 1,
                 _File);
 
-            MACRO_CALL(OS_Func::_fread)(
-                &DAT_GameCore::instance.genieVoiceActive, sizeof(DAT_GameCore::instance.genieVoiceActive), 1, _File);
+            OS::_fread(&DAT_GameCore.lordIconUnk, sizeof(DAT_GameCore.lordIconUnk), 1, _File);
+            if (DAT_GameCore.lordIconUnk < 2) {
+                DAT_GameCore.lordIconUnk = 2;
+            }
 
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.furthestWarchestTrailMission,
-                sizeof(DAT_GameCore::instance.furthestWarchestTrailMission), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.warchestTrailProgress,
-                sizeof(DAT_GameCore::instance.warchestTrailProgress), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.warchestTrailYearReached,
-                sizeof(DAT_GameCore::instance.warchestTrailYearReached), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken,
-                sizeof(DAT_GameCore::instance.warchestTrailMonthsTakenOrChicken[0]), 30, _File);
+            OS::_fread(&DAT_GameCore.skirmishTrailProgress, sizeof(DAT_GameCore.skirmishTrailProgress), 1, _File);
+            OS::_fread(&DAT_GameCore.selectedLordTypeUnk, sizeof(DAT_GameCore.selectedLordTypeUnk), 1, _File);
+            OS::_fread(&DAT_GameCore.skirmishTrailYearReached, sizeof(DAT_GameCore.skirmishTrailYearReached), 1, _File);
 
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.furthestExtremeTrailMission,
-                sizeof(DAT_GameCore::instance.furthestExtremeTrailMission), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.extremeTrailProgress,
-                sizeof(DAT_GameCore::instance.extremeTrailProgress), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.extremeTrailYearReached,
-                sizeof(DAT_GameCore::instance.extremeTrailYearReached), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken,
-                sizeof(DAT_GameCore::instance.extremeTrailMonthsTakenOrChicken[0]), 30, _File);
+            OS::_fread(DAT_GameCore.skirmishTrailMonthsTakenOrChicken,
+                sizeof(DAT_GameCore.skirmishTrailMonthsTakenOrChicken[0]),
+                sizeof(DAT_GameCore.skirmishTrailMonthsTakenOrChicken)
+                    / sizeof(DAT_GameCore.skirmishTrailMonthsTakenOrChicken[0]),
+                _File);
 
-            MACRO_CALL(OS_Func::_fread)(&DAT_GameCore::instance.tacticalPowersDisplayFlag,
-                sizeof(DAT_GameCore::instance.tacticalPowersDisplayFlag), 1, _File);
-            MACRO_CALL(OS_Func::_fread)(
-                &DAT_GameCore::instance.unusedOption1, sizeof(DAT_GameCore::instance.unusedOption1), 1, _File);
+            OS::_fread(&DAT_GameCore.genieVoiceActive, sizeof(DAT_GameCore.genieVoiceActive), 1, _File);
 
-            MACRO_CALL(OS_Func::_fread)(&DAT_WindowAndDirectDraw::instance.currentGameResolution,
-                sizeof(DAT_WindowAndDirectDraw::instance.currentGameResolution), 1, _File);
+            OS::_fread(&DAT_GameCore.furthestWarchestTrailMission, sizeof(DAT_GameCore.furthestWarchestTrailMission), 1,
+                _File);
+            OS::_fread(&DAT_GameCore.warchestTrailProgress, sizeof(DAT_GameCore.warchestTrailProgress), 1, _File);
+            OS::_fread(&DAT_GameCore.warchestTrailYearReached, sizeof(DAT_GameCore.warchestTrailYearReached), 1, _File);
+            OS::_fread(DAT_GameCore.warchestTrailMonthsTakenOrChicken,
+                sizeof(DAT_GameCore.warchestTrailMonthsTakenOrChicken[0]), 30, _File);
 
-            MACRO_CALL(OS_Func::_fclose)(_File);
-            DAT_SoundSystemState::instance.streamVolume[2] = DAT_SoundSystemState::instance.streamVolume[1];
+            OS::_fread(
+                &DAT_GameCore.furthestExtremeTrailMission, sizeof(DAT_GameCore.furthestExtremeTrailMission), 1, _File);
+            OS::_fread(&DAT_GameCore.extremeTrailProgress, sizeof(DAT_GameCore.extremeTrailProgress), 1, _File);
+            OS::_fread(&DAT_GameCore.extremeTrailYearReached, sizeof(DAT_GameCore.extremeTrailYearReached), 1, _File);
+            OS::_fread(DAT_GameCore.extremeTrailMonthsTakenOrChicken,
+                sizeof(DAT_GameCore.extremeTrailMonthsTakenOrChicken[0]), 30, _File);
+
+            OS::_fread(
+                &DAT_GameCore.tacticalPowersDisplayFlag, sizeof(DAT_GameCore.tacticalPowersDisplayFlag), 1, _File);
+            OS::_fread(&DAT_GameCore.unusedOption1, sizeof(DAT_GameCore.unusedOption1), 1, _File);
+
+            OS::_fread(&DAT_WindowAndDirectDraw.currentGameResolution,
+                sizeof(DAT_WindowAndDirectDraw.currentGameResolution), 1, _File);
+
+            OS::_fclose(_File);
+            DAT_SoundSystemState.streamVolume[2] = DAT_SoundSystemState.streamVolume[1];
         } else {
-            MACRO_CALL(OS_Func::_memset)(charBuffer, 0, 256);
+            OS::_memset(charBuffer, 0, 256);
 
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(5);
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(charBuffer);
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(6);
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(charBuffer);
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(7);
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(charBuffer);
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(0);
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::copyIntoTextArray, DAT_UserTextHandlerState::ptr)(charBuffer);
+            DAT_UserTextHandlerState.resetToTextIndex(5);
+            DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
+            DAT_UserTextHandlerState.resetToTextIndex(6);
+            DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
+            DAT_UserTextHandlerState.resetToTextIndex(7);
+            DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
+            DAT_UserTextHandlerState.resetToTextIndex(0);
+            DAT_UserTextHandlerState.copyIntoTextArray(charBuffer);
 
-            DAT_SoundSystemState::instance.streamVolume[2] = 80;
-            DAT_SoundSystemState::instance.streamVolume[1] = 80;
-            DAT_SoundSystemState::instance.streamVolume[0] = 90;
-            DAT_SoundSystemState::instance.streamVolume[3] = 85;
-            DAT_SoundSystemState::instance.streamVolume[4] = 85;
-            DAT_SoundSystemState::instance.sampleVolume = 100;
+            DAT_SoundSystemState.streamVolume[2] = 80;
+            DAT_SoundSystemState.streamVolume[1] = 80;
+            DAT_SoundSystemState.streamVolume[0] = 90;
+            DAT_SoundSystemState.streamVolume[3] = 85;
+            DAT_SoundSystemState.streamVolume[4] = 85;
+            DAT_SoundSystemState.sampleVolume = 100;
 
-            DAT_GameSynchronyState::instance.skirmishAutoSaveEveryMinutes = 10;
-            DAT_MouseState::instance.cursorType = 0;
-            DAT_SoundSystemState::instance.soundActiveUnk_0x0 = 1;
+            DAT_GameSynchronyState.skirmishAutoSaveEveryMinutes = 10;
+            DAT_MouseState.cursorType = 0;
+            DAT_SoundSystemState.soundActiveUnk_0x0 = 1;
         }
-        DAT_GameCore::instance.unusedOption1 = 0;
-        MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(9);
-        DAT_ViewportRenderState::instance.viewportState.isZoomedOutUnk = 0;
-        MACRO_CALL_MEMBER(Game::GameCore_Func::setStartDateUnk, DAT_GameCore::ptr)(0);
+        DAT_GameCore.unusedOption1 = 0;
+        DAT_UserTextHandlerState.resetToTextIndex(9);
+        DAT_ViewportRenderState.viewportState.isZoomedOutUnk = 0;
+        DAT_GameCore.setStartDateUnk(0);
     }
 
 }

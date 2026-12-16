@@ -14,12 +14,11 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x005369F0
         BOOLEnum UnitsState::selectionHasUnmannedSiegeEngine(int unitID)
         {
-            if (DAT_UnitsState::instance.units[unitID]
-                    .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
+            if (DAT_UnitsState.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
                 != 0) {
                 return FALSE;
             }
-            switch (DAT_UnitsState::instance.units[unitID].unitType) {
+            switch (DAT_UnitsState.units[unitID].unitType) {
             case OpenSHC::Map::Units::UT_S_CATAPULT:
             case OpenSHC::Map::Units::UT_S_TREBUCHET:
             case OpenSHC::Map::Units::UT_S_TOWER:

@@ -14,41 +14,38 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00402730
     void Entities::UpdateEntity_41()
     {
-        int const ownerID = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].owner;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unkOne_1 = 2;
-        int const animTick
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
-        if (DAT_EntityDefinedData::instance.SharedEntityAnimationFrames[animTick] <= 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
-                = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
-            DAT_GameState::instance.playerDataArray[ownerID].someCount33 = 70;
+        int const ownerID = DAT_EntityState.entityArray[DAT_CurrentEntityID].owner;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].unkOne_1 = 2;
+        int const animTick = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
+        if (DAT_EntityDefinedData.SharedEntityAnimationFrames[animTick] <= 0) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
+            DAT_GameState.playerDataArray[ownerID].someCount33 = 70;
         } else {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength
-                = DAT_EntityDefinedData::instance.SharedEntityAnimationFrames[animTick] - 1;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 1;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength
+                = DAT_EntityDefinedData.SharedEntityAnimationFrames[animTick] - 1;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 1;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmID
-            = OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2;
-        int const displayValue = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].displayValue;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayGmID = OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_2;
+        int const displayValue = DAT_EntityState.entityArray[DAT_CurrentEntityID].displayValue;
         if (displayValue < 40) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmPictureIndex = 130;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayGmPictureIndex = 130;
         } else if (displayValue < 60) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmPictureIndex = 129;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayGmPictureIndex = 129;
         } else {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayGmPictureIndex = 128;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayGmPictureIndex = 128;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayOffsetX = 22;
-        short tick = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayOffsetX = 22;
+        short tick = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
         if (tick > 16) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayOffsetX = 38 - tick;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayOffsetX = 38 - tick;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].overlayOffsetY = 34;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].displayValueOffsetX = 50;
-        tick = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].overlayOffsetY = 34;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].displayValueOffsetX = 50;
+        tick = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated;
         if (tick > 16) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].displayValueOffsetX = tick + 34;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].displayValueOffsetX = tick + 34;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].displayValueOffsetY = 39;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].displayValueOffsetY = 39;
     }
 
 }

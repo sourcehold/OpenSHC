@@ -11,13 +11,11 @@
 #include "OpenSHC/UI/UIButtonDefinedData.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B333AC
-// StructResolver::Instance<OpenSHC::UI::UIButtonDefinedData,11744172>::instance
+// OpenSHC::DAT_UIButtonDefinedData
 
 namespace OpenSHC {
 
 using OpenSHC::UI::UIButtonDefinedData;
 
-MACRO_STRUCT_RESOLVER(UIButtonDefinedData, false, Address::SHC_3BB0A8C1_0x00B333AC) DAT_UIButtonDefinedData;
+extern UIButtonDefinedData DAT_UIButtonDefinedData;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B333AC);

@@ -24,23 +24,23 @@ namespace Map {
     uint Entities::IgniteFireAtMiniTile(
         int playerID, int miniTileX, int miniTileY, int tileHeightMin8, int two, int fireIntensity)
     {
-        uint const randomJitter = (uint)SEC_RNG::instance.currentNumber2;
-        MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
-        miniTileX += DAT_EntityDefinedData::instance.XYOffsetsInAllDirections[randomJitter & 0x3f][0];
-        miniTileY += DAT_EntityDefinedData::instance.XYOffsetsInAllDirections[randomJitter & 0x3f][1];
+        uint const randomJitter = (uint)SEC_RNG.currentNumber2;
+        SEC_RNG.nextRandomNumber2();
+        miniTileX += DAT_EntityDefinedData.XYOffsetsInAllDirections[randomJitter & 0x3f][0];
+        miniTileY += DAT_EntityDefinedData.XYOffsetsInAllDirections[randomJitter & 0x3f][1];
         uint const x = miniTileX / 8;
         uint const y = miniTileY / 8;
         if (x > 399 || y > 399) {
             return 0;
         }
-        if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
             return 0;
         }
-        int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-        if (!(DAT_TileMapState::instance.LogicLayer[tile] & 0x10300131U)) {
-            short const buildingID = DAT_TileMapState::instance.BuildingLayer[tile];
+        int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+        if (!(DAT_TileMapState.LogicLayer[tile] & 0x10300131U)) {
+            short const buildingID = DAT_TileMapState.BuildingLayer[tile];
             if (buildingID) {
-                switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
+                switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
                 case Map::Buildings::BT_GATEHOUSELARGE:
                 case Map::Buildings::BT_GATEHOUSESMALL:
                 case Map::Buildings::BT_TOWER1:
@@ -51,34 +51,30 @@ namespace Map {
                     return 0;
                 }
             }
-            int const fireID
-                = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::getFireEntityIDAtTile, DAT_EntityState::ptr)(tile);
+            int const fireID = DAT_EntityState.getFireEntityIDAtTile(tile);
             if (fireID) {
-                DAT_EntityState::instance.entityArray[fireID].someTracker = 0;
-                if (two > DAT_EntityState::instance.entityArray[fireID].fireParameter_0xb6) {
-                    DAT_EntityState::instance.entityArray[fireID].fireParameter_0xb6 = (short)two;
+                DAT_EntityState.entityArray[fireID].someTracker = 0;
+                if (two > DAT_EntityState.entityArray[fireID].fireParameter_0xb6) {
+                    DAT_EntityState.entityArray[fireID].fireParameter_0xb6 = (short)two;
                 }
-                DAT_EntityState::instance.entityArray[fireID].unknownAnimationFrameRelated = 0;
+                DAT_EntityState.entityArray[fireID].unknownAnimationFrameRelated = 0;
                 return 0;
             }
             if (buildingID) {
-                MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::lightUpBuilding, DAT_BuildingsState::ptr)(
-                    buildingID, playerID, fireIntensity);
+                DAT_BuildingsState.lightUpBuilding(buildingID, playerID, fireIntensity);
             }
-            if (DAT_TileMapState::instance.LogicLayer[tile] & 0x1000U) {
-                MACRO_CALL_MEMBER(Map::LandscapeState_Func::lightUpTree, DAT_LandscapeState::ptr)(tile, playerID);
+            if (DAT_TileMapState.LogicLayer[tile] & 0x1000U) {
+                DAT_LandscapeState.lightUpTree(tile, playerID);
             }
-            uint const entityID
-                = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(
-                    0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0, Map::Entities::ET_FIRE, 0);
-            if (two >= 3 && !(DAT_TileMapState::instance.RandomLayer[tile] & 3)) {
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0,
-                    playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0,
+            uint const entityID = DAT_EntityState.spawnProjectileEntity(
+                0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0, Map::Entities::ET_FIRE, 0);
+            if (two >= 3 && !(DAT_TileMapState.RandomLayer[tile] & 3)) {
+                DAT_EntityState.spawnProjectileEntity(0, playerID, 0, miniTileX, miniTileY, tileHeightMin8, 0, 0, 0,
                     Map::Entities::EntityTypeInt__ET_EXPLOSION, 0);
             }
             if (entityID) {
-                DAT_EntityState::instance.entityArray[entityID].fireParameter_0xb6 = (short)two;
-                DAT_EntityState::instance.entityArray[entityID].fireIntensity = (short)fireIntensity;
+                DAT_EntityState.entityArray[entityID].fireParameter_0xb6 = (short)two;
+                DAT_EntityState.entityArray[entityID].fireIntensity = (short)fireIntensity;
             }
             return entityID;
         }

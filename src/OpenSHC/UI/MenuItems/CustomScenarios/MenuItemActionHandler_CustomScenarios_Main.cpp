@@ -24,56 +24,51 @@ namespace UI {
         {
             switch (button) {
             case 1:
-                DAT_MenuTextInputState::instance.dialogResult = 0;
-                DAT_MenuTextInputState::instance.field_0x9c = 1;
-                MACRO_CALL_MEMBER(UI::MenuTextInputState_Func::activateLoadOrSaveMapUI, DAT_MenuTextInputState::ptr)(
-                    UI::Enums::MMT_LOAD_MAP);
+                DAT_MenuTextInputState.dialogResult = 0;
+                DAT_MenuTextInputState.field_0x9c = 1;
+                DAT_MenuTextInputState.activateLoadOrSaveMapUI(UI::Enums::MMT_LOAD_MAP);
                 return;
             case 2:
-                MACRO_CALL(UI::Helpers_Func::InitializeBasicMap)();
-                DAT_GameCore::instance.U2_mapType_singleOrMulti = 0;
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    UI::Enums::MVT_NEW_MAP_MAPTYPE, 0);
-                for (int i = 0; i < countof(DAT_BlendingDefinedData::instance.PlayerSlotUnitColor); ++i) {
-                    DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[i]
-                        = DAT_BlendingDefinedData::instance.DefaultPlayerSlotUnitColor[i];
+                UI::Helpers::InitializeBasicMap();
+                DAT_GameCore.U2_mapType_singleOrMulti = 0;
+                DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPTYPE, 0);
+                for (int i = 0; i < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++i) {
+                    DAT_BlendingDefinedData.PlayerSlotUnitColor[i]
+                        = DAT_BlendingDefinedData.DefaultPlayerSlotUnitColor[i];
                 }
                 return;
             case 3:
-                MACRO_CALL(UI::Helpers_Func::InitializeBasicMap)();
-                DAT_GameCore::instance.U2_mapType_singleOrMulti = 1;
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    UI::Enums::MVT_NEW_MAP_MAPSIZE, 0);
-                for (int i = 0; i < countof(DAT_BlendingDefinedData::instance.PlayerSlotUnitColor); ++i) {
-                    DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[i]
-                        = DAT_BlendingDefinedData::instance.DefaultPlayerSlotUnitColor[i];
+                UI::Helpers::InitializeBasicMap();
+                DAT_GameCore.U2_mapType_singleOrMulti = 1;
+                DAT_GameCore.switchToMenuView(UI::Enums::MVT_NEW_MAP_MAPSIZE, 0);
+                for (int i = 0; i < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++i) {
+                    DAT_BlendingDefinedData.PlayerSlotUnitColor[i]
+                        = DAT_BlendingDefinedData.DefaultPlayerSlotUnitColor[i];
                 }
                 return;
             case 4:
-                DAT_GameCore::instance.missionNumber1to20 = 0;
-                DAT_GameCore::instance.gameMode_2 = Game::GM_BUILDERUnk;
-                DAT_GameCore::instance.xbowProducible_logic = 1;
-                DAT_GameCore::instance.pikeProducible_logic = 1;
-                DAT_GameCore::instance.swordProducible_logic = 1;
-                DAT_GameCore::instance.bowProducible_logic = 1;
-                DAT_GameCore::instance.spearProducible_logic = 1;
-                DAT_GameCore::instance.maceProducible_logic = 1;
-                MACRO_CALL_MEMBER(Game::GameStateStructures_Func::resetTeams, DAT_GameState::ptr)();
-                DAT_MapMissionType::instance = 3;
-                INT_00b95b64::instance = 1;
-                DAT_GameCore::instance.standaloneFilename[0] = '\0';
-                DAT_GameState::instance.mapAndTime.difficulty = DAT_GameCore::instance.missionDifficulty_3;
-                DAT_GameCore::instance.menuTabToSwitchTo.tabType = 1;
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    UI::Enums::MVT_SINGLEPLAYER_MAP_CHOICE, 0);
-                for (int i = 0; i < countof(DAT_BlendingDefinedData::instance.PlayerSlotUnitColor); ++i) {
-                    DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[i]
-                        = DAT_BlendingDefinedData::instance.DefaultPlayerSlotUnitColor[i];
+                DAT_GameCore.missionNumber1to20 = 0;
+                DAT_GameCore.gameMode_2 = Game::GM_BUILDERUnk;
+                DAT_GameCore.xbowProducible_logic = 1;
+                DAT_GameCore.pikeProducible_logic = 1;
+                DAT_GameCore.swordProducible_logic = 1;
+                DAT_GameCore.bowProducible_logic = 1;
+                DAT_GameCore.spearProducible_logic = 1;
+                DAT_GameCore.maceProducible_logic = 1;
+                DAT_GameState.resetTeams();
+                DAT_MapMissionType = 3;
+                INT_00b95b64 = 1;
+                DAT_GameCore.standaloneFilename[0] = '\0';
+                DAT_GameState.mapAndTime.difficulty = DAT_GameCore.missionDifficulty_3;
+                DAT_GameCore.menuTabToSwitchTo.tabType = 1;
+                DAT_GameCore.switchToMenuView(UI::Enums::MVT_SINGLEPLAYER_MAP_CHOICE, 0);
+                for (int i = 0; i < countof(DAT_BlendingDefinedData.PlayerSlotUnitColor); ++i) {
+                    DAT_BlendingDefinedData.PlayerSlotUnitColor[i]
+                        = DAT_BlendingDefinedData.DefaultPlayerSlotUnitColor[i];
                 }
                 return;
             case 5:
-                MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    UI::Enums::MVT_MAIN_MENU, 0);
+                DAT_GameCore.switchToMenuView(UI::Enums::MVT_MAIN_MENU, 0);
             }
         }
 

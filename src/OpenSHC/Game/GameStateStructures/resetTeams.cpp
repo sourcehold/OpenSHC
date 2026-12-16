@@ -13,8 +13,7 @@ namespace Game {
         for (int playerID = 0; playerID < 9; ++playerID) {
             this->mapAndTime.playerTeams[playerID] = playerID;
         }
-        if (DAT_GameCore::instance.gameMode_2 != GM_SKIRMISH_AND_MULTIPLAYER
-            && DAT_GameCore::instance.gameMode_2 != GM_EDITOR) {
+        if (DAT_GameCore.gameMode_2 != GM_SKIRMISH_AND_MULTIPLAYER && DAT_GameCore.gameMode_2 != GM_EDITOR) {
             for (int playerID = 5; playerID > 1; playerID--) {
                 this->mapAndTime.playerTeams[playerID] = 9;
             }

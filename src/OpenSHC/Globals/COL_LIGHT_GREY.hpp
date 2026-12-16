@@ -11,13 +11,11 @@
 #include "OpenSHC/IO/Helpers/ColorUnion.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF33F0
-// StructResolver::Instance<OpenSHC::IO::Helpers::ColorUnion,14627824>::instance
+// OpenSHC::COL_LIGHT_GREY
 
 namespace OpenSHC {
 
 using OpenSHC::IO::Helpers::ColorUnion;
 
-MACRO_STRUCT_RESOLVER(ColorUnion, false, Address::SHC_3BB0A8C1_0x00DF33F0) COL_LIGHT_GREY;
+extern ColorUnion COL_LIGHT_GREY;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF33F0);

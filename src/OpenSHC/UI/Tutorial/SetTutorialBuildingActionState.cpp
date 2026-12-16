@@ -22,9 +22,9 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC690
     void Tutorial::SetTutorialBuildingActionState(int actionState, BuildingType buildingType)
     {
-        if (actionState != 11 || DAT_00df5588::instance != 7) {
-            DAT_00df5588::instance = actionState;
-            DAT_00df558c::instance = buildingType;
+        if (actionState != 11 || DAT_00df5588 != 7) {
+            DAT_00df5588 = actionState;
+            DAT_00df558c = buildingType;
         }
     }
 

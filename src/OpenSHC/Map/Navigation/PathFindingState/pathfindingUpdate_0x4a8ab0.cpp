@@ -62,8 +62,8 @@ namespace Map {
             this->calculations++;
             if (this->searchGeneration > Enums::PFC_SEARCH_GENERATION_LIMIT) {
                 this->searchGeneration = 1;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
+                DAT_LowLevelMemory.fillMemory_ByteValue(
+                    sizeof(DAT_TileMapState.WalkLayer), 0, DAT_TileMapState.WalkLayer);
             }
             this->searchQueue.currentDistance = 1;
             this->searchQueue.readIndex = 0;
@@ -73,18 +73,17 @@ namespace Map {
             // seed the search with every signpost
             int _seeds = 0;
             for (int _signpost = 0; _signpost < 8; _signpost++) {
-                int const _buildingID = DAT_GameState::instance.mapAndTime.signpostIDs[_signpost];
+                int const _buildingID = DAT_GameState.mapAndTime.signpostIDs[_signpost];
                 if (_buildingID != 0) {
-                    int const _x = DAT_BuildingsState::instance.buildings[_buildingID].x;
-                    int const _y = DAT_BuildingsState::instance.buildings[_buildingID].y;
+                    int const _x = DAT_BuildingsState.buildings[_buildingID].x;
+                    int const _y = DAT_BuildingsState.buildings[_buildingID].y;
                     this->searchQueue.yQueue[_seeds] = (short)_y;
                     this->searchQueue.xQueue[_seeds] = (short)_x;
                     this->searchQueue.tilesQueue[_seeds]
-                        = DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile + _x;
-                    DAT_TileMapState::instance.CertainPathLayer[this->searchQueue.tilesQueue[_seeds]]
+                        = DAT_ViewportRenderState.translationMatrix[_y].addXgetTile + _x;
+                    DAT_TileMapState.CertainPathLayer[this->searchQueue.tilesQueue[_seeds]]
                         = (short)this->searchQueue.currentDistance;
-                    DAT_TileMapState::instance.WalkLayer[this->searchQueue.tilesQueue[_seeds]]
-                        = (short)this->searchGeneration;
+                    DAT_TileMapState.WalkLayer[this->searchQueue.tilesQueue[_seeds]] = (short)this->searchGeneration;
                     _seeds++;
                 }
             }
@@ -95,31 +94,29 @@ namespace Map {
                 }
                 int const _x = this->searchQueue.xQueue[this->searchQueue.readIndex];
                 int const _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                this->searchQueue.currentDistance = DAT_TileMapState::instance.CertainPathLayer[_tile];
+                this->searchQueue.currentDistance = DAT_TileMapState.CertainPathLayer[_tile];
                 if (this->searchQueue.currentDistance > MC_MAP_TILES_COUNT
                     || this->searchQueue.currentDistance > maxDistance) {
                     break;
                 }
                 for (int _direction = 0; _direction < CD_UPPER_LIMIT; _direction++) {
-                    int const _next = DAT_TileMapState::instance.directionTranslationMatrix[_y][_direction] + _tile;
-                    uint const _logic = DAT_TileMapState::instance.LogicLayer[_next];
-                    if (DAT_TileMapState::instance.WalkLayer[_next] == this->searchGeneration
+                    int const _next = DAT_TileMapState.directionTranslationMatrix[_y][_direction] + _tile;
+                    uint const _logic = DAT_TileMapState.LogicLayer[_next];
+                    if (DAT_TileMapState.WalkLayer[_next] == this->searchGeneration
                         || (_logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
                         continue;
                     }
-                    DAT_TileMapState::instance.CertainPathLayer[_next] = (short)this->searchQueue.currentDistance + 1;
-                    DAT_TileMapState::instance.WalkLayer[_next] = (short)this->searchGeneration;
+                    DAT_TileMapState.CertainPathLayer[_next] = (short)this->searchQueue.currentDistance + 1;
+                    DAT_TileMapState.WalkLayer[_next] = (short)this->searchGeneration;
                     this->searchQueue.xQueue[this->searchQueue.writeIndex]
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset
-                        + _x;
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset + _x;
                     this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset
-                        + _y;
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + _y;
                     this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = _next;
                     // destroy the buildings in the way, except the indestructible ones
-                    if (DAT_TileMapState::instance.BuildingLayer[_next] != 0) {
-                        int const _buildingID = DAT_TileMapState::instance.BuildingLayer[_next];
-                        int const _type = DAT_BuildingsState::instance.buildings[_buildingID].buildingType;
+                    if (DAT_TileMapState.BuildingLayer[_next] != 0) {
+                        int const _buildingID = DAT_TileMapState.BuildingLayer[_next];
+                        int const _type = DAT_BuildingsState.buildings[_buildingID].buildingType;
                         switch (_type) {
                         case BT_STOCKPILE:
                         case BT_ARMORY:
@@ -137,60 +134,45 @@ namespace Map {
                         case BT_KEEPDOOR:
                             break;
                         default:
-                            DAT_TileMapState::instance.showNoRubbleWhenDestroyingBuilding
-                                = DAT_BuildingDefinedData::instance.BuildingShowRubbleWhenDestroyed[_type] == 0;
-                            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding,
-                                DAT_BuildingsState::ptr)(_buildingID);
-                            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                                DAT_BuildingsState::instance.buildings[_buildingID].x,
-                                DAT_BuildingsState::instance.buildings[_buildingID].y,
-                                OpenSHC::DE::SHCDE::FX_BUILDING_SMASH);
+                            DAT_TileMapState.showNoRubbleWhenDestroyingBuilding
+                                = DAT_BuildingDefinedData.BuildingShowRubbleWhenDestroyed[_type] == 0;
+                            DAT_BuildingsState.destroyBuilding(_buildingID);
+                            DAT_SFXState.playSFXAtLocation(DAT_BuildingsState.buildings[_buildingID].x,
+                                DAT_BuildingsState.buildings[_buildingID].y, OpenSHC::DE::SHCDE::FX_BUILDING_SMASH);
                         }
                     }
                     // remove walls, towers and gatehouses
                     if ((_logic & L_WALL_OR_GATEHOUSE) != 0 && (_logic & L_STOCKPILEUnk) == 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::destroyEntitiesOnTile,
-                            DAT_EntityState::ptr)(_next);
-                        DAT_TileMapState::instance.LogicLayer[_next] &= ~(
+                        DAT_EntityState.destroyEntitiesOnTile(_next);
+                        DAT_TileMapState.LogicLayer[_next] &= ~(
                             L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_UNKNOWN_WALL_RELATED | L_CRENEL_VARIATIONUnk);
-                        DAT_TileMapState::instance.HeightLayer[_next]
-                            = DAT_TileMapState::instance.DefaultHeightLayer[_next];
-                        DAT_TileMapState::instance.DamageLayer[_next] = 0;
-                        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-                        DAT_TileMapState::instance.field_0x554a30 = 1;
+                        DAT_TileMapState.HeightLayer[_next] = DAT_TileMapState.DefaultHeightLayer[_next];
+                        DAT_TileMapState.DamageLayer[_next] = 0;
+                        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+                        DAT_TileMapState.field_0x554a30 = 1;
                         this->searchQueue.xQueue[_changed]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                  .int_.xOffset
-                            + _x;
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset + _x;
                         this->searchQueue.yQueue[_changed]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                  .int_.yOffset
-                            + _y;
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + _y;
                         this->searchQueue.tilesQueue[_changed] = _next;
                         _changed++;
                     }
                     // fill the moat
                     if ((_logic & L_MOAT) != 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoatDataAtTile, DAT_TileMapState::ptr)(
-                            DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset
-                                + _x,
-                            DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset
-                                + _y);
-                        DAT_TileMapState::instance.HeightLayer[_next] = 8;
-                        DAT_TileMapState::instance.LogicLayer[_next] &= ~(L_MOAT | L_MOAT_DUG_OR_PLANNED);
+                        DAT_TileMapState.clearMoatDataAtTile(
+                            DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset + _x,
+                            DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + _y);
+                        DAT_TileMapState.HeightLayer[_next] = 8;
+                        DAT_TileMapState.LogicLayer[_next] &= ~(L_MOAT | L_MOAT_DUG_OR_PLANNED);
                         this->searchQueue.xQueue[_changed]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                  .int_.xOffset
-                            + _x;
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.xOffset + _x;
                         this->searchQueue.yQueue[_changed]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction]
-                                  .int_.yOffset
-                            + _y;
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].int_.yOffset + _y;
                         this->searchQueue.tilesQueue[_changed] = _next;
                         _changed++;
                     }
                     if ((_logic & L_PLAIN2_AND_PITCH) != 0) {
-                        DAT_TileMapState::instance.LogicLayer[_next] &= ~L_PLAIN2_AND_PITCH;
+                        DAT_TileMapState.LogicLayer[_next] &= ~L_PLAIN2_AND_PITCH;
                     }
                     this->searchQueue.writeIndex++;
                     if (this->searchQueue.writeIndex >= MC_MAP_TILES_COUNT) {
@@ -204,11 +186,10 @@ namespace Map {
             }
             // then refresh the linkage and walk layers around every cleared tile
             for (int _index = MC_MAP_TILES_COUNT / 2; _index < _changed; _index++) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                    DAT_PathFindingState::ptr)(this->searchQueue.yQueue[_index], this->searchQueue.tilesQueue[_index]);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-                    DAT_PathFindingState::ptr)(7, this->searchQueue.xQueue[_index], this->searchQueue.yQueue[_index]);
+                DAT_PathFindingState.updatePathLinkagesInAllEightDirections(
+                    this->searchQueue.yQueue[_index], this->searchQueue.tilesQueue[_index]);
+                DAT_PathFindingState.updateWalkAndPathLayer(
+                    7, this->searchQueue.xQueue[_index], this->searchQueue.yQueue[_index]);
             }
         }
 

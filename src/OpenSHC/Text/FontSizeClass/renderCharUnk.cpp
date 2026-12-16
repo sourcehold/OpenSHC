@@ -20,40 +20,35 @@ namespace Text {
         int const _yPos = yPosUnk;
 
         Rendering::Enums::RenderTarget renderTargetTemp
-            = (Rendering::Enums::RenderTarget)DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue;
+            = (Rendering::Enums::RenderTarget)DAT_TextureRenderCoreObject.drawBufferChoiceValue;
 
-        Rendering::Colors::RGB15 const _fillColorUnk = MACRO_CALL_MEMBER(
-            UI::Drawing::TextureRenderCore_Func::transformBGR24ToScreenColor, DAT_TextureRenderCoreObject::ptr)(bgr24);
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = DAT_TextManagerObject::instance.textSurfaceTarget;
+        Rendering::Colors::RGB15 const _fillColorUnk = DAT_TextureRenderCoreObject.transformBGR24ToScreenColor(bgr24);
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = DAT_TextManagerObject.textSurfaceTarget;
 
         if (this->fontStartImageId_0x8 == -1) {
-            this->fontStartImageId_0x8
-                = GMFirstPictureIndex::instance[this->fontGmID_0x0] + this->numberOfFontStartInGm_0x4 - 1;
+            this->fontStartImageId_0x8 = GMFirstPictureIndex[this->fontGmID_0x0] + this->numberOfFontStartInGm_0x4 - 1;
         }
 
-        int imageSeqID
-            = DAT_TextInputDefinedData::instance
-                  .CharToImageSeqIDMapping[DAT_TextManagerObject::instance.alternativeCodePageUsedUnk][charId];
+        int imageSeqID = DAT_TextInputDefinedData
+                             .CharToImageSeqIDMapping[DAT_TextManagerObject.alternativeCodePageUsedUnk][charId];
 
-        if (_xPos + this->whiteSpaceWidth_0x1c * 5 > DAT_TextManagerObject::instance.textClipMin
-            && _xPos < DAT_TextManagerObject::instance.textClipMax) {
+        if (_xPos + this->whiteSpaceWidth_0x1c * 5 > DAT_TextManagerObject.textClipMin
+            && _xPos < DAT_TextManagerObject.textClipMax) {
 
             if (imageSeqID == -1) {
                 if (charId >= ' ') {
-                    if (DAT_TextManagerObject::instance.helpTextLinkActive != 0) {
-                        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawLine, DAT_PencilRenderCore::ptr)(
-                            _xPos, this->baselineOffset_0x10 + 2 + _yPos, this->whiteSpaceWidth_0x1c + _xPos,
-                            this->baselineOffset_0x10 + 2 + _yPos, _fillColorUnk);
+                    if (DAT_TextManagerObject.helpTextLinkActive != 0) {
+                        DAT_PencilRenderCore.drawLine(_xPos, this->baselineOffset_0x10 + 2 + _yPos,
+                            this->whiteSpaceWidth_0x1c + _xPos, this->baselineOffset_0x10 + 2 + _yPos, _fillColorUnk);
                     }
                     _xPos += this->whiteSpaceWidth_0x1c;
                 }
             } else {
                 imageSeqID += this->fontStartImageId_0x8;
-                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderTextChar,
-                    DAT_TextureRenderCoreObject::ptr)(_xPos, _yPos + this->baselineOffset_0x10, imageSeqID,
+                DAT_TextureRenderCoreObject.renderTextChar(_xPos, _yPos + this->baselineOffset_0x10, imageSeqID,
                     (FontRenderType)this->renderType_0xc, this->lineHeight_0x14, _fillColorUnk, blendStrengthUnk);
-                _xPos += DAT_GMImageHeaders::instance.imh[imageSeqID].width + this->letterSpacing_0x18
-                    + DAT_TextureRenderCoreObject::instance.mbr_0x6c;
+                _xPos += DAT_GMImageHeaders.imh[imageSeqID].width + this->letterSpacing_0x18
+                    + DAT_TextureRenderCoreObject.mbr_0x6c;
             }
         } else {
             if (imageSeqID == -1) {
@@ -62,10 +57,10 @@ namespace Text {
                 }
             } else {
                 imageSeqID += this->fontStartImageId_0x8;
-                _xPos += DAT_GMImageHeaders::instance.imh[imageSeqID].width + this->letterSpacing_0x18;
+                _xPos += DAT_GMImageHeaders.imh[imageSeqID].width + this->letterSpacing_0x18;
             }
         }
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = renderTargetTemp;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = renderTargetTemp;
         return _xPos;
     }
 

@@ -29,28 +29,24 @@ namespace UI {
         int fontSize = 17;
         BGR24 color = 0;
         TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-        int y = DAT_MenuHandlerState::instance.y + 467;
-        int x = DAT_MenuHandlerState::instance.x + 25;
+        int y = DAT_MenuHandlerState.y + 467;
+        int x = DAT_MenuHandlerState.x + 25;
         // "Caged war dogs"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_DOG_CAGE, 0),
-            x, y, alignment, color, fontSize, keepOffsetX, blendStrength);
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .releaseDogsFlag
-            == 1) {
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_DOG_CAGE, 0), x, y,
+            alignment, color, fontSize, keepOffsetX, blendStrength);
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].releaseDogsFlag == 1) {
             blendStrength = 0;
             keepOffsetX = FALSE;
             fontSize = 17;
             color = 0;
             alignment = OpenSHC::Text::TTA_LEFT;
-            y = DAT_MenuHandlerState::instance.y + 517;
-            x = DAT_MenuHandlerState::instance.x + 200;
+            y = DAT_MenuHandlerState.y + 517;
+            x = DAT_MenuHandlerState.x + 200;
             // "The dogs are loose!"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_DOG_CAGE, 2),
-                x, y, alignment, color, fontSize, keepOffsetX, blendStrength);
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_DOG_CAGE, 2), x, y,
+                alignment, color, fontSize, keepOffsetX, blendStrength);
         }
     }
 

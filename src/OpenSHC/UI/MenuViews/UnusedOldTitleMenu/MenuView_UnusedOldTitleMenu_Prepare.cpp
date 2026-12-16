@@ -15,18 +15,17 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042DCB0
         void UnusedOldTitleMenu::MenuView_UnusedOldTitleMenu_Prepare()
         {
-            int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-            int const borderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-            Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
-            DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            Menu* const menu = DAT_MenuHandlerState.currentMenu;
+            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
             menu->yPosition = borderHeight;
             menu->xPosition = borderWidth;
-            DAT_MenuHandlerState::instance.y = borderHeight;
-            DAT_MenuHandlerState::instance.x = borderWidth;
-            DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+            DAT_MenuHandlerState.y = borderHeight;
+            DAT_MenuHandlerState.x = borderWidth;
+            DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "gm_fly.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-                s_gm_fly_tgx_005a2110);
+            DAT_TextureRenderCoreObject.loadGfxFile(s_gm_fly_tgx_005a2110);
         }
 
     }

@@ -15,14 +15,14 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC6C0
     void Tutorial::ResetTutorialActionTrackers()
     {
-        INT_00df5574::instance = 0;
-        TUT_RotateMapHappened::instance = 0;
-        INT_00df557c::instance = 0;
-        INT_00df5580::instance = 0;
-        INT_00df5584::instance = 0;
-        DAT_00df5588::instance = 0;
-        DAT_00df558c::instance = 0;
-        INT_00df5590::instance = 0;
+        INT_00df5574 = 0;
+        TUT_RotateMapHappened = 0;
+        INT_00df557c = 0;
+        INT_00df5580 = 0;
+        INT_00df5584 = 0;
+        DAT_00df5588 = 0;
+        DAT_00df558c = 0;
+        INT_00df5590 = 0;
     }
 
 }

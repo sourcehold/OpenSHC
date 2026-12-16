@@ -28,14 +28,14 @@ namespace Map {
             double tangent = low - sqrt(vv / (gravitySquared * dd) - 2 * v * heightDifference / (dd * gravity) - 1.0);
             // 1000 marks an angle that cannot be reached
             int angleLow;
-            if (tangent == DOUBLE_00b941c0::instance || _isnan(tangent)) {
+            if (tangent == DOUBLE_00b941c0 || _isnan(tangent)) {
                 angleLow = 1000;
             } else {
                 angleLow = (long)(atan(tangent) * 180.0 / 3.1415926535 + 0.4999000132083893);
             }
             tangent = low + sqrt(vv / (gravitySquared * dd) - 2 * v * heightDifference / (dd * gravity) - 1.0);
             int angleHigh;
-            if (tangent == DOUBLE_00b941c0::instance || _isnan(tangent)) {
+            if (tangent == DOUBLE_00b941c0 || _isnan(tangent)) {
                 angleHigh = 1000;
             } else {
                 angleHigh = (long)(atan(tangent) * 180.0 / 3.1415926535 + 0.4999000132083893);

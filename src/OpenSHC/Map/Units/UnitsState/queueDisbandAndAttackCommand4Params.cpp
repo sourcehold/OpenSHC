@@ -13,12 +13,11 @@ namespace Map {
         void UnitsState::queueDisbandAndAttackCommand4Params(
             int tribeID, UnitInstructionType instruction, int targetID, int targetUID)
         {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = tribeID;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = instruction;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = targetID;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = targetUID;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_DISBAND_AND_ATTACK_UNITS);
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = tribeID;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = instruction;
+            DAT_GameSynchronyState.DAT_GameCommandParam2 = targetID;
+            DAT_GameSynchronyState.DAT_GameCommandParam3 = targetUID;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_DISBAND_AND_ATTACK_UNITS);
         }
 
     }

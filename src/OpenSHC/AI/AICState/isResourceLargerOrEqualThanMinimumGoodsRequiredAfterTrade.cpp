@@ -12,13 +12,12 @@ namespace AI {
     BOOLEnum AICState::isResourceLargerOrEqualThanMinimumGoodsRequiredAfterTrade(
         int playerID, ResourceType resourceType, int buffer)
     {
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == AITA_NULL)
+        if (DAT_GameState.playerDataArray[playerID].aiType == AITA_NULL)
             return TRUE;
         if (resourceType == Game::Resources::RT_GOLD)
             return FALSE;
-        if (DAT_GameState::instance.playerDataArray[playerID].currentResources[resourceType]
-            < this->aics[DAT_GameState::instance.playerDataArray[playerID].aiType - 1].minimumGoodsRequiredAfterTrade
-                + buffer)
+        if (DAT_GameState.playerDataArray[playerID].currentResources[resourceType]
+            < this->aics[DAT_GameState.playerDataArray[playerID].aiType - 1].minimumGoodsRequiredAfterTrade + buffer)
             return FALSE;
         return TRUE;
     }

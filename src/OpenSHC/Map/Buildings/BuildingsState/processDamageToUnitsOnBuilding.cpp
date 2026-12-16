@@ -19,32 +19,31 @@ namespace Map {
             int const x = this->buildings[buildingID].x;
             int const y = this->buildings[buildingID].y;
             do {
-                MACRO_CALL_MEMBER(TileMapState_Func::getBuildingSizeIndexMappingData, DAT_TileMapState::ptr)(i, size);
-                for (int unitID = DAT_TileMapState::instance
-                         .UnitLayer[DAT_ViewportRenderState::instance
-                                        .translationMatrix[y + DAT_TileMapState::instance.buildingY]
-                                        .addXgetTile
-                             + DAT_TileMapState::instance.buildingX + x];
-                    unitID != 0; unitID = DAT_UnitsState::instance.units[unitID].nextUnitOnTheSameTile) {
-                    int const maxHealth = DAT_UnitsState::instance.units[unitID].maxHealth;
-                    DAT_UnitsState::instance.units[unitID].health += maxHealth * damagePercentage / -100;
-                    if (DAT_UnitsState::instance.units[unitID].health <= 0) {
-                        DAT_UnitsState::instance.units[unitID].health = 0;
-                        DAT_UnitsState::instance.units[unitID].dying = 1;
-                        DAT_UnitsState::instance.units[unitID].animationCycleNumber = 0;
-                        DAT_UnitsState::instance.units[unitID].state.generic = Units::States::US_STONE_DEATH_01;
+                DAT_TileMapState.getBuildingSizeIndexMappingData(i, size);
+                for (int unitID
+                    = DAT_TileMapState
+                        .UnitLayer[DAT_ViewportRenderState.translationMatrix[y + DAT_TileMapState.buildingY].addXgetTile
+                            + DAT_TileMapState.buildingX + x];
+                    unitID != 0; unitID = DAT_UnitsState.units[unitID].nextUnitOnTheSameTile) {
+                    int const maxHealth = DAT_UnitsState.units[unitID].maxHealth;
+                    DAT_UnitsState.units[unitID].health += maxHealth * damagePercentage / -100;
+                    if (DAT_UnitsState.units[unitID].health <= 0) {
+                        DAT_UnitsState.units[unitID].health = 0;
+                        DAT_UnitsState.units[unitID].dying = 1;
+                        DAT_UnitsState.units[unitID].animationCycleNumber = 0;
+                        DAT_UnitsState.units[unitID].state.generic = Units::States::US_STONE_DEATH_01;
                     }
                     int healthPercentage;
                     if (maxHealth == 0) {
                         healthPercentage = 100;
                     } else {
-                        healthPercentage = DAT_UnitsState::instance.units[unitID].health * 100 / maxHealth;
+                        healthPercentage = DAT_UnitsState.units[unitID].health * 100 / maxHealth;
                     }
-                    DAT_UnitsState::instance.units[unitID].healthPercentage = healthPercentage;
-                    DAT_UnitsState::instance.units[unitID].healthbar = (short)healthPercentage / 10;
+                    DAT_UnitsState.units[unitID].healthPercentage = healthPercentage;
+                    DAT_UnitsState.units[unitID].healthbar = (short)healthPercentage / 10;
                 }
                 ++i;
-            } while (i < DAT_TileMapState::instance.constructionTileCount);
+            } while (i < DAT_TileMapState.constructionTileCount);
         }
 
     }

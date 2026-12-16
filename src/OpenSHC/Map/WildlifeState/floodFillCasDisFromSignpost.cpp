@@ -12,14 +12,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052D9D0
     void WildlifeState::floodFillCasDisFromSignpost()
     {
-        int cellX = DAT_GameState::instance.mapAndTime
-                        .signpostEntryData[DAT_TroopValueState::instance.attackInfo.field_0x469d4]
-                        .x
-            / 10;
-        int cellY = DAT_GameState::instance.mapAndTime
-                        .signpostEntryData[DAT_TroopValueState::instance.attackInfo.field_0x469d4]
-                        .y
-            / 10;
+        int cellX = DAT_GameState.mapAndTime.signpostEntryData[DAT_TroopValueState.attackInfo.field_0x469d4].x / 10;
+        int cellY = DAT_GameState.mapAndTime.signpostEntryData[DAT_TroopValueState.attackInfo.field_0x469d4].y / 10;
         this->casDisRelated = 1;
         this->candidateIndex = 0;
         this->candidateIndex2 = 1;
@@ -42,10 +36,8 @@ namespace Map {
             }
             int const nextValue = this->casDisRelated + 1;
             for (int dir = OpenSHC::Map::Enums::CD_NORTH; dir < OpenSHC::Map::Enums::CD_UPPER_LIMIT; dir++) {
-                uint const x
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[dir].int_.xOffset + cellX;
-                uint const y
-                    = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[dir].int_.yOffset + cellY;
+                uint const x = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[dir].int_.xOffset + cellX;
+                uint const y = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[dir].int_.yOffset + cellY;
                 if (x <= countof(this->grid) - 1 && y <= countof(this->grid[0]) - 1 && this->grid[x][y].firstMember > 0
                     && areaID == this->grid[x][y].separateAreaID && this->grid[x][y].unknownNonZero01 == 0
                     && this->grid[x][y].casDisRelated2 == 0) {

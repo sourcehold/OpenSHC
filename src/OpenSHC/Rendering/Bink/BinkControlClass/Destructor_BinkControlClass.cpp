@@ -7,10 +7,7 @@ namespace Rendering {
     namespace Bink {
 
         // FUNCTION: STRONGHOLDCRUSADER 0x004092B0
-        BinkControlClass::~BinkControlClass()
-        {
-            MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::stopAllBinkPlayback, this)();
-        }
+        BinkControlClass::~BinkControlClass() { this->stopAllBinkPlayback(); }
 
     }
 }

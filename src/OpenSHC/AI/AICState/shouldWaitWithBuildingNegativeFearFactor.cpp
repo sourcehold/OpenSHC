@@ -24,14 +24,14 @@ namespace AI {
         case Map::M_MAPPER_RACK_FLOGGING:
         case Map::M_MAPPER_CHOPPING_BLOCK:
         case Map::M_MAPPER_DUNKING_STOOL:
-            if (DAT_GameState::instance.playerDataArray[playerID].popularity < 5000) {
+            if (DAT_GameState.playerDataArray[playerID].popularity < 5000) {
                 return TRUE;
             }
-            DAT_GameState::instance.playerDataArray[playerID].aivNegativeFearFactorDelay++;
-            if (DAT_GameState::instance.playerDataArray[playerID].aivNegativeFearFactorDelay < 100) {
+            DAT_GameState.playerDataArray[playerID].aivNegativeFearFactorDelay++;
+            if (DAT_GameState.playerDataArray[playerID].aivNegativeFearFactorDelay < 100) {
                 return TRUE;
             }
-            DAT_GameState::instance.playerDataArray[playerID].aivNegativeFearFactorDelay = 0;
+            DAT_GameState.playerDataArray[playerID].aivNegativeFearFactorDelay = 0;
             return FALSE;
         }
         return FALSE;

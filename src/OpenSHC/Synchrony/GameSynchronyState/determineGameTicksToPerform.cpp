@@ -13,13 +13,13 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00487A30
     int GameSynchronyState::determineGameTicksToPerform(int currentPlayerSlotID)
     {
-        int gameSpeed = DAT_GameCore::instance.gameSpeedLevel;
+        int gameSpeed = DAT_GameCore.gameSpeedLevel;
         if (!gameSpeed) {
             gameSpeed = 40;
-            DAT_GameCore::instance.gameSpeedLevel = gameSpeed;
+            DAT_GameCore.gameSpeedLevel = gameSpeed;
         }
         // compared with TRUE: the original compares with 1 (a truth test loses the match)
-        if (DAT_GameCore::instance.currentlyInGameUnk_0xa4 != TRUE) {
+        if (DAT_GameCore.currentlyInGameUnk_0xa4 != TRUE) {
             return 0;
         }
         if (this->DAT_GameHalted) {
@@ -27,21 +27,20 @@ namespace Synchrony {
         }
         if ((this->currentGameMode == Game::GM_SOLITARY)
             || (this->currentGameMode == Game::GM_SKIRMISH_SINGLE_PLAYER)) {
-            this->mapTimeInTicksSinglePlayer = DAT_GameCore::instance.mapTimeInTicks;
+            this->mapTimeInTicksSinglePlayer = DAT_GameCore.mapTimeInTicks;
         } else {
             // Calculate multiplayer game speed.
-            DAT_GameCore::instance.gameSpeedMultiplicator = 1;
+            DAT_GameCore.gameSpeedMultiplicator = 1;
             gameSpeed = this->skirmishGameSpeedLevel;
             // relativeTickTime through the global, the rest through this: the original stores it at the global's
             // address in all three places
-            DAT_GameSynchronyState::instance.relativeTickTime = 0;
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::computeLatencyAdjustmentFromMatchTimes, this)(
-                currentPlayerSlotID);
+            DAT_GameSynchronyState.relativeTickTime = 0;
+            this->computeLatencyAdjustmentFromMatchTimes(currentPlayerSlotID);
             if (this->ticksBehindFastestPlayer < 0) {
-                DAT_GameSynchronyState::instance.relativeTickTime = this->ticksBehindFastestPlayer;
+                DAT_GameSynchronyState.relativeTickTime = this->ticksBehindFastestPlayer;
             } else {
                 if (this->ticksAheadOfSlowestPlayer > 0) {
-                    DAT_GameSynchronyState::instance.relativeTickTime = this->ticksAheadOfSlowestPlayer;
+                    DAT_GameSynchronyState.relativeTickTime = this->ticksAheadOfSlowestPlayer;
                     if (this->ticksAheadOfSlowestPlayer > this->commandDelay + 75) {
                         if ((int)this->unknownIncrementBy40_01 < 1) {
                             this->unknownIncrementBy40_01 = 1;
@@ -60,42 +59,42 @@ namespace Synchrony {
             }
         }
         int tickDuration;
-        if (DAT_GameCore::instance.gameSpeedMultiplicator < 0) {
-            tickDuration = -1000 / gameSpeed * DAT_GameCore::instance.gameSpeedMultiplicator;
-        } else if (DAT_GameCore::instance.gameSpeedMultiplicator > 1) {
-            tickDuration = 1000 / gameSpeed / DAT_GameCore::instance.gameSpeedMultiplicator;
+        if (DAT_GameCore.gameSpeedMultiplicator < 0) {
+            tickDuration = -1000 / gameSpeed * DAT_GameCore.gameSpeedMultiplicator;
+        } else if (DAT_GameCore.gameSpeedMultiplicator > 1) {
+            tickDuration = 1000 / gameSpeed / DAT_GameCore.gameSpeedMultiplicator;
         } else {
             tickDuration = 1000 / gameSpeed;
         }
-        DAT_MillisecCarry::instance += DAT_GameLoopStopwatch::instance.duration_0x0 - tickDuration;
-        int const millisecCarry = DAT_MillisecCarry::instance;
+        DAT_MillisecCarry += DAT_GameLoopStopwatch.duration_0x0 - tickDuration;
+        int const millisecCarry = DAT_MillisecCarry;
         if (millisecCarry < 0) {
             // Wait
             if (millisecCarry < -tickDuration) {
-                DAT_MillisecCarry::instance = millisecCarry + tickDuration;
+                DAT_MillisecCarry = millisecCarry + tickDuration;
                 return 0;
             }
         } else {
             // Execute game ticks
-            if (DAT_GameCore::instance.averageTimePerGameTick > tickDuration && millisecCarry >= tickDuration * 2
+            if (DAT_GameCore.averageTimePerGameTick > tickDuration && millisecCarry >= tickDuration * 2
                 && tickDuration == 1000 / gameSpeed) {
                 // Slow down
-                DAT_MillisecCarry::instance = 0;
+                DAT_MillisecCarry = 0;
                 return 2;
             }
-            if (DAT_GameCore::instance.averageTimePerGameTick > (tickDuration * 7) / 10
-                && millisecCarry >= tickDuration * 2 && tickDuration == 1000 / gameSpeed) {
+            if (DAT_GameCore.averageTimePerGameTick > (tickDuration * 7) / 10 && millisecCarry >= tickDuration * 2
+                && tickDuration == 1000 / gameSpeed) {
                 // Slow down
-                DAT_MillisecCarry::instance = 0;
+                DAT_MillisecCarry = 0;
                 return 3;
             }
             if (millisecCarry > tickDuration * 10) {
                 // Cap game ticks per rendering
-                DAT_MillisecCarry::instance = 0;
+                DAT_MillisecCarry = 0;
                 return 11;
             }
             if (millisecCarry > tickDuration) {
-                DAT_MillisecCarry::instance = millisecCarry - (millisecCarry / tickDuration) * tickDuration;
+                DAT_MillisecCarry = millisecCarry - (millisecCarry / tickDuration) * tickDuration;
                 return millisecCarry / tickDuration + 1;
             }
         }

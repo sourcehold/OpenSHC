@@ -20,39 +20,35 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0040E120
         int BuildingsState::findFreeEngineerAssemblyTile(int playerID, int unitID)
         {
-            int const laddermenCount = (short)DAT_GameState::instance.playerDataArray[playerID].someCount28;
-            int index = (int)DAT_GameState::instance.playerDataArray[playerID].someCount27 - laddermenCount;
+            int const laddermenCount = (short)DAT_GameState.playerDataArray[playerID].someCount28;
+            int index = (int)DAT_GameState.playerDataArray[playerID].someCount27 - laddermenCount;
             BOOLEnum isLadderman = FALSE;
             int assemblyIndex = 0;
-            if (DAT_UnitsState::instance.units[unitID].unitType == Units::UT_E_LADDER) {
+            if (DAT_UnitsState.units[unitID].unitType == Units::UT_E_LADDER) {
                 isLadderman = TRUE;
                 assemblyIndex = 1;
                 index = laddermenCount;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyIndex].x != 0) {
+            if (DAT_GameState.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyIndex].x != 0) {
                 int const assemblyX
-                    = DAT_GameState::instance.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyIndex].x;
+                    = DAT_GameState.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyIndex].x;
                 int const assemblyY
-                    = DAT_GameState::instance.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyIndex].y;
+                    = DAT_GameState.playerDataArray[playerID].specialBuildingAssemblyPoints[assemblyIndex].y;
                 for (int i = index; i < 49; ++i) {
-                    int const x = DAT_BuildingDefinedData::instance.SearchRelatedXYOffsets_1[i].x + assemblyX;
-                    int const y = DAT_BuildingDefinedData::instance.SearchRelatedXYOffsets_1[i].y + assemblyY;
-                    int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-                    int const occupantID = DAT_TileMapState::instance.UnitLayer[tile];
-                    if (occupantID != 0 && occupantID != unitID
-                        && DAT_UnitsState::instance.units[unitID].movementRelated == 8) {
+                    int const x = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[i].x + assemblyX;
+                    int const y = DAT_BuildingDefinedData.SearchRelatedXYOffsets_1[i].y + assemblyY;
+                    int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+                    int const occupantID = DAT_TileMapState.UnitLayer[tile];
+                    if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
                         continue;
                     }
-                    if (MACRO_CALL_MEMBER(
-                            Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                            DAT_PathFindingState::ptr)(playerID,
-                            DAT_TileMapState::instance.PathConnectionLayer[DAT_UnitsState::instance.units[unitID].tile],
-                            DAT_TileMapState::instance.PathConnectionLayer[tile], 0)
+                    if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(playerID,
+                            DAT_TileMapState.PathConnectionLayer[DAT_UnitsState.units[unitID].tile],
+                            DAT_TileMapState.PathConnectionLayer[tile], 0)
                         != 0) {
                         this->DAT_TempXOffset = x;
                         this->DAT_TempYOffset = y;
-                        if (x == DAT_UnitsState::instance.units[unitID].x
-                            && y == DAT_UnitsState::instance.units[unitID].y) {
+                        if (x == DAT_UnitsState.units[unitID].x && y == DAT_UnitsState.units[unitID].y) {
                             return 0;
                         }
                         return 1;
@@ -64,26 +60,24 @@ namespace Map {
                 int x;
                 int y;
                 if (isLadderman) {
-                    x = DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations[24 - i].x;
-                    y = DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations[24 - i].y;
+                    x = DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations[24 - i].x;
+                    y = DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations[24 - i].y;
                 } else {
-                    x = DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations[i].x;
-                    y = DAT_GameState::instance.playerDataArray[playerID].engineersParadegroundLocations[i].y;
+                    x = DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations[i].x;
+                    y = DAT_GameState.playerDataArray[playerID].engineersParadegroundLocations[i].y;
                 }
                 if ((uint)x > 399 || (uint)y > 399
-                    || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
+                    || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + x] == 0) {
                     continue;
                 }
                 int const occupantID
-                    = DAT_TileMapState::instance
-                          .UnitLayer[DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x];
-                if (occupantID != 0 && occupantID != unitID
-                    && DAT_UnitsState::instance.units[unitID].movementRelated == 8) {
+                    = DAT_TileMapState.UnitLayer[DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x];
+                if (occupantID != 0 && occupantID != unitID && DAT_UnitsState.units[unitID].movementRelated == 8) {
                     continue;
                 }
                 this->DAT_TempXOffset = x;
                 this->DAT_TempYOffset = y;
-                if (x == DAT_UnitsState::instance.units[unitID].x && y == DAT_UnitsState::instance.units[unitID].y) {
+                if (x == DAT_UnitsState.units[unitID].x && y == DAT_UnitsState.units[unitID].y) {
                     return 0;
                 }
                 return 1;

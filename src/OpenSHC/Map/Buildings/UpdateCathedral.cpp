@@ -19,40 +19,37 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004177E0
     void Buildings::UpdateCathedral()
     {
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        int const buildingID = DAT_CurrentBuildingID::instance;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
-        if (DAT_GameSynchronyState::instance.currentGameMode != 0) {
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 1;
-            DAT_BuildingsState::instance.buildings[buildingID].flagSlot.overlayImage += 1;
-            if (DAT_BuildingDefinedData::instance.SharedOverlayAnimationFrames
-                    [DAT_BuildingsState::instance.buildings[buildingID].flagSlot.overlayImage / 2]
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        int const buildingID = DAT_CurrentBuildingID;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+        if (DAT_GameSynchronyState.currentGameMode != 0) {
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
+            DAT_BuildingsState.buildings[buildingID].flagSlot.overlayImage += 1;
+            if (DAT_BuildingDefinedData
+                    .SharedOverlayAnimationFrames[DAT_BuildingsState.buildings[buildingID].flagSlot.overlayImage / 2]
                 <= 0) {
-                DAT_BuildingsState::instance.buildings[buildingID].flagSlot.overlayImage = 0;
+                DAT_BuildingsState.buildings[buildingID].flagSlot.overlayImage = 0;
             }
-            DAT_BuildingsState::instance.buildings[buildingID].overlayImageID
-                = DAT_BuildingDefinedData::instance.SharedOverlayAnimationFrames
-                      [DAT_BuildingsState::instance.buildings[buildingID].flagSlot.overlayImage / 2];
+            DAT_BuildingsState.buildings[buildingID].overlayImageID
+                = DAT_BuildingDefinedData
+                      .SharedOverlayAnimationFrames[DAT_BuildingsState.buildings[buildingID].flagSlot.overlayImage / 2];
         } else {
-            DAT_BuildingsState::instance.buildings[buildingID].overlayImageID = 0;
+            DAT_BuildingsState.buildings[buildingID].overlayImageID = 0;
         }
-        if (DAT_GameCore::instance.gameMode_2 != 0 || DAT_GameCore::instance.missionNumber1to20 != 7) {
+        if (DAT_GameCore.gameMode_2 != 0 || DAT_GameCore.missionNumber1to20 != 7) {
             return;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].currentHealth
-            <= DAT_BuildingsState::instance.buildings[buildingID].maxHealth * 3 / 10) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].field_0x2da == 0
-                || DAT_BuildingsState::instance.buildings[buildingID].spriteID != 287) {
-                DAT_BuildingsState::instance.buildings[buildingID].field_0x2da = 1;
-                DAT_BuildingsState::instance.buildings[buildingID].spriteID = 287;
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                    buildingID);
+        if (DAT_BuildingsState.buildings[buildingID].currentHealth
+            <= DAT_BuildingsState.buildings[buildingID].maxHealth * 3 / 10) {
+            if (DAT_BuildingsState.buildings[buildingID].field_0x2da == 0
+                || DAT_BuildingsState.buildings[buildingID].spriteID != 287) {
+                DAT_BuildingsState.buildings[buildingID].field_0x2da = 1;
+                DAT_BuildingsState.buildings[buildingID].spriteID = 287;
+                DAT_TileMapState.updateBuildingGraphicsLayer(buildingID);
             }
         } else {
-            DAT_BuildingsState::instance.buildings[buildingID].field_0x2da = 0;
+            DAT_BuildingsState.buildings[buildingID].field_0x2da = 0;
         }
     }
 

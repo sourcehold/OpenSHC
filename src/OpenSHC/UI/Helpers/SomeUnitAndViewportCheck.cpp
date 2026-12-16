@@ -18,21 +18,20 @@ namespace UI {
     BOOLEnum Helpers::SomeUnitAndViewportCheck(int unitID)
     {
         // Over a wall, crenel or keep tile, a unit behind that tile does not count.
-        if (!DAT_MinimapViewState::instance.minimapClickEnabled
-            && DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile != 0
-            && (DAT_TileMapState::instance
-                    .LogicLayer[DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile]
+        if (!DAT_MinimapViewState.minimapClickEnabled
+            && DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile != 0
+            && (DAT_TileMapState.LogicLayer[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile]
                 & (Map::LogicHelpers::L_WALL_OR_GATEHOUSE | Map::LogicHelpers::L_CRENEL
                     | Map::LogicHelpers::L_KEEP_NON_MANOR_HOUSE))) {
             int tileY
-                = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[DAT_ViewportRenderState::instance
-                        .viewportState.mouseAtomRefFloorTile];
-            int tileX = DAT_ViewportRenderState::instance.viewportState.mouseAtomRefFloorTile
-                - DAT_ViewportRenderState::instance.translationMatrix[tileY].addXgetTile;
-            int unitX = DAT_UnitsState::instance.units[unitID].x;
-            int unitY = DAT_UnitsState::instance.units[unitID].y;
+                = DAT_ViewportRenderState
+                      .tileTranslationMatrix_YComponent[DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile];
+            int tileX = DAT_ViewportRenderState.viewportState.mouseAtomRefFloorTile
+                - DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile;
+            int unitX = DAT_UnitsState.units[unitID].x;
+            int unitY = DAT_UnitsState.units[unitID].y;
             // Turn both positions with the map, so that x + y grows towards the viewer.
-            switch (DAT_TileMapState::instance.mapOrientation) {
+            switch (DAT_TileMapState.mapOrientation) {
             case 2: {
                 int const oldTileX = tileX;
                 tileX = tileY;

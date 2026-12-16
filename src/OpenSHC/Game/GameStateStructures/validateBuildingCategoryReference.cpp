@@ -18,66 +18,62 @@ namespace Game {
         int const buildingID = this->playerDataArray[playerID].buildingEntryInfos[buildingCategory].id;
         if (buildingID > 0 && buildingID <= 1999) {
             if (buildingCategory == Player::Enums::BEIE_KEEP) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_MANORHOUSE
-                    && DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_STONEKEEP
-                    && DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_STRONGHOLD
-                    && DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_KEEPFOUR
-                    && DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_KEEPFIVE) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_MANORHOUSE
+                    && DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_STONEKEEP
+                    && DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_STRONGHOLD
+                    && DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_KEEPFOUR
+                    && DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_KEEPFIVE) {
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id = 0;
                     return;
                 }
             } else if (buildingCategory == Player::Enums::BEIE_STOCKPILE) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_STOCKPILE) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_STOCKPILE) {
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_STOCKPILE].id = 0;
                     return;
                 }
             } else if (buildingCategory == Player::Enums::BEIE_GRANARY) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_GRANARY) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_GRANARY) {
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_GRANARY].id = 0;
                     return;
                 }
             } else if (buildingCategory == Player::Enums::BEIE_ARMORY) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_ARMORY) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_ARMORY) {
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_ARMORY].id = 0;
                     return;
                 }
             } else if (buildingCategory == Player::Enums::BEIE_BARRACKS) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_BARRACKS) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_BARRACKS) {
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_BARRACKS].id = 0;
                     return;
                 }
             } else if (buildingCategory == Player::Enums::BEIE_MERCENARYPOST) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                    != Map::Buildings::BT_MERCENARYPOST) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_MERCENARYPOST) {
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MERCENARYPOST].id = 0;
                     return;
                 }
             } else if (buildingCategory == Player::Enums::BEIE_OILSMELTER) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_OILSMELTER) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_OILSMELTER) {
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_OILSMELTER].id = 0;
                     return;
                 }
             } else if (buildingCategory == Player::Enums::BEIE_MARKETPLACE) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_MARKETPLACE) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_MARKETPLACE) {
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MARKETPLACE].id = 0;
                     return;
                 }
             } else if (buildingCategory == Player::Enums::BEIE_ENGINEERSGUILD) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                    != Map::Buildings::BT_ENGINEERSGUILD) {
+                if (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_ENGINEERSGUILD) {
                     this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_ENGINEERSGUILD].id = 0;
                     return;
                 }
             } else if (buildingCategory == Player::Enums::BEIE_TUNNELERSGUILD
-                && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                    != Map::Buildings::BT_TUNNELERSGUILD) {
+                && DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_TUNNELERSGUILD) {
                 this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_TUNNELERSGUILD].id = 0;
                 return;
             }
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == (BuildingLogicalState)0
-                || DAT_BuildingsState::instance.buildings[buildingID].uid == 0
-                || DAT_TileMapState::instance
-                        .BuildingLayer[DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted]
+            if (DAT_BuildingsState.buildings[buildingID].logicalState == (BuildingLogicalState)0
+                || DAT_BuildingsState.buildings[buildingID].uid == 0
+                || DAT_TileMapState.BuildingLayer[DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted]
                     != buildingID) {
                 this->playerDataArray[playerID].buildingEntryInfos[buildingCategory].id = 0;
             }

@@ -14,16 +14,16 @@ namespace UI {
     void MinimapViewState::renderMinimapPreview(int screenX, int screenY)
     {
         short* source = this->loadedMiniMap[0];
-        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::setupPencilSurface, DAT_PencilRenderCore::ptr)();
+        DAT_PencilRenderCore.setupPencilSurface();
         // Copies the 200x200 minimap to the pencil surface at (screenX, screenY), leaving colour 0 transparent.
         // Handwritten assembly in the original, transcribed from the binary.
         __asm {
-            mov edi, DAT_PencilRenderCore::instance.surfacePtr
+            mov edi, DAT_PencilRenderCore.surfacePtr
             mov eax, screenX
             add eax, eax
             add edi, eax
             mov eax, screenY
-            mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+            mov edx, DAT_PencilRenderCore.horizontalByteSize
             mul edx
             add edi, eax
             mov esi, source
@@ -41,7 +41,7 @@ namespace UI {
             dec ecx
             jne next_pixel
             add esi, MINIMAP_SIZE * 2
-            add edi, DAT_PencilRenderCore::instance.horizontalByteSize
+            add edi, DAT_PencilRenderCore.horizontalByteSize
             dec edx
             jne next_row
         }

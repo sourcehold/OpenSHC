@@ -26,14 +26,13 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00501F50
     void TileMapState::createPlateau(int tile, int y, int brush, Logic2 plateauType)
     {
-        int const brushSize = DAT_TerrainDefinedData::instance.BrushSizeArray[brush];
+        int const brushSize = DAT_TerrainDefinedData.BrushSizeArray[brush];
         int maxHeightInBrush = 0;
         int const baseTile = tile;
         int const baseY = y;
 
         for (int index = 0; index < brushSize; index++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, &y, baseTile, baseY);
+            this->getTileForBrush(1, index, &tile, &y, baseTile, baseY);
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) == 0
                 && this->HeightLayer[tile] > maxHeightInBrush) {
                 maxHeightInBrush = this->HeightLayer[tile];
@@ -43,8 +42,7 @@ namespace Map {
         tile = baseTile;
         y = baseY;
         for (int index = 0; index < brushSize; index++) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                1, index, &tile, &y, baseTile, baseY);
+            this->getTileForBrush(1, index, &tile, &y, baseTile, baseY);
             int const brushTile = tile;
             if ((this->LogicLayer[brushTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 continue;
@@ -78,8 +76,7 @@ namespace Map {
             this->DAT_SomeY = brushY;
 
             MACRO_MARK_CHANGED_NEIGHBOURS_GLOBAL()
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(brushY, brushTile);
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(brushY, brushTile);
         }
     }
 

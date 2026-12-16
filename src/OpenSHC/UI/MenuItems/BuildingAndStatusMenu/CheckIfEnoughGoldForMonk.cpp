@@ -11,9 +11,8 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004650A0
         void BuildingAndStatusMenu::CheckIfEnoughGoldForMonk()
         {
-            DAT_EnoughGoldForRequestedUnit::instance
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .currentResources[OpenSHC::Game::Resources::RT_GOLD]
+            DAT_EnoughGoldForRequestedUnit = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                                 .currentResources[OpenSHC::Game::Resources::RT_GOLD]
                 >= 10;
         }
 

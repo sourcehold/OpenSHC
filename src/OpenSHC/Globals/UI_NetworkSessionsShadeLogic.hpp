@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4220
-// StructResolver::Instance<unsigned int,14631456>::instance
+// OpenSHC::UI_NetworkSessionsShadeLogic
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(undefined4, false, Address::SHC_3BB0A8C1_0x00DF4220) UI_NetworkSessionsShadeLogic;
+extern undefined4 UI_NetworkSessionsShadeLogic;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF4220);

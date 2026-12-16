@@ -37,59 +37,48 @@ namespace UI {
         BGR24 color;
         int fontSizeOrBlendStrength;
         int blendStrength;
-        int buildingIDOrY = DAT_BuildingsState::instance.menuSelectedBuildingID;
-        if ((((DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].buildingType
+        int buildingIDOrY = DAT_BuildingsState.menuSelectedBuildingID;
+        if ((((DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].buildingType
                   == OpenSHC::Map::Buildings::BT_FLETCHER)
                  && (workerIDOrPosition
-                     = (int)DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
-                         .workerID[0],
+                     = (int)DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].workerID[0],
                      workerIDOrPosition != 0))
-                && (DAT_UnitsState::instance.units[workerIDOrPosition].state.generic
+                && (DAT_UnitsState.units[workerIDOrPosition].state.generic
                     == OpenSHC::Map::Units::States::US_STAND_UPUnk))
-            && (paused = MACRO_CALL(OpenSHC::Map::Units_Func::CheckUnitProductionPaused)(workerIDOrPosition),
-                paused == FALSE)) {
+            && (paused = OpenSHC::Map::Units::CheckUnitProductionPaused(workerIDOrPosition), paused == FALSE)) {
             // "Not producing - No Wood"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 11, DAT_MenuHandlerState::instance.x + 175,
-                DAT_MenuHandlerState::instance.y + 505, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
-        } else if (((DAT_BuildingsState::instance.buildings[buildingIDOrY].buildingType
-                        == OpenSHC::Map::Buildings::BT_POLETURNER)
-                       && (workerIDOrPosition = (int)DAT_BuildingsState::instance.buildings[buildingIDOrY].workerID[0],
+            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 11,
+                DAT_MenuHandlerState.x + 175, DAT_MenuHandlerState.y + 505, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+        } else if (((DAT_BuildingsState.buildings[buildingIDOrY].buildingType == OpenSHC::Map::Buildings::BT_POLETURNER)
+                       && (workerIDOrPosition = (int)DAT_BuildingsState.buildings[buildingIDOrY].workerID[0],
                            workerIDOrPosition != 0))
-            && ((DAT_UnitsState::instance.units[workerIDOrPosition].state.generic
-                    == OpenSHC::Map::Units::States::US_IDLEUnk
-                && (paused = MACRO_CALL(OpenSHC::Map::Units_Func::CheckUnitProductionPaused)(workerIDOrPosition),
-                    paused == FALSE)))) {
+            && ((DAT_UnitsState.units[workerIDOrPosition].state.generic == OpenSHC::Map::Units::States::US_IDLEUnk
+                && (paused = OpenSHC::Map::Units::CheckUnitProductionPaused(workerIDOrPosition), paused == FALSE)))) {
             // "Not producing - No Wood"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 11, DAT_MenuHandlerState::instance.x + 175,
-                DAT_MenuHandlerState::instance.y + 505, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
-        } else if (((DAT_BuildingsState::instance.buildings[buildingIDOrY].buildingType
-                        == OpenSHC::Map::Buildings::BT_BLACKSMITH)
-                       && (workerIDOrPosition = (int)DAT_BuildingsState::instance.buildings[buildingIDOrY].workerID[0],
+            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 11,
+                DAT_MenuHandlerState.x + 175, DAT_MenuHandlerState.y + 505, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+        } else if (((DAT_BuildingsState.buildings[buildingIDOrY].buildingType == OpenSHC::Map::Buildings::BT_BLACKSMITH)
+                       && (workerIDOrPosition = (int)DAT_BuildingsState.buildings[buildingIDOrY].workerID[0],
                            workerIDOrPosition != 0))
-            && ((DAT_UnitsState::instance.units[workerIDOrPosition].state.generic
+            && ((DAT_UnitsState.units[workerIDOrPosition].state.generic
                     == (OpenSHC::Map::Units::States::US_STAND_UPUnk | OpenSHC::Map::Units::States::US_IDLEUnk)
-                && (paused = MACRO_CALL(OpenSHC::Map::Units_Func::CheckUnitProductionPaused)(workerIDOrPosition),
-                    paused == FALSE)))) {
+                && (paused = OpenSHC::Map::Units::CheckUnitProductionPaused(workerIDOrPosition), paused == FALSE)))) {
             // "Not producing - No Iron"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
-                OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 12, DAT_MenuHandlerState::instance.x + 175,
-                DAT_MenuHandlerState::instance.y + 505, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
+            DAT_TextManagerObject.renderText2(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 12,
+                DAT_MenuHandlerState.x + 175, DAT_MenuHandlerState.y + 505, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE);
         } else {
             blendStrength = 0;
             paused = FALSE;
             fontSizeOrBlendStrength = 18;
             color = 0;
             alignment = OpenSHC::Text::TTA_LEFT;
-            workerIDOrPosition = DAT_MenuHandlerState::instance.y + 505;
-            xOrFontSize = DAT_MenuHandlerState::instance.x + 175;
+            workerIDOrPosition = DAT_MenuHandlerState.y + 505;
+            xOrFontSize = DAT_MenuHandlerState.x + 175;
             // "Producing:"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 3),
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 3),
                 xOrFontSize, workerIDOrPosition, alignment, color, fontSizeOrBlendStrength, paused, blendStrength);
-            switch (DAT_BuildingsState::instance.buildings[buildingIDOrY].producedItemTypeNext) {
+            switch (DAT_BuildingsState.buildings[buildingIDOrY].producedItemTypeNext) {
             case OpenSHC::Game::Resources::RT_SWORD:
                 _textNumInGroup = 5;
                 break;
@@ -113,11 +102,11 @@ namespace UI {
             fontSizeOrBlendStrength = 18;
             color = 0;
             alignment = OpenSHC::Text::TTA_LEFT;
-            workerIDOrPosition = DAT_MenuHandlerState::instance.y + 505;
-            xOrFontSize = DAT_MenuHandlerState::instance.x + 180;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, _textNumInGroup),
+            workerIDOrPosition = DAT_MenuHandlerState.y + 505;
+            xOrFontSize = DAT_MenuHandlerState.x + 180;
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                    OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, _textNumInGroup),
                 xOrFontSize, workerIDOrPosition, alignment, color, fontSizeOrBlendStrength, paused, blendStrength);
         }
         blendStrength = 0;
@@ -125,14 +114,13 @@ namespace UI {
         fontSizeOrBlendStrength = 18;
         color = 0;
         alignment = OpenSHC::Text::TTA_LEFT;
-        workerIDOrPosition = DAT_MenuHandlerState::instance.y + 530;
-        xOrFontSize = DAT_MenuHandlerState::instance.x + 175;
+        workerIDOrPosition = DAT_MenuHandlerState.y + 530;
+        xOrFontSize = DAT_MenuHandlerState.x + 175;
         // "Next:"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 4),
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 4),
             xOrFontSize, workerIDOrPosition, alignment, color, fontSizeOrBlendStrength, paused, blendStrength);
-        switch (DAT_BuildingsState::instance.buildings[buildingIDOrY].producedItemType) {
+        switch (DAT_BuildingsState.buildings[buildingIDOrY].producedItemType) {
         case OpenSHC::Game::Resources::RT_SWORD:
             _textNumInGroup = 5;
             break;
@@ -156,11 +144,10 @@ namespace UI {
         xOrFontSize = 18;
         color = 0;
         alignment = OpenSHC::Text::TTA_LEFT;
-        buildingIDOrY = DAT_MenuHandlerState::instance.y + 530;
-        workerIDOrPosition = DAT_MenuHandlerState::instance.x + 180;
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, _textNumInGroup),
+        buildingIDOrY = DAT_MenuHandlerState.y + 530;
+        workerIDOrPosition = DAT_MenuHandlerState.x + 180;
+        DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                     OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, _textNumInGroup),
             workerIDOrPosition, buildingIDOrY, alignment, color, xOrFontSize, paused, fontSizeOrBlendStrength);
     }
 

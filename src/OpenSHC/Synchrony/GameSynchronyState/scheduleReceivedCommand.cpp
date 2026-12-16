@@ -18,27 +18,25 @@ namespace Synchrony {
     {
         if (this->DAT_GameCommandArrayIndex < countof(this->DAT_GameCommandArray)) {
             if (commandCategory == 77) {
-                DAT_GameSynchronyState::instance.unknownIncrementBy40_01 += 40;
-                uint const playerID = MACRO_CALL_MEMBER(
-                    Synchrony::GameSynchronyState_Func::translateMultiplayerIDsIntoPlayerIDs, this)(dxPlayerHandle);
-                if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                    this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].time
-                        = DAT_GameCore::instance.mapTimeInTicks + 1;
+                DAT_GameSynchronyState.unknownIncrementBy40_01 += 40;
+                uint const playerID = this->translateMultiplayerIDsIntoPlayerIDs(dxPlayerHandle);
+                if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                    this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].time = DAT_GameCore.mapTimeInTicks + 1;
                 }
             }
             if (time) {
-                if ((int)time <= (int)DAT_GameCore::instance.mapTimeInTicks) {
+                if ((int)time <= (int)DAT_GameCore.mapTimeInTicks) {
                     this->lateCommandPenalty += 2;
                 } else {
-                    if ((int)(time - DAT_GameCore::instance.mapTimeInTicks)
+                    if ((int)(time - DAT_GameCore.mapTimeInTicks)
                         < (int)this->DAT_LagIndicatorPerPlayer[this->currentPlayerSlotID]) {
                         this->DAT_LagIndicatorPerPlayer[this->currentPlayerSlotID]
-                            = (short)time - (short)DAT_GameCore::instance.mapTimeInTicks;
+                            = (short)time - (short)DAT_GameCore.mapTimeInTicks;
                     }
                 }
             }
             this->DAT_CurrentGameCommandID = this->DAT_GameCommandArrayIndex;
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            DAT_LowLevelMemory.fillMemory_ByteValue(
                 1260, 0, &this->DAT_GameCommandArray[this->DAT_GameCommandArrayIndex].parameters);
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].stateUnk = Synchrony::GCS_UNPROCESSED;
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk = dxPlayerHandle;
@@ -46,22 +44,21 @@ namespace Synchrony {
             this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].time = time;
             this->DAT_CommandParameterOffset = 0;
             this->DAT_CommandActionPlan = Synchrony::GCS_SCHEDULE_RECEIVED_COMMAND;
-            ((void (*)())DAT_ProtocolDefinedData::instance
+            ((void (*)())DAT_ProtocolDefinedData
                     .commandFunctions[this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].commandType])();
             if (0 < (int)this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].time) {
-                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(this->DAT_CommandSize,
-                    address, &this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].parameters);
+                DAT_LowLevelMemory.copyData(this->DAT_CommandSize, address,
+                    &this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].parameters);
                 this->DAT_GameCommandArrayIndex++;
                 if (this->DAT_GameCommandArrayIndex >= countof(this->DAT_GameCommandArray)) {
                     this->DAT_GameCommandArrayIndex = 0;
                 }
             } else {
-                MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+                DAT_LowLevelMemory.copyData(
                     this->DAT_CommandSize, address, (void*)this->DAT_GameCommandFixedParameterLocation);
                 Synchrony::GameCommand* command = &this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID];
-                this->protocolInvokerPlayerID
-                    = MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::translateMultiplayerIDsIntoPlayerIDs, this)(
-                        this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk);
+                this->protocolInvokerPlayerID = this->translateMultiplayerIDsIntoPlayerIDs(
+                    this->DAT_GameCommandArray[this->DAT_CurrentGameCommandID].playerUnk);
                 this->DAT_GameCommandParam5 = 0;
                 this->DAT_GameCommandParam4 = 0;
                 this->DAT_GameCommandParam3 = 0;
@@ -70,9 +67,8 @@ namespace Synchrony {
                 this->DAT_GameCommandParam0 = 0;
                 this->DAT_CommandActionPlan = Synchrony::GCS_EXECUTE;
                 this->DAT_CommandParameterOffset = 0;
-                ((void (*)())DAT_ProtocolDefinedData::instance.commandFunctions[command->commandType])();
-                MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::clearGameCommandEntry, this)(
-                    this->DAT_CurrentGameCommandID);
+                ((void (*)())DAT_ProtocolDefinedData.commandFunctions[command->commandType])();
+                this->clearGameCommandEntry(this->DAT_CurrentGameCommandID);
             }
         }
     }

@@ -11,11 +11,9 @@
 #include "WinDef.h"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x0242746C
-// StructResolver::Instance<unsigned long,37909612>::instance
+// OpenSHC::DWORD_0242746c
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(DWORD, false, Address::SHC_3BB0A8C1_0x0242746C) DWORD_0242746c;
+extern DWORD DWORD_0242746c;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x0242746C);

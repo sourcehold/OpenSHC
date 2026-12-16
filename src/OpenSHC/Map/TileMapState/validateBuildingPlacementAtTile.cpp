@@ -19,10 +19,9 @@ namespace Map {
     void TileMapState::validateBuildingPlacementAtTile(int playerID, int x, int y)
     {
         this->buildingPlacementFail = FALSE;
-        int tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        int tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
         int buildingID = this->BuildingLayer[tile];
-        if (buildingID <= 0
-            || (DAT_BuildingsState::instance.buildings[buildingID].owner != playerID && playerID != 0)) {
+        if (buildingID <= 0 || (DAT_BuildingsState.buildings[buildingID].owner != playerID && playerID != 0)) {
             this->buildingPlacementFail = TRUE;
         }
         if ((this->LogicLayer[tile] & L_WALL_OR_GATEHOUSE) != 0 && this->BuildingLayer[tile] == 0) {
@@ -32,28 +31,20 @@ namespace Map {
             this->buildingPlacementFail = FALSE;
         }
         if ((this->LogicLayer[tile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) == 0
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                != OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                != OpenSHC::Map::Buildings::BT_GATEHOUSESMALL
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_WOODGATE1
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_WOODGATE2
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_KEEPDOOR
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_DRAWBRIDGE
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_CAMPGROUND
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                != OpenSHC::Map::Buildings::BT_PARADEGROUND
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                != OpenSHC::Map::Buildings::BT_PARADEGROUND2
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                != OpenSHC::Map::Buildings::BT_PARADEGROUND3
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                != OpenSHC::Map::Buildings::BT_PARADEGROUND4
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                != OpenSHC::Map::Buildings::BT_PARADEGROUND5
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_CAMPFIRE
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                != OpenSHC::Map::Buildings::BT_KILLINGPIT) {
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSESMALL
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_WOODGATE1
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_WOODGATE2
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_KEEPDOOR
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_DRAWBRIDGE
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_CAMPGROUND
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_PARADEGROUND
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_PARADEGROUND2
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_PARADEGROUND3
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_PARADEGROUND4
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_PARADEGROUND5
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_CAMPFIRE
+            && DAT_BuildingsState.buildings[buildingID].buildingType != OpenSHC::Map::Buildings::BT_KILLINGPIT) {
             this->buildingPlacementFail = TRUE;
         }
         this->cursorTargetID = buildingID;

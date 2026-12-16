@@ -15,8 +15,7 @@ namespace Synchrony {
     {
         int _count = this->DPLAY_SessionsCount;
         for (int _index = 0; _index < _count; ++_index) {
-            BOOLEnum _equality
-                = MACRO_CALL(OS_Func::isEqualGUID)(pGUID, DAT_GameSynchronyState::instance.DPLAY_SessionGUIDs[_index]);
+            BOOLEnum _equality = OS::isEqualGUID(pGUID, DAT_GameSynchronyState.DPLAY_SessionGUIDs[_index]);
             if (_equality) {
                 int _offset = this->scrollBarItemOffset;
                 if ((_index <= _offset) || (_index >= _offset + 10)) {

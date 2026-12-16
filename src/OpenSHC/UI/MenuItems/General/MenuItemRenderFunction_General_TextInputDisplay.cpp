@@ -30,89 +30,76 @@ namespace UI {
         {
             // == TRUE: the original compares with 1 (a truthiness test: quick_diff 0.9664 -> 0.9365); field 3, the
             // title box, is hidden while a title is set
-            if (field == 3 && DAT_GameCore::instance.isNameEntryActive == TRUE) {
+            if (field == 3 && DAT_GameCore.isNameEntryActive == TRUE) {
                 return;
             }
-            int const cursorX = MACRO_CALL_MEMBER(
-                OpenSHC::Text::UserTextHandler_Func::getTextWidthUntilCurrentCursor, DAT_UserTextHandlerState::ptr)();
-            DAT_ButtonCurrentlyInteracting::instance = FALSE;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                AlphaAndButtonSurfaceObj::ptr)(-1, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+            int const cursorX = DAT_UserTextHandlerState.getTextWidthUntilCurrentCursor();
+            DAT_ButtonCurrentlyInteracting = FALSE;
+            AlphaAndButtonSurfaceObj.renderBasicButton(-1, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
             // the cursor at the typing position, then the text 6 pixels in from the corner
             // the text in each case, merged but for the index (one call after the switch: quick_diff 0.9664 -> 0.9365)
             switch (field) {
             case 0: {
                 // fields 0 and 1 show the cursor only while their text is the one being typed
-                if (DAT_UserTextHandlerState::instance.textArrayIndex == OpenSHC::Text::TAIT_FIVE__NUMERIC_DOT) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance + 6 + cursorX, DAT_ButtonY::instance + 3,
-                        DAT_ButtonX::instance + 7 + cursorX, DAT_ButtonY::instance + DAT_ButtonH::instance - 4,
-                        COL_DARK_LIME::instance.shortValue);
+                if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_FIVE__NUMERIC_DOT) {
+                    DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 6 + cursorX, DAT_ButtonY + 3,
+                        DAT_ButtonX + 7 + cursorX, DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
                 }
-                int const textY = DAT_ButtonY::instance + 6;
-                int const textX = DAT_ButtonX::instance + 6;
-                char* const text = MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer,
-                    DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_FIVE__NUMERIC_DOT);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                int const textY = DAT_ButtonY + 6;
+                int const textX = DAT_ButtonX + 6;
+                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_FIVE__NUMERIC_DOT);
+                DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 break;
             }
             case 1: {
-                if (DAT_UserTextHandlerState::instance.textArrayIndex == OpenSHC::Text::TAIT_SIX__NUMERIC_ONLY) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox,
-                        DAT_PencilRenderCore::ptr)(DAT_ButtonX::instance + 6 + cursorX, DAT_ButtonY::instance + 3,
-                        DAT_ButtonX::instance + 7 + cursorX, DAT_ButtonY::instance + DAT_ButtonH::instance - 4,
-                        COL_DARK_LIME::instance.shortValue);
+                if (DAT_UserTextHandlerState.textArrayIndex == OpenSHC::Text::TAIT_SIX__NUMERIC_ONLY) {
+                    DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 6 + cursorX, DAT_ButtonY + 3,
+                        DAT_ButtonX + 7 + cursorX, DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
                 }
-                int const textY = DAT_ButtonY::instance + 6;
-                int const textX = DAT_ButtonX::instance + 6;
-                char* const text = MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer,
-                    DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_SIX__NUMERIC_ONLY);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                int const textY = DAT_ButtonY + 6;
+                int const textX = DAT_ButtonX + 6;
+                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SIX__NUMERIC_ONLY);
+                DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 break;
             }
             case 2: {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                    DAT_ButtonX::instance + 6 + cursorX, DAT_ButtonY::instance + 3, DAT_ButtonX::instance + 7 + cursorX,
-                    DAT_ButtonY::instance + DAT_ButtonH::instance - 4, COL_DARK_LIME::instance.shortValue);
-                int const textY = DAT_ButtonY::instance + 6;
-                int const textX = DAT_ButtonX::instance + 6;
-                char* const text = MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer,
-                    DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_SEVEN__NUMERIC_ONLY);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 6 + cursorX, DAT_ButtonY + 3, DAT_ButtonX + 7 + cursorX,
+                    DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
+                int const textY = DAT_ButtonY + 6;
+                int const textX = DAT_ButtonX + 6;
+                char* const text
+                    = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_SEVEN__NUMERIC_ONLY);
+                DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 break;
             }
             case 3: {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                    DAT_ButtonX::instance + 6 + cursorX, DAT_ButtonY::instance + 3, DAT_ButtonX::instance + 7 + cursorX,
-                    DAT_ButtonY::instance + DAT_ButtonH::instance - 4, COL_DARK_LIME::instance.shortValue);
-                int const textY = DAT_ButtonY::instance + 6;
-                int const textX = DAT_ButtonX::instance + 6;
-                char* const text = MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer,
-                    DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_ZERO);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 6 + cursorX, DAT_ButtonY + 3, DAT_ButtonX + 7 + cursorX,
+                    DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
+                int const textY = DAT_ButtonY + 6;
+                int const textX = DAT_ButtonX + 6;
+                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO);
+                DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                 break;
             }
             case 4: {
                 // outside the main menu this field is drawn on the map's surface
-                if (DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_MAIN_MENU) {
-                    DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                    DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                if (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_MAIN_MENU) {
+                    DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                    DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                    DAT_ButtonX::instance + 6 + cursorX, DAT_ButtonY::instance + 3, DAT_ButtonX::instance + 7 + cursorX,
-                    DAT_ButtonY::instance + DAT_ButtonH::instance - 4, COL_DARK_LIME::instance.shortValue);
-                int const textY = DAT_ButtonY::instance + 6;
-                int const textX = DAT_ButtonX::instance + 6;
-                char* const text = MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer,
-                    DAT_UserTextHandlerState::ptr)(OpenSHC::Text::TAIT_ZERO);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+                DAT_PencilRenderCore.drawColorBox(DAT_ButtonX + 6 + cursorX, DAT_ButtonY + 3, DAT_ButtonX + 7 + cursorX,
+                    DAT_ButtonY + DAT_ButtonH - 4, COL_DARK_LIME.shortValue);
+                int const textY = DAT_ButtonY + 6;
+                int const textX = DAT_ButtonX + 6;
+                char* const text = DAT_UserTextHandlerState.getTextArrayPointer(OpenSHC::Text::TAIT_ZERO);
+                DAT_TextManagerObject.renderTextToScreen(
                     text, textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
-                DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                DAT_TextManagerObject::instance.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_TextManagerObject.textSurfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 break;
             }
             }

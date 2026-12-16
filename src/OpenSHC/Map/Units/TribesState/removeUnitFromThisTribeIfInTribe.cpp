@@ -12,9 +12,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00522630
         void TribesState::removeUnitFromThisTribeIfInTribe(int unitID, int tribeID)
         {
-            if (DAT_UnitsState::instance.units[unitID].tribeID == 0
+            if (DAT_UnitsState.units[unitID].tribeID == 0
                 && (this->tribes[tribeID].unitSelectionBitMasked[unitID / 16]
-                       & DAT_UnitSelectionDefinedData::instance.BitMaskHelper[unitID % 16])
+                       & DAT_UnitSelectionDefinedData.BitMaskHelper[unitID % 16])
                     == 0) {
                 return;
             }
@@ -28,11 +28,11 @@ namespace Map {
             int const wordIndex = unitID / 16;
             int const bitIndex = unitID % 16;
             this->tribes[tribeID].unitSelectionBitMasked[wordIndex]
-                &= DAT_UnitSelectionDefinedData::instance.BitMaskHelper2[bitIndex];
-            if (DAT_UnitsState::instance.units[unitID].tribeID == tribeID) {
-                DAT_UnitsState::instance.units[unitID].selectionTargetUnitID = 0;
-                DAT_UnitsState::instance.units[unitID].tribeID = 0;
-                DAT_UnitsState::instance.units[unitID].idInTribe = 0;
+                &= DAT_UnitSelectionDefinedData.BitMaskHelper2[bitIndex];
+            if (DAT_UnitsState.units[unitID].tribeID == tribeID) {
+                DAT_UnitsState.units[unitID].selectionTargetUnitID = 0;
+                DAT_UnitsState.units[unitID].tribeID = 0;
+                DAT_UnitsState.units[unitID].idInTribe = 0;
             }
             if (this->tribes[tribeID].selectionTargetUnitID == unitID) {
                 this->tribes[tribeID].selectionTargetUnitID = -1;

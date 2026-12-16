@@ -71,8 +71,7 @@ namespace IO {
             strcpy(this->resourceFileNameArray[resourceType], S_MAPS__005A64C4);
             strcat(this->resourceFileNameArray[resourceType], shortFileName);
 
-            if (MACRO_CALL_MEMBER(ResourceManager_Func::doesFileExist, this)(
-                    this->resourceFileNameArray[resourceType])) {
+            if (this->doesFileExist(this->resourceFileNameArray[resourceType])) {
                 return;
             }
             // NOTE: Requires direct, non-resolved calls due to copy elision.

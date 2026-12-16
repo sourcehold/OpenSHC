@@ -10,11 +10,11 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004BC5F0
     void Tutorial::InitTutorialStepTransition(int transition)
     {
-        DWORD_00df5548::instance = timeGetTime();
-        DAT_00df5540::instance = transition;
-        DAT_00df5544::instance = 1;
+        DWORD_00df5548 = timeGetTime();
+        DAT_00df5540 = transition;
+        DAT_00df5544 = 1;
         if (transition == 1) {
-            DAT_00df5544::instance = 31;
+            DAT_00df5544 = 31;
         }
     }
 

@@ -16,11 +16,9 @@ namespace Map {
             for (int entityID = 1; entityID < this->maxEntityCount; entityID++) {
                 if (this->entityArray[entityID].logicalState == OpenSHC::Map::Entities::Enums::ELS_ACTIVE
                     && this->entityArray[entityID].entityType == OpenSHC::Map::Entities::ET_BRAZIER) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(
+                    DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                         unitX, unitY, this->entityArray[entityID].xPosition, this->entityArray[entityID].yPosition);
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh <= 3
+                    if (DAT_DirectionAlgorithmState.distanceHigh <= 3
                         && abs(unitZ - this->entityArray[entityID].height) < 45) {
                         return TRUE;
                     }

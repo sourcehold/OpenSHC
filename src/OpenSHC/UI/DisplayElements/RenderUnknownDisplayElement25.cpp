@@ -23,11 +23,11 @@ namespace UI {
         {
             int column = 0;
             for (int player = 1; player < 9; ++player) {
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[player] == -1) {
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] == -1) {
                     continue;
                 }
                 char name[100];
-                strncpy(name, DAT_GameSynchronyState::instance.DAT_PlayerNames[player], 99);
+                strncpy(name, DAT_GameSynchronyState.DAT_PlayerNames[player], 99);
                 name[99] = '\0';
                 int const nameLength = strlen(name);
                 int nameWidth = 0;
@@ -35,35 +35,32 @@ namespace UI {
                     if (name[i] == '\n') {
                         name[i] = ' ';
                     }
-                    nameWidth += MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::getCharWidth, DAT_TextManagerObject::ptr)(name[i], 18);
+                    nameWidth += DAT_TextManagerObject.getCharWidth(name[i], 18);
                     if (nameWidth > 170) {
                         name[i] = '\0';
                         break;
                     }
                 }
-                DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox, DAT_PencilRenderCore::ptr)(
+                DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_PencilRenderCore.drawBlendedBlackBox(
                     posX + column * 200 - 95, posY - 5, posX + column * 200 + 95, posY + 50, 16);
-                DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow,
-                    DAT_TextManagerObject::ptr)(name, posX + column * 200, posY, OpenSHC::Text::TTA_CENTER,
-                    DAT_RenderingDefinedData::instance
-                        .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[player]],
-                    0, 18, FALSE, 0);
+                DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_TextManagerObject.renderInGameTextWithShadow(name, posX + column * 200, posY,
+                    OpenSHC::Text::TTA_CENTER,
+                    DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0, 18,
+                    FALSE, 0);
                 int numberWidth;
-                if ((int)DAT_GameSynchronyState::instance.skirmishPoints >= 1000000) {
+                if ((int)DAT_GameSynchronyState.skirmishPoints >= 1000000) {
                     numberWidth = 77;
-                } else if ((int)DAT_GameSynchronyState::instance.skirmishPoints >= 100000) {
+                } else if ((int)DAT_GameSynchronyState.skirmishPoints >= 100000) {
                     numberWidth = 66;
-                } else if ((int)DAT_GameSynchronyState::instance.skirmishPoints >= 10000) {
+                } else if ((int)DAT_GameSynchronyState.skirmishPoints >= 10000) {
                     numberWidth = 55;
-                } else if ((int)DAT_GameSynchronyState::instance.skirmishPoints >= 1000) {
+                } else if ((int)DAT_GameSynchronyState.skirmishPoints >= 1000) {
                     numberWidth = 44;
-                } else if ((int)DAT_GameSynchronyState::instance.skirmishPoints >= 100) {
+                } else if ((int)DAT_GameSynchronyState.skirmishPoints >= 100) {
                     numberWidth = 33;
-                } else if ((int)DAT_GameSynchronyState::instance.skirmishPoints >= 10) {
+                } else if ((int)DAT_GameSynchronyState.skirmishPoints >= 10) {
                     numberWidth = 22;
                 } else {
                     numberWidth = 11;
@@ -74,15 +71,12 @@ namespace UI {
                 // the column's offset in a local of its own puts its sum in front of the loop's start value
                 int const columnX = column * 200;
                 for (int digitOffsetX = 77; digitOffsetX >= 0; digitOffsetX -= 11) {
-                    int const digitValue
-                        = (DAT_GameState::instance.playerDataArray[player].field_0x229c / divisor) % 10;
+                    int const digitValue = (DAT_GameState.playerDataArray[player].field_0x229c / divisor) % 10;
                     if (digitValue != 0 || numberStarted || digit == 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                            digitValue, posX + columnX + numberWidth / 2 - digitOffsetX, posY + 25,
-                            OpenSHC::Text::TTA_RIGHT,
-                            DAT_RenderingDefinedData::instance
-                                .ColorArray[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[player]],
-                            0, 17, FALSE, 0);
+                        DAT_TextManagerObject.renderNumber2(digitValue, posX + columnX + numberWidth / 2 - digitOffsetX,
+                            posY + 25, OpenSHC::Text::TTA_RIGHT,
+                            DAT_RenderingDefinedData.ColorArray[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]], 0,
+                            17, FALSE, 0);
                         numberStarted = TRUE;
                     }
                     divisor /= 10;

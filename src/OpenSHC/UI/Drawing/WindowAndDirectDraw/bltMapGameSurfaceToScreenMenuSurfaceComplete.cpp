@@ -12,20 +12,19 @@ namespace UI {
         {
             RECT sourceRect;
             RECT destinationRect;
-            sourceRect.left = DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX;
-            sourceRect.top = DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY;
+            sourceRect.left = DAT_ViewportRenderState.viewportState.currentCameraOffsetX;
+            sourceRect.top = DAT_ViewportRenderState.viewportState.currentCameraOffsetY;
             // The original reads these fields through the global instance, not through this.
-            sourceRect.right = DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX
-                + DAT_WindowAndDirectDraw::instance.resolutionX;
+            sourceRect.right
+                = DAT_ViewportRenderState.viewportState.currentCameraOffsetX + DAT_WindowAndDirectDraw.resolutionX;
             // 128 is the height of the bottom panel
-            sourceRect.bottom = DAT_WindowAndDirectDraw::instance.resolutionY - 128
-                + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY;
-            destinationRect.bottom = DAT_WindowAndDirectDraw::instance.resolutionY - 128;
-            destinationRect.right = DAT_WindowAndDirectDraw::instance.resolutionX;
+            sourceRect.bottom = DAT_WindowAndDirectDraw.resolutionY - 128
+                + DAT_ViewportRenderState.viewportState.currentCameraOffsetY;
+            destinationRect.bottom = DAT_WindowAndDirectDraw.resolutionY - 128;
+            destinationRect.right = DAT_WindowAndDirectDraw.resolutionX;
             destinationRect.left = 0;
             destinationRect.top = 0;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::adjustForNotExclusiveFullscreenUnk, this)(
-                &destinationRect, &sourceRect);
+            this->adjustForNotExclusiveFullscreenUnk(&destinationRect, &sourceRect);
             this->directDrawOffscreenSurfacePointer_screenMenu->Blt(
                 &destinationRect, this->directDrawOffscreenSurfacePointer_mapGame, &sourceRect, DDBLT_WAIT, NULL);
         }

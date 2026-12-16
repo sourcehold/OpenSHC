@@ -19,14 +19,11 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00468EA0
         void PencilRenderCore::dimHorizontalLine()
         {
-            // The asm below names DAT_PencilRenderCore, which inline asm can only do once C++ code has instantiated
-            // it; sizeof does that without generating any code.
-            (void)sizeof(DAT_PencilRenderCore::instance);
             int const startX = this->drawStartX;
             int const startY = this->drawStartY;
             int const endX = this->drawEndX;
             int halvingMask;
-            if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_555) {
+            if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_555) {
                 halvingMask = HALVING_MASK_RGB555;
             } else {
                 halvingMask = HALVING_MASK_RGB565;
@@ -34,12 +31,12 @@ namespace UI {
             // Halves the brightness of row startY from startX to endX, on the global pencil's surface, not on this
             // one's. Handwritten assembly in the original, transcribed from the binary.
             __asm {
-                mov edi, DAT_PencilRenderCore::instance.surfacePtr
+                mov edi, DAT_PencilRenderCore.surfacePtr
                 mov eax, startX
                 add eax, eax
                 add edi, eax
                 mov eax, startY
-                mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+                mov edx, DAT_PencilRenderCore.horizontalByteSize
                 mul edx
                 add edi, eax
                 mov eax, startX

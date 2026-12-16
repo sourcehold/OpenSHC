@@ -23,30 +23,28 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CEFD0
     void AICState::useAITribe_0x12_toPlaceSiegeTentsAndAssignEngineers(int playerID)
     {
-        int const aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        int const aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType == OpenSHC::AI::AIT_NULL)
             return;
         int const aicIndex = aiType - 1;
-        int const aiTribeID = DAT_GameState::instance.playerDataArray[playerID]
-                                  .aiTribeIDs[OpenSHC::AI::Tribes::AITI_BREACH_BASIC_07_01];
+        int const aiTribeID
+            = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_BREACH_BASIC_07_01];
         if (aiTribeID == 0)
             return;
-        if (DAT_TribesState::instance.tribes[aiTribeID].uid
-            != DAT_GameState::instance.playerDataArray[playerID]
-                .aiTribeUIDs[OpenSHC::AI::Tribes::AITI_BREACH_BASIC_07_01])
+        if (DAT_TribesState.tribes[aiTribeID].uid
+            != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[OpenSHC::AI::Tribes::AITI_BREACH_BASIC_07_01])
             return;
 
-        int availableEngineers = DAT_TribesState::instance.tribes[aiTribeID].size;
+        int availableEngineers = DAT_TribesState.tribes[aiTribeID].size;
         int requiredEngineers;
         int totalRequiredEngineers = 0;
 
         for (int i = 0; i < 8; i++) {
             if ((&this->aics[aicIndex].SiegeEngine1)[i] <= 0)
                 break;
-            for (int j = 0; j < countof(DAT_SkirmishDefinedData::instance.SiegeEngineUnitType); j++) {
-                if ((&this->aics[aicIndex].SiegeEngine1)[i]
-                    == DAT_SkirmishDefinedData::instance.SiegeEngineUnitType[j]) {
-                    requiredEngineers = DAT_SkirmishDefinedData::instance.SiegeEngineTypeRequiredEngineers[j];
+            for (int j = 0; j < countof(DAT_SkirmishDefinedData.SiegeEngineUnitType); j++) {
+                if ((&this->aics[aicIndex].SiegeEngine1)[i] == DAT_SkirmishDefinedData.SiegeEngineUnitType[j]) {
+                    requiredEngineers = DAT_SkirmishDefinedData.SiegeEngineTypeRequiredEngineers[j];
                     break;
                 }
             }
@@ -58,21 +56,20 @@ namespace AI {
         if (totalRequiredEngineers <= 0)
             return;
 
-        for (; DAT_TribesState::instance.tribes[aiTribeID].size != 0; totalRequiredEngineers--) {
+        for (; DAT_TribesState.tribes[aiTribeID].size != 0; totalRequiredEngineers--) {
             if (totalRequiredEngineers <= 0)
                 break;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::popUnitFromTribe, DAT_TribesState::ptr)(aiTribeID);
+            DAT_TribesState.popUnitFromTribe(aiTribeID);
         }
 
         MappersEnum siegeEngineType;
         for (int i = 0; i < 8; i++) {
             if ((&this->aics[aicIndex].SiegeEngine1)[i] <= 0)
                 return;
-            for (int j = 0; j < countof(DAT_SkirmishDefinedData::instance.SiegeEngineUnitType); j++) {
-                if ((&this->aics[aicIndex].SiegeEngine1)[i]
-                    == DAT_SkirmishDefinedData::instance.SiegeEngineUnitType[j]) {
-                    requiredEngineers = DAT_SkirmishDefinedData::instance.SiegeEngineTypeRequiredEngineers[j];
-                    siegeEngineType = (MappersEnum)DAT_SkirmishDefinedData::instance.SiegeEngineCommandBuildingTypes[j];
+            for (int j = 0; j < countof(DAT_SkirmishDefinedData.SiegeEngineUnitType); j++) {
+                if ((&this->aics[aicIndex].SiegeEngine1)[i] == DAT_SkirmishDefinedData.SiegeEngineUnitType[j]) {
+                    requiredEngineers = DAT_SkirmishDefinedData.SiegeEngineTypeRequiredEngineers[j];
+                    siegeEngineType = (MappersEnum)DAT_SkirmishDefinedData.SiegeEngineCommandBuildingTypes[j];
                     break;
                 }
             }
@@ -80,20 +77,16 @@ namespace AI {
                 return;
             availableEngineers -= requiredEngineers;
 
-            int const tribeID = MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addEngineersToSelection, this)(
-                playerID, requiredEngineers);
+            int const tribeID = this->addEngineersToSelection(playerID, requiredEngineers);
             if (tribeID == 0)
                 return;
 
-            DAT_TribesState::instance.tribes[tribeID].tribeType = OpenSHC::AI::Tribes::AITT_ENGINEERS;
-            DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType
+            DAT_TribesState.tribes[tribeID].tribeType = OpenSHC::AI::Tribes::AITT_ENGINEERS;
+            DAT_TribesState.tribes[tribeID].tribeBehaviorType
                 = OpenSHC::Map::Units::STBT_0x410_SIEGE_EQUIPMENT_CONSTRUCTION;
-            DAT_TribesState::instance.tribes[tribeID].attackWave
-                = DAT_GameState::instance.playerDataArray[playerID].currentAttackWave;
+            DAT_TribesState.tribes[tribeID].attackWave = DAT_GameState.playerDataArray[playerID].currentAttackWave;
 
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Units::TroopValueState_Func::placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers,
-                DAT_TroopValueState::ptr)(tribeID, siegeEngineType, 60,
+            DAT_TroopValueState.placeSiegeTentOrTunnelAtSuitableLocationAndAssignEngineers(tribeID, siegeEngineType, 60,
                 OpenSHC::Map::Units::UIT_CONSTRUCT_SIEGE_EQUIPMENTOIL_DUTYENGINEERRELATED);
         }
     }

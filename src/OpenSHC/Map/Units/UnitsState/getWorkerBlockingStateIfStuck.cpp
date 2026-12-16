@@ -37,7 +37,7 @@ namespace Map {
                     return OpenSHC::Map::Units::States::WBS_STOCKPILE_FULL;
                 }
                 if (_state == OpenSHC::Map::Units::States::USWC_RESTING) {
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::findTree, DAT_LandscapeState::ptr)(
+                    if (DAT_LandscapeState.findTree(
                             this->units[unitID].owner, this->units[unitID].x, this->units[unitID].y)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
@@ -50,9 +50,8 @@ namespace Map {
                 case OpenSHC::Map::Units::States::USF_AWAITING_STORE_SPACE:
                     return OpenSHC::Map::Units::States::WBS_ARMOURY_FULL;
                 case OpenSHC::Map::Units::States::USF_WAITING_OR_RESTING:
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
-                            DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_WOOD, 1, this->units[unitID].owner)
+                    if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
+                            OpenSHC::Game::Resources::RT_WOOD, 1, this->units[unitID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
@@ -64,8 +63,7 @@ namespace Map {
                     return OpenSHC::Map::Units::States::WBS_GRANARY_FULL;
                 }
                 if (_state == OpenSHC::Map::Units::States::USH_RESTING_7) {
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::findNearestShootableDeer, this)(unitID)
-                        != 0) {
+                    if (this->findNearestShootableDeer(unitID) != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
                     return OpenSHC::Map::Units::States::WBS_NO_DEER;
@@ -101,9 +99,8 @@ namespace Map {
             case OpenSHC::Map::Units::UT_MILLER:
                 switch (_state) {
                 case OpenSHC::Map::Units::States::USM_WAITING_1:
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
-                            DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_WHEAT, 1, this->units[unitID].owner)
+                    if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
+                            OpenSHC::Game::Resources::RT_WHEAT, 1, this->units[unitID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
@@ -116,12 +113,10 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::USB_WAITING_0:
                 case OpenSHC::Map::Units::States::USB_WAITING_1:
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingResourceAmountByUid,
-                            DAT_BuildingsState::ptr)(
-                            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1,
-                            DAT_BuildingsState::instance
-                                .buildings[DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance]
-                                        .workplaceBuildingID_1]
+                    if (DAT_BuildingsState.getBuildingResourceAmountByUid(
+                            DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1,
+                            DAT_BuildingsState
+                                .buildings[DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1]
                                 .uid,
                             OpenSHC::Game::Resources::RT_FLOUR)
                         != 0) {
@@ -135,10 +130,8 @@ namespace Map {
             case OpenSHC::Map::Units::UT_BREWER:
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_IDLEUnk:
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
-                            DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_HOPS, 1,
-                            DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].owner)
+                    if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
+                            OpenSHC::Game::Resources::RT_HOPS, 1, DAT_UnitsState.units[DAT_CurrentUnitSlotID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
@@ -150,9 +143,8 @@ namespace Map {
             case OpenSHC::Map::Units::UT_POLETURNER:
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_IDLEUnk:
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
-                            DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_WOOD, 1, this->units[unitID].owner)
+                    if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
+                            OpenSHC::Game::Resources::RT_WOOD, 1, this->units[unitID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
@@ -165,9 +157,8 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_IDLEUnk:
                 case OpenSHC::Map::Units::States::US_STATE_9Unk:
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
-                            DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_IRON, 1, this->units[unitID].owner)
+                    if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
+                            OpenSHC::Game::Resources::RT_IRON, 1, this->units[unitID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
@@ -180,9 +171,8 @@ namespace Map {
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_IDLEUnk:
                 case OpenSHC::Map::Units::States::US_STATE_9Unk:
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
-                            DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_IRON, 1, this->units[unitID].owner)
+                    if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
+                            OpenSHC::Game::Resources::RT_IRON, 1, this->units[unitID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }
@@ -194,7 +184,7 @@ namespace Map {
             case OpenSHC::Map::Units::UT_TANNER:
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_IDLEUnk:
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::findNearestIdleCowForPlayer, this)(
+                    if (this->findNearestIdleCowForPlayer(
                             this->units[unitID].owner, this->units[unitID].x, this->units[unitID].y)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
@@ -212,9 +202,8 @@ namespace Map {
             case OpenSHC::Map::Units::UT_INNKEEPER:
                 switch (_state) {
                 case OpenSHC::Map::Units::States::US_IDLEUnk:
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getStorageBuildingForResourceTypeAndAmount,
-                            DAT_BuildingsState::ptr)(OpenSHC::Game::Resources::RT_ALE, 1, this->units[unitID].owner)
+                    if (DAT_BuildingsState.getStorageBuildingForResourceTypeAndAmount(
+                            OpenSHC::Game::Resources::RT_ALE, 1, this->units[unitID].owner)
                         != 0) {
                         return OpenSHC::Map::Units::States::WBS_NONE;
                     }

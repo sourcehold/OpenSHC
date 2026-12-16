@@ -11,18 +11,11 @@
 #include "OpenSHC/UI/MenuModalComposition.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x02403678
-// StructResolver::ConstructedInstance<OpenSHC::UI::MenuModalComposition,37762680>::instance
+// OpenSHC::DAT_MenuModalComposition2
 
 namespace OpenSHC {
 
 using OpenSHC::UI::MenuModalComposition;
 
-MACRO_STRUCT_RESOLVER(MenuModalComposition, false, Address::SHC_3BB0A8C1_0x02403678) DAT_MenuModalComposition2;
+extern MenuModalComposition DAT_MenuModalComposition2;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x02403678);
-
-// Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.
-template <>
-struct StructResolver::Instance<OpenSHC::UI::MenuModalComposition, Address::SHC_3BB0A8C1_0x02403678>
-    : StructResolver::ConstructedInstance<OpenSHC::UI::MenuModalComposition, Address::SHC_3BB0A8C1_0x02403678> {};

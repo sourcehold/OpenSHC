@@ -11,7 +11,7 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0043E5F0
     int Helpers::SomeGoldRelatedComputation()
     {
-        int const gold = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+        int const gold = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                              .currentResources[Game::Resources::RT_GOLD];
         if (gold == 0) {
             return 29;
@@ -20,13 +20,11 @@ namespace UI {
             return 32;
         }
         int const blessed
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                  .blessedPeoplePercentage;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].blessedPeoplePercentage;
         if (blessed >= 80) {
             return 23;
         }
-        int const inns = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                             .workingInnsCount;
+        int const inns = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].workingInnsCount;
         if (inns >= 3) {
             return 27;
         }
@@ -48,14 +46,11 @@ namespace UI {
         if (gold < 500) {
             return 30;
         }
-        if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .totalEnemyUnitsCount
-            > 4) {
+        if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].totalEnemyUnitsCount > 4) {
             return 36;
         }
         int const population
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                  .currentPopulation;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].currentPopulation;
         if (population == 0) {
             return 34;
         }

@@ -24,19 +24,17 @@ namespace Map {
         int tileIndex = 0;
 
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(tileIndex, size);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
+            this->getBuildingSizeIndexMappingData(tileIndex, size);
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
             this->LogicLayer[tile] &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_BUILDING | L_STAIRS | L_CRENEL_VARIATIONUnk
                 | L_KEEP_NON_MANOR_HOUSE);
             this->BuildingLayer[tile] = 0;
             this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(
-                DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile], tile);
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(
+                DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile], tile);
             int unitID = this->UnitLayer[tile];
-            if (unitID != 0 && DAT_UnitsState::instance.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TOWER) {
-                DAT_UnitsState::instance.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
+            if (unitID != 0 && DAT_UnitsState.units[unitID].unitType == OpenSHC::Map::Units::UT_S_TOWER) {
+                DAT_UnitsState.units[unitID].state.generic = OpenSHC::Map::Units::States::US_DISAPPEAR;
             }
             tileIndex++;
         } while (tileIndex < this->constructionTileCount);

@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF5578
-// StructResolver::Instance<int,14636408>::instance
+// OpenSHC::TUT_RotateMapHappened
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(int, false, Address::SHC_3BB0A8C1_0x00DF5578) TUT_RotateMapHappened;
+extern int TUT_RotateMapHappened;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF5578);

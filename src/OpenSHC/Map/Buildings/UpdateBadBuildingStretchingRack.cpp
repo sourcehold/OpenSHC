@@ -16,26 +16,23 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00419290
     void Buildings::UpdateBadBuildingStretchingRack()
     {
-        int owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].playerColorUnk = 0;
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        int const buildingID = DAT_CurrentBuildingID::instance;
+        int owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].playerColorUnk = 0;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        int const buildingID = DAT_CurrentBuildingID;
         // indexing by the global rather than buildingID is required for 100% match
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].renderBlendStrength = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updateBuildingSignpostCounter,
-            DAT_BuildingsState::ptr)(buildingID, 1);
-        short* renderPtr = &DAT_BuildingsState::instance.buildings[buildingID].renderAnimation;
-        *renderPtr = DAT_GameState::instance.playerDataArray[owner].fearFactorLevel <= -3;
-        DAT_BuildingsState::instance.buildings[buildingID].animationFrame
-            = (char)DAT_BuildingDefinedData::instance.BadBuildingStretchingRackAnimationFrames
-                  [DAT_BuildingsState::instance.buildings[buildingID].animationIndex];
-        if (DAT_BuildingsState::instance.buildings[buildingID].animationFrame <= 0) {
-            DAT_BuildingsState::instance.buildings[buildingID].animationIndex = 0;
-            DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 1;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
+        DAT_BuildingsState.buildings[buildingID].renderBlendStrength = 0;
+        DAT_BuildingsState.updateBuildingSignpostCounter(buildingID, 1);
+        short* renderPtr = &DAT_BuildingsState.buildings[buildingID].renderAnimation;
+        *renderPtr = DAT_GameState.playerDataArray[owner].fearFactorLevel <= -3;
+        DAT_BuildingsState.buildings[buildingID].animationFrame
+            = (char)DAT_BuildingDefinedData
+                  .BadBuildingStretchingRackAnimationFrames[DAT_BuildingsState.buildings[buildingID].animationIndex];
+        if (DAT_BuildingsState.buildings[buildingID].animationFrame <= 0) {
+            DAT_BuildingsState.buildings[buildingID].animationIndex = 0;
+            DAT_BuildingsState.buildings[buildingID].animationFrame = 1;
         }
     }
 

@@ -20,23 +20,21 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00427110
         void MpConnection::MenuView_MpConnection_Prepare()
         {
-            DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
-            DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+            DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+            DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "frontend_combat3.tgx"
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-                s_frontend_combat3_tgx_005a2134);
-            MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
-            int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-            int const borderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-            Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+            DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat3_tgx_005a2134);
+            UI::Helpers::LoadTGX_shc_back();
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            Menu* const menu = DAT_MenuHandlerState.currentMenu;
             menu->xPosition = borderWidth;
             menu->yPosition = borderHeight;
-            DAT_MenuHandlerState::instance.x = borderWidth;
-            DAT_MenuHandlerState::instance.y = borderHeight;
-            MACRO_CALL_MEMBER(
-                Synchrony::GameSynchronyState_Func::initializeMultiplayerLobby, DAT_GameSynchronyState::ptr)();
-            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
-                (UI::Enums::MenuModalType)DAT_GameSynchronyState::instance.nextModalDialog, FALSE);
+            DAT_MenuHandlerState.x = borderWidth;
+            DAT_MenuHandlerState.y = borderHeight;
+            DAT_GameSynchronyState.initializeMultiplayerLobby();
+            DAT_MenuModalComposition1.activateModalDialog(
+                (UI::Enums::MenuModalType)DAT_GameSynchronyState.nextModalDialog, FALSE);
         }
 
     }

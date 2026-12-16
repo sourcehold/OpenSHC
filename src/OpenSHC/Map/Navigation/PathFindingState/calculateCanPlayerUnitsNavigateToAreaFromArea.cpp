@@ -56,9 +56,9 @@ namespace Map {
                     continue;
                 }
                 if (playerID != 0
-                    && DAT_GameState::instance.mapAndTime.playerTeams[this->climbData[_index].owner]
-                        != DAT_GameState::instance.mapAndTime.playerTeams[playerID]
-                    && DAT_BuildingsState::instance.buildings[this->climbData[_index].buildingID].field_0x2c6 == 0) {
+                    && DAT_GameState.mapAndTime.playerTeams[this->climbData[_index].owner]
+                        != DAT_GameState.mapAndTime.playerTeams[playerID]
+                    && DAT_BuildingsState.buildings[this->climbData[_index].buildingID].field_0x2c6 == 0) {
                     continue;
                 }
                 _candidates[_candidateCount].visited = 0;
@@ -180,7 +180,7 @@ namespace Map {
             }
             // then with them
             this->field_0xc0 = 1;
-            DAT_PathFindingState::instance.field_0x98 = 1;
+            DAT_PathFindingState.field_0x98 = 1;
             for (_candidate = 0; _candidate < _candidateCount; _candidate++) {
                 _climbIndex = _candidates[_candidate].climbIndex;
                 _other = this->climbData[_climbIndex].area;
@@ -287,7 +287,7 @@ namespace Map {
                     }
                 }
             }
-            DAT_PathFindingState::instance.field_0x98 = 0;
+            DAT_PathFindingState.field_0x98 = 0;
             return 0;
         }
 

@@ -12,8 +12,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AF800
         void RenderInGameChatDisplayElement(int posX, int posY, DWORD elementState)
         {
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::renderInGameChat,
-                DAT_GameSynchronyState::ptr)(posX, posY, elementState);
+            DAT_GameSynchronyState.renderInGameChat(posX, posY, elementState);
         }
 
     }

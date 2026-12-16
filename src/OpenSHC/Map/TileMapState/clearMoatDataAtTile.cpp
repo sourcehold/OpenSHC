@@ -12,8 +12,7 @@ namespace Map {
     {
         for (int moatID = 0; moatID < this->currentMoatCount; moatID++) {
             if (this->moats[moatID].x == x && this->moats[moatID].y == y) {
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(Moat), 0, &this->moats[moatID]);
+                DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(Moat), 0, &this->moats[moatID]);
                 this->moatTileCount -= 1;
             }
         }

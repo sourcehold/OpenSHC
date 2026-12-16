@@ -24,19 +24,18 @@ namespace UI {
             if (this->drawingReady_0x0 != FALSE) {
                 dword const pendingBltMode = this->pendingBltMode;
                 this->pendingBltMode = 0;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+                DAT_LowLevelMemory.fillMemory_ByteValue(
                     this->byteSizeofScreenResolution, 0, (void*)((int)(this->surfacePointer_screenMenu)));
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::renderBltAndFlip, this)(1);
+                this->renderBltAndFlip(1);
                 this->pendingBltMode = pendingBltMode;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::releaseSurfacesAndDirectDraw, this)(TRUE);
+            this->releaseSurfacesAndDirectDraw(TRUE);
             this->runGameAsExclusiveFullscreen = runAsExclusiveFullscreen;
             this->currentGameResolution = resEnum;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::getDeviceCapsAndSetup, this)();
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::setupPreferredScreenResolution, this)();
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::setWindowStyleRectAndPosition, this)();
-            this->drawingReady_0x0
-                = MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::initializeDirectDraw, this)();
+            this->getDeviceCapsAndSetup();
+            this->setupPreferredScreenResolution();
+            this->setWindowStyleRectAndPosition();
+            this->drawingReady_0x0 = this->initializeDirectDraw();
             // If DirectDraw can't start in the chosen resolution, retry once in 800x600, else ask to close.
             // a do-while behind the test, not a while loop: only this form gives the original's register choice
             if (this->drawingReady_0x0 == FALSE) {
@@ -46,21 +45,16 @@ namespace UI {
                         break;
                     }
                     this->currentGameResolution = OpenSHC::Rendering::SRE_800x600;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::getDeviceCapsAndSetup, this)();
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::setupPreferredScreenResolution, this)();
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::setWindowStyleRectAndPosition, this)();
-                    this->drawingReady_0x0 = MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::initializeDirectDraw, this)();
+                    this->getDeviceCapsAndSetup();
+                    this->setupPreferredScreenResolution();
+                    this->setWindowStyleRectAndPosition();
+                    this->drawingReady_0x0 = this->initializeDirectDraw();
                 } while (this->drawingReady_0x0 == FALSE);
             }
             this->unk_resetViewportRelated = 2;
-            DAT_WindowAndDirectDraw::instance.pendingMenuRedraw = 1;
-            MACRO_CALL_MEMBER(
-                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(0);
-            MACRO_CALL_MEMBER(
-                OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(1);
+            DAT_WindowAndDirectDraw.pendingMenuRedraw = 1;
+            DAT_BinkControlState.stopBinkPlayback(0);
+            DAT_BinkControlState.stopBinkPlayback(1);
         }
 
     }

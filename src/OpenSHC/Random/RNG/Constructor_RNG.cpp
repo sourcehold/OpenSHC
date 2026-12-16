@@ -6,8 +6,8 @@ namespace Random {
     // FUNCTION: STRONGHOLDCRUSADER 0x00471810
     RNG::RNG()
     {
-        MACRO_CALL_MEMBER(RNG_Func::setTimeBasedSeed, this)();
-        MACRO_CALL_MEMBER(RNG_Func::populateRNG1040, this)();
+        this->setTimeBasedSeed();
+        this->populateRNG1040();
     }
 
     // The original folds this empty body with every other empty function into Global::DoNothing (0x00469F10).

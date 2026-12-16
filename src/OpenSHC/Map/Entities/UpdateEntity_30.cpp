@@ -11,24 +11,23 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004024F0
     void Entities::UpdateEntity_30()
     {
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unitID != 0) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2 = 0;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unitID++;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 0;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround = 1;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].unitID != 0) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2 = 0;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].unitID++;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround = 1;
             return;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].someCounter_OR_hitGround = 0;
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated >= 8) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].logicalState
-                = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 7;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].someCounter_OR_hitGround = 0;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated >= 8) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].logicalState = OpenSHC::Map::Entities::Enums::ELS_REMOVE;
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 7;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated + 1;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].imageID
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated + 9;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].blendStrength = -1;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated + 1;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].imageID
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated + 9;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].blendStrength = -1;
     }
 
 }

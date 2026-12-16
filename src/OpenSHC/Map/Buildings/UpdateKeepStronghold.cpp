@@ -15,20 +15,19 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00417AA0
     void Buildings::UpdateKeepStronghold()
     {
-        int owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].currentHealth
-            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].maxHealth;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 1;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].extraAnimationSprite1 = 27;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].someX
-            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].x + 5;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].someY
-            = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].y + 4;
-        if (((byte)DAT_GameCore::instance.mapTimeInTicks & 3) == 0
-            && DAT_GameCore::instance.gameMode_2 != Game::GM_EDITOR
-            && DAT_GameCore::instance.gameMode_2 != Game::GM_SIEGE_THAT) {
-            int pending = DAT_GameState::instance.playerDataArray[owner].startResources[15];
+        int owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentHealth
+            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].maxHealth;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 1;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].extraAnimationSprite1 = 27;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someX
+            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].x + 5;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].someY
+            = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].y + 4;
+        if (((byte)DAT_GameCore.mapTimeInTicks & 3) == 0 && DAT_GameCore.gameMode_2 != Game::GM_EDITOR
+            && DAT_GameCore.gameMode_2 != Game::GM_SIEGE_THAT) {
+            int pending = DAT_GameState.playerDataArray[owner].startResources[15];
             if (pending > 0) {
                 int chunk = 1;
                 if (pending > 1000) {
@@ -36,14 +35,14 @@ namespace Map {
                 } else if (pending > 100) {
                     chunk = 10;
                 }
-                DAT_GameState::instance.playerDataArray[owner].startResources[15] = pending - chunk;
-                DAT_GameState::instance.playerDataArray[owner].currentResources[15] += chunk;
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].resourceRelatedCountDown = 100;
-                DAT_GameState::instance.playerDataArray[owner].beforeLastMonthsGold
-                    = (short)DAT_GameState::instance.playerDataArray[owner].currentResources[15];
-                DAT_GameState::instance.playerDataArray[owner].lastMonthsGold
-                    = (short)DAT_GameState::instance.playerDataArray[owner].currentResources[15];
-                DAT_GameCore::instance.countdown = 1;
+                DAT_GameState.playerDataArray[owner].startResources[15] = pending - chunk;
+                DAT_GameState.playerDataArray[owner].currentResources[15] += chunk;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].resourceRelatedCountDown = 100;
+                DAT_GameState.playerDataArray[owner].beforeLastMonthsGold
+                    = (short)DAT_GameState.playerDataArray[owner].currentResources[15];
+                DAT_GameState.playerDataArray[owner].lastMonthsGold
+                    = (short)DAT_GameState.playerDataArray[owner].currentResources[15];
+                DAT_GameCore.countdown = 1;
             }
         }
     }

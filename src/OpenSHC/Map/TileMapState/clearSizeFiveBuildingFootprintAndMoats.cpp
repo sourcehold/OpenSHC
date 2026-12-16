@@ -16,20 +16,17 @@ namespace Map {
     {
         int buildingSizeTileIndex = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                buildingSizeTileIndex, 5);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
+            this->getBuildingSizeIndexMappingData(buildingSizeTileIndex, 5);
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
             int const buildingID = this->BuildingLayer[tile];
-            int const variation = DAT_BuildingsState::instance.buildings[buildingID].buildingVariation;
+            int const variation = DAT_BuildingsState.buildings[buildingID].buildingVariation;
             this->LogicLayer[tile] &= ~L_BUILDING;
-            if (DAT_TerrainDefinedData::instance.DrawbridgeOrientationMapping[variation / 2][buildingSizeTileIndex]
-                != 0) {
-                uint const moatID
-                    = MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::returnOwnedMoatAtTile, this)(tile);
+            if (DAT_TerrainDefinedData.DrawbridgeOrientationMapping[variation / 2][buildingSizeTileIndex] != 0) {
+                uint const moatID = this->returnOwnedMoatAtTile(tile);
                 if (moatID != 0) {
-                    if (DAT_BuildingsState::instance.buildings[buildingID].noRubble == 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoatData, this)(moatID);
+                    if (DAT_BuildingsState.buildings[buildingID].noRubble == 0) {
+                        this->clearMoatData(moatID);
                         this->LogicLayer[tile] &= ~L_MOAT;
                         this->Logic2Layer[tile] |= L2_EARTH_AND_STONES;
                         this->BuildingWasLayer[tile] = 0;

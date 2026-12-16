@@ -22,30 +22,27 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x0043FD30
     void StatusMenus::RenderStatusMenu_Resources()
     {
-        int const x = DAT_MenuHandlerState::instance.x;
-        int const y = DAT_MenuHandlerState::instance.y;
+        int const x = DAT_MenuHandlerState.x;
+        int const y = DAT_MenuHandlerState.y;
         int const top = y + 507;
         int const left = x + 105;
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         // "Stores"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 6),
-            x + 25, y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_REPORT_BUTTONS, 6), x + 25,
+            y + 467, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         // an icon and the stock of each of the eight goods
         for (int good = 0; good < 8; ++good) {
             int const iconX = left + good * 52;
-            int const amount
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .currentResources[DAT_StockpileMenuResourceTypes::instance[good]];
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, DAT_StockpileMenuResourceIcons::instance[good],
-                DAT_StockpileIconsPositionNudges::instance[good].x + iconX,
-                DAT_StockpileIconsPositionNudges::instance[good].y + top);
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
+            int const amount = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                   .currentResources[DAT_StockpileMenuResourceTypes[good]];
+            DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
+                DAT_StockpileMenuResourceIcons[good], DAT_StockpileIconsPositionNudges[good].x + iconX,
+                DAT_StockpileIconsPositionNudges[good].y + top);
+            DAT_TextManagerObject.renderNumberToScreen2(
                 amount, iconX + 12, top + 50, OpenSHC::Text::TTA_LEFT, 0, 17, FALSE, 0);
         }
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
     }
 
 }

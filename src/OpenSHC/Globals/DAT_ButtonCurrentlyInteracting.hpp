@@ -11,13 +11,11 @@
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00ED31B8
-// StructResolver::Instance<int,15544760>::instance
+// OpenSHC::DAT_ButtonCurrentlyInteracting
 
 namespace OpenSHC {
 
 using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-MACRO_STRUCT_RESOLVER(BOOLEnum, false, Address::SHC_3BB0A8C1_0x00ED31B8) DAT_ButtonCurrentlyInteracting;
+extern BOOLEnum DAT_ButtonCurrentlyInteracting;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00ED31B8);

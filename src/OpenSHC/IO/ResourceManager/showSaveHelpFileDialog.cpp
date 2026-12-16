@@ -11,10 +11,10 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x00472100
     BOOLEnum ResourceManager::showSaveHelpFileDialog()
     {
-        MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resetOpenFileNameStruct, this)();
-        MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::setHelpFileFilter, this)();
+        this->resetOpenFileNameStruct();
+        this->setHelpFileFilter();
         this->openFileNameA.lpstrTitle = s_Select_help_file_to_save_005a6284;
-        MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
+        DAT_MouseState.resetMouseState2();
         return GetSaveFileNameA((LPOPENFILENAMEA) & this->openFileNameA) != NULL;
     }
 

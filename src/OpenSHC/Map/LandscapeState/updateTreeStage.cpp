@@ -31,12 +31,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3960
     void LandscapeState::updateTreeStage(uint treeID, uint rng)
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY) {
-            if (DAT_GameCore::instance.isTimeHalted) {
+        if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY) {
+            if (DAT_GameCore.isTimeHalted) {
                 return;
             }
-            if (MACRO_CALL(UI::DisplayElements_Func::GetIfDisplayElementStateNotZero)(
-                    UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO)) {
+            if (UI::DisplayElements::GetIfDisplayElementStateNotZero(UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO)) {
                 return;
             }
         }
@@ -56,16 +55,16 @@ namespace Map {
         if (!this->field_0x4) {
             return;
         }
-        if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
+        if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
             return;
         }
         this->trees[treeID].stageTracker++;
         if (this->trees[treeID].stageTracker
-            < DAT_OrganismDefinedData::instance.TreeStageLevels[treeType][this->trees[treeID].stage + 1]) {
+            < DAT_OrganismDefinedData.TreeStageLevels[treeType][this->trees[treeID].stage + 1]) {
             return;
         }
         this->trees[treeID].stage++;
-        MACRO_CALL_MEMBER(Map::LandscapeState_Func::setTreeStageRelatedValues, this)(treeID, this->trees[treeID].stage);
+        this->setTreeStageRelatedValues(treeID, this->trees[treeID].stage);
         if (this->trees[treeID].stage >= 6) {
             this->trees[treeID].state = 3;
             return;
@@ -73,36 +72,31 @@ namespace Map {
         if (this->trees[treeID].stage < 4) {
             return;
         }
-        DAT_GameState::instance.mapAndTime.treeSpreadCounter++;
-        if (DAT_GameState::instance.mapAndTime.treeSpreadCounter
-            > DAT_GameState::instance.mapAndTime.treeSpreadInterval) {
-            DAT_GameState::instance.mapAndTime.treeSpreadCounter = 0;
+        DAT_GameState.mapAndTime.treeSpreadCounter++;
+        if (DAT_GameState.mapAndTime.treeSpreadCounter > DAT_GameState.mapAndTime.treeSpreadInterval) {
+            DAT_GameState.mapAndTime.treeSpreadCounter = 0;
             this->trees[treeID].stage = 5;
-            this->trees[treeID].stageTracker
-                = DAT_OrganismDefinedData::instance.TreeStageLevels[this->trees[treeID].treeType][5];
+            this->trees[treeID].stageTracker = DAT_OrganismDefinedData.TreeStageLevels[this->trees[treeID].treeType][5];
             return;
         }
         // set the spread counter to the lowest value for the tree type
-        this->trees[treeID].stageTracker
-            = DAT_OrganismDefinedData::instance.TreeStageLevels[this->trees[treeID].treeType][3];
+        this->trees[treeID].stageTracker = DAT_OrganismDefinedData.TreeStageLevels[this->trees[treeID].treeType][3];
         this->trees[treeID].stage = 3;
-        DAT_GameState::instance.mapAndTime.newOrganismsValue2++;
-        if (!MACRO_CALL_MEMBER(Map::LandscapeState_Func::setupBabyTreeLocation, this)(
+        DAT_GameState.mapAndTime.newOrganismsValue2++;
+        if (!this->setupBabyTreeLocation(
                 treeID, this->trees[treeID].treeType, this->trees[treeID].xPosition, this->trees[treeID].yPosition)) {
             return;
         }
-        int const size = MACRO_CALL_MEMBER(Map::LandscapeState_Func::getValueFrom0UpTo3ForTreeTypeAndTreeStage,
-            DAT_LandscapeState::ptr)(this->trees[treeID].treeType, 0);
-        int const newTreeID = MACRO_CALL_MEMBER(Map::LandscapeState_Func::createTree, DAT_LandscapeState::ptr)(
-            DAT_PathFindingState::instance.ALG_ResultX, DAT_PathFindingState::instance.ALG_ResultY,
-            (TreeType)this->trees[treeID].treeType, size, 0, 0, 0);
-        DAT_TileMapState::instance.LogicLayer[DAT_PathFindingState::instance.ALG_ResultTile] |= LogicHelpers::L_TREE;
-        DAT_TileMapState::instance.OrganismLayer[DAT_PathFindingState::instance.ALG_ResultTile] = (short)newTreeID;
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::applyTreeBrushToLogicalLayer, DAT_TileMapState::ptr)(newTreeID, 0);
-        MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-            DAT_PathFindingState::ptr)(this->trees[newTreeID].yPosition, this->trees[newTreeID].tile);
-        DAT_GameState::instance.mapAndTime.newOrganisms++;
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
+        int const size = DAT_LandscapeState.getValueFrom0UpTo3ForTreeTypeAndTreeStage(this->trees[treeID].treeType, 0);
+        int const newTreeID = DAT_LandscapeState.createTree(DAT_PathFindingState.ALG_ResultX,
+            DAT_PathFindingState.ALG_ResultY, (TreeType)this->trees[treeID].treeType, size, 0, 0, 0);
+        DAT_TileMapState.LogicLayer[DAT_PathFindingState.ALG_ResultTile] |= LogicHelpers::L_TREE;
+        DAT_TileMapState.OrganismLayer[DAT_PathFindingState.ALG_ResultTile] = (short)newTreeID;
+        DAT_TileMapState.applyTreeBrushToLogicalLayer(newTreeID, 0);
+        DAT_PathFindingState.updatePathLinkagesInAllEightDirections(
+            this->trees[newTreeID].yPosition, this->trees[newTreeID].tile);
+        DAT_GameState.mapAndTime.newOrganisms++;
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
     }
 
 }

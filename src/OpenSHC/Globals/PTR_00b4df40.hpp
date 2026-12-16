@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B4DF40
-// StructResolver::Instance<void *,11853632>::instance
+// OpenSHC::PTR_00b4df40
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(pointer, false, Address::SHC_3BB0A8C1_0x00B4DF40) PTR_00b4df40;
+extern pointer PTR_00b4df40;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B4DF40);

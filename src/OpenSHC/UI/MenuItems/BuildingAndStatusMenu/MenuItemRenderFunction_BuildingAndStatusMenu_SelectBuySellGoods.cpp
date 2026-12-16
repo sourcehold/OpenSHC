@@ -23,26 +23,20 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00465950
             void MenuItemRenderFunction_BuildingAndStatusMenu_SelectBuySellGoods(int resourceType, ...)
             {
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 // Goods the map doesn't let the player trade get no button.
-                if (!MACRO_CALL_MEMBER(Game::GameStateStructures_Func::isResourceTypeTradeable, DAT_GameState::ptr)(
-                        (Game::Resources::ResourceType)resourceType)) {
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                if (!DAT_GameState.isResourceTypeTradeable((Game::Resources::ResourceType)resourceType)) {
+                    DAT_ButtonCurrentlyInteracting = FALSE;
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 }
                 ButtonGmData* const buttonGmData
-                    = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                    (DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                    MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                        DAT_ButtonCurrentlyInteracting::instance),
-                    DAT_ButtonX::instance, DAT_ButtonY::instance);
-                DAT_CurrentButtonPictureInGm::instance
-                    = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                          .pictureInGm_0x4;
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                    = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                    buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting), DAT_ButtonX, DAT_ButtonY);
+                DAT_CurrentButtonPictureInGm
+                    = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             }
 
         }

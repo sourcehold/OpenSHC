@@ -18,16 +18,14 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0052B630
         void TribesState::updateCamelTribeBehavior(int tribeID)
         {
-            BOOLEnum const noTunnelers = MACRO_CALL_MEMBER(
-                Map::Units::TribesState_Func::isTribeFreeOfTunnelingUnits, this)(tribeID, this->tribes[tribeID].uid);
+            BOOLEnum const noTunnelers = this->isTribeFreeOfTunnelingUnits(tribeID, this->tribes[tribeID].uid);
             ++this->tribes[tribeID].unknownCounter01;
             this->tribes[tribeID].unkIsAnimalTribe = TRUE;
             if (this->tribes[tribeID].unknownCounter01 >= 8000) {
                 this->tribes[tribeID].unknownCounter01 = 4000;
             }
             if (noTunnelers
-                && MACRO_CALL_MEMBER(Map::Units::TribesState_Func::trySpawnAdditionalWildlifeForTribe, this)(
-                    tribeID, 1000, 10, Map::Units::UT_CAMELSHBEAR)) {
+                && this->trySpawnAdditionalWildlifeForTribe(tribeID, 1000, 10, Map::Units::UT_CAMELSHBEAR)) {
                 this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_GIVEN;
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                 return;
@@ -37,23 +35,21 @@ namespace Map {
                 int const targetUnitID = this->tribes[tribeID].selectionTargetUnitID;
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                 this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_ROAMING;
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(tribeID,
-                    DAT_UnitsState::instance.units[targetUnitID].x, DAT_UnitsState::instance.units[targetUnitID].y, 0,
-                    0, Map::Units::Instructions::UMSE_0);
+                this->giveTribeMoveInstruction(tribeID, DAT_UnitsState.units[targetUnitID].x,
+                    DAT_UnitsState.units[targetUnitID].y, 0, 0, Map::Units::Instructions::UMSE_0);
                 this->tribes[tribeID].tribeBehaviorType = Map::Units::STBT_1;
                 return;
             }
-            if (DAT_GameCore::instance.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
+            if (DAT_GameCore.currentMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING) {
                 this->tribes[tribeID].unknownCounter01 = 0;
                 return;
             }
             if (moveOrder == Map::Units::Enums::TIMS_GIVEN) {
                 this->tribes[tribeID].unknownAttackRelatedUpdateCounter = 0;
                 this->tribes[tribeID].initialMoveOrderGiven = Map::Units::Enums::TIMS_ROAMING;
-                MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
-                    DAT_WildlifeState::ptr)(tribeID, 2, 0);
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::standUpAllTribeUnits, this)(tribeID);
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveTribeMoveInstruction, this)(tribeID,
+                DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 2, 0);
+                this->standUpAllTribeUnits(tribeID);
+                this->giveTribeMoveInstruction(tribeID,
                     this->tribes[tribeID].rallyPointArray[this->tribes[tribeID].currentRallyPointIndex][0],
                     this->tribes[tribeID].rallyPointArray[this->tribes[tribeID].currentRallyPointIndex][1], 0, 0,
                     Map::Units::Instructions::UMSE_0);
@@ -67,13 +63,12 @@ namespace Map {
             }
             if (this->tribes[tribeID].tribeBehaviorType == 0) {
                 if (this->tribes[tribeID].unknownAttackRelatedUpdateCounter++ == 0) {
-                    MACRO_CALL_MEMBER(Map::WildlifeState_Func::findAndSetNewRallyPointForDeerAndLions,
-                        DAT_WildlifeState::ptr)(tribeID, 2, 1);
+                    DAT_WildlifeState.findAndSetNewRallyPointForDeerAndLions(tribeID, 2, 1);
                     if (this->tribes[tribeID].rallyPointCount > 0) {
-                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::standUpAllTribeUnits, this)(tribeID);
+                        this->standUpAllTribeUnits(tribeID);
                         int const lastRallyPoint = this->tribes[tribeID].rallyPointCount;
-                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::giveUnitSelectionMoveInstructionNoMatchedSpeed,
-                            this)(tribeID, this->tribes[tribeID].rallyPointArray[lastRallyPoint - 1][0],
+                        this->giveUnitSelectionMoveInstructionNoMatchedSpeed(tribeID,
+                            this->tribes[tribeID].rallyPointArray[lastRallyPoint - 1][0],
                             this->tribes[tribeID].rallyPointArray[lastRallyPoint - 1][1], 0, 0);
                     }
                 } else if (noTunnelers) {

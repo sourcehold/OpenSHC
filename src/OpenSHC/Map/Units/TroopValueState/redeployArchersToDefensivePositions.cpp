@@ -20,33 +20,30 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051CBD0
         void TroopValueState::redeployArchersToDefensivePositions()
         {
-            if (DAT_TroopValueState::instance.attackInfo.unitsSentToKeepFlag
-                || DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c <= 0) {
+            if (DAT_TroopValueState.attackInfo.unitsSentToKeepFlag
+                || DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c <= 0) {
                 return;
             }
-            for (int index = 0; index < DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2c520; ++index) {
-                int const postedUnitID = DAT_TroopValueState::instance.attackInfo.unitIDArray_0x2c070[index];
+            for (int index = 0; index < DAT_TroopValueState.attackInfo.unitIDIndex_0x2c520; ++index) {
+                int const postedUnitID = DAT_TroopValueState.attackInfo.unitIDArray_0x2c070[index];
                 if (postedUnitID
-                    && DAT_UnitsState::instance.units[postedUnitID].uid
-                        == DAT_TroopValueState::instance.attackInfo.uidArray_0x2c200[index]) {
+                    && DAT_UnitsState.units[postedUnitID].uid
+                        == DAT_TroopValueState.attackInfo.uidArray_0x2c200[index]) {
                     continue;
                 }
-                int const tile = DAT_TroopValueState::instance.attackInfo.tileArray_0x2bd50[index];
-                if (!(DAT_TileMapState::instance.LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE))) {
+                int const tile = DAT_TroopValueState.attackInfo.tileArray_0x2bd50[index];
+                if (!(DAT_TileMapState.LogicLayer[tile] & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE))) {
                     continue;
                 }
-                int const y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-                --DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c;
-                int const unitID
-                    = DAT_TroopValueState::instance.attackInfo
-                          .unitIDArray_0x2b57c[DAT_TroopValueState::instance.attackInfo.unitIDIndex_0x2bd4c];
-                int const rowStartTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-                DAT_TroopValueState::instance.attackInfo.uidArray_0x2c200[index]
-                    = DAT_UnitsState::instance.units[unitID].uid;
-                DAT_TroopValueState::instance.attackInfo.unitIDArray_0x2c070[index] = unitID;
-                DAT_UnitsState::instance.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
-                MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
-                    unitID, tile - rowStartTile, y, 0);
+                int const y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+                --DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c;
+                int const unitID = DAT_TroopValueState.attackInfo
+                                       .unitIDArray_0x2b57c[DAT_TroopValueState.attackInfo.unitIDIndex_0x2bd4c];
+                int const rowStartTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
+                DAT_TroopValueState.attackInfo.uidArray_0x2c200[index] = DAT_UnitsState.units[unitID].uid;
+                DAT_TroopValueState.attackInfo.unitIDArray_0x2c070[index] = unitID;
+                DAT_UnitsState.units[unitID].state.generic = Map::Units::States::US_MOVE_TO_DESTINATION;
+                DAT_UnitsState.setDestinationForUnit(unitID, tile - rowStartTile, y, 0);
             }
         }
 

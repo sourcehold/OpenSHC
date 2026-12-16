@@ -20,39 +20,36 @@ namespace UI {
             ResourceType weapon, ...)
         {
             if (weapon == OpenSHC::Game::Resources::RT_CROSSBOW) {
-                if (DAT_GameCore::instance.xbowProducible_logic == 0) {
+                if (DAT_GameCore.xbowProducible_logic == 0) {
                     return;
                 }
             } else if (weapon == OpenSHC::Game::Resources::RT_BOW) {
-                if (DAT_GameCore::instance.bowProducible_logic == 0) {
+                if (DAT_GameCore.bowProducible_logic == 0) {
                     return;
                 }
             } else if (weapon == OpenSHC::Game::Resources::RT_PIKE) {
-                if (DAT_GameCore::instance.pikeProducible_logic == 0) {
+                if (DAT_GameCore.pikeProducible_logic == 0) {
                     return;
                 }
             } else if (weapon == OpenSHC::Game::Resources::RT_SPEAR) {
-                if (DAT_GameCore::instance.spearProducible_logic == 0) {
+                if (DAT_GameCore.spearProducible_logic == 0) {
                     return;
                 }
             } else if (weapon == OpenSHC::Game::Resources::RT_SWORD) {
-                if (DAT_GameCore::instance.swordProducible_logic == 0) {
+                if (DAT_GameCore.swordProducible_logic == 0) {
                     return;
                 }
             } else if (weapon == OpenSHC::Game::Resources::RT_MACE) {
-                if (DAT_GameCore::instance.maceProducible_logic == 0) {
+                if (DAT_GameCore.maceProducible_logic == 0) {
                     return;
                 }
             }
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0
-                = DAT_BuildingsState::instance.menuSelectedBuildingID;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = weapon;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam2
-                = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].uid;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_UNKNOWN_33);
-            DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID].weaponRelated
-                = weapon;
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_BuildingsState.menuSelectedBuildingID;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = weapon;
+            DAT_GameSynchronyState.DAT_GameCommandParam2
+                = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].uid;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_33);
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].weaponRelated = weapon;
         }
 
     }

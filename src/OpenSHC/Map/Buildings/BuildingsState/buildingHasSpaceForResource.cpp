@@ -17,7 +17,7 @@ namespace Map {
                 return TRUE;
             }
             return this->buildings[buildingID].resources[resourceType]
-                < DAT_BuildingDefinedData::instance.StorageLimitResourceTypeArray[resourceType];
+                < DAT_BuildingDefinedData.StorageLimitResourceTypeArray[resourceType];
         }
 
     }

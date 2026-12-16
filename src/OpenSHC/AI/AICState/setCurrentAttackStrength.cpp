@@ -12,26 +12,26 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CDE60
     void AICState::setCurrentAttackStrength(int playerID)
     {
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == AITA_NULL)
+        if (DAT_GameState.playerDataArray[playerID].aiType == AITA_NULL)
             return;
-        int const aicIndex = DAT_GameState::instance.playerDataArray[playerID].aiType - 1;
-        int const randomPercent = SEC_RNG::instance.currentNumber2 % 100;
-        MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+        int const aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
+        int const randomPercent = SEC_RNG.currentNumber2 % 100;
+        SEC_RNG.nextRandomNumber2();
 
-        DAT_GameState::instance.playerDataArray[playerID].currentWaveRandomAttackingStrength
+        DAT_GameState.playerDataArray[playerID].currentWaveRandomAttackingStrength
             = (this->aics[aicIndex].AttForceRandom * randomPercent) / 100;
-        DAT_GameState::instance.playerDataArray[playerID].currentAttackWave++;
+        DAT_GameState.playerDataArray[playerID].currentAttackWave++;
 
-        if (DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] > 10000) {
-            DAT_GameState::instance.playerDataArray[playerID].currentWaveRandomAttackingStrength
-                += DAT_GameState::instance.playerDataArray[playerID].currentAttackWave * 7;
+        if (DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD] > 10000) {
+            DAT_GameState.playerDataArray[playerID].currentWaveRandomAttackingStrength
+                += DAT_GameState.playerDataArray[playerID].currentAttackWave * 7;
         } else {
-            DAT_GameState::instance.playerDataArray[playerID].currentWaveRandomAttackingStrength
-                += DAT_GameState::instance.playerDataArray[playerID].currentAttackWave * 5;
+            DAT_GameState.playerDataArray[playerID].currentWaveRandomAttackingStrength
+                += DAT_GameState.playerDataArray[playerID].currentAttackWave * 5;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].currentWaveRandomAttackingStrength > 200) {
-            DAT_GameState::instance.playerDataArray[playerID].currentWaveRandomAttackingStrength = 200;
+        if (DAT_GameState.playerDataArray[playerID].currentWaveRandomAttackingStrength > 200) {
+            DAT_GameState.playerDataArray[playerID].currentWaveRandomAttackingStrength = 200;
         }
     }
 }

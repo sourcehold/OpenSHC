@@ -25,31 +25,26 @@ namespace Map {
             // empty arms: they keep the inline return 0 behind the map test
             if ((uint)x > MC_MAP_XY_LIMIT_INCLUSIVE) {
             } else if ((uint)unitY > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[unitY * MC_MAP_XY_LIMIT + x] == 0) {
+            } else if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[unitY * MC_MAP_XY_LIMIT + x] == 0) {
             } else {
-                int tile = DAT_ViewportRenderState::instance.translationMatrix[unitY].addXgetTile + x;
+                int tile = DAT_ViewportRenderState.translationMatrix[unitY].addXgetTile + x;
                 int y = unitY;
-                if (DAT_TileMapState::instance.PathConnectionLayer[tile] == 0) {
+                if (DAT_TileMapState.PathConnectionLayer[tile] == 0) {
                     return 0;
                 }
                 if (searchBudgetLevel == 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                        DAT_PathFindingState::ptr)(x, unitY, -1, -1, 80, 0);
+                    DAT_PathFindingState.findSuitableSpawnLocationUnk(x, unitY, -1, -1, 80, 0);
                 } else if (searchBudgetLevel == 1) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                        DAT_PathFindingState::ptr)(x, unitY, -1, -1, 200, 0);
+                    DAT_PathFindingState.findSuitableSpawnLocationUnk(x, unitY, -1, -1, 200, 0);
                 } else if (searchBudgetLevel == 2) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                        DAT_PathFindingState::ptr)(x, unitY, -1, -1, 500, 0);
+                    DAT_PathFindingState.findSuitableSpawnLocationUnk(x, unitY, -1, -1, 500, 0);
                 } else if (searchBudgetLevel == 3) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                        DAT_PathFindingState::ptr)(x, unitY, -1, -1, 1000, 0);
+                    DAT_PathFindingState.findSuitableSpawnLocationUnk(x, unitY, -1, -1, 1000, 0);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findSuitableSpawnLocationUnk,
-                        DAT_PathFindingState::ptr)(x, unitY, -1, -1, 2000, 0);
+                    DAT_PathFindingState.findSuitableSpawnLocationUnk(x, unitY, -1, -1, 2000, 0);
                 }
-                int const walk = DAT_TileMapState::instance.WalkLayer[tile];
-                int rng = SEC_RNG::instance.currentNumber2;
+                int const walk = DAT_TileMapState.WalkLayer[tile];
+                int rng = SEC_RNG.currentNumber2;
                 this->searchQueue.pathPlanIndex = 0;
                 int current = 1;
                 // phase 0 climbs the distances away from the spawn search, phase 1 descends them again
@@ -60,13 +55,12 @@ namespace Map {
                     int const threshold = current;
                     int bestScore = current;
                     for (int direction = 0; direction < CD_UPPER_LIMIT; ++direction) {
-                        int const candidate
-                            = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tile;
-                        if (DAT_TileMapState::instance.WalkLayer[candidate] != walk) {
+                        int const candidate = DAT_TileMapState.directionTranslationMatrix[y][direction] + tile;
+                        if (DAT_TileMapState.WalkLayer[candidate] != walk) {
                             continue;
                         }
                         // one variable for the raw and the masked value keeps both in one register
-                        int distance = DAT_TileMapState::instance.CertainPathLayer[candidate];
+                        int distance = DAT_TileMapState.CertainPathLayer[candidate];
                         if (phase == 0) {
                             if ((distance & Enums::PFC_CERTAIN_PATH_FLAG_PHASE_0) != 0) {
                                 continue;
@@ -79,7 +73,7 @@ namespace Map {
                                 continue;
                             }
                             // the sum is written twice: a score local changes how the compiler forms it
-                            int const random = (DAT_TileMapState::instance.RandomLayer[candidate] ^ rng) & 7;
+                            int const random = (DAT_TileMapState.RandomLayer[candidate] ^ rng) & 7;
                             int biasedScore = random + distance;
                             if (direction == lastDirection) {
                                 biasedScore++;
@@ -101,7 +95,7 @@ namespace Map {
                             if (skipEqualDistance != 0 && distance == threshold) {
                                 continue;
                             }
-                            int const random = (DAT_TileMapState::instance.RandomLayer[candidate] ^ rng) & 7;
+                            int const random = (DAT_TileMapState.RandomLayer[candidate] ^ rng) & 7;
                             int biasedScore = distance - random;
                             if (direction == lastDirection) {
                                 biasedScore--;
@@ -115,9 +109,9 @@ namespace Map {
                         }
                     }
                     if (phase == 0) {
-                        DAT_TileMapState::instance.CertainPathLayer[tile] |= Enums::PFC_CERTAIN_PATH_FLAG_PHASE_0;
+                        DAT_TileMapState.CertainPathLayer[tile] |= Enums::PFC_CERTAIN_PATH_FLAG_PHASE_0;
                     } else {
-                        DAT_TileMapState::instance.CertainPathLayer[tile] |= Enums::PFC_CERTAIN_PATH_FLAG_PHASE_1;
+                        DAT_TileMapState.CertainPathLayer[tile] |= Enums::PFC_CERTAIN_PATH_FLAG_PHASE_1;
                     }
                     if (bestDirection == 8) {
                         if (allowReturnPhase == 0 || phase != 0) {
@@ -126,9 +120,8 @@ namespace Map {
                         phase = 1;
                         continue;
                     }
-                    tile += DAT_TileMapState::instance.directionTranslationMatrix[y][bestDirection];
-                    y += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[bestDirection]
-                             .int_.yOffset;
+                    tile += DAT_TileMapState.directionTranslationMatrix[y][bestDirection];
+                    y += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[bestDirection].int_.yOffset;
                     lastDirection = bestDirection;
                     // two directions per byte, the even step in the low nibble
                     if ((this->searchQueue.pathPlanIndex & 1) == 0) {

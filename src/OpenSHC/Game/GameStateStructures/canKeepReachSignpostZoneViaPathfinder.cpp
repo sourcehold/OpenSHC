@@ -20,17 +20,17 @@ namespace Game {
             = this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].tileEntry;
         int const signpostTile
             = this->mapAndTime
-                  .signpostEntryData[DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[signpostSlot]]
+                  .signpostEntryData[DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[signpostSlot]]
                   .tile;
-        if (DAT_TileMapState::instance.PathConnectionLayer[keepTile] == 0) {
+        if (DAT_TileMapState.PathConnectionLayer[keepTile] == 0) {
             return FALSE;
         }
-        if (DAT_TileMapState::instance.PathConnectionLayer[signpostTile] == 0) {
+        if (DAT_TileMapState.PathConnectionLayer[signpostTile] == 0) {
             return FALSE;
         }
-        return MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::calculateCanPlayerUnitsNavigateToAreaFromArea,
-                   DAT_PathFindingState::ptr)(param_2, DAT_TileMapState::instance.PathConnectionLayer[keepTile],
-                   DAT_TileMapState::instance.PathConnectionLayer[signpostTile], 2)
+        return DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(param_2,
+                   DAT_TileMapState.PathConnectionLayer[keepTile], DAT_TileMapState.PathConnectionLayer[signpostTile],
+                   2)
             != 0;
     }
 

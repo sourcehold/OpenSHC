@@ -21,47 +21,45 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00440280
             void MenuItemActionHandler_BuildingAndStatusMenu_ReturnToBuildMenu(int param_1, ...)
             {
-                MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::extendResourceCountdownForPlayerBuildingsOfType,
-                    DAT_BuildingsState::ptr)((Map::Buildings::BuildingType)DAT_BuildingsState::instance
-                                                 .buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
-                                                 .buildingType,
-                    1, DAT_GameSynchronyState::instance.currentPlayerSlotID);
-                if (DAT_MouseState::instance.rightClickStart) {
-                    MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        Enums::MVT_BUILD_MENU, 0);
+                DAT_BuildingsState.extendResourceCountdownForPlayerBuildingsOfType(
+                    (Map::Buildings::BuildingType)DAT_BuildingsState
+                        .buildings[DAT_BuildingsState.menuSelectedBuildingID]
+                        .buildingType,
+                    1, DAT_GameSynchronyState.currentPlayerSlotID);
+                if (DAT_MouseState.rightClickStart) {
+                    DAT_GameCore.switchToMenuView(Enums::MVT_BUILD_MENU, 0);
                     return;
                 }
-                if (!DAT_ViewportRenderState::instance.viewportState.field_0x0) {
+                if (!DAT_ViewportRenderState.viewportState.field_0x0) {
                     return;
                 }
                 // The menu stays while the building's assembly point is being placed.
-                if (DAT_GameCore::instance.activeMenuTab.tabType == Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
-                    if (DAT_TileMapState::instance.currentMapperCommand >= Map::M_MAPPER_PLACE_ASSEMBLY_POINT1
-                        && DAT_TileMapState::instance.currentMapperCommand <= Map::M_MAPPER_PLACE_ASSEMBLY_POINT7) {
+                if (DAT_GameCore.activeMenuTab.tabType == Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
+                    if (DAT_TileMapState.currentMapperCommand >= Map::M_MAPPER_PLACE_ASSEMBLY_POINT1
+                        && DAT_TileMapState.currentMapperCommand <= Map::M_MAPPER_PLACE_ASSEMBLY_POINT7) {
                         return;
                     }
-                } else if (DAT_GameCore::instance.activeMenuTab.tabType == Enums::BASMTT_MERCENARYPOST) {
-                    if (DAT_TileMapState::instance.currentMapperCommand >= Map::M_MAPPER_PLACE_ASSEMBLY_POINTM1
-                        && DAT_TileMapState::instance.currentMapperCommand <= Map::M_MAPPER_PLACE_ASSEMBLY_POINTM7) {
+                } else if (DAT_GameCore.activeMenuTab.tabType == Enums::BASMTT_MERCENARYPOST) {
+                    if (DAT_TileMapState.currentMapperCommand >= Map::M_MAPPER_PLACE_ASSEMBLY_POINTM1
+                        && DAT_TileMapState.currentMapperCommand <= Map::M_MAPPER_PLACE_ASSEMBLY_POINTM7) {
                         return;
                     }
-                } else if (DAT_GameCore::instance.activeMenuTab.tabType == Enums::BASMTT_ENGINEERSGUILD) {
-                    if (DAT_TileMapState::instance.currentMapperCommand >= Map::M_MAPPER_PLACE_ASSEMBLY_POINTE1
-                        && DAT_TileMapState::instance.currentMapperCommand <= Map::M_MAPPER_PLACE_ASSEMBLY_POINTE2) {
+                } else if (DAT_GameCore.activeMenuTab.tabType == Enums::BASMTT_ENGINEERSGUILD) {
+                    if (DAT_TileMapState.currentMapperCommand >= Map::M_MAPPER_PLACE_ASSEMBLY_POINTE1
+                        && DAT_TileMapState.currentMapperCommand <= Map::M_MAPPER_PLACE_ASSEMBLY_POINTE2) {
                         return;
                     }
-                } else if (DAT_GameCore::instance.activeMenuTab.tabType == Enums::BASMTT_TUNNELERSGUILD) {
-                    if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_PLACE_ASSEMBLY_POINTT1) {
+                } else if (DAT_GameCore.activeMenuTab.tabType == Enums::BASMTT_TUNNELERSGUILD) {
+                    if (DAT_TileMapState.currentMapperCommand == Map::M_MAPPER_PLACE_ASSEMBLY_POINTT1) {
                         return;
                     }
-                } else if (DAT_GameCore::instance.activeMenuTab.tabType == Enums::BASMTT_CATHEDRAL) {
-                    if (DAT_TileMapState::instance.currentMapperCommand == Map::M_MAPPER_PLACE_ASSEMBLY_POINTK1) {
+                } else if (DAT_GameCore.activeMenuTab.tabType == Enums::BASMTT_CATHEDRAL) {
+                    if (DAT_TileMapState.currentMapperCommand == Map::M_MAPPER_PLACE_ASSEMBLY_POINTK1) {
                         return;
                     }
                 }
-                if (DAT_MouseState::instance.leftClickStart) {
-                    MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                        Enums::MVT_BUILD_MENU, 100);
+                if (DAT_MouseState.leftClickStart) {
+                    DAT_GameCore.switchToMenuView(Enums::MVT_BUILD_MENU, 100);
                 }
             }
 

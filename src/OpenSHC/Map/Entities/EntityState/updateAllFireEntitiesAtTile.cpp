@@ -12,7 +12,7 @@ namespace Map {
         BOOLEnum EntityState::updateAllFireEntitiesAtTile(int tile)
         {
             int iteration = 0;
-            for (int entityID = DAT_TileMapState::instance.EntityLayer[tile]; entityID != 0;
+            for (int entityID = DAT_TileMapState.EntityLayer[tile]; entityID != 0;
                 entityID = this->entityArray[entityID].nextEntityOnThisTileByID) {
                 if (++iteration >= 10) {
                     break;

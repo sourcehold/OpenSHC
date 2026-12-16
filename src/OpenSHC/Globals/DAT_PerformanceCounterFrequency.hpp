@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF33E8
-// StructResolver::Instance<ntddk_32::_LARGE_INTEGER,14627816>::instance
+// OpenSHC::DAT_PerformanceCounterFrequency
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(_LARGE_INTEGER, false, Address::SHC_3BB0A8C1_0x00DF33E8) DAT_PerformanceCounterFrequency;
+extern _LARGE_INTEGER DAT_PerformanceCounterFrequency;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF33E8);

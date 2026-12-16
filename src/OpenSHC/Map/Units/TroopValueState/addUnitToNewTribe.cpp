@@ -21,26 +21,24 @@ namespace Map {
         void TroopValueState::addUnitToNewTribe(int unitID, int attackWave, AITribeType tribeType, int playerID)
         {
             int tribeID;
-            if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
-                tribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribeForPlayer, DAT_TribesState::ptr)(
-                    playerID);
+            if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
+                tribeID = DAT_TribesState.createTribeForPlayer(playerID);
             } else {
-                int wavePlayerID = DAT_TroopValueState::instance.attackInfo.attackWavePlayerIDArray[attackWave];
+                int wavePlayerID = DAT_TroopValueState.attackInfo.attackWavePlayerIDArray[attackWave];
                 if (!wavePlayerID) {
                     wavePlayerID = 2;
                 }
-                if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk
-                    && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+                if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                    && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
                     wavePlayerID = 2;
                 }
-                tribeID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(
-                    wavePlayerID, 0);
-                DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = Map::Units::STBT_6;
+                tribeID = DAT_TribesState.createTribe(wavePlayerID, 0);
+                DAT_TribesState.tribes[tribeID].tribeBehaviorType = Map::Units::STBT_6;
             }
-            DAT_TribesState::instance.tribes[tribeID].tribeType = tribeType;
-            DAT_TribesState::instance.tribes[tribeID].attackWave = attackWave;
-            DAT_TribesState::instance.tribes[tribeID].attackInfo_someCounter1 = 0;
-            MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(unitID, tribeID);
+            DAT_TribesState.tribes[tribeID].tribeType = tribeType;
+            DAT_TribesState.tribes[tribeID].attackWave = attackWave;
+            DAT_TribesState.tribes[tribeID].attackInfo_someCounter1 = 0;
+            DAT_TribesState.addUnitToTribe(unitID, tribeID);
         }
 
     }

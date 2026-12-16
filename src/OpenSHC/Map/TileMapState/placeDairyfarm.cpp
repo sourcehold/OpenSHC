@@ -29,72 +29,68 @@ namespace Map {
         int variation, int averageHeight)
     {
         int index = 0;
-        int buildingID = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData,
-            DAT_BuildingsState::ptr)(playerID, x, y, averageHeight, (BuildingType)buildingType, 3, playerID, variation);
+        int buildingID = DAT_BuildingsState.setupBuildingData(
+            playerID, x, y, averageHeight, (BuildingType)buildingType, 3, playerID, variation);
         this->placedBuildingID = buildingID;
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::markBuildingFootprintFlag, this)(x, y, 10);
+        this->markBuildingFootprintFlag(x, y, 10);
 
-        for (int i = 0; i < countof(DAT_TerrainDefinedData::instance.field_0xf5c[0]); i++) {
-            int& tileRef = DAT_BuildingsState::instance.buildings[buildingID].tileRefs[i];
-            tileRef = DAT_ViewportRenderState::instance
-                          .translationMatrix[DAT_TerrainDefinedData::instance
-                                                 .field_0xf5c[DAT_GameState::instance.playerDataArray[playerID]
-                                                         .dairyFarmVariationMod4][i]
-                                                 .offset.y
-                              + y]
+        for (int i = 0; i < countof(DAT_TerrainDefinedData.field_0xf5c[0]); i++) {
+            int& tileRef = DAT_BuildingsState.buildings[buildingID].tileRefs[i];
+            tileRef = DAT_ViewportRenderState
+                          .translationMatrix
+                              [DAT_TerrainDefinedData
+                                      .field_0xf5c[DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4][i]
+                                      .offset.y
+                                  + y]
                           .addXgetTile
-                + DAT_TerrainDefinedData::instance
-                      .field_0xf5c[DAT_GameState::instance.playerDataArray[playerID].dairyFarmVariationMod4][i]
+                + DAT_TerrainDefinedData.field_0xf5c[DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4][i]
                       .offset.x
                 + x;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetTileAndClearMoat, this)(tileRef);
+            this->resetTileAndClearMoat(tileRef);
             if (i >= 4) {
                 this->DamageLayer[tileRef]
-                    = DAT_TerrainDefinedData::instance
-                          .field_0xf5c[DAT_GameState::instance.playerDataArray[playerID].dairyFarmVariationMod4][i]
+                    = DAT_TerrainDefinedData
+                          .field_0xf5c[DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4][i]
                           .property;
             }
         }
-        DAT_GameState::instance.playerDataArray[playerID].dairyFarmVariationMod4++;
-        if (DAT_GameState::instance.playerDataArray[playerID].dairyFarmVariationMod4 > 3) {
-            DAT_GameState::instance.playerDataArray[playerID].dairyFarmVariationMod4 = 0;
+        DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4++;
+        if (DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4 > 3) {
+            DAT_GameState.playerDataArray[playerID].dairyFarmVariationMod4 = 0;
         }
 
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, 3);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
+            this->getBuildingSizeIndexMappingData(index, 3);
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
             this->HeightLayer[tile] = averageHeight;
             this->LogicLayer[tile] |= L_BUILDING;
             this->BuildingLayer[tile] = buildingID;
             this->BuildingWasLayer[tile] = buildingType;
             this->ChangedLayer[tile] = 2;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setTerrain, this)(
-                playerID, tile, this->buildingY + y, 2, L_NONE, L2_THICK_SCRUB);
+            this->setTerrain(playerID, tile, this->buildingY + y, 2, L_NONE, L2_THICK_SCRUB);
             index++;
         } while (index < this->constructionTileCount);
 
-        for (int i = 4; i < countof(DAT_TerrainDefinedData::instance.field_0xf5c[0]); i++) {
-            int tile = DAT_BuildingsState::instance.buildings[buildingID].tileRefs[i];
+        for (int i = 4; i < countof(DAT_TerrainDefinedData.field_0xf5c[0]); i++) {
+            int tile = DAT_BuildingsState.buildings[buildingID].tileRefs[i];
             this->LogicLayer[tile] |= L_FARM_FIELD_DAIRY;
             this->BuildingLayer[tile] = buildingID;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                DAT_PathFindingState::ptr)(
-                DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile], tile);
+            DAT_PathFindingState.updatePathLinkagesInAllEightDirections(
+                DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile], tile);
             this->BuildingWasLayer[tile] = buildingType;
             this->ChangedLayer[tile] = 2;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
+        this->setMiscDisplayLayer(buildingID);
+        this->updatePathLinkagesForBuilding(buildingID);
 
-        if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID
-            && DAT_BuildingsState::instance.buildings[buildingID].buildingTypeBasedEmployeeCount
-                > DAT_GameState::instance.playerDataArray[playerID].availablePeasantsAtFire
-            && (DAT_GameState::instance.playerDataArray[playerID].populationCap
-                    <= DAT_GameState::instance.playerDataArray[playerID].currentPopulation
-                || DAT_GameState::instance.playerDataArray[playerID].popularity < 5000)) {
-            MACRO_CALL_MEMBER(OpenSHC::UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
-                DAT_BottomLeftTextDisplayState::ptr)(1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
+        if (playerID == DAT_GameSynchronyState.currentPlayerSlotID
+            && DAT_BuildingsState.buildings[buildingID].buildingTypeBasedEmployeeCount
+                > DAT_GameState.playerDataArray[playerID].availablePeasantsAtFire
+            && (DAT_GameState.playerDataArray[playerID].populationCap
+                    <= DAT_GameState.playerDataArray[playerID].currentPopulation
+                || DAT_GameState.playerDataArray[playerID].popularity < 5000)) {
+            DAT_BottomLeftTextDisplayState.setBottomLeftTextDisplayText(
+                1, OpenSHC::DE::SHCDE::TEXT_PANEL_FEEDBACK, 1, 0, 100, 6000);
         }
     }
 

@@ -11,8 +11,7 @@ namespace UI {
     {
         // Picks a message number from the player's popularity.
         int const popularity
-            = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID].popularity
-            / 100;
+            = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].popularity / 100;
         if (popularity >= 100) {
             return 12;
         }

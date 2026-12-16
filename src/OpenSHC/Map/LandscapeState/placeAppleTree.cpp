@@ -15,23 +15,19 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3560
     void LandscapeState::placeAppleTree(int buildingID, undefined4 treeX, undefined4 treeY)
     {
-        int const treeID = MACRO_CALL_MEMBER(LandscapeState_Func::createTree, DAT_LandscapeState::ptr)(
-            treeX, treeY, Trees::TT_TREE_APPLE, 1, 0, 0, 0);
+        int const treeID = DAT_LandscapeState.createTree(treeX, treeY, Trees::TT_TREE_APPLE, 1, 0, 0, 0);
         if (treeID == 0) {
             return;
         }
-        DAT_LandscapeState::instance.trees[treeID].appleFarmID = (short)buildingID;
-        DAT_LandscapeState::instance.trees[treeID].appleFarmUID
-            = DAT_BuildingsState::instance.buildings[buildingID].uid;
-        DAT_LandscapeState::instance.trees[treeID].stageTracker
-            = DAT_LandscapeState::instance.trees[treeID].rng1 & 0x1f;
-        DAT_TileMapState::instance.LogicLayer[DAT_LandscapeState::instance.trees[treeID].tile] |= LogicHelpers::L_TREE;
-        DAT_TileMapState::instance.OrganismLayer[DAT_LandscapeState::instance.trees[treeID].tile] = (short)treeID;
-        MACRO_CALL_MEMBER(TileMapState_Func::applyTreeBrushToLogicalLayer, DAT_TileMapState::ptr)(treeID, 0);
-        MACRO_CALL_MEMBER(
-            Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections, DAT_PathFindingState::ptr)(
-            DAT_LandscapeState::instance.trees[treeID].yPosition, DAT_LandscapeState::instance.trees[treeID].tile);
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
+        DAT_LandscapeState.trees[treeID].appleFarmID = (short)buildingID;
+        DAT_LandscapeState.trees[treeID].appleFarmUID = DAT_BuildingsState.buildings[buildingID].uid;
+        DAT_LandscapeState.trees[treeID].stageTracker = DAT_LandscapeState.trees[treeID].rng1 & 0x1f;
+        DAT_TileMapState.LogicLayer[DAT_LandscapeState.trees[treeID].tile] |= LogicHelpers::L_TREE;
+        DAT_TileMapState.OrganismLayer[DAT_LandscapeState.trees[treeID].tile] = (short)treeID;
+        DAT_TileMapState.applyTreeBrushToLogicalLayer(treeID, 0);
+        DAT_PathFindingState.updatePathLinkagesInAllEightDirections(
+            DAT_LandscapeState.trees[treeID].yPosition, DAT_LandscapeState.trees[treeID].tile);
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
     }
 
 }

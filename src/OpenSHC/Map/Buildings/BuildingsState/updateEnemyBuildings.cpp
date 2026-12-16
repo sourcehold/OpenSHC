@@ -13,16 +13,16 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00419D70
         void BuildingsState::updateEnemyBuildings(int playerID)
         {
-            DAT_GameState::instance.mapAndTime.playerBuildingInfoIndex[playerID] = 0;
-            if (DAT_GameSynchronyState::instance.currentGameMode != 0
-                && DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1
-                && DAT_GameSynchronyState::instance.currentAIArray[playerID] == 0) {
+            DAT_GameState.mapAndTime.playerBuildingInfoIndex[playerID] = 0;
+            if (DAT_GameSynchronyState.currentGameMode != 0
+                && DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
+                && DAT_GameSynchronyState.currentAIArray[playerID] == 0) {
                 return;
             }
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
                 if (this->buildings[buildingID].logicalState != 0
-                    && DAT_GameState::instance.mapAndTime.playerTeams[this->buildings[buildingID].owner]
-                        != DAT_GameState::instance.mapAndTime.playerTeams[playerID]
+                    && DAT_GameState.mapAndTime.playerTeams[this->buildings[buildingID].owner]
+                        != DAT_GameState.mapAndTime.playerTeams[playerID]
                     && this->buildings[buildingID].logicalState != BLS_REMOVE) {
                     switch (this->buildings[buildingID].buildingType) {
                     case BT_STOCKPILE:
@@ -57,11 +57,11 @@ namespace Map {
                     case BT_POND:
                         break;
                     default:
-                        DAT_GameState::instance.mapAndTime.playerEnemyBuildingIDs[playerID][DAT_GameState::instance
-                                .mapAndTime.playerBuildingInfoIndex[playerID]] = buildingID;
-                        DAT_GameState::instance.mapAndTime.playerEnemyBuildingUID[playerID][DAT_GameState::instance
-                                .mapAndTime.playerBuildingInfoIndex[playerID]] = this->buildings[buildingID].uid;
-                        DAT_GameState::instance.mapAndTime.playerBuildingInfoIndex[playerID] += 1;
+                        DAT_GameState.mapAndTime.playerEnemyBuildingIDs[playerID][DAT_GameState.mapAndTime
+                                .playerBuildingInfoIndex[playerID]] = buildingID;
+                        DAT_GameState.mapAndTime.playerEnemyBuildingUID[playerID][DAT_GameState.mapAndTime
+                                .playerBuildingInfoIndex[playerID]] = this->buildings[buildingID].uid;
+                        DAT_GameState.mapAndTime.playerBuildingInfoIndex[playerID] += 1;
                         break;
                     }
                 }

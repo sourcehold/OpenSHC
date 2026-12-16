@@ -21,31 +21,29 @@ namespace Map {
                 if (index >= size) {
                     return FALSE;
                 }
-                int const unitID = MACRO_CALL_MEMBER(TribesState_Func::getUnitIDForIndexInTribe, this)(tribeID, index);
+                int const unitID = this->getUnitIDForIndexInTribe(tribeID, index);
                 index++;
-                if (DAT_UnitsState::instance.units[unitID].logicalState != ULS_NORMAL
-                    || DAT_UnitsState::instance.units[unitID].dying) {
+                if (DAT_UnitsState.units[unitID].logicalState != ULS_NORMAL || DAT_UnitsState.units[unitID].dying) {
                     goto nextUnit;
                 }
-                if (DAT_UnitsState::instance.units[unitID].usingTeleport) {
+                if (DAT_UnitsState.units[unitID].usingTeleport) {
                     return FALSE;
                 }
-                if (DAT_UnitsState::instance.units[unitID].field_0x413) {
+                if (DAT_UnitsState.units[unitID].field_0x413) {
                     return FALSE;
                 }
-                if (DAT_UnitsState::instance.units[unitID].tunnelerFinishedDigging == 2) {
+                if (DAT_UnitsState.units[unitID].tunnelerFinishedDigging == 2) {
                     return FALSE;
                 }
-                if (DAT_UnitsState::instance.units[unitID].state.generic == States::US_MELEE_ATTACK) {
+                if (DAT_UnitsState.units[unitID].state.generic == States::US_MELEE_ATTACK) {
                     return FALSE;
                 }
-                if (DAT_UnitsState::instance.units[unitID].laddermanIsInPosition) {
+                if (DAT_UnitsState.units[unitID].laddermanIsInPosition) {
                     return FALSE;
                 }
-                int const otherUnitID
-                    = DAT_TileMapState::instance.UnitLayer[DAT_UnitsState::instance.units[unitID].tile];
+                int const otherUnitID = DAT_TileMapState.UnitLayer[DAT_UnitsState.units[unitID].tile];
                 if (otherUnitID != 0 && unitID != otherUnitID
-                    && DAT_UnitsState::instance.units[otherUnitID].tunnelerFinishedDigging != 2) {
+                    && DAT_UnitsState.units[otherUnitID].tunnelerFinishedDigging != 2) {
                     return TRUE;
                 }
             }

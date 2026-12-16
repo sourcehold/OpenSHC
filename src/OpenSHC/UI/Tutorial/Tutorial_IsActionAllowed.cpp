@@ -30,74 +30,72 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004BD800
     BOOLEnum Tutorial::Tutorial_IsActionAllowed(undefined4 actionType, int actionParam)
     {
-        if (DAT_DisableTutorialRestrictions::instance) {
+        if (DAT_DisableTutorialRestrictions) {
             return TRUE;
         }
         // the numbers compared with DAT_TutorialCurrentStep are tutorial steps
         switch (actionType) {
         case TAT_SELECT_BUILDING:
-            if (DAT_TutorialCurrentStep::instance == 2) {
-                if (DAT_00df5558::instance < 2 && actionParam == BT_MANORHOUSE) {
+            if (DAT_TutorialCurrentStep == 2) {
+                if (DAT_00df5558 < 2 && actionParam == BT_MANORHOUSE) {
                     return TRUE;
                 }
-            } else if (DAT_TutorialCurrentStep::instance == 5) {
-                if (DAT_00df5558::instance == 0 && actionParam == BT_GRANARY) {
+            } else if (DAT_TutorialCurrentStep == 5) {
+                if (DAT_00df5558 == 0 && actionParam == BT_GRANARY) {
                     return TRUE;
                 }
-            } else if (DAT_TutorialCurrentStep::instance == 17) {
-                if (actionParam == BT_WOODCUTTERSHUT && DAT_00df5560::instance == 0) {
+            } else if (DAT_TutorialCurrentStep == 17) {
+                if (actionParam == BT_WOODCUTTERSHUT && DAT_00df5560 == 0) {
                     return TRUE;
                 }
-            } else if (DAT_TutorialCurrentStep::instance == 21) {
+            } else if (DAT_TutorialCurrentStep == 21) {
                 if (actionParam == BT_HUNTERSHUT) {
                     return TRUE;
                 }
-            } else if (DAT_TutorialCurrentStep::instance == 24) {
+            } else if (DAT_TutorialCurrentStep == 24) {
                 if (actionParam == BT_HOVEL) {
                     return TRUE;
                 }
             }
             return FALSE;
         case TAT_UNKNOWN_2:
-            if (DAT_TutorialCurrentStep::instance == 2) {
-                if (DAT_00df5558::instance < 2 && actionParam == BT_MANORHOUSE) {
+            if (DAT_TutorialCurrentStep == 2) {
+                if (DAT_00df5558 < 2 && actionParam == BT_MANORHOUSE) {
                     return TRUE;
                 }
-            } else if (DAT_TutorialCurrentStep::instance == 5) {
-                if (DAT_00df5558::instance == 0 && actionParam == BT_GRANARY && DAT_00df5560::instance == 0) {
+            } else if (DAT_TutorialCurrentStep == 5) {
+                if (DAT_00df5558 == 0 && actionParam == BT_GRANARY && DAT_00df5560 == 0) {
                     return TRUE;
                 }
-            } else if (DAT_TutorialCurrentStep::instance == 17) {
-                if (actionParam == BT_WOODCUTTERSHUT && INT_00df5590::instance < 4) {
+            } else if (DAT_TutorialCurrentStep == 17) {
+                if (actionParam == BT_WOODCUTTERSHUT && INT_00df5590 < 4) {
                     return TRUE;
                 }
-            } else if (DAT_TutorialCurrentStep::instance == 21) {
-                if (actionParam == BT_HUNTERSHUT && INT_00df5590::instance < 4) {
+            } else if (DAT_TutorialCurrentStep == 21) {
+                if (actionParam == BT_HUNTERSHUT && INT_00df5590 < 4) {
                     return TRUE;
                 }
-            } else if (DAT_TutorialCurrentStep::instance == 24) {
-                if (actionParam == BT_HOVEL && DAT_00df5560::instance == 0) {
+            } else if (DAT_TutorialCurrentStep == 24) {
+                if (actionParam == BT_HOVEL && DAT_00df5560 == 0) {
                     return TRUE;
                 }
             }
             return FALSE;
         case TAT_CHANGE_RATIONS:
-            if (DAT_TutorialCurrentStep::instance != 8) {
+            if (DAT_TutorialCurrentStep != 8) {
                 return FALSE;
             }
-            if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .rationsSetting
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].rationsSetting
                     == Game::Player::Enums::RSE_DOUBLE_RATIONS
                 && actionParam != Game::Player::Enums::RSE_DOUBLE_RATIONS) {
                 return FALSE;
             }
             break;
         case TAT_CHANGE_TAXES:
-            if (DAT_TutorialCurrentStep::instance != 10) {
+            if (DAT_TutorialCurrentStep != 10) {
                 return FALSE;
             }
-            if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .taxesSetting
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].taxesSetting
                     == 7 // the tax level this tutorial step asks for
                 && actionParam != 7) {
                 return FALSE;

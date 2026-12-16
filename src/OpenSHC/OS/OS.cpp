@@ -104,6 +104,9 @@ namespace OS {
     // STUB: STRONGHOLDCRUSADER 0x005816C3
     int _ucrt_open(char const* _Filename, int _OpenFlag, int _PMode) { return _open(_Filename, _OpenFlag, _PMode); }
 
+    // STUB: STRONGHOLDCRUSADER 0x005816EE
+    void _srand(ulong param_1) { srand(param_1); }
+
     // STUB: STRONGHOLDCRUSADER 0x005816FB
     int _rand() { return rand(); }
 

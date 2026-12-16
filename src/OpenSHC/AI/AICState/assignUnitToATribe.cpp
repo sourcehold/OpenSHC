@@ -13,29 +13,28 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2660
     void AICState::assignUnitToATribe(int unitID)
     {
-        int const owner = DAT_UnitsState::instance.units[unitID].owner;
-        if (DAT_GameState::instance.playerDataArray[owner].aiType == AITA_NULL)
+        int const owner = DAT_UnitsState.units[unitID].owner;
+        if (DAT_GameState.playerDataArray[owner].aiType == AITA_NULL)
             return;
 
         AIVUnitType aivUnitType;
-        if (DAT_GameState::instance.playerDataArray[owner].aivCurrentPauseIndex == 1
-            && DAT_GameState::instance.playerDataArray[owner]
-                    .aivPauses[DAT_GameState::instance.playerDataArray[owner].aivCurrentPauseIndex]
+        if (DAT_GameState.playerDataArray[owner].aivCurrentPauseIndex == 1
+            && DAT_GameState.playerDataArray[owner].aivPauses[DAT_GameState.playerDataArray[owner].aivCurrentPauseIndex]
                 > 0)
-            aivUnitType = MACRO_CALL_MEMBER(AICState_Func::getUnitTypeIndexForUnitID, this)(unitID, 1);
+            aivUnitType = this->getUnitTypeIndexForUnitID(unitID, 1);
         else
-            aivUnitType = MACRO_CALL_MEMBER(AICState_Func::getUnitTypeIndexForUnitID, this)(unitID, 0);
-        DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = 1;
+            aivUnitType = this->getUnitTypeIndexForUnitID(unitID, 0);
+        DAT_UnitsState.units[unitID].aiUnitBehaviourType = 1;
         int tribeID;
-        if (DAT_GameState::instance.playerDataArray[owner].aivUnitLocationSlotLocationCount[aivUnitType] <= 0) {
-            if (MACRO_CALL_MEMBER(AICState_Func::unitIDIsRangedOrArmored, this)(unitID) != 0)
-                tribeID = MACRO_CALL_MEMBER(AICState_Func::createTribeForUnitType, this)(owner, 0);
+        if (DAT_GameState.playerDataArray[owner].aivUnitLocationSlotLocationCount[aivUnitType] <= 0) {
+            if (this->unitIDIsRangedOrArmored(unitID) != 0)
+                tribeID = this->createTribeForUnitType(owner, 0);
             else
-                tribeID = MACRO_CALL_MEMBER(AICState_Func::createTribeForUnitType, this)(owner, 1);
+                tribeID = this->createTribeForUnitType(owner, 1);
         } else {
-            tribeID = MACRO_CALL_MEMBER(AICState_Func::smallestTribeOfUnitType, this)(owner, aivUnitType);
+            tribeID = this->smallestTribeOfUnitType(owner, aivUnitType);
         }
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(unitID, tribeID);
+        DAT_TribesState.addUnitToTribe(unitID, tribeID);
     }
 }
 }

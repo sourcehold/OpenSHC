@@ -14,21 +14,21 @@ namespace Input {
         int notAniDeleteNotCursorRef, int unused1, int unused2, int unused3, int unused4, int notAniUnknownCursorRef)
     {
         this->notAniDefaultCursor_0x24c
-            = LoadCursorA(DAT_WindowAndDirectDraw::instance.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
+            = LoadCursorA(DAT_WindowAndDirectDraw.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
 
         this->notAniDeleteCursor_0x250
-            = LoadCursorA(DAT_WindowAndDirectDraw::instance.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDeleteCursorRef));
+            = LoadCursorA(DAT_WindowAndDirectDraw.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDeleteCursorRef));
 
         this->notAniWaitCursor_0x258 = LoadCursorA(NULL, IDC_WAIT);
 
         this->notAniHandCursor_0x25c
-            = LoadCursorA(DAT_WindowAndDirectDraw::instance.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
+            = LoadCursorA(DAT_WindowAndDirectDraw.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
 
-        this->notAniDeleteNotCursor_0x260 = LoadCursorA(
-            DAT_WindowAndDirectDraw::instance.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDeleteNotCursorRef));
+        this->notAniDeleteNotCursor_0x260
+            = LoadCursorA(DAT_WindowAndDirectDraw.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDeleteNotCursorRef));
 
         this->notAniDefaultArabCursor_0x264
-            = LoadCursorA(DAT_WindowAndDirectDraw::instance.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
+            = LoadCursorA(DAT_WindowAndDirectDraw.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDefaultCursorRef));
 
         this->swordCursor_0x224 = LoadCursorFromFileA(s_sword_ani_005a625c);
         this->deleteCursor_0x228 = LoadCursorFromFileA(s_delete_ani_005a6250);
@@ -38,21 +38,21 @@ namespace Input {
         this->scimitarCursor_0x23c = LoadCursorFromFileA(s_scimitar_ani_005a6218);
 
         if (!this->cursorType) {
-            if (DAT_WindowAndDirectDraw::instance.not_DDCAPS2_CANBOBHARDWARE_0xe0) {
+            if (DAT_WindowAndDirectDraw.not_DDCAPS2_CANBOBHARDWARE_0xe0) {
                 this->cursorType = 2;
             } else {
                 this->cursorType = 1;
             }
         }
-        MACRO_CALL_MEMBER(MouseState_Func::makeSelectedCursorTypeCurrent, this)();
+        this->makeSelectedCursorTypeCurrent();
 
         if (notAniDeleteNotCursorRef) {
-            this->unknownNotAniDeleteNotCursor_0x204 = LoadCursorA(
-                DAT_WindowAndDirectDraw::instance.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDeleteNotCursorRef));
+            this->unknownNotAniDeleteNotCursor_0x204
+                = LoadCursorA(DAT_WindowAndDirectDraw.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniDeleteNotCursorRef));
         }
         if (notAniUnknownCursorRef) {
-            this->unknownNotAniCursor_0x218 = LoadCursorA(
-                DAT_WindowAndDirectDraw::instance.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniUnknownCursorRef));
+            this->unknownNotAniCursor_0x218
+                = LoadCursorA(DAT_WindowAndDirectDraw.hInstanceUnk_0xa8, MAKEINTRESOURCE(notAniUnknownCursorRef));
         }
     }
 

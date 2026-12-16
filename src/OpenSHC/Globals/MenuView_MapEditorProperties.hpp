@@ -11,18 +11,11 @@
 #include "OpenSHC/UI/MenuView.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B98134
-// StructResolver::ConstructedInstance<OpenSHC::UI::MenuView,12157236>::instance
+// OpenSHC::MenuView_MapEditorProperties
 
 namespace OpenSHC {
 
 using OpenSHC::UI::MenuView;
 
-MACRO_STRUCT_RESOLVER(MenuView, false, Address::SHC_3BB0A8C1_0x00B98134) MenuView_MapEditorProperties;
+extern MenuView MenuView_MapEditorProperties;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B98134);
-
-// Constructed with arguments in Global/Init; see StructResolver::ConstructedInstance.
-template <>
-struct StructResolver::Instance<OpenSHC::UI::MenuView, Address::SHC_3BB0A8C1_0x00B98134>
-    : StructResolver::ConstructedInstance<OpenSHC::UI::MenuView, Address::SHC_3BB0A8C1_0x00B98134> {};

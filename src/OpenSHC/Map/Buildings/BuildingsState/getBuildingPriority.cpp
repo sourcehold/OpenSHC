@@ -11,14 +11,14 @@ namespace Map {
         {
             if (hasBurningBuilding != 0) {
                 for (int priority = 0; priority < 30; ++priority) {
-                    if (DAT_BuildingDefinedData::instance.BuildingPrioritiesWhenFire[priority] == buildingType) {
+                    if (DAT_BuildingDefinedData.BuildingPrioritiesWhenFire[priority] == buildingType) {
                         return priority;
                     }
                 }
                 return 30;
             }
             for (int priority = 0; priority < 30; ++priority) {
-                if (DAT_BuildingDefinedData::instance.BuildingPrioritiesWhenNoFire[priority] == buildingType) {
+                if (DAT_BuildingDefinedData.BuildingPrioritiesWhenNoFire[priority] == buildingType) {
                     return priority;
                 }
             }

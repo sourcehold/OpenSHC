@@ -9,20 +9,3 @@
 #pragma once
 
 #include "OpenSHC/UI/MenuViews/CrusadeMissionIntro.hpp"
-namespace OpenSHC {
-namespace UI {
-    namespace MenuViews {
-        namespace CrusadeMissionIntro_Func {
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004D8AB0,
-                &OpenSHC::UI::MenuViews::CrusadeMissionIntro::MenuView_CrusadeMissionIntro_Prepare)
-            MenuView_CrusadeMissionIntro_Prepare;
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004DD7B0,
-                &OpenSHC::UI::MenuViews::CrusadeMissionIntro::MenuView_CrusadeMissionIntro_DoEveryFrame)
-            MenuView_CrusadeMissionIntro_DoEveryFrame;
-
-        } // namespace CrusadeMissionIntro_Func
-    } // namespace MenuViews
-} // namespace UI
-} // namespace OpenSHC

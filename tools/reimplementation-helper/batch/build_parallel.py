@@ -49,7 +49,7 @@ from common import BUILD_DIR, PDB_ERROR_RE, TMP, build_env, kill_pdb_server, win
 
 HERE = Path(__file__).resolve().parent
 PRESET = "RelWithDebInfo"
-TARGET_DIR = BUILD_DIR / "CMakeFiles/OpenSHC.dll.dir"
+TARGET_DIR = BUILD_DIR / ("CMakeFiles/%s.dir" % common.TARGET)
 RSP_DIR = TMP / "rsp"
 WINDOWS = os.name == "nt"
 
@@ -295,7 +295,7 @@ def read_jobs():
     pch, jobs = None, []
     for rule in RULE_RE.finditer(text):
         dep = unquote(rule.group("dep"))
-        if "OpenSHC.dll.dir" not in dep:
+        if common.TARGET + ".dir" not in dep:
             continue
         obj = dep[:-2]  # the rule names the .obj.d, we want the .obj
         body = rule.group("body").strip()
@@ -314,7 +314,7 @@ def read_jobs():
         # derive the source from the object path: no drive-letter mapping needed, and it is
         # the path the rest of the tooling (the sources list, git) uses
         rel = obj.replace("\\", "/")
-        prefix = "CMakeFiles/OpenSHC.dll.dir/"
+        prefix = "CMakeFiles/%s.dir/" % common.TARGET
         source = rel[len(prefix):-4] if rel.startswith(prefix) and rel.endswith(".obj") else None
         if source is not None and not (common.ROOT / source).exists():
             source = None  # generated, e.g. the PCH's own cmake_pch.cxx

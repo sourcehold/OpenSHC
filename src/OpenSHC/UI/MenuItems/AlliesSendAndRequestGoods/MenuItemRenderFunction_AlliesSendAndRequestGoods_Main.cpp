@@ -47,51 +47,47 @@ namespace UI {
                     actionParam = 23;
                 }
                 // the call stands in each arm (one call with the picture chosen in it measures lower)
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                        actionParam * 2 + 617, DAT_ButtonX::instance + xOffset, DAT_ButtonY::instance);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, actionParam * 2 + 617,
+                        DAT_ButtonX + xOffset, DAT_ButtonY);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2,
-                        actionParam * 2 + 618, DAT_ButtonX::instance + xOffset, DAT_ButtonY::instance);
+                    DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, actionParam * 2 + 618,
+                        DAT_ButtonX + xOffset, DAT_ButtonY);
                 }
                 // the partial pitch's slot shows the pitch count
                 if (actionParam + 1 == OpenSHC::Game::Resources::RT_PARTIALPITCH) {
                     --actionParam;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                DAT_TextManagerObject.renderNumber2(
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .currentResources[actionParam + 1],
-                    DAT_ButtonX::instance + 21, DAT_ButtonY::instance + 40, OpenSHC::Text::TTA_CENTER,
+                    DAT_ButtonX + 21, DAT_ButtonY + 40, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 19, FALSE, 0);
             } else if (actionParam == 21) {
                 // the gold button
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                        OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 645, DAT_ButtonX::instance, DAT_ButtonY::instance);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    DAT_TextureRenderCoreObject.renderGM(
+                        OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 645, DAT_ButtonX, DAT_ButtonY);
                 } else {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                        OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 646, DAT_ButtonX::instance, DAT_ButtonY::instance);
+                    DAT_TextureRenderCoreObject.renderGM(
+                        OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 646, DAT_ButtonX, DAT_ButtonY);
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                    DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                DAT_TextManagerObject.renderNumber2(
+                    DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .currentResources[OpenSHC::Game::Resources::RT_GOLD],
-                    DAT_ButtonX::instance + 21, DAT_ButtonY::instance + 20, OpenSHC::Text::TTA_CENTER,
+                    DAT_ButtonX + 21, DAT_ButtonY + 20, OpenSHC::Text::TTA_CENTER,
                     OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 19, FALSE, 0);
                 return;
             }
             if (actionParam == 40) {
                 // the panel: a frame of 24-pixel pieces, a dark box in it, and what is being sent or asked for
-                int const x = DAT_ButtonX::instance;
-                int const y = DAT_ButtonY::instance;
-                for (int row = 0; row < DAT_ButtonH::instance; row += 24) {
+                int const x = DAT_ButtonX;
+                int const y = DAT_ButtonY;
+                for (int row = 0; row < DAT_ButtonH; row += 24) {
                     int picture;
                     if (row == 0) {
                         picture = 1;
-                    } else if (row == DAT_ButtonH::instance - 24) {
+                    } else if (row == DAT_ButtonH - 24) {
                         picture = 13;
                     } else {
                         picture = 7;
@@ -108,91 +104,76 @@ namespace UI {
                                 piece = picture + 1;
                             }
                         }
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithAlphaMask,
-                            DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, piece,
-                            column + x, row + y, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, piece + 3, 0);
+                        DAT_TextureRenderCoreObject.renderGMWithAlphaMask(OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3,
+                            piece, column + x, row + y, OpenSHC::IO::Graphics::GID_INTERFACE_ICONS_3, piece + 3, 0);
                     }
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
-                    DAT_PencilRenderCore::ptr)(x + 24, y + 24, x + 527, DAT_ButtonH::instance - 25 + y, 20);
-                int goods = DAT_RequestedGoodsByWhoArray::instance[0];
+                DAT_PencilRenderCore.drawBlendedBlackBox(x + 24, y + 24, x + 527, DAT_ButtonH - 25 + y, 20);
+                int goods = DAT_RequestedGoodsByWhoArray[0];
                 if (goods == 6) {
                     goods = 7;
                 } else if (goods <= 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_ALLIES, 13),
-                        DAT_ButtonX::instance + 36, DAT_ButtonY::instance + 36, OpenSHC::Text::TTA_LEFT,
+                    DAT_TextManagerObject.renderTextToScreen(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ALLIES, 13),
+                        DAT_ButtonX + 36, DAT_ButtonY + 36, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                     return;
                 }
                 // the three values both arms use are read first (read inside the arms, the match drops)
-                int const goodsX = DAT_ButtonX::instance + 36;
-                int const amount = DAT_SentOrRequestedGoodsAmount::instance;
-                int const goodsY = DAT_ButtonY::instance;
+                int const goodsX = DAT_ButtonX + 36;
+                int const amount = DAT_SentOrRequestedGoodsAmount;
+                int const goodsY = DAT_ButtonY;
                 if (amount == 0) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+                    DAT_TextureRenderCoreObject.renderGM(
                         OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, goods * 2 + 618, goodsX, goodsY + 24);
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_ALLIES, 14),
-                        DAT_ButtonX::instance + 84, DAT_ButtonY::instance + 36, OpenSHC::Text::TTA_LEFT,
+                    DAT_TextManagerObject.renderTextToScreen(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ALLIES, 14),
+                        DAT_ButtonX + 84, DAT_ButtonY + 36, OpenSHC::Text::TTA_LEFT,
                         OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(amount,
-                    goodsX, goodsY + 36, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, FALSE,
-                    0);
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, goods * 2 + 618,
-                    DAT_TextManagerObject::instance.currentXOffset_0x0 + 46 + DAT_ButtonX::instance,
-                    DAT_ButtonY::instance + 24);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
-                        OpenSHC::DE::SHCDE::TEXT_GOODS, DAT_RequestedGoodsByWhoArray::instance[0] + 1),
-                    DAT_ButtonX::instance + 96, DAT_ButtonY::instance + 36, OpenSHC::Text::TTA_LEFT,
-                    OpenSHC::Rendering::Colors::COL_CCFAFF, 17, TRUE, 0);
+                DAT_TextManagerObject.renderNumber2(amount, goodsX, goodsY + 36, OpenSHC::Text::TTA_LEFT,
+                    OpenSHC::Rendering::Colors::COL_CCFAFF, 0, 17, FALSE, 0);
+                DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, goods * 2 + 618,
+                    DAT_TextManagerObject.currentXOffset_0x0 + 46 + DAT_ButtonX, DAT_ButtonY + 24);
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                        OpenSHC::DE::SHCDE::TEXT_GOODS, DAT_RequestedGoodsByWhoArray[0] + 1),
+                    DAT_ButtonX + 96, DAT_ButtonY + 36, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF,
+                    17, TRUE, 0);
                 return;
             }
             // the amount buttons
             if (actionParam >= 100) {
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderButtonImageWithBlending)();
+                OpenSHC::UI::Drawing::RenderButtonImageWithBlending();
                 return;
             }
             if (actionParam < 50) {
                 return;
             }
-            MACRO_CALL(
-                OpenSHC::UI::Drawing_Func::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk)();
+            OpenSHC::UI::Drawing::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk();
             if (actionParam == 50) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(10,
-                    DAT_ButtonX::instance + 18, DAT_ButtonY::instance + 16, OpenSHC::Text::TTA_LEFT,
+                DAT_TextManagerObject.renderNumber2(10, DAT_ButtonX + 18, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
                 return;
             }
             if (actionParam == 51) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(25,
-                    DAT_ButtonX::instance + 15, DAT_ButtonY::instance + 16, OpenSHC::Text::TTA_LEFT,
+                DAT_TextManagerObject.renderNumber2(25, DAT_ButtonX + 15, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
                 return;
             }
             if (actionParam == 52) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(100,
-                    DAT_ButtonX::instance + 12, DAT_ButtonY::instance + 16, OpenSHC::Text::TTA_LEFT,
+                DAT_TextManagerObject.renderNumber2(100, DAT_ButtonX + 12, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
                 return;
             }
             if (actionParam == 53) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(5,
-                    DAT_ButtonX::instance + 21, DAT_ButtonY::instance + 16, OpenSHC::Text::TTA_LEFT,
+                DAT_TextManagerObject.renderNumber2(5, DAT_ButtonX + 21, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
                 return;
             }
             if (actionParam == 54) {
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(500,
-                    DAT_ButtonX::instance + 11, DAT_ButtonY::instance + 16, OpenSHC::Text::TTA_LEFT,
+                DAT_TextManagerObject.renderNumber2(500, DAT_ButtonX + 11, DAT_ButtonY + 16, OpenSHC::Text::TTA_LEFT,
                     OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 17, FALSE, 0);
             }
         }

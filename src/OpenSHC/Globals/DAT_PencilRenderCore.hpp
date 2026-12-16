@@ -11,13 +11,11 @@
 #include "OpenSHC/UI/Drawing/PencilRenderCore.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x0191D720
-// StructResolver::Instance<OpenSHC::UI::Drawing::PencilRenderCore,26335008>::instance
+// OpenSHC::DAT_PencilRenderCore
 
 namespace OpenSHC {
 
 using OpenSHC::UI::Drawing::PencilRenderCore;
 
-MACRO_STRUCT_RESOLVER(PencilRenderCore, false, Address::SHC_3BB0A8C1_0x0191D720) DAT_PencilRenderCore;
+extern PencilRenderCore DAT_PencilRenderCore;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x0191D720);

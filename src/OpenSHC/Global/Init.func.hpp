@@ -9,30 +9,3 @@
 #pragma once
 
 #include "OpenSHC/Global/Init.hpp"
-namespace OpenSHC {
-namespace Global {
-    namespace Init_Func {
-
-        MACRO_FUNCTION_RESOLVER(
-            void*(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00467F50, &OpenSHC::Global::Init::Constructor_Empty)
-        Constructor_Empty;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CCE6, &OpenSHC::Global::Init::Constructor_Locks)
-        Constructor_Locks;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CCFC,
-            &OpenSHC::Global::Init::Constructor_CreateLocaleMemoryRelated)
-        Constructor_CreateLocaleMemoryRelated;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CD08, &OpenSHC::Global::Init::Constructor_Locks2)
-        Constructor_Locks2;
-
-        MACRO_FUNCTION_RESOLVER(
-            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0059CD1E, &OpenSHC::Global::Init::Constructor_CRelated)
-        Constructor_CRelated;
-
-    } // namespace Init_Func
-} // namespace Global
-} // namespace OpenSHC

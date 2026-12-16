@@ -11,11 +11,11 @@ namespace Text {
         this->topVisibleLineIndex = -1;
         this->helpContentScrollOffsetY = 0;
         if (!this->isCustomTextMode) {
-            MACRO_CALL_MEMBER(TextEditorState_Func::parseHlp, this)();
-            MACRO_CALL_MEMBER(TextEditorState_Func::loadHelpSectionGraphics, this)();
+            this->parseHlp();
+            this->loadHelpSectionGraphics();
         }
         this->activeHelpHotspotIndex = 0;
-        MACRO_CALL_MEMBER(TextEditorState_Func::initializeAndLayoutHelpText, this)();
+        this->initializeAndLayoutHelpText();
     }
 
 }

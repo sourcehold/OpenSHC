@@ -11,13 +11,11 @@
 #include "OpenSHC/Rendering/MapRenderDefinedData.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B4421C
-// StructResolver::Instance<OpenSHC::Rendering::MapRenderDefinedData,11813404>::instance
+// OpenSHC::DAT_MapRenderDefinedData
 
 namespace OpenSHC {
 
 using OpenSHC::Rendering::MapRenderDefinedData;
 
-MACRO_STRUCT_RESOLVER(MapRenderDefinedData, false, Address::SHC_3BB0A8C1_0x00B4421C) DAT_MapRenderDefinedData;
+extern MapRenderDefinedData DAT_MapRenderDefinedData;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B4421C);

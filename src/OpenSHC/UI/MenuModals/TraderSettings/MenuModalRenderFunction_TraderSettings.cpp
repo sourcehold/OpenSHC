@@ -14,8 +14,7 @@ namespace UI {
             void MenuModalRenderFunction_TraderSettings(int x, int y, int width, int height)
             {
                 // "Trader"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                    DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 38, x, y, width, height);
+                DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 38, x, y, width, height);
             }
 
         }

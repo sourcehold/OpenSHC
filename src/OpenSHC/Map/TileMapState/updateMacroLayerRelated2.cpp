@@ -23,10 +23,10 @@ namespace Map {
     {
         int block;
         int sub;
-        int startRow = DAT_PathFindingState::instance.mappingYRelated % MC_MAP_SECTOR_SIZE;
+        int startRow = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
         for (block = this->someIndex; block <= this->someLimit; block++) {
             for (sub = this->someYLike; sub <= this->someYLikeLimit; sub++) {
-                if (DAT_TileMapState::instance.mapping40x40[block][sub] == 0) {
+                if (DAT_TileMapState.mapping40x40[block][sub] == 0) {
                     continue;
                 }
                 int row = startRow;
@@ -38,13 +38,11 @@ namespace Map {
                         uint const x = this->DAT_SomeX;
                         uint const y = this->DAT_SomeY;
                         if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]
-                                == 0) {
+                            || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
                             continue;
                         }
                         this->DAT_SomeTile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->DAT_SomeY].addXgetTile
-                            + this->DAT_SomeX;
+                            = DAT_ViewportRenderState.translationMatrix[this->DAT_SomeY].addXgetTile + this->DAT_SomeX;
                         if (this->ChangedLayer[this->DAT_SomeTile] != 0
                             && (this->LogicLayer[this->DAT_SomeTile] & L_SEA) != 0) {
                             this->MacroLayer[this->DAT_SomeTile] = MLT_MACRO_CANDIDATE;
@@ -54,10 +52,10 @@ namespace Map {
             }
         }
 
-        startRow = DAT_PathFindingState::instance.mappingYRelated % MC_MAP_SECTOR_SIZE;
+        startRow = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
         for (block = this->someIndex; block <= this->someLimit; block++) {
             for (sub = this->someYLike; sub <= this->someYLikeLimit; sub++) {
-                if (DAT_TileMapState::instance.mapping40x40[block][sub] == 0) {
+                if (DAT_TileMapState.mapping40x40[block][sub] == 0) {
                     continue;
                 }
                 int row = startRow;
@@ -69,42 +67,40 @@ namespace Map {
                         uint const x = this->DAT_SomeX;
                         uint const y = this->DAT_SomeY;
                         if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]
-                                == 0) {
+                            || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
                             continue;
                         }
                         this->DAT_SomeTile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->DAT_SomeY].addXgetTile
-                            + this->DAT_SomeX;
+                            = DAT_ViewportRenderState.translationMatrix[this->DAT_SomeY].addXgetTile + this->DAT_SomeX;
                         if (this->MacroLayer[this->DAT_SomeTile] != MLT_MACRO_CANDIDATE
                             || (this->LogicLayer[this->DAT_SomeTile] & L_SEA) == 0) {
                             continue;
                         }
                         int const corner = this->DAT_SomeTile
-                            - DAT_ViewportRenderState::instance.translationMatrix[this->DAT_SomeY].addXgetTile;
+                            - DAT_ViewportRenderState.translationMatrix[this->DAT_SomeY].addXgetTile;
                         int const random = this->RandomLayer[this->DAT_SomeTile] & 0xf;
                         int i;
-                        for (i = 0; i < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4); i++) {
+                        for (i = 0; i < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets4x4); i++) {
                             int const scanTile
-                                = DAT_ViewportRenderState::instance
-                                      .translationMatrix[DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[i].y
+                                = DAT_ViewportRenderState
+                                      .translationMatrix[DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[i].y
                                           + this->DAT_SomeY]
                                       .addXgetTile
-                                + DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[i].x + corner;
+                                + DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[i].x + corner;
                             if (this->MacroLayer[scanTile] != MLT_MACRO_CANDIDATE) {
                                 break;
                             }
                         }
-                        if (i < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4)) {
+                        if (i < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets4x4)) {
                             continue;
                         }
-                        for (i = 0; i < countof(DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4); i++) {
+                        for (i = 0; i < countof(DAT_TerrainDefinedData.MacroLayerScanOffsets4x4); i++) {
                             int const scanTile
-                                = DAT_ViewportRenderState::instance
-                                      .translationMatrix[DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[i].y
+                                = DAT_ViewportRenderState
+                                      .translationMatrix[DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[i].y
                                           + this->DAT_SomeY]
                                       .addXgetTile
-                                + DAT_TerrainDefinedData::instance.MacroLayerScanOffsets4x4[i].x + corner;
+                                + DAT_TerrainDefinedData.MacroLayerScanOffsets4x4[i].x + corner;
                             this->MacroLayer[scanTile] = random * MLT_VARIANT_STEP;
                             this->MacroLayer[scanTile] += i * MLT_PART_STEP + MLT_MACRO_4X4;
                         }
@@ -113,10 +109,10 @@ namespace Map {
             }
         }
 
-        startRow = DAT_PathFindingState::instance.mappingYRelated % MC_MAP_SECTOR_SIZE;
+        startRow = DAT_PathFindingState.mappingYRelated % MC_MAP_SECTOR_SIZE;
         for (block = this->someIndex; block <= this->someLimit; block++) {
             for (sub = this->someYLike; sub <= this->someYLikeLimit; sub++) {
-                if (DAT_TileMapState::instance.mapping40x40[block][sub] == 0) {
+                if (DAT_TileMapState.mapping40x40[block][sub] == 0) {
                     continue;
                 }
                 int row = startRow;
@@ -128,13 +124,11 @@ namespace Map {
                         uint const x = this->DAT_SomeX;
                         uint const y = this->DAT_SomeY;
                         if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]
-                                == 0) {
+                            || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
                             continue;
                         }
                         this->DAT_SomeTile
-                            = DAT_ViewportRenderState::instance.translationMatrix[this->DAT_SomeY].addXgetTile
-                            + this->DAT_SomeX;
+                            = DAT_ViewportRenderState.translationMatrix[this->DAT_SomeY].addXgetTile + this->DAT_SomeX;
                         if (this->MacroLayer[this->DAT_SomeTile] == MLT_MACRO_CANDIDATE) {
                             this->MacroLayer[this->DAT_SomeTile] = MLT_PLAIN;
                         }

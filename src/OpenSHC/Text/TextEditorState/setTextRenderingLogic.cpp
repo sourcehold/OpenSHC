@@ -13,41 +13,32 @@ namespace Text {
     void TextEditorState::setTextRenderingLogic()
     {
         if (this->helpDialogVariant != 1) {
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::setRenderingRect, DAT_TextureRenderCoreObject::ptr)(
-                this->dialogContentX, this->dialogContentY, this->dialogContentWidth + this->dialogContentX,
-                this->dialogContentHeight + this->dialogContentY);
-            MACRO_CALL_MEMBER(
-                UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRange, DAT_TextureRenderCoreObject::ptr)(
+            DAT_TextureRenderCoreObject.setRenderingRect(this->dialogContentX, this->dialogContentY,
+                this->dialogContentWidth + this->dialogContentX, this->dialogContentHeight + this->dialogContentY);
+            DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRange(
                 this->dialogContentY, this->dialogContentHeight + this->dialogContentY);
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = Rendering::Enums::RT_SCREEN_MENU;
         } else {
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::setRenderingRect, DAT_TextureRenderCoreObject::ptr)(
-                this->dialogContentX, this->dialogContentY, this->dialogContentWidth + this->dialogContentX,
-                this->dialogContentHeight + this->dialogContentY);
-            MACRO_CALL_MEMBER(
-                UI::Drawing::TextureRenderCore_Func::setMapSurfaceHeightRange, DAT_TextureRenderCoreObject::ptr)(
+            DAT_TextureRenderCoreObject.setRenderingRect(this->dialogContentX, this->dialogContentY,
+                this->dialogContentWidth + this->dialogContentX, this->dialogContentHeight + this->dialogContentY);
+            DAT_TextureRenderCoreObject.setMapSurfaceHeightRange(
                 this->dialogContentY, this->dialogContentHeight + this->dialogContentY);
-            DAT_TextManagerObject::instance.textSurfaceTarget = Rendering::Enums::RT_MAP_GAME;
-            DAT_PencilRenderCore::instance.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
-            DAT_TextureRenderCoreObject::instance.currentRenderSurfaceIdentifierUnk_0x8 = Rendering::Enums::RT_MAP_GAME;
+            DAT_TextManagerObject.textSurfaceTarget = Rendering::Enums::RT_MAP_GAME;
+            DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
+            DAT_TextureRenderCoreObject.currentRenderSurfaceIdentifierUnk_0x8 = Rendering::Enums::RT_MAP_GAME;
         }
-        MACRO_CALL_MEMBER(TextEditorState_Func::processHelpRichTextTokens, this)(TRUE);
-        MACRO_CALL_MEMBER(TextEditorState_Func::renderHelpImageHotspots, this)();
+        this->processHelpRichTextTokens(TRUE);
+        this->renderHelpImageHotspots();
         if (this->helpDialogVariant != 1) {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = Rendering::Enums::RT_MAP_GAME;
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
-                DAT_TextureRenderCoreObject::ptr)();
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::setRenderingRectToGameResolution,
-                DAT_TextureRenderCoreObject::ptr)();
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = Rendering::Enums::RT_MAP_GAME;
+            DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
+            DAT_TextureRenderCoreObject.setRenderingRectToGameResolution();
         } else {
-            MACRO_CALL_MEMBER(
-                UI::Drawing::TextureRenderCore_Func::setMapSurfaceHeightRangeUnk, DAT_TextureRenderCoreObject::ptr)();
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::setRenderingRectToGameResolution,
-                DAT_TextureRenderCoreObject::ptr)();
-            DAT_TextManagerObject::instance.textSurfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
-            DAT_PencilRenderCore::instance.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
-            DAT_TextureRenderCoreObject::instance.currentRenderSurfaceIdentifierUnk_0x8
-                = Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.setMapSurfaceHeightRangeUnk();
+            DAT_TextureRenderCoreObject.setRenderingRectToGameResolution();
+            DAT_TextManagerObject.textSurfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
+            DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.currentRenderSurfaceIdentifierUnk_0x8 = Rendering::Enums::RT_SCREEN_MENU;
         }
     }
 

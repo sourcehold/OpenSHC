@@ -14,7 +14,7 @@ namespace Game {
     void GameStateStructures::displayPlayerTradeVisualEffect(
         int playerID, int param_2, int amount, undefined4 resourceType)
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
             return;
         }
         if (this->playerDataArray[playerID].lordKilledByPlayerID != 0) {
@@ -26,7 +26,7 @@ namespace Game {
         if (this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MARKETPLACE].id == 0) {
             return;
         }
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::displayPopularityAndGoldPopups, DAT_BuildingsState::ptr)(
+        DAT_BuildingsState.displayPopularityAndGoldPopups(
             this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_MARKETPLACE].id, param_2, amount,
             resourceType);
     }

@@ -21,31 +21,28 @@ namespace UI {
             // Stored through the global in each arm (a surface local: quick_diff 0.9804 -> 0.7255; this->: 0.5524)
             switch (this->drawBufferChoiceValue) {
             case OpenSHC::Rendering::Enums::RT_MAP_GAME:
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                 rowSkip = 4056 - 64;
                 lineByteWidth = 4056 * 2;
                 break;
             case OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA:
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = AlphaAndButtonSurfaceObj::instance.surfacePtr;
-                rowSkip = AlphaAndButtonSurfaceObj::instance.currentImageWidth - 64;
-                lineByteWidth = AlphaAndButtonSurfaceObj::instance.currentImageWidth * 2;
+                DAT_TextureRenderCoreObject.currentRenderSurface = AlphaAndButtonSurfaceObj.surfacePtr;
+                rowSkip = AlphaAndButtonSurfaceObj.currentImageWidth - 64;
+                lineByteWidth = AlphaAndButtonSurfaceObj.currentImageWidth * 2;
                 break;
             default:
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = DAT_WindowAndDirectDraw::instance.surfacePointer_screenMenu;
-                rowSkip = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine / 2 - 64;
-                lineByteWidth = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
+                DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_screenMenu;
+                rowSkip = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine / 2 - 64;
+                lineByteWidth = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
                 break;
             }
-            ushort* pixel = (ushort*)((byte*)DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                + lineByteWidth * yPos + xPos * 2);
+            ushort* pixel
+                = (ushort*)((byte*)DAT_TextureRenderCoreObject.currentRenderSurface + lineByteWidth * yPos + xPos * 2);
             for (int row = 0; row < 66; ++row) {
                 for (int column = 0; column < 64; ++column) {
                     ushort const color = *face;
                     ++face;
-                    if (color != (ushort)COL_MAGENTA::instance.shortValue) {
+                    if (color != (ushort)COL_MAGENTA.shortValue) {
                         *pixel = color;
                     }
                     ++pixel;

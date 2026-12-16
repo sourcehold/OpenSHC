@@ -19,10 +19,9 @@ namespace UI {
         void NewEventAction::MenuModalRenderFunction_NewEventAction(int x, int y, int width, int height)
         {
             // "Event Actions"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 103, x, y, width, height);
+            DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 103, x, y, width, height);
             // the actions that repeat label their two fields
-            switch (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+            switch (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                     .data.scenario.scenarioEventType) {
             case OpenSHC::Game::ScenarioEvents::Enums::SET_TRAVELING_FAIR:
             case OpenSHC::Game::ScenarioEvents::Enums::SET_PLAGUE:
@@ -38,15 +37,13 @@ namespace UI {
             case OpenSHC::Game::ScenarioEvents::Enums::SET_THEFT_FROM_GRANARY:
             case OpenSHC::Game::ScenarioEvents::Enums::SET_FIRE:
                 // "Repeat (months)"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 175),
-                    x + 390, y + 461, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 175), x + 390,
+                    y + 461, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 // "Repeat Count"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 176),
-                    x + 390, y + 496, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 176), x + 390,
+                    y + 496, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 break;
             }
         }

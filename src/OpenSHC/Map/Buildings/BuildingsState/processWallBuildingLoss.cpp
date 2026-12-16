@@ -13,30 +13,27 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0041C190
         void BuildingsState::processWallBuildingLoss(int playerID, int highCount, int lowCount, int zero)
         {
-            if (DAT_GameCore::instance.solitaryAllBuildingsAreFree != 0) {
+            if (DAT_GameCore.solitaryAllBuildingsAreFree != 0) {
                 return;
             }
-            if (DAT_GameCore::instance.gameMode_2 == 1) {
+            if (DAT_GameCore.gameMode_2 == 1) {
                 return;
             }
-            if (DAT_GameCore::instance.gameMode_2 == 6) {
-                DAT_TileMapState::instance.wallPlacementCost = highCount;
-                MACRO_CALL_MEMBER(BuildingsState_Func::processResourceLoss, this)(
-                    playerID, Game::Resources::RT_STONE, highCount, zero);
+            if (DAT_GameCore.gameMode_2 == 6) {
+                DAT_TileMapState.wallPlacementCost = highCount;
+                this->processResourceLoss(playerID, Game::Resources::RT_STONE, highCount, zero);
                 return;
             }
-            int const total
-                = lowCount + highCount * 2 + DAT_GameState::instance.playerDataArray[playerID].partialStoneCounter;
+            int const total = lowCount + highCount * 2 + DAT_GameState.playerDataArray[playerID].partialStoneCounter;
             if (zero == 0) {
-                DAT_GameState::instance.playerDataArray[playerID].partialStoneCounter = total & 3;
+                DAT_GameState.playerDataArray[playerID].partialStoneCounter = total & 3;
             }
             int const stoneCost = total / 4;
-            DAT_TileMapState::instance.wallPlacementCost = stoneCost;
-            MACRO_CALL_MEMBER(BuildingsState_Func::processResourceLoss, this)(
-                playerID, Game::Resources::RT_STONE, stoneCost, zero);
-            if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID && zero == 0 && stoneCost != 0) {
-                DAT_WallAndPitchState::instance.counter = stoneCost;
-                DAT_WallAndPitchState::instance.flag = 0;
+            DAT_TileMapState.wallPlacementCost = stoneCost;
+            this->processResourceLoss(playerID, Game::Resources::RT_STONE, stoneCost, zero);
+            if (playerID == DAT_GameSynchronyState.currentPlayerSlotID && zero == 0 && stoneCost != 0) {
+                DAT_WallAndPitchState.counter = stoneCost;
+                DAT_WallAndPitchState.flag = 0;
             }
         }
 

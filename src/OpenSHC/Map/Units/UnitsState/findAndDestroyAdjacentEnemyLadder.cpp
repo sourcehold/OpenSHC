@@ -14,18 +14,18 @@ namespace Map {
         int UnitsState::findAndDestroyAdjacentEnemyLadder(int unitID, int checkOnly)
         {
             for (int direction = 0; direction < 8; ++direction) {
-                int _otherUnitID = DAT_TileMapState::instance
-                                       .UnitLayer[DAT_TileMapState::instance
-                                                      .directionTranslationMatrix[this->units[unitID].y][direction]
-                                           + this->units[unitID].tile];
+                int _otherUnitID
+                    = DAT_TileMapState
+                          .UnitLayer[DAT_TileMapState.directionTranslationMatrix[this->units[unitID].y][direction]
+                              + this->units[unitID].tile];
                 // the original tests the head of the tile list against 0, and the following links against > 0
                 if (_otherUnitID == 0) {
                     continue;
                 }
                 int const owner = this->units[unitID].owner;
                 for (;;) {
-                    if (DAT_GameState::instance.mapAndTime.playerTeams[owner]
-                            != DAT_GameState::instance.mapAndTime.playerTeams[this->units[_otherUnitID].owner]
+                    if (DAT_GameState.mapAndTime.playerTeams[owner]
+                            != DAT_GameState.mapAndTime.playerTeams[this->units[_otherUnitID].owner]
                         && owner != 0 && this->units[_otherUnitID].unitType == OpenSHC::Map::Units::UT_E_LADDER
                         && this->units[_otherUnitID].state.generic == OpenSHC::Map::Units::States::US_STATE_3Unk) {
                         if (checkOnly != 0) {

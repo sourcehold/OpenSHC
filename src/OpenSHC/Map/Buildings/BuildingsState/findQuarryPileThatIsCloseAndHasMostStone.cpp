@@ -24,15 +24,13 @@ namespace Map {
                     continue;
                 }
                 int const stone = this->buildings[buildingID].resources[Game::Resources::RT_STONE];
-                if (stone <= 0
-                    || MACRO_CALL_MEMBER(BuildingsState_Func::buildingIsAccessible, this)(buildingID, 1) == 0) {
+                if (stone <= 0 || this->buildingIsAccessible(buildingID, 1) == 0) {
                     continue;
                 }
-                MACRO_CALL_MEMBER(Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(
+                DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                     x, y, this->buildings[buildingID].x, this->buildings[buildingID].y);
-                int score = 400 - DAT_DirectionAlgorithmState::instance.distanceHigh;
-                if (DAT_UnitsState::instance.units[unitID].field_0x410 != 0 && stone >= 8) {
+                int score = 400 - DAT_DirectionAlgorithmState.distanceHigh;
+                if (DAT_UnitsState.units[unitID].field_0x410 != 0 && stone >= 8) {
                     if (stone > 40) {
                         score += stone;
                     } else {

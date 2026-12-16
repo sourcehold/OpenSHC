@@ -17,15 +17,15 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x0043A880
             void MenuItemRenderFunction_BuildingAndStatusMenu_BuildingHelpTextButton(int param_1, ...)
             {
-                DAT_ButtonUnknownZero::instance = 0;
-                if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
-                    || DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
-                    DAT_ButtonUnknownZero::instance = 1;
+                DAT_ButtonUnknownZero = 0;
+                if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM
+                    || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
+                    DAT_ButtonUnknownZero = 1;
                     return;
                 }
-                if (DAT_BuildingsState::instance.field_0x18e04c != 0) {
-                    MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
-                            MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                if (DAT_BuildingsState.field_0x18e04c != 0) {
+                    OpenSHC::UI::MenuItems::General::
+                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 }
             }
 

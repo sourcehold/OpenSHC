@@ -13,11 +13,11 @@ namespace Map {
     void LandscapeState::upgradeTreesAndRocksForMapVersion(
         PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
     {
-        MACRO_CALL(OpenSHC::Map::Trees_Func::VersionUpgradeOfCertainTypes)();
-        MACRO_CALL(OpenSHC::Map::Trees_Func::VersionUpgradeFixTrees2)();
-        MACRO_CALL(OpenSHC::Map::Rocks_Func::VersionUpgradeRemoveCertainRockTypesUnk)();
+        OpenSHC::Map::Trees::VersionUpgradeOfCertainTypes();
+        OpenSHC::Map::Trees::VersionUpgradeFixTrees2();
+        OpenSHC::Map::Rocks::VersionUpgradeRemoveCertainRockTypesUnk();
         if (receivedMapVersion != packagerMapVersion && (int)receivedMapVersion < 165) {
-            MACRO_CALL(OpenSHC::Map::Rocks_Func::UpgradeRemoveRocksBeyond1000)();
+            OpenSHC::Map::Rocks::UpgradeRemoveRocksBeyond1000();
         }
     }
 

@@ -20,20 +20,18 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC390
     AIVUnitType AICState::getUnitTypeIndexForUnitID(int unitID, int allowSlaveSlotForRanged)
     {
-        UnitTypeShort const unitType = DAT_UnitsState::instance.units[unitID].unitType;
-        int const owner = DAT_UnitsState::instance.units[unitID].owner;
+        UnitTypeShort const unitType = DAT_UnitsState.units[unitID].unitType;
+        int const owner = DAT_UnitsState.units[unitID].owner;
         UnitTypeInt effectiveUnitType;
         if (unitType == OpenSHC::Map::Units::UT_PEASANT) {
-            effectiveUnitType = DAT_UnitsState::instance.units[unitID].unitTypeToChangeInto;
+            effectiveUnitType = DAT_UnitsState.units[unitID].unitTypeToChangeInto;
         } else {
             effectiveUnitType = unitType;
         }
 
         // The Caliph fields slaves rather than the ranged units listed below
-        if (DAT_GameState::instance.playerDataArray[owner].aiType - 1 != OpenSHC::AI::AITA_CALIPH
-            && allowSlaveSlotForRanged != 0
-            && DAT_GameState::instance.playerDataArray[owner].aivUnitLocationSlotLocationCount[OpenSHC::AI::AIVUT_SLAVE]
-                > 0) {
+        if (DAT_GameState.playerDataArray[owner].aiType - 1 != OpenSHC::AI::AITA_CALIPH && allowSlaveSlotForRanged != 0
+            && DAT_GameState.playerDataArray[owner].aivUnitLocationSlotLocationCount[OpenSHC::AI::AIVUT_SLAVE] > 0) {
             if (effectiveUnitType == OpenSHC::Map::Units::UT_E_ARCHER) {
                 return OpenSHC::AI::AIVUT_SLAVE;
             }
@@ -51,9 +49,9 @@ namespace AI {
             }
         }
 
-        for (int someUnitTypeIndex = 0;
-            someUnitTypeIndex < countof(DAT_SkirmishDefinedData::instance.SomeAIUnitTypeArray); someUnitTypeIndex++) {
-            if (DAT_SkirmishDefinedData::instance.SomeAIUnitTypeArray[someUnitTypeIndex] == effectiveUnitType) {
+        for (int someUnitTypeIndex = 0; someUnitTypeIndex < countof(DAT_SkirmishDefinedData.SomeAIUnitTypeArray);
+            someUnitTypeIndex++) {
+            if (DAT_SkirmishDefinedData.SomeAIUnitTypeArray[someUnitTypeIndex] == effectiveUnitType) {
                 return (AIVUnitType)someUnitTypeIndex;
             }
         }

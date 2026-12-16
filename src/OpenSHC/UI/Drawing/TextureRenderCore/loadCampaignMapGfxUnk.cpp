@@ -19,20 +19,20 @@ namespace UI {
         void TextureRenderCore::loadCampaignMapGfxUnk()
         {
             // the campaign map's six palettes (.act files, 256 RGB triples each), as screen colours
-            for (int map = 0; map < countof(DAT_BlendingDefinedData::instance.campaign_map_england); ++map) {
-                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
-                    OpenSHC::IO::FRT_GFX8, (char const*)DAT_BlendingDefinedData::instance.campaign_map_england[map]);
+            for (int map = 0; map < countof(DAT_BlendingDefinedData.campaign_map_england); ++map) {
+                DAT_ResourceManager.resolveResourceFileName(
+                    OpenSHC::IO::FRT_GFX8, (char const*)DAT_BlendingDefinedData.campaign_map_england[map]);
                 byte palette[256][3];
                 // "act"
-                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::readFirstPartOfCurrentResourceIntoMemory,
-                    DAT_ResourceManager::ptr)(palette, sizeof(palette), (char*)s_act_005a5064);
+                DAT_ResourceManager.readFirstPartOfCurrentResourceIntoMemory(
+                    palette, sizeof(palette), (char*)s_act_005a5064);
                 for (int i = 0; i < countof(palette); ++i) {
                     // green read first (red first: quick_diff 0.9797 -> 0.8716)
                     ushort const green = palette[i][1];
                     ushort const red = palette[i][0];
                     ushort const blue = palette[i][2] >> 3;
                     ushort colour;
-                    if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_565) {
+                    if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
                         colour = ((red & ~7) * 32 + (green & ~3)) * 8 + blue;
                     } else {
                         colour = (((red & ~7) * 32 + (green & ~7)) * 4 + blue) | 1 << 15;

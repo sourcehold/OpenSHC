@@ -17,13 +17,12 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B530
     void Units::UpgradeMapUnitsTo_130()
     {
-        DAT_CurrentUnitSlotID::instance = 1;
+        DAT_CurrentUnitSlotID = 1;
         for (int unitID = 1; unitID < 2500; ++unitID) {
-            DAT_CurrentUnitSlotID::instance += 1;
-            if (DAT_UnitsState::instance.units[unitID].logicalState == Units::ULS_NORMAL
-                && DAT_UnitsState::instance.units[unitID].unitType == Units::UT_COW) {
-                DAT_UnitsState::instance.units[unitID]
-                    .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 = 0;
+            DAT_CurrentUnitSlotID += 1;
+            if (DAT_UnitsState.units[unitID].logicalState == Units::ULS_NORMAL
+                && DAT_UnitsState.units[unitID].unitType == Units::UT_COW) {
+                DAT_UnitsState.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300 = 0;
             }
         }
     }

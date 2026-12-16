@@ -28,76 +28,65 @@ namespace UI {
         void IntroLogos::MenuView_IntroLogos_DoEveryFrame()
         {
             // the two logos, then the online-play notice on black
-            if (DAT_IntroStep::instance < 2) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                    DAT_TextureRenderCoreObject::ptr)(0,
-                    (DAT_WindowAndDirectDraw::instance.resolutionX
-                        - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
-                        / 2,
-                    (DAT_WindowAndDirectDraw::instance.resolutionY
-                        - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
-                        / 2);
+            if (DAT_IntroStep < 2) {
+                DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
+                    (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2,
+                    (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height) / 2);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                    0, 0, DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
-                    COL_BLACK::instance.shortValue);
-                int const y = DAT_WindowAndDirectDraw::instance.resolutionY / 2 - 30;
-                int const x = DAT_WindowAndDirectDraw::instance.resolutionX / 2;
+                DAT_PencilRenderCore.drawColorBox(0, 0, DAT_WindowAndDirectDraw.resolutionX,
+                    DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
+                int const y = DAT_WindowAndDirectDraw.resolutionY / 2 - 30;
+                int const x = DAT_WindowAndDirectDraw.resolutionX / 2;
                 // "Gameplay may change during online play"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAMEPLAY_ONLINE, 0),
-                    x, y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_FFFFFF, 16, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAMEPLAY_ONLINE, 0), x,
+                    y, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_FFFFFF, 16, FALSE, 0);
             }
             DWORD const currentTime = timeGetTime();
-            if (DAT_IntroTransitionStep::instance == 0) {
+            if (DAT_IntroTransitionStep == 0) {
                 // fade in
-                DAT_IntroBlendStrength::instance = (int)(currentTime - DAT_IntroTimestamp::instance) / 20;
-                if (DAT_IntroBlendStrength::instance >= 32) {
-                    DAT_IntroBlendStrength::instance = 32;
-                    DAT_IntroTransitionStep::instance = 1;
-                    DAT_IntroTimestamp::instance = timeGetTime();
+                DAT_IntroBlendStrength = (int)(currentTime - DAT_IntroTimestamp) / 20;
+                if (DAT_IntroBlendStrength >= 32) {
+                    DAT_IntroBlendStrength = 32;
+                    DAT_IntroTransitionStep = 1;
+                    DAT_IntroTimestamp = timeGetTime();
                 }
-            } else if (DAT_IntroTransitionStep::instance == 1) {
+            } else if (DAT_IntroTransitionStep == 1) {
                 // hold: 2.5 seconds, the second logo 6
                 int duration = 2500;
-                if (DAT_IntroStep::instance == 1) {
+                if (DAT_IntroStep == 1) {
                     duration = 6000;
                 }
-                if ((int)(currentTime - DAT_IntroTimestamp::instance) > duration) {
-                    DAT_IntroTransitionStep::instance = 2;
-                    DAT_IntroTimestamp::instance = timeGetTime();
+                if ((int)(currentTime - DAT_IntroTimestamp) > duration) {
+                    DAT_IntroTransitionStep = 2;
+                    DAT_IntroTimestamp = timeGetTime();
                 }
-            } else if (DAT_IntroTransitionStep::instance == 2) {
+            } else if (DAT_IntroTransitionStep == 2) {
                 // fade out, then the next logo or the intro video
-                DAT_IntroBlendStrength::instance = 32 - (int)(currentTime - DAT_IntroTimestamp::instance) / 20;
-                if (DAT_IntroBlendStrength::instance <= 0) {
-                    if (DAT_IntroStep::instance == 0) {
-                        DAT_IntroTransitionStep::instance = 0;
-                        DAT_IntroBlendStrength::instance = 0;
-                        DAT_IntroStep::instance = 1;
-                        MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                            OpenSHC::UI::Enums::MVT_INTRO_LOGOS, 0);
-                    } else if (DAT_IntroStep::instance == 1) {
-                        DAT_IntroTransitionStep::instance = 0;
-                        DAT_IntroBlendStrength::instance = 0;
-                        DAT_IntroStep::instance = 2;
-                        MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                            OpenSHC::UI::Enums::MVT_INTRO_LOGOS, 0);
+                DAT_IntroBlendStrength = 32 - (int)(currentTime - DAT_IntroTimestamp) / 20;
+                if (DAT_IntroBlendStrength <= 0) {
+                    if (DAT_IntroStep == 0) {
+                        DAT_IntroTransitionStep = 0;
+                        DAT_IntroBlendStrength = 0;
+                        DAT_IntroStep = 1;
+                        DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_INTRO_LOGOS, 0);
+                    } else if (DAT_IntroStep == 1) {
+                        DAT_IntroTransitionStep = 0;
+                        DAT_IntroBlendStrength = 0;
+                        DAT_IntroStep = 2;
+                        DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_INTRO_LOGOS, 0);
                     } else {
-                        MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                            OpenSHC::UI::Enums::MVT_INTRO_VIDEO, 0);
+                        DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_INTRO_VIDEO, 0);
                     }
                 }
             }
-            if (DAT_IntroBlendStrength::instance >= 32) {
+            if (DAT_IntroBlendStrength >= 32) {
                 return;
             }
             // the original calls timeGetTime() here and drops the result
             timeGetTime();
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBlendedBlackBox,
-                DAT_PencilRenderCore::ptr)(0, 0, DAT_WindowAndDirectDraw::instance.resolutionX,
-                DAT_WindowAndDirectDraw::instance.resolutionY, DAT_IntroBlendStrength::instance);
+            DAT_PencilRenderCore.drawBlendedBlackBox(
+                0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, DAT_IntroBlendStrength);
         }
 
     }

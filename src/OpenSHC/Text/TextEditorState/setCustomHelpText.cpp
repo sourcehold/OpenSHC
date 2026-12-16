@@ -13,11 +13,10 @@ namespace Text {
         this->customHelpTextPointer = helpText;
         this->isCustomHelpTextWide = 0;
         this->customHelpTextBufferSize = bufferSize;
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharacter, DAT_WideCharMultiByteState::ptr)(
-            this->DAT_PointerToTemporaryTextMemory, helpText);
+        DAT_WideCharMultiByteState.multiByteToWideCharacter(this->DAT_PointerToTemporaryTextMemory, helpText);
         this->customHelpTextLength = strlen(helpText);
         this->isTextHelpDialogMode = TRUE;
-        MACRO_CALL_MEMBER(TextEditorState_Func::loadAndLayoutHelpContent, this)();
+        this->loadAndLayoutHelpContent();
     }
 
 }

@@ -11,13 +11,11 @@
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF5570
-// StructResolver::Instance<int,14636400>::instance
+// OpenSHC::DAT_FileDoesntExist
 
 namespace OpenSHC {
 
 using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-MACRO_STRUCT_RESOLVER(BOOLEnum, false, Address::SHC_3BB0A8C1_0x00DF5570) DAT_FileDoesntExist;
+extern BOOLEnum DAT_FileDoesntExist;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF5570);

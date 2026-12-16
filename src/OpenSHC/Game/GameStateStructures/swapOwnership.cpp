@@ -18,17 +18,13 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00457AD0
     void GameStateStructures::swapOwnership(int playerID_1, int playerID_2)
     {
-        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::makeCourtMemberUnitsDisappearAndSwapAllOtherUnitsOwnership,
-            DAT_UnitsState::ptr)(playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::Buildings::BuildingsState_Func::swapOwnersOfCastle, DAT_BuildingsState::ptr)(
-            playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::swapTribeOwnership, DAT_TribesState::ptr)(
-            playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::swapWallOwnership, DAT_TileMapState::ptr)(playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::swapMoatOwnership, DAT_TileMapState::ptr)(playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::TileMapState_Func::swapPitchOwnership, DAT_TileMapState::ptr)(playerID_1, playerID_2);
-        MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::swapEntityOwnership, DAT_EntityState::ptr)(
-            playerID_1, playerID_2);
+        DAT_UnitsState.makeCourtMemberUnitsDisappearAndSwapAllOtherUnitsOwnership(playerID_1, playerID_2);
+        DAT_BuildingsState.swapOwnersOfCastle(playerID_1, playerID_2);
+        DAT_TribesState.swapTribeOwnership(playerID_1, playerID_2);
+        DAT_TileMapState.swapWallOwnership(playerID_1, playerID_2);
+        DAT_TileMapState.swapMoatOwnership(playerID_1, playerID_2);
+        DAT_TileMapState.swapPitchOwnership(playerID_1, playerID_2);
+        DAT_EntityState.swapEntityOwnership(playerID_1, playerID_2);
     }
 
 }

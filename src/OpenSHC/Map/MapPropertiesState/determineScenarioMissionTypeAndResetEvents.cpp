@@ -33,7 +33,7 @@ namespace Map {
             }
         }
         for (int i = 1; i < 2500; ++i) {
-            if (DAT_UnitsState::instance.units[i].logicalState != 0 && DAT_UnitsState::instance.units[i].owner > 1) {
+            if (DAT_UnitsState.units[i].logicalState != 0 && DAT_UnitsState.units[i].owner > 1) {
                 hasAttackers = TRUE;
                 break;
             }
@@ -57,8 +57,8 @@ namespace Map {
         } else {
             this->scenarionMissionType = hasScenarioGoal != FALSE;
         }
-        DAT_GameState::instance.mapAndTime.month = this->SEC_StartingMonth;
-        DAT_GameState::instance.mapAndTime.year = this->SEC_StartingYear;
+        DAT_GameState.mapAndTime.month = this->SEC_StartingMonth;
+        DAT_GameState.mapAndTime.year = this->SEC_StartingYear;
         for (int i = 0; i < this->eventsCount; ++i) {
             this->scenarioEvents[i].header.done = 0;
             this->scenarioEvents[i].header.pre_done = 0;

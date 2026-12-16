@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF2978
-// StructResolver::Instance<wchar_t [256],14625144>::instance
+// OpenSHC::HLP_WCHAR_Buffer
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(wchar_t[256], false, Address::SHC_3BB0A8C1_0x00DF2978) HLP_WCHAR_Buffer;
+extern wchar_t HLP_WCHAR_Buffer[256];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF2978);

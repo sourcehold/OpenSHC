@@ -12,8 +12,7 @@ namespace Map {
                 this->units[unitID].x = this->units[unitID].mimicCurrentXPosition;
                 this->units[unitID].y = this->units[unitID].mimicCurrentYPosition;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setMoveDelayForUnitsOnSameTiles, this)(
-                unitID, this->units[unitID].tile);
+            this->setMoveDelayForUnitsOnSameTiles(unitID, this->units[unitID].tile);
         }
 
     }

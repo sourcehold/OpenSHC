@@ -12,7 +12,7 @@ namespace UI {
             int const diagonalStep = straightStep - this->currentHeight_0x2c * 2;
             int error = straightStep - this->currentHeight_0x2c;
             for (; this->currentHeight_0x2c >= 0; --this->currentHeight_0x2c) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawCurrentPixel, this)();
+                this->drawCurrentPixel();
                 if (error > 0) {
                     this->currentX += this->moveDirectionXUnk_0x20;
                     this->currentY += this->moveDirectionYUnk_0x24;

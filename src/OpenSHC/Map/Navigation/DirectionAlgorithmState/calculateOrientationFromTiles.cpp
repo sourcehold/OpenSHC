@@ -9,11 +9,10 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0046C9A0
         void DirectionAlgorithmState::calculateOrientationFromTiles(int fromTile, int toTile)
         {
-            int const fromY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[fromTile];
-            int const toY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[toTile];
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::calculateOrientation, this)(
-                fromTile - DAT_ViewportRenderState::instance.translationMatrix[fromY].addXgetTile, fromY,
-                toTile - DAT_ViewportRenderState::instance.translationMatrix[toY].addXgetTile, toY);
+            int const fromY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[fromTile];
+            int const toY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[toTile];
+            this->calculateOrientation(fromTile - DAT_ViewportRenderState.translationMatrix[fromY].addXgetTile, fromY,
+                toTile - DAT_ViewportRenderState.translationMatrix[toY].addXgetTile, toY);
         }
 
     }

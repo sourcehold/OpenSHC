@@ -33,93 +33,74 @@ namespace Synchrony {
         char saveName[2008]; // the size of the original's buffer
         WCHAR wideName[2006]; // the size of the original's buffer
         // the map's name (1000 wide characters), its index, and the time and the units' hash of its save
-        DAT_GameSynchronyState::instance.DAT_CommandSize = 2012;
-        DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
-            .time = 0;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::multiByteToWideCharWithSize,
-                DAT_WideCharMultiByteState::ptr)(wideName,
-                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                    DAT_ResourceManager::ptr)(DAT_MenuTextInputState::instance
-                        .DAT_ArrayOfMapIndices[DAT_GameSynchronyState::instance.DAT_GameCommandParam0]),
+        DAT_GameSynchronyState.DAT_CommandSize = 2012;
+        DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_WideCharMultiByteState.multiByteToWideCharWithSize(wideName,
+                DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
+                    DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_GameCommandParam0]),
                 1000);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(wideName, 2000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.DAT_GameCommandParam0,
-                sizeof(DAT_GameSynchronyState::instance.DAT_GameCommandParam0),
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 2000,
+                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.DAT_GameCommandParam0,
+                sizeof(DAT_GameSynchronyState.DAT_GameCommandParam0),
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
             // the save of the map: its name with ".msv"
             strcpy(saveName,
-                MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::mapNames_getLoadedMapNameForIndex,
-                    DAT_ResourceManager::ptr)(DAT_MenuTextInputState::instance
-                        .DAT_ArrayOfMapIndices[DAT_GameSynchronyState::instance.DAT_GameCommandParam0]));
+                DAT_ResourceManager.mapNames_getLoadedMapNameForIndex(
+                    DAT_MenuTextInputState.DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_GameCommandParam0]));
             // ".msv"
             strcat(saveName, S__MSV_005A7498);
-            MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
-                OpenSHC::IO::FRT_UNKNOWN, saveName);
-            MACRO_CALL_MEMBER(OpenSHC::IO::FilePackager_Func::readMapHeader, FilePackagerObj::ptr)(FALSE);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.savedMapTimeInTicks,
-                sizeof(DAT_GameSynchronyState::instance.savedMapTimeInTicks),
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameSynchronyState::instance.savedUnitsCRC32Hash,
-                sizeof(DAT_GameSynchronyState::instance.savedUnitsCRC32Hash),
-                OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
+            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, saveName);
+            FilePackagerObj.readMapHeader(FALSE);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.savedMapTimeInTicks,
+                sizeof(DAT_GameSynchronyState.savedMapTimeInTicks), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameSynchronyState.savedUnitsCRC32Hash,
+                sizeof(DAT_GameSynchronyState.savedUnitsCRC32Hash), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+                OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
+            DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(wideName, 2000, OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(wideName, 2000,
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         // the save's name on this machine: the received name, Base64 encoded, with ".msv"
         OpenSHC::IO::Base64State base64State;
-        MACRO_CALL(OpenSHC::IO_Func::Base64EncodeInit)(&base64State);
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_IntegerValue, DAT_LowLevelMemory::ptr)(
-            1010, 0, saveName);
-        MACRO_CALL(OpenSHC::IO_Func::Base64Encode)(
-            (char*)wideName, wcslen(wideName) * sizeof(WCHAR), saveName, &base64State);
+        OpenSHC::IO::Base64EncodeInit(&base64State);
+        DAT_LowLevelMemory.fillMemory_IntegerValue(1010, 0, saveName);
+        OpenSHC::IO::Base64Encode((char*)wideName, wcslen(wideName) * sizeof(WCHAR), saveName, &base64State);
         int mapIndex;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&mapIndex, sizeof(mapIndex),
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapIndex, sizeof(mapIndex),
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
         int mapTime;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&mapTime, sizeof(mapTime), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
-            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        int unitsHash;
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&unitsHash, sizeof(unitsHash),
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&mapTime, sizeof(mapTime),
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        if (DAT_GameSynchronyState::instance.isHost) {
+        int unitsHash;
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&unitsHash, sizeof(unitsHash),
+            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        if (DAT_GameSynchronyState.isHost) {
             return;
         }
         // ".msv"
         strcat(saveName, S__MSV_005A7498);
-        MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
-            OpenSHC::IO::FRT_UNKNOWN, saveName);
+        DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_UNKNOWN, saveName);
         // a client without the save, or with a save of another time or with other units, answers with the map's
         // index; the answer is written in both places (written once, it loses the match)
-        if (!MACRO_CALL_MEMBER(
-                OpenSHC::IO::ResourceManager_Func::doesFileOfActiveResourceExist, DAT_ResourceManager::ptr)()) {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = mapIndex;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_UNKNOWN_51);
+        if (!DAT_ResourceManager.doesFileOfActiveResourceExist()) {
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = mapIndex;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_51);
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::IO::FilePackager_Func::readMapHeader, FilePackagerObj::ptr)(FALSE);
-        if (DAT_GameSynchronyState::instance.savedMapTimeInTicks != mapTime
-            || DAT_GameSynchronyState::instance.savedUnitsCRC32Hash != unitsHash) {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = mapIndex;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_UNKNOWN_51);
+        FilePackagerObj.readMapHeader(FALSE);
+        if (DAT_GameSynchronyState.savedMapTimeInTicks != mapTime
+            || DAT_GameSynchronyState.savedUnitsCRC32Hash != unitsHash) {
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = mapIndex;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_51);
         }
     }
 

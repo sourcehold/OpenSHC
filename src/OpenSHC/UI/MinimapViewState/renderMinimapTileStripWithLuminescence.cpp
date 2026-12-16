@@ -55,25 +55,25 @@ namespace UI {
         }
         int const columns = Map::MC_MAP_XY_LIMIT / widthFactor * scale;
         int const rowCount = scale * Map::MC_MAP_SIZE_200;
-        if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_565) {
+        if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
             isRGB565 = TRUE;
         }
-        if (DAT_TileMapState::instance.mapSize <= Map::MC_MAP_SIZE_200) {
+        if (DAT_TileMapState.mapSize <= Map::MC_MAP_SIZE_200) {
             firstRow = (Map::MC_MAP_XY_LIMIT - Map::MC_MAP_SIZE_200) / 2;
             columnDivisor = 1;
         }
-        int const viewportHeight = DAT_ViewportRenderState::instance.viewportState.viewportHeight;
+        int const viewportHeight = DAT_ViewportRenderState.viewportState.viewportHeight;
         // The global again (from the first local, viewportHeight + 1 is added up anew in every row).
-        int const otherParity = DAT_ViewportRenderState::instance.viewportState.viewportHeight + 1;
+        int const otherParity = DAT_ViewportRenderState.viewportState.viewportHeight + 1;
         int rowParity = otherParity;
         // rowBase first holds the orientation's offset into the screen tile table, which holds one table per
         // orientation (in a variable of its own, the row base's sum has its operands the other way round).
-        if (DAT_TileMapState::instance.mapOrientation != Map::Enums::MO_NORTH) {
-            if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_WEST) {
+        if (DAT_TileMapState.mapOrientation != Map::Enums::MO_NORTH) {
+            if (DAT_TileMapState.mapOrientation == Map::Enums::MO_WEST) {
                 rowBase = VC_SCREEN_POINT_TABLE_START + VC_SCREEN_POINT_TABLE_SIZE;
-            } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_SOUTH) {
+            } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_SOUTH) {
                 rowBase = VC_SCREEN_POINT_TABLE_START + 2 * VC_SCREEN_POINT_TABLE_SIZE;
-            } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_EAST) {
+            } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_EAST) {
                 rowBase = VC_SCREEN_POINT_TABLE_START + 3 * VC_SCREEN_POINT_TABLE_SIZE;
             }
         }
@@ -110,21 +110,21 @@ namespace UI {
                 int entry = 0;
                 int entryBits = 0;
                 // The tile before x and y (after them, the tile loop's set-up is in another order).
-                int const tile = DAT_ViewportRenderState::instance.screenPointToTileNumber[column + rowBase];
+                int const tile = DAT_ViewportRenderState.screenPointToTileNumber[column + rowBase];
                 int const x = (column - firstColumn) * widthFactor + rowX;
                 int const y = (row - firstRow) * heightFactor;
-                int const logic = DAT_TileMapState::instance.LogicLayer[tile];
-                int const random = DAT_TileMapState::instance.RandomLayer[tile];
-                int const luminescence = DAT_TileMapState::instance.LuminesenceLayer[tile];
+                int const logic = DAT_TileMapState.LogicLayer[tile];
+                int const random = DAT_TileMapState.RandomLayer[tile];
+                int const luminescence = DAT_TileMapState.LuminesenceLayer[tile];
                 // 16 bits wide (as a uint, the mix below extends each channel on its own).
                 ushort color;
                 if (logic & L_MOAT) {
-                    color = DAT_MiniMapDefinedData::instance.field_0x74[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.field_0x74[isRGB565 + (random & 3) * 2];
                 } else if (logic & (L_TREE | L_TREE_VARIATION)) {
-                    color = DAT_MiniMapDefinedData::instance.field_0x144[isRGB565 + (random & 3) * 2];
+                    color = DAT_MiniMapDefinedData.field_0x144[isRGB565 + (random & 3) * 2];
                 } else if (logic & L_PLAIN2_AND_PITCH) {
-                    if (DAT_TileMapState::instance.MiscDisplayLayer[tile] & MD_RUBBLE_EDGEUnk) {
-                        color = DAT_MiniMapDefinedData::instance.field_0x20[isRGB565];
+                    if (DAT_TileMapState.MiscDisplayLayer[tile] & MD_RUBBLE_EDGEUnk) {
+                        color = DAT_MiniMapDefinedData.field_0x20[isRGB565];
                     } else {
                         color = 0;
                     }
@@ -132,7 +132,7 @@ namespace UI {
                     // The colour of the first table entry sharing a bit with the flags; a 0 entry ends it.
                     // First test on entryBits, the loop's on the table (swapped, both swap their operands).
                     bool hasEntry = true;
-                    entryBits = DAT_MiniMapDefinedData::instance.MinimapColorByLogicBit[entry].integer;
+                    entryBits = DAT_MiniMapDefinedData.MinimapColorByLogicBit[entry].integer;
                     if (!(entryBits & logic)) {
                         // A do-while (a while loop swaps the operands of one of the two tests; a for loop with a
                         // break at its end adds two instructions).
@@ -142,19 +142,18 @@ namespace UI {
                                 break;
                             }
                             ++entry;
-                            entryBits = DAT_MiniMapDefinedData::instance.MinimapColorByLogicBit[entry].integer;
-                        } while (!(DAT_MiniMapDefinedData::instance.MinimapColorByLogicBit[entry].integer & logic));
+                            entryBits = DAT_MiniMapDefinedData.MinimapColorByLogicBit[entry].integer;
+                        } while (!(DAT_MiniMapDefinedData.MinimapColorByLogicBit[entry].integer & logic));
                     }
                     if (hasEntry) {
-                        color = DAT_MiniMapDefinedData::instance.MinimapColorByLogicBit[entry]
-                                    .colorModeSpecificValue[isRGB565];
+                        color = DAT_MiniMapDefinedData.MinimapColorByLogicBit[entry].colorModeSpecificValue[isRGB565];
                     } else {
                         color = 0;
                     }
                 }
                 // brightness entry 2 is 100%: the colour as it is
                 if (luminescence != 2 && color != 0 && !(logic & L_STOCKPILEUnk)) {
-                    int const brightness = DAT_MiniMapDefinedData::instance.LuminescenceBrightnessPercent[luminescence];
+                    int const brightness = DAT_MiniMapDefinedData.LuminescenceBrightnessPercent[luminescence];
                     // Set in this order (the mix takes green and red in the order they are first set).
                     int blue = 0;
                     int green = 0;

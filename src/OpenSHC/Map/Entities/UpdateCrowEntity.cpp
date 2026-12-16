@@ -9,14 +9,14 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004023A0
     void Entities::UpdateCrowEntity()
     {
-        if (DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated >= 12) {
-            DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated = 0;
+        if (DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated >= 12) {
+            DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated = 0;
         }
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].unknownAnimationFrameRelated + 1
-            + DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].screenDirection * 12;
-        DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].imageID
-            = DAT_EntityState::instance.entityArray[DAT_CurrentEntityID::instance].graphicType2;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].unknownAnimationFrameRelated + 1
+            + DAT_EntityState.entityArray[DAT_CurrentEntityID].screenDirection * 12;
+        DAT_EntityState.entityArray[DAT_CurrentEntityID].imageID
+            = DAT_EntityState.entityArray[DAT_CurrentEntityID].graphicType2;
     }
 
 }

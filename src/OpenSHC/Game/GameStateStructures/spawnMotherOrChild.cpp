@@ -26,10 +26,10 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00458280
     void GameStateStructures::spawnMotherOrChild()
     {
-        if (DAT_GameCore::instance.gameMode_2 == GM_EDITOR) {
+        if (DAT_GameCore.gameMode_2 == GM_EDITOR) {
             return;
         }
-        if (DAT_GameCore::instance.gameMode_2 == GM_SIEGE_THAT) {
+        if (DAT_GameCore.gameMode_2 == GM_SIEGE_THAT) {
             return;
         }
         for (int playerID = 1; playerID < 9; ++playerID) {
@@ -37,90 +37,84 @@ namespace Game {
                 || this->playerDataArray[playerID].buildingEntryInfos[Player::Enums::BEIE_CAMPGROUND].id <= 0) {
                 continue;
             }
-            if (DAT_GameSynchronyState::instance.currentGameMode == GM_SKIRMISH_SINGLE_PLAYER) {
-                if (DAT_GameState::instance.playerDataArray[playerID].someCount46 != 0) {
-                    if (DAT_GameState::instance.playerDataArray[playerID].totalEnemyTroopValue > 100) {
-                        DAT_GameState::instance.playerDataArray[playerID].someCount46 = 0;
+            if (DAT_GameSynchronyState.currentGameMode == GM_SKIRMISH_SINGLE_PLAYER) {
+                if (DAT_GameState.playerDataArray[playerID].someCount46 != 0) {
+                    if (DAT_GameState.playerDataArray[playerID].totalEnemyTroopValue > 100) {
+                        DAT_GameState.playerDataArray[playerID].someCount46 = 0;
                         continue;
                     }
                 } else {
-                    if (DAT_GameState::instance.playerDataArray[playerID].totalEnemyTroopValue > 40) {
+                    if (DAT_GameState.playerDataArray[playerID].totalEnemyTroopValue > 40) {
                         continue;
                     }
-                    DAT_GameState::instance.playerDataArray[playerID].someCount46 = 1;
+                    DAT_GameState.playerDataArray[playerID].someCount46 = 1;
                 }
             } else if (this->playerDataArray[playerID].sumOfTotalEnemyUnitsCount > 0) {
                 continue;
             }
             int spawnBudget
                 = (75 - this->playerDataArray[playerID].someCount03) - this->playerDataArray[playerID].someCount02;
-            for (int buildingID = 0; buildingID < DAT_BuildingsState::instance.maxBuildingsCount; ++buildingID) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == Map::Buildings::BLS_NONE
-                    || DAT_BuildingsState::instance.buildings[buildingID].logicalState == Map::Buildings::BLS_REMOVE
-                    || DAT_BuildingsState::instance.buildings[buildingID].owner != playerID
-                    || DAT_BuildingsState::instance.buildings[buildingID].fireDuration != 0
-                    || (DAT_BuildingsState::instance.buildings[buildingID].buildingType != Map::Buildings::BT_HOVEL
-                        && DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                            != Map::Buildings::BT_HOUSE)) {
+            for (int buildingID = 0; buildingID < DAT_BuildingsState.maxBuildingsCount; ++buildingID) {
+                if (DAT_BuildingsState.buildings[buildingID].logicalState == Map::Buildings::BLS_NONE
+                    || DAT_BuildingsState.buildings[buildingID].logicalState == Map::Buildings::BLS_REMOVE
+                    || DAT_BuildingsState.buildings[buildingID].owner != playerID
+                    || DAT_BuildingsState.buildings[buildingID].fireDuration != 0
+                    || (DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_HOVEL
+                        && DAT_BuildingsState.buildings[buildingID].buildingType != Map::Buildings::BT_HOUSE)) {
                     continue;
                 }
                 if (spawnBudget <= 0) {
                     break;
                 }
-                if (DAT_BuildingsState::instance.buildings[buildingID].unitRefID == 0) {
-                    short motherEntryX = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
+                if (DAT_BuildingsState.buildings[buildingID].unitRefID == 0) {
+                    short motherEntryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
                     if (motherEntryX > 0) {
-                        short motherEntryY = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY;
+                        short motherEntryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
                         if (motherEntryY > 0) {
                             int motherTile
-                                = DAT_ViewportRenderState::instance.translationMatrix[motherEntryY].addXgetTile
-                                + motherEntryX;
-                            int motherUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit,
-                                DAT_UnitsState::ptr)(playerID, playerID, motherEntryX * 8, motherEntryY * 8,
-                                DAT_TileMapState::instance.HeightLayer[motherTile], Map::Units::UT_MOTHER);
+                                = DAT_ViewportRenderState.translationMatrix[motherEntryY].addXgetTile + motherEntryX;
+                            int motherUnitID = DAT_UnitsState.spawnUnit(playerID, playerID, motherEntryX * 8,
+                                motherEntryY * 8, DAT_TileMapState.HeightLayer[motherTile], Map::Units::UT_MOTHER);
                             if (motherUnitID != 0) {
-                                DAT_BuildingsState::instance.buildings[buildingID].unitRefID = motherUnitID;
-                                DAT_BuildingsState::instance.buildings[buildingID].unitRefUID
-                                    = DAT_UnitsState::instance.units[motherUnitID].uid;
-                                DAT_UnitsState::instance.units[motherUnitID].workplaceBuildingUID
-                                    = DAT_BuildingsState::instance.buildings[buildingID].uid;
-                                DAT_UnitsState::instance.units[motherUnitID].workplaceBuildingID_1 = buildingID;
+                                DAT_BuildingsState.buildings[buildingID].unitRefID = motherUnitID;
+                                DAT_BuildingsState.buildings[buildingID].unitRefUID
+                                    = DAT_UnitsState.units[motherUnitID].uid;
+                                DAT_UnitsState.units[motherUnitID].workplaceBuildingUID
+                                    = DAT_BuildingsState.buildings[buildingID].uid;
+                                DAT_UnitsState.units[motherUnitID].workplaceBuildingID_1 = buildingID;
                                 --spawnBudget;
-                                DAT_BuildingsState::instance.buildings[buildingID].childSpawnCountdown
-                                    = (DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1 >> 10) % 3
-                                    + 1;
+                                DAT_BuildingsState.buildings[buildingID].childSpawnCountdown
+                                    = (DAT_BuildingsState.buildings[buildingID].fireRelatedRNG1 >> 10) % 3 + 1;
                             }
                         }
                     }
-                } else if (DAT_GameState::instance.playerDataArray[playerID].popularity / 100 >= 50) {
-                    --DAT_BuildingsState::instance.buildings[buildingID].childSpawnCountdown;
-                    if (DAT_BuildingsState::instance.buildings[buildingID].childSpawnCountdown <= 0
-                        && DAT_BuildingsState::instance.buildings[buildingID].maxOccupants
-                            != DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount) {
-                        DAT_BuildingsState::instance.buildings[buildingID].childSpawnCountdown
-                            = (DAT_BuildingsState::instance.buildings[buildingID].fireRelatedRNG1 >> 10) % 3 + 1;
-                        short childEntryX = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryX;
+                } else if (DAT_GameState.playerDataArray[playerID].popularity / 100 >= 50) {
+                    --DAT_BuildingsState.buildings[buildingID].childSpawnCountdown;
+                    if (DAT_BuildingsState.buildings[buildingID].childSpawnCountdown <= 0
+                        && DAT_BuildingsState.buildings[buildingID].maxOccupants
+                            != DAT_BuildingsState.buildings[buildingID].currentEmployeeCount) {
+                        DAT_BuildingsState.buildings[buildingID].childSpawnCountdown
+                            = (DAT_BuildingsState.buildings[buildingID].fireRelatedRNG1 >> 10) % 3 + 1;
+                        short childEntryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
                         if (childEntryX > 0) {
-                            short childEntryY = DAT_BuildingsState::instance.buildings[buildingID].buildingEntryY;
+                            short childEntryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
                             if (childEntryY > 0) {
                                 int childTile
-                                    = DAT_ViewportRenderState::instance.translationMatrix[childEntryY].addXgetTile
-                                    + childEntryX;
-                                int childUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::spawnUnit,
-                                    DAT_UnitsState::ptr)(playerID, playerID, childEntryX * 8, childEntryY * 8,
-                                    DAT_TileMapState::instance.HeightLayer[childTile], Map::Units::UT_CHILD);
+                                    = DAT_ViewportRenderState.translationMatrix[childEntryY].addXgetTile + childEntryX;
+                                int childUnitID = DAT_UnitsState.spawnUnit(playerID, playerID, childEntryX * 8,
+                                    childEntryY * 8, DAT_TileMapState.HeightLayer[childTile], Map::Units::UT_CHILD);
                                 if (childUnitID != 0) {
                                     --spawnBudget;
-                                    DAT_BuildingsState::instance.buildings[buildingID]
-                                        .workerID[DAT_BuildingsState::instance.buildings[buildingID]
-                                                .currentEmployeeCount] = childUnitID;
-                                    DAT_BuildingsState::instance.buildings[buildingID].workerUID
-                                        [DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount]
-                                        = DAT_UnitsState::instance.units[childUnitID].uid;
-                                    int workplaceUID = DAT_BuildingsState::instance.buildings[buildingID].uid;
-                                    ++DAT_BuildingsState::instance.buildings[buildingID].currentEmployeeCount;
-                                    DAT_UnitsState::instance.units[childUnitID].workplaceBuildingID_1 = buildingID;
-                                    DAT_UnitsState::instance.units[childUnitID].workplaceBuildingUID = workplaceUID;
+                                    DAT_BuildingsState.buildings[buildingID]
+                                        .workerID[DAT_BuildingsState.buildings[buildingID].currentEmployeeCount]
+                                        = childUnitID;
+                                    DAT_BuildingsState.buildings[buildingID]
+                                        .workerUID[DAT_BuildingsState.buildings[buildingID].currentEmployeeCount]
+                                        = DAT_UnitsState.units[childUnitID].uid;
+                                    int workplaceUID = DAT_BuildingsState.buildings[buildingID].uid;
+                                    ++DAT_BuildingsState.buildings[buildingID].currentEmployeeCount;
+                                    DAT_UnitsState.units[childUnitID].workplaceBuildingID_1 = buildingID;
+                                    DAT_UnitsState.units[childUnitID].workplaceBuildingUID = workplaceUID;
                                 }
                             }
                         }

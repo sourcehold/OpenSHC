@@ -16,35 +16,32 @@ namespace Text {
     void TextEditorState::drawHelpWindowBackground()
     {
         if (this->helpDialogVariant != 1) {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = Rendering::Enums::RT_SCREEN_MENU;
         } else {
-            DAT_TextManagerObject::instance.textSurfaceTarget = Rendering::Enums::RT_MAP_GAME;
-            DAT_PencilRenderCore::instance.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
+            DAT_TextManagerObject.textSurfaceTarget = Rendering::Enums::RT_MAP_GAME;
+            DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
         }
         if (this->isCustomTextMode) {
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBoxWithRoundedEdges, DAT_PencilRenderCore::ptr)(
-                this->dialogX, this->dialogY, this->dialogWidth + this->dialogX, this->dialogHeight + this->dialogY,
-                UI::Enums::RBERL_SLIGHT);
+            DAT_PencilRenderCore.drawBoxWithRoundedEdges(this->dialogX, this->dialogY,
+                this->dialogWidth + this->dialogX, this->dialogHeight + this->dialogY, UI::Enums::RBERL_SLIGHT);
         } else if (!this->useAlternateHelpTab) {
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                this->dialogX, this->dialogY, this->dialogWidth + this->dialogX, this->dialogHeight + this->dialogY,
-                COL_BLACK::instance.shortValue);
+            DAT_PencilRenderCore.drawColorBox(this->dialogX, this->dialogY, this->dialogWidth + this->dialogX,
+                this->dialogHeight + this->dialogY, COL_BLACK.shortValue);
         } else if (this->helpDialogVariant != 2) {
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                this->dialogX, this->dialogY, this->dialogWidth + this->dialogX, this->dialogHeight + this->dialogY,
-                COL_VERY_DARK_GREY::instance.shortValue);
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                this->dialogContentX, this->dialogContentY, this->dialogContentWidth + this->dialogContentX,
-                this->dialogContentHeight + this->dialogContentY, COL_BLACK::instance.shortValue);
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                this->dialogX, this->dialogY + this->dialogHeight, this->dialogWidth + this->dialogX,
-                this->dialogY + this->dialogHeight + 60, COL_DARK_CYAN_GREY::instance.shortValue);
+            DAT_PencilRenderCore.drawColorBox(this->dialogX, this->dialogY, this->dialogWidth + this->dialogX,
+                this->dialogHeight + this->dialogY, COL_VERY_DARK_GREY.shortValue);
+            DAT_PencilRenderCore.drawColorBox(this->dialogContentX, this->dialogContentY,
+                this->dialogContentWidth + this->dialogContentX, this->dialogContentHeight + this->dialogContentY,
+                COL_BLACK.shortValue);
+            DAT_PencilRenderCore.drawColorBox(this->dialogX, this->dialogY + this->dialogHeight,
+                this->dialogWidth + this->dialogX, this->dialogY + this->dialogHeight + 60,
+                COL_DARK_CYAN_GREY.shortValue);
         }
         if (this->helpDialogVariant != 1) {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = Rendering::Enums::RT_MAP_GAME;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = Rendering::Enums::RT_MAP_GAME;
         } else {
-            DAT_TextManagerObject::instance.textSurfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
-            DAT_PencilRenderCore::instance.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextManagerObject.textSurfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
+            DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
         }
     }
 

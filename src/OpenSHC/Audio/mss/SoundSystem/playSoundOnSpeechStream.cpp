@@ -17,26 +17,24 @@ namespace Audio {
                 return;
             }
             if ((this->streamFlagsUnkAndLoopCount_0x34[enums::SND_STR_SPEECH_1] & FLAG_SOUND_UNINTERRUPTABLE)
-                && MACRO_CALL_MEMBER(SoundSystem_Func::isSampleOrStreamPlaying, this)(enums::SND_STR_SPEECH_1)) {
+                && this->isSampleOrStreamPlaying(enums::SND_STR_SPEECH_1)) {
                 return;
             }
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_CRUSADER_TUTORIAL) {
+            if (DAT_GameCore.gameMode_2 == Game::GM_CRUSADER_TUTORIAL) {
                 return;
             }
-            ++DAT_SFXDefinedData::instance.lastUsedSpeechStream;
-            if (DAT_SFXDefinedData::instance.lastUsedSpeechStream > 4) {
-                DAT_SFXDefinedData::instance.lastUsedSpeechStream = 3;
+            ++DAT_SFXDefinedData.lastUsedSpeechStream;
+            if (DAT_SFXDefinedData.lastUsedSpeechStream > 4) {
+                DAT_SFXDefinedData.lastUsedSpeechStream = 3;
             }
-            if (this->streamActiveUnk_0x20[DAT_SFXDefinedData::instance.lastUsedSpeechStream]) {
-                MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, this)(
-                    (SHC_SoundStream)DAT_SFXDefinedData::instance.lastUsedSpeechStream);
+            if (this->streamActiveUnk_0x20[DAT_SFXDefinedData.lastUsedSpeechStream]) {
+                this->endSoundStream((SHC_SoundStream)DAT_SFXDefinedData.lastUsedSpeechStream);
             }
-            SHC_SoundStream const speechStream = (SHC_SoundStream)DAT_SFXDefinedData::instance.lastUsedSpeechStream;
+            SHC_SoundStream const speechStream = (SHC_SoundStream)DAT_SFXDefinedData.lastUsedSpeechStream;
             this->streamFileVolumeNextUnk_0x48[3] = 100;
             this->streamFileVolumeNextUnk_0x48[4] = 100;
-            MACRO_CALL_MEMBER(SoundSystem_Func::playSoundStreamUnk, this)(speechStream, filename, 1);
-            DAT_SoundSystemState::instance.lastUsedSpeechStreamUnk_0x3284
-                = DAT_SFXDefinedData::instance.lastUsedSpeechStream;
+            this->playSoundStreamUnk(speechStream, filename, 1);
+            DAT_SoundSystemState.lastUsedSpeechStreamUnk_0x3284 = DAT_SFXDefinedData.lastUsedSpeechStream;
         }
 
     }

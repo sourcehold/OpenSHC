@@ -25,41 +25,36 @@ namespace Synchrony {
             this->chatMessageRenderIndex = renderIndex;
         }
         int linesRendered = 0;
-        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRange,
-            DAT_TextureRenderCoreObject::ptr)(yPos - 72, yPos + 18);
-        DAT_TextManagerObject::instance.field_0x34 = 17;
+        DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRange(yPos - 72, yPos + 18);
+        DAT_TextManagerObject.field_0x34 = 17;
         messagesBack = 0;
         do {
             if (this->DAT_ChatEventArray[this->chatMessageRenderIndex].flag == 1) {
-                int value = (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32;
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
+                int value = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
+                DAT_TextManagerObject.renderInGameTextWithShadow(
                     this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], xPos, yPos,
                     Text::TTA_LEFT,
-                    (uint)(DAT_RenderingDefinedData::instance
-                            .ColorTable1[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor
-                                    [this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer]]),
+                    (uint)(DAT_RenderingDefinedData.ColorTable1[DAT_BlendingDefinedData.PlayerSlotUnitColor
+                            [this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer]]),
                     0, 19, FALSE, value / 32 + 32);
                 char* message = this->DAT_ChatMessageArray[this->chatMessageRenderIndex];
-                value = MACRO_CALL_MEMBER(Text::FontSizeClass_Func::renderMultilineTextUnk,
-                    &DAT_TextManagerObject::instance.fontSizeClassArray[19])(
-                    message, 0, 0, 494 - DAT_TextManagerObject::instance.currentXOffset_0x0, 0, 0, 1);
+                value = DAT_TextManagerObject.fontSizeClassArray[19].renderMultilineTextUnk(
+                    message, 0, 0, 494 - DAT_TextManagerObject.currentXOffset_0x0, 0, 0, 1);
                 if (value > 24) {
-                    value = (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32;
+                    value = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
                     yPos -= 18;
                     linesRendered++;
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
+                    DAT_TextManagerObject.renderInGameTextWithShadow(
                         this->DAT_ChatMessageSubjectPlayerNameArray[this->chatMessageRenderIndex], xPos, yPos,
                         Text::TTA_LEFT,
-                        (uint)(DAT_RenderingDefinedData::instance
-                                .ColorTable1[DAT_BlendingDefinedData::instance.PlayerSlotUnitColor
-                                        [this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer]]),
+                        (uint)(DAT_RenderingDefinedData.ColorTable1[DAT_BlendingDefinedData.PlayerSlotUnitColor
+                                [this->DAT_ChatEventArray[this->chatMessageRenderIndex].subjectPlayer]]),
                         0, 19, FALSE, value / 32 + 32);
                 }
-                value = (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32;
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText6Unk, DAT_TextManagerObject::ptr)(
-                    this->DAT_ChatMessageArray[this->chatMessageRenderIndex],
-                    DAT_TextManagerObject::instance.currentXOffset_0x0 + 6 + xPos, yPos,
-                    494 - DAT_TextManagerObject::instance.currentXOffset_0x0, Rendering::Colors::COL_00A2FF,
+                value = (DAT_ButtonBackgroundBlendStrength - 32) * 32;
+                DAT_TextManagerObject.renderMultilineText6Unk(this->DAT_ChatMessageArray[this->chatMessageRenderIndex],
+                    DAT_TextManagerObject.currentXOffset_0x0 + 6 + xPos, yPos,
+                    494 - DAT_TextManagerObject.currentXOffset_0x0, Rendering::Colors::COL_00A2FF,
                     Rendering::Colors::COL_003E66, 19, value / 32 + 32);
             }
             this->chatMessageRenderIndex--;
@@ -69,9 +64,8 @@ namespace Synchrony {
             linesRendered++;
             yPos -= 17;
         } while (linesRendered < 5 && ++messagesBack < 5);
-        DAT_TextManagerObject::instance.field_0x34 = 0;
-        MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::setScreenMenuSurfaceHeightRangeToResolution,
-            DAT_TextureRenderCoreObject::ptr)();
+        DAT_TextManagerObject.field_0x34 = 0;
+        DAT_TextureRenderCoreObject.setScreenMenuSurfaceHeightRangeToResolution();
     }
 
 }

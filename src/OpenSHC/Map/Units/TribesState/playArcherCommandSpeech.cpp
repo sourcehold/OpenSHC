@@ -14,10 +14,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00525090
         void TribesState::playArcherCommandSpeech(int selectionID)
         {
-            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playUnitSpeech, DAT_SFXState::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::getMajorityArcherTypeEuropeanOrArabian, this)(
-                    selectionID),
-                31);
+            DAT_SFXState.playUnitSpeech(this->getMajorityArcherTypeEuropeanOrArabian(selectionID), 31);
         }
 
     }

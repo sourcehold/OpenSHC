@@ -18,16 +18,13 @@ namespace UI {
             switch (button) {
             case 8:
                 // "OK": confirms the title, as Return does, and goes to the main menu
-                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
-                    OpenSHC::Text::TAIT_NINE__FILTER_B);
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
+                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
                 return;
             case 25:
                 // "Change Your Title, Lord?": the player types a new title
-                DAT_GameCore::instance.isNameEntryActive = FALSE;
-                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
-                    OpenSHC::Text::TAIT_ZERO);
+                DAT_GameCore.isNameEntryActive = FALSE;
+                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_ZERO);
                 return;
             }
         }

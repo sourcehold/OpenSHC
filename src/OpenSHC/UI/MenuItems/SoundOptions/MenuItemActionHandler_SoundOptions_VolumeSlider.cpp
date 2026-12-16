@@ -21,13 +21,13 @@ namespace UI {
                     *maxValue = 100;
                     switch (slider) {
                     case 0:
-                        *currentValue = DAT_MenuTextInputState::instance.pendingStreamVolume0;
+                        *currentValue = DAT_MenuTextInputState.pendingStreamVolume0;
                         break;
                     case 1:
-                        *currentValue = DAT_MenuTextInputState::instance.pendingStreamVolume1;
+                        *currentValue = DAT_MenuTextInputState.pendingStreamVolume1;
                         break;
                     case 2:
-                        *currentValue = DAT_MenuTextInputState::instance.pendingStreamVolume3;
+                        *currentValue = DAT_MenuTextInputState.pendingStreamVolume3;
                         break;
                     }
                     return;
@@ -36,31 +36,25 @@ namespace UI {
                     // A new volume goes to the slider's sound channels when it differs from the stored one.
                     switch (slider) {
                     case 0:
-                        if (DAT_MenuTextInputState::instance.pendingStreamVolume0 != *currentValue) {
-                            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setVolumeUnk, DAT_SoundSystemState::ptr)(
-                                0, *currentValue);
+                        if (DAT_MenuTextInputState.pendingStreamVolume0 != *currentValue) {
+                            DAT_SoundSystemState.setVolumeUnk(0, *currentValue);
                         }
-                        DAT_MenuTextInputState::instance.pendingStreamVolume0 = *currentValue;
+                        DAT_MenuTextInputState.pendingStreamVolume0 = *currentValue;
                         return;
                     case 1:
-                        if (DAT_MenuTextInputState::instance.pendingStreamVolume1 != *currentValue) {
-                            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setVolumeUnk, DAT_SoundSystemState::ptr)(
-                                1, *currentValue);
-                            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setVolumeUnk, DAT_SoundSystemState::ptr)(
-                                2, *currentValue);
-                            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setVolumeUnk, DAT_SoundSystemState::ptr)(
-                                -1, *currentValue);
+                        if (DAT_MenuTextInputState.pendingStreamVolume1 != *currentValue) {
+                            DAT_SoundSystemState.setVolumeUnk(1, *currentValue);
+                            DAT_SoundSystemState.setVolumeUnk(2, *currentValue);
+                            DAT_SoundSystemState.setVolumeUnk(-1, *currentValue);
                         }
-                        DAT_MenuTextInputState::instance.pendingStreamVolume1 = *currentValue;
+                        DAT_MenuTextInputState.pendingStreamVolume1 = *currentValue;
                         return;
                     case 2:
-                        if (DAT_MenuTextInputState::instance.pendingStreamVolume3 != *currentValue) {
-                            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setVolumeUnk, DAT_SoundSystemState::ptr)(
-                                3, *currentValue);
-                            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::setVolumeUnk, DAT_SoundSystemState::ptr)(
-                                4, *currentValue);
+                        if (DAT_MenuTextInputState.pendingStreamVolume3 != *currentValue) {
+                            DAT_SoundSystemState.setVolumeUnk(3, *currentValue);
+                            DAT_SoundSystemState.setVolumeUnk(4, *currentValue);
                         }
-                        DAT_MenuTextInputState::instance.pendingStreamVolume3 = *currentValue;
+                        DAT_MenuTextInputState.pendingStreamVolume3 = *currentValue;
                         return;
                     }
                     return;
@@ -68,13 +62,13 @@ namespace UI {
                     // read back again here (one read-back after the switch: quick_diff 0.9222 -> 0.7797)
                     switch (slider) {
                     case 0:
-                        *currentValue = DAT_MenuTextInputState::instance.pendingStreamVolume0;
+                        *currentValue = DAT_MenuTextInputState.pendingStreamVolume0;
                         break;
                     case 1:
-                        *currentValue = DAT_MenuTextInputState::instance.pendingStreamVolume1;
+                        *currentValue = DAT_MenuTextInputState.pendingStreamVolume1;
                         break;
                     case 2:
-                        *currentValue = DAT_MenuTextInputState::instance.pendingStreamVolume3;
+                        *currentValue = DAT_MenuTextInputState.pendingStreamVolume3;
                         break;
                     }
                 }

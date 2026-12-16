@@ -11,13 +11,12 @@ namespace UI {
     int GreatestLord::GetPlayerAtRank(int rankingPosition)
     {
         int ranking[9] = { -1, -1, -1, -1, -1, -1, -1, -1, -1 };
-        for (int playerID = 0; playerID < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray);
-            ++playerID) {
+        for (int playerID = 0; playerID < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++playerID) {
             // isAIPlayer(playerID) || the full-ID test: the original inlines isAIPlayer
-            if ((DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] == -1
-                    && DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0)
-                || DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
-                int const rank = MACRO_CALL(OpenSHC::Audio::SFX_Func::ComputePlayerRanking)(playerID);
+            if ((DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] == -1
+                    && DAT_GameSynchronyState.currentAIArray[playerID] != 0)
+                || DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
+                int const rank = OpenSHC::Audio::SFX::ComputePlayerRanking(playerID);
                 ranking[rank] = playerID;
             }
         }

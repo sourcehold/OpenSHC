@@ -27,7 +27,7 @@ namespace UI {
                 limit = 20;
                 break;
             case -10:
-                limit = DAT_MapPropertiesState::instance.invasionEventContent.field_0xa4;
+                limit = DAT_MapPropertiesState.invasionEventContent.field_0xa4;
                 break;
             }
             // scrollbarEvent 1 sets a slider up, 2 and 3 store its value, 4 brings the stored value into range,
@@ -35,7 +35,7 @@ namespace UI {
             switch (slider) {
             case -1:
                 // how often the event repeats, 0 to 60, for the events that can repeat
-                switch (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                switch (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.scenarioEventType) {
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_TRAVELING_FAIR:
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_PLAGUE:
@@ -54,35 +54,31 @@ namespace UI {
                     case 1:
                         *minValue = 0;
                         *maxValue = 60;
-                        *currentValue = DAT_MapPropertiesState::instance
-                                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        *currentValue = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                             .data.scenario.repeat;
                         return;
                     case 2:
                     case 3:
                         *minValue = 0;
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                             .data.scenario.repeat = *currentValue;
                         return;
                     case 7:
                         *currentValue = 1;
                         break;
                     case 4:
-                        *currentValue = DAT_MapPropertiesState::instance
-                                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        *currentValue = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                             .data.scenario.repeat;
                         *minValue = 0;
                         *maxValue = 60;
                         if (*currentValue > 60) {
                             *currentValue = 60;
-                            DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                            DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.repeat = *maxValue;
                         }
                         if (*currentValue < *minValue) {
                             *currentValue = *minValue;
-                            DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                            DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.repeat = *minValue;
                         }
                         break;
@@ -91,7 +87,7 @@ namespace UI {
                 break;
             case -2:
                 // the months between two repeats, 1 to 10
-                switch (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                switch (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.scenarioEventType) {
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_TRAVELING_FAIR:
                 case OpenSHC::Game::ScenarioEvents::Enums::SET_PLAGUE:
@@ -110,35 +106,31 @@ namespace UI {
                     case 1:
                         *minValue = 1;
                         *maxValue = 10;
-                        *currentValue = DAT_MapPropertiesState::instance
-                                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        *currentValue = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                             .data.scenario.repeatMonths;
                         return;
                     case 2:
                     case 3:
                         *minValue = 1;
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                             .data.scenario.repeatMonths = *currentValue;
                         return;
                     case 7:
                         *currentValue = 1;
                         break;
                     case 4:
-                        *currentValue = DAT_MapPropertiesState::instance
-                                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        *currentValue = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                             .data.scenario.repeatMonths;
                         *minValue = 1;
                         *maxValue = 10;
                         if (*currentValue > 10) {
                             *currentValue = 10;
-                            DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                            DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.repeatMonths = *maxValue;
                         }
                         if (*currentValue < *minValue) {
                             *currentValue = *minValue;
-                            DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                            DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.repeatMonths = *minValue;
                         }
                         break;
@@ -151,66 +143,56 @@ namespace UI {
             case OpenSHC::Game::ScenarioEvents::Enums::SET_BANDITS + 1:
             case OpenSHC::Game::ScenarioEvents::Enums::SET_ARCHERS + 1:
                 // the amount of the event that this slider belongs to
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.scenarioEventType
                     == slider - 1) {
                     switch (scrollbarEvent) {
                     case 1:
                         *minValue = 1;
                         *maxValue = limit;
-                        *currentValue = DAT_MapPropertiesState::instance
-                                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        *currentValue = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                             .data.scenario.actionData;
                         return;
                     case 2:
                     case 3:
                         *minValue = 1;
-                        DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                             .data.scenario.actionData = *currentValue;
                         return;
                     case 4:
-                        *currentValue = DAT_MapPropertiesState::instance
-                                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        *currentValue = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                             .data.scenario.actionData;
                         *minValue = 1;
                         *maxValue = limit;
                         if (*currentValue > limit) {
                             *currentValue = limit;
-                            DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                            DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.actionData = *maxValue;
                         }
                         if (*currentValue < *minValue) {
                             *currentValue = *minValue;
-                            DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                            DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.actionData = *minValue;
                         }
                         break;
                     case 5:
-                        if (DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.actionData
                             < *maxValue) {
-                            ++DAT_MapPropertiesState::instance
-                                  .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                            ++DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                   .data.scenario.actionData;
                         }
-                        *currentValue = DAT_MapPropertiesState::instance
-                                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        *currentValue = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                             .data.scenario.actionData;
                         return;
                     case 6:
-                        if (DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.actionData
                             > 0) {
-                            --DAT_MapPropertiesState::instance
-                                  .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                            --DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                   .data.scenario.actionData;
                         }
-                        *currentValue = DAT_MapPropertiesState::instance
-                                            .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        *currentValue = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                             .data.scenario.actionData;
                         break;
                     }
@@ -222,37 +204,37 @@ namespace UI {
                 case 1:
                     *minValue = 1;
                     *maxValue = limit;
-                    *currentValue = DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8;
+                    *currentValue = DAT_MapPropertiesState.invasionEventContent.field_0xa8;
                     return;
                 case 2:
                 case 3:
                     *minValue = 1;
-                    DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8 = *currentValue;
+                    DAT_MapPropertiesState.invasionEventContent.field_0xa8 = *currentValue;
                     return;
                 case 4:
-                    *currentValue = DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8;
+                    *currentValue = DAT_MapPropertiesState.invasionEventContent.field_0xa8;
                     *minValue = 1;
                     *maxValue = limit;
                     if (*currentValue > limit) {
                         *currentValue = limit;
-                        DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8 = *maxValue;
+                        DAT_MapPropertiesState.invasionEventContent.field_0xa8 = *maxValue;
                     }
                     if (*currentValue < *minValue) {
                         *currentValue = *minValue;
-                        DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8 = *minValue;
+                        DAT_MapPropertiesState.invasionEventContent.field_0xa8 = *minValue;
                     }
                     break;
                 case 5:
-                    if (DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8 < *maxValue) {
-                        ++DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8;
+                    if (DAT_MapPropertiesState.invasionEventContent.field_0xa8 < *maxValue) {
+                        ++DAT_MapPropertiesState.invasionEventContent.field_0xa8;
                     }
-                    *currentValue = DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8;
+                    *currentValue = DAT_MapPropertiesState.invasionEventContent.field_0xa8;
                     return;
                 case 6:
-                    if (DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8 > 0) {
-                        --DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8;
+                    if (DAT_MapPropertiesState.invasionEventContent.field_0xa8 > 0) {
+                        --DAT_MapPropertiesState.invasionEventContent.field_0xa8;
                     }
-                    *currentValue = DAT_MapPropertiesState::instance.invasionEventContent.field_0xa8;
+                    *currentValue = DAT_MapPropertiesState.invasionEventContent.field_0xa8;
                 }
                 break;
             }

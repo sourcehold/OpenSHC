@@ -19,15 +19,15 @@ namespace Map {
             int start = 0;
             int frame = 0;
             int unchangedLeft = 3;
-            if (DAT_BuildingsState::instance.field_0x18e024 == 0) {
-                start = DAT_BuildingsState::instance.buildings[buildingID].wheatFieldIndexToGrow;
+            if (DAT_BuildingsState.field_0x18e024 == 0) {
+                start = DAT_BuildingsState.buildings[buildingID].wheatFieldIndexToGrow;
             }
-            for (int i = 0; i < countof(DAT_BuildingDefinedData::instance.WheatFieldTile_Unknown); ++i) {
+            for (int i = 0; i < countof(DAT_BuildingDefinedData.WheatFieldTile_Unknown); ++i) {
                 int const tile = this->buildings[buildingID]
-                                     .tileRefs[DAT_BuildingDefinedData::instance.WheatFieldTile_Unknown[(i + start)
-                                                   % countof(DAT_BuildingDefinedData::instance.WheatFieldTile_Unknown)]
+                                     .tileRefs[DAT_BuildingDefinedData.WheatFieldTile_Unknown[(i + start)
+                                                   % countof(DAT_BuildingDefinedData.WheatFieldTile_Unknown)]
                                          - 1];
-                char const stage = DAT_TileMapState::instance.DamageLayer[tile];
+                char const stage = DAT_TileMapState.DamageLayer[tile];
                 // Stages above 121 keep the frame of the previous tile
                 if (stage == 0) {
                     frame = 0;
@@ -57,22 +57,22 @@ namespace Map {
 
                 int gfx;
                 if (frame < 36) {
-                    gfx = (DAT_TileMapState::instance.RandomLayer[tile] & 3)
-                        + GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_FARMLAND] + frame;
+                    gfx = (DAT_TileMapState.RandomLayer[tile] & 3)
+                        + GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_FARMLAND] + frame;
                 } else {
-                    gfx = GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_FARMLAND] + frame;
+                    gfx = GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_FARMLAND] + frame;
                 }
-                if (gfx == DAT_TileMapState::instance.GfxLayer[tile]) {
-                    if (--unchangedLeft != 0 && DAT_BuildingsState::instance.field_0x18e024 == 0) {
-                        DAT_BuildingsState::instance.buildings[buildingID].wheatFieldIndexToGrow
-                            = (i + 1 + start) % countof(DAT_BuildingDefinedData::instance.WheatFieldTile_Unknown);
+                if (gfx == DAT_TileMapState.GfxLayer[tile]) {
+                    if (--unchangedLeft != 0 && DAT_BuildingsState.field_0x18e024 == 0) {
+                        DAT_BuildingsState.buildings[buildingID].wheatFieldIndexToGrow
+                            = (i + 1 + start) % countof(DAT_BuildingDefinedData.WheatFieldTile_Unknown);
                         return;
                     }
                 } else {
-                    DAT_TileMapState::instance.GfxLayer[tile] = gfx;
-                    if (DAT_BuildingsState::instance.field_0x18e024 == 0) {
-                        DAT_BuildingsState::instance.buildings[buildingID].wheatFieldIndexToGrow
-                            = (i + 1 + start) % countof(DAT_BuildingDefinedData::instance.WheatFieldTile_Unknown);
+                    DAT_TileMapState.GfxLayer[tile] = gfx;
+                    if (DAT_BuildingsState.field_0x18e024 == 0) {
+                        DAT_BuildingsState.buildings[buildingID].wheatFieldIndexToGrow
+                            = (i + 1 + start) % countof(DAT_BuildingDefinedData.WheatFieldTile_Unknown);
                         return;
                     }
                 }

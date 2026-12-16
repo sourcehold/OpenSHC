@@ -10,10 +10,7 @@ namespace Map {
     using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00530D50
-    BOOLEnum Units::CheckUnitProductionPaused(int unitID)
-    {
-        return DAT_UnitsState::instance.units[unitID].field_0x2fe == 1;
-    }
+    BOOLEnum Units::CheckUnitProductionPaused(int unitID) { return DAT_UnitsState.units[unitID].field_0x2fe == 1; }
 
 }
 }

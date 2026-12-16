@@ -25,12 +25,10 @@ namespace Map {
         uint const logic = this->LogicLayer[tile];
         int extraHeight = 0;
         if ((logic & L_KEEP_NON_MANOR_HOUSE) != 0) {
-            extraHeight
-                = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                    DAT_BuildingsState::ptr)(this->BuildingLayer[tile]);
+            extraHeight = DAT_BuildingsState.getBuildingHeightForBuildingID(this->BuildingLayer[tile]);
         } else if ((logic & L_BUILDING) != 0) {
             int const buildingID = this->BuildingLayer[tile];
-            int const type = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
+            int const type = DAT_BuildingsState.buildings[buildingID].buildingType;
             switch (type) {
             case OpenSHC::Map::Buildings::BT_GATEHOUSELARGE:
             case OpenSHC::Map::Buildings::BT_GATEHOUSESMALL:
@@ -40,10 +38,7 @@ namespace Map {
             case OpenSHC::Map::Buildings::BT_TOWER3:
             case OpenSHC::Map::Buildings::BT_TOWER4:
             case OpenSHC::Map::Buildings::BT_TOWER5:
-                extraHeight
-                    = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                          DAT_BuildingsState::ptr)(buildingID)
-                    + 10;
+                extraHeight = DAT_BuildingsState.getBuildingHeightForBuildingID(buildingID) + 10;
                 break;
             case OpenSHC::Map::Buildings::BT_HUNTERSHUT:
                 if (ignoreHuntersHut != 0) {
@@ -51,25 +46,23 @@ namespace Map {
                     break;
                 }
             default:
-                extraHeight = DAT_BuildingDefinedData::instance.BuildingHeights[type];
+                extraHeight = DAT_BuildingDefinedData.BuildingHeights[type];
                 break;
             case OpenSHC::Map::Buildings::BT_MANORHOUSE:
             case OpenSHC::Map::Buildings::BT_STONEKEEP:
             case OpenSHC::Map::Buildings::BT_STRONGHOLD:
             case OpenSHC::Map::Buildings::BT_KEEPFOUR:
             case OpenSHC::Map::Buildings::BT_KEEPFIVE:
-                extraHeight
-                    = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(buildingID);
+                extraHeight = DAT_BuildingsState.getBuildingHeightForBuildingID(buildingID);
                 break;
             }
         } else if ((logic & L_ROCKY) != 0 && (logic & L_WALL_OR_GATEHOUSE) == 0) {
             int organism = this->OrganismLayer[tile];
             if (organism >= OLC_ROCK_ID_OFFSET) {
                 organism -= OLC_ROCK_ID_OFFSET;
-                if (DAT_LandscapeState::instance.rocks[organism].type >= RT_4X4_A) {
+                if (DAT_LandscapeState.rocks[organism].type >= RT_4X4_A) {
                     extraHeight = 70;
-                } else if (DAT_LandscapeState::instance.rocks[organism].type >= RT_3X3_A) {
+                } else if (DAT_LandscapeState.rocks[organism].type >= RT_3X3_A) {
                     extraHeight = 50;
                 }
             }

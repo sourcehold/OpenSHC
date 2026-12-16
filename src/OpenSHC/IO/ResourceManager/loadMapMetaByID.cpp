@@ -9,14 +9,14 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C200
     void ResourceManager::loadMapMetaByID(dword id)
     {
-        DAT_GameCore::instance.mapType = this->mapMetaInfoArray[id].mapType;
-        DAT_GameCore::instance.savedMapLocked = this->mapMetaInfoArray[id].mapLocked;
-        DAT_GameCore::instance.savedMapBalance = this->mapMetaInfoArray[id].mapBalance;
-        DAT_GameCore::instance.savedMapEndInt2 = this->mapMetaInfoArray[id].mapEndInt2;
-        DAT_GameCore::instance.mapPlayerCount = this->mapMetaInfoArray[id].mapPlayerCount;
-        DAT_MapPropertiesState::instance.scenarionMissionType = this->mapMetaInfoArray[id].int0;
-        DAT_MapPropertiesState::instance.scenarioMissionSiegeOrInvasion = this->mapMetaInfoArray[id].mapType2;
-        DAT_GameCore::instance.mapU4Int0_2 = 0;
+        DAT_GameCore.mapType = this->mapMetaInfoArray[id].mapType;
+        DAT_GameCore.savedMapLocked = this->mapMetaInfoArray[id].mapLocked;
+        DAT_GameCore.savedMapBalance = this->mapMetaInfoArray[id].mapBalance;
+        DAT_GameCore.savedMapEndInt2 = this->mapMetaInfoArray[id].mapEndInt2;
+        DAT_GameCore.mapPlayerCount = this->mapMetaInfoArray[id].mapPlayerCount;
+        DAT_MapPropertiesState.scenarionMissionType = this->mapMetaInfoArray[id].int0;
+        DAT_MapPropertiesState.scenarioMissionSiegeOrInvasion = this->mapMetaInfoArray[id].mapType2;
+        DAT_GameCore.mapU4Int0_2 = 0;
     }
 
 } // namespace IO

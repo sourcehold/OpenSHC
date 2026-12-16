@@ -23,65 +23,53 @@ namespace UI {
             // the cases in the original's block order
             switch (button) {
             case 1:
-                DAT_GameSynchronyState::instance.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
-                DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 7;
-                MACRO_CALL(
-                    OpenSHC::UI::MenuItems::General_Func::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(
-                    22);
+                DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
+                DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
+                OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
                 break;
             case 2: {
                 // a vote needs someone else to answer it
                 int playerCount = 0;
-                for (int slot = 1; slot < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray); ++slot) {
-                    if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[slot] != -1) {
+                for (int slot = 1; slot < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++slot) {
+                    if (DAT_GameSynchronyState.currentPlayerFullIDArray[slot] != -1) {
                         playerCount++;
                     }
                 }
                 if (playerCount > 1) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                        DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_91);
-                    DAT_GameSynchronyState::instance.quitGameVoteRelated = 2;
+                    DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_91);
+                    DAT_GameSynchronyState.quitGameVoteRelated = 2;
                     // the empty slots count as yes votes, and so does the player asking
-                    for (int slot = 1; slot < countof(DAT_GameSynchronyState::instance.quitGameVoteArray); ++slot) {
-                        DAT_GameSynchronyState::instance.quitGameVoteArray[slot]
-                            = DAT_GameSynchronyState::instance.currentPlayerFullIDArray[slot] == -1;
+                    for (int slot = 1; slot < countof(DAT_GameSynchronyState.quitGameVoteArray); ++slot) {
+                        DAT_GameSynchronyState.quitGameVoteArray[slot]
+                            = DAT_GameSynchronyState.currentPlayerFullIDArray[slot] == -1;
                     }
-                    DAT_GameSynchronyState::instance
-                        .quitGameVoteArray[DAT_GameSynchronyState::instance.currentPlayerSlotID] = 1;
-                    DAT_GameSynchronyState::instance.quitGameVoteRequestTime = timeGetTime();
+                    DAT_GameSynchronyState.quitGameVoteArray[DAT_GameSynchronyState.currentPlayerSlotID] = 1;
+                    DAT_GameSynchronyState.quitGameVoteRequestTime = timeGetTime();
                     break;
                 }
                 // alone in the game, the player quits at once, as with button 1: the code is repeated here rather
                 // than falling into case 1, for the match
-                DAT_GameSynchronyState::instance.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
-                DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 7;
-                MACRO_CALL(
-                    OpenSHC::UI::MenuItems::General_Func::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(
-                    22);
+                DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
+                DAT_MenuTextInputState.DAT_MenuOptionsActionParameter = 7;
+                OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk(22);
                 break;
             }
             case 4:
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_QUIT_GAME_VOTE);
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                DAT_GameSynchronyState.DAT_GameCommandParam0 = 0;
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_QUIT_GAME_VOTE);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 break;
             case 5:
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 1;
-                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_SEND_QUIT_GAME_VOTE);
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_SEND_QUIT_GAME_VOTE);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 break;
             case 3:
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 break;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
+            DAT_MouseState.resetMouseState2();
         }
 
     }

@@ -30,10 +30,8 @@ namespace Input {
             this->field_0x19c = 0;
         }
 
-        int dragDistance
-            = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::getMouseVectorLengthBasedOnDirection,
-                DAT_DirectionAlgorithmState::ptr)(
-                this->storedScreenSpaceX, this->storedScreenSpaceY, this->screenSpaceX, this->screenSpaceY, 4);
+        int dragDistance = DAT_DirectionAlgorithmState.getMouseVectorLengthBasedOnDirection(
+            this->storedScreenSpaceX, this->storedScreenSpaceY, this->screenSpaceX, this->screenSpaceY, 4);
 
         if (dragDistance < 12 || this->field_0x1c0) {
             this->field_0x178 = 0;
@@ -49,10 +47,8 @@ namespace Input {
             this->mouseBasedEvent = 1;
         }
 
-        dragDistance
-            = MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::getMouseVectorLengthBasedOnDirection,
-                DAT_DirectionAlgorithmState::ptr)(
-                this->storedScreenSpaceX, this->storedScreenSpaceY, this->screenSpaceX, this->screenSpaceY, 0);
+        dragDistance = DAT_DirectionAlgorithmState.getMouseVectorLengthBasedOnDirection(
+            this->storedScreenSpaceX, this->storedScreenSpaceY, this->screenSpaceX, this->screenSpaceY, 0);
         if (dragDistance < 22 || this->field_0x1bc) {
             this->field_0x174 = 0;
             this->field_0x1b4 = 0;
@@ -87,8 +83,7 @@ namespace Input {
             this->mouseBasedEvent = 3;
         }
 
-        if (MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::getMouseVectorLengthBasedOnDirection,
-                DAT_DirectionAlgorithmState::ptr)(
+        if (DAT_DirectionAlgorithmState.getMouseVectorLengthBasedOnDirection(
                 this->storedScreenSpaceX, this->storedScreenSpaceY, this->screenSpaceX, this->screenSpaceY, 2)
                 < 55
             || this->field_0x1c8) {
@@ -110,8 +105,7 @@ namespace Input {
             }
         }
 
-        if (MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::getMouseVectorLengthBasedOnDirection,
-                DAT_DirectionAlgorithmState::ptr)(
+        if (DAT_DirectionAlgorithmState.getMouseVectorLengthBasedOnDirection(
                 this->storedScreenSpaceX, this->storedScreenSpaceY, this->screenSpaceX, this->screenSpaceY, 6)
                 < 55
             || this->field_0x1c4) {

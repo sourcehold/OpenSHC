@@ -14,63 +14,58 @@ namespace UI {
             // second half in steps of 1
             switch (scrollbarEvent) {
             case 1: {
-                int const range = DAT_MenuModalComposition2::instance.sliderMaximum
-                    - DAT_MenuModalComposition2::instance.sliderMinimum;
+                int const range = DAT_MenuModalComposition2.sliderMaximum - DAT_MenuModalComposition2.sliderMinimum;
                 // stored first and overwritten below, as the original does
                 *maxValue = range;
                 if (range > 200) {
                     *maxValue = range * 3 / 5 + range;
                     *minValue = 0;
                 } else {
-                    *minValue = DAT_MenuModalComposition2::instance.sliderMinimum;
-                    *maxValue = DAT_MenuModalComposition2::instance.sliderMaximum;
+                    *minValue = DAT_MenuModalComposition2.sliderMinimum;
+                    *maxValue = DAT_MenuModalComposition2.sliderMaximum;
                 }
-                *currentValue = DAT_MenuModalComposition2::instance.sliderValue;
+                *currentValue = DAT_MenuModalComposition2.sliderValue;
                 return;
             }
             case 2:
             case 3:
                 // the slider moved: write the value it stands for
-                if (DAT_MenuModalComposition2::instance.sliderMaximum
-                        - DAT_MenuModalComposition2::instance.sliderMinimum
-                    > 200) {
-                    DAT_MenuModalComposition2::instance.sliderValue = *currentValue;
+                if (DAT_MenuModalComposition2.sliderMaximum - DAT_MenuModalComposition2.sliderMinimum > 200) {
+                    DAT_MenuModalComposition2.sliderValue = *currentValue;
                     if (*currentValue > *maxValue / 2) {
-                        if (DAT_MenuModalComposition2::instance.destination != NULL) {
-                            *DAT_MenuModalComposition2::instance.destination = *currentValue
-                                - DAT_MenuModalComposition2::instance.sliderMaximum * 3 / 5
-                                + DAT_MenuModalComposition2::instance.sliderMinimum;
+                        if (DAT_MenuModalComposition2.destination != NULL) {
+                            *DAT_MenuModalComposition2.destination = *currentValue
+                                - DAT_MenuModalComposition2.sliderMaximum * 3 / 5
+                                + DAT_MenuModalComposition2.sliderMinimum;
                             if (*currentValue == *maxValue) {
-                                *DAT_MenuModalComposition2::instance.destination
-                                    = DAT_MenuModalComposition2::instance.sliderMaximum;
+                                *DAT_MenuModalComposition2.destination = DAT_MenuModalComposition2.sliderMaximum;
                             }
                             return;
                         }
                         // short operands, for the original's 16-bit subtract and add
-                        *DAT_MenuModalComposition2::instance.destination2 = (short)*currentValue
-                            - (short)(DAT_MenuModalComposition2::instance.sliderMaximum * 3 / 5)
-                            + (short)DAT_MenuModalComposition2::instance.sliderMinimum;
+                        *DAT_MenuModalComposition2.destination2 = (short)*currentValue
+                            - (short)(DAT_MenuModalComposition2.sliderMaximum * 3 / 5)
+                            + (short)DAT_MenuModalComposition2.sliderMinimum;
                         if (*currentValue == *maxValue) {
-                            *DAT_MenuModalComposition2::instance.destination2
-                                = DAT_MenuModalComposition2::instance.sliderMaximum;
+                            *DAT_MenuModalComposition2.destination2 = DAT_MenuModalComposition2.sliderMaximum;
                         }
                         return;
                     }
-                    if (DAT_MenuModalComposition2::instance.destination != NULL) {
-                        *DAT_MenuModalComposition2::instance.destination
-                            = *currentValue / 4 + DAT_MenuModalComposition2::instance.sliderMinimum;
+                    if (DAT_MenuModalComposition2.destination != NULL) {
+                        *DAT_MenuModalComposition2.destination
+                            = *currentValue / 4 + DAT_MenuModalComposition2.sliderMinimum;
                         return;
                     }
-                    *DAT_MenuModalComposition2::instance.destination2
-                        = *currentValue / 4 + DAT_MenuModalComposition2::instance.sliderMinimum;
+                    *DAT_MenuModalComposition2.destination2
+                        = *currentValue / 4 + DAT_MenuModalComposition2.sliderMinimum;
                     return;
                 }
-                DAT_MenuModalComposition2::instance.sliderValue = *currentValue;
-                if (DAT_MenuModalComposition2::instance.destination != NULL) {
-                    *DAT_MenuModalComposition2::instance.destination = *currentValue;
+                DAT_MenuModalComposition2.sliderValue = *currentValue;
+                if (DAT_MenuModalComposition2.destination != NULL) {
+                    *DAT_MenuModalComposition2.destination = *currentValue;
                     return;
                 }
-                *DAT_MenuModalComposition2::instance.destination2 = *currentValue;
+                *DAT_MenuModalComposition2.destination2 = *currentValue;
                 return;
             case 4:
             case 5:
@@ -78,9 +73,7 @@ namespace UI {
                 return;
             case 7:
                 // a click on the track: the step it moves the slider by
-                if (DAT_MenuModalComposition2::instance.sliderMaximum
-                        - DAT_MenuModalComposition2::instance.sliderMinimum
-                    > 200) {
+                if (DAT_MenuModalComposition2.sliderMaximum - DAT_MenuModalComposition2.sliderMinimum > 200) {
                     if (*currentValue > *maxValue / 2) {
                         *currentValue = 1;
                     } else {

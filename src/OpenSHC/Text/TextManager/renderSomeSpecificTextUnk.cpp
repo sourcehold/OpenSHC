@@ -9,8 +9,7 @@ namespace Text {
     void TextManager::renderSomeSpecificTextUnk(
         int lengthUnk, int otherBlendValueUnk, int xPos, int yPos, uint color, int fontSize)
     {
-        MACRO_CALL_MEMBER(FontSizeClass_Func::renderSomeSpecificTextUnk, &this->fontSizeClassArray[fontSize])(
-            lengthUnk, otherBlendValueUnk, xPos, yPos, color);
+        this->fontSizeClassArray[fontSize].renderSomeSpecificTextUnk(lengthUnk, otherBlendValueUnk, xPos, yPos, color);
     }
 
 }

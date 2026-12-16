@@ -22,38 +22,33 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00491AC0
         void IdentityOptions::MenuModalRenderFunction_IdentityOptions(int x, int y, int width, int height)
         {
-            uint animFrame = (timeGetTime() - TIME_IdentityOptions::instance) / 100;
+            uint animFrame = (timeGetTime() - TIME_IdentityOptions) / 100;
             if (animFrame > 15) {
                 animFrame = 0;
-                TIME_IdentityOptions::instance = timeGetTime();
+                TIME_IdentityOptions = timeGetTime();
             }
             // "Set-up Identity"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 45, x, y, width, height);
+            DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 45, x, y, width, height);
             int const xPos = x + 310;
             // "Crusader or Arabic Lord"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 50),
-                xPos, y + 110, 165, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
+            DAT_TextManagerObject.renderMultilineText5Unk(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 50), xPos,
+                y + 110, 165, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
             // "Choose Portrait"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 51),
-                xPos, y + 210, 165, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
-            DAT_CurrentlyRenderedSpriteID::instance = OpenSHC::DE::SHCDE::GM_BODY_LORD;
-            if (DAT_GameCore::instance.selectedLordTypeUnk != 0) {
-                DAT_CurrentlyRenderedSpriteID::instance = OpenSHC::DE::SHCDE::GM_BODY_ARABIC_LORD;
+            DAT_TextManagerObject.renderMultilineText5Unk(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 51), xPos,
+                y + 210, 165, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, 0);
+            DAT_CurrentlyRenderedSpriteID = OpenSHC::DE::SHCDE::GM_BODY_LORD;
+            if (DAT_GameCore.selectedLordTypeUnk != 0) {
+                DAT_CurrentlyRenderedSpriteID = OpenSHC::DE::SHCDE::GM_BODY_ARABIC_LORD;
             }
-            DAT_RenderedUnitOwner::instance = 1;
-            if (DAT_CurrentlyRenderedSpriteID::instance == OpenSHC::DE::SHCDE::GM_BODY_LORD) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            DAT_RenderedUnitOwner = 1;
+            if (DAT_CurrentlyRenderedSpriteID == OpenSHC::DE::SHCDE::GM_BODY_LORD) {
+                DAT_TextureRenderCoreObject.renderGM(
                     OpenSHC::DE::SHCDE::GM_BODY_LORD, animFrame * 8 + 131, x + 115, y + 75);
             }
-            if (DAT_CurrentlyRenderedSpriteID::instance == OpenSHC::DE::SHCDE::GM_BODY_ARABIC_LORD) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
+            if (DAT_CurrentlyRenderedSpriteID == OpenSHC::DE::SHCDE::GM_BODY_ARABIC_LORD) {
+                DAT_TextureRenderCoreObject.renderGM(
                     OpenSHC::DE::SHCDE::GM_BODY_ARABIC_LORD, animFrame * 8 + 5, x + 120, y + 75);
             }
         }

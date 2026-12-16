@@ -24,7 +24,7 @@ namespace Map {
         int size = 0;
         int index = 0;
         if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE
-            || DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
             return;
         }
         this->buildingPlacementFail = FALSE;
@@ -88,8 +88,8 @@ namespace Map {
         variationStep = rotation / 2 * size * size;
 
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile;
+            this->getBuildingSizeIndexMappingData(index, size);
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile;
             tile += this->buildingX + x;
             uint const logic = this->LogicLayer[tile];
             if ((logic & (L_BORDER | L_BORDER_EDGE)) != 0) {
@@ -106,11 +106,10 @@ namespace Map {
 
         index = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
-            this->ConstructionGFXLayer[DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y]
-                                           .addXgetTile
+            this->getBuildingSizeIndexMappingData(index, size);
+            this->ConstructionGFXLayer[DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile
                 + this->buildingX + x] = this->buildingOrientedPartIndex
-                + GMFirstPictureIndex::instance[OpenSHC::DE::SHCDE::GM_ROCKS] + variationStep + base - 1;
+                + GMFirstPictureIndex[OpenSHC::DE::SHCDE::GM_ROCKS] + variationStep + base - 1;
             index++;
         } while (index < this->constructionTileCount);
     }

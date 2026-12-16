@@ -12,19 +12,18 @@ namespace Map {
     int TileMapState::setXYBasedOnMoatID(int moatID, int mode, uint x, uint y)
     {
         bool const isOnMap = x <= MC_MAP_XY_LIMIT_INCLUSIVE && y <= MC_MAP_XY_LIMIT_INCLUSIVE
-            && DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
         if (!isOnMap) {
             return 0;
         }
 
-        int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+        int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
         int const tilePathConnection = this->PathConnectionLayer[tile];
         int const tileHeight = this->HeightLayer[tile];
         if (mode == 1) {
             this->ALG_MoatXResult = this->moats[moatID].x;
             this->ALG_MoatYResult = this->moats[moatID].y;
-            return DAT_ViewportRenderState::instance.translationMatrix[this->ALG_MoatYResult].addXgetTile
-                + this->ALG_MoatXResult;
+            return DAT_ViewportRenderState.translationMatrix[this->ALG_MoatYResult].addXgetTile + this->ALG_MoatXResult;
         }
         if (mode != 2) {
             return 0;
@@ -42,9 +41,9 @@ namespace Map {
 
             this->someMoatTile = this->moats[moatID].tile;
             this->ALG_MoatXResult = this->moats[moatID].x
-                + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.xOffset;
+                + DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.xOffset;
             this->ALG_MoatYResult = this->moats[moatID].y
-                + DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction].int_.yOffset;
+                + DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].int_.yOffset;
             return neighbour;
         }
         return 0;

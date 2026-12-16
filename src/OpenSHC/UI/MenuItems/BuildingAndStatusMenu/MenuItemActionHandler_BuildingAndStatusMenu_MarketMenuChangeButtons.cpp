@@ -15,10 +15,9 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00465920
             void MenuItemActionHandler_BuildingAndStatusMenu_MarketMenuChangeButtons(int tabType, ...)
             {
-                DAT_GameCore::instance.buildingandstatusmenuMenuTabToSwitchTo = tabType;
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
-                DAT_GameCore::instance.field_0x100 = tabType;
+                DAT_GameCore.buildingandstatusmenuMenuTabToSwitchTo = tabType;
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU, 0);
+                DAT_GameCore.field_0x100 = tabType;
             }
 
         }

@@ -23,12 +23,10 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B1AC0
         void Roundtable::MenuModalRenderFunction_Roundtable(int x, int y, int width, int height)
         {
-            if (DAT_MouseState::instance.rightClickStart) {
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+            if (DAT_MouseState.rightClickStart) {
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderLoadedGfx,
-                DAT_TextureRenderCoreObject::ptr)(2, x + 8, y + 8);
+            DAT_TextureRenderCoreObject.renderLoadedGfx(2, x + 8, y + 8);
             // Players sit in their groups' order; each new group switches between the plain and the tinted shields
             int tint = 1;
             int group = 0;
@@ -43,12 +41,12 @@ namespace UI {
                 { 12, 193 },
                 { 12, 103 },
             };
-            for (int seat = 1; seat < countof(DAT_GameSynchronyState::instance.DAT_RoundTableOrderArray); ++seat) {
-                int const player = DAT_GameSynchronyState::instance.DAT_RoundTableOrderArray[seat];
-                if (player < 1 || DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[player] < 1) {
+            for (int seat = 1; seat < countof(DAT_GameSynchronyState.DAT_RoundTableOrderArray); ++seat) {
+                int const player = DAT_GameSynchronyState.DAT_RoundTableOrderArray[seat];
+                if (player < 1 || DAT_GameSynchronyState.DAT_PlayerGroupArray[player] < 1) {
                     break;
                 }
-                if (DAT_GameSynchronyState::instance.DAT_PlayerGroupArray[player] > group) {
+                if (DAT_GameSynchronyState.DAT_PlayerGroupArray[player] > group) {
                     ++group;
                     ++tint;
                     if (tint > 1) {
@@ -56,24 +54,20 @@ namespace UI {
                     }
                 }
                 if (tint == 0) {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGfxTgxWithBlending,
-                        DAT_TextureRenderCoreObject::ptr)(
+                    DAT_TextureRenderCoreObject.renderGfxTgxWithBlending(
                         seat + 2, seatPositions[seat - 1][0] + x, seatPositions[seat - 1][1] + y, 16);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGfxTgxWithBlending,
-                        DAT_TextureRenderCoreObject::ptr)(
+                    DAT_TextureRenderCoreObject.renderGfxTgxWithBlending(
                         seat + 2 + tint * 8, seatPositions[seat - 1][0] + x, seatPositions[seat - 1][1] + y, 20);
                 }
             }
-            DAT_ButtonX::instance = x + 24;
-            DAT_ButtonY::instance = y + 380;
-            DAT_ButtonW::instance = 380;
-            DAT_ButtonH::instance = 40;
-            if (DAT_00df4288::instance != 0) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::BottomLeftTextDisplayState_Func::renderCurrentlyDisplayedTextConstructionCost,
-                    DAT_BottomLeftTextDisplayState::ptr)(0);
-                DAT_00df4288::instance = 0;
+            DAT_ButtonX = x + 24;
+            DAT_ButtonY = y + 380;
+            DAT_ButtonW = 380;
+            DAT_ButtonH = 40;
+            if (DAT_00df4288 != 0) {
+                DAT_BottomLeftTextDisplayState.renderCurrentlyDisplayedTextConstructionCost(0);
+                DAT_00df4288 = 0;
             }
         }
 

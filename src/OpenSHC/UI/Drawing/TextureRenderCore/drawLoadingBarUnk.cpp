@@ -17,18 +17,15 @@ namespace UI {
         void TextureRenderCore::drawLoadingBarUnk(GmID currentGmId, int barLengthUnk)
         {
             DWORD const now = timeGetTime();
-            if ((int)(now - TIME_LastVisualLoadingBarUpdate::instance) <= 30) {
+            if ((int)(now - TIME_LastVisualLoadingBarUpdate) <= 30) {
                 return;
             }
-            TIME_LastVisualLoadingBarUpdate::instance = now;
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                DAT_MenuHandlerState::instance.x + 236, DAT_MenuHandlerState::instance.y + 571,
-                currentGmId * 328 / barLengthUnk + 236 + DAT_MenuHandlerState::instance.x,
-                DAT_MenuHandlerState::instance.y + 579, COL_DARK_RED::instance.shortValue);
-            MACRO_CALL_MEMBER(UI::Drawing::WindowAndDirectDraw_Func::bltScreenMenuSurfaceToScreen,
-                DAT_WindowAndDirectDraw::ptr)(DAT_MenuHandlerState::instance.x + 235,
-                DAT_MenuHandlerState::instance.y + 570, DAT_MenuHandlerState::instance.x + 565,
-                DAT_MenuHandlerState::instance.y + 580);
+            TIME_LastVisualLoadingBarUpdate = now;
+            DAT_PencilRenderCore.drawColorBox(DAT_MenuHandlerState.x + 236, DAT_MenuHandlerState.y + 571,
+                currentGmId * 328 / barLengthUnk + 236 + DAT_MenuHandlerState.x, DAT_MenuHandlerState.y + 579,
+                COL_DARK_RED.shortValue);
+            DAT_WindowAndDirectDraw.bltScreenMenuSurfaceToScreen(DAT_MenuHandlerState.x + 235,
+                DAT_MenuHandlerState.y + 570, DAT_MenuHandlerState.x + 565, DAT_MenuHandlerState.y + 580);
         }
 
     }

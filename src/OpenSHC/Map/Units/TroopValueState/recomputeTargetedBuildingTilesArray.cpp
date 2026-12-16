@@ -16,22 +16,21 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x005198C0
         void TroopValueState::recomputeTargetedBuildingTilesArray(int playerID)
         {
-            DAT_TroopValueState::instance.attackInfo.targetedBuildingTilesArraySize = 0;
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TroopValueState::instance.attackInfo.targetedBuildingTilesArray), 0,
-                DAT_TroopValueState::instance.attackInfo.targetedBuildingTilesArray);
-            for (int unitID = 1; unitID < DAT_UnitsState::instance.maxUnitCount; ++unitID) {
-                if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_NORMAL
-                    && DAT_UnitsState::instance.units[unitID].isSelectable_OR_matchTime
-                    && DAT_UnitsState::instance.units[unitID].owner == playerID
-                    && DAT_UnitsState::instance.units[unitID].targetedBuildingTile
-                    && DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_A_SLAVE) {
-                    DAT_TroopValueState::instance.attackInfo.targetedBuildingTilesArray[DAT_TroopValueState::instance
-                            .attackInfo.targetedBuildingTilesArraySize]
-                        = DAT_UnitsState::instance.units[unitID].targetedBuildingTile;
-                    ++DAT_TroopValueState::instance.attackInfo.targetedBuildingTilesArraySize;
-                    if (countof(DAT_TroopValueState::instance.attackInfo.targetedBuildingTilesArray)
-                        <= DAT_TroopValueState::instance.attackInfo.targetedBuildingTilesArraySize) {
+            DAT_TroopValueState.attackInfo.targetedBuildingTilesArraySize = 0;
+            DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TroopValueState.attackInfo.targetedBuildingTilesArray),
+                0, DAT_TroopValueState.attackInfo.targetedBuildingTilesArray);
+            for (int unitID = 1; unitID < DAT_UnitsState.maxUnitCount; ++unitID) {
+                if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_NORMAL
+                    && DAT_UnitsState.units[unitID].isSelectable_OR_matchTime
+                    && DAT_UnitsState.units[unitID].owner == playerID
+                    && DAT_UnitsState.units[unitID].targetedBuildingTile
+                    && DAT_UnitsState.units[unitID].unitType != Map::Units::UT_A_SLAVE) {
+                    DAT_TroopValueState.attackInfo
+                        .targetedBuildingTilesArray[DAT_TroopValueState.attackInfo.targetedBuildingTilesArraySize]
+                        = DAT_UnitsState.units[unitID].targetedBuildingTile;
+                    ++DAT_TroopValueState.attackInfo.targetedBuildingTilesArraySize;
+                    if (countof(DAT_TroopValueState.attackInfo.targetedBuildingTilesArray)
+                        <= DAT_TroopValueState.attackInfo.targetedBuildingTilesArraySize) {
                         break;
                     }
                 }

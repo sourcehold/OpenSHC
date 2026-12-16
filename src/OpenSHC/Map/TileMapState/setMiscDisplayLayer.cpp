@@ -18,18 +18,17 @@ namespace Map {
     void TileMapState::setMiscDisplayLayer(int buildingID)
     {
         int const rotation = this->mapOrientation / 2;
-        if (DAT_BuildingsState::instance.buildings[buildingID].unknownStockpileOrSignpostRelated == 0) {
+        if (DAT_BuildingsState.buildings[buildingID].unknownStockpileOrSignpostRelated == 0) {
             return;
         }
 
-        int const x = DAT_BuildingsState::instance.buildings[buildingID].x;
-        int const y = DAT_BuildingsState::instance.buildings[buildingID].y;
-        int const size = DAT_BuildingsState::instance.buildings[buildingID].widthOrHeight;
-        OpenSHC::Map::Buildings::BuildingTypeShort const type
-            = DAT_BuildingsState::instance.buildings[buildingID].buildingType;
+        int const x = DAT_BuildingsState.buildings[buildingID].x;
+        int const y = DAT_BuildingsState.buildings[buildingID].y;
+        int const size = DAT_BuildingsState.buildings[buildingID].widthOrHeight;
+        OpenSHC::Map::Buildings::BuildingTypeShort const type = DAT_BuildingsState.buildings[buildingID].buildingType;
         int const typeInt = type;
-        int workerTile = DAT_TerrainDefinedData::instance.orientationRelativeBuildingTileOffset1[size][rotation];
-        int displayTile = DAT_TerrainDefinedData::instance.orientationRelativeBuildingTileOffset2[size][rotation];
+        int workerTile = DAT_TerrainDefinedData.orientationRelativeBuildingTileOffset1[size][rotation];
+        int displayTile = DAT_TerrainDefinedData.orientationRelativeBuildingTileOffset2[size][rotation];
         int extraTile = -1;
         switch (typeInt) {
         case OpenSHC::Map::Buildings::BT_IRONMINE:
@@ -52,10 +51,10 @@ namespace Map {
         case OpenSHC::Map::Buildings::BT_SHIELD:
         case OpenSHC::Map::Buildings::BT_UNKNOWN4:
             displayTile = workerTile;
-            workerTile = DAT_TerrainDefinedData::instance.orientationRelativeBuildingTileOffset2[size][rotation];
+            workerTile = DAT_TerrainDefinedData.orientationRelativeBuildingTileOffset2[size][rotation];
             break;
         case OpenSHC::Map::Buildings::BT_DRAWBRIDGE:
-            workerTile = DAT_TerrainDefinedData::instance.orientationRelativeBuildingTileOffset1[size][rotation];
+            workerTile = DAT_TerrainDefinedData.orientationRelativeBuildingTileOffset1[size][rotation];
             switch (rotation) {
             case 0:
                 displayTile = 19;
@@ -80,40 +79,40 @@ namespace Map {
         }
 
         if (size <= 2 && type != OpenSHC::Map::Buildings::BT_GIBBET && type != OpenSHC::Map::Buildings::BT_GALLOWS) {
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
+            int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
             this->MiscDisplayLayer[tile] |= MD_BUILDING_MAIN_TILE;
             return;
         }
 
         int clearIndex = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(clearIndex, size);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
-                + this->buildingX;
+            this->getBuildingSizeIndexMappingData(clearIndex, size);
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x + this->buildingX;
             this->MiscDisplayLayer[tile] &= ~MD_BUILDING_TILES;
             clearIndex++;
         } while (clearIndex < this->constructionTileCount);
 
         int index = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(index, size);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
-                + this->buildingX;
+            this->getBuildingSizeIndexMappingData(index, size);
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x + this->buildingX;
             if (typeInt == OpenSHC::Map::Buildings::BT_GRANARY) {
                 this->MiscDisplayLayer[tile] |= MD_BUILDING_SECOND_TILEUnk;
             } else if (typeInt == OpenSHC::Map::Buildings::BT_ARMORY) {
                 this->MiscDisplayLayer[tile] |= MD_BUILDING_SECOND_TILEUnk;
             } else if (index == workerTile) {
                 this->MiscDisplayLayer[tile] |= MD_BUILDING_SECOND_TILEUnk;
-                DAT_BuildingsState::instance.buildings[buildingID].secondTileUnk = tile;
+                DAT_BuildingsState.buildings[buildingID].secondTileUnk = tile;
             }
             if (index == displayTile) {
                 this->MiscDisplayLayer[tile] |= MD_BUILDING_MAIN_TILE;
-                DAT_BuildingsState::instance.buildings[buildingID].miscDisplayLayerTile = tile;
+                DAT_BuildingsState.buildings[buildingID].miscDisplayLayerTile = tile;
             }
             if (index == extraTile) {
                 this->MiscDisplayLayer[tile] |= MD_BUILDING_TILES;
-                DAT_BuildingsState::instance.buildings[buildingID].miscDisplayLayerTile = tile;
+                DAT_BuildingsState.buildings[buildingID].miscDisplayLayerTile = tile;
             }
             index++;
         } while (index < this->constructionTileCount);

@@ -8,8 +8,7 @@ namespace Game {
     {
         for (int playerID = 1; playerID < 9; ++playerID) {
             for (int buildingCategory = 0; buildingCategory < 20; ++buildingCategory) {
-                MACRO_CALL_MEMBER(GameStateStructures_Func::validateBuildingCategoryReference, this)(
-                    playerID, buildingCategory);
+                this->validateBuildingCategoryReference(playerID, buildingCategory);
             }
         }
     }

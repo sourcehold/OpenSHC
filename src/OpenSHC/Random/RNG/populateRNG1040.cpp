@@ -8,11 +8,11 @@ namespace Random {
     // FUNCTION: STRONGHOLDCRUSADER 0x0046a760
     void RNG::populateRNG1040()
     {
-        MACRO_CALL(OS_Func::_srand)(this->seed);
+        OS::_srand(this->seed);
         this->index2 = 0;
         this->index1 = 0;
         for (int i = 0; i < 20000; i++) {
-            this->randomNumbers[i] = MACRO_CALL(OpenSHC::OS_Func::_rand)();
+            this->randomNumbers[i] = OpenSHC::OS::_rand();
         }
 
         this->currentNumber2 = this->randomNumbers[this->index2];

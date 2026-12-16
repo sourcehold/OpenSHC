@@ -11,15 +11,15 @@ namespace UI {
         void AppendCreditsBinkVideoCommand(
             undefined4 unused, char* fileName, int x, int y, int binkObjIndex, SoundFlagsAndLoopCount flagLoopCount)
         {
-            if (DAT_UnknownBinkCount::instance < countof(DAT_ARRAY_00eb9b68::instance)) {
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].commandType = 12;
-                strcpy(DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].binkFileName, fileName);
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].x = x;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].y = y;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].binkObjIndex = binkObjIndex;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].flagLoopCount = flagLoopCount;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].field_0x28 = 0;
-                DAT_UnknownBinkCount::instance += 1;
+            if (DAT_UnknownBinkCount < countof(DAT_ARRAY_00eb9b68)) {
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].commandType = 12;
+                strcpy(DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].binkFileName, fileName);
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].x = x;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].y = y;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].binkObjIndex = binkObjIndex;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].flagLoopCount = flagLoopCount;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].field_0x28 = 0;
+                DAT_UnknownBinkCount += 1;
             }
         }
 

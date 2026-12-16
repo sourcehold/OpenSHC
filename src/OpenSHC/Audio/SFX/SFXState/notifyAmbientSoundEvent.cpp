@@ -9,7 +9,7 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A0D0
         void SFXState::notifyAmbientSoundEvent(int ambientSoundType)
         {
-            if (DAT_GameCore::instance.gamePausedLogical) {
+            if (DAT_GameCore.gamePausedLogical) {
                 return;
             }
             ++this->ambientEventCounters[ambientSoundType][0];

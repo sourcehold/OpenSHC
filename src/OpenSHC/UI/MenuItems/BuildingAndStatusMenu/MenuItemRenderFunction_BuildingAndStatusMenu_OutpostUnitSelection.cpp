@@ -25,52 +25,48 @@ namespace UI {
                 int const unitBit = 1 << bitIndex;
                 // Each outpost's title comes before its unit names; the Arabian outpost's follow the European ones.
                 int textOffset = 0;
-                if (DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
-                        .buildingType
+                if (DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].buildingType
                     == Map::Buildings::BT_OUTPOST_ARABIAN) {
                     textOffset = 9;
                 }
                 // The button shows pressed while the outpost has this unit selected.
                 // The test and the draw in each branch (once, before the hover test: quick_diff 0.9206 -> 0.5854)
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    if (DAT_BuildingsState::instance.menuSelectedBuildingID != 0
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    if (DAT_BuildingsState.menuSelectedBuildingID != 0
                         && (unitBit
-                               & DAT_BuildingsState::instance
-                                   .buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
+                               & DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID]
                                    .outpostRelatedUnk1)
                             != 0) {
-                        DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                        DAT_ButtonCurrentlyInteracting = TRUE;
                     } else {
-                        DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                        DAT_ButtonCurrentlyInteracting = FALSE;
                     }
-                    MACRO_CALL(General_Func::
-                            MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                    General::
+                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                     // One call per colour pair (one call with colour locals: quick_diff 0.9206 -> 0.4615)
                     // The position in each branch (in the calls: quick_diff 0.9206 -> 0.8730)
-                    int const textY = DAT_ButtonY::instance + 7;
-                    int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_IN_OUTPOST, textOffset + 1 + bitIndex),
+                    int const textY = DAT_ButtonY + 7;
+                    int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                    DAT_TextManagerObject.renderInGameTextWithShadow(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                            DE::SHCDE::TEXT_IN_OUTPOST, textOffset + 1 + bitIndex),
                         textX, textY, Text::TTA_CENTER, Rendering::Colors::COL_C2F0EB, Rendering::Colors::COL_003E66,
                         18, FALSE, 0);
                     return;
                 }
-                if (DAT_BuildingsState::instance.menuSelectedBuildingID != 0
+                if (DAT_BuildingsState.menuSelectedBuildingID != 0
                     && (unitBit
-                           & DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
-                               .outpostRelatedUnk1)
+                           & DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].outpostRelatedUnk1)
                         != 0) {
-                    DAT_ButtonCurrentlyInteracting::instance = TRUE;
+                    DAT_ButtonCurrentlyInteracting = TRUE;
                 } else {
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                    DAT_ButtonCurrentlyInteracting = FALSE;
                 }
-                MACRO_CALL(General_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
-                int const textY = DAT_ButtonY::instance + 7;
-                int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
+                General::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                int const textY = DAT_ButtonY + 7;
+                int const textX = DAT_ButtonW / 2 + DAT_ButtonX;
+                DAT_TextManagerObject.renderInGameTextWithShadow(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(
                         DE::SHCDE::TEXT_IN_OUTPOST, textOffset + 1 + bitIndex),
                     textX, textY, Text::TTA_CENTER, Rendering::Colors::COL_CCFAFF, Rendering::Colors::COL_000000, 18,
                     FALSE, 0);

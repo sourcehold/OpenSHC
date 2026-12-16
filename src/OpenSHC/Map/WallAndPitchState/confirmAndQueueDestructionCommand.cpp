@@ -19,58 +19,53 @@ namespace Map {
     {
         if (this->countdown != 0) {
             this->countdown += 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::WallAndPitchState_Func::updateDestructionConfirmationCountdown, this)();
+            this->updateDestructionConfirmationCountdown();
             if (this->countdown != 0) {
                 switch (this->state) {
                 case 0: {
                     int id = this->id;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = id;
-                    int const uid = DAT_BuildingsState::instance.buildings[id].uid;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 100;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = uid;
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_DESTROY_BUILDING);
+                    DAT_GameSynchronyState.DAT_GameCommandParam0 = id;
+                    int const uid = DAT_BuildingsState.buildings[id].uid;
+                    DAT_GameSynchronyState.DAT_GameCommandParam1 = 100;
+                    DAT_GameSynchronyState.DAT_GameCommandParam2 = uid;
+                    DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_DESTROY_BUILDING);
                     break;
                 }
                 case 1: {
                     int id = this->id;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 1;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = id;
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)((GameCommandType)75);
+                    DAT_GameSynchronyState.DAT_GameCommandParam0 = 1;
+                    DAT_GameSynchronyState.DAT_GameCommandParam1 = id;
+                    DAT_GameSynchronyState.queueCommand((GameCommandType)75);
                     break;
                 }
                 case 2: {
                     int id = this->id;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 2;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = id;
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)((GameCommandType)75);
+                    DAT_GameSynchronyState.DAT_GameCommandParam0 = 2;
+                    DAT_GameSynchronyState.DAT_GameCommandParam1 = id;
+                    DAT_GameSynchronyState.queueCommand((GameCommandType)75);
                     break;
                 }
                 case 3: {
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = this->index;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = this->counter;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = this->flag;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 3;
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)((GameCommandType)76);
+                    DAT_GameSynchronyState.DAT_GameCommandParam0 = this->index;
+                    DAT_GameSynchronyState.DAT_GameCommandParam1 = this->counter;
+                    DAT_GameSynchronyState.DAT_GameCommandParam2 = this->flag;
+                    DAT_GameSynchronyState.DAT_GameCommandParam3 = 3;
+                    DAT_GameSynchronyState.queueCommand((GameCommandType)76);
                     break;
                 }
                 case 4: {
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = this->index;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = this->counter;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = this->flag;
-                    DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = 4;
-                    MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                        DAT_GameSynchronyState::ptr)((GameCommandType)76);
+                    DAT_GameSynchronyState.DAT_GameCommandParam0 = this->index;
+                    DAT_GameSynchronyState.DAT_GameCommandParam1 = this->counter;
+                    DAT_GameSynchronyState.DAT_GameCommandParam2 = this->flag;
+                    DAT_GameSynchronyState.DAT_GameCommandParam3 = 4;
+                    DAT_GameSynchronyState.queueCommand((GameCommandType)76);
                     break;
                 }
                 }
             }
         }
         this->countdown = 0;
-        DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = TRUE;
+        DAT_UIDragDropDefinedData.MenuView_TriggerInitial = TRUE;
     }
 
 }

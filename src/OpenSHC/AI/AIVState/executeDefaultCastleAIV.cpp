@@ -33,7 +33,7 @@ namespace AI {
         // redundant - the original emits them too. Measured worse (quick_diff, baseline 0.7033): sinking the
         // aivID read to the loop 0.5445, an AIVSpec& reference 0.5238, a PlayerData& 0.7023, dropping the
         // AIVBuildingStep& below 0.6387, binding it after the goal test 0.6625.
-        int const aivID = DAT_GameState::instance.playerDataArray[playerID].aivID;
+        int const aivID = DAT_GameState.playerDataArray[playerID].aivID;
         int stockpiles = 0;
         int hovels = 0;
         int granaries = 1;
@@ -55,7 +55,7 @@ namespace AI {
         int engineersGuilds = 0;
         int tunnelersGuilds = 0;
         int stables = 0;
-        int const aiType = DAT_GameState::instance.playerDataArray[playerID].aiType - 1;
+        int const aiType = DAT_GameState.playerDataArray[playerID].aiType - 1;
         if (aiType == AITA_RAT) {
             stockpiles = 0;
             hovels = 3;
@@ -487,25 +487,22 @@ namespace AI {
             }
             if (buildStatus == AIVBSS_built) {
                 // only rebuild buildings that were destroyed
-                int const buildingID = (short)DAT_TileMapState::instance.BuildingLayer[buildingStep.location.tile.tile];
+                int const buildingID = (short)DAT_TileMapState.BuildingLayer[buildingStep.location.tile.tile];
                 if (buildingID != 0
-                    && (short)DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                        == MACRO_CALL_MEMBER(
-                            Map::Buildings::BuildingsState_Func::convertCommandBuildingTypeToBuildingType,
-                            DAT_BuildingsState::ptr)(mapper)) {
+                    && (short)DAT_BuildingsState.buildings[buildingID].buildingType
+                        == DAT_BuildingsState.convertCommandBuildingTypeToBuildingType(mapper)) {
                     continue;
                 }
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].closestEnemyDistanceToTheLord < 120) {
+            if (DAT_GameState.playerDataArray[playerID].closestEnemyDistanceToTheLord < 120) {
                 continue;
             }
-            if (!MACRO_CALL_MEMBER(Game::GameStateStructures_Func::checkRequiredResourcesForBuildingOrPlanToBuy,
-                    DAT_GameState::ptr)(mapper, playerID, FALSE)
-                || DAT_BuildingsState::instance.unknownCountdown01 < 20) {
+            if (!DAT_GameState.checkRequiredResourcesForBuildingOrPlanToBuy(mapper, playerID, FALSE)
+                || DAT_BuildingsState.unknownCountdown01 < 20) {
                 continue;
             }
             if (mapper == Map::M_MAPPER_WOODSMAN) {
-                if (DAT_AIVState::instance.mapExtraInfo.totalWoodAvailable > 0) {
+                if (DAT_AIVState.mapExtraInfo.totalWoodAvailable > 0) {
                     // enough wood. Written as a positive test with an empty arm on purpose: the original
                     // branches on `> 0` and falls through into the continue; `<= 0` lays the blocks out the
                     // other way round
@@ -513,13 +510,12 @@ namespace AI {
                     continue;
                 }
             } else if (mapper == Map::M_MAPPER_GRANARY
-                && !DAT_GameState::instance.playerDataArray[playerID].granaryIsAlmostFilledUp) {
+                && !DAT_GameState.playerDataArray[playerID].granaryIsAlmostFilledUp) {
                 continue;
             }
-            if (MACRO_CALL_MEMBER(AICState_Func::shouldNotBeBuildingArmoury, DAT_AICState::ptr)(playerID, mapper)
-                || MACRO_CALL_MEMBER(AICState_Func::shouldNotBeBuildingHovel, DAT_AICState::ptr)(playerID, mapper)
-                || MACRO_CALL_MEMBER(AICState_Func::shouldNotBuildMarketArmoryGranaryBarracksMercenarypost,
-                    DAT_AICState::ptr)(playerID, mapper)) {
+            if (DAT_AICState.shouldNotBeBuildingArmoury(playerID, mapper)
+                || DAT_AICState.shouldNotBeBuildingHovel(playerID, mapper)
+                || DAT_AICState.shouldNotBuildMarketArmoryGranaryBarracksMercenarypost(playerID, mapper)) {
                 continue;
             }
 
@@ -534,48 +530,45 @@ namespace AI {
                 || mapper == Map::M_MAPPER_BREWER) {
                 orientation = 8;
             }
-            if (MACRO_CALL_MEMBER(AICState_Func::shouldWaitWithBuildingAPositiveFearFactor, DAT_AICState::ptr)(
-                    playerID, mapper)
-                || MACRO_CALL_MEMBER(AICState_Func::shouldWaitWithBuildingNegativeFearFactor, DAT_AICState::ptr)(
-                    playerID, mapper)) {
+            if (DAT_AICState.shouldWaitWithBuildingAPositiveFearFactor(playerID, mapper)
+                || DAT_AICState.shouldWaitWithBuildingNegativeFearFactor(playerID, mapper)) {
                 continue;
             }
             if (orientation == 15) {
-                DAT_TileMapState::instance.DAT_TempBuildingRotation = 0;
+                DAT_TileMapState.DAT_TempBuildingRotation = 0;
             } else {
-                DAT_TileMapState::instance.DAT_TempBuildingRotation = orientation / 2;
+                DAT_TileMapState.DAT_TempBuildingRotation = orientation / 2;
             }
-            uint const buildingSize = MACRO_CALL_MEMBER(
-                Map::TileMapState_Func::getBuildingSizeForCommandBuildingType, DAT_TileMapState::ptr)(mapper);
+            uint const buildingSize = DAT_TileMapState.getBuildingSizeForCommandBuildingType(mapper);
 
             uint x;
             uint y;
             if (mapper == Map::M_MAPPER_STORES) {
                 // stockpiles are placed next to each other at the campground
                 if (stockpiles == 0) {
-                    y = DAT_GameState::instance.playerDataArray[playerID]
+                    y = DAT_GameState.playerDataArray[playerID]
                             .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                             .yEntry
                         - 11;
-                    x = DAT_GameState::instance.playerDataArray[playerID]
+                    x = DAT_GameState.playerDataArray[playerID]
                             .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                             .xEntry
                         + 9;
                 } else if (stockpiles == 1) {
-                    y = DAT_GameState::instance.playerDataArray[playerID]
+                    y = DAT_GameState.playerDataArray[playerID]
                             .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                             .yEntry
                         - 11;
-                    x = DAT_GameState::instance.playerDataArray[playerID]
+                    x = DAT_GameState.playerDataArray[playerID]
                             .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                             .xEntry
                         + 4;
                 } else if (stockpiles == 2) {
-                    y = DAT_GameState::instance.playerDataArray[playerID]
+                    y = DAT_GameState.playerDataArray[playerID]
                             .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                             .yEntry
                         - 6;
-                    x = DAT_GameState::instance.playerDataArray[playerID]
+                    x = DAT_GameState.playerDataArray[playerID]
                             .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                             .xEntry
                         + 9;
@@ -584,12 +577,12 @@ namespace AI {
                 if (mapper == Map::M_MAPPER_BARRACKS_ARAB || mapper == Map::M_MAPPER_BARRACKS_EURO
                     || mapper == Map::M_MAPPER_ENGINEERS_GUILD || mapper == Map::M_MAPPER_TUNNELERS_GUILD
                     || mapper == Map::M_MAPPER_CHURCH3) {
-                    MACRO_CALL_MEMBER(AIVState_Func::findAppropriateGridLocationForBuilding, this)(
-                        DAT_GameState::instance.playerDataArray[playerID]
+                    this->findAppropriateGridLocationForBuilding(
+                        DAT_GameState.playerDataArray[playerID]
                                 .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                 .xEntry
                             / 5,
-                        DAT_GameState::instance.playerDataArray[playerID]
+                        DAT_GameState.playerDataArray[playerID]
                                 .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                 .yEntry
                             / 5);
@@ -597,12 +590,12 @@ namespace AI {
                         continue;
                     }
                 } else {
-                    MACRO_CALL_MEMBER(AIVState_Func::findSuitableGridLocationFittingCriteria, this)(
-                        DAT_GameState::instance.playerDataArray[playerID]
+                    this->findSuitableGridLocationFittingCriteria(
+                        DAT_GameState.playerDataArray[playerID]
                                 .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                 .xEntry
                             / 5,
-                        DAT_GameState::instance.playerDataArray[playerID]
+                        DAT_GameState.playerDataArray[playerID]
                                 .buildingEntryInfos[Game::Player::Enums::BEIE_CAMPGROUND]
                                 .yEntry
                             / 5);
@@ -617,64 +610,49 @@ namespace AI {
                 y = this->buildingAppropriateGridYPosition * 5;
             }
 
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-            MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
-                playerID, x, y, mapper, buildingSize);
+            int const tile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+            DAT_TileMapState.prepareAreaForBuildingPlacement(playerID, x, y, mapper, buildingSize);
             // keep orientation is 0, 2, 4 or 6, halving it gives the index of the part offsets
             if (mapper == Map::M_MAPPER_BARRACKS_EURO || mapper == Map::M_MAPPER_BARRACKS_ARAB) {
                 // the three fields in front of the barracks
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
-                    playerID,
-                    DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][0].x
-                        + x,
-                    DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][0].y
-                        + y,
-                    mapper, buildingSize);
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
-                    playerID,
-                    DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][1].x
-                        + x,
-                    DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][1].y
-                        + y,
-                    mapper, buildingSize);
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
-                    playerID,
-                    DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][2].x
-                        + x,
-                    DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][2].y
-                        + y,
-                    mapper, buildingSize);
+                DAT_TileMapState.prepareAreaForBuildingPlacement(playerID,
+                    DAT_TerrainDefinedData.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][0].x + x,
+                    DAT_TerrainDefinedData.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][0].y + y, mapper,
+                    buildingSize);
+                DAT_TileMapState.prepareAreaForBuildingPlacement(playerID,
+                    DAT_TerrainDefinedData.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][1].x + x,
+                    DAT_TerrainDefinedData.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][1].y + y, mapper,
+                    buildingSize);
+                DAT_TileMapState.prepareAreaForBuildingPlacement(playerID,
+                    DAT_TerrainDefinedData.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][2].x + x,
+                    DAT_TerrainDefinedData.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][2].y + y, mapper,
+                    buildingSize);
             } else if (mapper == Map::M_MAPPER_ENGINEERS_GUILD || mapper == Map::M_MAPPER_TUNNELERS_GUILD) {
                 // the guild field
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
-                    playerID,
-                    DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][1].x
-                        + x,
-                    DAT_TerrainDefinedData::instance.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][1].y
-                        + y,
-                    mapper, buildingSize);
+                DAT_TileMapState.prepareAreaForBuildingPlacement(playerID,
+                    DAT_TerrainDefinedData.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][1].x + x,
+                    DAT_TerrainDefinedData.BuildingPartsOffsets[this->aivs[aivID].keepOrientation / 2][1].y + y, mapper,
+                    buildingSize);
             } else if (mapper == Map::M_MAPPER_OIL_SMELTER) {
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::prepareAreaForBuildingPlacement, DAT_TileMapState::ptr)(
-                    playerID, DAT_TerrainDefinedData::instance.field_0x19c[this->aivs[aivID].keepOrientation / 2].x + x,
-                    DAT_TerrainDefinedData::instance.field_0x19c[this->aivs[aivID].keepOrientation / 2].y + y, mapper,
+                DAT_TileMapState.prepareAreaForBuildingPlacement(playerID,
+                    DAT_TerrainDefinedData.field_0x19c[this->aivs[aivID].keepOrientation / 2].x + x,
+                    DAT_TerrainDefinedData.field_0x19c[this->aivs[aivID].keepOrientation / 2].y + y, mapper,
                     buildingSize);
             }
 
-            MACRO_CALL_MEMBER(Map::TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(playerID, x, y, mapper,
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::getBuildingSizeForCommandBuildingType, DAT_TileMapState::ptr)(
-                    mapper),
-                orientation);
-            int const placedID = DAT_TileMapState::instance.placedBuildingID;
-            if (!DAT_TileMapState::instance.buildingPlacementFail) {
-                DAT_BuildingsState::instance.buildings[placedID].field_0x2c8 = 1;
-                MACRO_CALL_MEMBER(AICState_Func::setupWorkshopProductionType, DAT_AICState::ptr)(playerID, placedID);
+            DAT_TileMapState.placeBuilding(
+                playerID, x, y, mapper, DAT_TileMapState.getBuildingSizeForCommandBuildingType(mapper), orientation);
+            int const placedID = DAT_TileMapState.placedBuildingID;
+            if (!DAT_TileMapState.buildingPlacementFail) {
+                DAT_BuildingsState.buildings[placedID].field_0x2c8 = 1;
+                DAT_AICState.setupWorkshopProductionType(playerID, placedID);
                 buildingStep.location.tile.tile = tile;
-                if (!DAT_TileMapState::instance.buildingPlacementFail) {
+                if (!DAT_TileMapState.buildingPlacementFail) {
                     buildingStep.buildStatus = AIVBSS_built;
                 }
             }
             buildingStep.wait = buildingStep.buildStatus == AIVBSS_built ? 10 : 16;
-            if (!DAT_TileMapState::instance.buildingPlacementFail) {
+            if (!DAT_TileMapState.buildingPlacementFail) {
                 return TRUE;
             }
         }

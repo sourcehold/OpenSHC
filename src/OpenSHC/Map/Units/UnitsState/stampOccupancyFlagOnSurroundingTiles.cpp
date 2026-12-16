@@ -12,7 +12,7 @@ namespace Map {
             /* The 3x3 stamp is handwritten assembly in the original: the row centre is parked with
                push/pop and the locals are reloaded from their stack slots. It ORs a word
                into the byte layer, so the flag's (zero) high byte is applied to the next tile as well. */
-            uchar* _layer = DAT_TileMapState::instance.OccupancyLayer;
+            uchar* _layer = DAT_TileMapState.OccupancyLayer;
             int _tile = this->units[unitID].tile;
             int _y = this->units[unitID].y;
             int _value = this->units[unitID].occupancyOrFlag;
@@ -22,7 +22,7 @@ namespace Map {
                 mov eax, _tile
                 add esi, eax
                 push esi
-                mov edx, dword ptr [DAT_TileMapState::instance]TileMapState.ptr_MovementDirectionTranslationMatrix
+                mov edx, dword ptr [DAT_TileMapState]TileMapState.ptr_MovementDirectionTranslationMatrix
                 mov eax, _y
                 shl eax, 5
                 add edx, eax

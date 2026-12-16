@@ -13,7 +13,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0052DF30
     void WildlifeState::updateWildlife()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY) {
             return;
         }
         for (int y = 0; y < 40; y++) {
@@ -36,14 +36,14 @@ namespace Map {
         for (int y = 0; y < 40; y++) {
             for (int x = 0; x < 40; x++) {
                 if (this->grid[x][y].unstalkedUnitCount) {
-                    MACRO_CALL_MEMBER(Map::WildlifeState_Func::floodFillField13FromCell, this)(x, y, 2);
+                    this->floodFillField13FromCell(x, y, 2);
                 } else if (this->grid[x][y].buildingTiles) {
-                    MACRO_CALL_MEMBER(Map::WildlifeState_Func::floodFillField13FromCell, this)(x, y, 2);
+                    this->floodFillField13FromCell(x, y, 2);
                 } else if (this->grid[x][y].lionCount) {
-                    MACRO_CALL_MEMBER(Map::WildlifeState_Func::floodFillField13FromCell, this)(x, y, 3);
+                    this->floodFillField13FromCell(x, y, 3);
                 }
                 if (this->grid[x][y].farmFieldTiles) {
-                    MACRO_CALL_MEMBER(Map::WildlifeState_Func::floodFillField20FromCell, this)(x, y, 6);
+                    this->floodFillField20FromCell(x, y, 6);
                 }
             }
         }

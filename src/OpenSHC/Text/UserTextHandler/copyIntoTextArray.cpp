@@ -9,7 +9,7 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x00472C30
     void UserTextHandler::copyIntoTextArray(char const* text)
     {
-        MACRO_CALL_MEMBER(UserTextHandler_Func::clearTextAndCursor, this)();
+        this->clearTextAndCursor();
         strcpy(this->textArray[this->textArrayIndex], text);
         this->textContentLengthArray[this->textArrayIndex] = strlen(text);
         this->textCursorIndexArray[this->textArrayIndex] = strlen(text);

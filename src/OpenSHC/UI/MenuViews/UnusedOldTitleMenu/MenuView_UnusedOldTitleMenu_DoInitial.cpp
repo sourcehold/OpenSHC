@@ -22,35 +22,29 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042DD00
         void UnusedOldTitleMenu::MenuView_UnusedOldTitleMenu_DoInitial()
         {
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0, 0,
-                DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
-                COL_BLACK::instance.shortValue);
-            int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-            int const borderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-            Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+            DAT_PencilRenderCore.drawColorBox(
+                0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            Menu* const menu = DAT_MenuHandlerState.currentMenu;
             menu->xPosition = borderWidth;
             menu->yPosition = borderHeight;
-            DAT_MenuHandlerState::instance.x = borderWidth;
-            DAT_MenuHandlerState::instance.y = borderHeight;
-            MACRO_CALL_MEMBER(
-                UI::Drawing::PencilRenderCore_Func::drawPixelPattern4x4OverWholeScreen, DAT_PencilRenderCore::ptr)();
-            int const top = (DAT_WindowAndDirectDraw::instance.resolutionY - 400) / 2;
-            int const left = (DAT_WindowAndDirectDraw::instance.resolutionX - 600) / 2;
-            MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                left, top, left + 600, top + 400, COL_WHITE::instance.shortValue);
-            MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::renderLoadedGfx, DAT_TextureRenderCoreObject::ptr)(0,
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 100,
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 100);
+            DAT_MenuHandlerState.x = borderWidth;
+            DAT_MenuHandlerState.y = borderHeight;
+            DAT_PencilRenderCore.drawPixelPattern4x4OverWholeScreen();
+            int const top = (DAT_WindowAndDirectDraw.resolutionY - 400) / 2;
+            int const left = (DAT_WindowAndDirectDraw.resolutionX - 600) / 2;
+            DAT_PencilRenderCore.drawColorBox(left, top, left + 600, top + 400, COL_WHITE.shortValue);
+            DAT_TextureRenderCoreObject.renderLoadedGfx(0, DAT_WindowAndDirectDraw.mainMenuBorderWidth + 100,
+                DAT_WindowAndDirectDraw.mainMenuBorderHeight + 100);
             // "FireFly's"
-            MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_FireFly_s_005a22c4, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 400,
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 210, Text::TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_0080FF, 15, FALSE, 0);
+            DAT_TextManagerObject.renderTextToScreen(s_FireFly_s_005a22c4,
+                DAT_WindowAndDirectDraw.mainMenuBorderWidth + 400, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 210,
+                Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_0080FF, 15, FALSE, 0);
             // "Crusader"
-            MACRO_CALL_MEMBER(Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Crusader_005a22b8, DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 400,
-                DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 248, Text::TTA_LEFT,
-                OpenSHC::Rendering::Colors::COL_000000, 17, FALSE, 0);
+            DAT_TextManagerObject.renderTextToScreen(s_Crusader_005a22b8,
+                DAT_WindowAndDirectDraw.mainMenuBorderWidth + 400, DAT_WindowAndDirectDraw.mainMenuBorderHeight + 248,
+                Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_000000, 17, FALSE, 0);
         }
 
     }

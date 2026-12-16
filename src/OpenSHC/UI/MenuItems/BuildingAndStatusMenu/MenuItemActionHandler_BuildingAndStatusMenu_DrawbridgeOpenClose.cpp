@@ -15,15 +15,13 @@ namespace UI {
         void BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_DrawbridgeOpenClose(
             int openOrClose, ...)
         {
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0
-                = DAT_BuildingsState::instance.menuSelectedBuildingID;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = openOrClose;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam2
-                = DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID].uid;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                OpenSHC::Synchrony::GCT_UNKNOWN_37);
-            DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                .gateOpenOrCloseClick = openOrClose;
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_BuildingsState.menuSelectedBuildingID;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = openOrClose;
+            DAT_GameSynchronyState.DAT_GameCommandParam2
+                = DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].uid;
+            DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_37);
+            DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].gateOpenOrCloseClick
+                = openOrClose;
         }
 
     }

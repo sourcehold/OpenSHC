@@ -21,50 +21,46 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051FE80
         void TroopValueState::updateAttackInfoTick()
         {
-            if (DAT_GameCore::instance.gameMode_2 == Game::GM_BUILDERUnk
-                && DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
-                DAT_TroopValueState::instance.attackInfo.pitchRelatedPlayerID = 1;
-                DAT_TroopValueState::instance.attackInfo.playerID_0x2c850 = 2;
+            if (DAT_GameCore.gameMode_2 == Game::GM_BUILDERUnk
+                && DAT_MapPropertiesState.SEC_U3_MapType2_1 == Map::MT_SIEGE) {
+                DAT_TroopValueState.attackInfo.pitchRelatedPlayerID = 1;
+                DAT_TroopValueState.attackInfo.playerID_0x2c850 = 2;
             } else {
-                DAT_TroopValueState::instance.attackInfo.pitchRelatedPlayerID
-                    = MACRO_CALL(Map::Units_Func::FindFirstOpponentWithKeep)();
-                DAT_TroopValueState::instance.attackInfo.playerID_0x2c850 = 1;
+                DAT_TroopValueState.attackInfo.pitchRelatedPlayerID = Map::Units::FindFirstOpponentWithKeep();
+                DAT_TroopValueState.attackInfo.playerID_0x2c850 = 1;
             }
-            if (!DAT_TroopValueState::instance.attackInfo.aiTickPhase) {
-                DAT_TroopValueState::instance.attackInfo.unitsSentToKeepFlag = FALSE;
-                DAT_TroopValueState::instance.attackInfo.attackInfoTickWrapCount
-                    = DAT_TroopValueState::instance.attackInfo.aiTickPhase;
-                MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::collectArcherUnitsByLocation, this)();
-                MACRO_CALL_MEMBER(
-                    Map::Units::TroopValueState_Func::assignMacemenAndKnightsNotFromPlayer1ToTribes, this)();
-            } else if (DAT_TroopValueState::instance.attackInfo.aiTickPhase == 1) {
-                MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::updateArcherBrazierProximityFlags, this)();
-            } else if (DAT_TroopValueState::instance.attackInfo.aiTickPhase != 50
-                && DAT_TroopValueState::instance.attackInfo.aiTickPhase != 100) {
-                if (DAT_TroopValueState::instance.attackInfo.aiTickPhase == 70) {
-                    MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::trySendMacemenTribeToAttack, this)();
-                } else if (DAT_TroopValueState::instance.attackInfo.aiTickPhase == 60) {
-                    MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::trySendKnightTribeToAttack, this)();
+            if (!DAT_TroopValueState.attackInfo.aiTickPhase) {
+                DAT_TroopValueState.attackInfo.unitsSentToKeepFlag = FALSE;
+                DAT_TroopValueState.attackInfo.attackInfoTickWrapCount = DAT_TroopValueState.attackInfo.aiTickPhase;
+                this->collectArcherUnitsByLocation();
+                this->assignMacemenAndKnightsNotFromPlayer1ToTribes();
+            } else if (DAT_TroopValueState.attackInfo.aiTickPhase == 1) {
+                this->updateArcherBrazierProximityFlags();
+            } else if (DAT_TroopValueState.attackInfo.aiTickPhase != 50
+                && DAT_TroopValueState.attackInfo.aiTickPhase != 100) {
+                if (DAT_TroopValueState.attackInfo.aiTickPhase == 70) {
+                    this->trySendMacemenTribeToAttack();
+                } else if (DAT_TroopValueState.attackInfo.aiTickPhase == 60) {
+                    this->trySendKnightTribeToAttack();
                 }
             }
-            if (!(DAT_TroopValueState::instance.attackInfo.aiTickPhase & 0xf)) {
-                MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::queueOilThrowForIdleArchers, this)();
+            if (!(DAT_TroopValueState.attackInfo.aiTickPhase & 0xf)) {
+                this->queueOilThrowForIdleArchers();
             }
-            if ((DAT_TroopValueState::instance.attackInfo.aiTickPhase & 0xf) == 8) {
-                MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::redeployArchersToDefensivePositions, this)();
+            if ((DAT_TroopValueState.attackInfo.aiTickPhase & 0xf) == 8) {
+                this->redeployArchersToDefensivePositions();
             }
-            ++DAT_TroopValueState::instance.attackInfo.aiTickPhase;
-            if (100 < DAT_TroopValueState::instance.attackInfo.aiTickPhase) {
-                ++DAT_TroopValueState::instance.attackInfo.attackInfoTickWrapCount;
-                DAT_TroopValueState::instance.attackInfo.aiTickPhase = 2;
+            ++DAT_TroopValueState.attackInfo.aiTickPhase;
+            if (100 < DAT_TroopValueState.attackInfo.aiTickPhase) {
+                ++DAT_TroopValueState.attackInfo.attackInfoTickWrapCount;
+                DAT_TroopValueState.attackInfo.aiTickPhase = 2;
             }
-            BOOLEnum const canMoveFromKeep = MACRO_CALL_MEMBER(
-                Game::GameStateStructures_Func::unitsCanMoveFromKeepOfPlayerToAnotherArea, DAT_GameState::ptr)(1);
-            if (canMoveFromKeep && !DAT_TroopValueState::instance.attackInfo.unitsSentToKeepFlag) {
-                DAT_TroopValueState::instance.attackInfo.unitsSentToKeepFlag = TRUE;
-                MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::commandUnitsToMoveToKeep, this)();
+            BOOLEnum const canMoveFromKeep = DAT_GameState.unitsCanMoveFromKeepOfPlayerToAnotherArea(1);
+            if (canMoveFromKeep && !DAT_TroopValueState.attackInfo.unitsSentToKeepFlag) {
+                DAT_TroopValueState.attackInfo.unitsSentToKeepFlag = TRUE;
+                this->commandUnitsToMoveToKeep();
             }
-            MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::processSpottedEnemyTiles, this)();
+            this->processSpottedEnemyTiles();
         }
 
     }

@@ -19,28 +19,28 @@ namespace Map {
             int wordIndex;
             if (param_2 == 0) {
                 wordIndex = this->tribes[tribeID].highestID;
-                DAT_Tribe_HighestID::instance = wordIndex;
-                DAT_00ee0fb4::instance = 0;
+                DAT_Tribe_HighestID = wordIndex;
+                DAT_00ee0fb4 = 0;
             } else {
-                wordIndex = DAT_Tribe_HighestID::instance;
+                wordIndex = DAT_Tribe_HighestID;
             }
             for (; wordIndex < 200; wordIndex++) {
                 short const bits = this->tribes[tribeID].unitSelectionBitMasked[wordIndex];
                 if (bits != 0) {
-                    for (int bitIndex = DAT_00ee0fb4::instance; bitIndex < 16; bitIndex++) {
+                    for (int bitIndex = DAT_00ee0fb4; bitIndex < 16; bitIndex++) {
                         if ((1 << bitIndex) & (int)bits) {
-                            DAT_00ee0fb4::instance = bitIndex + 1;
+                            DAT_00ee0fb4 = bitIndex + 1;
                             if (bitIndex + 1 == 16) {
-                                DAT_Tribe_HighestID::instance = wordIndex + 1;
-                                DAT_00ee0fb4::instance = 0;
+                                DAT_Tribe_HighestID = wordIndex + 1;
+                                DAT_00ee0fb4 = 0;
                                 return wordIndex * 16 + bitIndex;
                             }
-                            DAT_Tribe_HighestID::instance = wordIndex;
+                            DAT_Tribe_HighestID = wordIndex;
                             return wordIndex * 16 + bitIndex;
                         }
                     }
                 }
-                DAT_00ee0fb4::instance = 0;
+                DAT_00ee0fb4 = 0;
             }
             return 0;
         }

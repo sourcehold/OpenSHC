@@ -13,25 +13,26 @@ namespace Map {
         int TroopValueState::findEnemyLord(int unitID)
         {
             int i = 0;
-            if (0 < DAT_TroopValueState::instance.attackInfo.lord3) {
+            if (0 < DAT_TroopValueState.attackInfo.lord3) {
                 do {
-                    if (DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].unitID == 0) {
-                        this->y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent
-                                      [DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].tile2];
-                        this->x = DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].tile2
-                            - DAT_ViewportRenderState::instance.translationMatrix[this->y].addXgetTile;
-                        this->tile = DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].tile;
-                        DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].unitID = unitID;
-                        return DAT_TroopValueState::instance.attackInfo.lordValuesArray[i].tile2;
+                    if (DAT_TroopValueState.attackInfo.lordValuesArray[i].unitID == 0) {
+                        this->y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent
+                                      [DAT_TroopValueState.attackInfo.lordValuesArray[i].tile2];
+                        this->x = DAT_TroopValueState.attackInfo.lordValuesArray[i].tile2
+                            - DAT_ViewportRenderState.translationMatrix[this->y].addXgetTile;
+                        this->tile = DAT_TroopValueState.attackInfo.lordValuesArray[i].tile;
+                        DAT_TroopValueState.attackInfo.lordValuesArray[i].unitID = unitID;
+                        return DAT_TroopValueState.attackInfo.lordValuesArray[i].tile2;
                     }
                     i++;
-                } while (i < DAT_TroopValueState::instance.attackInfo.lord3);
-                this->y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent
-                              [DAT_TroopValueState::instance.attackInfo.lordValuesArray[0].tile2];
-                this->x = DAT_TroopValueState::instance.attackInfo.lordValuesArray[0].tile2
-                    - DAT_ViewportRenderState::instance.translationMatrix[this->y].addXgetTile;
-                this->tile = DAT_TroopValueState::instance.attackInfo.lordValuesArray[0].tile;
-                return DAT_TroopValueState::instance.attackInfo.lordValuesArray[0].tile2;
+                } while (i < DAT_TroopValueState.attackInfo.lord3);
+                this->y
+                    = DAT_ViewportRenderState
+                          .tileTranslationMatrix_YComponent[DAT_TroopValueState.attackInfo.lordValuesArray[0].tile2];
+                this->x = DAT_TroopValueState.attackInfo.lordValuesArray[0].tile2
+                    - DAT_ViewportRenderState.translationMatrix[this->y].addXgetTile;
+                this->tile = DAT_TroopValueState.attackInfo.lordValuesArray[0].tile;
+                return DAT_TroopValueState.attackInfo.lordValuesArray[0].tile2;
             }
             return 0;
         }

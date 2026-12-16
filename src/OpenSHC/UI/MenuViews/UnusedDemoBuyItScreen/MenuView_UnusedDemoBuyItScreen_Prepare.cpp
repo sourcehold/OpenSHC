@@ -22,21 +22,19 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00426570
         void UnusedDemoBuyItScreen::MenuView_UnusedDemoBuyItScreen_Prepare()
         {
-            DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
+            DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
             // "demo buy it screen.tgx"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                DAT_TextureRenderCoreObject::ptr)(s_demo_buy_it_screen_tgx_005a20f8);
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(0,
-                0, DAT_WindowAndDirectDraw::instance.resolutionX, DAT_WindowAndDirectDraw::instance.resolutionY,
-                COL_BLACK::instance.shortValue);
-            INT_00b95b34::instance = timeGetTime();
-            INT_00b960e0::instance = 0;
-            if (DAT_WindowAndDirectDraw::instance.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
-                INT_00b960e0::instance = 24;
+            DAT_TextureRenderCoreObject.loadGfxFile(s_demo_buy_it_screen_tgx_005a20f8);
+            DAT_PencilRenderCore.drawColorBox(
+                0, 0, DAT_WindowAndDirectDraw.resolutionX, DAT_WindowAndDirectDraw.resolutionY, COL_BLACK.shortValue);
+            INT_00b95b34 = timeGetTime();
+            INT_00b960e0 = 0;
+            if (DAT_WindowAndDirectDraw.currentGameResolution == OpenSHC::Rendering::SRE_800x600) {
+                INT_00b960e0 = 24;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Audio::MSS::SoundSystem_Func::shutdownSoundSystem, DAT_SoundSystemState::ptr)();
-            if (DAT_GameSynchronyState::instance.openOnClose) {
-                DAT_WindowAndDirectDraw::instance.postWindowCloseMessage = 1;
+            DAT_SoundSystemState.shutdownSoundSystem();
+            if (DAT_GameSynchronyState.openOnClose) {
+                DAT_WindowAndDirectDraw.postWindowCloseMessage = 1;
             }
         }
 

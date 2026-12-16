@@ -36,18 +36,16 @@ namespace UI {
             blendStrengthUnk = 32 - blendStrengthUnk;
             // map arm first (== with the arms swapped: quick_diff 0.8678 -> 0.8319)
             if (this->drawBufferChoiceValue != OpenSHC::Rendering::Enums::RT_SCREEN_MENU) {
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                 // the map surface is 4056 pixels wide
                 lineJump = (4056 - width) * 2;
                 lineBytes = 4056 * 2;
                 heightStart = this->mapGameSurfaceHeightRange.start;
                 heightEnd = this->mapGameSurfaceHeightRange.end;
             } else {
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = DAT_WindowAndDirectDraw::instance.surfacePointer_screenMenu;
-                lineJump = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine - width * 2;
-                lineBytes = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
+                DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_screenMenu;
+                lineJump = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine - width * 2;
+                lineBytes = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
                 heightStart = this->screenMenuSurfaceHeightRange.start;
                 heightEnd = this->screenMenuSurfaceHeightRange.end;
             }
@@ -57,7 +55,7 @@ namespace UI {
                     return;
                 }
             }
-            if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_555) {
+            if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_555) {
                 greenShift = 5;
                 redShift = 10;
             } else {
@@ -67,7 +65,7 @@ namespace UI {
             // clang-format off
             __asm {
                 mov esi, imageSource
-                mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                 mov eax, xPos
                 cmp eax, 0
                 jl done

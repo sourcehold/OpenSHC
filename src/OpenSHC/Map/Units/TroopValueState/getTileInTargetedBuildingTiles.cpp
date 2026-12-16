@@ -13,8 +13,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00519960
         BOOLEnum TroopValueState::getTileInTargetedBuildingTiles(int tile)
         {
-            for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.targetedBuildingTilesArraySize; ++i) {
-                if (DAT_TroopValueState::instance.attackInfo.targetedBuildingTilesArray[i] == tile) {
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.targetedBuildingTilesArraySize; ++i) {
+                if (DAT_TroopValueState.attackInfo.targetedBuildingTilesArray[i] == tile) {
                     return TRUE;
                 }
             }

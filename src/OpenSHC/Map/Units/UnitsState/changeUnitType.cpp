@@ -18,7 +18,7 @@ namespace Map {
             this->units[unitID].goToRallyPoint = 1;
             this->units[unitID].unitType_3 = _previousUnitType;
             this->units[unitID].substate = -1;
-            if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+            if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                 if (this->units[unitID].unitTypeToChangeInto < UT_E_ARCHER) {
                     /* civilians */
                     this->units[unitID].calculatedOwnerPlayerIndex = 0;
@@ -35,8 +35,7 @@ namespace Map {
             } else {
                 this->units[unitID].calculatedOwnerPlayerIndex = this->units[unitID].owner;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setUnitValues, this)(
-                unitID, (UnitType)this->units[unitID].unitTypeToChangeInto);
+            this->setUnitValues(unitID, (UnitType)this->units[unitID].unitTypeToChangeInto);
             return unitID;
         }
 

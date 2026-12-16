@@ -14,9 +14,9 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00515F40
     TileMapState::TileMapState()
     {
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setupMovementDirectionTranslationMatrix, this)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setupBuildingSizeIndexMapping, this)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setupTileMapSections, this)();
+        this->setupMovementDirectionTranslationMatrix();
+        this->setupBuildingSizeIndexMapping();
+        this->setupTileMapSections();
         this->editorActiveBrush = 7;
         this->refreshCertainTileMap = OpenSHC::Map::Enums::LVT_SET_NORMAL;
         this->counter1 = 0;
@@ -32,7 +32,7 @@ namespace Map {
         this->forceUpdateTextureTilemap = TRUE;
         this->forceUpdateGFXLayers = TRUE;
         this->refreshCertainTileMap_old = OpenSHC::Map::Enums::LVT_RAISE;
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setChangedLayerToThreeAndMapping0x40x40, this)();
+        this->setChangedLayerToThreeAndMapping0x40x40();
         this->moatTileCount = 0;
         this->skipPlacementCheck = 0;
         this->gateOrientationVariant = 80;
@@ -43,8 +43,8 @@ namespace Map {
         this->cursorOverlayAnimationFrame = 1;
         this->temporaryTerrainTypeIndex = 0;
         this->skipPlacementFailChecks = 0;
-        DAT_GameCore::instance.isTimeHalted = FALSE;
-        DAT_GameState::instance.mapAndTime.skirmishFogOfWar = 0;
+        DAT_GameCore.isTimeHalted = FALSE;
+        DAT_GameState.mapAndTime.skirmishFogOfWar = 0;
         this->ptr_LogicLayer = this->LogicLayer;
         this->ptr_TerrainTypeTileMap = this->Logic2Layer;
         this->ptr_TerrainHeightTileMap = this->HeightLayer;

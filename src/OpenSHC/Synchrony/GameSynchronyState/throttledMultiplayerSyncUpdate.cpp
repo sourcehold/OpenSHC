@@ -12,14 +12,14 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x00490340
     void GameSynchronyState::throttledMultiplayerSyncUpdate()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY
-            || DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+        if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY
+            || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
             return;
         }
         DWORD const now = timeGetTime();
         if (now - this->lastCommandReceiveTime > 10) {
             this->lastCommandReceiveTime = now;
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::sendPeriodicSyncMessages, this)();
+            this->sendPeriodicSyncMessages();
         }
     }
 

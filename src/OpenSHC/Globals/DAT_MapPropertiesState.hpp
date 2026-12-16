@@ -11,13 +11,11 @@
 #include "OpenSHC/Map/MapPropertiesState.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x01653858
-// StructResolver::Instance<OpenSHC::Map::MapPropertiesState,23410776>::instance
+// OpenSHC::DAT_MapPropertiesState
 
 namespace OpenSHC {
 
 using OpenSHC::Map::MapPropertiesState;
 
-MACRO_STRUCT_RESOLVER(MapPropertiesState, false, Address::SHC_3BB0A8C1_0x01653858) DAT_MapPropertiesState;
+extern MapPropertiesState DAT_MapPropertiesState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x01653858);

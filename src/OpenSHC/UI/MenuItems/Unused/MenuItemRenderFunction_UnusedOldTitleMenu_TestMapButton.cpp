@@ -25,20 +25,18 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042DF40
         void Unused::MenuItemRenderFunction_UnusedOldTitleMenu_TestMapButton(int unused, ...)
         {
-            if (DAT_ButtonCurrentlyInteracting::instance) {
-                DAT_TextManagerObject::instance.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
-                DAT_PencilRenderCore::instance.otherColorUnk_0x0 = COL_BLACK::instance.shortValue;
+            if (DAT_ButtonCurrentlyInteracting) {
+                DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
+                DAT_PencilRenderCore.otherColorUnk_0x0 = COL_BLACK.shortValue;
             } else {
-                DAT_TextManagerObject::instance.textColor = OpenSHC::Rendering::Colors::COL_000000;
-                DAT_PencilRenderCore::instance.otherColorUnk_0x0 = COL_WHITE::instance.shortValue;
+                DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_000000;
+                DAT_PencilRenderCore.otherColorUnk_0x0 = COL_WHITE.shortValue;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonW::instance + DAT_ButtonX::instance,
-                DAT_ButtonY::instance + DAT_ButtonH::instance, DAT_PencilRenderCore::instance.otherColorUnk_0x0);
+            DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonW + DAT_ButtonX,
+                DAT_ButtonY + DAT_ButtonH, DAT_PencilRenderCore.otherColorUnk_0x0);
             // "Test map"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                s_Test_map_005a22e4, DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                (TextAlignment)DAT_ButtonW::instance, DAT_TextManagerObject::instance.textColor, 17, FALSE, 0);
+            DAT_TextManagerObject.renderTextToScreen(s_Test_map_005a22e4, DAT_ButtonX, DAT_ButtonY + 6,
+                (TextAlignment)DAT_ButtonW, DAT_TextManagerObject.textColor, 17, FALSE, 0);
         }
 
     }

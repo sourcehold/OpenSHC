@@ -17,21 +17,19 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A500
         void SFXState::playOnSpeechSfxStream(char* filename)
         {
-            if (!MACRO_CALL(OS_Func::__stricmp)(filename, DAT_LastSpeechSFXFilename::instance)) {
-                if (MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
-                        MSS::enums::SND_STR_SPEECH_1)
-                    || MACRO_CALL_MEMBER(MSS::SoundSystem_Func::isSampleOrStreamPlaying, DAT_SoundSystemState::ptr)(
-                        MSS::enums::SND_STR_SPEECH_2)) {
-                    if (MACRO_CALL(OS_Func::__stricmp)(filename, s_buildingwreck_01_wav_005a4d78)) {
+            if (!OS::__stricmp(filename, DAT_LastSpeechSFXFilename)) {
+                if (DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SPEECH_1)
+                    || DAT_SoundSystemState.isSampleOrStreamPlaying(MSS::enums::SND_STR_SPEECH_2)) {
+                    if (OS::__stricmp(filename, s_buildingwreck_01_wav_005a4d78)) {
                         return;
                     }
                 }
             }
-            strcpy(DAT_LastSpeechSFXFilename::instance, filename);
+            strcpy(DAT_LastSpeechSFXFilename, filename);
 
             char fullSoundPath[64];
-            MACRO_CALL(OS_Func::_sprintf)(fullSoundPath, s_fx_speech_s_005a4d68, filename);
-            MACRO_CALL_MEMBER(MSS::SoundSystem_Func::playSpeechSfx, DAT_SoundSystemState::ptr)(fullSoundPath);
+            OS::_sprintf(fullSoundPath, s_fx_speech_s_005a4d68, filename);
+            DAT_SoundSystemState.playSpeechSfx(fullSoundPath);
         }
 
     }

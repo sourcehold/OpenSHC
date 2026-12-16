@@ -17,7 +17,7 @@ namespace Synchrony {
     {
         // the original reads some fields through the global instance rather than this, so they stay that way
         this->currentGameMode = Game::GM_SOLITARY;
-        DAT_GameSynchronyState::instance.field_0x109e8c = 1;
+        DAT_GameSynchronyState.field_0x109e8c = 1;
         this->DPLAYX_ReceivedPlayerID = 0;
         this->DPLAY_ToID = 0;
         this->DPLAYX_PlayerHandle = -1;
@@ -32,15 +32,15 @@ namespace Synchrony {
         this->DAT_HostAnnounced = FALSE;
         // the first four bytes of this area are cleared with one dword store
         *(int*)this->field_0x79c = 0;
-        DAT_GameSynchronyState::instance.relativeTickTime = 0;
+        DAT_GameSynchronyState.relativeTickTime = 0;
         // L"Crusader"
-        MACRO_CALL(Global_Func::PrintToDestination)(this->DPLAYX_SessionName, u_Crusader_005a6f40);
-        MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::copyData, DAT_LowLevelMemory::ptr)(
+        Global::PrintToDestination(this->DPLAYX_SessionName, u_Crusader_005a6f40);
+        DAT_LowLevelMemory.copyData(
             // "Contestant"
             12, (void*)s_Contestant_005a74a8, this->DPLAY_PlayerShortName);
         this->scrollBarItemCount = 0;
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::setupSkirmishLobby, this)();
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::readGameSpyConfig, this)();
+        this->setupSkirmishLobby();
+        this->readGameSpyConfig();
         this->skirmishAutoSaveEveryMinutes = 10;
     }
 

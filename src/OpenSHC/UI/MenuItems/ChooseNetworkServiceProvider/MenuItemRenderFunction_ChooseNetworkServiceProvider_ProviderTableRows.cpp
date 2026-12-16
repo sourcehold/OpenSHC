@@ -23,31 +23,26 @@ namespace UI {
         void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_ProviderTableRows(
             int row, ...)
         {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawTableCellBackground,
-                DAT_PencilRenderCore::ptr)(row == DAT_GameSynchronyState::instance.selectedProviderIndex, row, 0);
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_PencilRenderCore.drawTableCellBackground(row == DAT_GameSynchronyState.selectedProviderIndex, row, 0);
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             // rows past the last provider only get their background
-            if (DAT_GameSynchronyState::instance.scrollBarItemOffset + row
-                >= DAT_GameSynchronyState::instance.scrollBarItemCount) {
+            if (DAT_GameSynchronyState.scrollBarItemOffset + row >= DAT_GameSynchronyState.scrollBarItemCount) {
                 return;
             }
             // set in both branches: a preset colour overridden in one costs two instructions
             uint color;
-            if (row == DAT_GameSynchronyState::instance.selectedProviderIndex
-                || DAT_ButtonCurrentlyInteracting::instance) {
+            if (row == DAT_GameSynchronyState.selectedProviderIndex || DAT_ButtonCurrentlyInteracting) {
                 color = OpenSHC::Rendering::Colors::COL_CCFAFF;
             } else {
                 color = OpenSHC::Rendering::Colors::COL_C2F0EB;
             }
             char providerName[1000];
-            MACRO_CALL_MEMBER(OpenSHC::Util::WideCharMultiByteState_Func::wideCharToMultiByteComplete,
-                DAT_WideCharMultiByteState::ptr)(providerName,
-                DAT_GameSynchronyState::instance
-                    .providerNames[DAT_GameSynchronyState::instance.scrollBarItemOffset + row]);
-            DAT_TextManagerObject::instance.field_0x30 = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                providerName, DAT_ButtonX::instance + 8, DAT_ButtonY::instance + 4, 384, color, 18, 0);
+            DAT_WideCharMultiByteState.wideCharToMultiByteComplete(
+                providerName, DAT_GameSynchronyState.providerNames[DAT_GameSynchronyState.scrollBarItemOffset + row]);
+            DAT_TextManagerObject.field_0x30 = 1;
+            DAT_TextManagerObject.renderMultilineText5Unk(
+                providerName, DAT_ButtonX + 8, DAT_ButtonY + 4, 384, color, 18, 0);
         }
 
     }

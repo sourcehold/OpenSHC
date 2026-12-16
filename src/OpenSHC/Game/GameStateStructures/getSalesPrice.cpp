@@ -7,8 +7,7 @@ namespace Game {
     int GameStateStructures::getSalesPrice(int playerID, int resourceType)
     {
         return (this->mapAndTime.buyAndSalesPriceArray[resourceType].salesPrice / 5)
-            * MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::getSellResourceAmount, this)(
-                playerID, resourceType);
+            * this->getSellResourceAmount(playerID, resourceType);
     }
 
 }

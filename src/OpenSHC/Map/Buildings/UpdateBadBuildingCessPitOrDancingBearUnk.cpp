@@ -9,8 +9,8 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00418F70
     void Buildings::UpdateBadBuildingCessPitOrDancingBearUnk()
     {
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].displayOwnerFlag = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].displayOwnerFlag = 0;
     }
 
 }

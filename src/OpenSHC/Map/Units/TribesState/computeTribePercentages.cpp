@@ -28,7 +28,7 @@ namespace Map {
             this->tribes[tribeID].percentageShootingUnk = 0;
             this->tribes[tribeID].field_0x2a0 = 0;
             this->tribes[tribeID].percentageSomething = 0;
-            this->tribes[tribeID].movementSpeed = DAT_UnitsState::instance.units[targetUnitID].movementSpeed;
+            this->tribes[tribeID].movementSpeed = DAT_UnitsState.units[targetUnitID].movementSpeed;
             // The original keeps `this` in a stack slot and reloads it for the two calls below. Written with a plain
             // `this` at both, it gets a register and the loop index loses ebp (58.6%), so the pointer lives in a local
             // that is read back through a volatile cast.
@@ -38,49 +38,45 @@ namespace Map {
             int countAttacking = 0;
             int countMoving = 0;
             int countDying = 0;
-            this->tribes[tribeID].unitType = DAT_UnitsState::instance.units[targetUnitID].unitType;
+            this->tribes[tribeID].unitType = DAT_UnitsState.units[targetUnitID].unitType;
             for (int i = 0; i < this->tribes[tribeID].size;) {
                 TribesState* const tribes = *(TribesState* volatile*)&self;
-                int const unitID
-                    = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe, tribes)(tribeID, i);
+                int const unitID = tribes->getSpecificUnitFromTribe(tribeID, i);
                 ++i;
-                if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_NORMAL) {
+                if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_NORMAL) {
                     continue;
                 }
-                if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::isComputerManagedNonPeasant, DAT_UnitsState::ptr)(
-                        unitID)) {
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe,
-                        *(TribesState* volatile*)&self)(unitID, tribeID);
+                if (DAT_UnitsState.isComputerManagedNonPeasant(unitID)) {
+                    (*(TribesState* volatile*)&self)->removeUnitFromTribe(unitID, tribeID);
                     continue;
                 }
-                if (DAT_UnitsState::instance.units[unitID].dying) {
+                if (DAT_UnitsState.units[unitID].dying) {
                     countDying++;
                     continue;
                 }
-                if (DAT_UnitsState::instance.units[unitID].movementRelated != 8) {
+                if (DAT_UnitsState.units[unitID].movementRelated != 8) {
                     countMoving++;
                 }
-                if (DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_MELEE_ATTACK) {
+                if (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_MELEE_ATTACK) {
                     countAttacking++;
                 }
-                if (DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_MELEE_ATTACK_WALL) {
+                if (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_MELEE_ATTACK_WALL) {
                     countAttacking++;
                 }
-                if (DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_DIG_MOAT) {
+                if (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_DIG_MOAT) {
                     countDiggingMoat++;
                 }
-                if (DAT_UnitsState::instance.units[unitID].field_0x430 != 0
-                    && (DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_RELOAD_WEAPONUnk
-                        || DAT_UnitsState::instance.units[unitID].state.generic == Map::Units::States::US_AIM_WEAPONUnk
-                        || DAT_UnitsState::instance.units[unitID].state.generic
-                            == Map::Units::States::US_FIRE_WEAPONUnk)) {
+                if (DAT_UnitsState.units[unitID].field_0x430 != 0
+                    && (DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_RELOAD_WEAPONUnk
+                        || DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_AIM_WEAPONUnk
+                        || DAT_UnitsState.units[unitID].state.generic == Map::Units::States::US_FIRE_WEAPONUnk)) {
                     countShooting++;
                 }
                 UnitTypeShort const unitType = this->tribes[tribeID].unitType;
-                if (unitType != Map::Units::UT_NONE && DAT_UnitsState::instance.units[unitID].unitType != unitType) {
+                if (unitType != Map::Units::UT_NONE && DAT_UnitsState.units[unitID].unitType != unitType) {
                     this->tribes[tribeID].unitType = Map::Units::UT_NONE;
                 }
-                short const movementSpeed = DAT_UnitsState::instance.units[unitID].movementSpeed;
+                short const movementSpeed = DAT_UnitsState.units[unitID].movementSpeed;
                 if (movementSpeed > this->tribes[tribeID].movementSpeed) {
                     this->tribes[tribeID].movementSpeed = movementSpeed;
                 }

@@ -10,8 +10,8 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x0043FCA0
             void MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusSwitchButton()
             {
-                MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                OpenSHC::UI::MenuItems::General::
+                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
             }
 
         }

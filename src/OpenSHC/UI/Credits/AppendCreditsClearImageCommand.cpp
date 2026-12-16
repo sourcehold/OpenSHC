@@ -10,9 +10,9 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA8A0
         void AppendCreditsClearImageCommand()
         {
-            if ((int)DAT_UnknownBinkCount::instance < 288) {
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].commandType = 40;
-                DAT_UnknownBinkCount::instance += 1;
+            if ((int)DAT_UnknownBinkCount < 288) {
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].commandType = 40;
+                DAT_UnknownBinkCount += 1;
             }
         }
 

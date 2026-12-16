@@ -35,17 +35,14 @@ namespace Map {
                     if (this->units[_deerUnitID].unitType != OpenSHC::Map::Units::UT_ANTELOPESHDEER) {
                         continue;
                     }
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(
+                    DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
                         _shooterX, _shooterY, this->units[_deerUnitID].x, this->units[_deerUnitID].y);
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh <= _minimumDistance) {
+                    if (DAT_DirectionAlgorithmState.distanceHigh <= _minimumDistance) {
                         continue;
                     }
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh < 54) {
-                        int _shotResult = MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Entities::EntityState_Func::arrowShootingRelated, DAT_EntityState::ptr)(
-                            this->units[unitID].microXPosition, this->units[unitID].microYPosition,
+                    if (DAT_DirectionAlgorithmState.distanceHigh < 54) {
+                        int _shotResult = DAT_EntityState.arrowShootingRelated(this->units[unitID].microXPosition,
+                            this->units[unitID].microYPosition,
                             this->units[unitID].buildingHeight + 30 + this->units[unitID].terrainOrClimbHeight,
                             this->units[_deerUnitID].microXPosition, this->units[_deerUnitID].microYPosition,
                             this->units[_deerUnitID].terrainOrClimbHeight + 26
@@ -57,8 +54,8 @@ namespace Map {
                             continue;
                         }
                     }
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh < _bestDistance) {
-                        _bestDistance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                    if (DAT_DirectionAlgorithmState.distanceHigh < _bestDistance) {
+                        _bestDistance = DAT_DirectionAlgorithmState.distanceHigh;
                         _bestUnitID = _deerUnitID;
                     }
                 }

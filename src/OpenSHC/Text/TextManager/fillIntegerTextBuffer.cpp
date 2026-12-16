@@ -21,9 +21,9 @@ namespace Text {
             signLength = 1;
         }
         int numberOfDigits = 0;
-        for (int i = 0; i < countof(DAT_TextInputDefinedData::instance.numberOfDigitsThresholds); ++i) {
-            if (numberInt <= DAT_TextInputDefinedData::instance.numberOfDigitsThresholds[i].maxNumber) {
-                numberOfDigits = DAT_TextInputDefinedData::instance.numberOfDigitsThresholds[i].numberOfDigits;
+        for (int i = 0; i < countof(DAT_TextInputDefinedData.numberOfDigitsThresholds); ++i) {
+            if (numberInt <= DAT_TextInputDefinedData.numberOfDigitsThresholds[i].maxNumber) {
+                numberOfDigits = DAT_TextInputDefinedData.numberOfDigitsThresholds[i].numberOfDigits;
                 break;
             }
         }

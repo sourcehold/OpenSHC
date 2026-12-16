@@ -20,23 +20,19 @@ namespace Map {
     void Buildings::VersionUpgradeDestroyDrawbridgesInFirst10Buildings()
     {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0
-                && DAT_BuildingsState::instance.buildings[buildingID].buildingType == Buildings::BT_DRAWBRIDGE) {
-                MACRO_CALL_MEMBER(TileMapState_Func::clearDrawBridgeWater, DAT_TileMapState::ptr)(
-                    DAT_BuildingsState::instance.buildings[buildingID].x,
-                    DAT_BuildingsState::instance.buildings[buildingID].y);
-                MACRO_CALL_MEMBER(TileMapState_Func::clearBuildingDisplayFlagsAndEntities, DAT_TileMapState::ptr)(
-                    buildingID, 1);
-                int x = DAT_BuildingsState::instance.buildings[buildingID].x;
-                int y = DAT_BuildingsState::instance.buildings[buildingID].y;
-                int orientation = DAT_BuildingsState::instance.buildings[buildingID].buildingVariation;
-                int owner = DAT_BuildingsState::instance.buildings[buildingID].owner;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(Building), 0, &DAT_BuildingsState::instance.buildings[buildingID]);
-                DAT_TileMapState::instance.buildingPlacementFail = 0;
-                DAT_TileMapState::instance.skipPlacementCheck = 1;
-                MACRO_CALL_MEMBER(TileMapState_Func::placeBuilding, DAT_TileMapState::ptr)(
-                    owner, x, y, Map::M_MAPPER_DRAWBRIDGE, 5, orientation);
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
+                && DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_DRAWBRIDGE) {
+                DAT_TileMapState.clearDrawBridgeWater(
+                    DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y);
+                DAT_TileMapState.clearBuildingDisplayFlagsAndEntities(buildingID, 1);
+                int x = DAT_BuildingsState.buildings[buildingID].x;
+                int y = DAT_BuildingsState.buildings[buildingID].y;
+                int orientation = DAT_BuildingsState.buildings[buildingID].buildingVariation;
+                int owner = DAT_BuildingsState.buildings[buildingID].owner;
+                DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(Building), 0, &DAT_BuildingsState.buildings[buildingID]);
+                DAT_TileMapState.buildingPlacementFail = 0;
+                DAT_TileMapState.skipPlacementCheck = 1;
+                DAT_TileMapState.placeBuilding(owner, x, y, Map::M_MAPPER_DRAWBRIDGE, 5, orientation);
             }
         }
     }

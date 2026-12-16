@@ -15,13 +15,13 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004B8050
             void MenuView_General_DoInitial_OnlySetMenuXY()
             {
-                int const y = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-                int const x = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-                Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+                int const y = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+                int const x = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+                Menu* const menu = DAT_MenuHandlerState.currentMenu;
                 menu->xPosition = x;
                 menu->yPosition = y;
-                DAT_MenuHandlerState::instance.x = x;
-                DAT_MenuHandlerState::instance.y = y;
+                DAT_MenuHandlerState.x = x;
+                DAT_MenuHandlerState.y = y;
             }
 
         }

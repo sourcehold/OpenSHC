@@ -18,21 +18,19 @@ namespace Synchrony {
             return FALSE;
         }
         // 50 is the length of DPLAY_SessionNames and DPLAY_SessionGUIDs.
-        if (DAT_GameSynchronyState::instance.DPLAY_SessionsCount >= 50) {
+        if (DAT_GameSynchronyState.DPLAY_SessionsCount >= 50) {
             return FALSE;
         }
-        DAT_GameSynchronyState::instance.DPLAY_SessionNames[DAT_GameSynchronyState::instance.DPLAY_SessionsCount]
-            = (WCHAR*)MACRO_CALL(OS_Func::_malloc)((wcslen(lpThisSD->lpszSessionName) + 2) * sizeof(WCHAR));
-        wcscpy(
-            DAT_GameSynchronyState::instance.DPLAY_SessionNames[DAT_GameSynchronyState::instance.DPLAY_SessionsCount],
+        DAT_GameSynchronyState.DPLAY_SessionNames[DAT_GameSynchronyState.DPLAY_SessionsCount]
+            = (WCHAR*)OS::_malloc((wcslen(lpThisSD->lpszSessionName) + 2) * sizeof(WCHAR));
+        wcscpy(DAT_GameSynchronyState.DPLAY_SessionNames[DAT_GameSynchronyState.DPLAY_SessionsCount],
             lpThisSD->lpszSessionName);
-        DAT_GameSynchronyState::instance.DPLAY_SessionGUIDs[DAT_GameSynchronyState::instance.DPLAY_SessionsCount]
+        DAT_GameSynchronyState.DPLAY_SessionGUIDs[DAT_GameSynchronyState.DPLAY_SessionsCount]
             = (GUID*)GlobalLock(GlobalAlloc(GHND, sizeof(GUID)));
-        if (DAT_GameSynchronyState::instance.DPLAY_SessionGUIDs[DAT_GameSynchronyState::instance.DPLAY_SessionsCount]
-            != NULL) {
-            *DAT_GameSynchronyState::instance.DPLAY_SessionGUIDs[DAT_GameSynchronyState::instance.DPLAY_SessionsCount]
+        if (DAT_GameSynchronyState.DPLAY_SessionGUIDs[DAT_GameSynchronyState.DPLAY_SessionsCount] != NULL) {
+            *DAT_GameSynchronyState.DPLAY_SessionGUIDs[DAT_GameSynchronyState.DPLAY_SessionsCount]
                 = lpThisSD->guidInstance;
-            ++DAT_GameSynchronyState::instance.DPLAY_SessionsCount;
+            ++DAT_GameSynchronyState.DPLAY_SessionsCount;
         }
         return TRUE;
     }

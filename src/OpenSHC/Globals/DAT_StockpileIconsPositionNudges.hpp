@@ -11,13 +11,11 @@
 #include "OpenSHC/UI/Position.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00617F10
-// StructResolver::Instance<OpenSHC::UI::Position [8],6389520>::instance
+// OpenSHC::DAT_StockpileIconsPositionNudges
 
 namespace OpenSHC {
 
 using OpenSHC::UI::Position;
 
-MACRO_STRUCT_RESOLVER(Position[8], false, Address::SHC_3BB0A8C1_0x00617F10) DAT_StockpileIconsPositionNudges;
+extern Position DAT_StockpileIconsPositionNudges[8];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00617F10);

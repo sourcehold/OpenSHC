@@ -23,36 +23,32 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00418640
     void Buildings::UpdateBadBuildingStocks()
     {
-        int const owner = DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner;
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::addBuildingToTargetableBuildings, DAT_AICState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        int const buildingID = DAT_CurrentBuildingID::instance;
+        int const owner = DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner;
+        DAT_AICState.addBuildingToTargetableBuildings(DAT_CurrentBuildingID);
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        int const buildingID = DAT_CurrentBuildingID;
         // assignment via a local stack pointer is required for a closer match
-        int* playerColorUnkPtr = &DAT_BuildingsState::instance.buildings[buildingID].playerColorUnk;
+        int* playerColorUnkPtr = &DAT_BuildingsState.buildings[buildingID].playerColorUnk;
         *playerColorUnkPtr = 0;
-        DAT_BuildingsState::instance.buildings[buildingID].renderBlendStrength = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updateBuildingSignpostCounter,
-            DAT_BuildingsState::ptr)(buildingID, 1);
+        DAT_BuildingsState.buildings[buildingID].renderBlendStrength = 0;
+        DAT_BuildingsState.updateBuildingSignpostCounter(buildingID, 1);
         // assignment via a local stack pointer is required for a closer match
-        short* renderAnimationPtr = &DAT_BuildingsState::instance.buildings[buildingID].renderAnimation;
-        *renderAnimationPtr = DAT_GameState::instance.playerDataArray[owner].fearFactorLevel <= -2;
-        DAT_BuildingsState::instance.buildings[buildingID].animationFrame
-            = (char)DAT_BuildingDefinedData::instance
-                  .BadBuildingStocksAnimationFrames[DAT_BuildingsState::instance.buildings[buildingID].animationIndex];
-        if (DAT_BuildingsState::instance.buildings[buildingID].animationFrame <= 0) {
-            DAT_BuildingsState::instance.buildings[buildingID].animationIndex = 0;
-            DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 1;
+        short* renderAnimationPtr = &DAT_BuildingsState.buildings[buildingID].renderAnimation;
+        *renderAnimationPtr = DAT_GameState.playerDataArray[owner].fearFactorLevel <= -2;
+        DAT_BuildingsState.buildings[buildingID].animationFrame
+            = (char)DAT_BuildingDefinedData
+                  .BadBuildingStocksAnimationFrames[DAT_BuildingsState.buildings[buildingID].animationIndex];
+        if (DAT_BuildingsState.buildings[buildingID].animationFrame <= 0) {
+            DAT_BuildingsState.buildings[buildingID].animationIndex = 0;
+            DAT_BuildingsState.buildings[buildingID].animationFrame = 1;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].animationActive != 0
-            && DAT_GameCore::instance.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
-            && DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_STOCKS
-            && buildingID == DAT_BuildingsState::instance.menuSelectedBuildingID
-            && DAT_BuildingsState::instance.buildings[buildingID].animationIndex == 5) {
-            MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::playSFXAtLocation, DAT_SFXState::ptr)(
-                DAT_BuildingsState::instance.buildings[buildingID].x,
-                DAT_BuildingsState::instance.buildings[buildingID].y, OpenSHC::DE::SHCDE::FX_STOCKS);
+        if (DAT_BuildingsState.buildings[buildingID].animationActive != 0
+            && DAT_GameCore.currentMenuViewType == OpenSHC::UI::Enums::MVT_BUILDING_AND_STATUS_MENU
+            && DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_STOCKS
+            && buildingID == DAT_BuildingsState.menuSelectedBuildingID
+            && DAT_BuildingsState.buildings[buildingID].animationIndex == 5) {
+            DAT_SFXState.playSFXAtLocation(DAT_BuildingsState.buildings[buildingID].x,
+                DAT_BuildingsState.buildings[buildingID].y, OpenSHC::DE::SHCDE::FX_STOCKS);
         }
     }
 

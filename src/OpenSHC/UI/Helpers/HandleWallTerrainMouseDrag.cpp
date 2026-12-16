@@ -21,91 +21,82 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x00437CC0
     void Helpers::HandleWallTerrainMouseDrag()
     {
-        if (!DAT_ViewportRenderState::instance.viewportState.field_0x0) {
+        if (!DAT_ViewportRenderState.viewportState.field_0x0) {
             return;
         }
-        if (DAT_TileMapState::instance.flatViewToggleValue1) {
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::setupMouseTileXY2, DAT_ViewportRenderState::ptr)();
+        if (DAT_TileMapState.flatViewToggleValue1) {
+            DAT_ViewportRenderState.setupMouseTileXY2();
         } else {
-            MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::setupMouseTileXY, DAT_ViewportRenderState::ptr)();
+            DAT_ViewportRenderState.setupMouseTileXY();
         }
-        if (DAT_MouseState::instance.leftClickStart) {
-            DAT_TileMapState::instance.dragStartX = DAT_ViewportRenderState::instance.viewportState.mouseTileX;
-            DAT_TileMapState::instance.dragStartY = DAT_ViewportRenderState::instance.viewportState.mouseTileY;
-        } else if (!DAT_MouseState::instance.draggingStopped && !DAT_MouseState::instance.leftClickState) {
-            if (DAT_ScrollingHandler::instance.isScrolling_0x0) {
+        if (DAT_MouseState.leftClickStart) {
+            DAT_TileMapState.dragStartX = DAT_ViewportRenderState.viewportState.mouseTileX;
+            DAT_TileMapState.dragStartY = DAT_ViewportRenderState.viewportState.mouseTileY;
+        } else if (!DAT_MouseState.draggingStopped && !DAT_MouseState.leftClickState) {
+            if (DAT_ScrollingHandler.isScrolling_0x0) {
                 return;
             }
-            DAT_TileMapState::instance.dragStartX = DAT_ViewportRenderState::instance.viewportState.mouseTileX;
-            DAT_TileMapState::instance.dragStartY = DAT_ViewportRenderState::instance.viewportState.mouseTileY;
-            DAT_TileMapState::instance.dragEndX = DAT_ViewportRenderState::instance.viewportState.mouseTileX;
-            DAT_TileMapState::instance.dragEndY = DAT_ViewportRenderState::instance.viewportState.mouseTileY;
+            DAT_TileMapState.dragStartX = DAT_ViewportRenderState.viewportState.mouseTileX;
+            DAT_TileMapState.dragStartY = DAT_ViewportRenderState.viewportState.mouseTileY;
+            DAT_TileMapState.dragEndX = DAT_ViewportRenderState.viewportState.mouseTileX;
+            DAT_TileMapState.dragEndY = DAT_ViewportRenderState.viewportState.mouseTileY;
         } else {
-            DAT_TileMapState::instance.dragEndX = DAT_ViewportRenderState::instance.viewportState.mouseTileX;
-            DAT_TileMapState::instance.dragEndY = DAT_ViewportRenderState::instance.viewportState.mouseTileY;
+            DAT_TileMapState.dragEndX = DAT_ViewportRenderState.viewportState.mouseTileX;
+            DAT_TileMapState.dragEndY = DAT_ViewportRenderState.viewportState.mouseTileY;
         }
-        if (!DAT_MouseState::instance.draggingStopped) {
-            int const tile
-                = DAT_ViewportRenderState::instance.translationMatrix[DAT_TileMapState::instance.dragStartY].addXgetTile
-                + DAT_TileMapState::instance.dragStartX;
-            MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::calculatePreferredRelativeOrientation,
-                DAT_DirectionAlgorithmState::ptr)(DAT_TileMapState::instance.dragStartX,
-                DAT_TileMapState::instance.dragStartY, DAT_TileMapState::instance.dragEndX,
-                DAT_TileMapState::instance.dragEndY);
-            int orientation = DAT_DirectionAlgorithmState::instance.orientation;
+        if (!DAT_MouseState.draggingStopped) {
+            int const tile = DAT_ViewportRenderState.translationMatrix[DAT_TileMapState.dragStartY].addXgetTile
+                + DAT_TileMapState.dragStartX;
+            DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(DAT_TileMapState.dragStartX,
+                DAT_TileMapState.dragStartY, DAT_TileMapState.dragEndX, DAT_TileMapState.dragEndY);
+            int orientation = DAT_DirectionAlgorithmState.orientation;
             if (orientation == 15) {
                 orientation = 0;
             }
             // The preview image turns with the map orientation.
             int image;
-            switch (DAT_TileMapState::instance.mapOrientation) {
+            switch (DAT_TileMapState.mapOrientation) {
             case 0:
-                image = GMFirstPictureIndex::instance[5] + 908 + orientation * 8;
+                image = GMFirstPictureIndex[5] + 908 + orientation * 8;
                 break;
             case 2:
-                image = GMFirstPictureIndex::instance[5] + 908 + ((orientation - 2) & 7) * 8;
+                image = GMFirstPictureIndex[5] + 908 + ((orientation - 2) & 7) * 8;
                 break;
             case 4:
-                image = GMFirstPictureIndex::instance[5] + 908 + ((orientation - 4) & 7) * 8;
+                image = GMFirstPictureIndex[5] + 908 + ((orientation - 4) & 7) * 8;
                 break;
             default:
-                image = GMFirstPictureIndex::instance[5] + 908 + ((orientation + 2) & 7) * 8;
+                image = GMFirstPictureIndex[5] + 908 + ((orientation + 2) & 7) * 8;
                 break;
             }
-            if (DAT_MouseState::instance.leftClickState) {
-                if (DAT_TileMapState::instance.LogicLayer[tile] & Map::LogicHelpers::L_RIVER) {
-                    DAT_TileMapState::instance.ConstructionGFXLayer[tile] = image;
+            if (DAT_MouseState.leftClickState) {
+                if (DAT_TileMapState.LogicLayer[tile] & Map::LogicHelpers::L_RIVER) {
+                    DAT_TileMapState.ConstructionGFXLayer[tile] = image;
                 }
-                DAT_TileMapState::instance.buildingPlacementFail = FALSE;
+                DAT_TileMapState.buildingPlacementFail = FALSE;
                 return;
             }
-            DAT_TileMapState::instance.buildingPlacementFail = TRUE;
-            MACRO_CALL_MEMBER(Map::TileMapState_Func::renderPreviewMapperWithBrush, DAT_TileMapState::ptr)(
-                DAT_ViewportRenderState::instance.viewportState.mouseTileX,
-                DAT_ViewportRenderState::instance.viewportState.mouseTileY,
-                DAT_TileMapState::instance.currentMapperCommand);
+            DAT_TileMapState.buildingPlacementFail = TRUE;
+            DAT_TileMapState.renderPreviewMapperWithBrush(DAT_ViewportRenderState.viewportState.mouseTileX,
+                DAT_ViewportRenderState.viewportState.mouseTileY, DAT_TileMapState.currentMapperCommand);
             return;
         }
-        int const tile
-            = DAT_ViewportRenderState::instance.translationMatrix[DAT_TileMapState::instance.dragStartY].addXgetTile
-            + DAT_TileMapState::instance.dragStartX;
-        if (DAT_TileMapState::instance.LogicLayer[tile] & Map::LogicHelpers::L_RIVER) {
-            MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::calculatePreferredRelativeOrientation,
-                DAT_DirectionAlgorithmState::ptr)(DAT_TileMapState::instance.dragStartX,
-                DAT_TileMapState::instance.dragStartY, DAT_TileMapState::instance.dragEndX,
-                DAT_TileMapState::instance.dragEndY);
-            int orientation = DAT_DirectionAlgorithmState::instance.orientation;
+        int const tile = DAT_ViewportRenderState.translationMatrix[DAT_TileMapState.dragStartY].addXgetTile
+            + DAT_TileMapState.dragStartX;
+        if (DAT_TileMapState.LogicLayer[tile] & Map::LogicHelpers::L_RIVER) {
+            DAT_DirectionAlgorithmState.calculatePreferredRelativeOrientation(DAT_TileMapState.dragStartX,
+                DAT_TileMapState.dragStartY, DAT_TileMapState.dragEndX, DAT_TileMapState.dragEndY);
+            int orientation = DAT_DirectionAlgorithmState.orientation;
             if (orientation == 15) {
                 orientation = 0;
             }
-            DAT_TileMapState::instance.WallGFXLayer[tile] = orientation;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = DAT_TileMapState::instance.dragStartX;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = DAT_TileMapState::instance.dragStartY;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam2 = 1;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam3 = Map::LogicHelpers::L_RIVER;
-            DAT_GameSynchronyState::instance.DAT_GameCommandParam4 = 32;
-            MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::queueCommand, DAT_GameSynchronyState::ptr)(
-                Synchrony::GCT_SET_TERRAIN);
+            DAT_TileMapState.WallGFXLayer[tile] = orientation;
+            DAT_GameSynchronyState.DAT_GameCommandParam0 = DAT_TileMapState.dragStartX;
+            DAT_GameSynchronyState.DAT_GameCommandParam1 = DAT_TileMapState.dragStartY;
+            DAT_GameSynchronyState.DAT_GameCommandParam2 = 1;
+            DAT_GameSynchronyState.DAT_GameCommandParam3 = Map::LogicHelpers::L_RIVER;
+            DAT_GameSynchronyState.DAT_GameCommandParam4 = 32;
+            DAT_GameSynchronyState.queueCommand(Synchrony::GCT_SET_TERRAIN);
         }
     }
 

@@ -22,148 +22,129 @@ namespace Map {
         void BuildingsState::createEntityForAssemblyPointsForActiveTabType()
         {
             // Shows the rally point flags and unit previews of the building whose menu is open
-            if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
+            if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_BARRACKS_OR_MPMENU_MODEM) {
                 for (int i = 0; i < 7; ++i) {
-                    if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .barracksAssemblyPoints[i]
                             .x
                         == 0) {
                         continue;
                     }
-                    int tile
-                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .barracksAssemblyPoints[i]
-                              .x
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_GameState::instance
-                                      .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    int tile = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                   .barracksAssemblyPoints[i]
+                                   .x
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_GameState
+                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                       .barracksAssemblyPoints[i]
                                       .y]
                               .addXgetTile;
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                        (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)((GmID)DAT_BuildingDefinedData::instance.field_0x9e1c[i][0],
-                        DAT_BuildingDefinedData::instance.field_0x9e1c[i][1],
-                        DAT_BuildingDefinedData::instance.field_0x9e1c[i][2] + 41,
-                        DAT_BuildingDefinedData::instance.field_0x9e1c[i][3] - 40, tile, 0xc0006);
+                    DAT_ViewportRenderState.createFloatingLayerElement(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                        (int)DAT_TileMapState.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
+                    DAT_ViewportRenderState.createFloatingLayerElement((GmID)DAT_BuildingDefinedData.field_0x9e1c[i][0],
+                        DAT_BuildingDefinedData.field_0x9e1c[i][1], DAT_BuildingDefinedData.field_0x9e1c[i][2] + 41,
+                        DAT_BuildingDefinedData.field_0x9e1c[i][3] - 40, tile, 0xc0006);
                     if (i == 6) {
-                        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                            DAT_ViewportRenderState::ptr)((GmID)DAT_BuildingDefinedData::instance.field_0x9e8c[0],
-                            DAT_BuildingDefinedData::instance.field_0x9e8c[1],
-                            DAT_BuildingDefinedData::instance.field_0x9e8c[2] + 41,
-                            DAT_BuildingDefinedData::instance.field_0x9e8c[3] - 40, tile, 0xc0006);
+                        DAT_ViewportRenderState.createFloatingLayerElement(
+                            (GmID)DAT_BuildingDefinedData.field_0x9e8c[0], DAT_BuildingDefinedData.field_0x9e8c[1],
+                            DAT_BuildingDefinedData.field_0x9e8c[2] + 41, DAT_BuildingDefinedData.field_0x9e8c[3] - 40,
+                            tile, 0xc0006);
                     }
                 }
                 return;
             }
-            if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
+            if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_MERCENARYPOST) {
                 for (int i = 0; i < 7; ++i) {
-                    if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .mercenaryAssemblyPoints[i][0]
                         == 0) {
                         continue;
                     }
-                    int tile
-                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .mercenaryAssemblyPoints[i][0]
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_GameState::instance
-                                      .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    int tile = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                   .mercenaryAssemblyPoints[i][0]
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_GameState
+                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                       .mercenaryAssemblyPoints[i][1]]
                               .addXgetTile;
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                        (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)((GmID)DAT_BuildingDefinedData::instance.field_0x9e9c[i][0],
-                        DAT_BuildingDefinedData::instance.field_0x9e9c[i][1],
-                        DAT_BuildingDefinedData::instance.field_0x9e9c[i][2] + 41,
-                        DAT_BuildingDefinedData::instance.field_0x9e9c[i][3] - 40, tile, 0xc0006);
+                    DAT_ViewportRenderState.createFloatingLayerElement(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                        (int)DAT_TileMapState.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
+                    DAT_ViewportRenderState.createFloatingLayerElement((GmID)DAT_BuildingDefinedData.field_0x9e9c[i][0],
+                        DAT_BuildingDefinedData.field_0x9e9c[i][1], DAT_BuildingDefinedData.field_0x9e9c[i][2] + 41,
+                        DAT_BuildingDefinedData.field_0x9e9c[i][3] - 40, tile, 0xc0006);
                     if (i == 1) {
-                        MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                            DAT_ViewportRenderState::ptr)((GmID)DAT_BuildingDefinedData::instance.field_0x9e8c[0],
-                            DAT_BuildingDefinedData::instance.field_0x9e8c[1],
-                            DAT_BuildingDefinedData::instance.field_0x9e8c[2] + 41,
-                            DAT_BuildingDefinedData::instance.field_0x9e8c[3] - 40, tile, 0xc0006);
+                        DAT_ViewportRenderState.createFloatingLayerElement(
+                            (GmID)DAT_BuildingDefinedData.field_0x9e8c[0], DAT_BuildingDefinedData.field_0x9e8c[1],
+                            DAT_BuildingDefinedData.field_0x9e8c[2] + 41, DAT_BuildingDefinedData.field_0x9e8c[3] - 40,
+                            tile, 0xc0006);
                     }
                 }
                 return;
             }
-            if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_ENGINEERSGUILD) {
+            if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_ENGINEERSGUILD) {
                 for (int i = 0; i < 2; ++i) {
-                    if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                             .specialBuildingAssemblyPoints[i]
                             .x
                         == 0) {
                         continue;
                     }
-                    int tile
-                        = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                              .specialBuildingAssemblyPoints[i]
-                              .x
-                        + DAT_ViewportRenderState::instance
-                              .translationMatrix[DAT_GameState::instance
-                                      .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    int tile = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
+                                   .specialBuildingAssemblyPoints[i]
+                                   .x
+                        + DAT_ViewportRenderState
+                              .translationMatrix[DAT_GameState
+                                      .playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                       .specialBuildingAssemblyPoints[i]
                                       .y]
                               .addXgetTile;
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                        (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                        DAT_ViewportRenderState::ptr)((GmID)DAT_BuildingDefinedData::instance.field_0x9f1c[i][0],
-                        DAT_BuildingDefinedData::instance.field_0x9f1c[i][1],
-                        DAT_BuildingDefinedData::instance.field_0x9f1c[i][2] + 41,
-                        DAT_BuildingDefinedData::instance.field_0x9f1c[i][3] - 40, tile, 0xc0006);
+                    DAT_ViewportRenderState.createFloatingLayerElement(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                        (int)DAT_TileMapState.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
+                    DAT_ViewportRenderState.createFloatingLayerElement((GmID)DAT_BuildingDefinedData.field_0x9f1c[i][0],
+                        DAT_BuildingDefinedData.field_0x9f1c[i][1], DAT_BuildingDefinedData.field_0x9f1c[i][2] + 41,
+                        DAT_BuildingDefinedData.field_0x9f1c[i][3] - 40, tile, 0xc0006);
                 }
                 return;
             }
-            if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_TUNNELERSGUILD) {
-                if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_TUNNELERSGUILD) {
+                if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .specialBuildingAssemblyPoints[2]
                         .x
                     == 0) {
                     return;
                 }
-                int tile = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                int tile = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                .specialBuildingAssemblyPoints[2]
                                .x
-                    + DAT_ViewportRenderState::instance
-                          .translationMatrix[DAT_GameState::instance
-                                  .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    + DAT_ViewportRenderState
+                          .translationMatrix[DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                   .specialBuildingAssemblyPoints[2]
                                   .y]
                           .addXgetTile;
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                    (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_BODY_TUNNELOR, 3, 14, -40, tile, 0xc0006);
+                DAT_ViewportRenderState.createFloatingLayerElement(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                    (int)DAT_TileMapState.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
+                DAT_ViewportRenderState.createFloatingLayerElement(
+                    OpenSHC::IO::Graphics::GID_BODY_TUNNELOR, 3, 14, -40, tile, 0xc0006);
                 return;
             }
-            if (DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_CATHEDRAL) {
-                if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            if (DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_CATHEDRAL) {
+                if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                         .specialBuildingAssemblyPoints[3]
                         .x
                     == 0) {
                     return;
                 }
-                int tile = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                int tile = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                .specialBuildingAssemblyPoints[3]
                                .x
-                    + DAT_ViewportRenderState::instance
-                          .translationMatrix[DAT_GameState::instance
-                                  .playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                    + DAT_ViewportRenderState
+                          .translationMatrix[DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                                   .specialBuildingAssemblyPoints[3]
                                   .y]
                           .addXgetTile;
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
-                    (int)DAT_TileMapState::instance.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::createFloatingLayerElement,
-                    DAT_ViewportRenderState::ptr)(
+                DAT_ViewportRenderState.createFloatingLayerElement(OpenSHC::IO::Graphics::GID_FLOATS_NEW,
+                    (int)DAT_TileMapState.flagAnimationFrame % 10 + 97, 18, -1, tile, 0xa0022);
+                DAT_ViewportRenderState.createFloatingLayerElement(
                     OpenSHC::IO::Graphics::GID_BODY_FIGHTING_MONK, 3, 14, -40, tile, 0xc0006);
             }
         }

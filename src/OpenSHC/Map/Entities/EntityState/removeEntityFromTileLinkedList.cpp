@@ -10,10 +10,10 @@ namespace Map {
         void EntityState::removeEntityFromTileLinkedList(int entityID)
         {
             int const tile = this->entityArray[entityID].tile;
-            int prevEntityID = DAT_TileMapState::instance.EntityLayer[tile];
+            int prevEntityID = DAT_TileMapState.EntityLayer[tile];
             int guardCounter = 0;
             if (prevEntityID == entityID) {
-                DAT_TileMapState::instance.EntityLayer[tile] = this->entityArray[entityID].nextEntityOnThisTileByID;
+                DAT_TileMapState.EntityLayer[tile] = this->entityArray[entityID].nextEntityOnThisTileByID;
                 this->entityArray[entityID].nextEntityOnThisTileByID = 0;
                 return;
             }

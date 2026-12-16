@@ -19,33 +19,33 @@ namespace Util {
     BOOLEnum Timing::TicksSinceCounterStart()
     {
         // Wait until at least TIME_QueryMargin ticks have passed since the last call.
-        DWORD now = DAT_00df33ac::instance;
+        DWORD now = DAT_00df33ac;
         // The exit test stays at the end: a while loop would test before reading the counter, and loses the match.
         for (;;) {
-            if (!DAT_HasNoQueryPerformanceFrequency::instance) {
-                QueryPerformanceCounter(DAT_PerformanceCounterFrequency::ptr);
-                now = DAT_PerformanceCounterFrequency::instance.LowPart;
-                DAT_00df33ac::instance = now;
+            if (!DAT_HasNoQueryPerformanceFrequency) {
+                QueryPerformanceCounter(&DAT_PerformanceCounterFrequency);
+                now = DAT_PerformanceCounterFrequency.LowPart;
+                DAT_00df33ac = now;
             }
             // Compared with 1, as the binary does, not tested for non-zero.
-            if (DAT_HasNoQueryPerformanceFrequency::instance == TRUE) {
+            if (DAT_HasNoQueryPerformanceFrequency == TRUE) {
                 now = timeGetTime();
-                DAT_00df33ac::instance = now;
+                DAT_00df33ac = now;
             }
-            if (now - TIME_PreviousQuery::instance >= TIME_QueryMargin::instance) {
+            if (now - TIME_PreviousQuery >= TIME_QueryMargin) {
                 break;
             }
         }
-        FLOAT_Between1and0dot2::instance = (float)TIME_QueryMargin::instance / (now - TIME_PreviousQuery::instance);
-        TIME_PreviousQuery::instance = now;
+        FLOAT_Between1and0dot2 = (float)TIME_QueryMargin / (now - TIME_PreviousQuery);
+        TIME_PreviousQuery = now;
         // The limits are 0.95f and 0.2f compared as doubles, which is what the binary's constants hold.
-        if (FLOAT_Between1and0dot2::instance > (double)0.95f) {
-            FLOAT_Between1and0dot2::instance = 1.0f;
+        if (FLOAT_Between1and0dot2 > (double)0.95f) {
+            FLOAT_Between1and0dot2 = 1.0f;
         }
-        if (FLOAT_Between1and0dot2::instance < (double)0.2f) {
-            FLOAT_Between1and0dot2::instance = 0.2f;
+        if (FLOAT_Between1and0dot2 < (double)0.2f) {
+            FLOAT_Between1and0dot2 = 0.2f;
         }
-        FLOAT_Between1And5::instance = 1.0 / FLOAT_Between1and0dot2::instance;
+        FLOAT_Between1And5 = 1.0 / FLOAT_Between1and0dot2;
         return TRUE;
     }
 

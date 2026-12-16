@@ -18,22 +18,22 @@ namespace UI {
             int maxHeight = 0;
             for (int button = 0; button < 650; ++button) {
                 int const stateCount
-                    = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[button].numOfAdditionalIconStates_0x8 + 1;
+                    = DAT_UIButtonDefinedData.ButtonGmDataArray[button].numOfAdditionalIconStates_0x8 + 1;
                 for (int state = 0; state < stateCount; ++state) {
-                    GmIDInt const gmID = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[button].gmId_0x0;
+                    GmIDInt const gmID = DAT_UIButtonDefinedData.ButtonGmDataArray[button].gmId_0x0;
                     if (gmID == 0) {
                         continue;
                     }
-                    int const pictureInGm = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[button].pictureInGm_0x4;
+                    int const pictureInGm = DAT_UIButtonDefinedData.ButtonGmDataArray[button].pictureInGm_0x4;
                     if (pictureInGm == 0) {
                         continue;
                     }
-                    int const imageIndex = GMFirstPictureIndex::instance[gmID] + pictureInGm + state - 1;
-                    int const width = DAT_GMImageHeaders::instance.imh[imageIndex].width;
+                    int const imageIndex = GMFirstPictureIndex[gmID] + pictureInGm + state - 1;
+                    int const width = DAT_GMImageHeaders.imh[imageIndex].width;
                     if (width > maxWidth) {
                         maxWidth = width;
                     }
-                    int const height = DAT_GMImageHeaders::instance.imh[imageIndex].height;
+                    int const height = DAT_GMImageHeaders.imh[imageIndex].height;
                     if (height > maxHeight) {
                         maxHeight = height;
                     }
@@ -47,7 +47,7 @@ namespace UI {
             }
             this->dim2_intMinimal350_2 = maxHeight;
             this->dim1_intMinimal350_1 = maxWidth;
-            this->surfacePtr = (ushort*)MACRO_CALL(OpenSHC::OS_Func::_malloc)(maxHeight * maxWidth * sizeof(ushort));
+            this->surfacePtr = (ushort*)OpenSHC::OS::_malloc(maxHeight * maxWidth * sizeof(ushort));
         }
 
     }

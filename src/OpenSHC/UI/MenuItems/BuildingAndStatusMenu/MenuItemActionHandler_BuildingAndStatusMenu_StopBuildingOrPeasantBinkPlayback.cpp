@@ -16,10 +16,9 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00439890
             void MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback()
             {
-                if (DAT_BuildingsState::instance.DAT_IsBuildingOrPeasantBinkPlaying != FALSE) {
-                    DAT_BuildingsState::instance.DAT_IsBuildingOrPeasantBinkPlaying = FALSE;
-                    MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback,
-                        DAT_BinkControlState::ptr)(0);
+                if (DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying != FALSE) {
+                    DAT_BuildingsState.DAT_IsBuildingOrPeasantBinkPlaying = FALSE;
+                    DAT_BinkControlState.stopBinkPlayback(0);
                 }
             }
 

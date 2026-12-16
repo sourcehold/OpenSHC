@@ -30,109 +30,87 @@ namespace Synchrony {
     // FUNCTION: STRONGHOLDCRUSADER 0x0048FCB0
     void Commands::ResyncResumeCS()
     {
-        DAT_GameSynchronyState::instance.DAT_GameCommandArray[DAT_GameSynchronyState::instance.DAT_CurrentGameCommandID]
-            .time = 0;
-        DAT_GameSynchronyState::instance.DAT_CommandSize = 64;
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameCore::instance.uniqueGameObjectTracker, 4,
+        DAT_GameSynchronyState.DAT_GameCommandArray[DAT_GameSynchronyState.DAT_CurrentGameCommandID].time = 0;
+        DAT_GameSynchronyState.DAT_CommandSize = 64;
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan == OpenSHC::Synchrony::GCS_SCHEDULE_AND_SEND) {
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.uniqueGameObjectTracker, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&SEC_RNG::instance.currentNumber2, 4,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&SEC_RNG.currentNumber2, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&SEC_RNG::instance.index2, 4,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&SEC_RNG.index2, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_TileMapState::instance.SEC_Section1052, 4,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_TileMapState.SEC_Section1052, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_TileMapState::instance.SEC_Section1053, 4,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_TileMapState.SEC_Section1053, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_TileMapState::instance.SEC_Section1054, 4,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_TileMapState.SEC_Section1054, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_TileMapState::instance.moatTileCount, 4,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_TileMapState.moatTileCount, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_LandscapeState::instance.wind,
-                sizeof(DAT_LandscapeState::instance.wind), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_LandscapeState.wind,
+                sizeof(DAT_LandscapeState.wind), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
                 OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameCore::instance.mapTimeInTicks, 4,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.mapTimeInTicks, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-                DAT_GameSynchronyState::ptr)(&DAT_GameState::instance.gameTicksLoadBalancer, 4,
+            DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameState.gameTicksLoadBalancer, 4,
                 OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_SERIALIZE_INTO_PARAM_1);
-            DAT_GameSynchronyState::instance.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
+            DAT_GameSynchronyState.DAT_CommandActionPlan = OpenSHC::Synchrony::GCS_EXECUTE;
             return;
         }
-        if (DAT_GameSynchronyState::instance.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
+        if (DAT_GameSynchronyState.DAT_CommandActionPlan != OpenSHC::Synchrony::GCS_EXECUTE) {
             return;
         }
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&DAT_GameCore::instance.uniqueGameObjectTracker, 4,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.uniqueGameObjectTracker, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&SEC_RNG::instance.currentNumber2, 4,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&SEC_RNG.currentNumber2, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&SEC_RNG::instance.index2, 4,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&SEC_RNG.index2, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&DAT_TileMapState::instance.SEC_Section1052, 4,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_TileMapState.SEC_Section1052, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&DAT_TileMapState::instance.SEC_Section1053, 4,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_TileMapState.SEC_Section1053, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&DAT_TileMapState::instance.SEC_Section1054, 4,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_TileMapState.SEC_Section1054, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&DAT_TileMapState::instance.moatTileCount, 4,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_TileMapState.moatTileCount, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&DAT_LandscapeState::instance.wind, sizeof(DAT_LandscapeState::instance.wind),
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_LandscapeState.wind,
+            sizeof(DAT_LandscapeState.wind), OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS,
+            OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameCore.mapTimeInTicks, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&DAT_GameCore::instance.mapTimeInTicks, 4,
+        DAT_GameSynchronyState.serializeOrDeserializeCommandParameter(&DAT_GameState.gameTicksLoadBalancer, 4,
             OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::serializeOrDeserializeCommandParameter,
-            DAT_GameSynchronyState::ptr)(&DAT_GameState::instance.gameTicksLoadBalancer, 4,
-            OpenSHC::Synchrony::GCPL_FIXED_COMMAND_DATA_ADDRESS, OpenSHC::Synchrony::GCPRW_DESERIALIZE_FROM_PARAM1);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::collectCliffEdgeTilesForClimbData, DAT_TileMapState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::generateDustClouds, DAT_TileMapState::ptr)();
-        DAT_GameSynchronyState::instance.syncStatus = 3;
-        DAT_PathFindingState::instance.searchGeneration = 1;
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(DAT_TileMapState::instance.WalkLayer), 0, DAT_TileMapState::instance.WalkLayer);
+        DAT_TileMapState.collectCliffEdgeTilesForClimbData();
+        DAT_TileMapState.generateDustClouds();
+        DAT_GameSynchronyState.syncStatus = 3;
+        DAT_PathFindingState.searchGeneration = 1;
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(DAT_TileMapState.WalkLayer), 0, DAT_TileMapState.WalkLayer);
         for (int row = 0; row < 40; ++row) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateWildlifeGrid, DAT_WildlifeState::ptr)(row);
+            DAT_WildlifeState.updateWildlifeGrid(row);
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, DAT_MinimapViewState::ptr)(1);
-        DAT_EntityState::instance.maxEntityCount = 3000;
-        DAT_BuildingsState::instance.maxBuildingsCount = 2000;
-        DAT_LandscapeState::instance.maxTreeCount = 2000;
-        DAT_UnitsState::instance.maxUnitCount = 2500;
-        DAT_TileMapState::instance.currentMoatCount = 16000;
-        DAT_TileMapState::instance.maxPitchDitchCount = 4000;
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::processPeasantsForBuildings, DAT_GameState::ptr)();
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-        DAT_TileMapState::instance.field_0x554a30 = 1;
-        MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateWildlife, DAT_WildlifeState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateSection1034Info, DAT_WildlifeState::ptr)();
-        MACRO_CALL_MEMBER(OpenSHC::Map::WildlifeState_Func::updateNofFpoints, DAT_WildlifeState::ptr)();
-        if (DAT_GameSynchronyState::instance.isHost) {
-            DAT_GameSynchronyState::instance.announcementReceiveTime = timeGetTime();
-            DAT_GameSynchronyState::instance.announcementReceivedBool = FALSE;
+        DAT_MinimapViewState.triggerMinimapRedraw(1);
+        DAT_EntityState.maxEntityCount = 3000;
+        DAT_BuildingsState.maxBuildingsCount = 2000;
+        DAT_LandscapeState.maxTreeCount = 2000;
+        DAT_UnitsState.maxUnitCount = 2500;
+        DAT_TileMapState.currentMoatCount = 16000;
+        DAT_TileMapState.maxPitchDitchCount = 4000;
+        DAT_GameState.processPeasantsForBuildings();
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+        DAT_TileMapState.field_0x554a30 = 1;
+        DAT_WildlifeState.updateWildlife();
+        DAT_WildlifeState.updateSection1034Info();
+        DAT_WildlifeState.updateNofFpoints();
+        if (DAT_GameSynchronyState.isHost) {
+            DAT_GameSynchronyState.announcementReceiveTime = timeGetTime();
+            DAT_GameSynchronyState.announcementReceivedBool = FALSE;
         }
-        DAT_GameSynchronyState::instance.timeSkirmishGameStart = timeGetTime();
-        MACRO_CALL_MEMBER(
-            OpenSHC::Synchrony::GameSynchronyState_Func::recomputeHashesAndSendResync, DAT_GameSynchronyState::ptr)(1);
-        DAT_GameSynchronyState::instance.DAT_HashCountdown = 1;
-        for (int player = 0; player < countof(DAT_GameSynchronyState::instance.DAT_PlayerMatchTimes); ++player) {
-            DAT_GameSynchronyState::instance.DAT_PlayerMatchTimes[player] = player;
+        DAT_GameSynchronyState.timeSkirmishGameStart = timeGetTime();
+        DAT_GameSynchronyState.recomputeHashesAndSendResync(1);
+        DAT_GameSynchronyState.DAT_HashCountdown = 1;
+        for (int player = 0; player < countof(DAT_GameSynchronyState.DAT_PlayerMatchTimes); ++player) {
+            DAT_GameSynchronyState.DAT_PlayerMatchTimes[player] = player;
         }
     }
 

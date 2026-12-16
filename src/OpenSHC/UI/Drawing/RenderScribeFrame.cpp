@@ -26,33 +26,31 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x00433260
     void Drawing::RenderScribeFrame()
     {
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-        if (DAT_GameCore::instance.scribeAnimationFrame <= 0) {
-            DAT_GameCore::instance.scribeAnimationFrame = 1;
-        } else if (DAT_GameCore::instance.scribeAnimationFrame > 44) {
-            DAT_GameCore::instance.scribeAnimationFrame = 44;
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+        if (DAT_GameCore.scribeAnimationFrame <= 0) {
+            DAT_GameCore.scribeAnimationFrame = 1;
+        } else if (DAT_GameCore.scribeAnimationFrame > 44) {
+            DAT_GameCore.scribeAnimationFrame = 44;
         }
-        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-            OpenSHC::DE::SHCDE::GM_SCRIBE, DAT_GameCore::instance.scribeAnimationFrame,
-            DAT_MenuHandlerState::instance.x + 704, DAT_MenuHandlerState::instance.y + 399);
-        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-        if (DAT_GameCore::instance.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILD_MENU
-            || DAT_GameCore::instance.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
-            || DAT_GameCore::instance.isTimeHalted
-            || MACRO_CALL(OpenSHC::UI::DisplayElements_Func::GetIfDisplayElementStateNotZero)(
+        DAT_TextureRenderCoreObject.renderGM(OpenSHC::DE::SHCDE::GM_SCRIBE, DAT_GameCore.scribeAnimationFrame,
+            DAT_MenuHandlerState.x + 704, DAT_MenuHandlerState.y + 399);
+        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+        if (DAT_GameCore.currentMenuViewType != OpenSHC::UI::Enums::MVT_BUILD_MENU
+            || DAT_GameCore.activeMenuTab.tabType == OpenSHC::UI::Enums::BASMTT_SIEGETENT_BATTERINGRAM
+            || DAT_GameCore.isTimeHalted
+            || OpenSHC::UI::DisplayElements::GetIfDisplayElementStateNotZero(
                 OpenSHC::UI::Enums::DEID_KEEP_AND_GRANERY_PLACEMENT_INFO)) {
             return;
         }
-        int const textY = DAT_WindowAndDirectDraw::instance.resolutionY - 20;
-        int const textX = DAT_MenuHandlerState::instance.x + 292;
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameState::instance.mapAndTime.month),
+        int const textY = DAT_WindowAndDirectDraw.resolutionY - 20;
+        int const textX = DAT_MenuHandlerState.x + 292;
+        DAT_TextManagerObject.renderInGameTextWithShadow(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                OpenSHC::DE::SHCDE::TEXT_MONTHS, DAT_GameState.mapAndTime.month),
             textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, FALSE, 0);
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-            DAT_GameState::instance.mapAndTime.year, DAT_MenuHandlerState::instance.x + 296,
-            DAT_WindowAndDirectDraw::instance.resolutionY - 20, OpenSHC::Text::TTA_LEFT,
-            OpenSHC::Rendering::Colors::COL_B8EEFB, 0, 18, TRUE, 0);
+        DAT_TextManagerObject.renderNumber2(DAT_GameState.mapAndTime.year, DAT_MenuHandlerState.x + 296,
+            DAT_WindowAndDirectDraw.resolutionY - 20, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_B8EEFB,
+            0, 18, TRUE, 0);
     }
 
 }

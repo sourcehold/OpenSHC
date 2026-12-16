@@ -24,22 +24,18 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00420A30
     void Buildings::UpdateDogCage()
     {
-        MACRO_CALL_MEMBER(OpenSHC::Game::GameStateStructures_Func::addBuildingInRegistry, DAT_GameState::ptr)(
-            DAT_CurrentBuildingID::instance);
-        int const buildingID = DAT_CurrentBuildingID::instance;
-        DAT_GameState::instance
-            .playerDataArray[DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].owner]
-            .dogCageCount += 1;
+        DAT_GameState.addBuildingInRegistry(DAT_CurrentBuildingID);
+        int const buildingID = DAT_CurrentBuildingID;
+        DAT_GameState.playerDataArray[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].owner].dogCageCount += 1;
         int unitCount = 0;
         int dogCount = 0;
         for (int i = 0; i < 4; ++i) {
-            int const unitID = DAT_BuildingsState::instance.buildings[buildingID].insideUnitID[i];
+            int const unitID = DAT_BuildingsState.buildings[buildingID].insideUnitID[i];
             if (unitID != 0
-                && DAT_BuildingsState::instance.buildings[buildingID].insideUnitUID[i]
-                    == DAT_UnitsState::instance.units[unitID].uid) {
+                && DAT_BuildingsState.buildings[buildingID].insideUnitUID[i] == DAT_UnitsState.units[unitID].uid) {
                 ++unitCount;
                 // Unit state 210 has no UnitState constant.
-                if (DAT_UnitsState::instance.units[unitID].state.generic == 210) {
+                if (DAT_UnitsState.units[unitID].state.generic == 210) {
                     ++dogCount;
                 }
             }
@@ -47,37 +43,35 @@ namespace Map {
         if (unitCount != 0) {
             if (dogCount != 0) {
                 // assignment via a local stack pointer is required for a closer match
-                int* displayOwnerFlagPtr = &DAT_BuildingsState::instance.buildings[buildingID].displayOwnerFlag;
+                int* displayOwnerFlagPtr = &DAT_BuildingsState.buildings[buildingID].displayOwnerFlag;
                 *displayOwnerFlagPtr = 0;
-                DAT_BuildingsState::instance.buildings[buildingID].renderBlendStrength = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::updateBuildingSignpostCounter,
-                    DAT_BuildingsState::ptr)(buildingID, 1);
+                DAT_BuildingsState.buildings[buildingID].renderBlendStrength = 0;
+                DAT_BuildingsState.updateBuildingSignpostCounter(buildingID, 1);
                 // assignment via a local stack pointer is required for a closer match
-                short* renderAnimationPtr2 = &DAT_BuildingsState::instance.buildings[buildingID].renderAnimation;
+                short* renderAnimationPtr2 = &DAT_BuildingsState.buildings[buildingID].renderAnimation;
                 *renderAnimationPtr2 = 1;
-                DAT_BuildingsState::instance.buildings[buildingID].animationFrame
-                    = (char)DAT_BuildingDefinedData::instance
-                          .DogCageAnimationFrames[DAT_BuildingsState::instance.buildings[buildingID].animationIndex];
-                if (DAT_BuildingsState::instance.buildings[buildingID].animationFrame <= 0) {
+                DAT_BuildingsState.buildings[buildingID].animationFrame
+                    = (char)DAT_BuildingDefinedData
+                          .DogCageAnimationFrames[DAT_BuildingsState.buildings[buildingID].animationIndex];
+                if (DAT_BuildingsState.buildings[buildingID].animationFrame <= 0) {
                     // assignment via a local stack pointer is required for a closer match
-                    short* animationIndexPtr = &DAT_BuildingsState::instance.buildings[buildingID].animationIndex;
+                    short* animationIndexPtr = &DAT_BuildingsState.buildings[buildingID].animationIndex;
                     *animationIndexPtr = 0;
-                    DAT_BuildingsState::instance.buildings[buildingID].animationFrame = 1;
+                    DAT_BuildingsState.buildings[buildingID].animationFrame = 1;
                 }
             } else {
                 // assignment via a local stack pointer is required for a closer match
-                short* renderAnimationPtr5 = &DAT_BuildingsState::instance.buildings[buildingID].renderAnimation;
+                short* renderAnimationPtr5 = &DAT_BuildingsState.buildings[buildingID].renderAnimation;
                 *renderAnimationPtr5 = 0;
-                DAT_BuildingsState::instance.buildings[buildingID].displayOwnerFlag = 0;
+                DAT_BuildingsState.buildings[buildingID].displayOwnerFlag = 0;
             }
         } else {
             // assignment via a local stack pointer is required for 100% match
-            short* renderAnimationPtr = &DAT_BuildingsState::instance.buildings[buildingID].renderAnimation;
+            short* renderAnimationPtr = &DAT_BuildingsState.buildings[buildingID].renderAnimation;
             *renderAnimationPtr = 0;
-            DAT_BuildingsState::instance.buildings[buildingID].displayOwnerFlag = 0;
-            DAT_TileMapState::instance.showNoRubbleWhenDestroyingBuilding = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding, DAT_BuildingsState::ptr)(
-                buildingID);
+            DAT_BuildingsState.buildings[buildingID].displayOwnerFlag = 0;
+            DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;
+            DAT_BuildingsState.destroyBuilding(buildingID);
         }
     }
 

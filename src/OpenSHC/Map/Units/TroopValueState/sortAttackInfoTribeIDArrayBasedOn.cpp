@@ -22,86 +22,83 @@ namespace Map {
             AI::Tribes::AITribeTypeInt const* _pPriority;
             AI::Tribes::AITribeTypeInt const* _tribeTypePriority;
             if (someTribeTypeIdentifier == 1010) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x21c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x21c;
             } else if (someTribeTypeIdentifier == 1011) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x44c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x44c;
             } else if (someTribeTypeIdentifier == 1012) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x35c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x35c;
             } else if (someTribeTypeIdentifier == 1018) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x4ec;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x4ec;
             } else if (someTribeTypeIdentifier == 1040) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x3ac;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x3ac;
             } else if (someTribeTypeIdentifier == 1045) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x3fc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x3fc;
             } else if (someTribeTypeIdentifier == 7) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x12c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x12c;
             } else if (someTribeTypeIdentifier == 5) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x17c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x17c;
             } else if (someTribeTypeIdentifier == 1014) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x26c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x26c;
             } else if (someTribeTypeIdentifier == 1047) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x99c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x99c;
             } else if (someTribeTypeIdentifier == 1043) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x2bc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x2bc;
             } else if (someTribeTypeIdentifier == 1044) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x30c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x30c;
             } else if (someTribeTypeIdentifier == 1013) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x53c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x53c;
             } else if (someTribeTypeIdentifier == 1019) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x58c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x58c;
             } else if (someTribeTypeIdentifier == 1025) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x5dc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x5dc;
             } else if (someTribeTypeIdentifier == 1021) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x62c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x62c;
             } else if (someTribeTypeIdentifier == 1046) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x67c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x67c;
             } else if (someTribeTypeIdentifier == 1020) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x7bc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x7bc;
             } else if (someTribeTypeIdentifier == 1049) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x80c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x80c;
             } else if (someTribeTypeIdentifier == 1050) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x71c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x71c;
             } else if (someTribeTypeIdentifier == 1051) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x71c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x71c;
             } else if (someTribeTypeIdentifier == 1048) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x85c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x85c;
             } else if (someTribeTypeIdentifier == 1054) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x8fc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x8fc;
             } else if (someTribeTypeIdentifier == 1042) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x8ac;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x8ac;
             } else if (someTribeTypeIdentifier == 1016) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x6cc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x6cc;
             } else if (someTribeTypeIdentifier == 1017) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x76c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x76c;
             } else if (someTribeTypeIdentifier == 1015) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x49c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x49c;
             } else if (someTribeTypeIdentifier == 1041) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x94c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x94c;
             } else if (someTribeTypeIdentifier == 1023) {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x1cc;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x1cc;
             } else {
-                _tribeTypePriority = DAT_AttackInfoDefinedData::instance.field_0x17c;
+                _tribeTypePriority = DAT_AttackInfoDefinedData.field_0x17c;
             }
             for (int i = 0; i < 50; ++i) {
-                DAT_TroopValueState::instance.attackInfo.tribeIDArray[i] = 0;
-                DAT_TroopValueState::instance.attackInfo.tribeRelatedArrayValue0UpTo12[i] = 12;
+                DAT_TroopValueState.attackInfo.tribeIDArray[i] = 0;
+                DAT_TroopValueState.attackInfo.tribeRelatedArrayValue0UpTo12[i] = 12;
             }
             int tribeID = 1;
-            DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = 0;
-            for (; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
-                if (DAT_TribesState::instance.tribes[tribeID].tribeState
-                    && DAT_TribesState::instance.tribes[tribeID].tribeState != 3
-                    && DAT_GameSynchronyState::instance
-                            .currentPlayerFullIDArray[DAT_TribesState::instance.tribes[tribeID].owner]
-                        == -1
-                    && DAT_TribesState::instance.tribes[tribeID].attackWave == attackWave
-                    && DAT_TribesState::instance.tribes[tribeID].attackInfo_someCounter1
-                        != DAT_TroopValueState::instance.attackInfo.someCounter1
-                    && DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType != 1040
-                    && DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType != 1045) {
-                    DAT_TroopValueState::instance.attackInfo
-                        .tribeIDArray[DAT_TroopValueState::instance.attackInfo.tribeIDArraySize] = tribeID;
-                    DAT_TroopValueState::instance.attackInfo.tribeIDArraySize++;
+            DAT_TroopValueState.attackInfo.tribeIDArraySize = 0;
+            for (; tribeID < countof(DAT_TribesState.tribes); ++tribeID) {
+                if (DAT_TribesState.tribes[tribeID].tribeState && DAT_TribesState.tribes[tribeID].tribeState != 3
+                    && DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_TribesState.tribes[tribeID].owner] == -1
+                    && DAT_TribesState.tribes[tribeID].attackWave == attackWave
+                    && DAT_TribesState.tribes[tribeID].attackInfo_someCounter1
+                        != DAT_TroopValueState.attackInfo.someCounter1
+                    && DAT_TribesState.tribes[tribeID].tribeBehaviorType != 1040
+                    && DAT_TribesState.tribes[tribeID].tribeBehaviorType != 1045) {
+                    DAT_TroopValueState.attackInfo.tribeIDArray[DAT_TroopValueState.attackInfo.tribeIDArraySize]
+                        = tribeID;
+                    DAT_TroopValueState.attackInfo.tribeIDArraySize++;
                 }
             }
             if (shrinkSize <= 0 || tribeSizeSumLimit <= 0) {
@@ -110,11 +107,11 @@ namespace Map {
             BOOLEnum swapped;
             do {
                 swapped = FALSE;
-                for (int index = 0; index < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize - 1; index++) {
-                    int const next = DAT_TroopValueState::instance.attackInfo.tribeIDArray[index + 1];
-                    int const current = DAT_TroopValueState::instance.attackInfo.tribeIDArray[index];
-                    int const currentTribeType = DAT_TribesState::instance.tribes[current].tribeType;
-                    int const nextTribeType = DAT_TribesState::instance.tribes[next].tribeType;
+                for (int index = 0; index < DAT_TroopValueState.attackInfo.tribeIDArraySize - 1; index++) {
+                    int const next = DAT_TroopValueState.attackInfo.tribeIDArray[index + 1];
+                    int const current = DAT_TroopValueState.attackInfo.tribeIDArray[index];
+                    int const currentTribeType = DAT_TribesState.tribes[current].tribeType;
+                    int const nextTribeType = DAT_TribesState.tribes[next].tribeType;
                     int currentValue = 0;
                     _pPriority = _tribeTypePriority + 2;
                     do {
@@ -175,15 +172,13 @@ namespace Map {
                     } while (nextValue < 12);
                     if (nextValue < currentValue) {
                         swapped = TRUE;
-                        DAT_TroopValueState::instance.attackInfo.tribeIDArray[index] = next;
-                        DAT_TroopValueState::instance.attackInfo.tribeIDArray[index + 1] = current;
+                        DAT_TroopValueState.attackInfo.tribeIDArray[index] = next;
+                        DAT_TroopValueState.attackInfo.tribeIDArray[index + 1] = current;
                     }
                 }
             } while (swapped);
-            for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize; i++) {
-                int const tribeType
-                    = DAT_TribesState::instance.tribes[DAT_TroopValueState::instance.attackInfo.tribeIDArray[i]]
-                          .tribeType;
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.tribeIDArraySize; i++) {
+                int const tribeType = DAT_TribesState.tribes[DAT_TroopValueState.attackInfo.tribeIDArray[i]].tribeType;
                 int value = 0;
                 _pPriority = _tribeTypePriority + 2;
                 do {
@@ -213,18 +208,18 @@ namespace Map {
                     value += 6;
                     _pPriority += 6;
                 } while (value < 12);
-                DAT_TroopValueState::instance.attackInfo.tribeRelatedArrayValue0UpTo12[i] = value;
+                DAT_TroopValueState.attackInfo.tribeRelatedArrayValue0UpTo12[i] = value;
             }
             int tribeSizeSum = 0;
-            for (int i = 0; i < DAT_TroopValueState::instance.attackInfo.tribeIDArraySize; i++) {
-                int const tribeID = DAT_TroopValueState::instance.attackInfo.tribeIDArray[i];
+            for (int i = 0; i < DAT_TroopValueState.attackInfo.tribeIDArraySize; i++) {
+                int const tribeID = DAT_TroopValueState.attackInfo.tribeIDArray[i];
                 if (tribeSizeSum > tribeSizeSumLimit) {
-                    DAT_TroopValueState::instance.attackInfo.tribeRelatedArrayValue0UpTo12[i] = 12;
+                    DAT_TroopValueState.attackInfo.tribeRelatedArrayValue0UpTo12[i] = 12;
                 }
-                tribeSizeSum += DAT_TribesState::instance.tribes[tribeID].size;
+                tribeSizeSum += DAT_TribesState.tribes[tribeID].size;
             }
-            if (DAT_TroopValueState::instance.attackInfo.tribeIDArraySize > shrinkSize) {
-                DAT_TroopValueState::instance.attackInfo.tribeIDArraySize = shrinkSize;
+            if (DAT_TroopValueState.attackInfo.tribeIDArraySize > shrinkSize) {
+                DAT_TroopValueState.attackInfo.tribeIDArraySize = shrinkSize;
             }
         }
 

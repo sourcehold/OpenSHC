@@ -25,34 +25,33 @@ namespace Map {
             int _tile = this->units[unitID].tile;
             int _bestEnemyUnitID = 0;
             int _minDistance = 1000;
-            dword _areaOfUnit = DAT_TileMapState::instance.PathConnectionLayer[_tile];
-            if ((DAT_TileMapState::instance.LogicLayer[_tile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
-                for (int i = 0; i < DAT_GameState::instance.playerDataArray[_owner].enemies; ++i) {
-                    int _enemyUnitID = DAT_GameState::instance.playerDataArray[_owner].enemyIDArray[i];
+            dword _areaOfUnit = DAT_TileMapState.PathConnectionLayer[_tile];
+            if ((DAT_TileMapState.LogicLayer[_tile] & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
+                for (int i = 0; i < DAT_GameState.playerDataArray[_owner].enemies; ++i) {
+                    int _enemyUnitID = DAT_GameState.playerDataArray[_owner].enemyIDArray[i];
                     if (this->units[_enemyUnitID].unitType != OpenSHC::Map::Units::UT_E_LADDER) {
                         continue;
                     }
                     if (this->units[_enemyUnitID].state.generic != OpenSHC::Map::Units::States::US_STATE_3Unk) {
                         continue;
                     }
-                    if (!MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isUsableClimbWithinArea,
-                            DAT_PathFindingState::ptr)(_areaOfUnit, this->units[_enemyUnitID].wallDataID)) {
+                    if (!DAT_PathFindingState.isUsableClimbWithinArea(
+                            _areaOfUnit, this->units[_enemyUnitID].wallDataID)) {
                         continue;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findPositionForGivenClimbArea,
-                        DAT_PathFindingState::ptr)(
+                    DAT_PathFindingState.findPositionForGivenClimbArea(
                         _areaOfUnit, this->units[_enemyUnitID].x, this->units[_enemyUnitID].y);
                     int _distanceX;
-                    if (_unitX > DAT_PathFindingState::instance.climbX) {
-                        _distanceX = _unitX - DAT_PathFindingState::instance.climbX;
+                    if (_unitX > DAT_PathFindingState.climbX) {
+                        _distanceX = _unitX - DAT_PathFindingState.climbX;
                     } else {
-                        _distanceX = DAT_PathFindingState::instance.climbX - _unitX;
+                        _distanceX = DAT_PathFindingState.climbX - _unitX;
                     }
                     int _distanceY;
-                    if (_unitY > DAT_PathFindingState::instance.climbY) {
-                        _distanceY = _unitY - DAT_PathFindingState::instance.climbY;
+                    if (_unitY > DAT_PathFindingState.climbY) {
+                        _distanceY = _unitY - DAT_PathFindingState.climbY;
                     } else {
-                        _distanceY = DAT_PathFindingState::instance.climbY - _unitY;
+                        _distanceY = DAT_PathFindingState.climbY - _unitY;
                     }
                     if (_distanceX < _distanceY) {
                         /* stores the largest distance into _distanceX */
@@ -62,10 +61,10 @@ namespace Map {
                         _distanceX += 10;
                     }
                     if (_distanceX < _minDistance) {
-                        this->climbX2 = DAT_PathFindingState::instance.climbX;
+                        this->climbX2 = DAT_PathFindingState.climbX;
                         _minDistance = _distanceX;
                         _bestEnemyUnitID = _enemyUnitID;
-                        this->climbY2 = DAT_PathFindingState::instance.climbY;
+                        this->climbY2 = DAT_PathFindingState.climbY;
                     }
                 }
                 if (_bestEnemyUnitID != 0) {

@@ -16,9 +16,9 @@ namespace UI {
         if (this->activeModalDialogID == OpenSHC::UI::Enums::MMT_NONE) {
             return;
         }
-        if (MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::getAreWeInAInGameMenu, DAT_GameCore::ptr)()) {
-            *xPtr = this->modalMenu.x + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX;
-            *yPtr = this->modalMenu.y + DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY;
+        if (DAT_GameCore.getAreWeInAInGameMenu()) {
+            *xPtr = this->modalMenu.x + DAT_ViewportRenderState.viewportState.currentCameraOffsetX;
+            *yPtr = this->modalMenu.y + DAT_ViewportRenderState.viewportState.currentCameraOffsetY;
         } else {
             *xPtr = this->modalMenu.x;
             *yPtr = this->modalMenu.y;

@@ -13,8 +13,8 @@ namespace Game {
                 this->playerDataArray[playerID].currentResources[resourceType] = 0;
             }
         }
-        DAT_GameState::instance.mapAndTime.skirmishStrongWalls = 0;
-        DAT_GameState::instance.mapAndTime.skirmishAlliances = 0;
+        DAT_GameState.mapAndTime.skirmishStrongWalls = 0;
+        DAT_GameState.mapAndTime.skirmishAlliances = 0;
     }
 
 }

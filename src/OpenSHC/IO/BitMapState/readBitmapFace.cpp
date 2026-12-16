@@ -17,7 +17,7 @@ namespace IO {
     // FUNCTION: STRONGHOLDCRUSADER 0x0046C5A0
     void BitMapState::readBitmapFace(unsigned char* surface, int x, int y, int faceIndex)
     {
-        unsigned char (*copySurface)[16][8] = (unsigned char (*)[16][8])MACRO_CALL(OS_Func::_malloc)(BC_FACE_SIZE);
+        unsigned char (*copySurface)[16][8] = (unsigned char (*)[16][8])OS::_malloc(BC_FACE_SIZE);
         unsigned char* copySurfaceOrigin = (unsigned char*)copySurface;
 
         unsigned int stride16bit = this->stride16bit;
@@ -31,11 +31,10 @@ namespace IO {
                 }
             }
         }
-        DAT_TextureRenderCoreObject::instance.bitmapFaceSizes[faceIndex] = BC_FACE_SIZE;
-        MACRO_CALL(OS_Func::_memcpy)(
-            (void*)((int)DAT_TextureRenderCoreObject::instance.bitmapsFaces_0x94 + faceIndex * BC_FACE_SIZE),
+        DAT_TextureRenderCoreObject.bitmapFaceSizes[faceIndex] = BC_FACE_SIZE;
+        OS::_memcpy((void*)((int)DAT_TextureRenderCoreObject.bitmapsFaces_0x94 + faceIndex * BC_FACE_SIZE),
             copySurfaceOrigin, BC_FACE_SIZE);
-        MACRO_CALL(OS_Func::_free_base)(copySurfaceOrigin);
+        OS::_free_base(copySurfaceOrigin);
     }
 
 }

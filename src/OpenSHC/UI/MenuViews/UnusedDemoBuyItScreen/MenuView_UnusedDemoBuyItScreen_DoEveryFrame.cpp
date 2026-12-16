@@ -14,15 +14,10 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004266A0
             void MenuView_UnusedDemoBuyItScreen_DoEveryFrame()
             {
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                    DAT_TextureRenderCoreObject::ptr)(0,
-                    (DAT_WindowAndDirectDraw::instance.resolutionX
-                        - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
-                            / 2
-                        + INT_00b960e0::instance,
-                    (DAT_WindowAndDirectDraw::instance.resolutionY
-                        - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
-                        / 2);
+                DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
+                    (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2
+                        + INT_00b960e0,
+                    (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height) / 2);
             }
 
         }

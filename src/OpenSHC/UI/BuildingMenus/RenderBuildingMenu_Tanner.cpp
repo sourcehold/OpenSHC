@@ -32,30 +32,27 @@ namespace UI {
         int fontSize = 16;
         BGR24 color = 0;
         TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-        int yOrWorkerID = DAT_MenuHandlerState::instance.y + 467;
-        int x = DAT_MenuHandlerState::instance.x + 25;
+        int yOrWorkerID = DAT_MenuHandlerState.y + 467;
+        int x = DAT_MenuHandlerState.x + 25;
         // "Tanner's Workshop"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_TANNERS_WORKSHOP, 0),
-            x, yOrWorkerID, alignment, color, fontSize, paused, blendStrength);
-        yOrWorkerID = (int)DAT_BuildingsState::instance.buildings[DAT_BuildingsState::instance.menuSelectedBuildingID]
-                          .workerID[0];
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_TANNERS_WORKSHOP, 0), x,
+            yOrWorkerID, alignment, color, fontSize, paused, blendStrength);
+        yOrWorkerID = (int)DAT_BuildingsState.buildings[DAT_BuildingsState.menuSelectedBuildingID].workerID[0];
         if ((yOrWorkerID != 0)
-            && (DAT_UnitsState::instance.units[yOrWorkerID].state.generic == OpenSHC::Map::Units::States::US_IDLEUnk)) {
-            paused = MACRO_CALL(OpenSHC::Map::Units_Func::CheckUnitProductionPaused)(yOrWorkerID);
+            && (DAT_UnitsState.units[yOrWorkerID].state.generic == OpenSHC::Map::Units::States::US_IDLEUnk)) {
+            paused = OpenSHC::Map::Units::CheckUnitProductionPaused(yOrWorkerID);
             if (paused == FALSE) {
                 blendStrength = 0;
                 paused = FALSE;
                 fontSize = 18;
                 color = 0;
                 alignment = OpenSHC::Text::TTA_LEFT;
-                yOrWorkerID = DAT_MenuHandlerState::instance.y + 510;
-                x = DAT_MenuHandlerState::instance.x + 175;
+                yOrWorkerID = DAT_MenuHandlerState.y + 510;
+                x = DAT_MenuHandlerState.x + 175;
                 // "Not producing - No Cows"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 13),
+                DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                             OpenSHC::DE::SHCDE::TEXT_IN_BLACKSMITHS_WORKSHOP, 13),
                     x, yOrWorkerID, alignment, color, fontSize, paused, blendStrength);
             }
         }

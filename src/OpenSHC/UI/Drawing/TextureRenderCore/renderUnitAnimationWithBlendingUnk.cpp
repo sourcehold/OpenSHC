@@ -32,14 +32,13 @@ namespace UI {
             int lineBytes;
             int heightStart;
             int heightEnd;
-            if (DAT_RenderedUnitOwner::instance == 1) {
-                DAT_RenderedUnitOwner::instance = 4;
-            } else if (DAT_RenderedUnitOwner::instance == 4) {
-                DAT_RenderedUnitOwner::instance = 1;
+            if (DAT_RenderedUnitOwner == 1) {
+                DAT_RenderedUnitOwner = 4;
+            } else if (DAT_RenderedUnitOwner == 4) {
+                DAT_RenderedUnitOwner = 1;
             }
-            short* colorPalette = this->gmFileHeaderColorpaletteArray[DAT_CurrentlyRenderedSpriteID::instance]
-                                      .colorPalette[DAT_BlendingDefinedData::instance
-                                              .PlayerSlotUnitColor[DAT_RenderedUnitOwner::instance]];
+            short* colorPalette = this->gmFileHeaderColorpaletteArray[DAT_CurrentlyRenderedSpriteID]
+                                      .colorPalette[DAT_BlendingDefinedData.PlayerSlotUnitColor[DAT_RenderedUnitOwner]];
             if (height <= 0) {
                 return;
             }
@@ -50,27 +49,26 @@ namespace UI {
                 return;
             }
             // The last filter entry is still zero until the filter arrays are built
-            if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::InitBlendFilterArraysUnk)();
+            if (DAT_BlendFilterArrays[32][31][0] == 0) {
+                OpenSHC::UI::Drawing::InitBlendFilterArraysUnk();
             }
             // The asm weighs the destination with one row and the drawn colour with the other
-            short* const dstFilter = DAT_BlendFilterArrays::instance[blendStrengthUnk][0];
-            short* const srcFilter = DAT_BlendFilterArrays::instance[32 - blendStrengthUnk][0];
+            short* const dstFilter = DAT_BlendFilterArrays[blendStrengthUnk][0];
+            short* const srcFilter = DAT_BlendFilterArrays[32 - blendStrengthUnk][0];
             // From here blendStrengthUnk holds the line step the asm adds per row, in its own slot as in the original
-            if (!DAT_TextureRenderCoreObject::instance.isZoom2) {
+            if (!DAT_TextureRenderCoreObject.isZoom2) {
                 if (this->drawBufferChoiceValue != OpenSHC::Rendering::Enums::RT_SCREEN_MENU) {
-                    DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                        = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                    DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                     // The map surface is 4056 pixels wide; the heights after the steps (before them loses the match)
                     blendStrengthUnk = 4056 * 2;
                     lineBytes = 4056 * 2;
                     heightStart = this->mapGameSurfaceHeightRange.start;
                     heightEnd = this->mapGameSurfaceHeightRange.end;
                 } else {
-                    DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                        = DAT_WindowAndDirectDraw::instance.surfacePointer_screenMenu;
-                    blendStrengthUnk = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
-                    lineBytes = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
+                    DAT_TextureRenderCoreObject.currentRenderSurface
+                        = DAT_WindowAndDirectDraw.surfacePointer_screenMenu;
+                    blendStrengthUnk = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
+                    lineBytes = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
                     heightStart = this->screenMenuSurfaceHeightRange.start;
                     heightEnd = this->screenMenuSurfaceHeightRange.end;
                 }
@@ -80,11 +78,11 @@ namespace UI {
                         return;
                     }
                 }
-                if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_555) {
+                if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_555) {
                     // clang-format off
                     __asm {
                         mov esi, imageAddress
-                        mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                        mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                         mov eax, xPosition
                         cmp eax, 0
                         jl done_555
@@ -275,7 +273,7 @@ namespace UI {
                 // clang-format off
                 __asm {
                     mov esi, imageAddress
-                    mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                    mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                     mov eax, xPosition
                     cmp eax, 0
                     jl done_565
@@ -447,8 +445,7 @@ namespace UI {
                 int columnOffset;
                 // The zoomed-out loops skip odd columns: the parity first (after the heights loses the match)
                 int const startColumnParity = xPosition & 1;
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                 blendStrengthUnk = 4056 * 2;
                 lineBytes = 4056 * 2;
                 heightStart = this->mapGameSurfaceHeightRange.start;
@@ -459,11 +456,11 @@ namespace UI {
                         return;
                     }
                 }
-                if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_555) {
+                if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_555) {
                     // clang-format off
                     __asm {
                         mov esi, imageAddress
-                        mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                        mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                         mov eax, xPosition
                         cmp eax, 0
                         jl done_zoomed_555
@@ -698,7 +695,7 @@ namespace UI {
                 // clang-format off
                 __asm {
                     mov esi, imageAddress
-                    mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                    mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                     mov eax, xPosition
                     cmp eax, 0
                     jl done_zoomed_565

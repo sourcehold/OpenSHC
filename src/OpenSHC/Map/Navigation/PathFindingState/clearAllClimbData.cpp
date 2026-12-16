@@ -9,7 +9,7 @@ namespace Map {
         {
             this->numberOfClimbTeleports = 0;
             for (int climbID = 0; climbID < countof(this->climbData); ++climbID) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::clearClimbData, this)(climbID);
+                this->clearClimbData(climbID);
             }
         }
 

@@ -14,22 +14,21 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x004595D0
     int GameStateStructures::singlePlayerHasKeepAndGranaryCheck()
     {
-        int currentPlayerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-        if (DAT_GameCore::instance.gameMode_2 == GM_EDITOR) {
+        int currentPlayerSlotID = DAT_GameSynchronyState.currentPlayerSlotID;
+        if (DAT_GameCore.gameMode_2 == GM_EDITOR) {
             return 1;
         }
-        if (DAT_GameCore::instance.gameMode_2 == GM_SIEGE_THAT) {
+        if (DAT_GameCore.gameMode_2 == GM_SIEGE_THAT) {
             return 1;
         }
-        if ((DAT_GameCore::instance.gameMode_2 == GM_BUILDERUnk
-                || DAT_GameCore::instance.gameMode_2 == GM_CRUSADER_TUTORIAL)
+        if ((DAT_GameCore.gameMode_2 == GM_BUILDERUnk || DAT_GameCore.gameMode_2 == GM_CRUSADER_TUTORIAL)
             && currentPlayerSlotID == 2) {
             return 1;
         }
         if (this->mapAndTime.singlePlayerHasKeepAndGranary) {
             return 1;
         }
-        if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY) {
             return 1;
         }
         if (this->playerDataArray[currentPlayerSlotID].buildingEntryInfos[Player::Enums::BEIE_KEEP].id == 0) {

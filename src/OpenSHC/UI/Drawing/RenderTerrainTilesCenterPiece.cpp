@@ -21,31 +21,26 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x00452900
     void Drawing::RenderTerrainTilesCenterPiece()
     {
-        // The asm below names these two globals, which inline asm can only do once C++ code has instantiated them;
-        // sizeof does that without generating any code.
-        (void)sizeof(DAT_WindowAndDirectDraw::instance);
-        (void)sizeof(DAT_RenderMap_DrawSomeX::instance);
-        int const drawY
-            = DAT_RenderMap_DrawSomeY::instance + (INT_00ed3154::instance - DAT_RenderMap_YOffset::instance);
-        if (drawY >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end
-            || drawY < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start) {
+        int const drawY = DAT_RenderMap_DrawSomeY + (INT_00ed3154 - DAT_RenderMap_YOffset);
+        if (drawY >= DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end
+            || drawY < DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start) {
             return;
         }
-        char* const source = DAT_GMImageOffsets::instance[DAT_GmImageAddressToBeRendered::instance]
-            + (char*)DAT_TextureRenderCoreObject::instance.gmProcessedImageData;
-        if (!DAT_TextureRenderCoreObject::instance.isZoom2) {
+        char* const source = DAT_GMImageOffsets[DAT_GmImageAddressToBeRendered]
+            + (char*)DAT_TextureRenderCoreObject.gmProcessedImageData;
+        if (!DAT_TextureRenderCoreObject.isZoom2) {
             // clang-format off
             __asm {
                 mov esi, source
-                mov edi, DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame
-                mov eax, DAT_RenderMap_DrawSomeX::instance
+                mov edi, DAT_WindowAndDirectDraw.surfacePointer_mapGame
+                mov eax, DAT_RenderMap_DrawSomeX
                 add eax, eax
                 add edi, eax
                 mov eax, drawY
                 mov edx, MAP_ROW
                 mul edx
                 add edi, eax
-                mov DAT_WindowAndDirectDraw::instance.unknownSpecificPointer, edi
+                mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
                 mov eax, dword ptr [esi]
                 mov ebx, dword ptr [esi + 4]
                 mov ecx, dword ptr [esi + 8]
@@ -309,8 +304,8 @@ namespace UI {
         // clang-format off
         __asm {
             mov esi, source
-            mov edi, DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame
-            mov eax, DAT_RenderMap_DrawSomeX::instance
+            mov edi, DAT_WindowAndDirectDraw.surfacePointer_mapGame
+            mov eax, DAT_RenderMap_DrawSomeX
             and eax, 0xfffffffe
             add edi, eax
             mov eax, drawY
@@ -319,7 +314,7 @@ namespace UI {
             mov edx, MAP_ROW
             mul edx
             add edi, eax
-            mov DAT_WindowAndDirectDraw::instance.unknownSpecificPointer, edi
+            mov DAT_WindowAndDirectDraw.unknownSpecificPointer, edi
             and ebx, 1
             cmp ebx, 0
             jne odd_row

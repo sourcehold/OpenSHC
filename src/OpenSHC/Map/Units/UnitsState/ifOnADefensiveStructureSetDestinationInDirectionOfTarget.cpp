@@ -19,13 +19,13 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00540040
         BOOLEnum UnitsState::ifOnADefensiveStructureSetDestinationInDirectionOfTarget(int unitID)
         {
-            int _buildingID = DAT_TileMapState::instance.BuildingLayer[DAT_UnitsState::instance.units[unitID].tile];
+            int _buildingID = DAT_TileMapState.BuildingLayer[DAT_UnitsState.units[unitID].tile];
             int _freeTileX = -1;
             int _freeTileY = -1;
             if (_buildingID == 0) {
                 return FALSE;
             }
-            switch (DAT_BuildingsState::instance.buildings[_buildingID].buildingType) {
+            switch (DAT_BuildingsState.buildings[_buildingID].buildingType) {
             case OpenSHC::Map::Buildings::BT_MANORHOUSE:
             case OpenSHC::Map::Buildings::BT_STONEKEEP:
             case OpenSHC::Map::Buildings::BT_STRONGHOLD:
@@ -45,38 +45,27 @@ namespace Map {
             }
             int _targetX;
             int _targetY;
-            if (DAT_UnitsState::instance.units[unitID].targetingType == OpenSHC::Map::Units::UIT_LIGHT_PITCH) {
-                _targetX = DAT_TileMapState::instance
-                               .pitchDitches[DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID]
-                               .x;
-                _targetY = DAT_TileMapState::instance
-                               .pitchDitches[DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID]
-                               .y;
-            } else if (DAT_UnitsState::instance.units[unitID].targetingType
-                == OpenSHC::Map::Units::UIT_ATTACK_BUILDING) {
-                _targetX = DAT_BuildingsState::instance
-                               .buildings[DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID]
-                               .x;
-                _targetY = DAT_BuildingsState::instance
-                               .buildings[DAT_UnitsState::instance.units[unitID].targetID_OR_targetBuildingID]
-                               .y;
-            } else if (DAT_UnitsState::instance.units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_LAND
-                || DAT_UnitsState::instance.units[unitID].shootTargetedUnit == -2) {
-                _targetX = DAT_UnitsState::instance.units[unitID].shootTargetMicroX / 8;
-                _targetY = DAT_UnitsState::instance.units[unitID].shootTargetMicroY / 8;
+            if (DAT_UnitsState.units[unitID].targetingType == OpenSHC::Map::Units::UIT_LIGHT_PITCH) {
+                _targetX = DAT_TileMapState.pitchDitches[DAT_UnitsState.units[unitID].targetID_OR_targetBuildingID].x;
+                _targetY = DAT_TileMapState.pitchDitches[DAT_UnitsState.units[unitID].targetID_OR_targetBuildingID].y;
+            } else if (DAT_UnitsState.units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_BUILDING) {
+                _targetX = DAT_BuildingsState.buildings[DAT_UnitsState.units[unitID].targetID_OR_targetBuildingID].x;
+                _targetY = DAT_BuildingsState.buildings[DAT_UnitsState.units[unitID].targetID_OR_targetBuildingID].y;
+            } else if (DAT_UnitsState.units[unitID].targetingType == OpenSHC::Map::Units::UIT_ATTACK_LAND
+                || DAT_UnitsState.units[unitID].shootTargetedUnit == -2) {
+                _targetX = DAT_UnitsState.units[unitID].shootTargetMicroX / 8;
+                _targetY = DAT_UnitsState.units[unitID].shootTargetMicroY / 8;
             } else {
-                _targetX = DAT_UnitsState::instance.units[DAT_UnitsState::instance.units[unitID].shootTargetedUnit].x;
-                _targetY = DAT_UnitsState::instance.units[DAT_UnitsState::instance.units[unitID].shootTargetedUnit].y;
+                _targetX = DAT_UnitsState.units[DAT_UnitsState.units[unitID].shootTargetedUnit].x;
+                _targetY = DAT_UnitsState.units[DAT_UnitsState.units[unitID].shootTargetedUnit].y;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findClosestFreeTileNearUnitOnBuilding,
-                DAT_PathFindingState::ptr)(_buildingID, unitID, _targetX, _targetY, &_freeTileX, &_freeTileY);
-            if (DAT_UnitsState::instance.units[unitID].x == _freeTileX
-                && DAT_UnitsState::instance.units[unitID].y == _freeTileY) {
+            DAT_PathFindingState.findClosestFreeTileNearUnitOnBuilding(
+                _buildingID, unitID, _targetX, _targetY, &_freeTileX, &_freeTileY);
+            if (DAT_UnitsState.units[unitID].x == _freeTileX && DAT_UnitsState.units[unitID].y == _freeTileY) {
                 return FALSE;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, DAT_UnitsState::ptr)(
-                unitID, _freeTileX, _freeTileY, 0);
-            DAT_UnitsState::instance.units[unitID].state.generic
+            DAT_UnitsState.setDestinationForUnit(unitID, _freeTileX, _freeTileY, 0);
+            DAT_UnitsState.units[unitID].state.generic
                 = (OpenSHC::Map::Units::States::US_APPEAR | OpenSHC::Map::Units::States::US_IDLEUnk);
             return TRUE;
         }

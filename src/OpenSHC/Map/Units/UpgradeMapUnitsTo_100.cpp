@@ -14,15 +14,13 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0053B380
     void Units::UpgradeMapUnitsTo_100()
     {
-        for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < 2500;
-            ++DAT_CurrentUnitSlotID::instance) {
-            if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].logicalState == Units::ULS_NORMAL) {
-                int buildingID = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].workplaceBuildingID_1;
+        for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < 2500; ++DAT_CurrentUnitSlotID) {
+            if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].logicalState == Units::ULS_NORMAL) {
+                int buildingID = DAT_UnitsState.units[DAT_CurrentUnitSlotID].workplaceBuildingID_1;
                 if (buildingID != 0) {
-                    DAT_BuildingsState::instance.buildings[buildingID].unitRefID
-                        = (short)DAT_CurrentUnitSlotID::instance;
-                    DAT_BuildingsState::instance.buildings[buildingID].unitRefUID
-                        = DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].uid;
+                    DAT_BuildingsState.buildings[buildingID].unitRefID = (short)DAT_CurrentUnitSlotID;
+                    DAT_BuildingsState.buildings[buildingID].unitRefUID
+                        = DAT_UnitsState.units[DAT_CurrentUnitSlotID].uid;
                 }
             }
         }

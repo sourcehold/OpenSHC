@@ -10,11 +10,11 @@ namespace AI {
     BOOLEnum AICState::aiOfTypeInCurrentGame(int aicIndex)
     {
         for (int playerID = 1; playerID < 9; playerID++) {
-            if (DAT_GameSynchronyState::instance.currentAIArray[playerID] == 0)
+            if (DAT_GameSynchronyState.currentAIArray[playerID] == 0)
                 continue;
-            if (DAT_GameState::instance.playerDataArray[playerID].lordKilledByPlayerID != 0)
+            if (DAT_GameState.playerDataArray[playerID].lordKilledByPlayerID != 0)
                 continue;
-            if (aicIndex != DAT_GameState::instance.playerDataArray[playerID].aiType - 1)
+            if (aicIndex != DAT_GameState.playerDataArray[playerID].aiType - 1)
                 continue;
             return TRUE;
         }

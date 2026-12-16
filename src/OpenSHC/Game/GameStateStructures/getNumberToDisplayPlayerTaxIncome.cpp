@@ -8,9 +8,7 @@ namespace Game {
     {
         int taxIncome = 0;
         if (taxStep > 3) {
-            taxIncome = MACRO_CALL_MEMBER(GameStateStructures_Func::calculateTaxIncomeForPlayer, this)(
-                            playerIndex, taxStep, currentPopulation)
-                * 4;
+            taxIncome = this->calculateTaxIncomeForPlayer(playerIndex, taxStep, currentPopulation) * 4;
         }
         return taxIncome / 10;
     }

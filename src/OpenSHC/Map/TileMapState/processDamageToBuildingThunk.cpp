@@ -11,7 +11,7 @@ namespace Map {
     BOOLEnum TileMapState::processDamageToBuildingThunk(int targetedTile, uint targetedTileX, uint targetedTileY,
         int damage, int param_5, int playerID, BOOLEnum aiBuildDelayRelated)
     {
-        return MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::processDamageToBuilding, this)(
+        return this->processDamageToBuilding(
             targetedTile, targetedTileX, targetedTileY, damage, param_5, playerID, aiBuildDelayRelated, 0);
     }
 

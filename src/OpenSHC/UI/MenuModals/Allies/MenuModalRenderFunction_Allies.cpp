@@ -19,29 +19,27 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004AC6E0
         void Allies::MenuModalRenderFunction_Allies(int x, int y, int width, int height)
         {
-            MACRO_CALL(OpenSHC::UI::MenuItems::Allies_Func::RecalculateAllies)();
+            OpenSHC::UI::MenuItems::Allies::RecalculateAllies();
             DWORD const now = timeGetTime();
-            if (500 < now - DAT_Time_Allies1::instance) {
-                DAT_Time_Allies1::instance = now;
-                ++DAT_00df42b0::instance;
-                if (1 < DAT_00df42b0::instance) {
-                    DAT_00df42b0::instance = 0;
+            if (500 < now - DAT_Time_Allies1) {
+                DAT_Time_Allies1 = now;
+                ++DAT_00df42b0;
+                if (1 < DAT_00df42b0) {
+                    DAT_00df42b0 = 0;
                 }
             }
             int const titleY = y + 25;
             int const textX = x + 39;
             // "Allies"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_ALLIES, 0),
-                textX, titleY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 15, FALSE, 0);
-            if (DAT_AlliesCount::instance < 1) {
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ALLIES, 0), textX, titleY,
+                OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 15, FALSE, 0);
+            if (DAT_AlliesCount < 1) {
                 int const messageY = y + 100;
                 // "You have no Allies!"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_ALLIES, 19),
-                    textX, messageY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_ALLIES, 19), textX,
+                    messageY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 17, FALSE, 0);
             }
         }
 

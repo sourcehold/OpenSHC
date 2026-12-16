@@ -20,11 +20,10 @@ namespace Map {
                 int const y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 int const queuedTile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                 // read before the tests: the compiler then forms the cost row once in front of the loop
-                uint const cost = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[tile][queuedTile];
-                int const x = queuedTile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-                if (DAT_TileMapState::instance.WalkLayer[queuedTile] == this->searchGeneration && cost != 0
-                    && 40 <= cost && cost <= 45
-                    && DAT_TileMapState::instance.CertainPathLayer[queuedTile] >= maxDistance) {
+                uint const cost = DAT_TileMapState.SEC_PathfindingCostTileMap1105[tile][queuedTile];
+                int const x = queuedTile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
+                if (DAT_TileMapState.WalkLayer[queuedTile] == this->searchGeneration && cost != 0 && 40 <= cost
+                    && cost <= 45 && DAT_TileMapState.CertainPathLayer[queuedTile] >= maxDistance) {
                     this->ALG_ResultX = x;
                     this->ALG_ResultY = y;
                     this->ALG_ResultTile = queuedTile;

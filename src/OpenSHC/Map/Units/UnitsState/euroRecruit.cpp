@@ -28,50 +28,44 @@ namespace Map {
         {
             this->euroUnitAcquisitionFailReason = 0;
             int const troopIndex = unitType - UT_E_ARCHER;
-            int _unitCost = DAT_TroopDefinedData::instance.BarracksUnitCost[troopIndex];
+            int _unitCost = DAT_TroopDefinedData.BarracksUnitCost[troopIndex];
             /* bug: a unitType below UT_E_ARCHER reads in front of the table, unitType 0 requires wood */
-            int _weaponResource
-                = DAT_UnitPropertiesDefinedData::instance.EuroUnitResourceCosts[troopIndex][EURCS_WEAPON];
-            int _armourResource
-                = DAT_UnitPropertiesDefinedData::instance.EuroUnitResourceCosts[troopIndex][EURCS_ARMOUR];
+            int _weaponResource = DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[troopIndex][EURCS_WEAPON];
+            int _armourResource = DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[troopIndex][EURCS_ARMOUR];
             /* fixme: always 0 strange */
-            int _unknownResource
-                = DAT_UnitPropertiesDefinedData::instance.EuroUnitResourceCosts[troopIndex][EURCS_UNKNOWN];
-            int _horseResource = DAT_UnitPropertiesDefinedData::instance.EuroUnitResourceCosts[troopIndex][EURCS_HORSE];
-            if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
-                && DAT_GameSynchronyState::instance.skirmishTroopsCostGold == 0) {
+            int _unknownResource = DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[troopIndex][EURCS_UNKNOWN];
+            int _horseResource = DAT_UnitPropertiesDefinedData.EuroUnitResourceCosts[troopIndex][EURCS_HORSE];
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
+                && DAT_GameSynchronyState.skirmishTroopsCostGold == 0) {
                 _unitCost = 0;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
+            if (DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
                 < _unitCost) {
                 this->euroUnitAcquisitionFailReason = 1;
                 /* if we do not have the gold resources */
                 return 0;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].currentResources[_weaponResource] <= 0
-                && _weaponResource > 0) {
+            if (DAT_GameState.playerDataArray[playerID].currentResources[_weaponResource] <= 0 && _weaponResource > 0) {
                 this->euroUnitAcquisitionFailReason = 2;
                 this->euroUnitRequiredResource = _weaponResource;
                 /* we don't own the weapon required */
                 return 0;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].currentResources[_armourResource] <= 0
-                && _armourResource > 0) {
+            if (DAT_GameState.playerDataArray[playerID].currentResources[_armourResource] <= 0 && _armourResource > 0) {
                 this->euroUnitAcquisitionFailReason = 2;
                 this->euroUnitRequiredResource = _armourResource;
                 /* if we do not own the required armor */
                 return 0;
             }
-            if (DAT_GameState::instance.playerDataArray[playerID].currentResources[_unknownResource] <= 0
+            if (DAT_GameState.playerDataArray[playerID].currentResources[_unknownResource] <= 0
                 && _unknownResource > 0) {
                 this->euroUnitAcquisitionFailReason = 2;
                 this->euroUnitRequiredResource = _unknownResource;
                 return 0;
             }
             if (_horseResource == -1) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Game::GameStateStructures_Func::recountStablesAndHorses, DAT_GameState::ptr)();
-                if (DAT_GameState::instance.playerDataArray[playerID].availableHorses <= 0) {
+                DAT_GameState.recountStablesAndHorses();
+                if (DAT_GameState.playerDataArray[playerID].availableHorses <= 0) {
                     this->euroUnitAcquisitionFailReason = 4;
                     return 0;
                 }
@@ -115,25 +109,18 @@ namespace Map {
                 this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_JESTER_ROAM_TO;
                 this->units[unitID].disappearFadeAlphaCountdown = 0;
                 this->units[unitID].cachedState = OpenSHC::Map::Units::States::US_DETERMINE_NEXT_STATEUnk;
-                DAT_GameState::instance.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
+                DAT_GameState.playerDataArray[playerID].currentResources[OpenSHC::Game::Resources::RT_GOLD]
                     -= _unitCost;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processResourceLoss,
-                    DAT_BuildingsState::ptr)(playerID, (ResourceType)_weaponResource, 1, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processResourceLoss,
-                    DAT_BuildingsState::ptr)(playerID, (ResourceType)_armourResource, 1, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processResourceLoss,
-                    DAT_BuildingsState::ptr)(playerID, (ResourceType)_unknownResource, 1, 0);
+                DAT_BuildingsState.processResourceLoss(playerID, (ResourceType)_weaponResource, 1, 0);
+                DAT_BuildingsState.processResourceLoss(playerID, (ResourceType)_armourResource, 1, 0);
+                DAT_BuildingsState.processResourceLoss(playerID, (ResourceType)_unknownResource, 1, 0);
                 if (_horseResource == -1) {
-                    int _stableBuildingID = MACRO_CALL_MEMBER(
-                        OpenSHC::Game::GameStateStructures_Func::linkageBetweenHorseUnitAndStableUnk,
-                        DAT_GameState::ptr)(playerID, unitID);
+                    int _stableBuildingID = DAT_GameState.linkageBetweenHorseUnitAndStableUnk(playerID, unitID);
                     this->units[unitID].horseOriginStablesBuildingIndexUnk = _stableBuildingID;
-                    this->units[unitID].horseOriginStableIDUnk
-                        = DAT_BuildingsState::instance.buildings[_stableBuildingID].uid;
+                    this->units[unitID].horseOriginStableIDUnk = DAT_BuildingsState.buildings[_stableBuildingID].uid;
                 }
-                DAT_GameSynchronyState::instance.finalResults.finalTroopsProduced[playerID] += 1;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::aiAssignNewUnitToTribe, DAT_TribesState::ptr)(
-                    playerID, unitType, unitID);
+                DAT_GameSynchronyState.finalResults.finalTroopsProduced[playerID] += 1;
+                DAT_TribesState.aiAssignNewUnitToTribe(playerID, unitType, unitID);
                 return unitID;
             }
             this->euroUnitAcquisitionFailReason = 3;

@@ -24,7 +24,7 @@ namespace UI {
             } else if (unitType == Map::Units::UT_E_MONK) {
                 goldCost = 10;
             }
-            return DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            return DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                        .currentResources[Game::Resources::RT_GOLD]
                 >= goldCost;
         }

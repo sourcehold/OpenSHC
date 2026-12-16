@@ -24,34 +24,31 @@ namespace AI {
     void AICState::sendRangedUnitTribesToAIVSlotsOrKeepIfNervous(int playerID)
     {
         for (int i = 0; i < 5; i++) {
-            int const count = DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlotLocationCount
-                                  [DAT_SkirmishDefinedData::instance.MaxAIVLocationForRangedUnits[i].aivUnitType];
+            int const count = DAT_GameState.playerDataArray[playerID].aivUnitLocationSlotLocationCount
+                                  [DAT_SkirmishDefinedData.MaxAIVLocationForRangedUnits[i].aivUnitType];
             for (int j = 0; j < count; j++) {
                 int const tribeID
-                    = DAT_GameState::instance.playerDataArray[playerID]
-                          .aiTribeIDs[DAT_SkirmishDefinedData::instance.MaxAIVLocationForRangedUnits[i].tribeArrayOffset
-                              + j];
+                    = DAT_GameState.playerDataArray[playerID]
+                          .aiTribeIDs[DAT_SkirmishDefinedData.MaxAIVLocationForRangedUnits[i].tribeArrayOffset + j];
                 if (tribeID == 0) {
                     continue;
                 }
-                if (DAT_TribesState::instance.tribes[tribeID].uid
-                    != DAT_GameState::instance.playerDataArray[playerID]
-                        .aiTribeUIDs[DAT_SkirmishDefinedData::instance.MaxAIVLocationForRangedUnits[i].tribeArrayOffset
-                            + j]) {
+                if (DAT_TribesState.tribes[tribeID].uid
+                    != DAT_GameState.playerDataArray[playerID]
+                        .aiTribeUIDs[DAT_SkirmishDefinedData.MaxAIVLocationForRangedUnits[i].tribeArrayOffset + j]) {
                     continue;
                 }
 
-                if (DAT_GameState::instance.playerDataArray[playerID].aiNervousActionsTracker > 0) {
-                    if ((DAT_TileMapState::instance.LogicLayer[DAT_UnitsState::instance
-                                 .units[DAT_TribesState::instance.tribes[tribeID].selectionTargetUnitID]
-                                 .tile]
+                if (DAT_GameState.playerDataArray[playerID].aiNervousActionsTracker > 0) {
+                    if ((DAT_TileMapState.LogicLayer
+                                [DAT_UnitsState.units[DAT_TribesState.tribes[tribeID].selectionTargetUnitID].tile]
                             & (L_KEEP_NON_MANOR_HOUSE | L_WALL_OR_GATEHOUSE))
                         == 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendUnitsToKeep, this)(tribeID, playerID);
+                        this->sendUnitsToKeep(tribeID, playerID);
                     }
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::sendTribeToAIVLocationSlot, this)(tribeID,
-                        (AIVUnitType)DAT_SkirmishDefinedData::instance.MaxAIVLocationForRangedUnits[i].aivUnitType, j);
+                    this->sendTribeToAIVLocationSlot(
+                        tribeID, (AIVUnitType)DAT_SkirmishDefinedData.MaxAIVLocationForRangedUnits[i].aivUnitType, j);
                 }
             }
         }

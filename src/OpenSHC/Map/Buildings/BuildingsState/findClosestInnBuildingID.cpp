@@ -14,7 +14,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0040B1A0
         int BuildingsState::findClosestInnBuildingID(int unitID)
         {
-            int const playerID = DAT_UnitsState::instance.units[unitID].owner;
+            int const playerID = DAT_UnitsState.units[unitID].owner;
             int closestDistance = 10000;
             int closestInnID = 0;
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
@@ -23,13 +23,11 @@ namespace Map {
                     && this->buildings[buildingID].owner == playerID
                     && this->buildings[buildingID].buildingType == BT_INN
                     && this->buildings[buildingID].flagonsOfAleOrCheeseOrReleaseDogs > 0) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                        DAT_DirectionAlgorithmState::ptr)(DAT_UnitsState::instance.units[unitID].x,
-                        DAT_UnitsState::instance.units[unitID].y, this->buildings[buildingID].buildingEntryX,
+                    DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(DAT_UnitsState.units[unitID].x,
+                        DAT_UnitsState.units[unitID].y, this->buildings[buildingID].buildingEntryX,
                         this->buildings[buildingID].buildingEntryY);
-                    if (DAT_DirectionAlgorithmState::instance.distanceHigh < closestDistance) {
-                        closestDistance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                    if (DAT_DirectionAlgorithmState.distanceHigh < closestDistance) {
+                        closestDistance = DAT_DirectionAlgorithmState.distanceHigh;
                         closestInnID = buildingID;
                     }
                 }

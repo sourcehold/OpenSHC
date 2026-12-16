@@ -22,8 +22,8 @@ namespace Map {
                 }
             }
             if (count > 0) {
-                int selection = SEC_RNG::instance.currentNumber2 % count;
-                MACRO_CALL_MEMBER(Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+                int selection = SEC_RNG.currentNumber2 % count;
+                SEC_RNG.nextRandomNumber2();
                 for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
                     if (this->buildings[buildingID].logicalState != 0
                         && this->buildings[buildingID].logicalState != BLS_REMOVE

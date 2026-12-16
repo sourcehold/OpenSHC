@@ -10,9 +10,9 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA840
         void AppendCreditsPauseCommand()
         {
-            if ((int)DAT_UnknownBinkCount::instance < 288) {
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].commandType = 28;
-                DAT_UnknownBinkCount::instance += 1;
+            if ((int)DAT_UnknownBinkCount < 288) {
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].commandType = 28;
+                DAT_UnknownBinkCount += 1;
             }
         }
 

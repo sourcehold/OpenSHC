@@ -24,96 +24,94 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x00439160
             void MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroops(int slotID, ...)
             {
-                if (DAT_UnitsState::instance.nHasOwnedUnitInSelection == 0) {
-                    DAT_ButtonUnknownZero::instance = TRUE;
+                if (DAT_UnitsState.nHasOwnedUnitInSelection == 0) {
+                    DAT_ButtonUnknownZero = TRUE;
                     return;
                 }
-                Map::Units::Selection::UnitSelectionEnumInt const troopType
-                    = DAT_UnitsState::instance.selectionSlots[slotID];
-                DAT_ButtonUnknownZero::instance = FALSE;
+                Map::Units::Selection::UnitSelectionEnumInt const troopType = DAT_UnitsState.selectionSlots[slotID];
+                DAT_ButtonUnknownZero = FALSE;
                 if (troopType == -1) {
-                    DAT_ButtonUnknownZero::instance = TRUE;
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                    DAT_ButtonUnknownZero = TRUE;
+                    DAT_ButtonCurrentlyInteracting = FALSE;
                     return;
                 }
                 // The count goes under the button where it was before the portrait is moved into place.
-                int const buttonY = DAT_ButtonY::instance;
-                int const buttonX = DAT_ButtonX::instance;
+                int const buttonY = DAT_ButtonY;
+                int const buttonX = DAT_ButtonX;
                 // Each troop its own case (shared labels and fall-throughs: quick_diff 0.9457 -> 0.7640)
                 switch (troopType) {
                 case Map::Units::Selection::USE_E_ARCHERS:
-                    DAT_ButtonY::instance -= 14;
+                    DAT_ButtonY -= 14;
                     break;
                 case Map::Units::Selection::USE_E_SPEARMEN:
-                    DAT_ButtonX::instance -= 3;
+                    DAT_ButtonX -= 3;
                     break;
                 case Map::Units::Selection::USE_E_MACEMEN:
-                    DAT_ButtonX::instance += 1;
+                    DAT_ButtonX += 1;
                     break;
                 case Map::Units::Selection::USE_E_PIKEMEN:
-                    DAT_ButtonX::instance += 2;
-                    DAT_ButtonY::instance -= 20;
+                    DAT_ButtonX += 2;
+                    DAT_ButtonY -= 20;
                     break;
                 case Map::Units::Selection::USE_E_SWORDSMEN:
-                    DAT_ButtonX::instance += 1;
-                    DAT_ButtonY::instance -= 8;
+                    DAT_ButtonX += 1;
+                    DAT_ButtonY -= 8;
                     break;
                 case Map::Units::Selection::USE_E_KNIGHTS:
-                    DAT_ButtonY::instance -= 20;
-                    DAT_ButtonX::instance -= 7;
+                    DAT_ButtonY -= 20;
+                    DAT_ButtonX -= 7;
                     break;
                 case Map::Units::Selection::USE_E_ENGINEERS:
-                    DAT_ButtonX::instance += 1;
+                    DAT_ButtonX += 1;
                     break;
                 case Map::Units::Selection::USE_E_LADDERMEN:
-                    DAT_ButtonY::instance -= 8;
+                    DAT_ButtonY -= 8;
                     break;
                 case Map::Units::Selection::USE_E_TUNNELERS:
-                    DAT_ButtonY::instance -= 19;
+                    DAT_ButtonY -= 19;
                     break;
                 case Map::Units::Selection::USE_E_BALLISTAS:
-                    DAT_ButtonY::instance -= 4;
+                    DAT_ButtonY -= 4;
                     break;
                 case Map::Units::Selection::USE_A_ARAB_ARCHERS:
-                    DAT_ButtonY::instance -= 8;
-                    DAT_ButtonX::instance += 2;
+                    DAT_ButtonY -= 8;
+                    DAT_ButtonX += 2;
                     break;
                 case Map::Units::Selection::USE_A_SLAVES:
-                    DAT_ButtonY::instance -= 9;
-                    DAT_ButtonX::instance += 1;
+                    DAT_ButtonY -= 9;
+                    DAT_ButtonX += 1;
                     break;
                 case Map::Units::Selection::USE_A_SLINGERS:
-                    DAT_ButtonY::instance -= 7;
+                    DAT_ButtonY -= 7;
                     break;
                 case Map::Units::Selection::USE_A_ASSASSINS:
-                    DAT_ButtonY::instance -= 1;
+                    DAT_ButtonY -= 1;
                     break;
                 case Map::Units::Selection::USE_A_HORSE_ARCHERS:
-                    DAT_ButtonY::instance -= 13;
-                    DAT_ButtonX::instance -= 6;
+                    DAT_ButtonY -= 13;
+                    DAT_ButtonX -= 6;
                     break;
                 case Map::Units::Selection::USE_A_SWORDSMEN:
-                    DAT_ButtonY::instance -= 9;
-                    DAT_ButtonX::instance += 1;
+                    DAT_ButtonY -= 9;
+                    DAT_ButtonX += 1;
                     break;
                 case Map::Units::Selection::USE_A_FIRETHROWERS:
-                    DAT_ButtonX::instance += 1;
+                    DAT_ButtonX += 1;
                     break;
                 case Map::Units::Selection::USE_A_FIRE_BALLISTAS:
-                    DAT_ButtonX::instance -= 6;
+                    DAT_ButtonX -= 6;
                     break;
                 }
                 // The Arabian troops' portraits are a second set further along the button table.
                 if (troopType >= Map::Units::Selection::USE_A_ARAB_ARCHERS) {
-                    DAT_CurrentButtonGmDataIndex::instance = troopType + 521;
+                    DAT_CurrentButtonGmDataIndex = troopType + 521;
                 } else {
-                    DAT_CurrentButtonGmDataIndex::instance = troopType + 380;
+                    DAT_CurrentButtonGmDataIndex = troopType + 380;
                 }
-                MACRO_CALL(General_Func::
-                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderNumber2, DAT_TextManagerObject::ptr)(
-                    DAT_UnitsState::instance.selectionUnitType[troopType], DAT_ButtonW::instance / 2 + buttonX,
-                    buttonY + 83, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_FFFFFF, 0, 17, FALSE, 0);
+                General::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                DAT_TextManagerObject.renderNumber2(DAT_UnitsState.selectionUnitType[troopType],
+                    DAT_ButtonW / 2 + buttonX, buttonY + 83, Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_FFFFFF,
+                    0, 17, FALSE, 0);
             }
 
         }

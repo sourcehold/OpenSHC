@@ -29,7 +29,7 @@ namespace IO {
                     bufferHelper->underflow = 1;
                     return;
                 }
-                MACRO_CALL(OS_Func::_memcpy)(_buffer->data + _buffer->offset, buf, bytesToWrite);
+                OS::_memcpy(_buffer->data + _buffer->offset, buf, bytesToWrite);
                 _buffer->offset += bytesToWrite;
             } else if (bytesToWrite > 0) {
                 bufferHelper->underflow = 1;

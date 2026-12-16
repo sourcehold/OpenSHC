@@ -13,10 +13,10 @@ namespace Map {
         void TribesState::upgradeMapTribesState(
             PackagedFileMagicNum receivedMapVersion, PackagedFileMagicNum packagerMapVersion)
         {
-            MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapTribesStateVersionTo_Unknown1)();
-            MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapTribesStateVersionTo_Unknown2)();
+            OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_Unknown1();
+            OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_Unknown2();
             if (receivedMapVersion != packagerMapVersion && receivedMapVersion < 142) {
-                MACRO_CALL(OpenSHC::Map::Units_Func::UpgradeMapTribesStateVersionTo_142)();
+                OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_142();
             }
         }
 

@@ -18,11 +18,10 @@ namespace Rendering {
         BOOLEnum AIMessageQueue::playNextStoredAIMessage()
         {
             if (this->currentMessageVfxFile_0xc[0] != '\0') {
-                MACRO_CALL_MEMBER(Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, DAT_BinkControlState::ptr)(
-                    1);
+                DAT_BinkControlState.stopBinkPlayback(1);
             }
             this->mbr_0x928 = 0;
-            DAT_GameCore::instance.countdown = 2;
+            DAT_GameCore.countdown = 2;
             this->currentMessageVfxFile_0xc[0] = '\0';
             this->currentMessageSfxFile_0x70[0] = '\0';
             this->currentMessageText_0x8 = NULL;
@@ -33,13 +32,11 @@ namespace Rendering {
                 if (!this->savedMessageUnknownValue_0x104[0]) {
                     this->currentMessageText_0x8 = this->savedMessageTextPtr_0xdc[0];
                     this->currentMessageUnknownValue2_0xd4 = this->savedMessageUnknownValue2_0x8fc[0];
-                    MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playVideoOverMap, this)(
-                        this->savedMessageVfxFile_0x12c[0], this->savedMessageSfxFile_0x514[0]);
+                    this->playVideoOverMap(this->savedMessageVfxFile_0x12c[0], this->savedMessageSfxFile_0x514[0]);
                 } else {
                     this->currentMessageText_0x8 = this->savedMessageTextPtr_0xdc[0];
                     this->currentMessageUnknownValue2_0xd4 = this->savedMessageUnknownValue2_0x8fc[0];
-                    MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playVideoOverMap, this)(
-                        this->savedMessageVfxFile_0x12c[0], this->savedMessageSfxFile_0x514[0]);
+                    this->playVideoOverMap(this->savedMessageVfxFile_0x12c[0], this->savedMessageSfxFile_0x514[0]);
                 }
                 // move the remaining messages up the queue
                 for (int i = 1; i < this->storedMessages_0x924; ++i) {

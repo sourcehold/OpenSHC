@@ -16,28 +16,27 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CC520
     void AICState::aiRecruitEngineers(int playerID)
     {
-        int const aiType = DAT_GameState::instance.playerDataArray[playerID].aiType;
+        int const aiType = DAT_GameState.playerDataArray[playerID].aiType;
         if (aiType == AITA_NULL)
             return;
-        if (!DAT_GameState::instance.playerDataArray[playerID].isEngineerRequired)
+        if (!DAT_GameState.playerDataArray[playerID].isEngineerRequired)
             return;
-        if (!DAT_GameState::instance.playerDataArray[playerID].canStartSpending)
+        if (!DAT_GameState.playerDataArray[playerID].canStartSpending)
             return;
         if (this->aics[aiType - 1].defSiegeEngineGoldThreshold
-                + DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
+                + DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_GOLD]
             < 30)
             return;
-        int const guildID = DAT_GameState::instance.playerDataArray[playerID]
+        int const guildID = DAT_GameState.playerDataArray[playerID]
                                 .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_ENGINEERSGUILD]
                                 .id;
         if (guildID <= 0)
             return;
-        if (DAT_BuildingsState::instance.buildings[guildID].buildingType != Map::Buildings::BT_ENGINEERSGUILD)
+        if (DAT_BuildingsState.buildings[guildID].buildingType != Map::Buildings::BT_ENGINEERSGUILD)
             return;
 
-        MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::nonEuroRecruit, DAT_UnitsState::ptr)(
-            Map::Units::UT_E_ENGINEER, guildID, playerID, 0);
-        DAT_GameState::instance.playerDataArray[playerID].isEngineerRequired = FALSE;
+        DAT_UnitsState.nonEuroRecruit(Map::Units::UT_E_ENGINEER, guildID, playerID, 0);
+        DAT_GameState.playerDataArray[playerID].isEngineerRequired = FALSE;
     }
 }
 }

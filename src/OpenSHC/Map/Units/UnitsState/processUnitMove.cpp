@@ -43,20 +43,18 @@ namespace Map {
                 }
             }
             if (this->units[unitID].tunnelerFinishedDigging == 5) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setupUnitSharingCurrentTilePosition, this)(
-                    unitID);
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::commitPendingUnitPosition, this)(unitID);
+                this->setupUnitSharingCurrentTilePosition(unitID);
+                this->commitPendingUnitPosition(unitID);
                 this->units[unitID].field_0x58 = 0;
                 return FALSE;
             }
             if (this->units[unitID].tunnelerFinishedDigging != 4 && this->units[unitID].tunnelerFinishedDigging != 2) {
                 this->units[unitID].movementRelated = 8;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::updateMicroPosition, this)(unitID);
-                if (this->units[unitID].climbDataID != 0
-                    && !MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::updateClimbing, this)(unitID)) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit, this)(
+                this->updateMicroPosition(unitID);
+                if (this->units[unitID].climbDataID != 0 && !this->updateClimbing(unitID)) {
+                    this->setDestinationForUnit(
                         unitID, this->units[unitID].destinationX_2Unk, this->units[unitID].destinationY_2Unk, 0);
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::changeDestinationByLeftover, this)(unitID);
+                    this->changeDestinationByLeftover(unitID);
                 }
                 return FALSE;
             }
@@ -71,18 +69,18 @@ namespace Map {
             }
             speedCategory += this->units[unitID].field_0x3d2;
             for (int _step = 0; _step <= speedCategory; ++_step) {
-                if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x32d == 1) {
-                    if (this->units[DAT_CurrentUnitSlotID::instance].field_0x37e <= 3
-                        || this->units[DAT_CurrentUnitSlotID::instance].field_0x37e >= 12) {
+                if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x32d == 1) {
+                    if (this->units[DAT_CurrentUnitSlotID].field_0x37e <= 3
+                        || this->units[DAT_CurrentUnitSlotID].field_0x37e >= 12) {
                         continue;
                     }
-                } else if (DAT_UnitsState::instance.units[DAT_CurrentUnitSlotID::instance].field_0x32d == 2) {
-                    if (this->units[DAT_CurrentUnitSlotID::instance].field_0x37e <= 4) {
+                } else if (DAT_UnitsState.units[DAT_CurrentUnitSlotID].field_0x32d == 2) {
+                    if (this->units[DAT_CurrentUnitSlotID].field_0x37e <= 4) {
                         continue;
                     }
-                    if (this->units[DAT_CurrentUnitSlotID::instance].field_0x37e >= 10) {
-                        if (this->units[DAT_CurrentUnitSlotID::instance].field_0x37e >= 12) {
-                            this->units[DAT_CurrentUnitSlotID::instance].field_0x37e = 3;
+                    if (this->units[DAT_CurrentUnitSlotID].field_0x37e >= 10) {
+                        if (this->units[DAT_CurrentUnitSlotID].field_0x37e >= 12) {
+                            this->units[DAT_CurrentUnitSlotID].field_0x37e = 3;
                         }
                         continue;
                     }
@@ -111,8 +109,7 @@ namespace Map {
                         this->units[unitID].currentIndexInPathPlan = _pathIndex + 1;
                     }
                     if (this->units[unitID].field_0x3d2 != 0) {
-                        MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::saveUnitStateBeforeInterruption, this)(
-                            unitID);
+                        this->saveUnitStateBeforeInterruption(unitID);
                         this->units[unitID].movementRelated = 8;
                         this->units[unitID].lookForEnemy = 0;
                         this->units[unitID].state.generic = OpenSHC::Map::Units::States::US_MELEE_ATTACK;
@@ -122,9 +119,9 @@ namespace Map {
                     }
                     if (this->units[unitID].moveRelatedFlag != 1) {
                         if (this->units[unitID].field_0x3f4 != 0
-                            || !MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::doMoveFromTileToTile,
-                                DAT_PathFindingState::ptr)(unitID, this->units[unitID].tile, this->units[unitID].y,
-                                _direction, this->units[unitID].moveRelatedFlag, this->units[unitID].cannotClimb)) {
+                            || !DAT_PathFindingState.doMoveFromTileToTile(unitID, this->units[unitID].tile,
+                                this->units[unitID].y, _direction, this->units[unitID].moveRelatedFlag,
+                                this->units[unitID].cannotClimb)) {
                             this->units[unitID].movementRelated = 8;
                             if (this->units[unitID].field_0x3f4 > 0) {
                                 --this->units[unitID].field_0x3f4;
@@ -138,18 +135,14 @@ namespace Map {
                             /* an invalid destination keeps area 0 and is handled as an unreachable one */
                             int _currentArea = 0;
                             int _destinationArea = 0;
-                            if (!MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::xyAreValid,
-                                    DAT_ViewportRenderState::ptr)(_destinationX, _destinationY)) {
-                                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::
-                                                      makeUnitStopWalkingByClearingPathProgressState,
-                                    this)(unitID);
+                            if (!DAT_ViewportRenderState.xyAreValid(_destinationX, _destinationY)) {
+                                this->makeUnitStopWalkingByClearingPathProgressState(unitID);
                             } else {
-                                _currentArea = DAT_TileMapState::instance.PathConnectionLayer[this->units[unitID].tile];
-                                _destinationArea = DAT_TileMapState::instance
-                                                       .PathConnectionLayer[DAT_ViewportRenderState::instance
-                                                                                .translationMatrix[_destinationY]
-                                                                                .addXgetTile
-                                                           + _destinationX];
+                                _currentArea = DAT_TileMapState.PathConnectionLayer[this->units[unitID].tile];
+                                _destinationArea
+                                    = DAT_TileMapState.PathConnectionLayer
+                                          [DAT_ViewportRenderState.translationMatrix[_destinationY].addXgetTile
+                                              + _destinationX];
                             }
                             if (_destinationArea == 0) {
                                 if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_LORD) {
@@ -159,9 +152,7 @@ namespace Map {
                                     return FALSE;
                                 }
                                 if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_CAGEDOG) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::
-                                                          makeUnitStopWalkingByClearingPathProgressState,
-                                        this)(unitID);
+                                    this->makeUnitStopWalkingByClearingPathProgressState(unitID);
                                     return FALSE;
                                 }
                                 if (this->units[unitID].state.generic != OpenSHC::Map::Units::States::US_DISAPPEAR) {
@@ -169,9 +160,7 @@ namespace Map {
                                     this->units[unitID].updateTickTracker = 0;
                                     return FALSE;
                                 }
-                            } else if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::
-                                                             calculateCanPlayerUnitsNavigateToAreaFromArea,
-                                           DAT_PathFindingState::ptr)(
+                            } else if (DAT_PathFindingState.calculateCanPlayerUnitsNavigateToAreaFromArea(
                                            this->units[unitID].owner, _currentArea, _destinationArea, 0)
                                 == 0) {
                                 if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_LORD) {
@@ -181,9 +170,7 @@ namespace Map {
                                     return FALSE;
                                 }
                                 if (this->units[unitID].unitType == OpenSHC::Map::Units::UT_CAGEDOG) {
-                                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::
-                                                          makeUnitStopWalkingByClearingPathProgressState,
-                                        this)(unitID);
+                                    this->makeUnitStopWalkingByClearingPathProgressState(unitID);
                                     return FALSE;
                                 }
                                 if (this->units[unitID].state.generic != OpenSHC::Map::Units::States::US_DISAPPEAR) {
@@ -192,38 +179,34 @@ namespace Map {
                                     return FALSE;
                                 }
                             }
-                            if (!MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setDestinationForUnit,
-                                    DAT_UnitsState::ptr)(DAT_CurrentUnitSlotID::instance,
+                            if (!DAT_UnitsState.setDestinationForUnit(DAT_CurrentUnitSlotID,
                                     this->units[unitID].destinationXPosition, this->units[unitID].destinationYPosition,
                                     0)) {
                                 this->units[unitID].field_0x3f4 = 40;
                                 return FALSE;
                             }
-                            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::changeDestinationByLeftover, this)(
-                                unitID);
+                            this->changeDestinationByLeftover(unitID);
                             return FALSE;
                         }
-                        MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::spawnCrowFromNearbyTree,
-                            DAT_LandscapeState::ptr)(unitID);
+                        DAT_LandscapeState.spawnCrowFromNearbyTree(unitID);
                     }
                     this->units[unitID].currentTilePosition_2Unk = this->units[unitID].tile;
                     this->units[unitID].nextTileUnk
-                        = DAT_TileMapState::instance.directionTranslationMatrix[this->units[unitID].y][_direction]
+                        = DAT_TileMapState.directionTranslationMatrix[this->units[unitID].y][_direction]
                         + this->units[unitID].tile;
                     this->units[unitID].mimicCurrentXPosition
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.xOffset
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].short_.xOffset
                         + this->units[unitID].x;
                     this->units[unitID].mimicCurrentYPosition
-                        = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
+                        = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[_direction].short_.yOffset
                         + this->units[unitID].y;
                     this->units[unitID].microXPosition = this->units[unitID].x * 8 + 4;
                     this->units[unitID].microYPosition = this->units[unitID].y * 8 + 4;
                 } else if (this->units[unitID].movementRelated
-                    >= DAT_UnitPropertiesDefinedData::instance.field_0x119cc[this->units[unitID].facingDirection]) {
+                    >= DAT_UnitPropertiesDefinedData.field_0x119cc[this->units[unitID].facingDirection]) {
                     this->units[unitID].field_0xe8 = 1;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setupUnitSharingCurrentTilePosition, this)(
-                    unitID);
+                this->setupUnitSharingCurrentTilePosition(unitID);
                 switch (this->units[unitID].facingDirection) {
                 case 0:
                     --this->units[unitID].microYPosition;
@@ -249,30 +232,24 @@ namespace Map {
                     --this->units[unitID].microYPosition;
                     --this->units[unitID].microXPosition;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::commitPendingUnitPosition, this)(unitID);
+                this->commitPendingUnitPosition(unitID);
                 if (this->units[unitID].field_0xe8) {
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::updateMicroPosition, this)(unitID);
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::processDamageFromKillingPit,
-                        DAT_BuildingsState::ptr)(unitID);
-                    int const _buildingID
-                        = DAT_TileMapState::instance.BuildingLayer[DAT_UnitsState::instance.units[unitID].tile];
+                    this->updateMicroPosition(unitID);
+                    DAT_BuildingsState.processDamageFromKillingPit(unitID);
+                    int const _buildingID = DAT_TileMapState.BuildingLayer[DAT_UnitsState.units[unitID].tile];
                     if (_buildingID != 0) {
-                        int const _buildingType = DAT_BuildingsState::instance.buildings[_buildingID].buildingType;
+                        int const _buildingType = DAT_BuildingsState.buildings[_buildingID].buildingType;
                         if (_buildingType == OpenSHC::Map::Buildings::BT_TOWER1
                             || _buildingType == OpenSHC::Map::Buildings::BT_TOWER4) {
-                            DAT_BuildingsState::instance.buildings[_buildingID].hasUnitsOntop = 1;
-                            DAT_BuildingsState::instance.buildings[_buildingID].tileScanCountdown = 100;
+                            DAT_BuildingsState.buildings[_buildingID].hasUnitsOntop = 1;
+                            DAT_BuildingsState.buildings[_buildingID].tileScanCountdown = 100;
                         }
                     }
                 } else {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Units::UnitsState_Func::
-                            adjustUnitMapOrientationRelatedPositionBasedOnMapOrientationCorrectedFacingDirection,
-                        this)(unitID);
+                    this->adjustUnitMapOrientationRelatedPositionBasedOnMapOrientationCorrectedFacingDirection(unitID);
                 }
                 this->units[unitID].field_0xe8 = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::updateUnitFadeAndVisibilityNearStructures,
-                    DAT_UnitsState::ptr)(unitID);
+                DAT_UnitsState.updateUnitFadeAndVisibilityNearStructures(unitID);
             }
             return TRUE;
         }

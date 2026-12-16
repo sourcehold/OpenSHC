@@ -11,7 +11,7 @@ namespace Synchrony {
     void GameSynchronyState::clearGameCommandEntry(int gameCommandID)
     {
         if (gameCommandID < 200) {
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
+            DAT_LowLevelMemory.fillMemory_ByteValue(
                 sizeof(this->DAT_GameCommandArray[gameCommandID]), 0, &this->DAT_GameCommandArray[gameCommandID]);
         }
     }

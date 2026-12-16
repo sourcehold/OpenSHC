@@ -18,39 +18,36 @@ namespace Text {
         this->helpSectionParseSucceeded = FALSE;
 
         WCHAR searchedPartWide[200];
-        MACRO_CALL_MEMBER(Util::WideCharMultiByteState_Func::multiByteToWideCharacter, DAT_WideCharMultiByteState::ptr)(
-            searchedPartWide, searchedPart);
-        MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
-            IO::FRT_HELP, s_crusader_help_hlp_005a5620);
+        DAT_WideCharMultiByteState.multiByteToWideCharacter(searchedPartWide, searchedPart);
+        DAT_ResourceManager.resolveResourceFileName(IO::FRT_HELP, s_crusader_help_hlp_005a5620);
 
-        char const* const _Filename = MACRO_CALL_MEMBER(
-            IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
-        FILE* _File = MACRO_CALL(OS_Func::_fopen)(_Filename, s_rb_005a4e18);
+        char const* const _Filename = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
+        FILE* _File = OS::_fopen(_Filename, s_rb_005a4e18);
         if (_File) {
-            MACRO_CALL(OS_Func::_fseek)(_File, 2, FILE_BEGIN); // Skip BOM?
+            OS::_fseek(_File, 2, FILE_BEGIN); // Skip BOM?
 
             int wideChar;
             for (;;) {
-                wideChar = MACRO_CALL(OS_Func::_fgetwc)(_File);
+                wideChar = OS::_fgetwc(_File);
                 if (wideChar != L'<') {
                     if (wideChar == WEOF) {
                         return _File;
                     }
                     continue;
                 }
-                wchar_t* hlpPart = MACRO_CALL_MEMBER(TextEditorState_Func::parseHLPPart, this)(_File);
-                if (!hlpPart || MACRO_CALL(OS_Func::__wcsicmp)(u_section_005a5610, hlpPart)) {
+                wchar_t* hlpPart = this->parseHLPPart(_File);
+                if (!hlpPart || OS::__wcsicmp(u_section_005a5610, hlpPart)) {
                     continue;
                 }
-                wchar_t* sectionHlpPart = MACRO_CALL_MEMBER(TextEditorState_Func::parseHLPPart, this)(_File);
-                if (!sectionHlpPart || MACRO_CALL(OS_Func::__wcsicmp)(searchedPartWide, sectionHlpPart)) {
+                wchar_t* sectionHlpPart = this->parseHLPPart(_File);
+                if (!sectionHlpPart || OS::__wcsicmp(searchedPartWide, sectionHlpPart)) {
                     continue;
                 }
                 break;
             };
 
             do {
-                wideChar = MACRO_CALL(OS_Func::_fgetwc)(_File);
+                wideChar = OS::_fgetwc(_File);
                 if (wideChar == L'>') {
                     this->helpSectionParseSucceeded = TRUE;
                     break;

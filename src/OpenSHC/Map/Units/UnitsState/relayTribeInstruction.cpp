@@ -15,7 +15,7 @@ namespace Map {
         void UnitsState::relayTribeInstruction(
             int tribeID, UnitInstructionType instructionType, int targetID_1, int targetID_2, int instructionParamUnk)
         {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::TribesState_Func::giveTribeAnInstruction, DAT_TribesState::ptr)(
+            DAT_TribesState.giveTribeAnInstruction(
                 tribeID, instructionType, targetID_1, targetID_2, instructionParamUnk);
         }
     }

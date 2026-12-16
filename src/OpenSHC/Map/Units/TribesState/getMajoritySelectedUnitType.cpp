@@ -15,13 +15,11 @@ namespace Map {
         {
             int countOfUnitTypes[80];
             memset(countOfUnitTypes, 0, sizeof(countOfUnitTypes));
-            for (int unitID = 1; unitID < (int)DAT_UnitsState::instance.maxUnitCount; ++unitID) {
-                if (DAT_UnitsState::instance.units[unitID].logicalState == ULS_NORMAL
-                    && DAT_UnitsState::instance.units[unitID].dying == 0
-                    && DAT_UnitsState::instance.units[unitID].owner
-                        == DAT_GameSynchronyState::instance.currentPlayerSlotID
-                    && DAT_UnitsState::instance.units[unitID].isSelected != 0) {
-                    int const type = DAT_UnitsState::instance.units[unitID].unitType;
+            for (int unitID = 1; unitID < (int)DAT_UnitsState.maxUnitCount; ++unitID) {
+                if (DAT_UnitsState.units[unitID].logicalState == ULS_NORMAL && DAT_UnitsState.units[unitID].dying == 0
+                    && DAT_UnitsState.units[unitID].owner == DAT_GameSynchronyState.currentPlayerSlotID
+                    && DAT_UnitsState.units[unitID].isSelected != 0) {
+                    int const type = DAT_UnitsState.units[unitID].unitType;
                     if (type < countof(countOfUnitTypes)) {
                         ++countOfUnitTypes[type];
                     }

@@ -28,8 +28,7 @@ namespace Rendering {
                 this->currentMessageText_0x8 = messageText;
                 this->currentMessageUnknownValue2_0xd4 = unknownValue2;
                 this->currentMessageUnknownValue_0x4 = 1;
-                MACRO_CALL_MEMBER(Rendering::Bink::AIMessageQueue_Func::playVideoOverMap, this)(
-                    messageVfxFile, messageSfxFile);
+                this->playVideoOverMap(messageVfxFile, messageSfxFile);
             }
         }
 

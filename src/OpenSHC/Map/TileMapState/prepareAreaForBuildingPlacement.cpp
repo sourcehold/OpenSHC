@@ -29,13 +29,11 @@ namespace Map {
         int playerID, uint x, uint y, MappersEnumShort commandBuildingType, int buildingWidthOrHeight)
     {
         BOOLEnum result = FALSE;
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::storeMinAndMaxHeightOfArea, this)(
-            x, y, buildingWidthOrHeight);
+        this->storeMinAndMaxHeightOfArea(x, y, buildingWidthOrHeight);
 
         int index = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                index, buildingWidthOrHeight);
+            this->getBuildingSizeIndexMappingData(index, buildingWidthOrHeight);
             uint const tileY = y + this->buildingY;
             uint const tileX = x + this->buildingX;
             if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE) {
@@ -44,16 +42,15 @@ namespace Map {
             if (tileY > MC_MAP_XY_LIMIT_INCLUSIVE) {
                 return FALSE;
             }
-            if (DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
                 return FALSE;
             }
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile
-                + this->buildingX + x;
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + this->buildingX + x;
             if ((this->LogicLayer[tile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 return FALSE;
             }
-            if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::isBuildingPlacementAllowedAtTile, this)(
-                    tile, playerID, (MappersEnum)commandBuildingType, TRUE)
+            if (this->isBuildingPlacementAllowedAtTile(tile, playerID, (MappersEnum)commandBuildingType, TRUE)
                 == BTPR_BLOCKED) {
                 return FALSE;
             }
@@ -62,56 +59,34 @@ namespace Map {
 
         index = 0;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                index, buildingWidthOrHeight);
-            int const tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
-                + this->buildingX;
-            int buildingID = DAT_TileMapState::instance.BuildingLayer[tile];
+            this->getBuildingSizeIndexMappingData(index, buildingWidthOrHeight);
+            int const tile
+                = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x + this->buildingX;
+            int buildingID = DAT_TileMapState.BuildingLayer[tile];
             if (buildingID != 0) {
-                if (DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                        == OpenSHC::Map::Buildings::BT_WOODCUTTERSHUT
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                        == OpenSHC::Map::Buildings::BT_OXTETHER
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                        == OpenSHC::Map::Buildings::BT_QUARRY
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                        == OpenSHC::Map::Buildings::BT_IRONMINE
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                        == OpenSHC::Map::Buildings::BT_WHEATFARM
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                        == OpenSHC::Map::Buildings::BT_HOPFARM
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                        == OpenSHC::Map::Buildings::BT_APPLEFARM
-                    || DAT_BuildingsState::instance.buildings[buildingID].buildingType
-                        == OpenSHC::Map::Buildings::BT_DAIRYFARM) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Buildings::BuildingsState_Func::giveBackResourceForDestroyedBuilding,
-                        DAT_BuildingsState::ptr)(buildingID, playerID, 50);
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFromTerrain, DAT_TileMapState::ptr)(
-                        buildingID);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Game::GameStateStructures_Func::updatePrimaryBuildingPlayerDataReferences,
-                        DAT_GameState::ptr)(buildingID);
-                    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        sizeof(DAT_BuildingsState::instance.buildings[buildingID]), 0,
-                        &DAT_BuildingsState::instance.buildings[buildingID]);
+                if (DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_WOODCUTTERSHUT
+                    || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_OXTETHER
+                    || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_QUARRY
+                    || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_IRONMINE
+                    || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_WHEATFARM
+                    || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_HOPFARM
+                    || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_APPLEFARM
+                    || DAT_BuildingsState.buildings[buildingID].buildingType == OpenSHC::Map::Buildings::BT_DAIRYFARM) {
+                    DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, 50);
+                    DAT_TileMapState.clearBuildingFromTerrain(buildingID);
+                    DAT_GameState.updatePrimaryBuildingPlayerDataReferences(buildingID);
+                    DAT_LowLevelMemory.fillMemory_ByteValue(
+                        sizeof(DAT_BuildingsState.buildings[buildingID]), 0, &DAT_BuildingsState.buildings[buildingID]);
                     result = TRUE;
                 }
-            } else if ((DAT_TileMapState::instance.LogicLayer[tile] & L_FARM_FIELD_APPLE) != 0) {
-                buildingID = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Buildings::BuildingsState_Func::getFarmThatHasTile, DAT_BuildingsState::ptr)(tile);
+            } else if ((DAT_TileMapState.LogicLayer[tile] & L_FARM_FIELD_APPLE) != 0) {
+                buildingID = DAT_BuildingsState.getFarmThatHasTile(tile);
                 if (buildingID != 0) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Buildings::BuildingsState_Func::giveBackResourceForDestroyedBuilding,
-                        DAT_BuildingsState::ptr)(buildingID, playerID, 50);
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearBuildingFromTerrain, DAT_TileMapState::ptr)(
-                        buildingID);
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Game::GameStateStructures_Func::updatePrimaryBuildingPlayerDataReferences,
-                        DAT_GameState::ptr)(buildingID);
-                    MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                        sizeof(DAT_BuildingsState::instance.buildings[buildingID]), 0,
-                        &DAT_BuildingsState::instance.buildings[buildingID]);
+                    DAT_BuildingsState.giveBackResourceForDestroyedBuilding(buildingID, playerID, 50);
+                    DAT_TileMapState.clearBuildingFromTerrain(buildingID);
+                    DAT_GameState.updatePrimaryBuildingPlayerDataReferences(buildingID);
+                    DAT_LowLevelMemory.fillMemory_ByteValue(
+                        sizeof(DAT_BuildingsState.buildings[buildingID]), 0, &DAT_BuildingsState.buildings[buildingID]);
                     result = TRUE;
                 }
             }

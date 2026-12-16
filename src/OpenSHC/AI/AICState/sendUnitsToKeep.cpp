@@ -13,16 +13,14 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CD0C0
     void AICState::sendUnitsToKeep(int tribeID, int playerID)
     {
-        int const keepID = DAT_GameState::instance.playerDataArray[playerID]
-                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
-                               .id;
+        int const keepID
+            = DAT_GameState.playerDataArray[playerID].buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP].id;
         if (keepID <= 0) {
             return;
         }
 
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::commandUnitsToLocation, DAT_TribesState::ptr)(tribeID,
-            DAT_BuildingsState::instance.buildings[keepID].x + 3, DAT_BuildingsState::instance.buildings[keepID].y + 4,
-            0);
+        DAT_TribesState.commandUnitsToLocation(
+            tribeID, DAT_BuildingsState.buildings[keepID].x + 3, DAT_BuildingsState.buildings[keepID].y + 4, 0);
     }
 }
 }

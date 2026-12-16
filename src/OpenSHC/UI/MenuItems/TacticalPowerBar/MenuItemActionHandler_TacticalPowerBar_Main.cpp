@@ -22,38 +22,33 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DA050
         void TacticalPowerBar::MenuItemActionHandler_TacticalPowerBar_Main(int tacticalPower, ...)
         {
-            if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY
-                && DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
-                && DAT_GameState::instance.mapAndTime.skirmishNoRushTicks != 0) {
+            if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY
+                && DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
+                && DAT_GameState.mapAndTime.skirmishNoRushTicks != 0) {
                 return;
             }
             int const barLevel
-                = DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                      .tacticalPowersBarLevel;
-            MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::resetMouseState2, DAT_MouseState::ptr)();
+                = DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].tacticalPowersBarLevel;
+            DAT_MouseState.resetMouseState2();
             if (barLevel < (tacticalPower + 1) * 636
-                || DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .lordKilledByPlayerID
+                || DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].lordKilledByPlayerID
                     != 0) {
                 return;
             }
-            if (DAT_TacticalPowersHelpTextDisplayBool::instance) {
-                DAT_MissionDefinedData::instance.field39_0x1370 = 0;
-                DAT_TacticalPowersHelpTextDisplayBool::instance = false;
+            if (DAT_TacticalPowersHelpTextDisplayBool) {
+                DAT_MissionDefinedData.field39_0x1370 = 0;
+                DAT_TacticalPowersHelpTextDisplayBool = false;
             }
             if (tacticalPower == 5) {
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam2
-                    = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam0 = 5;
-                DAT_GameSynchronyState::instance.DAT_GameCommandParam1 = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_ACTIVATE_TACTICAL_POWERS);
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                    OpenSHC::Audio::SFX::SEID_UNKNOWN_0x100);
+                DAT_GameSynchronyState.DAT_GameCommandParam2 = DAT_GameSynchronyState.currentPlayerSlotID;
+                DAT_GameSynchronyState.DAT_GameCommandParam0 = 5;
+                DAT_GameSynchronyState.DAT_GameCommandParam1 = 0;
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ACTIVATE_TACTICAL_POWERS);
+                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x100);
                 return;
             }
-            DAT_TileMapState::instance.activeTacticalPower = tacticalPower;
-            DAT_TileMapState::instance.shiftRelated0or3 = 5;
+            DAT_TileMapState.activeTacticalPower = tacticalPower;
+            DAT_TileMapState.shiftRelated0or3 = 5;
             switch (tacticalPower) {
             case 2:
             case 3:
@@ -61,16 +56,13 @@ namespace UI {
             case 6:
             case 13:
             case 16:
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                    OpenSHC::Audio::SFX::SEID_UNKNOWN_0x104);
+                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x104);
                 return;
             case 1:
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                    OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
+                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_CHAPEL_BELL);
                 return;
             case 7:
-                MACRO_CALL_MEMBER(OpenSHC::Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                    OpenSHC::Audio::SFX::SEID_UNKNOWN_0x105);
+                DAT_SFXState.setUpSFXToPlayUnk(OpenSHC::Audio::SFX::SEID_UNKNOWN_0x105);
             }
         }
 

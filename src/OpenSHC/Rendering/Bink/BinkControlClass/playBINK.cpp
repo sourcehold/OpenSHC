@@ -27,29 +27,22 @@ namespace Rendering {
         {
             char* _videoFileName;
             HBINK _binkObjPtr;
-            MACRO_CALL_MEMBER(OpenSHC::IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
-                OpenSHC::IO::FRT_BINKS, (char const*)((int)(binkFileName)));
+            DAT_ResourceManager.resolveResourceFileName(OpenSHC::IO::FRT_BINKS, (char const*)((int)(binkFileName)));
             if (this->binkObjPtrArray[binkObjIndex] != (HBINK)0) {
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::stopBinkPlayback, this)(
-                    binkObjIndex);
+                this->stopBinkPlayback(binkObjIndex);
             }
-            if ((DAT_SoundSystemState::instance.waveOutOpenUnk_0x8 == FALSE)
-                || (DAT_SoundSystemState::instance.soundActiveUnk_0x0 == 0)) {
-                _videoFileName = MACRO_CALL_MEMBER(
-                    OpenSHC::IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+            if ((DAT_SoundSystemState.waveOutOpenUnk_0x8 == FALSE) || (DAT_SoundSystemState.soundActiveUnk_0x0 == 0)) {
+                _videoFileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
                 _binkObjPtr = BinkOpen(_videoFileName, OpenSHC::Rendering::Bink::UBF_BINKNOSKIP);
                 this->binkObjPtrArray[binkObjIndex] = _binkObjPtr;
                 BinkSetVolume(_binkObjPtr, 0, 0);
             } else {
-                _videoFileName = MACRO_CALL_MEMBER(
-                    OpenSHC::IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
+                _videoFileName = DAT_ResourceManager.getFileNameOfCurrentActiveResource();
                 _binkObjPtr = BinkOpen(_videoFileName, OpenSHC::Rendering::Bink::UBF_BINKNOSKIP);
                 this->binkObjPtrArray[binkObjIndex] = _binkObjPtr;
             }
-            if ((DAT_SoundSystemState::instance.waveOutOpenUnk_0x8 != FALSE)
-                && (DAT_SoundSystemState::instance.soundActiveUnk_0x0 != 0)) {
-                int const fileSoundVolume = MACRO_CALL_MEMBER(
-                    OpenSHC::Audio::SFX::SFXState_Func::getSoundVolumeForFilename, DAT_SFXState::ptr)(binkFileName);
+            if ((DAT_SoundSystemState.waveOutOpenUnk_0x8 != FALSE) && (DAT_SoundSystemState.soundActiveUnk_0x0 != 0)) {
+                int const fileSoundVolume = DAT_SFXState.getSoundVolumeForFilename(binkFileName);
                 BinkSetVolume(this->binkObjPtrArray[binkObjIndex], 0, (long)((int)(fileSoundVolume * 250)));
             }
             this->xPos[binkObjIndex] = xPos;

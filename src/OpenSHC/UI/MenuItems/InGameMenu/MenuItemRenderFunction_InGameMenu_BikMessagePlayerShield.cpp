@@ -16,16 +16,15 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004B65F0
         void InGameMenu::MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield(int unused, ...)
         {
-            if (DAT_VideoBikQueue::instance.mbr_0x928) {
-                dword shieldIndex = DAT_VideoBikQueue::instance.mbr_0x928;
-                if ((int)DAT_VideoBikQueue::instance.mbr_0x928 < 0) {
-                    shieldIndex = -DAT_VideoBikQueue::instance.mbr_0x928;
+            if (DAT_VideoBikQueue.mbr_0x928) {
+                dword shieldIndex = DAT_VideoBikQueue.mbr_0x928;
+                if ((int)DAT_VideoBikQueue.mbr_0x928 < 0) {
+                    shieldIndex = -DAT_VideoBikQueue.mbr_0x928;
                 }
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, shieldIndex + 469,
-                    DAT_ButtonX::instance, DAT_ButtonY::instance);
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_TextureRenderCoreObject.renderGM(
+                    OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, shieldIndex + 469, DAT_ButtonX, DAT_ButtonY);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             }
         }
 

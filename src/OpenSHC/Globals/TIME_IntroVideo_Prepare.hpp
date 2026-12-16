@@ -11,11 +11,9 @@
 #include "WinDef.h"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B95AC0
-// StructResolver::Instance<unsigned long,12147392>::instance
+// OpenSHC::TIME_IntroVideo_Prepare
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(DWORD, false, Address::SHC_3BB0A8C1_0x00B95AC0) TIME_IntroVideo_Prepare;
+extern DWORD TIME_IntroVideo_Prepare;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B95AC0);

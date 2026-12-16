@@ -53,8 +53,7 @@ namespace Synchrony {
             && this->DPLAYX_SendAndReceiveREsult != DPERR_CONNECTIONLOST) {
             char message[100];
             // "Error:DirectPlay unknown %x"
-            MACRO_CALL(OS_Func::_sprintf)(
-                message, s_Error_DirectPlay_unknown__x_005a6f8c, this->DPLAYX_SendAndReceiveREsult);
+            OS::_sprintf(message, s_Error_DirectPlay_unknown__x_005a6f8c, this->DPLAYX_SendAndReceiveREsult);
         }
     }
 

@@ -34,23 +34,23 @@ namespace UI {
                 } else if (right >= MAP_SURFACE_WIDTH) {
                     right = MAP_SURFACE_WIDTH - 1;
                 }
-                if (top < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start) {
-                    if (bottom < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start) {
+                if (top < DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start) {
+                    if (bottom < DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start) {
                         return FALSE;
                     }
-                    top = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start;
+                    top = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start;
                 }
-                if (top >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end) {
-                    if (bottom >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end) {
+                if (top >= DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end) {
+                    if (bottom >= DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end) {
                         return FALSE;
                     }
-                    top = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end - 1;
+                    top = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end - 1;
                 }
-                if (bottom < DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start) {
-                    bottom = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.start;
+                if (bottom < DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start) {
+                    bottom = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.start;
                 }
-                if (bottom >= DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end) {
-                    bottom = DAT_TextureRenderCoreObject::instance.mapGameSurfaceHeightRange.end - 1;
+                if (bottom >= DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end) {
+                    bottom = DAT_TextureRenderCoreObject.mapGameSurfaceHeightRange.end - 1;
                 }
             } else {
                 if (left < 0) {
@@ -59,35 +59,35 @@ namespace UI {
                     }
                     left = 0;
                 }
-                if (left >= DAT_WindowAndDirectDraw::instance.resolutionX) {
-                    if (right >= DAT_WindowAndDirectDraw::instance.resolutionX) {
+                if (left >= DAT_WindowAndDirectDraw.resolutionX) {
+                    if (right >= DAT_WindowAndDirectDraw.resolutionX) {
                         return FALSE;
                     }
-                    left = DAT_WindowAndDirectDraw::instance.resolutionX - 1;
+                    left = DAT_WindowAndDirectDraw.resolutionX - 1;
                 }
                 if (right < 0) {
                     right = 0;
                 }
-                if (right >= DAT_WindowAndDirectDraw::instance.resolutionX) {
-                    right = DAT_WindowAndDirectDraw::instance.resolutionX - 1;
+                if (right >= DAT_WindowAndDirectDraw.resolutionX) {
+                    right = DAT_WindowAndDirectDraw.resolutionX - 1;
                 }
-                if (top < DAT_TextureRenderCoreObject::instance.screenMenuSurfaceHeightRange.start) {
-                    if (bottom < DAT_TextureRenderCoreObject::instance.screenMenuSurfaceHeightRange.start) {
+                if (top < DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.start) {
+                    if (bottom < DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.start) {
                         return FALSE;
                     }
-                    top = DAT_TextureRenderCoreObject::instance.screenMenuSurfaceHeightRange.start;
+                    top = DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.start;
                 }
-                if (top >= DAT_TextureRenderCoreObject::instance.screenMenuSurfaceHeightRange.end) {
-                    if (bottom >= DAT_TextureRenderCoreObject::instance.screenMenuSurfaceHeightRange.end) {
+                if (top >= DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.end) {
+                    if (bottom >= DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.end) {
                         return FALSE;
                     }
-                    top = DAT_TextureRenderCoreObject::instance.screenMenuSurfaceHeightRange.end - 1;
+                    top = DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.end - 1;
                 }
-                if (bottom < DAT_TextureRenderCoreObject::instance.screenMenuSurfaceHeightRange.start) {
-                    bottom = DAT_TextureRenderCoreObject::instance.screenMenuSurfaceHeightRange.start;
+                if (bottom < DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.start) {
+                    bottom = DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.start;
                 }
-                if (bottom >= DAT_TextureRenderCoreObject::instance.screenMenuSurfaceHeightRange.end) {
-                    bottom = DAT_TextureRenderCoreObject::instance.screenMenuSurfaceHeightRange.end - 1;
+                if (bottom >= DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.end) {
+                    bottom = DAT_TextureRenderCoreObject.screenMenuSurfaceHeightRange.end - 1;
                 }
             }
             if (top > bottom) {

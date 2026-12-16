@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE0FB8
-// StructResolver::Instance<int,15601592>::instance
+// OpenSHC::DAT_Tribe_HighestID
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(int, false, Address::SHC_3BB0A8C1_0x00EE0FB8) DAT_Tribe_HighestID;
+extern int DAT_Tribe_HighestID;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00EE0FB8);

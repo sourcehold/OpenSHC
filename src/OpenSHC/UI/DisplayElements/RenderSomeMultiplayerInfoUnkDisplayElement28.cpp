@@ -33,65 +33,57 @@ namespace UI {
         void RenderSomeMultiplayerInfoUnkDisplayElement28(int posX, int posY, DWORD elementState)
         {
             DWORD const currentTime = timeGetTime();
-            if (DAT_GameCore::instance.mapU4Int0 != 0) {
+            if (DAT_GameCore.mapU4Int0 != 0) {
                 posY += 65;
             }
             // Nested, not early returns (early returns: quick_diff 0.9395 -> 0.6573)
-            if (DAT_GameSynchronyState::instance.DAT_SomeTime == 0) {
-                if (DAT_GameSynchronyState::instance.isHost) {
-                    if (DAT_GameSynchronyState::instance
-                            .currentPlayerFullIDArray[DAT_GameSynchronyState::instance.laggingPlayerIDUnk]
+            if (DAT_GameSynchronyState.DAT_SomeTime == 0) {
+                if (DAT_GameSynchronyState.isHost) {
+                    if (DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_GameSynchronyState.laggingPlayerIDUnk]
                         == -1) {
-                        DAT_GameSynchronyState::instance.DAT_SomeTime = currentTime;
+                        DAT_GameSynchronyState.DAT_SomeTime = currentTime;
                         // "Timed Out"
-                        DAT_GameSynchronyState::instance.lagNotificationCode = 65;
-                        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_99);
+                        DAT_GameSynchronyState.lagNotificationCode = 65;
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_99);
                     } else if (currentTime
-                            - DAT_GameSynchronyState::instance
-                                .connectionLagInfoArray[DAT_GameSynchronyState::instance.laggingPlayerIDUnk]
+                            - DAT_GameSynchronyState.connectionLagInfoArray[DAT_GameSynchronyState.laggingPlayerIDUnk]
                                 .time
                         <= 10000) {
-                        DAT_GameSynchronyState::instance.DAT_SomeTime = currentTime;
+                        DAT_GameSynchronyState.DAT_SomeTime = currentTime;
                         // "Back in the Game!"
-                        DAT_GameSynchronyState::instance.lagNotificationCode = 67;
-                        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_99);
+                        DAT_GameSynchronyState.lagNotificationCode = 67;
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_99);
                     }
                 }
-            } else if (currentTime - DAT_GameSynchronyState::instance.DAT_SomeTime > 2000) {
-                DAT_GameSynchronyState::instance.DAT_SomeTime = 0;
-                DAT_GameSynchronyState::instance.laggingPlayerIDUnk = 0;
-                MACRO_CALL(OpenSHC::UI::DisplayElements_Func::CheckDisplayElementByIDAndSetForUnlimitedDisplay)(
+            } else if (currentTime - DAT_GameSynchronyState.DAT_SomeTime > 2000) {
+                DAT_GameSynchronyState.DAT_SomeTime = 0;
+                DAT_GameSynchronyState.laggingPlayerIDUnk = 0;
+                OpenSHC::UI::DisplayElements::CheckDisplayElementByIDAndSetForUnlimitedDisplay(
                     OpenSHC::UI::Enums::DEID_SOME_MULTIPLAYER_INFO_Unk_28, 0);
                 return;
             }
-            DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
-                DAT_PencilRenderCore::ptr)(posX - 204, posY, 408, 96);
-            DAT_PencilRenderCore::instance.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            DAT_PencilRenderCore.drawBorderedBoxWithBlendedBackground(posX - 204, posY, 408, 96);
+            DAT_PencilRenderCore.surfaceTarget = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             int const textY = posY + 20;
             int const textX = posX - 190;
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                DAT_GameSynchronyState::instance.finalResults
-                    .names[DAT_GameSynchronyState::instance.laggingPlayerIDUnk],
-                textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_GameSynchronyState.finalResults.names[DAT_GameSynchronyState.laggingPlayerIDUnk], textX, textY,
+                OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
             // ": Not Responding", after the name
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 64),
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, 64),
                 textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, TRUE, 0);
-            if (DAT_GameSynchronyState::instance.DAT_SomeTime == 0) {
-                DAT_ButtonX::instance = posX;
-                DAT_ButtonY::instance = posY + 52;
-                DAT_ButtonW::instance = 180;
-                DAT_ButtonH::instance = 28;
-                if (DAT_GameSynchronyState::instance.isHost) {
+            if (DAT_GameSynchronyState.DAT_SomeTime == 0) {
+                DAT_ButtonX = posX;
+                DAT_ButtonY = posY + 52;
+                DAT_ButtonW = 180;
+                DAT_ButtonH = 28;
+                if (DAT_GameSynchronyState.isHost) {
                     // Seconds until the player is dropped (60 s after their last message), shown as 50 at most
                     int secondsLeft = 60
                         - (currentTime
-                              - DAT_GameSynchronyState::instance
-                                  .connectionLagInfoArray[DAT_GameSynchronyState::instance.laggingPlayerIDUnk]
+                              - DAT_GameSynchronyState.connectionLagInfoArray[DAT_GameSynchronyState.laggingPlayerIDUnk]
                                   .time)
                             / 1000;
                     if (secondsLeft > 50) {
@@ -100,56 +92,46 @@ namespace UI {
                         secondsLeft = 0;
                     }
                     int const buttonTextY = posY + 58;
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2,
-                        DAT_TextManagerObject::ptr)(secondsLeft, posX - 102, buttonTextY, OpenSHC::Text::TTA_CENTER,
-                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
-                    if (MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::isMouseInsideBox, DAT_MouseState::ptr)(
-                            posX - DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX,
-                            posY - DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY + 52, 180,
-                            28)) {
-                        DAT_ButtonCurrentlyInteracting::instance = TRUE;
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                            AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    DAT_TextManagerObject.renderNumberToScreen2(secondsLeft, posX - 102, buttonTextY,
+                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
+                    if (DAT_MouseState.isMouseInsideBox(
+                            posX - DAT_ViewportRenderState.viewportState.currentCameraOffsetX,
+                            posY - DAT_ViewportRenderState.viewportState.currentCameraOffsetY + 52, 180, 28)) {
+                        DAT_ButtonCurrentlyInteracting = TRUE;
+                        AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                         // "Eject", highlighted
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 91),
+                        DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                     OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 91),
                             posX + 90, buttonTextY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF,
                             18, FALSE, 0);
-                        if (!DAT_MouseState::instance.leftClickStart) {
+                        if (!DAT_MouseState.leftClickStart) {
                             return;
                         }
-                        DAT_GameSynchronyState::instance.DAT_SomeTime = timeGetTime();
+                        DAT_GameSynchronyState.DAT_SomeTime = timeGetTime();
                         // "Ejected"
-                        DAT_GameSynchronyState::instance.lagNotificationCode = 66;
-                        MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                            DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_UNKNOWN_99);
+                        DAT_GameSynchronyState.lagNotificationCode = 66;
+                        DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_UNKNOWN_99);
                         return;
                     }
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton,
-                        AlphaAndButtonSurfaceObj::ptr)(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                    DAT_ButtonCurrentlyInteracting = FALSE;
+                    AlphaAndButtonSurfaceObj.renderBasicButton(0, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                     // "Eject"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 91),
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 91),
                         posX + 90, buttonTextY, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18,
                         FALSE, 0);
                     return;
                 }
                 // "Eject", greyed out: only the host can eject
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 91),
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 91),
                     posX + 90, posY + 58, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_7F7F7F, 18, FALSE,
                     0);
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION,
-                    DAT_GameSynchronyState::instance.lagNotificationCode),
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                    OpenSHC::DE::SHCDE::TEXT_MULTIPLAYER_CONNECTION, DAT_GameSynchronyState.lagNotificationCode),
                 posX, posY + 58, OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE, 0);
         }
 

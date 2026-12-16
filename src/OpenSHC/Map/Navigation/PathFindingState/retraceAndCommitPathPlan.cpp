@@ -8,8 +8,7 @@ namespace Map {
         undefined4 PathFindingState::retraceAndCommitPathPlan()
         {
             this->searchQueue.pathPlanIndex = 0;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::traceAndCommitPathPlan, this)(
-                this->unitX, this->unitY, this->destinationX, this->destinationY, 0);
+            this->traceAndCommitPathPlan(this->unitX, this->unitY, this->destinationX, this->destinationY, 0);
             return this->searchQueue.pathPlanIndex;
         }
 

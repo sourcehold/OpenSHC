@@ -11,13 +11,11 @@
 #include "OpenSHC/Audio/MissingResourceState.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00EE1098
-// StructResolver::Instance<OpenSHC::Audio::MissingResourceState,15601816>::instance
+// OpenSHC::DAT_MissingResourceState
 
 namespace OpenSHC {
 
 using OpenSHC::Audio::MissingResourceState;
 
-MACRO_STRUCT_RESOLVER(MissingResourceState, false, Address::SHC_3BB0A8C1_0x00EE1098) DAT_MissingResourceState;
+extern MissingResourceState DAT_MissingResourceState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00EE1098);

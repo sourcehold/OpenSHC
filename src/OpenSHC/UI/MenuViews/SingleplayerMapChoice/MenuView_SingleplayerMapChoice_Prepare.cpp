@@ -36,57 +36,52 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00448D40
         void SingleplayerMapChoice::MenuView_SingleplayerMapChoice_Prepare()
         {
-            Menu_SingleplayerMapChoice::instance.thousand = 0;
-            DAT_MenuTextInputState::instance.lastListClickTime = 0;
-            DAT_MenuTextInputState::instance.lastClickedListIndex = -1;
-            DAT_GameSynchronyState::instance.currentGameMode = Game::GM_SOLITARY;
-            DAT_GameCore::instance.gameMode_2 = Game::GM_BUILDERUnk;
-            if (INT_00b95b64::instance != 0) {
-                DAT_MenuTextInputState::instance.fileListSortOrder = 0;
-                DAT_GameSynchronyState::instance.isHost = TRUE;
-                DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
-                DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
-                DAT_GameSynchronyState::instance.skirmishRelated1 = -1;
-                DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected = -1;
-                DAT_GameSynchronyState::instance.mapName[0] = '\0';
-                DAT_GameCore::instance.mapDescription[0] = '\0';
-                MACRO_CALL(OS_Func::_memset)(DAT_MinimapViewState::instance.loadedMiniMap, 0,
-                    sizeof(DAT_MinimapViewState::instance.loadedMiniMap));
-                DAT_GameSynchronyState::instance.reparseMaps = TRUE;
-                DAT_SH1_SiegeAdvancedMode::instance = 0;
-                DAT_SiegeRemainingPoints::instance = 0;
+            Menu_SingleplayerMapChoice.thousand = 0;
+            DAT_MenuTextInputState.lastListClickTime = 0;
+            DAT_MenuTextInputState.lastClickedListIndex = -1;
+            DAT_GameSynchronyState.currentGameMode = Game::GM_SOLITARY;
+            DAT_GameCore.gameMode_2 = Game::GM_BUILDERUnk;
+            if (INT_00b95b64 != 0) {
+                DAT_MenuTextInputState.fileListSortOrder = 0;
+                DAT_GameSynchronyState.isHost = TRUE;
+                DAT_GameSynchronyState.currentPlayerSlotID = 1;
+                DAT_GameCore.currentlyInGameUnk_0xa4 = FALSE;
+                DAT_GameSynchronyState.skirmishRelated1 = -1;
+                DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected = -1;
+                DAT_GameSynchronyState.mapName[0] = '\0';
+                DAT_GameCore.mapDescription[0] = '\0';
+                OS::_memset(DAT_MinimapViewState.loadedMiniMap, 0, sizeof(DAT_MinimapViewState.loadedMiniMap));
+                DAT_GameSynchronyState.reparseMaps = TRUE;
+                DAT_SH1_SiegeAdvancedMode = 0;
+                DAT_SiegeRemainingPoints = 0;
             } else {
-                MACRO_CALL(
-                    UI::MenuItems::SinglePlayerMapChoice_Func::MenuItemActionHandler_SingleplayerMapChoice_MapTable)(
-                    DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected);
-                DAT_GameSynchronyState::instance.skirmishRelated1 = 1;
+                UI::MenuItems::SinglePlayerMapChoice::MenuItemActionHandler_SingleplayerMapChoice_MapTable(
+                    DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected);
+                DAT_GameSynchronyState.skirmishRelated1 = 1;
             }
-            DAT_ButtonBackgroundBlendStrength::instance = 32;
-            DAT_00b960dc::instance = -3;
-            DWORD_00b95b1c::instance = timeGetTime();
-            DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
-            if ((int)DAT_MapMissionType::instance < 2) {
+            DAT_ButtonBackgroundBlendStrength = 32;
+            DAT_00b960dc = -3;
+            DWORD_00b95b1c = timeGetTime();
+            DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
+            if ((int)DAT_MapMissionType < 2) {
                 // "frontend_economics2.tgx"
-                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-                    s_frontend_economics2_tgx_005a203c);
+                DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_economics2_tgx_005a203c);
             } else {
                 // "frontend_combat2.tgx"
-                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
-                    s_frontend_combat2_tgx_005a2010);
+                DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat2_tgx_005a2010);
             }
-            MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
-            int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
-            int const borderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-            Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;
+            UI::Helpers::LoadTGX_shc_back();
+            int const borderHeight = DAT_WindowAndDirectDraw.mainMenuBorderHeight;
+            int const borderWidth = DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+            Menu* const menu = DAT_MenuHandlerState.currentMenu;
             menu->xPosition = borderWidth;
             menu->yPosition = borderHeight;
-            DAT_MenuHandlerState::instance.x = borderWidth;
-            DAT_MenuHandlerState::instance.y = borderHeight;
-            MACRO_CALL_MEMBER(Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
-                Text::TAIT_UNKNOWN);
-            MACRO_CALL_MEMBER(Map::TileMapState_Func::setupAllMapSections, DAT_TileMapState::ptr)();
-            INT_00b95b64::instance = 0;
-            DAT_GameCore::instance.activeMenuTab.tabType = DAT_MapMissionType::instance != 0;
+            DAT_MenuHandlerState.x = borderWidth;
+            DAT_MenuHandlerState.y = borderHeight;
+            DAT_UserTextHandlerState.resetToTextIndex(Text::TAIT_UNKNOWN);
+            DAT_TileMapState.setupAllMapSections();
+            INT_00b95b64 = 0;
+            DAT_GameCore.activeMenuTab.tabType = DAT_MapMissionType != 0;
         }
 
     }

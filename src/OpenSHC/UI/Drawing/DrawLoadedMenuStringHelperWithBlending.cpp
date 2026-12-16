@@ -17,16 +17,14 @@ namespace UI {
     void Drawing::DrawLoadedMenuStringHelperWithBlending(int loadedMenuStringIndex, int xPos, int yPos, int maxWidth,
         uint color, int fontSize, BOOLEnum isSingleLine, int blendStrength)
     {
-        xPos += DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
-        yPos += DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
+        xPos += DAT_WindowAndDirectDraw.mainMenuBorderWidth;
+        yPos += DAT_WindowAndDirectDraw.mainMenuBorderHeight;
         if (!isSingleLine) {
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                DAT_ArrayOfStoredMenuStrings::instance[loadedMenuStringIndex], xPos, yPos, maxWidth, color, fontSize,
-                blendStrength);
+            DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[loadedMenuStringIndex], xPos,
+                yPos, maxWidth, color, fontSize, blendStrength);
         } else {
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                DAT_ArrayOfStoredMenuStrings::instance[loadedMenuStringIndex], xPos, yPos, OpenSHC::Text::TTA_CENTER,
-                color, fontSize, FALSE, blendStrength);
+            DAT_TextManagerObject.renderTextToScreen(DAT_ArrayOfStoredMenuStrings[loadedMenuStringIndex], xPos, yPos,
+                OpenSHC::Text::TTA_CENTER, color, fontSize, FALSE, blendStrength);
         }
     }
 

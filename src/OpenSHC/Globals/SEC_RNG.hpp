@@ -11,13 +11,11 @@
 #include "OpenSHC/Random/RNG.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x01A279C0
-// StructResolver::Instance<OpenSHC::Random::RNG,27425216>::instance
+// OpenSHC::SEC_RNG
 
 namespace OpenSHC {
 
 using OpenSHC::Random::RNG;
 
-MACRO_STRUCT_RESOLVER(RNG, false, Address::SHC_3BB0A8C1_0x01A279C0) SEC_RNG;
+extern RNG SEC_RNG;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x01A279C0);

@@ -15,30 +15,26 @@ namespace Game {
     void GameCore::incrementMission()
     {
         ++this->missionNumber1to20;
-        MACRO_CALL_MEMBER(GameCore_Func::removeLadyAndJester, this)();
+        this->removeLadyAndJester();
         if (!this->unlockAllHistoricalCampaigns && this->missionNumber1to20 > this->furthestMission) {
             this->furthestMission = this->missionNumber1to20;
         }
-        MACRO_CALL_MEMBER(IO::SettingsFileState_Func::writeUserConfig, DAT_SettingsFileState::ptr)();
+        DAT_SettingsFileState.writeUserConfig();
 
-        if (!MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::isValueInRangeOneToTwenty, DAT_MapPropertiesState::ptr)(
-                this->missionNumber1to20)) {
-            DAT_GameCore::instance.gameSuspended = 0;
-            MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
+        if (!DAT_MapPropertiesState.isValueInRangeOneToTwenty(this->missionNumber1to20)) {
+            DAT_GameCore.gameSuspended = 0;
+            DAT_GameCore.switchToMenuView(UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
         } else {
-            DAT_GameSynchronyState::instance.currentPlayerSlotID = 1;
-            if (this->missionNumber1to20 != 33 && !DAT_GameCore::instance.field_0x74) {
-                MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
+            DAT_GameSynchronyState.currentPlayerSlotID = 1;
+            if (this->missionNumber1to20 != 33 && !DAT_GameCore.field_0x74) {
+                DAT_GameCore.switchToMenuView(UI::Enums::MVT_MISSION_FINISHED_TRANSITION, 0);
             } else {
-                DAT_GameCore::instance.gameSuspended = 0;
-                MACRO_CALL_MEMBER(GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
+                DAT_GameCore.gameSuspended = 0;
+                DAT_GameCore.switchToMenuView(UI::Enums::MVT_SCENARIO_DESCRIPTION, 0);
             }
         }
-        DAT_GameCore::instance.field_0x74 = 0;
-        DAT_GameCore::instance.unknownAlwaysZero = 0;
+        DAT_GameCore.field_0x74 = 0;
+        DAT_GameCore.unknownAlwaysZero = 0;
     }
 
 }

@@ -9,9 +9,9 @@ namespace IO {
         this->size = size;
         this->value = value;
         this->destination = destination;
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x100, this)();
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x010, this)();
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x004, this)();
+        this->fillMemory_setMemoryToValue_0x100();
+        this->fillMemory_setMemoryToValue_0x010();
+        this->fillMemory_setMemoryToValue_0x004();
     }
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00471890
@@ -20,9 +20,9 @@ namespace IO {
         this->size = size;
         this->value = value * 0x00010001;
         this->destination = destination;
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x100, this)();
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x010, this)();
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x002, this)();
+        this->fillMemory_setMemoryToValue_0x100();
+        this->fillMemory_setMemoryToValue_0x010();
+        this->fillMemory_setMemoryToValue_0x002();
     }
 
     // FUNCTION: STRONGHOLDCRUSADER 0x004718c0
@@ -31,9 +31,9 @@ namespace IO {
         this->size = size;
         this->value = value * 0x01010101;
         this->destination = destination;
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x100, this)();
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x010, this)();
-        MACRO_CALL_MEMBER(LowLevelMemory_Func::fillMemory_setMemoryToValue_0x001, this)();
+        this->fillMemory_setMemoryToValue_0x100();
+        this->fillMemory_setMemoryToValue_0x010();
+        this->fillMemory_setMemoryToValue_0x001();
     }
 
     // FUNCTION: STRONGHOLDCRUSADER 0x0046A970

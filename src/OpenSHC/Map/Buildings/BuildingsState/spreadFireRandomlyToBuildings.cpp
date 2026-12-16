@@ -21,7 +21,7 @@ namespace Map {
             // Sets count random buildings of player playerID on fire. Very flammable buildings are 5 times as likely.
             int weight = 0;
             if (count < 1
-                || DAT_GameState::instance.playerDataArray[playerID]
+                || DAT_GameState.playerDataArray[playerID]
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                         .id
                     <= 0) {
@@ -35,8 +35,7 @@ namespace Map {
                     || this->buildings[i].cooldownTimer != 0) {
                     continue;
                 }
-                int const flammability = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlammabilityFactor, this)(i);
+                int const flammability = this->getBuildingFlammabilityFactor(i);
                 if (flammability != 0 && flammability != 4) {
                     ++weight;
                 }
@@ -49,37 +48,31 @@ namespace Map {
             }
 
             for (; count > 0 && weight > 0; --count) {
-                int pick = SEC_RNG::instance.currentNumber2 % weight;
-                MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+                int pick = SEC_RNG.currentNumber2 % weight;
+                SEC_RNG.nextRandomNumber2();
                 for (int i = 1; i < this->maxBuildingsCount; ++i) {
                     if (this->buildings[i].logicalState == 0 || this->buildings[i].logicalState == BLS_REMOVE
                         || this->buildings[i].owner != playerID || this->buildings[i].fireDuration != 0
                         || this->buildings[i].cooldownTimer != 0) {
                         continue;
                     }
-                    int const flammability = MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlammabilityFactor, this)(i);
+                    int const flammability = this->getBuildingFlammabilityFactor(i);
                     if (flammability == 0 || flammability == 4) {
                         continue;
                     }
                     --pick;
                     // The original asks for the flammability a second time instead of reusing it
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlammabilityFactor, this)(i)
-                        == 5) {
+                    if (this->getBuildingFlammabilityFactor(i) == 5) {
                         pick -= 4;
                     }
                     if (pick >= 0) {
                         continue;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::lightUpBuilding, this)(i, 0, 0);
-                    MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setSpawnMoment, DAT_MinimapViewState::ptr)(
-                        this->buildings[i].x, this->buildings[i].y);
+                    this->lightUpBuilding(i, 0, 0);
+                    DAT_MinimapViewState.setSpawnMoment(this->buildings[i].x, this->buildings[i].y);
                     --weight;
                     // Note: the original checks building 2000 instead of the building set on fire
-                    if (MACRO_CALL_MEMBER(
-                            OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlammabilityFactor, this)(2000)
-                        == 5) {
+                    if (this->getBuildingFlammabilityFactor(2000) == 5) {
                         weight -= 4;
                     }
                     break;

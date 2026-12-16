@@ -54,7 +54,7 @@ namespace UI {
         int sourceColumnBase = 0;
         int sourceRowBase = 0;
         BOOLEnum showBox = TRUE;
-        int mapSize = DAT_TileMapState::instance.mapSize;
+        int mapSize = DAT_TileMapState.mapSize;
         if (mapSize == 0) {
             mapSize = Map::MC_MAP_SIZE_400;
         }
@@ -81,20 +81,20 @@ namespace UI {
             maxX = (Map::MC_MAP_SIZE_400 - halfMargin) / 2;
             maxY = Map::MC_MAP_SIZE_400 - halfMargin;
         }
-        if (DAT_MiniMapDefinedData::instance.cachedMapOrientation != DAT_TileMapState::instance.mapOrientation) {
-            MACRO_CALL_MEMBER(MinimapViewState_Func::setTileColorsDependingOnMapSize, this)(0, 100);
-            MACRO_CALL_MEMBER(MinimapViewState_Func::setMapPropertyDependingOnMapSize, this)(0, 100);
-            DAT_MiniMapDefinedData::instance.cachedMapOrientation = DAT_TileMapState::instance.mapOrientation;
+        if (DAT_MiniMapDefinedData.cachedMapOrientation != DAT_TileMapState.mapOrientation) {
+            this->setTileColorsDependingOnMapSize(0, 100);
+            this->setMapPropertyDependingOnMapSize(0, 100);
+            DAT_MiniMapDefinedData.cachedMapOrientation = DAT_TileMapState.mapOrientation;
         }
         if (this->field_0x38 != 0) {
             if (this->field_0x34 == 0) {
-                MACRO_CALL_MEMBER(MinimapViewState_Func::setTileColorsDependingOnMapSize, this)(this->field_0x34, 2);
-                MACRO_CALL_MEMBER(MinimapViewState_Func::setMapPropertyDependingOnMapSize, this)(this->field_0x34, 2);
-                MACRO_CALL_MEMBER(Map::TileMapState_Func::collectCliffEdgeTilesForClimbData, DAT_TileMapState::ptr)();
+                this->setTileColorsDependingOnMapSize(this->field_0x34, 2);
+                this->setMapPropertyDependingOnMapSize(this->field_0x34, 2);
+                DAT_TileMapState.collectCliffEdgeTilesForClimbData();
                 this->field_0x34 += 2;
             } else {
-                MACRO_CALL_MEMBER(MinimapViewState_Func::setTileColorsDependingOnMapSize, this)(this->field_0x34, 2);
-                MACRO_CALL_MEMBER(MinimapViewState_Func::setMapPropertyDependingOnMapSize, this)(this->field_0x34, 2);
+                this->setTileColorsDependingOnMapSize(this->field_0x34, 2);
+                this->setMapPropertyDependingOnMapSize(this->field_0x34, 2);
                 this->field_0x34 += 2;
                 // (int): the original compares signed (the header has undefined4)
                 if ((int)this->field_0x34 >= 100) {
@@ -111,7 +111,7 @@ namespace UI {
             scale = 2;
         }
         // a small map sits in the middle of the 400 by 400 picture
-        if (DAT_TileMapState::instance.mapSize <= Map::MC_MAP_SIZE_200) {
+        if (DAT_TileMapState.mapSize <= Map::MC_MAP_SIZE_200) {
             sourceColumnBase = (Map::MC_MAP_SIZE_400 - Map::MC_MAP_SIZE_200) / 2;
             sourceRowBase = (Map::MC_MAP_SIZE_400 - Map::MC_MAP_SIZE_200) / 2;
         }
@@ -122,13 +122,13 @@ namespace UI {
         this->x = xPos;
         this->y = yPos;
         this->oneOrTwo = scale;
-        int const viewWidth = DAT_ViewportRenderState::instance.viewportState.viewportHeight - 5;
+        int const viewWidth = DAT_ViewportRenderState.viewportState.viewportHeight - 5;
         int boxWidth = viewWidth * widthFactor / scale + widthFactor / scale - 1;
-        int boxHeight = DAT_ViewportRenderState::instance.viewportState.viewportWidth * heightFactor / scale - 1;
+        int boxHeight = DAT_ViewportRenderState.viewportState.viewportWidth * heightFactor / scale - 1;
         // width and height count tiles from here on, as in the original, which keeps the counts in their stack slots
         width = width / widthFactor * scale;
         height = height / heightFactor * scale;
-        if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_565) {
+        if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_565) {
             isRGB565 = TRUE;
         }
         int boxX = xOffset;
@@ -138,7 +138,7 @@ namespace UI {
             xOffset = quarterMargin - (width - half) / 2;
             yOffset = halfMargin - (height - mapSize) / 2;
             boxX -= viewWidth / 2;
-            boxY -= DAT_ViewportRenderState::instance.viewportState.viewportWidth / 2;
+            boxY -= DAT_ViewportRenderState.viewportState.viewportWidth / 2;
             if (boxX < minX) {
                 boxWidth = half * widthFactor / scale;
                 boxX = minX;
@@ -154,7 +154,7 @@ namespace UI {
                 xOffset -= width / 2;
                 yOffset -= height / 2;
                 boxX -= viewWidth / 2;
-                boxY -= DAT_ViewportRenderState::instance.viewportState.viewportWidth / 2;
+                boxY -= DAT_ViewportRenderState.viewportState.viewportWidth / 2;
             }
             if (xOffset < minX) {
                 xOffset = minX;
@@ -168,13 +168,13 @@ namespace UI {
             }
             if (boxX < minX) {
                 boxX = minX;
-            } else if (boxX > maxX - DAT_ViewportRenderState::instance.viewportState.viewportHeight + 5) {
-                boxX = maxX - DAT_ViewportRenderState::instance.viewportState.viewportHeight + 5;
+            } else if (boxX > maxX - DAT_ViewportRenderState.viewportState.viewportHeight + 5) {
+                boxX = maxX - DAT_ViewportRenderState.viewportState.viewportHeight + 5;
             }
             if (boxY < minY) {
                 boxY = minY;
-            } else if (boxY > maxY - DAT_ViewportRenderState::instance.viewportState.viewportWidth - 1) {
-                boxY = maxY - DAT_ViewportRenderState::instance.viewportState.viewportWidth - 1;
+            } else if (boxY > maxY - DAT_ViewportRenderState.viewportState.viewportWidth - 1) {
+                boxY = maxY - DAT_ViewportRenderState.viewportState.viewportWidth - 1;
             }
         }
         boxX = (boxX - xOffset) * widthFactor / scale + xPos;
@@ -182,16 +182,16 @@ namespace UI {
         this->tileOffsetX = xOffset;
         boxY = (boxY - yOffset) * heightFactor / scale + yPos;
         int const halfY = yOffset / 2;
-        int const viewportHeight = DAT_ViewportRenderState::instance.viewportState.viewportHeight;
+        int const viewportHeight = DAT_ViewportRenderState.viewportState.viewportHeight;
         int const otherParity = viewportHeight + 1;
         int rowParity = otherParity;
-        if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_NORTH) {
+        if (DAT_TileMapState.mapOrientation == Map::Enums::MO_NORTH) {
             rowBase = VC_SCREEN_POINT_TABLE_START;
-        } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_WEST) {
+        } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_WEST) {
             rowBase = VC_SCREEN_POINT_TABLE_START + VC_SCREEN_POINT_TABLE_SIZE;
-        } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_SOUTH) {
+        } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_SOUTH) {
             rowBase = VC_SCREEN_POINT_TABLE_START + 2 * VC_SCREEN_POINT_TABLE_SIZE;
-        } else if (DAT_TileMapState::instance.mapOrientation == Map::Enums::MO_EAST) {
+        } else if (DAT_TileMapState.mapOrientation == Map::Enums::MO_EAST) {
             rowBase = VC_SCREEN_POINT_TABLE_START + 3 * VC_SCREEN_POINT_TABLE_SIZE;
         }
         int sourceX = xOffset * widthFactor / scale;
@@ -199,17 +199,17 @@ namespace UI {
         rowBase += halfY * (VC_SCREEN_POINT_SHORT_ROW + VC_SCREEN_POINT_LONG_ROW) + xOffset + 1;
         // the loaded map's preview, or the screen
         if (intoPreview > 0) {
-            DAT_PencilRenderCore::instance.surfacePtr = (ushort*)this->loadedMiniMap;
-            DAT_PencilRenderCore::instance.horizontalByteSize = sizeof(this->loadedMiniMap[0]);
+            DAT_PencilRenderCore.surfacePtr = (ushort*)this->loadedMiniMap;
+            DAT_PencilRenderCore.horizontalByteSize = sizeof(this->loadedMiniMap[0]);
             this->someMiniMapCounterTill4 = 0;
         } else {
-            MACRO_CALL_MEMBER(Drawing::PencilRenderCore_Func::setupPencilSurface, DAT_PencilRenderCore::ptr)();
+            DAT_PencilRenderCore.setupPencilSurface();
         }
         if (intoPreview != 0) {
-            if (DAT_TileMapState::instance.mapSize == Map::MC_MAP_SIZE_160) {
+            if (DAT_TileMapState.mapSize == Map::MC_MAP_SIZE_160) {
                 blitWidth -= 5;
                 xPos += 3;
-            } else if (DAT_TileMapState::instance.mapSize == Map::MC_MAP_SIZE_200) {
+            } else if (DAT_TileMapState.mapSize == Map::MC_MAP_SIZE_200) {
                 xPos += 3;
                 ++sourceX;
                 blitWidth -= 4;
@@ -217,12 +217,12 @@ namespace UI {
         }
         // handwritten in the original: the minimap picture copied to the surface row by row
         __asm {
-            mov edi, DAT_PencilRenderCore::instance.surfacePtr
+            mov edi, DAT_PencilRenderCore.surfacePtr
             mov eax, xPos
             add eax, eax
             add edi, eax
             mov eax, yPos
-            mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+            mov edx, DAT_PencilRenderCore.horizontalByteSize
             mul edx
             add edi, eax
             mov esi, buffer
@@ -246,15 +246,15 @@ namespace UI {
             dec ecx
             jne next_pixel
             add esi, MMC_BUFFER_ROW_BYTES
-            add edi, DAT_PencilRenderCore::instance.horizontalByteSize
+            add edi, DAT_PencilRenderCore.horizontalByteSize
             dec edx
             jne next_row
         }
         // 160 keeps its shift and 200 keeps one of its three pixels (the original tests 160 first)
         if (intoPreview != 0)
         {
-            if (DAT_TileMapState::instance.mapSize == Map::MC_MAP_SIZE_160) {
-            } else if (DAT_TileMapState::instance.mapSize == Map::MC_MAP_SIZE_200) {
+            if (DAT_TileMapState.mapSize == Map::MC_MAP_SIZE_160) {
+            } else if (DAT_TileMapState.mapSize == Map::MC_MAP_SIZE_200) {
                 xPos -= 2;
             }
         }
@@ -274,7 +274,7 @@ namespace UI {
         int x;
         int y;
         int px;
-        if (!DAT_GameCore::instance.altRToggleMinimapHideWildlife) {
+        if (!DAT_GameCore.altRToggleMinimapHideWildlife) {
             for (row = 0; row < height; ++row, rowBase += rowLength) {
                 pixelY = row * heightFactor;
                 if (rowParity == otherParity) {
@@ -289,34 +289,34 @@ namespace UI {
                 if (scale != 2 || !(pixelY & 1)) {
                     for (column = -2; column < width; ++column) {
                         pixelX = column * widthFactor + start;
-                        unit = DAT_TileMapState::instance.UnitLayer[DAT_ViewportRenderState::instance
-                                .screenPointToTileNumber[rowBase + column]];
+                        unit = DAT_TileMapState
+                                   .UnitLayer[DAT_ViewportRenderState.screenPointToTileNumber[rowBase + column]];
                         if (unit == 0) {
                             if (scale != 2) {
                                 continue;
                             }
-                            unit = DAT_TileMapState::instance.UnitLayer[DAT_ViewportRenderState::instance
+                            unit = DAT_TileMapState.UnitLayer[DAT_ViewportRenderState
                                     .screenPointToTileNumber[column + rowLength + rowBase]];
                             if (unit == 0) {
                                 continue;
                             }
                         }
-                        short const owner = DAT_UnitsState::instance.units[unit].owner;
+                        short const owner = DAT_UnitsState.units[unit].owner;
                         if (owner == 0) {
-                            color = DAT_MiniMapDefinedData::instance.PlayerColorColors[0][2][isRGB565];
+                            color = DAT_MiniMapDefinedData.PlayerColorColors[0][2][isRGB565];
                         } else {
                             int colorPlayer;
-                            if (DAT_UnitsState::instance.units[unit].isSelectable_OR_matchTime != 0) {
-                                switch (DAT_UnitsState::instance.units[unit].unitType) {
+                            if (DAT_UnitsState.units[unit].isSelectable_OR_matchTime != 0) {
+                                switch (DAT_UnitsState.units[unit].unitType) {
                                 case Map::Units::UT_E_KNIGHT:
                                 case Map::Units::UT_A_HARCHER:
-                                    colorPlayer = DAT_UnitsState::instance.units[unit].displayColorPlayerID;
+                                    colorPlayer = DAT_UnitsState.units[unit].displayColorPlayerID;
                                     break;
                                 case Map::Units::UT_S_TOWER:
                                     colorPlayer = owner;
                                     break;
                                 default:
-                                    colorPlayer = DAT_UnitsState::instance.units[unit].calculatedOwnerPlayerIndex;
+                                    colorPlayer = DAT_UnitsState.units[unit].calculatedOwnerPlayerIndex;
                                     break;
                                 }
                             } else {
@@ -325,28 +325,26 @@ namespace UI {
                             if (colorPlayer <= 0) {
                                 colorPlayer = 1;
                             }
-                            switch (DAT_UnitsState::instance.units[unit].unitType) {
+                            switch (DAT_UnitsState.units[unit].unitType) {
                             case Map::Units::UT_A_ASSASSIN:
-                                color = DAT_MiniMapDefinedData::instance
-                                            .PlayerColorColors[DAT_BlendingDefinedData::instance
-                                                    .PlayerSlotUnitColor[colorPlayer]][0][isRGB565];
-                                if (DAT_GameState::instance.mapAndTime.playerTeams[owner]
-                                        != DAT_GameState::instance.mapAndTime
-                                            .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                    && DAT_UnitsState::instance.units[unit].assassinsMicroDistanceToEnemyUnk > 160
-                                    && DAT_UnitsState::instance.units[unit].state.generic
-                                        != Map::Units::States::US_MELEE_ATTACK
-                                    && DAT_UnitsState::instance.units[unit].state.generic
+                                color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
+                                        .PlayerSlotUnitColor[colorPlayer]][0][isRGB565];
+                                if (DAT_GameState.mapAndTime.playerTeams[owner]
+                                        != DAT_GameState.mapAndTime
+                                            .playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
+                                    && DAT_UnitsState.units[unit].assassinsMicroDistanceToEnemyUnk > 160
+                                    && DAT_UnitsState.units[unit].state.generic != Map::Units::States::US_MELEE_ATTACK
+                                    && DAT_UnitsState.units[unit].state.generic
                                         != Map::Units::States::US_MELEE_ATTACK_WALL
-                                    && (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
-                                        || DAT_UnitsState::instance.units[unit].idleCounterUnk <= 2400)) {
+                                    && (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
+                                        || DAT_UnitsState.units[unit].idleCounterUnk <= 2400)) {
                                     continue;
                                 }
                                 break;
                             case Map::Units::UT_COW:
                             case Map::Units::UT_HUNTERDOG:
                             case Map::Units::UT_CHICKEN:
-                                color = DAT_MiniMapDefinedData::instance.PlayerColorColors[0][2][isRGB565];
+                                color = DAT_MiniMapDefinedData.PlayerColorColors[0][2][isRGB565];
                                 break;
                             case Map::Units::UT_S_CATAPULT:
                             case Map::Units::UT_S_TREBUCHET:
@@ -356,14 +354,12 @@ namespace UI {
                             case Map::Units::UT_S_SHIELD:
                             case Map::Units::UT_S_BALLISTA:
                             case Map::Units::UT_S_FBALLISTA:
-                                color = DAT_MiniMapDefinedData::instance.PlayerColorColors
-                                            [DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[colorPlayer]]
-                                            [this->someMiniMapCounterTill4][isRGB565];
+                                color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
+                                        .PlayerSlotUnitColor[colorPlayer]][this->someMiniMapCounterTill4][isRGB565];
                                 break;
                             default:
-                                color = DAT_MiniMapDefinedData::instance
-                                            .PlayerColorColors[DAT_BlendingDefinedData::instance
-                                                    .PlayerSlotUnitColor[colorPlayer]][0][isRGB565];
+                                color = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
+                                        .PlayerSlotUnitColor[colorPlayer]][0][isRGB565];
                                 break;
                             }
                         }
@@ -375,14 +371,14 @@ namespace UI {
                                     for (offsetY = 0; offsetY < heightFactor; ++offsetY) {
                                         // handwritten in the original: one pixel
                                         __asm {
-                                            mov edi, DAT_PencilRenderCore::instance.surfacePtr
+                                            mov edi, DAT_PencilRenderCore.surfacePtr
                                             mov eax, baseX
                                             add eax, offsetX
                                             add eax, eax
                                             add edi, eax
                                             mov eax, baseY
                                             add eax, offsetY
-                                            mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+                                            mov edx, DAT_PencilRenderCore.horizontalByteSize
                                             mul edx
                                             add edi, eax
                                             mov ax, word ptr color
@@ -401,12 +397,12 @@ namespace UI {
                                         y = (pixelY + offsetY) / scale + yPos;
                                         // handwritten in the original: one pixel
                                         __asm {
-                                            mov edi, DAT_PencilRenderCore::instance.surfacePtr
+                                            mov edi, DAT_PencilRenderCore.surfacePtr
                                             mov eax, x
                                             add eax, eax
                                             add edi, eax
                                             mov eax, y
-                                            mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+                                            mov edx, DAT_PencilRenderCore.horizontalByteSize
                                             mul edx
                                             add edi, eax
                                             mov ax, word ptr color
@@ -421,14 +417,15 @@ namespace UI {
             }
         } else {
             // with the wildlife hidden: own team and enemies in two colours
-            ushort const ownColor = DAT_MiniMapDefinedData::instance.PlayerColorColors[DAT_BlendingDefinedData::instance
-                    .PlayerSlotUnitColor[DAT_GameSynchronyState::instance.currentPlayerSlotID]][0][isRGB565];
+            ushort const ownColor = DAT_MiniMapDefinedData.PlayerColorColors[DAT_BlendingDefinedData
+                    .PlayerSlotUnitColor[DAT_GameSynchronyState.currentPlayerSlotID]][0][isRGB565];
             ushort enemyColor = 0;
-            for (int player = 1; player < countof(DAT_GameState::instance.mapAndTime.playerTeams); ++player) {
-                if (DAT_GameState::instance.mapAndTime.playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                    != DAT_GameState::instance.mapAndTime.playerTeams[player]) {
-                    enemyColor = DAT_MiniMapDefinedData::instance.PlayerColorColors[DAT_BlendingDefinedData::instance
-                            .PlayerSlotUnitColor[player]][0][isRGB565];
+            for (int player = 1; player < countof(DAT_GameState.mapAndTime.playerTeams); ++player) {
+                if (DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
+                    != DAT_GameState.mapAndTime.playerTeams[player]) {
+                    enemyColor
+                        = DAT_MiniMapDefinedData
+                              .PlayerColorColors[DAT_BlendingDefinedData.PlayerSlotUnitColor[player]][0][isRGB565];
                     break;
                 }
             }
@@ -446,47 +443,43 @@ namespace UI {
                 if (scale != 2 || !(pixelY & 1)) {
                     for (column = -2; column < width; ++column) {
                         pixelX = column * widthFactor + start;
-                        unit = DAT_TileMapState::instance.UnitLayer[DAT_ViewportRenderState::instance
-                                .screenPointToTileNumber[rowBase + column]];
+                        unit = DAT_TileMapState
+                                   .UnitLayer[DAT_ViewportRenderState.screenPointToTileNumber[rowBase + column]];
                         if (unit == 0) {
                             if (scale != 2) {
                                 continue;
                             }
-                            unit = DAT_TileMapState::instance.UnitLayer[DAT_ViewportRenderState::instance
+                            unit = DAT_TileMapState.UnitLayer[DAT_ViewportRenderState
                                     .screenPointToTileNumber[column + rowLength + rowBase]];
                             if (unit == 0) {
                                 continue;
                             }
                         }
-                        short const owner = DAT_UnitsState::instance.units[unit].owner;
+                        short const owner = DAT_UnitsState.units[unit].owner;
                         if (owner == 0) {
                             continue;
                         }
-                        switch (DAT_UnitsState::instance.units[unit].unitType) {
+                        switch (DAT_UnitsState.units[unit].unitType) {
                         case Map::Units::UT_COW:
                         case Map::Units::UT_HUNTERDOG:
                         case Map::Units::UT_CHICKEN:
                             continue;
                         case Map::Units::UT_A_ASSASSIN:
-                            if (DAT_GameState::instance.mapAndTime.playerTeams[owner]
-                                    != DAT_GameState::instance.mapAndTime
-                                        .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                                && DAT_UnitsState::instance.units[unit].assassinsMicroDistanceToEnemyUnk > 160
-                                && DAT_UnitsState::instance.units[unit].state.generic
-                                    != Map::Units::States::US_MELEE_ATTACK
-                                && DAT_UnitsState::instance.units[unit].state.generic
-                                    != Map::Units::States::US_MELEE_ATTACK_WALL
-                                && (DAT_GameSynchronyState::instance.currentGameMode != Game::GM_SOLITARY
-                                    || DAT_UnitsState::instance.units[unit].idleCounterUnk <= 2400)) {
+                            if (DAT_GameState.mapAndTime.playerTeams[owner]
+                                    != DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
+                                && DAT_UnitsState.units[unit].assassinsMicroDistanceToEnemyUnk > 160
+                                && DAT_UnitsState.units[unit].state.generic != Map::Units::States::US_MELEE_ATTACK
+                                && DAT_UnitsState.units[unit].state.generic != Map::Units::States::US_MELEE_ATTACK_WALL
+                                && (DAT_GameSynchronyState.currentGameMode != Game::GM_SOLITARY
+                                    || DAT_UnitsState.units[unit].idleCounterUnk <= 2400)) {
                                 continue;
                             }
                             break;
                         default:
                             break;
                         }
-                        if (DAT_GameState::instance.mapAndTime
-                                .playerTeams[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                            == DAT_GameState::instance.mapAndTime.playerTeams[owner]) {
+                        if (DAT_GameState.mapAndTime.playerTeams[DAT_GameSynchronyState.currentPlayerSlotID]
+                            == DAT_GameState.mapAndTime.playerTeams[owner]) {
                             color = ownColor;
                         } else {
                             color = enemyColor;
@@ -499,14 +492,14 @@ namespace UI {
                                     for (offsetY = 0; offsetY < heightFactor; ++offsetY) {
                                         // handwritten in the original: one pixel
                                         __asm {
-                                            mov edi, DAT_PencilRenderCore::instance.surfacePtr
+                                            mov edi, DAT_PencilRenderCore.surfacePtr
                                             mov eax, baseX
                                             add eax, offsetX
                                             add eax, eax
                                             add edi, eax
                                             mov eax, baseY
                                             add eax, offsetY
-                                            mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+                                            mov edx, DAT_PencilRenderCore.horizontalByteSize
                                             mul edx
                                             add edi, eax
                                             mov ax, word ptr color
@@ -525,12 +518,12 @@ namespace UI {
                                         y = (pixelY + offsetY) / scale + yPos;
                                         // handwritten in the original: one pixel
                                         __asm {
-                                            mov edi, DAT_PencilRenderCore::instance.surfacePtr
+                                            mov edi, DAT_PencilRenderCore.surfacePtr
                                             mov eax, x
                                             add eax, eax
                                             add edi, eax
                                             mov eax, y
-                                            mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+                                            mov edx, DAT_PencilRenderCore.horizontalByteSize
                                             mul edx
                                             add edi, eax
                                             mov ax, word ptr color
@@ -563,8 +556,7 @@ namespace UI {
             } else if (boxY + boxHeight >= yPos + blitHeight) {
                 boxHeight = blitHeight - boxY + yPos;
             }
-            MACRO_CALL_MEMBER(Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-                boxX, boxY, boxX + boxWidth, boxY + boxHeight, -1);
+            DAT_PencilRenderCore.drawBorderBox(boxX, boxY, boxX + boxWidth, boxY + boxHeight, -1);
         }
     }
 

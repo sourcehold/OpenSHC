@@ -9,8 +9,8 @@ namespace Util {
     int WideCharMultiByteState::wideCharToMultiByteComplete(LPSTR charOut, LPCWSTR wideCharIn)
     {
         int numberOfWideChars = wcslen(wideCharIn) + 1; // +1 for null terminator
-        return WideCharToMultiByte(DAT_TextManagerObject::instance.codePage, NULL, wideCharIn, numberOfWideChars,
-            charOut, numberOfWideChars, NULL, NULL);
+        return WideCharToMultiByte(DAT_TextManagerObject.codePage, NULL, wideCharIn, numberOfWideChars, charOut,
+            numberOfWideChars, NULL, NULL);
     }
 
 }

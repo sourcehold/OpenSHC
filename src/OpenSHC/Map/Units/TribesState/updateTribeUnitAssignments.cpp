@@ -30,8 +30,8 @@ namespace Map {
               `if (0x4e1 < instance) {}` had an empty body, which made this loop run
               forever.
              */
-            for (DAT_CurrentTribeID::instance = 1; (int)DAT_CurrentTribeID::instance < 1250;
-                DAT_CurrentTribeID::instance = DAT_CurrentTribeID::instance + 1) {
+            for (OpenSHC::DAT_CurrentTribeID = 1; (int)OpenSHC::DAT_CurrentTribeID < 1250;
+                OpenSHC::DAT_CurrentTribeID = OpenSHC::DAT_CurrentTribeID + 1) {
                 /*
                   The state, the size and the time are all compared as 16-bit values
                   (`movzx ecx, word ptr`, then `cmp cx, bx` / `cmp cx, 3` / `jle`), so they
@@ -39,12 +39,12 @@ namespace Map {
                   the size into a test only zero could pass. It costs 1.4 points
                   (58.4% -> 57.0%), which is the price of being right about negative sizes.
                  */
-                short const _state = this->tribes[DAT_CurrentTribeID::instance].tribeState;
+                short const _state = this->tribes[OpenSHC::DAT_CurrentTribeID].tribeState;
                 int _tribeUnitIndex = 0;
                 if (_state) {
-                    int _tribeID = DAT_CurrentTribeID::instance;
+                    int _tribeID = OpenSHC::DAT_CurrentTribeID;
                     if (_state != 3) {
-                        short const _size = this->tribes[DAT_CurrentTribeID::instance].size;
+                        short const _size = this->tribes[OpenSHC::DAT_CurrentTribeID].size;
                         /*
                           The unit sweep is the fall-through. The original compares the
                           size against the zero it is holding in bx and jumps 0x7d forward
@@ -57,9 +57,8 @@ namespace Map {
                             int const _tribeSize = (int)_size;
                             if (0 < _tribeSize) {
                                 do {
-                                    _unitID = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::getSpecificUnitFromTribe,
-                                        this)(_tribeID, _tribeUnitIndex);
-                                    int _unitLogicalState = DAT_UnitsState::instance.units[_unitID].logicalState;
+                                    _unitID = this->getSpecificUnitFromTribe(_tribeID, _tribeUnitIndex);
+                                    int _unitLogicalState = DAT_UnitsState.units[_unitID].logicalState;
                                     _tribeUnitIndex++;
                                     /*
                                       `< 1` stays although the original has
@@ -72,31 +71,30 @@ namespace Map {
                                     if (_unitLogicalState < 1
                                         || (2 < _unitLogicalState
                                             && (_unitLogicalState != Map::Units::ULS_TRANSITIONING))
-                                        || DAT_UnitsState::instance.units[_unitID].dying != 0
-                                        || DAT_UnitsState::instance.units[_unitID].tribeID != _tribeID) {
-                                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe, this)(
-                                            _unitID, _tribeID);
-                                        _tribeID = DAT_CurrentTribeID::instance;
+                                        || DAT_UnitsState.units[_unitID].dying != 0
+                                        || DAT_UnitsState.units[_unitID].tribeID != _tribeID) {
+                                        this->removeUnitFromTribe(_unitID, _tribeID);
+                                        _tribeID = OpenSHC::DAT_CurrentTribeID;
                                     } else {
                                         _keptUnitCount++;
                                     }
                                 } while (_tribeUnitIndex < _tribeSize);
                                 if (_keptUnitCount) {
                                     this->clans++;
-                                    this->field_0x8 = DAT_CurrentTribeID::instance;
+                                    this->field_0x8 = OpenSHC::DAT_CurrentTribeID;
                                     continue;
                                 }
                             }
                         } else {
-                            short const _tribeTime = this->tribes[DAT_CurrentTribeID::instance].time;
+                            short const _tribeTime = this->tribes[OpenSHC::DAT_CurrentTribeID].time;
                             if (_tribeTime) {
                                 int const _time = _tribeTime;
-                                if (_time >= (int)DAT_GameCore::instance.mapTimeInTicks && (short)_time != 0)
+                                if (_time >= (int)DAT_GameCore.mapTimeInTicks && (short)_time != 0)
                                     continue;
                             }
                         }
                     }
-                    MACRO_CALL_MEMBER(Map::Units::TribesState_Func::clearTribe, this)(_tribeID);
+                    this->clearTribe(_tribeID);
                 }
             }
         }

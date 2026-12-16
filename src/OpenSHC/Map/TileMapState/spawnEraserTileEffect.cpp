@@ -27,36 +27,32 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F9F00
     void TileMapState::spawnEraserTileEffect(undefined4 unused, int tile)
     {
-        uint y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
-        int const x = tile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
+        uint y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
+        int const x = tile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
         this->MiscDisplayLayer[tile] &= ~MD_DESTROY_PENDING;
         if (this->UnitLayer[tile] != 0) {
             return;
         }
 
         this->HeightLayer[tile] = this->DefaultHeightLayer[tile];
-        MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::destroyEntitiesOnTile, DAT_EntityState::ptr)(tile);
+        DAT_EntityState.destroyEntitiesOnTile(tile);
         this->LogicLayer[tile]
             &= ~(L_WALL_OR_GATEHOUSE | L_CRENEL | L_STAIRS | L_UNKNOWN_WALL_RELATED | L_CRENEL_VARIATIONUnk);
-        int microX
-            = (tile
-                  - DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile]]
-                      .addXgetTile)
+        int microX = (tile
+                         - DAT_ViewportRenderState
+                             .translationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]]
+                             .addXgetTile)
             * 8;
-        int microY = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile] * 8;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, 0,
-            0, microX, microY, DAT_TileMapState::instance.DefaultHeightLayer[tile], microX + 1, microY + 1,
-            DAT_TileMapState::instance.DefaultHeightLayer[tile], Entities::ET_UNKNOWN_30, 0);
+        int microY = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile] * 8;
+        DAT_EntityState.spawnProjectileEntity(0, 0, 0, microX, microY, DAT_TileMapState.DefaultHeightLayer[tile],
+            microX + 1, microY + 1, DAT_TileMapState.DefaultHeightLayer[tile], Entities::ET_UNKNOWN_30, 0);
         this->BuildingWasLayer[tile] = 0;
         this->DamageLayer[tile] = 0;
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-            DAT_PathFindingState::ptr)(y, tile);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::updateWalkAndPathLayer,
-            DAT_PathFindingState::ptr)(9, x, y);
-        MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::triggerMinimapRedraw, DAT_MinimapViewState::ptr)(1);
-        DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-        DAT_TileMapState::instance.field_0x554a30 = 1;
+        DAT_PathFindingState.updatePathLinkagesInAllEightDirections(y, tile);
+        DAT_PathFindingState.updateWalkAndPathLayer(9, x, y);
+        DAT_MinimapViewState.triggerMinimapRedraw(1);
+        DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+        DAT_TileMapState.field_0x554a30 = 1;
     }
 
 }

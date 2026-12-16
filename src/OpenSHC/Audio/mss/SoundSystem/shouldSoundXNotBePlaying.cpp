@@ -12,15 +12,14 @@ namespace Audio {
         // FUNCTION: STRONGHOLDCRUSADER 0x00479AB0
         BOOLEnum SoundSystem::shouldSoundXNotBePlaying()
         {
-            if (DAT_GameState::ptr->playerDataArray[DAT_GameSynchronyState::ptr->currentPlayerSlotID]
-                    .playerDeathRelated) {
+            if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].playerDeathRelated) {
                 return FALSE;
             }
 
-            if (MACRO_CALL_MEMBER(SoundSystem_Func::isSampleOrStreamPlaying, this)(enums::SND_STR_SPEECH_1)) {
+            if (this->isSampleOrStreamPlaying(enums::SND_STR_SPEECH_1)) {
                 return TRUE;
             }
-            if (MACRO_CALL_MEMBER(SoundSystem_Func::isSampleOrStreamPlaying, this)(enums::SND_STR_SPEECH_2)) {
+            if (this->isSampleOrStreamPlaying(enums::SND_STR_SPEECH_2)) {
                 return TRUE;
             }
             return FALSE;

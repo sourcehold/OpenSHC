@@ -14,7 +14,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00530310
         void UnitsState::triggerDeathAnimationForAllWildlife()
         {
-            if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+            if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                 return;
             }
             for (int unitID = 1; unitID < this->maxUnitCount; ++unitID) {

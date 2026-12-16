@@ -14,8 +14,8 @@ namespace UI {
             void MenuModalRenderFunction_OnlineQuitGame(int x, int y, int width, int height)
             {
                 // "Quit Mission"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                    DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 7, x, y, width, height);
+                DAT_PencilRenderCore.drawHeaderTextBanner(
+                    OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 7, x, y, width, height);
             }
 
         }

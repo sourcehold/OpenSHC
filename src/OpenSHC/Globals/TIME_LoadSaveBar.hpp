@@ -11,11 +11,9 @@
 #include "WinDef.h"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF4234
-// StructResolver::Instance<unsigned long,14631476>::instance
+// OpenSHC::TIME_LoadSaveBar
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(DWORD, false, Address::SHC_3BB0A8C1_0x00DF4234) TIME_LoadSaveBar;
+extern DWORD TIME_LoadSaveBar;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF4234);

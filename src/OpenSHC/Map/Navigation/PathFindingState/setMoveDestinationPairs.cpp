@@ -22,17 +22,13 @@ namespace Map {
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 uint _y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                 int _tileCandidate = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
-                uint _x = _tileCandidate - DAT_ViewportRenderState::instance.translationMatrix[_y].addXgetTile;
-                int _cost = DAT_TileMapState::instance.SEC_PathfindingCostTileMap1105[playerID][_tileCandidate];
+                uint _x = _tileCandidate - DAT_ViewportRenderState.translationMatrix[_y].addXgetTile;
+                int _cost = DAT_TileMapState.SEC_PathfindingCostTileMap1105[playerID][_tileCandidate];
                 if (_cost != 0 && _cost >= maxCost && _cost <= maxCost + 10
-                    && DAT_TileMapState::instance.CertainPathLayer[_tileCandidate] != 100) {
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Map::Navigation::PathFindingState_Func::budgetFloodFillOnCertainPathLayer, this)(
-                        _x, _y, 100, 200);
-                    DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[playerIDmin1][_destinationCount].x
-                        = _x;
-                    DAT_GameState::instance.mapAndTime.unitMoveDestinationXYPairs[playerIDmin1][_destinationCount].y
-                        = _y;
+                    && DAT_TileMapState.CertainPathLayer[_tileCandidate] != 100) {
+                    this->budgetFloodFillOnCertainPathLayer(_x, _y, 100, 200);
+                    DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[playerIDmin1][_destinationCount].x = _x;
+                    DAT_GameState.mapAndTime.unitMoveDestinationXYPairs[playerIDmin1][_destinationCount].y = _y;
                     _destinationCount += 1;
                 }
                 if (_destinationCount >= 20) {

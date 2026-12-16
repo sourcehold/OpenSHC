@@ -21,28 +21,26 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CE200
     void AICState::computeEnemyKeepApproachTile(int playerID)
     {
-        int keepX = DAT_GameState::instance.playerDataArray[playerID]
+        int keepX = DAT_GameState.playerDataArray[playerID]
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                         .xEntry;
-        int keepY = DAT_GameState::instance.playerDataArray[playerID]
+        int keepY = DAT_GameState.playerDataArray[playerID]
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                         .yEntry;
         this->aiBorderTilesIndex = 0;
-        MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-            sizeof(this->aiBorderTiles), 0, this->aiBorderTiles);
-        MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::recomputeAIPathCostToAttackedKeep, this)(playerID, 1);
+        DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(this->aiBorderTiles), 0, this->aiBorderTiles);
+        this->recomputeAIPathCostToAttackedKeep(playerID, 1);
 
         for (int i = 0; i < this->aiBorderTilesIndex; i++) {
             int tile = this->aiBorderTiles[i].tile;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                DAT_DirectionAlgorithmState::ptr)(keepX, keepY,
+            DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(keepX, keepY,
                 tile
-                    - DAT_ViewportRenderState::instance
-                        .translationMatrix[DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile]]
+                    - DAT_ViewportRenderState
+                        .translationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]]
                         .addXgetTile,
-                DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile]);
-            this->aiBorderTiles[i].distance = DAT_TileMapState::instance.unitDeathHeatMap[tile]
-                + DAT_DirectionAlgorithmState::instance.distanceHigh;
+                DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]);
+            this->aiBorderTiles[i].distance
+                = DAT_TileMapState.unitDeathHeatMap[tile] + DAT_DirectionAlgorithmState.distanceHigh;
         }
 
         int shortestDistanceTile = 0;
@@ -55,31 +53,31 @@ namespace AI {
             }
         }
 
-        DAT_GameState::instance.playerDataArray[playerID].shortestDistanceTile = 0;
+        DAT_GameState.playerDataArray[playerID].shortestDistanceTile = 0;
         if (shortestDistanceTile <= 0)
             return;
 
-        int y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[shortestDistanceTile];
-        DAT_GameState::instance.playerDataArray[playerID].shortestDistanceY = y;
-        DAT_GameState::instance.playerDataArray[playerID].shortestDistanceTile = shortestDistanceTile;
-        int x = shortestDistanceTile - DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile;
-        DAT_GameState::instance.playerDataArray[playerID].shortestDistanceX = x;
-        DAT_GameState::instance.mapAndTime.signpostEntryData[playerID - 1].x = x;
-        DAT_GameState::instance.mapAndTime.signpostEntryData[playerID - 1].y
-            = DAT_GameState::instance.playerDataArray[playerID].shortestDistanceY;
+        int y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[shortestDistanceTile];
+        DAT_GameState.playerDataArray[playerID].shortestDistanceY = y;
+        DAT_GameState.playerDataArray[playerID].shortestDistanceTile = shortestDistanceTile;
+        int x = shortestDistanceTile - DAT_ViewportRenderState.translationMatrix[y].addXgetTile;
+        DAT_GameState.playerDataArray[playerID].shortestDistanceX = x;
+        DAT_GameState.mapAndTime.signpostEntryData[playerID - 1].x = x;
+        DAT_GameState.mapAndTime.signpostEntryData[playerID - 1].y
+            = DAT_GameState.playerDataArray[playerID].shortestDistanceY;
 
-        int treeID = DAT_TileMapState::instance.OrganismLayer
-                         [DAT_ViewportRenderState::instance
-                                 .translationMatrix[DAT_GameState::instance.playerDataArray[playerID].shortestDistanceY]
-                                 .addXgetTile
-                             + DAT_GameState::instance.playerDataArray[playerID].shortestDistanceX];
+        int treeID
+            = DAT_TileMapState
+                  .OrganismLayer[DAT_ViewportRenderState
+                                     .translationMatrix[DAT_GameState.playerDataArray[playerID].shortestDistanceY]
+                                     .addXgetTile
+                      + DAT_GameState.playerDataArray[playerID].shortestDistanceX];
         if (treeID != 0)
-            MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::removeTree, DAT_LandscapeState::ptr)(treeID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::findLinkageBasedPathOrWalkRadius,
-            DAT_PathFindingState::ptr)(DAT_GameState::instance.mapAndTime.signpostEntryData[playerID - 1].x,
-            DAT_GameState::instance.mapAndTime.signpostEntryData[playerID - 1].y, -1, -1, 2000, FALSE);
-        MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::storeDestinationOptionsUnk,
-            DAT_PathFindingState::ptr)(playerID - 1);
+            DAT_LandscapeState.removeTree(treeID);
+        DAT_PathFindingState.findLinkageBasedPathOrWalkRadius(
+            DAT_GameState.mapAndTime.signpostEntryData[playerID - 1].x,
+            DAT_GameState.mapAndTime.signpostEntryData[playerID - 1].y, -1, -1, 2000, FALSE);
+        DAT_PathFindingState.storeDestinationOptionsUnk(playerID - 1);
     }
 
 }

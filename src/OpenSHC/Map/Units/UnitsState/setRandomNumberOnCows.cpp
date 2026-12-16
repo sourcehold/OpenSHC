@@ -18,8 +18,8 @@ namespace Map {
                     && this->units[unitID].unitType == OpenSHC::Map::Units::UT_COW
                     && this->units[unitID].owner == playerID) {
                     this->units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300
-                        = SEC_RNG::instance.currentNumber2 % 300;
-                    MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+                        = SEC_RNG.currentNumber2 % 300;
+                    SEC_RNG.nextRandomNumber2();
                 }
             }
         }

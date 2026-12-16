@@ -23,29 +23,22 @@ namespace Map {
     void Buildings::VersionUpgradePitchDitchBuildingIntoPitchDitchObject()
     {
         for (int buildingID = 1; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0
-                && DAT_BuildingsState::instance.buildings[buildingID].buildingType == Buildings::BT_PITCHDITCH) {
-                DAT_TileMapState::instance
-                    .BuildingLayer[DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted] = 0;
-                DAT_TileMapState::instance
-                    .LogicLayer[DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted]
-                    &= ~LogicHelpers::L_BUILDING;
-                DAT_TileMapState::instance
-                    .BuildingWasLayer[DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted]
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
+                && DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_PITCHDITCH) {
+                DAT_TileMapState.BuildingLayer[DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted]
                     = 0;
-                DAT_TileMapState::instance
-                    .HeightLayer[DAT_BuildingsState::instance.buildings[buildingID].currentTilePositionAdjusted]
-                    = DAT_TileMapState::instance.DefaultHeightLayer[DAT_BuildingsState::instance.buildings[buildingID]
-                            .currentTilePositionAdjusted];
-                MACRO_CALL_MEMBER(TileMapState_Func::placePitchDitch, DAT_TileMapState::ptr)(
-                    DAT_BuildingsState::instance.buildings[buildingID].owner,
-                    DAT_BuildingsState::instance.buildings[buildingID].x,
-                    DAT_BuildingsState::instance.buildings[buildingID].y);
-                MACRO_CALL_MEMBER(Navigation::PathFindingState_Func::updateWalkAndPathLayer, DAT_PathFindingState::ptr)(
-                    4, DAT_BuildingsState::instance.buildings[buildingID].x,
-                    DAT_BuildingsState::instance.buildings[buildingID].y);
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                    sizeof(Building), 0, &DAT_BuildingsState::instance.buildings[buildingID]);
+                DAT_TileMapState.LogicLayer[DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted]
+                    &= ~LogicHelpers::L_BUILDING;
+                DAT_TileMapState.BuildingWasLayer[DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted]
+                    = 0;
+                DAT_TileMapState.HeightLayer[DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted]
+                    = DAT_TileMapState
+                          .DefaultHeightLayer[DAT_BuildingsState.buildings[buildingID].currentTilePositionAdjusted];
+                DAT_TileMapState.placePitchDitch(DAT_BuildingsState.buildings[buildingID].owner,
+                    DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y);
+                DAT_PathFindingState.updateWalkAndPathLayer(
+                    4, DAT_BuildingsState.buildings[buildingID].x, DAT_BuildingsState.buildings[buildingID].y);
+                DAT_LowLevelMemory.fillMemory_ByteValue(sizeof(Building), 0, &DAT_BuildingsState.buildings[buildingID]);
             }
         }
     }

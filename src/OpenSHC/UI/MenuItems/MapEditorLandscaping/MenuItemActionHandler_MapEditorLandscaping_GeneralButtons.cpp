@@ -26,145 +26,137 @@ namespace UI {
         {
             switch (command) {
             case OpenSHC::Map::M_MAPPER_EXIT:
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_UNUSED_OLD_TITLE_MENU, 0);
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_UNUSED_OLD_TITLE_MENU, 0);
                 return;
             case OpenSHC::Map::M_MAPPER_REBUILD:
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::forceFullTileMapRedraw, DAT_TileMapState::ptr)();
+                DAT_TileMapState.forceFullTileMapRedraw();
                 return;
             case OpenSHC::Map::M_MAPPER_TO_MAP_EDIT:
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES, 0);
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAP_EDITOR_PROPERTIES, 0);
                 return;
             case OpenSHC::Map::M_MAPPER_TOMAIN:
-                DAT_GameCore::instance.buildmenuMenuTabToSwitchTo.buildMenuTab = OpenSHC::UI::Enums::BMTT_CASTLE;
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
+                DAT_GameCore.buildmenuMenuTabToSwitchTo.buildMenuTab = OpenSHC::UI::Enums::BMTT_CASTLE;
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_BUILD_MENU, 0);
                 return;
             case OpenSHC::Map::M_MAPPER_AREA:
                 // the next brush size; rocks only come in odd sizes
-                ++DAT_TileMapState::instance.editorActiveBrush;
-                if (DAT_TileMapState::instance.editorActiveBrush > 7) {
-                    DAT_TileMapState::instance.editorActiveBrush = 1;
+                ++DAT_TileMapState.editorActiveBrush;
+                if (DAT_TileMapState.editorActiveBrush > 7) {
+                    DAT_TileMapState.editorActiveBrush = 1;
                 }
-                if (DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK1
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK2
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK3
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK4
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK5) {
-                    if (DAT_TileMapState::instance.editorActiveBrush == 2) {
-                        DAT_TileMapState::instance.editorActiveBrush = 3;
-                    } else if (DAT_TileMapState::instance.editorActiveBrush == 4) {
-                        DAT_TileMapState::instance.editorActiveBrush = 5;
-                    } else if (DAT_TileMapState::instance.editorActiveBrush == 6) {
-                        DAT_TileMapState::instance.editorActiveBrush = 7;
+                if (DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK1
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK2
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK3
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK4
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK5) {
+                    if (DAT_TileMapState.editorActiveBrush == 2) {
+                        DAT_TileMapState.editorActiveBrush = 3;
+                    } else if (DAT_TileMapState.editorActiveBrush == 4) {
+                        DAT_TileMapState.editorActiveBrush = 5;
+                    } else if (DAT_TileMapState.editorActiveBrush == 6) {
+                        DAT_TileMapState.editorActiveBrush = 7;
                     }
                 }
-                DAT_TileMapState::instance.unknownBrushRelated = DAT_TileMapState::instance.editorActiveBrush >> 1;
-                DAT_StopHandlingMenuItems::instance = 0;
+                DAT_TileMapState.unknownBrushRelated = DAT_TileMapState.editorActiveBrush >> 1;
+                DAT_StopHandlingMenuItems = 0;
                 return;
             case OpenSHC::Map::M_MAPPER_AFFECT_TYPE:
-                ++DAT_TileMapState::instance.editorAffectType;
-                if (DAT_TileMapState::instance.editorAffectType > 1) {
-                    DAT_TileMapState::instance.editorAffectType = 0;
+                ++DAT_TileMapState.editorAffectType;
+                if (DAT_TileMapState.editorAffectType > 1) {
+                    DAT_TileMapState.editorAffectType = 0;
                 }
                 return;
             case OpenSHC::Map::M_MAPPER_MIN:
-                DAT_TileMapState::instance.mapperMax = FALSE;
-                DAT_TileMapState::instance.currentMapperCommand = command;
+                DAT_TileMapState.mapperMax = FALSE;
+                DAT_TileMapState.currentMapperCommand = command;
                 return;
             case OpenSHC::Map::M_MAPPER_MAX:
-                DAT_TileMapState::instance.mapperMax = TRUE;
-                DAT_TileMapState::instance.currentMapperCommand = command;
+                DAT_TileMapState.mapperMax = TRUE;
+                DAT_TileMapState.currentMapperCommand = command;
                 return;
             // each rock steps the brush up to the next odd size; one shared round-up for the five loses the match
             case OpenSHC::Map::M_MAPPER_BIGROCK1:
-                DAT_TileMapState::instance.editorRockType = OpenSHC::Map::Rocks::Enums::ERT_BIGROCK1;
-                DAT_TileMapState::instance.rockOrientation = OpenSHC::Map::Enums::MO_NORTH;
-                DAT_TileMapState::instance.currentMapperCommand = command;
-                if (DAT_TileMapState::instance.editorActiveBrush == 2) {
-                    DAT_TileMapState::instance.editorActiveBrush = 3;
-                } else if (DAT_TileMapState::instance.editorActiveBrush == 4) {
-                    DAT_TileMapState::instance.editorActiveBrush = 5;
-                } else if (DAT_TileMapState::instance.editorActiveBrush == 6) {
-                    DAT_TileMapState::instance.editorActiveBrush = 7;
+                DAT_TileMapState.editorRockType = OpenSHC::Map::Rocks::Enums::ERT_BIGROCK1;
+                DAT_TileMapState.rockOrientation = OpenSHC::Map::Enums::MO_NORTH;
+                DAT_TileMapState.currentMapperCommand = command;
+                if (DAT_TileMapState.editorActiveBrush == 2) {
+                    DAT_TileMapState.editorActiveBrush = 3;
+                } else if (DAT_TileMapState.editorActiveBrush == 4) {
+                    DAT_TileMapState.editorActiveBrush = 5;
+                } else if (DAT_TileMapState.editorActiveBrush == 6) {
+                    DAT_TileMapState.editorActiveBrush = 7;
                 }
                 return;
             case OpenSHC::Map::M_MAPPER_BIGROCK2:
-                DAT_TileMapState::instance.editorRockType = OpenSHC::Map::Rocks::Enums::ERT_BIGROCK2;
-                DAT_TileMapState::instance.rockOrientation = OpenSHC::Map::Enums::MO_EAST;
-                DAT_TileMapState::instance.currentMapperCommand = command;
-                if (DAT_TileMapState::instance.editorActiveBrush == 2) {
-                    DAT_TileMapState::instance.editorActiveBrush = 3;
-                } else if (DAT_TileMapState::instance.editorActiveBrush == 4) {
-                    DAT_TileMapState::instance.editorActiveBrush = 5;
-                } else if (DAT_TileMapState::instance.editorActiveBrush == 6) {
-                    DAT_TileMapState::instance.editorActiveBrush = 7;
+                DAT_TileMapState.editorRockType = OpenSHC::Map::Rocks::Enums::ERT_BIGROCK2;
+                DAT_TileMapState.rockOrientation = OpenSHC::Map::Enums::MO_EAST;
+                DAT_TileMapState.currentMapperCommand = command;
+                if (DAT_TileMapState.editorActiveBrush == 2) {
+                    DAT_TileMapState.editorActiveBrush = 3;
+                } else if (DAT_TileMapState.editorActiveBrush == 4) {
+                    DAT_TileMapState.editorActiveBrush = 5;
+                } else if (DAT_TileMapState.editorActiveBrush == 6) {
+                    DAT_TileMapState.editorActiveBrush = 7;
                 }
                 return;
             case OpenSHC::Map::M_MAPPER_BIGROCK3:
-                DAT_TileMapState::instance.editorRockType = OpenSHC::Map::Rocks::Enums::ERT_BIGROCK3;
-                DAT_TileMapState::instance.rockOrientation = OpenSHC::Map::Enums::MO_SOUTH;
-                DAT_TileMapState::instance.currentMapperCommand = command;
-                if (DAT_TileMapState::instance.editorActiveBrush == 2) {
-                    DAT_TileMapState::instance.editorActiveBrush = 3;
-                } else if (DAT_TileMapState::instance.editorActiveBrush == 4) {
-                    DAT_TileMapState::instance.editorActiveBrush = 5;
-                } else if (DAT_TileMapState::instance.editorActiveBrush == 6) {
-                    DAT_TileMapState::instance.editorActiveBrush = 7;
+                DAT_TileMapState.editorRockType = OpenSHC::Map::Rocks::Enums::ERT_BIGROCK3;
+                DAT_TileMapState.rockOrientation = OpenSHC::Map::Enums::MO_SOUTH;
+                DAT_TileMapState.currentMapperCommand = command;
+                if (DAT_TileMapState.editorActiveBrush == 2) {
+                    DAT_TileMapState.editorActiveBrush = 3;
+                } else if (DAT_TileMapState.editorActiveBrush == 4) {
+                    DAT_TileMapState.editorActiveBrush = 5;
+                } else if (DAT_TileMapState.editorActiveBrush == 6) {
+                    DAT_TileMapState.editorActiveBrush = 7;
                 }
                 return;
             case OpenSHC::Map::M_MAPPER_BIGROCK4:
-                DAT_TileMapState::instance.editorRockType = OpenSHC::Map::Rocks::Enums::ERT_BIGROCK4;
-                DAT_TileMapState::instance.rockOrientation = OpenSHC::Map::Enums::MO_WEST;
-                DAT_TileMapState::instance.currentMapperCommand = command;
-                if (DAT_TileMapState::instance.editorActiveBrush == 2) {
-                    DAT_TileMapState::instance.editorActiveBrush = 3;
-                } else if (DAT_TileMapState::instance.editorActiveBrush == 4) {
-                    DAT_TileMapState::instance.editorActiveBrush = 5;
-                } else if (DAT_TileMapState::instance.editorActiveBrush == 6) {
-                    DAT_TileMapState::instance.editorActiveBrush = 7;
+                DAT_TileMapState.editorRockType = OpenSHC::Map::Rocks::Enums::ERT_BIGROCK4;
+                DAT_TileMapState.rockOrientation = OpenSHC::Map::Enums::MO_WEST;
+                DAT_TileMapState.currentMapperCommand = command;
+                if (DAT_TileMapState.editorActiveBrush == 2) {
+                    DAT_TileMapState.editorActiveBrush = 3;
+                } else if (DAT_TileMapState.editorActiveBrush == 4) {
+                    DAT_TileMapState.editorActiveBrush = 5;
+                } else if (DAT_TileMapState.editorActiveBrush == 6) {
+                    DAT_TileMapState.editorActiveBrush = 7;
                 }
                 return;
             case OpenSHC::Map::M_MAPPER_BIGROCK5:
-                DAT_TileMapState::instance.editorRockType = OpenSHC::Map::Rocks::Enums::ERT_BIGROCK5;
-                DAT_TileMapState::instance.rockOrientation = OpenSHC::Map::Enums::MO_NORTH;
-                DAT_TileMapState::instance.currentMapperCommand = command;
-                if (DAT_TileMapState::instance.editorActiveBrush == 2) {
-                    DAT_TileMapState::instance.editorActiveBrush = 3;
-                } else if (DAT_TileMapState::instance.editorActiveBrush == 4) {
-                    DAT_TileMapState::instance.editorActiveBrush = 5;
-                } else if (DAT_TileMapState::instance.editorActiveBrush == 6) {
-                    DAT_TileMapState::instance.editorActiveBrush = 7;
+                DAT_TileMapState.editorRockType = OpenSHC::Map::Rocks::Enums::ERT_BIGROCK5;
+                DAT_TileMapState.rockOrientation = OpenSHC::Map::Enums::MO_NORTH;
+                DAT_TileMapState.currentMapperCommand = command;
+                if (DAT_TileMapState.editorActiveBrush == 2) {
+                    DAT_TileMapState.editorActiveBrush = 3;
+                } else if (DAT_TileMapState.editorActiveBrush == 4) {
+                    DAT_TileMapState.editorActiveBrush = 5;
+                } else if (DAT_TileMapState.editorActiveBrush == 6) {
+                    DAT_TileMapState.editorActiveBrush = 7;
                 }
                 return;
             case OpenSHC::Map::M_MAPPER_SNAP_TO:
                 // the snap mode steps 0 -> 1 -> 2 -> 0
-                if (DAT_TileMapState::instance.editorSnapToMode == 0) {
-                    DAT_TileMapState::instance.editorSnapToMode = 1;
-                } else if (DAT_TileMapState::instance.editorSnapToMode == 1) {
-                    DAT_TileMapState::instance.editorSnapToMode = 2;
+                if (DAT_TileMapState.editorSnapToMode == 0) {
+                    DAT_TileMapState.editorSnapToMode = 1;
+                } else if (DAT_TileMapState.editorSnapToMode == 1) {
+                    DAT_TileMapState.editorSnapToMode = 2;
                 } else {
-                    DAT_TileMapState::instance.editorSnapToMode = 0;
+                    DAT_TileMapState.editorSnapToMode = 0;
                 }
                 return;
             case OpenSHC::Map::M_MAPPER_MAP_SIZE:
                 // a map without a size yet gets the default one
-                if (DAT_TileMapState::instance.mapSize == 0) {
-                    DAT_TileMapState::instance.mapSize = OpenSHC::Map::MC_MAP_SIZE_400;
+                if (DAT_TileMapState.mapSize == 0) {
+                    DAT_TileMapState.mapSize = OpenSHC::Map::MC_MAP_SIZE_400;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMapSize, DAT_TileMapState::ptr)(
-                    DAT_TileMapState::instance.mapSize);
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::resetHeightAndMapBorders, DAT_TileMapState::ptr)(
-                    DAT_TileMapState::instance.mapSize);
-                DAT_PathFindingState::instance.toggleUpdateSeparateAreaTileMap = 1;
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::forceFullTileMapRedraw, DAT_TileMapState::ptr)();
-                MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setTileColorsDependingOnMapSize,
-                    DAT_MinimapViewState::ptr)(0, 100);
-                MACRO_CALL_MEMBER(OpenSHC::UI::MinimapViewState_Func::setMapPropertyDependingOnMapSize,
-                    DAT_MinimapViewState::ptr)(0, 100);
-                MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::setViewportBasedOnMapSize,
-                    DAT_ViewportRenderState::ptr)();
+                DAT_TileMapState.setMapSize(DAT_TileMapState.mapSize);
+                DAT_TileMapState.resetHeightAndMapBorders(DAT_TileMapState.mapSize);
+                DAT_PathFindingState.toggleUpdateSeparateAreaTileMap = 1;
+                DAT_TileMapState.forceFullTileMapRedraw();
+                DAT_MinimapViewState.setTileColorsDependingOnMapSize(0, 100);
+                DAT_MinimapViewState.setMapPropertyDependingOnMapSize(0, 100);
+                DAT_ViewportRenderState.setViewportBasedOnMapSize();
                 return;
             case OpenSHC::Map::M_MAPPER_MP_KEEP1:
             case OpenSHC::Map::M_MAPPER_MP_KEEP2:
@@ -175,44 +167,43 @@ namespace UI {
             case OpenSHC::Map::M_MAPPER_MP_KEEP7:
             case OpenSHC::Map::M_MAPPER_MP_KEEP8:
                 // players 1 to 8
-                DAT_GameSynchronyState::instance.editorPlacementPlayerID
-                    = command - OpenSHC::Map::M_MAPPER_MP_KEEP1 + 1;
-                if (DAT_GameCore::instance.mapU2MiddleBytes[2] != 0) {
-                    DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_KEEP3;
-                } else if (DAT_GameCore::instance.mapU2MiddleBytes[1] != 0) {
-                    DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_KEEP2;
+                DAT_GameSynchronyState.editorPlacementPlayerID = command - OpenSHC::Map::M_MAPPER_MP_KEEP1 + 1;
+                if (DAT_GameCore.mapU2MiddleBytes[2] != 0) {
+                    DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_KEEP3;
+                } else if (DAT_GameCore.mapU2MiddleBytes[1] != 0) {
+                    DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_KEEP2;
                 } else {
-                    DAT_TileMapState::instance.currentMapperCommand = OpenSHC::Map::M_MAPPER_KEEP1;
+                    DAT_TileMapState.currentMapperCommand = OpenSHC::Map::M_MAPPER_KEEP1;
                 }
                 return;
             case OpenSHC::Map::M_MAPPER_AREA_BACK:
                 // the previous brush size; rocks only come in odd sizes
-                --DAT_TileMapState::instance.editorActiveBrush;
-                if (DAT_TileMapState::instance.editorActiveBrush < 1) {
-                    DAT_TileMapState::instance.editorActiveBrush = 7;
+                --DAT_TileMapState.editorActiveBrush;
+                if (DAT_TileMapState.editorActiveBrush < 1) {
+                    DAT_TileMapState.editorActiveBrush = 7;
                 }
-                if (DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK1
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK2
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK3
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK4
-                    || DAT_TileMapState::instance.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK5) {
-                    if (DAT_TileMapState::instance.editorActiveBrush == 2) {
-                        DAT_TileMapState::instance.editorActiveBrush = 1;
-                    } else if (DAT_TileMapState::instance.editorActiveBrush == 4) {
-                        DAT_TileMapState::instance.editorActiveBrush = 3;
-                    } else if (DAT_TileMapState::instance.editorActiveBrush == 6) {
-                        DAT_TileMapState::instance.editorActiveBrush = 5;
+                if (DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK1
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK2
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK3
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK4
+                    || DAT_TileMapState.currentMapperCommand == OpenSHC::Map::M_MAPPER_BIGROCK5) {
+                    if (DAT_TileMapState.editorActiveBrush == 2) {
+                        DAT_TileMapState.editorActiveBrush = 1;
+                    } else if (DAT_TileMapState.editorActiveBrush == 4) {
+                        DAT_TileMapState.editorActiveBrush = 3;
+                    } else if (DAT_TileMapState.editorActiveBrush == 6) {
+                        DAT_TileMapState.editorActiveBrush = 5;
                     }
                 }
-                DAT_TileMapState::instance.unknownBrushRelated = DAT_TileMapState::instance.editorActiveBrush >> 1;
-                DAT_StopHandlingMenuItems::instance = 0;
+                DAT_TileMapState.unknownBrushRelated = DAT_TileMapState.editorActiveBrush >> 1;
+                DAT_StopHandlingMenuItems = 0;
                 return;
             case OpenSHC::Map::M_MAPPER_TEST:
                 // the test button does nothing here
                 return;
             default:
-                DAT_GameSynchronyState::instance.editorPlacementPlayerID = 1;
-                DAT_TileMapState::instance.currentMapperCommand = command;
+                DAT_GameSynchronyState.editorPlacementPlayerID = 1;
+                DAT_TileMapState.currentMapperCommand = command;
                 return;
             }
         }

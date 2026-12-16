@@ -11,13 +11,11 @@
 #include "OpenSHC/Text/TextEditorState.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x02403AF8
-// StructResolver::Instance<OpenSHC::Text::TextEditorState,37763832>::instance
+// OpenSHC::DAT_TextEditorState
 
 namespace OpenSHC {
 
 using OpenSHC::Text::TextEditorState;
 
-MACRO_STRUCT_RESOLVER(TextEditorState, false, Address::SHC_3BB0A8C1_0x02403AF8) DAT_TextEditorState;
+extern TextEditorState DAT_TextEditorState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x02403AF8);

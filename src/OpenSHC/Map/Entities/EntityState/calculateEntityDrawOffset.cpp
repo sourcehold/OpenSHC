@@ -14,23 +14,23 @@ namespace Map {
         {
             uint x = (byte)this->entityArray[entityID].microX & 7;
             uint y = (byte)this->entityArray[entityID].microY & 7;
-            if (DAT_TileMapState::instance.mapOrientation == 4) {
+            if (DAT_TileMapState.mapOrientation == 4) {
                 x = 7 - x;
                 y = 7 - y;
-            } else if (DAT_TileMapState::instance.mapOrientation == 2) {
+            } else if (DAT_TileMapState.mapOrientation == 2) {
                 x = 7 - x;
-            } else if (DAT_TileMapState::instance.mapOrientation == 6) {
+            } else if (DAT_TileMapState.mapOrientation == 6) {
                 y = 7 - y;
             }
-            if (DAT_TileMapState::instance.mapOrientation == 0 || DAT_TileMapState::instance.mapOrientation == 4) {
+            if (DAT_TileMapState.mapOrientation == 0 || DAT_TileMapState.mapOrientation == 4) {
                 x <<= 1;
                 y <<= 4;
             } else {
                 x <<= 4;
                 y *= 2;
             }
-            this->entityArray[entityID].x1 = DAT_EntityDefinedData::instance.EntitySubTileDrawOffsets[y + x].x;
-            this->entityArray[entityID].y1 = DAT_EntityDefinedData::instance.EntitySubTileDrawOffsets[y + x + 1].x;
+            this->entityArray[entityID].x1 = DAT_EntityDefinedData.EntitySubTileDrawOffsets[y + x].x;
+            this->entityArray[entityID].y1 = DAT_EntityDefinedData.EntitySubTileDrawOffsets[y + x + 1].x;
         }
 
     }

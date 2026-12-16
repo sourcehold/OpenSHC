@@ -55,10 +55,10 @@ namespace Map {
         int moatEnemyDistance;
         int moatOpponentRange;
 
-        numTiles = DAT_TerrainDefinedData::instance.BrushSizeArray[brushType];
+        numTiles = DAT_TerrainDefinedData.BrushSizeArray[brushType];
         int const baseTile = tile;
         uint const baseY = yParam;
-        if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
             moatEnemyDistance = 15;
             moatOpponentRange = 7;
         } else {
@@ -66,10 +66,10 @@ namespace Map {
             moatOpponentRange = 30;
         }
 
-        if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR && flags1 != L_MOAT
+        if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR && flags1 != L_MOAT
             && (flags2 == L2_EARTH_AND_STONES || flags2 == L2_OASIS_GRASS || flags2 == L2_BEACH
                 || flags2 == L2_STONES_OR_DRIVEN_SANDUnk || flags2 == L2_SCRUB || flags2 == L2_THICK_SCRUB)) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setLand, this)(tile, yParam, brushType);
+            this->setLand(tile, yParam, brushType);
         }
         if (flags1 == L_MOAT) {
             numTiles = 9;
@@ -77,11 +77,9 @@ namespace Map {
 
         for (index = 0; index < numTiles; index++) {
             if (flags1 == L_MOAT) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                    0, index, &tile, (int*)&yParam, baseTile, baseY);
+                this->getTileForBrush(0, index, &tile, (int*)&yParam, baseTile, baseY);
             } else {
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getTileForBrush, this)(
-                    1, index, &tile, (int*)&yParam, baseTile, baseY);
+                this->getTileForBrush(1, index, &tile, (int*)&yParam, baseTile, baseY);
             }
             if ((this->LogicLayer[tile] & L_BORDER) != 0) {
                 continue;
@@ -156,8 +154,8 @@ namespace Map {
                 }
                 if (flags2 == L2_BEACH) {
                     this->Logic2Layer[tile] = L2_BEACH;
-                    this->WallGFXLayer[tile] = (DAT_GameCore::instance.mapTimeInTicks & 8)
-                        + this->WallGFXLayer[tile] * 32 + (this->RandomLayer[tile] & 7) * 1024;
+                    this->WallGFXLayer[tile] = (DAT_GameCore.mapTimeInTicks & 8) + this->WallGFXLayer[tile] * 32
+                        + (this->RandomLayer[tile] & 7) * 1024;
                 }
                 this->LogicLayer[tile] |= flags1;
                 if (this->HeightLayer[tile] >= 8) {
@@ -362,20 +360,15 @@ namespace Map {
                 if ((this->LogicLayer[tile] & L_PLAIN1_AND_FARM) != 0) {
                     continue;
                 }
-                x = MACRO_CALL_MEMBER(OpenSHC::Rendering::ViewportRenderState_Func::computeTileXOffset,
-                    &DAT_ViewportRenderState::instance)(tile, yParam);
-                if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_EDITOR
-                    && DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
-                    && MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isEnemyTooCloseUnk,
-                           &DAT_PathFindingState::instance)(playerID, x, yParam, moatEnemyDistance)
-                        != FALSE) {
+                x = DAT_ViewportRenderState.computeTileXOffset(tile, yParam);
+                if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_EDITOR
+                    && DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SIEGE_THAT
+                    && DAT_PathFindingState.isEnemyTooCloseUnk(playerID, x, yParam, moatEnemyDistance) != FALSE) {
                     continue;
                 }
-                if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::isOpponentBuildingInRange,
-                            &DAT_PathFindingState::instance)(playerID, x, yParam, moatOpponentRange, -1, -1,
-                            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getCastleBuildRangeForMapSize, this)()
-                                + 5)
+                if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SOLITARY) {
+                    if (DAT_PathFindingState.isOpponentBuildingInRange(
+                            playerID, x, yParam, moatOpponentRange, -1, -1, this->getCastleBuildRangeForMapSize() + 5)
                         != 0) {
                         continue;
                     }
@@ -388,30 +381,26 @@ namespace Map {
                 }
                 if (flags2 == L2_NONE) {
                     if ((this->LogicLayer[tile] & L_MOAT_DUG_OR_PLANNED) == 0
-                        && MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::createMoatData, this)(
-                               playerID, x, yParam, 0)
-                            != 0) {
+                        && this->createMoatData(playerID, x, yParam, 0) != 0) {
                         this->LogicLayer[tile] |= L_MOAT_DUG_OR_PLANNED;
                     }
                 } else if (flags2 == L2_SCRUB) {
                     if ((this->LogicLayer[tile] & L_MOAT_DUG_OR_PLANNED) != 0) {
                         this->LogicLayer[tile] &= ~L_MOAT_DUG_OR_PLANNED;
-                        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoatDataAtTile, this)(x, yParam);
+                        this->clearMoatDataAtTile(x, yParam);
                     }
                 } else {
                     this->HeightLayer[tile] = 8;
                     this->LogicLayer[tile] &= ~L_PLAIN2_AND_PITCH;
                     this->Logic2Layer[tile] = 0;
                     if (flags2 == L2_EARTH_AND_STONES) {
-                        if (MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::createMoatData, this)(
-                                playerID, x, yParam, 1)
-                            != 0) {
+                        if (this->createMoatData(playerID, x, yParam, 1) != 0) {
                             this->LogicLayer[tile] &= ~L_MOAT_DUG_OR_PLANNED;
                             this->LogicLayer[tile] |= L_MOAT;
                             this->HeightLayer[tile] = 0;
                         }
                     } else if (flags2 == L2_MOAT_UNDUG) {
-                        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::clearMoatDataAtTile, this)(x, yParam);
+                        this->clearMoatDataAtTile(x, yParam);
                         this->HeightLayer[tile] = 8;
                         this->LogicLayer[tile] &= ~L_MOAT_DUG_OR_PLANNED;
                         this->LogicLayer[tile] &= ~L_MOAT;
@@ -533,9 +522,7 @@ namespace Map {
             }
 
             if (flags1 != L_NONE) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Navigation::PathFindingState_Func::updatePathLinkagesInAllEightDirections,
-                    &DAT_PathFindingState::instance)(yParam, tile);
+                DAT_PathFindingState.updatePathLinkagesInAllEightDirections(yParam, tile);
             }
         }
     }

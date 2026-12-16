@@ -11,14 +11,11 @@
 #include "OpenSHC/Map/Buildings/BuildingSizeIndexMapping.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00ED31E0
-// StructResolver::Instance<OpenSHC::Map::Buildings::BuildingSizeIndexMapping [14][169],15544800>::instance
+// OpenSHC::DAT_BuildingSizeIndexMapping
 
 namespace OpenSHC {
 
 using OpenSHC::Map::Buildings::BuildingSizeIndexMapping;
 
-MACRO_STRUCT_RESOLVER(BuildingSizeIndexMapping[14][169], false, Address::SHC_3BB0A8C1_0x00ED31E0)
-DAT_BuildingSizeIndexMapping;
+extern BuildingSizeIndexMapping DAT_BuildingSizeIndexMapping[14][169];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00ED31E0);

@@ -15,13 +15,11 @@ namespace Audio {
             if (!this->waveOutOpenUnk_0x8) {
                 return;
             }
-            int const volume
-                = MACRO_CALL_MEMBER(SFX::SFXState_Func::getSoundVolumeForFilename, DAT_SFXState::ptr)(filename);
+            int const volume = DAT_SFXState.getSoundVolumeForFilename(filename);
             this->streamFileVolumeNextUnk_0x48[3] = volume;
             this->streamFileVolumeNextUnk_0x48[4] = volume;
-            MACRO_CALL_MEMBER(SoundSystem_Func::playSoundStreamUnk, this)(
-                enums::SND_STR_SPEECH_1, filename, flagsAndLoopCount);
-            DAT_SoundSystemState::instance.lastUsedSpeechStreamUnk_0x3284 = 3;
+            this->playSoundStreamUnk(enums::SND_STR_SPEECH_1, filename, flagsAndLoopCount);
+            DAT_SoundSystemState.lastUsedSpeechStreamUnk_0x3284 = 3;
         }
     }
 

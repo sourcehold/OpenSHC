@@ -15,21 +15,20 @@ namespace Map {
     void Buildings::VersionUpgradeKnightsAndStables()
     {
         for (int buildingID = 0; buildingID < 2000; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].buildingType == Buildings::BT_STABLES) {
-                DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField = 0;
+            if (DAT_BuildingsState.buildings[buildingID].buildingType == Buildings::BT_STABLES) {
+                DAT_BuildingsState.buildings[buildingID].randomOutpostField = 0;
                 for (int unitID = 0; unitID < 2500; ++unitID) {
-                    if (DAT_UnitsState::instance.units[unitID].unitType == Units::UT_E_KNIGHT
-                        && DAT_UnitsState::instance.units[unitID].horseOriginStablesBuildingIndexUnk == buildingID
-                        && DAT_UnitsState::instance.units[unitID].horseOriginStableIDUnk
-                            == DAT_BuildingsState::instance.buildings[buildingID].uid) {
-                        DAT_BuildingsState::instance.buildings[buildingID]
-                            .insideUnitID[DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField]
-                            = unitID;
-                        DAT_BuildingsState::instance.buildings[buildingID]
-                            .insideUnitUID[DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField]
-                            = DAT_UnitsState::instance.units[unitID].uid;
-                        DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField += 1;
-                        if (DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField >= 4) {
+                    if (DAT_UnitsState.units[unitID].unitType == Units::UT_E_KNIGHT
+                        && DAT_UnitsState.units[unitID].horseOriginStablesBuildingIndexUnk == buildingID
+                        && DAT_UnitsState.units[unitID].horseOriginStableIDUnk
+                            == DAT_BuildingsState.buildings[buildingID].uid) {
+                        DAT_BuildingsState.buildings[buildingID]
+                            .insideUnitID[DAT_BuildingsState.buildings[buildingID].randomOutpostField] = unitID;
+                        DAT_BuildingsState.buildings[buildingID]
+                            .insideUnitUID[DAT_BuildingsState.buildings[buildingID].randomOutpostField]
+                            = DAT_UnitsState.units[unitID].uid;
+                        DAT_BuildingsState.buildings[buildingID].randomOutpostField += 1;
+                        if (DAT_BuildingsState.buildings[buildingID].randomOutpostField >= 4) {
                             break;
                         }
                     }

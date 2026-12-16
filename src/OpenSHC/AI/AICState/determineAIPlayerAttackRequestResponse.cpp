@@ -11,25 +11,23 @@ namespace AI {
     BOOLEnum AICState::determineAIPlayerAttackRequestResponse(
         int playerID, undefined4 targetPlayerID, int requestedByPlayerID)
     {
-        if (DAT_GameState::instance.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
+        if (DAT_GameState.playerDataArray[playerID].aiType == OpenSHC::AI::AIT_NULL)
             return FALSE;
-        int const aicIndex = DAT_GameState::instance.playerDataArray[playerID].aiType - 1;
+        int const aicIndex = DAT_GameState.playerDataArray[playerID].aiType - 1;
 
-        if (DAT_GameState::instance.playerDataArray[playerID].isNotNervousByEnemyTroopValue) {
-            MACRO_CALL_MEMBER(AICState_Func::playWillNotAttack1BikFromPlayerToPlayer, this)(
-                playerID, requestedByPlayerID);
+        if (DAT_GameState.playerDataArray[playerID].isNotNervousByEnemyTroopValue) {
+            this->playWillNotAttack1BikFromPlayerToPlayer(playerID, requestedByPlayerID);
             return FALSE;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].totalAttackTroops
-                - DAT_GameState::instance.playerDataArray[playerID].totalAttackingEngineerTroops
+        if (DAT_GameState.playerDataArray[playerID].totalAttackTroops
+                - DAT_GameState.playerDataArray[playerID].totalAttackingEngineerTroops
             < this->aics[aicIndex].AttForceSupportAllyThreshold) {
-            MACRO_CALL_MEMBER(AICState_Func::playWillNotAttack2BikFromPlayerToPlayer, this)(
-                playerID, requestedByPlayerID);
+            this->playWillNotAttack2BikFromPlayerToPlayer(playerID, requestedByPlayerID);
             return FALSE;
         }
 
-        MACRO_CALL_MEMBER(AICState_Func::playWillAttackBikFromPlayerToPlayer, this)(playerID, requestedByPlayerID);
+        this->playWillAttackBikFromPlayerToPlayer(playerID, requestedByPlayerID);
         return TRUE;
     }
 

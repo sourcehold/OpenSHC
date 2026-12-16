@@ -22,9 +22,9 @@ namespace Map {
                     continue;
                 }
                 for (int t = 0; t < 8; ++t) {
-                    int tree = DAT_TileMapState::instance.OrganismLayer[this->buildings[i].tileRefs[t]];
-                    DAT_LandscapeState::instance.trees[tree].stage = 4;
-                    DAT_LandscapeState::instance.trees[tree].stageTracker = -1200;
+                    int tree = DAT_TileMapState.OrganismLayer[this->buildings[i].tileRefs[t]];
+                    DAT_LandscapeState.trees[tree].stage = 4;
+                    DAT_LandscapeState.trees[tree].stageTracker = -1200;
                 }
             }
         }

@@ -10,8 +10,8 @@ namespace UI {
         void BuildingAndStatusMenu::ActionSetBuildingProductionType(
             undefined4 playerID, int buildingID, int producedItemType, int buildingUID)
         {
-            if (DAT_BuildingsState::instance.buildings[buildingID].uid == buildingUID) {
-                DAT_BuildingsState::instance.buildings[buildingID].producedItemType = producedItemType;
+            if (DAT_BuildingsState.buildings[buildingID].uid == buildingUID) {
+                DAT_BuildingsState.buildings[buildingID].producedItemType = producedItemType;
             }
         }
 

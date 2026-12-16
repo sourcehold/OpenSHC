@@ -12,18 +12,18 @@ namespace Map {
         {
             this->units[unitID].movementRelated = 8;
             this->units[unitID].field_0xe8 = 0;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setupUnitSharingCurrentTilePosition, this)(unitID);
+            this->setupUnitSharingCurrentTilePosition(unitID);
             this->units[unitID].x = this->units[unitID].mimicCurrentXPosition;
             this->units[unitID].y = this->units[unitID].mimicCurrentYPosition;
             this->units[unitID].microXPosition = this->units[unitID].mimicCurrentXPosition * 8 + 4;
             this->units[unitID].microYPosition = this->units[unitID].mimicCurrentYPosition * 8 + 4;
-            int const _tile = this->units[unitID].x
-                + DAT_ViewportRenderState::instance.translationMatrix[this->units[unitID].y].addXgetTile;
+            int const _tile
+                = this->units[unitID].x + DAT_ViewportRenderState.translationMatrix[this->units[unitID].y].addXgetTile;
             this->units[unitID].tile = _tile;
-            this->units[unitID].terrainOrClimbHeight = DAT_TileMapState::instance.HeightLayer[_tile];
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::commitPendingUnitPosition, this)(unitID);
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::updateMicroPosition, this)(unitID);
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::recomputeUnitStandingHeight, this)(unitID);
+            this->units[unitID].terrainOrClimbHeight = DAT_TileMapState.HeightLayer[_tile];
+            this->commitPendingUnitPosition(unitID);
+            this->updateMicroPosition(unitID);
+            this->recomputeUnitStandingHeight(unitID);
         }
 
     }

@@ -13,9 +13,8 @@ namespace Map {
     void Units::UpgradeMapTribesStateVersionTo_142()
     {
         for (int tribeID = 1; tribeID < 1250; ++tribeID) {
-            if (DAT_TribesState::instance.tribes[tribeID].tribeState != 0
-                && DAT_TribesState::instance.tribes[tribeID].attackWave <= 0) {
-                DAT_TribesState::instance.tribes[tribeID].tribeBehaviorType = 0;
+            if (DAT_TribesState.tribes[tribeID].tribeState != 0 && DAT_TribesState.tribes[tribeID].attackWave <= 0) {
+                DAT_TribesState.tribes[tribeID].tribeBehaviorType = 0;
             }
         }
     }

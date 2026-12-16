@@ -20,8 +20,8 @@ namespace UI {
             --this->unknownCountdown01;
         }
         DWORD const now = timeGetTime();
-        DWORD const previousTime = DAT_TextRelatedTime::instance;
-        DAT_TextRelatedTime::instance = now;
+        DWORD const previousTime = DAT_TextRelatedTime;
+        DAT_TextRelatedTime = now;
         if (previousTime != 0) {
             this->countdown -= now - previousTime;
         }

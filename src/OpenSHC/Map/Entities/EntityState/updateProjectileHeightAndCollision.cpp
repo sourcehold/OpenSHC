@@ -10,16 +10,15 @@ namespace Map {
         {
             this->entityArray[entityID].height = this->entityArray[entityID].startingHeight + heightOffset;
             if (this->entityArray[entityID].height <= 2 && !skipCollision) {
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::doSomethingWithOtherEntitiesOnTile, this)(entityID);
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::processEntityHitBuildingOrUnit, this)(entityID);
+                this->doSomethingWithOtherEntitiesOnTile(entityID);
+                this->processEntityHitBuildingOrUnit(entityID);
             }
             short const currentHeight = this->entityArray[entityID].height;
             if (currentHeight > 10000) {
-                MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::markEntityDestroyed, this)(entityID);
+                this->markEntityDestroyed(entityID);
                 return;
             }
-            this->entityArray[entityID].rotationFrameIndex
-                = MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::angleToRotationFrameIndex, this)(angle);
+            this->entityArray[entityID].rotationFrameIndex = this->angleToRotationFrameIndex(angle);
             this->entityArray[entityID].height_2 = currentHeight;
         }
 

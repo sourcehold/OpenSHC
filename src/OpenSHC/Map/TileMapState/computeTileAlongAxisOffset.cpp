@@ -13,7 +13,7 @@ namespace Map {
     {
         int yStep = 1;
         int direction = CD_SOUTH;
-        int y = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tileUnk];
+        int y = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tileUnk];
         if (offset < 0) {
             yStep = -1;
             direction = CD_NORTH;

@@ -20,17 +20,15 @@ namespace UI {
         void NewEvent::MenuModalRenderFunction_NewEvent(int x, int y, int width, int height)
         {
             // "Event"
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 48, x, y, width, height);
+            DAT_PencilRenderCore.drawHeaderTextBanner(OpenSHC::DE::SHCDE::TEXT_SCENARIO, 48, x, y, width, height);
             // Lists the event's first seven enabled conditions, each with its parameter and value
             int rowsDrawn = 0;
             // Declared here, between the other two (declared in the for: quick_diff 0.9476 -> 0.9372)
             int conditionIndex = 0;
             int rowY = y + 165;
-            for (;
-                conditionIndex < countof(DAT_MapPropertiesState::instance.scenarioEvents[0].data.scenario.conditions);
+            for (; conditionIndex < countof(DAT_MapPropertiesState.scenarioEvents[0].data.scenario.conditions);
                 ++conditionIndex) {
-                if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                if (DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                         .data.scenario.conditions[conditionIndex]
                         .enabled
                     == 0) {
@@ -45,58 +43,51 @@ namespace UI {
                 if (conditionText == 111 || conditionText == 112 || conditionText == 113 || conditionText == 123) {
                     conditionText = 113;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, conditionText),
+                DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                             OpenSHC::DE::SHCDE::TEXT_SCENARIO, conditionText),
                     x + 150, rowY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 // Kind 1: the condition's resource
-                if (DAT_MissionAestheticsDefinedData::instance.EventConditionParamKind[conditionIndex] == 1) {
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[conditionIndex] == 1) {
                     int const optionX = x + 158;
                     // "("
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        s_brace_close_005a2778, optionX, rowY, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+                    DAT_TextManagerObject.renderTextToScreen(s_brace_close_005a2778, optionX, rowY,
+                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                     // The option's text offset is read after the "(" (in the call: quick_diff 0.9476 -> 0.8429)
-                    int const optionText = DAT_MissionAestheticsDefinedData::instance
-                                               .EventConditionOptionTextOffsets[DAT_MapPropertiesState::instance
-                                                       .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                                                       .data.scenario.conditions[conditionIndex]
-                                                       .subType];
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, optionText),
-                        optionX, rowY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
-                    // ")"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        s_brace_open_005a2774, optionX, rowY, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
-                }
-                // Kind 2: the condition's lord
-                if (DAT_MissionAestheticsDefinedData::instance.EventConditionParamKind[conditionIndex] == 2) {
-                    int const optionX = x + 158;
-                    // "("
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        s_brace_close_005a2778, optionX, rowY, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                     int const optionText
-                        = DAT_MissionAestheticsDefinedData::instance.field_0x170[DAT_MapPropertiesState::instance
-                                .scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                        = DAT_MissionAestheticsDefinedData.EventConditionOptionTextOffsets[DAT_MapPropertiesState
+                                .scenarioEvents[DAT_MapPropertiesState.currentEventID]
                                 .data.scenario.conditions[conditionIndex]
                                 .subType];
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, optionText),
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 OpenSHC::DE::SHCDE::TEXT_SCENARIO, optionText),
                         optionX, rowY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                     // ")"
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                        s_brace_open_005a2774, optionX, rowY, OpenSHC::Text::TTA_LEFT,
-                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+                    DAT_TextManagerObject.renderTextToScreen(s_brace_open_005a2774, optionX, rowY,
+                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
                 }
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumberToScreen2, DAT_TextManagerObject::ptr)(
-                    DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
+                // Kind 2: the condition's lord
+                if (DAT_MissionAestheticsDefinedData.EventConditionParamKind[conditionIndex] == 2) {
+                    int const optionX = x + 158;
+                    // "("
+                    DAT_TextManagerObject.renderTextToScreen(s_brace_close_005a2778, optionX, rowY,
+                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+                    int const optionText
+                        = DAT_MissionAestheticsDefinedData
+                              .field_0x170[DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                                      .data.scenario.conditions[conditionIndex]
+                                      .subType];
+                    DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                                 OpenSHC::DE::SHCDE::TEXT_SCENARIO, optionText),
+                        optionX, rowY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+                    // ")"
+                    DAT_TextManagerObject.renderTextToScreen(s_brace_open_005a2774, optionX, rowY,
+                        OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, TRUE, 0);
+                }
+                DAT_TextManagerObject.renderNumberToScreen2(
+                    DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
                             .data.scenario.conditions[conditionIndex]
                             .value
-                        * DAT_MissionAestheticsDefinedData::instance.EventConditionValueScale[conditionIndex],
+                        * DAT_MissionAestheticsDefinedData.EventConditionValueScale[conditionIndex],
                     x + 450, rowY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
                 ++rowsDrawn;
                 rowY += 24;
@@ -105,16 +96,14 @@ namespace UI {
                 }
             }
             // Event action names are texts 128-155, then 177 on
-            int eventText
-                = DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
-                      .data.scenario.scenarioEventType
+            int eventText = DAT_MapPropertiesState.scenarioEvents[DAT_MapPropertiesState.currentEventID]
+                                .data.scenario.scenarioEventType
                 + 128;
             if (eventText > 155) {
                 eventText += 21;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_SCENARIO, eventText),
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_SCENARIO, eventText),
                 x + 158, y + 380, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
         }
 

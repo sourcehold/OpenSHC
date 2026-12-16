@@ -21,20 +21,17 @@ namespace Map {
     void TileMapState::placeGatehouseSmall(int playerID, uint x, uint y, BuildingTypeShort buildingType,
         uint buildingSize, int variation, int averageHeight)
     {
-        int uniqueID = DAT_GameCore::instance.uniqueGameObjectTracker;
+        int uniqueID = DAT_GameCore.uniqueGameObjectTracker;
         int index = 0;
-        int buildingID = MACRO_CALL_MEMBER(
-            OpenSHC::Map::Buildings::BuildingsState_Func::setupBuildingData, DAT_BuildingsState::ptr)(
+        int buildingID = DAT_BuildingsState.setupBuildingData(
             playerID, x, y, averageHeight, (BuildingType)buildingType, buildingSize, playerID, variation);
         this->placedBuildingID = buildingID;
-        DAT_BuildingsState::instance.buildings[buildingID].uidWhenPlaced = uniqueID;
+        DAT_BuildingsState.buildings[buildingID].uidWhenPlaced = uniqueID;
         do {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::getBuildingSizeIndexMappingData, this)(
-                index, buildingSize);
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[this->buildingY + y].addXgetTile + x
-                + this->buildingX;
-            if (index < countof(DAT_BuildingsState::instance.buildings[buildingID].tileRefs)) {
-                DAT_BuildingsState::instance.buildings[buildingID].tileRefs[index] = tile;
+            this->getBuildingSizeIndexMappingData(index, buildingSize);
+            int tile = DAT_ViewportRenderState.translationMatrix[this->buildingY + y].addXgetTile + x + this->buildingX;
+            if (index < countof(DAT_BuildingsState.buildings[buildingID].tileRefs)) {
+                DAT_BuildingsState.buildings[buildingID].tileRefs[index] = tile;
             }
             this->HeightLayer[tile] = averageHeight + 90;
             this->LogicLayer[tile] |= L_WALL_OR_GATEHOUSE;
@@ -47,14 +44,12 @@ namespace Map {
         } while (index < this->constructionTileCount);
 
         if (variation == 80) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::createClimbData,
-                DAT_PathFindingState::ptr)(4, buildingID, 0, 2, 0);
+            DAT_PathFindingState.createClimbData(4, buildingID, 0, 2, 0);
         } else {
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::PathFindingState_Func::createClimbData,
-                DAT_PathFindingState::ptr)(4, buildingID, 0, 0, 0);
+            DAT_PathFindingState.createClimbData(4, buildingID, 0, 0, 0);
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::setMiscDisplayLayer, this)(buildingID);
-        MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updatePathLinkagesForBuilding, this)(buildingID);
+        this->setMiscDisplayLayer(buildingID);
+        this->updatePathLinkagesForBuilding(buildingID);
     }
 
 }

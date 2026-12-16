@@ -20,17 +20,16 @@ namespace Map {
         if (buildingID <= 0) {
             return 1000;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == 0) {
+        if (DAT_BuildingsState.buildings[buildingID].logicalState == 0) {
             return 1000;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == OpenSHC::Map::Buildings::BLS_REMOVE) {
+        if (DAT_BuildingsState.buildings[buildingID].logicalState == OpenSHC::Map::Buildings::BLS_REMOVE) {
             return 1000;
         }
-        if (DAT_BuildingsState::instance.buildings[buildingID].currentHealth == 0) {
+        if (DAT_BuildingsState.buildings[buildingID].currentHealth == 0) {
             return 1000;
         }
-        if (!DAT_BuildingDefinedData::instance
-                .BuildingTypeHasHealth[DAT_BuildingsState::instance.buildings[buildingID].buildingType]) {
+        if (!DAT_BuildingDefinedData.BuildingTypeHasHealth[DAT_BuildingsState.buildings[buildingID].buildingType]) {
             return 1000;
         }
 
@@ -38,7 +37,7 @@ namespace Map {
             != 0) {
             return 1000;
         }
-        return DAT_BuildingsState::instance.buildings[buildingID].currentHealth;
+        return DAT_BuildingsState.buildings[buildingID].currentHealth;
     }
 
 }

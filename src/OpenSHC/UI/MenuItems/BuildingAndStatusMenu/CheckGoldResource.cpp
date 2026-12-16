@@ -18,7 +18,7 @@ namespace UI {
             if (unitIndex == 5) {
                 requiredGold = 30;
             }
-            return DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+            return DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID]
                        .currentResources[OpenSHC::Game::Resources::RT_GOLD]
                 >= requiredGold;
         }

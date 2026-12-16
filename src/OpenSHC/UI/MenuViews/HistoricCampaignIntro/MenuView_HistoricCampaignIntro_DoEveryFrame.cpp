@@ -30,87 +30,74 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x004DBBC0
             void MenuView_HistoricCampaignIntro_DoEveryFrame()
             {
-                if (!MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::isSampleOrStreamPlaying,
-                        DAT_SoundSystemState::ptr)(Audio::MSS::enums::SND_STR_SFX_1Unk)) {
-                    MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::playAmbientSoundStreamUnk, DAT_SFXState::ptr)(
-                        Audio::SFX::ASFXT_WIND_0);
+                if (!DAT_SoundSystemState.isSampleOrStreamPlaying(Audio::MSS::enums::SND_STR_SFX_1Unk)) {
+                    DAT_SFXState.playAmbientSoundStreamUnk(Audio::SFX::ASFXT_WIND_0);
                 }
-                if (DAT_MouseState::instance.leftClickStart != 0) {
-                    if (DAT_00ed2780::instance == 0) {
-                        FLOAT_00ec0834::instance = 0.0f;
-                        DAT_00ed2780::instance = 2;
-                    } else if (DAT_00ed2780::instance == 1) {
-                        FLOAT_00ec0834::instance = 31.0 - FLOAT_00ec0834::instance;
-                        DAT_00ed2780::instance = 2;
+                if (DAT_MouseState.leftClickStart != 0) {
+                    if (DAT_00ed2780 == 0) {
+                        FLOAT_00ec0834 = 0.0f;
+                        DAT_00ed2780 = 2;
+                    } else if (DAT_00ed2780 == 1) {
+                        FLOAT_00ec0834 = 31.0 - FLOAT_00ec0834;
+                        DAT_00ed2780 = 2;
                     }
                 }
-                if (MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)() == 0) {
+                if (OpenSHC::Util::Timing::TicksSinceCounterStart() == 0) {
                     return;
                 }
-                MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
-                MACRO_CALL(UI::Drawing_Func::RenderHistoryBookEdgeUnk)();
+                UI::Drawing::RenderGfxHelperUnk(0, 0, 0);
+                UI::Drawing::RenderHistoryBookEdgeUnk();
                 int blendStrength = 0;
-                if (DAT_00ed2780::instance == 1) {
-                    blendStrength = 31 - (int)FLOAT_00ec0834::instance;
-                } else if (DAT_00ed2780::instance == 2) {
-                    blendStrength = (int)FLOAT_00ec0834::instance;
+                if (DAT_00ed2780 == 1) {
+                    blendStrength = 31 - (int)FLOAT_00ec0834;
+                } else if (DAT_00ed2780 == 2) {
+                    blendStrength = (int)FLOAT_00ec0834;
                 }
-                MACRO_CALL(UI::Drawing_Func::DrawLoadedMenuStringHelperWithBlending)(
-                    0, 280, 150, 600, 0, 17, FALSE, blendStrength);
-                MACRO_CALL_MEMBER(Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                    DAT_ArrayOfStoredMenuStrings::instance[1],
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 30,
-                    DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 280, 740, 0, 17, blendStrength);
-                if (DAT_00ed2780::instance == 0) {
-                    MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(DAT_00eb0b20::instance, 43, 63);
+                UI::Drawing::DrawLoadedMenuStringHelperWithBlending(0, 280, 150, 600, 0, 17, FALSE, blendStrength);
+                DAT_TextManagerObject.renderMultilineText5Unk(DAT_ArrayOfStoredMenuStrings[1],
+                    DAT_WindowAndDirectDraw.mainMenuBorderWidth + 30,
+                    DAT_WindowAndDirectDraw.mainMenuBorderHeight + 280, 740, 0, 17, blendStrength);
+                if (DAT_00ed2780 == 0) {
+                    UI::Drawing::RenderGfxHelperUnk(DAT_00eb0b20, 43, 63);
                 }
-                if (DAT_00ed2780::instance != 0) {
-                    MACRO_CALL(UI::Drawing_Func::RenderMenuGfxHelper)(DAT_00eb0b20::instance, 43, 63, blendStrength);
+                if (DAT_00ed2780 != 0) {
+                    UI::Drawing::RenderMenuGfxHelper(DAT_00eb0b20, 43, 63, blendStrength);
                 }
-                if (DAT_00ed2780::instance == 0 && FLOAT_00ec0834::instance > 0.0f) {
-                    FLOAT_00ec0834::instance -= FLOAT_Between1And5::instance;
-                    if (FLOAT_00ec0834::instance <= 0.0f) {
-                        switch (DAT_GameCore::instance.historicCampaignNumber) {
+                if (DAT_00ed2780 == 0 && FLOAT_00ec0834 > 0.0f) {
+                    FLOAT_00ec0834 -= FLOAT_Between1And5;
+                    if (FLOAT_00ec0834 <= 0.0f) {
+                        switch (DAT_GameCore.historicCampaignNumber) {
                         case 1:
-                            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::playSoundOnStream3Unk,
-                                DAT_SoundSystemState::ptr)(S_FX_SPEECH_INTRO_01_WAV_005AB144, 1);
+                            DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_INTRO_01_WAV_005AB144, 1);
                             break;
                         case 2:
-                            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::playSoundOnStream3Unk,
-                                DAT_SoundSystemState::ptr)(S_FX_SPEECH_INTRO_02_WAV_005AB12C, 1);
+                            DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_INTRO_02_WAV_005AB12C, 1);
                             break;
                         case 3:
-                            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::playSoundOnStream3Unk,
-                                DAT_SoundSystemState::ptr)(S_FX_SPEECH_INTRO_03_WAV_005AB114, 1);
+                            DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_INTRO_03_WAV_005AB114, 1);
                             break;
                         case 4:
-                            MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::playSoundOnStream3Unk,
-                                DAT_SoundSystemState::ptr)(S_FX_SPEECH_INTRO_04_WAV_005AB0FC, 1);
+                            DAT_SoundSystemState.playSoundOnStream3Unk(S_FX_SPEECH_INTRO_04_WAV_005AB0FC, 1);
                             break;
                         }
                     }
                 }
-                if (DAT_00ed2780::instance == 0) {
+                if (DAT_00ed2780 == 0) {
                     return;
                 }
-                FLOAT_00ec0834::instance += FLOAT_Between1And5::instance;
-                if (FLOAT_00ec0834::instance >= 32.0f) {
-                    if (DAT_00ed2780::instance == 2) {
-                        MACRO_CALL_MEMBER(Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                            UI::Enums::MVT_HISTORIC_MISSION_PICTURE, 0);
-                        FLOAT_00ec0834::instance = 31.0f;
-                        DAT_SoundSystemState::instance
-                            .streamFlagsUnkAndLoopCount_0x34[Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
-                        DAT_SoundSystemState::instance
-                            .streamFlagsUnkAndLoopCount_0x34[Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
-                        MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
-                            Audio::MSS::enums::SND_STR_SPEECH_1);
-                        MACRO_CALL_MEMBER(Audio::MSS::SoundSystem_Func::endSoundStream, DAT_SoundSystemState::ptr)(
-                            Audio::MSS::enums::SND_STR_SPEECH_2);
+                FLOAT_00ec0834 += FLOAT_Between1And5;
+                if (FLOAT_00ec0834 >= 32.0f) {
+                    if (DAT_00ed2780 == 2) {
+                        DAT_GameCore.switchToMenuView(UI::Enums::MVT_HISTORIC_MISSION_PICTURE, 0);
+                        FLOAT_00ec0834 = 31.0f;
+                        DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[Audio::MSS::enums::SND_STR_SPEECH_2] = 0;
+                        DAT_SoundSystemState.streamFlagsUnkAndLoopCount_0x34[Audio::MSS::enums::SND_STR_SPEECH_1] = 0;
+                        DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SPEECH_1);
+                        DAT_SoundSystemState.endSoundStream(Audio::MSS::enums::SND_STR_SPEECH_2);
                         return;
                     }
-                    DAT_00ed2780::instance = 0;
-                    FLOAT_00ec0834::instance = 60.0f;
+                    DAT_00ed2780 = 0;
+                    FLOAT_00ec0834 = 60.0f;
                 }
             }
 

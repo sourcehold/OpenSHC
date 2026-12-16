@@ -14,9 +14,8 @@ namespace Map {
         {
             int _targetFixedRng = 0;
             if (targetID == -1) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setRandomShootLocation, this)(shooterID,
-                    this->units[shooterID].shootTargetMicroX, this->units[shooterID].shootTargetMicroY,
-                    this->units[shooterID].shootTargetZ);
+                this->setRandomShootLocation(shooterID, this->units[shooterID].shootTargetMicroX,
+                    this->units[shooterID].shootTargetMicroY, this->units[shooterID].shootTargetZ);
             } else {
                 _targetFixedRng = this->units[targetID].fixedRng;
                 // the three stores stand in both arms (once above the if loses the match)
@@ -121,8 +120,8 @@ namespace Map {
                     _scatter = 280;
                 }
             }
-            int _rng = SEC_RNG::instance.currentNumber2;
-            MACRO_CALL_MEMBER(OpenSHC::Random::RNG_Func::nextRandomNumber2, SEC_RNG::ptr)();
+            int _rng = SEC_RNG.currentNumber2;
+            SEC_RNG.nextRandomNumber2();
             if (_rng % 300 >= _scatter) {
                 return;
             }

@@ -26,85 +26,73 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004D6D20
         void MissionEndscreen::MenuItemRenderFunction_MissionEndscreen_Main(int buttonID, ...)
         {
-            DAT_ButtonUnknownZero::instance = TRUE;
-            if (DAT_GameCore::instance.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
+            DAT_ButtonUnknownZero = TRUE;
+            if (DAT_GameCore.gameMode_2 != OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER) {
                 return;
             }
-            DAT_ButtonUnknownZero::instance = FALSE;
-            if (CHAR_00eb0e44::instance != 0 && (buttonID == -100 || buttonID == -101)) {
+            DAT_ButtonUnknownZero = FALSE;
+            if (CHAR_00eb0e44 != 0 && (buttonID == -100 || buttonID == -101)) {
                 return;
             }
             if (buttonID == -2) {
                 return;
             }
             // tabs -100 and -101: the selected one (0 or 2 for -100, 1 or 3 for -101) is drawn pressed
-            if ((buttonID == -100 && (INT_00ec082c::instance == 0 || INT_00ec082c::instance == 2))
-                || (buttonID == -101 && (INT_00ec082c::instance == 1 || INT_00ec082c::instance == 3))) {
-                DAT_ButtonUnknownZero::instance = TRUE;
-                DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
-                                                          .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                                          .gmId_0x0,
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
-                        &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(
-                        FALSE)
+            if ((buttonID == -100 && (INT_00ec082c == 0 || INT_00ec082c == 2))
+                || (buttonID == -101 && (INT_00ec082c == 1 || INT_00ec082c == 3))) {
+                DAT_ButtonUnknownZero = TRUE;
+                DAT_ButtonCurrentlyInteracting = FALSE;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_TextureRenderCoreObject.renderGM(
+                    (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
+                        .gmId_0x0,
+                    DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].getPictureNumberInGm(FALSE)
                         + 2,
-                    DAT_ButtonX::instance, DAT_ButtonY::instance);
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                    DAT_ButtonX, DAT_ButtonY);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                 return;
             }
             if (buttonID >= 0 && buttonID <= 15) {
                 // the results table's column headers: the one the table is sorted by is drawn pressed
-                if (DAT_ButtonCurrentlyInteracting::instance) {
-                    DAT_00eb9af8::instance = buttonID;
+                if (DAT_ButtonCurrentlyInteracting) {
+                    DAT_00eb9af8 = buttonID;
                 }
-                if (buttonID == DAT_FinalResultsOrderByColumn::instance) {
-                    DAT_ButtonCurrentlyInteracting::instance = TRUE;
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                    if (DAT_FinalResultsOrderByColumn::instance < 13) {
-                        MACRO_CALL_MEMBER(
-                            OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                            (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
-                                .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                .gmId_0x0,
-                            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
-                                &DAT_UIButtonDefinedData::instance
-                                    .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(TRUE)
+                if (buttonID == DAT_FinalResultsOrderByColumn) {
+                    DAT_ButtonCurrentlyInteracting = TRUE;
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                    if (DAT_FinalResultsOrderByColumn < 13) {
+                        DAT_TextureRenderCoreObject.renderGM((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData
+                                                                 .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
+                                                                 .gmId_0x0,
+                            DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
+                                    .getPictureNumberInGm(TRUE)
                                 + 14,
-                            DAT_ButtonX::instance, DAT_ButtonY::instance);
-                        DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                            = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                            DAT_ButtonX, DAT_ButtonY);
+                        DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                         return;
                     }
-                    MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                        DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
-                                                              .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                                              .gmId_0x0,
-                        MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::ButtonGmData_Func::getPictureNumberInGm,
-                            &DAT_UIButtonDefinedData::instance
-                                .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance])(TRUE)
+                    DAT_TextureRenderCoreObject.renderGM(
+                        (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
+                            .gmId_0x0,
+                        DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].getPictureNumberInGm(
+                            TRUE)
                             + 1,
-                        DAT_ButtonX::instance, DAT_ButtonY::instance);
-                    DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                        = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                        DAT_ButtonX, DAT_ButtonY);
+                    DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 }
             }
-            if (DAT_ButtonCurrentlyInteracting::instance) {
+            if (DAT_ButtonCurrentlyInteracting) {
                 switch (buttonID) {
                 case -10:
-                    DAT_00eb9af8::instance = 17;
+                    DAT_00eb9af8 = 17;
                     break;
                 case -1:
-                    DAT_00eb9af8::instance = 16;
+                    DAT_00eb9af8 = 16;
                     break;
                 }
             }
-            MACRO_CALL(General_Func::
-                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+            General::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
         }
 
     }

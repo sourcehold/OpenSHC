@@ -11,13 +11,11 @@
 #include "OpenSHC/Input/ModifierKeyState.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00F224E8
-// StructResolver::Instance<OpenSHC::Input::ModifierKeyState,15869160>::instance
+// OpenSHC::DAT_ModifierKeyState
 
 namespace OpenSHC {
 
 using OpenSHC::Input::ModifierKeyState;
 
-MACRO_STRUCT_RESOLVER(ModifierKeyState, false, Address::SHC_3BB0A8C1_0x00F224E8) DAT_ModifierKeyState;
+extern ModifierKeyState DAT_ModifierKeyState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00F224E8);

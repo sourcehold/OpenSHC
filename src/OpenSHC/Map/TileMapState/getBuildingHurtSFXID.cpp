@@ -17,18 +17,17 @@ namespace Map {
     {
         short buildingID = this->BuildingLayer[tile];
         if (buildingID != 0) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState == 0) {
+            if (DAT_BuildingsState.buildings[buildingID].logicalState == 0) {
                 return HSM_NONE;
             }
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState
-                == OpenSHC::Map::Buildings::BLS_REMOVE) {
+            if (DAT_BuildingsState.buildings[buildingID].logicalState == OpenSHC::Map::Buildings::BLS_REMOVE) {
                 return HSM_NONE;
             }
-            if (DAT_BuildingsState::instance.buildings[buildingID].currentHealth == 0) {
+            if (DAT_BuildingsState.buildings[buildingID].currentHealth == 0) {
                 return HSM_NONE;
             }
 
-            switch (DAT_BuildingsState::instance.buildings[buildingID].buildingType) {
+            switch (DAT_BuildingsState.buildings[buildingID].buildingType) {
             case OpenSHC::Map::Buildings::BT_BARRACKS:
             case OpenSHC::Map::Buildings::BT_STOCKPILE:
             case OpenSHC::Map::Buildings::BT_ARMORY:

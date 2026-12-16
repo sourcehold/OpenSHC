@@ -14,100 +14,87 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x0041E650
     void Buildings::UpdateKillingPit()
     {
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 0;
-        DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIncrement = 1;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 0;
+        DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIncrement = 1;
         short const tileBuildingID
-            = DAT_TileMapState::instance.BuildingLayer
-                  [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].currentTilePositionAdjusted];
-        if (tileBuildingID == 0 || DAT_CurrentBuildingID::instance != tileBuildingID) {
-            DAT_TileMapState::instance.showNoRubbleWhenDestroyingBuilding = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding, DAT_BuildingsState::ptr)(
-                DAT_CurrentBuildingID::instance);
+            = DAT_TileMapState
+                  .BuildingLayer[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].currentTilePositionAdjusted];
+        if (tileBuildingID == 0 || DAT_CurrentBuildingID != tileBuildingID) {
+            DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;
+            DAT_BuildingsState.destroyBuilding(DAT_CurrentBuildingID);
         }
-        switch (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state) {
+        switch (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state) {
         case -2:
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID
-                = (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 & 7) + 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
+                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) + 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             {
-                int const frame
-                    = DAT_BuildingDefinedData::instance.field_0xa53c
-                          [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
+                int const frame = DAT_BuildingDefinedData
+                                      .field_0xa53c[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 if (frame == -1) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 0;
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer,
-                        DAT_TileMapState::ptr)(DAT_CurrentBuildingID::instance);
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state = 0;
+                    DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
                     return;
                 }
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
                 if (frame != 0) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame
-                        + (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 & 7)
-                            * 4;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
+                        = frame + (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) * 4;
                 }
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             return;
         case -1:
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID
-                = (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 & 7) + 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = -2;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame
-                = (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 & 7) * 4 + 4;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
+                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) + 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state = -2;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
+                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) * 4 + 4;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             return;
         case 0:
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID
-                = (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 & 7) + 9;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a = 0;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex = 0;
-            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField == 0) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                    DAT_CurrentBuildingID::instance);
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].killingPitField = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
+                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) + 9;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a = 0;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex = 0;
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField == 0) {
+                DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].killingPitField = 1;
             }
             return;
         case 1:
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].spriteID
-                = (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 & 7) + 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].spriteID
+                = (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) + 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
             {
-                int const frame
-                    = DAT_BuildingDefinedData::instance.field_0xa5a4
-                          [DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationIndex];
+                int const frame = DAT_BuildingDefinedData
+                                      .field_0xa5a4[DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationIndex];
                 if (frame == -1) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].state = 2;
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a = 0;
-                    MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer,
-                        DAT_TileMapState::ptr)(DAT_CurrentBuildingID::instance);
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].state = 2;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a = 0;
+                    DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
                     return;
                 }
-                DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame;
+                DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame = frame;
                 if (frame != 0) {
-                    DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].animationFrame = frame
-                        + (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].fireRelatedRNG1 & 7)
-                            * 4;
+                    DAT_BuildingsState.buildings[DAT_CurrentBuildingID].animationFrame
+                        = frame + (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].fireRelatedRNG1 & 7) * 4;
                 }
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                DAT_CurrentBuildingID::instance);
+            DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
             return;
         case 2:
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].renderAnimation = 1;
-            DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a += 1;
-            if (DAT_BuildingsState::instance.buildings[DAT_CurrentBuildingID::instance].field_0x11a < 2000) {
-                MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::updateBuildingGraphicsLayer, DAT_TileMapState::ptr)(
-                    DAT_CurrentBuildingID::instance);
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].renderAnimation = 1;
+            DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a += 1;
+            if (DAT_BuildingsState.buildings[DAT_CurrentBuildingID].field_0x11a < 2000) {
+                DAT_TileMapState.updateBuildingGraphicsLayer(DAT_CurrentBuildingID);
                 return;
             }
-            DAT_TileMapState::instance.showNoRubbleWhenDestroyingBuilding = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::destroyBuilding, DAT_BuildingsState::ptr)(
-                DAT_CurrentBuildingID::instance);
+            DAT_TileMapState.showNoRubbleWhenDestroyingBuilding = 1;
+            DAT_BuildingsState.destroyBuilding(DAT_CurrentBuildingID);
             return;
         }
     }

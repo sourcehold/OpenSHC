@@ -15,11 +15,10 @@ namespace UI {
             // FUNCTION: STRONGHOLDCRUSADER 0x0042BB70
             void MenuView_General_Prepare_SwordShieldAndBorder()
             {
-                DAT_GameSynchronyState::instance.field_0x106ee4 = 0;
-                DAT_TextureRenderCoreObject::instance.totalLoadedGfx = 0;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
-                    DAT_TextureRenderCoreObject::ptr)(s_frontend_combat3_tgx_005a2134);
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();
+                DAT_GameSynchronyState.field_0x106ee4 = 0;
+                DAT_TextureRenderCoreObject.totalLoadedGfx = 0;
+                DAT_TextureRenderCoreObject.loadGfxFile(s_frontend_combat3_tgx_005a2134);
+                OpenSHC::UI::Helpers::LoadTGX_shc_back();
             }
 
         }

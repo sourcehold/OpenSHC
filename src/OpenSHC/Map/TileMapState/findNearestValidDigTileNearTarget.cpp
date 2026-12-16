@@ -18,47 +18,42 @@ namespace Map {
         if (x1 < 0 || x1 > MC_MAP_XY_LIMIT_INCLUSIVE || y1 < 0 || y1 > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return FALSE;
         }
-        if (!DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1]) {
+        if (!DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y1 * MC_MAP_XY_LIMIT + x1]) {
             return FALSE;
         }
         if (x2 < 0 || x2 > MC_MAP_XY_LIMIT_INCLUSIVE || y2 < 0 || y2 > MC_MAP_XY_LIMIT_INCLUSIVE
-            || !DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2]) {
+            || !DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y2 * MC_MAP_XY_LIMIT + x2]) {
             return FALSE;
         }
 
-        int area = this->PathConnectionLayer[DAT_ViewportRenderState::instance.translationMatrix[y1].addXgetTile + x1];
-        int targetTile = DAT_ViewportRenderState::instance.translationMatrix[y2].addXgetTile + x2;
+        int area = this->PathConnectionLayer[DAT_ViewportRenderState.translationMatrix[y1].addXgetTile + x1];
+        int targetTile = DAT_ViewportRenderState.translationMatrix[y2].addXgetTile + x2;
         int bestDistance = 10000;
         int bestIndex = -1;
         int targetHeight = this->HeightLayer[targetTile];
         int targetBuildingID = this->BuildingLayer[targetTile];
         if (targetBuildingID != 0) {
-            targetHeight
-                += MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                    DAT_BuildingsState::ptr)(targetBuildingID);
+            targetHeight += DAT_BuildingsState.getBuildingHeightForBuildingID(targetBuildingID);
         }
 
-        for (int index = 0; index < countof(DAT_TerrainDefinedData::instance.twoTileAxisOffsets); index++) {
-            int fromXPosition = DAT_TerrainDefinedData::instance.twoTileAxisOffsets[index].x + x2;
-            int fromYPosition = DAT_TerrainDefinedData::instance.twoTileAxisOffsets[index].y + y2;
-            int tile = DAT_ViewportRenderState::instance.translationMatrix[fromYPosition].addXgetTile + fromXPosition;
+        for (int index = 0; index < countof(DAT_TerrainDefinedData.twoTileAxisOffsets); index++) {
+            int fromXPosition = DAT_TerrainDefinedData.twoTileAxisOffsets[index].x + x2;
+            int fromYPosition = DAT_TerrainDefinedData.twoTileAxisOffsets[index].y + y2;
+            int tile = DAT_ViewportRenderState.translationMatrix[fromYPosition].addXgetTile + fromXPosition;
             if (this->PathConnectionLayer[tile] != area) {
                 continue;
             }
             int height = this->HeightLayer[tile];
             int buildingID = this->BuildingLayer[tile];
             if (buildingID != 0) {
-                height
-                    += MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                        DAT_BuildingsState::ptr)(buildingID);
+                height += DAT_BuildingsState.getBuildingHeightForBuildingID(buildingID);
             }
             if (height >= targetHeight + 16 || height <= targetHeight - 16) {
                 continue;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                DAT_DirectionAlgorithmState::ptr)(x1, y1, fromXPosition, fromYPosition);
-            if (DAT_DirectionAlgorithmState::instance.distanceHigh < bestDistance) {
-                bestDistance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+            DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(x1, y1, fromXPosition, fromYPosition);
+            if (DAT_DirectionAlgorithmState.distanceHigh < bestDistance) {
+                bestDistance = DAT_DirectionAlgorithmState.distanceHigh;
                 bestIndex = index;
             }
         }
@@ -68,8 +63,8 @@ namespace Map {
             this->destinationNearTargetY = y2;
             return FALSE;
         }
-        this->destinationNearTargetX = DAT_TerrainDefinedData::instance.twoTileAxisOffsets[bestIndex].x + x2;
-        this->destinationNearTargetY = DAT_TerrainDefinedData::instance.twoTileAxisOffsets[bestIndex].y + y2;
+        this->destinationNearTargetX = DAT_TerrainDefinedData.twoTileAxisOffsets[bestIndex].x + x2;
+        this->destinationNearTargetY = DAT_TerrainDefinedData.twoTileAxisOffsets[bestIndex].y + y2;
         return TRUE;
     }
 

@@ -7,8 +7,7 @@ namespace Map {
     void TileMapState::processMapOrientationChange()
     {
         if ((int)this->DAT_FutureMapOrientation < OpenSHC::Map::Enums::MO_UPPER_LIMIT) {
-            MACRO_CALL_MEMBER(OpenSHC::Map::TileMapState_Func::changeMapOrientation, this)(
-                (MapOrientation)this->DAT_FutureMapOrientation);
+            this->changeMapOrientation((MapOrientation)this->DAT_FutureMapOrientation);
             this->DAT_FutureMapOrientation = OpenSHC::Map::Enums::MO_UPPER_LIMIT;
         }
     }

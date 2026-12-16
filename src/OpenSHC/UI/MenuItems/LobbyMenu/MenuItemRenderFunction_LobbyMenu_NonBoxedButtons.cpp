@@ -42,192 +42,174 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042AE90
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_NonBoxedButtons(int buttonID, ...)
         {
-            if (MACRO_CALL(OpenSHC::UI::Helpers_Func::AModalDialogIsActiveButIsNotQuitting)()) {
+            if (OpenSHC::UI::Helpers::AModalDialogIsActiveButIsNotQuitting()) {
                 return;
             }
             // while the round table or an AI lord select is open, only some buttons stay live
-            if (DAT_MenuModalComposition1::instance.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE) {
+            if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE) {
                 if (buttonID != 2 && buttonID != 3 && buttonID != -20 && buttonID != -1 && buttonID != -2) {
-                    DAT_ButtonUnknownZero::instance = TRUE;
+                    DAT_ButtonUnknownZero = TRUE;
                     return;
                 }
-            } else if (DAT_MenuModalComposition1::instance.activeModalDialogID
-                    == OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT
-                || DAT_MenuModalComposition1::instance.activeModalDialogID
-                    == OpenSHC::UI::Enums::MMT_EXTENDED_AI_LORD_SELECT) {
+            } else if (DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_BASIC_AI_LORD_SELECT
+                || DAT_MenuModalComposition1.activeModalDialogID == OpenSHC::UI::Enums::MMT_EXTENDED_AI_LORD_SELECT) {
                 if (buttonID != 2 && buttonID != -20 && buttonID != -1 && buttonID != -2 && buttonID != -200
                     && buttonID != -201) {
-                    DAT_ButtonUnknownZero::instance = TRUE;
+                    DAT_ButtonUnknownZero = TRUE;
                     return;
                 }
             }
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             // every human player in the lobby is ready (buttons 1 and 4); declared in those cases the match is lost
             BOOLEnum allReady = TRUE;
-            DAT_ButtonUnknownZero::instance = FALSE;
+            DAT_ButtonUnknownZero = FALSE;
             switch (buttonID) {
             // the scroll buttons (up, down): -1 / -2 the chat, -10 / -11 the map list, -100 / -101 the map description
             // six cases in this order (-11 and -101 may swap): the compiler joins them itself; joined here, no match
             case -10:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
-                    DAT_PencilRenderCore::ptr)(0, DAT_ButtonBackgroundBlendStrength::instance);
+                DAT_PencilRenderCore.renderUpDownButtonUnk(0, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -1:
                 // the chat's scroll buttons are not drawn in a single-player skirmish
-                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
-                    DAT_PencilRenderCore::ptr)(0, DAT_ButtonBackgroundBlendStrength::instance);
+                DAT_PencilRenderCore.renderUpDownButtonUnk(0, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -11:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
-                    DAT_PencilRenderCore::ptr)(1, DAT_ButtonBackgroundBlendStrength::instance);
+                DAT_PencilRenderCore.renderUpDownButtonUnk(1, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -2:
-                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
-                    DAT_PencilRenderCore::ptr)(1, DAT_ButtonBackgroundBlendStrength::instance);
+                DAT_PencilRenderCore.renderUpDownButtonUnk(1, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -100:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
-                    DAT_PencilRenderCore::ptr)(0, DAT_ButtonBackgroundBlendStrength::instance);
+                DAT_PencilRenderCore.renderUpDownButtonUnk(0, DAT_ButtonBackgroundBlendStrength);
                 break;
             case -101:
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::renderUpDownButtonUnk,
-                    DAT_PencilRenderCore::ptr)(1, DAT_ButtonBackgroundBlendStrength::instance);
+                DAT_PencilRenderCore.renderUpDownButtonUnk(1, DAT_ButtonBackgroundBlendStrength);
                 break;
             // 1: the host's Load button, lit once every human player is ready and checkPlayerSetValid gives 2 or more
             case 1: {
-                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
                 }
-                if (!DAT_GameSynchronyState::instance.isHost) {
-                    DAT_ButtonUnknownZero::instance = TRUE;
+                if (!DAT_GameSynchronyState.isHost) {
+                    DAT_ButtonUnknownZero = TRUE;
                     break;
                 }
-                for (int i = 1; i < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray); ++i) {
-                    if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] != -1
-                        && DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[i] == 0) {
+                for (int i = 1; i < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++i) {
+                    if (DAT_GameSynchronyState.currentPlayerFullIDArray[i] != -1
+                        && DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[i] == 0) {
                         allReady = FALSE;
                         break;
                     }
                 }
-                if (MACRO_CALL_MEMBER(
-                        OpenSHC::Synchrony::GameSynchronyState_Func::checkPlayerSetValid, DAT_GameSynchronyState::ptr)()
-                        >= 2
-                    && allReady) {
+                if (DAT_GameSynchronyState.checkPlayerSetValid() >= 2 && allReady) {
                     // the fade written the long way round, for the match; it comes back to the blend strength itself
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
-                        (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
+                    OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                        (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 } else {
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
-                        (DAT_ButtonBackgroundBlendStrength::instance - 32) * 16 / 32 + 32);
+                    DAT_ButtonCurrentlyInteracting = FALSE;
+                    OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                        (DAT_ButtonBackgroundBlendStrength - 32) * 16 / 32 + 32);
                 }
                 break;
             }
             // 2: Main Menu (leave the lobby), always lit
             case 2:
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
-                    (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
+                OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 break;
             // 3: a Ready text button (its click toggles ready, as -20's does); the text is lighter while it is
             // interacted with
             case 3:
-                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
                 }
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton, AlphaAndButtonSurfaceObj::ptr)(
-                    DAT_ButtonBackgroundBlendStrength::instance, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                AlphaAndButtonSurfaceObj.renderBasicButton(
+                    DAT_ButtonBackgroundBlendStrength, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // two calls: one call with the colour chosen in it compiles without the branch
                 // "Ready" (the button's own number, 3)
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextFromTextGroup,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, buttonID,
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance - 10, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE,
-                        (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    DAT_TextManagerObject.renderTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, buttonID,
+                        DAT_ButtonW / 2 + DAT_ButtonX - 10, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE,
+                        (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextFromTextGroup,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, buttonID,
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance - 10, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
-                        (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
+                    DAT_TextManagerObject.renderTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, buttonID,
+                        DAT_ButtonW / 2 + DAT_ButtonX - 10, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
+                        (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 }
                 break;
             // -20: the Ready picture button
             case -20:
-                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                    DAT_ButtonUnknownZero::instance = TRUE;
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                    DAT_ButtonUnknownZero = TRUE;
                     break;
                 }
                 // cleared again, as the original does
-                DAT_ButtonUnknownZero::instance = FALSE;
-                if (DAT_GameSynchronyState::instance.DAT_TwoIfNotHost != 2) {
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                DAT_ButtonUnknownZero = FALSE;
+                if (DAT_GameSynchronyState.DAT_TwoIfNotHost != 2) {
+                    DAT_ButtonCurrentlyInteracting = FALSE;
                 }
                 // a player who is not ready yet gets the next picture
-                if (DAT_GameSynchronyState::instance
-                        .DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState::instance.currentPlayerSlotID]
+                if (DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[DAT_GameSynchronyState.currentPlayerSlotID]
                     == 0) {
-                    ++DAT_CurrentButtonGmDataIndex::instance;
+                    ++DAT_CurrentButtonGmDataIndex;
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
-                    (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
+                OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 break;
             // 4: the host's Launch Game button, lit once every human player is ready, checkPlayerSetValid gives 2 or
             // more and the selected map's entry is above zero
             case 4: {
-                if (!DAT_GameSynchronyState::instance.isHost) {
-                    DAT_ButtonUnknownZero::instance = TRUE;
+                if (!DAT_GameSynchronyState.isHost) {
+                    DAT_ButtonUnknownZero = TRUE;
                     break;
                 }
-                for (int i = 1; i < countof(DAT_GameSynchronyState::instance.currentPlayerFullIDArray); ++i) {
-                    if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[i] != -1
-                        && DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[i] == 0) {
+                for (int i = 1; i < countof(DAT_GameSynchronyState.currentPlayerFullIDArray); ++i) {
+                    if (DAT_GameSynchronyState.currentPlayerFullIDArray[i] != -1
+                        && DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[i] == 0) {
                         allReady = FALSE;
                         break;
                     }
                 }
-                if (MACRO_CALL_MEMBER(
-                        OpenSHC::Synchrony::GameSynchronyState_Func::checkPlayerSetValid, DAT_GameSynchronyState::ptr)()
-                    < 2) {
+                if (DAT_GameSynchronyState.checkPlayerSetValid() < 2) {
                     allReady = FALSE;
                 }
                 int strength = 32;
                 if (!allReady
-                    || DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected
-                            + DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset
+                    || DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected
+                            + DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
                         < 0
-                    || DAT_GameSynchronyState::instance
-                            .unknownMapRelatedReceivedDataArray[DAT_MenuTextInputState::instance
-                                    .DAT_ArrayOfMapIndices[DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset
-                                        + DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected]]
+                    || DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[DAT_MenuTextInputState
+                               .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
+                                   + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]]
                         <= 0) {
-                    DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                    DAT_ButtonCurrentlyInteracting = FALSE;
                     strength = 16;
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
-                    32 - (32 - DAT_ButtonBackgroundBlendStrength::instance) * strength / 32);
+                OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    32 - (32 - DAT_ButtonBackgroundBlendStrength) * strength / 32);
                 break;
             }
             // -200: the keeps on the map preview; the one under the mouse is remembered
             case -200:
-                for (int i = 0; i < countof(DAT_GameCore::instance.keepPositions); ++i) {
-                    if (DAT_GameCore::instance.keepPositions[i].x >= 0
-                        && DAT_MouseState::instance.screenSpaceX >= DAT_GameCore::instance.keepPositions[i].x
-                                + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 572
-                        && DAT_MouseState::instance.screenSpaceX <= DAT_GameCore::instance.keepPositions[i].x
-                                + DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 595
-                        && DAT_MouseState::instance.screenSpaceY >= DAT_GameCore::instance.keepPositions[i].y
-                                + DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 3
-                        && DAT_MouseState::instance.screenSpaceY <= DAT_GameCore::instance.keepPositions[i].y
-                                + DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 35) {
-                        INT_00b95950::instance = i;
+                for (int i = 0; i < countof(DAT_GameCore.keepPositions); ++i) {
+                    if (DAT_GameCore.keepPositions[i].x >= 0
+                        && DAT_MouseState.screenSpaceX
+                            >= DAT_GameCore.keepPositions[i].x + DAT_WindowAndDirectDraw.mainMenuBorderWidth + 572
+                        && DAT_MouseState.screenSpaceX
+                            <= DAT_GameCore.keepPositions[i].x + DAT_WindowAndDirectDraw.mainMenuBorderWidth + 595
+                        && DAT_MouseState.screenSpaceY
+                            >= DAT_GameCore.keepPositions[i].y + DAT_WindowAndDirectDraw.mainMenuBorderHeight + 3
+                        && DAT_MouseState.screenSpaceY
+                            <= DAT_GameCore.keepPositions[i].y + DAT_WindowAndDirectDraw.mainMenuBorderHeight + 35) {
+                        INT_00b95950 = i;
                         return;
                     }
                 }
@@ -235,49 +217,44 @@ namespace UI {
             // 105: the host's Send Map button, drawn only while the selected map's entry is zero and no map file is
             // being received
             case 105:
-                if (DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                if (DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
                     break;
                 }
-                if (!DAT_GameSynchronyState::instance.isHost
-                    || DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected < 0
-                    || DAT_GameSynchronyState::instance
-                            .unknownMapRelatedReceivedDataArray[DAT_MenuTextInputState::instance
-                                    .DAT_ArrayOfMapIndices[DAT_GameSynchronyState::instance.DAT_MapSelectionScrollOffset
-                                        + DAT_GameSynchronyState::instance.DAT_MapSelectionRelativeSelected]]
+                if (!DAT_GameSynchronyState.isHost || DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected < 0
+                    || DAT_GameSynchronyState.unknownMapRelatedReceivedDataArray[DAT_MenuTextInputState
+                               .DAT_ArrayOfMapIndices[DAT_GameSynchronyState.DAT_MapSelectionScrollOffset
+                                   + DAT_GameSynchronyState.DAT_MapSelectionRelativeSelected]]
                         != 0
-                    || DAT_GameSynchronyState::instance.DAT_MapFileReceivingState != 0) {
-                    DAT_ButtonUnknownZero::instance = TRUE;
+                    || DAT_GameSynchronyState.DAT_MapFileReceivingState != 0) {
+                    DAT_ButtonUnknownZero = TRUE;
                     break;
                 }
-                MACRO_CALL_MEMBER(
-                    OpenSHC::UI::Drawing::AlphaAndButtonSurface_Func::renderBasicButton, AlphaAndButtonSurfaceObj::ptr)(
-                    DAT_ButtonBackgroundBlendStrength::instance, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
+                AlphaAndButtonSurfaceObj.renderBasicButton(
+                    DAT_ButtonBackgroundBlendStrength, OpenSHC::Rendering::Enums::RT_CONTEXT_BASED);
                 // two calls, as for button 3
                 // "Send Map"
-                if (!DAT_ButtonCurrentlyInteracting::instance) {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextFromTextGroup,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 105,
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE,
-                        (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
+                if (!DAT_ButtonCurrentlyInteracting) {
+                    DAT_TextManagerObject.renderTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 105,
+                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_C2F0EB, 18, FALSE,
+                        (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 } else {
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextFromTextGroup,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 105,
-                        DAT_ButtonW::instance / 2 + DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                        OpenSHC::Text::TTA_CENTER, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
-                        (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
+                    DAT_TextManagerObject.renderTextFromTextGroup(OpenSHC::DE::SHCDE::TEXT_XPLAY_WAITING_ROOM, 105,
+                        DAT_ButtonW / 2 + DAT_ButtonX, DAT_ButtonY + 6, OpenSHC::Text::TTA_CENTER,
+                        OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE,
+                        (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 }
                 break;
             // 413: Skirmish Masters (the rankings), shown only in a single-player skirmish
             case 413:
                 // cleared again, as the original does
-                DAT_ButtonUnknownZero::instance = FALSE;
-                if (DAT_GameSynchronyState::instance.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
-                    DAT_ButtonUnknownZero::instance = TRUE;
+                DAT_ButtonUnknownZero = FALSE;
+                if (DAT_GameSynchronyState.currentGameMode != OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER) {
+                    DAT_ButtonUnknownZero = TRUE;
                     break;
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
-                    (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
+                OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk(
+                    (DAT_ButtonBackgroundBlendStrength - 32) * 32 / 32 + 32);
                 break;
             }
         }

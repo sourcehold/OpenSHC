@@ -11,13 +11,11 @@
 #include "OpenSHC/UI/MenuModal.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF42A4
-// StructResolver::Instance<OpenSHC::UI::MenuModal *,14631588>::instance
+// OpenSHC::DAT_ModalMenuArrayPointerToStackTop
 
 namespace OpenSHC {
 
 using OpenSHC::UI::MenuModal;
 
-MACRO_STRUCT_RESOLVER(MenuModal*, false, Address::SHC_3BB0A8C1_0x00DF42A4) DAT_ModalMenuArrayPointerToStackTop;
+extern MenuModal* DAT_ModalMenuArrayPointerToStackTop;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF42A4);

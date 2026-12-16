@@ -14,15 +14,15 @@ namespace Map {
             int const bitFlagsIndex = unitID / 16;
             int const bitMaskIndex = unitID % 16;
             this->tribes[tribeID].unitSelectionBitMasked[bitFlagsIndex]
-                |= DAT_UnitSelectionDefinedData::instance.BitMaskHelper[bitMaskIndex];
+                |= DAT_UnitSelectionDefinedData.BitMaskHelper[bitMaskIndex];
             if (this->tribes[tribeID].selectionTargetUnitID == 0) {
                 this->tribes[tribeID].selectionTargetUnitID = unitID;
             }
-            DAT_UnitsState::instance.units[unitID].selectionTargetUnitID = this->tribes[tribeID].selectionTargetUnitID;
-            DAT_UnitsState::instance.units[unitID].tribeID = tribeID;
-            DAT_UnitsState::instance.units[unitID].tribeUID = this->tribes[tribeID].uid;
-            DAT_UnitsState::instance.units[unitID].idInTribe = this->tribes[tribeID].size;
-            MACRO_CALL_MEMBER(TribesState_Func::setWhetherTribeContainsAnyUnits, this)(tribeID);
+            DAT_UnitsState.units[unitID].selectionTargetUnitID = this->tribes[tribeID].selectionTargetUnitID;
+            DAT_UnitsState.units[unitID].tribeID = tribeID;
+            DAT_UnitsState.units[unitID].tribeUID = this->tribes[tribeID].uid;
+            DAT_UnitsState.units[unitID].idInTribe = this->tribes[tribeID].size;
+            this->setWhetherTribeContainsAnyUnits(tribeID);
         }
 
     }

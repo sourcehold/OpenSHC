@@ -17,11 +17,10 @@ namespace UI {
     {
         if (this->currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU) {
             // Through the global, as the original (this->: quick_diff 1.0000 -> 0.9355)
-            DAT_MenuTextInputState::instance.DAT_SomeTextArrayIndex = DAT_UserTextHandlerState::instance.textArrayIndex;
-            DAT_UserTextHandlerState::instance.allowUserTextInput = 1;
-            if (DAT_UserTextHandlerState::instance.textArrayIndex != OpenSHC::Text::TAIT_ZERO) {
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Text::UserTextHandler_Func::clearTextAndCursor, DAT_UserTextHandlerState::ptr)();
+            DAT_MenuTextInputState.DAT_SomeTextArrayIndex = DAT_UserTextHandlerState.textArrayIndex;
+            DAT_UserTextHandlerState.allowUserTextInput = 1;
+            if (DAT_UserTextHandlerState.textArrayIndex != OpenSHC::Text::TAIT_ZERO) {
+                DAT_UserTextHandlerState.clearTextAndCursor();
             }
         }
         if (this->currentModalDialog != dialogID) {
@@ -31,8 +30,7 @@ namespace UI {
             }
             this->previousModalDialogs[0] = this->currentModalDialog;
             this->currentModalDialog = dialogID;
-            MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                DAT_MenuModalComposition1::ptr)(dialogID, TRUE);
+            DAT_MenuModalComposition1.activateModalDialog(dialogID, TRUE);
         }
     }
 

@@ -11,18 +11,17 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0040C1A0
         BOOLEnum BuildingsState::hasLessWoodThanTheCostOfAWoodcuttersHutAndNoWoodcutters(int playerID, int param_2)
         {
-            if (DAT_GameCore::instance.gameMode_2 == 6) {
+            if (DAT_GameCore.gameMode_2 == 6) {
                 return FALSE;
             }
             if (param_2 != 3) {
                 return FALSE;
             }
-            if (MACRO_CALL_MEMBER(BuildingsState_Func::findFirstBuildingOfType, this)(playerID, BT_WOODCUTTERSHUT)
-                != 0) {
+            if (this->findFirstBuildingOfType(playerID, BT_WOODCUTTERSHUT) != 0) {
                 return FALSE;
             }
-            return DAT_GameState::instance.playerDataArray[playerID].currentResources[Game::Resources::RT_WOOD]
-                < DAT_BuildingsState::instance.buildingCosts[BT_WOODCUTTERSHUT].requiredWood;
+            return DAT_GameState.playerDataArray[playerID].currentResources[Game::Resources::RT_WOOD]
+                < DAT_BuildingsState.buildingCosts[BT_WOODCUTTERSHUT].requiredWood;
         }
 
     }

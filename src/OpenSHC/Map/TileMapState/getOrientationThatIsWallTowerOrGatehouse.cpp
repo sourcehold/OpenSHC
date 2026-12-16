@@ -18,13 +18,13 @@ namespace Map {
         if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
             return OpenSHC::Map::Enums::CD_UNSPECIFIED;
         }
-        if (!DAT_ViewportRenderState::instance.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]) {
+        if (!DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]) {
             return OpenSHC::Map::Enums::CD_UNSPECIFIED;
         }
 
-        int rowTile = DAT_ViewportRenderState::instance.translationMatrix[y].addXgetTile + x;
-        for (int index = 0; index < countof(DAT_TerrainDefinedData::instance.SomeOrientationOrderArray); index++) {
-            CardinalDirection const orientation = DAT_TerrainDefinedData::instance.SomeOrientationOrderArray[index];
+        int rowTile = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + x;
+        for (int index = 0; index < countof(DAT_TerrainDefinedData.SomeOrientationOrderArray); index++) {
+            CardinalDirection const orientation = DAT_TerrainDefinedData.SomeOrientationOrderArray[index];
             int neighbour = this->directionTranslationMatrix[y][orientation] + rowTile;
             if ((this->LogicLayer[neighbour] & L_WALL_OR_GATEHOUSE) != 0
                 && (this->LogicLayer[neighbour] & (L_STOCKPILEUnk | L_CRENEL_VARIATIONUnk)) == 0) {

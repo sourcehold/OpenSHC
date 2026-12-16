@@ -27,12 +27,11 @@ namespace Map {
                 && (this->Logic2Layer[tile] & L2_STONES_OR_DRIVEN_SANDUnk) != 0) {
                 this->temporaryTerrainTypeBinaryArray[this->temporaryTerrainTypeIndex] = 1;
                 this->temporaryTerrainTypeArray[this->temporaryTerrainTypeIndex] = tile;
-                int const row = DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile];
+                int const row = DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile];
                 int const height = this->HeightLayer[tile];
-                for (int index = 0; index < countof(DAT_ClimbLogicDefinedData::instance.neighbourSearchOrder);
-                    index++) {
-                    int neighbour = this->directionTranslationMatrix[row][DAT_ClimbLogicDefinedData::instance
-                                            .neighbourSearchOrder[index]]
+                for (int index = 0; index < countof(DAT_ClimbLogicDefinedData.neighbourSearchOrder); index++) {
+                    int neighbour
+                        = this->directionTranslationMatrix[row][DAT_ClimbLogicDefinedData.neighbourSearchOrder[index]]
                         + tile;
                     if ((this->LogicLayer[neighbour] & L_RIVER) != 0 && this->HeightLayer[neighbour] > height + 80) {
                         this->temporaryTerrainTypeBinaryArray[this->temporaryTerrainTypeIndex] = 0;

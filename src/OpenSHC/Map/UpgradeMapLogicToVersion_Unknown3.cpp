@@ -11,12 +11,11 @@ void Map::UpgradeMapLogicToVersion_Unknown3()
 {
     for (int moatID = 0; moatID < 16000; ++moatID) {
         // The moat tile is read as a full dword
-        if (DAT_TileMapState::instance.moats[moatID].owner != 0 && DAT_TileMapState::instance.moats[moatID].stage == 1
-            && (DAT_TileMapState::instance.LogicLayer[*(uint*)&DAT_TileMapState::instance.moats[moatID].tile]
-                   & LogicHelpers::L_MOAT)
+        if (DAT_TileMapState.moats[moatID].owner != 0 && DAT_TileMapState.moats[moatID].stage == 1
+            && (DAT_TileMapState.LogicLayer[*(uint*)&DAT_TileMapState.moats[moatID].tile] & LogicHelpers::L_MOAT)
                 != 0) {
-            DAT_TileMapState::instance.moats[moatID].stage = 2;
-            DAT_TileMapState::instance.moats[moatID].fillProgress = 4;
+            DAT_TileMapState.moats[moatID].stage = 2;
+            DAT_TileMapState.moats[moatID].fillProgress = 4;
         }
     }
 }

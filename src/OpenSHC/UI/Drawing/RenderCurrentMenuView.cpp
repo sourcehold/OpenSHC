@@ -13,28 +13,26 @@ namespace UI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F6210
     void Drawing::RenderCurrentMenuView()
     {
-        for (MenuView* menuView = DAT_MenuViewStackTop::instance; menuView != NULL;
-            menuView = menuView->nextMenuViewPtr) {
-            if (DAT_GameCore::instance.currentMenuViewType != menuView->menuID) {
+        for (MenuView* menuView = DAT_MenuViewStackTop; menuView != NULL; menuView = menuView->nextMenuViewPtr) {
+            if (DAT_GameCore.currentMenuViewType != menuView->menuID) {
                 continue;
             }
             if (menuView->menuID == UI::Enums::MVT_NO_VIEW) {
-                if (DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial) {
-                    MACRO_CALL(UI::Drawing_Func::RenderNoViewsFoundWarning)();
+                if (DAT_UIDragDropDefinedData.MenuView_TriggerInitial) {
+                    UI::Drawing::RenderNoViewsFoundWarning();
                 }
             } else {
-                if (DAT_MenuView_TriggerPrepare::instance) {
+                if (DAT_MenuView_TriggerPrepare) {
                     menuView->prepare();
                 }
-                if (DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial
-                    || DAT_MenuView_TriggerPrepare::instance) {
+                if (DAT_UIDragDropDefinedData.MenuView_TriggerInitial || DAT_MenuView_TriggerPrepare) {
                     menuView->doInitial();
                 }
                 menuView->doEveryFrame();
             }
         }
-        DAT_UIDragDropDefinedData::instance.MenuView_TriggerInitial = FALSE;
-        DAT_MenuView_TriggerPrepare::instance = FALSE;
+        DAT_UIDragDropDefinedData.MenuView_TriggerInitial = FALSE;
+        DAT_MenuView_TriggerPrepare = FALSE;
     }
 }
 }

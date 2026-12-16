@@ -15,17 +15,13 @@ namespace Map {
         {
             int dying = 0;
             int living = 0;
-            for (int tribeID = 1; tribeID < countof(DAT_TribesState::instance.tribes); ++tribeID) {
-                if (!DAT_TribesState::instance.tribes[tribeID].tribeState
-                    || DAT_TribesState::instance.tribes[tribeID].tribeState == 3
-                    || DAT_GameSynchronyState::instance
-                            .currentPlayerFullIDArray[DAT_TribesState::instance.tribes[tribeID].owner]
-                        != -1
-                    || DAT_TribesState::instance.tribes[tribeID].attackWave != attackID) {
+            for (int tribeID = 1; tribeID < countof(DAT_TribesState.tribes); ++tribeID) {
+                if (!DAT_TribesState.tribes[tribeID].tribeState || DAT_TribesState.tribes[tribeID].tribeState == 3
+                    || DAT_GameSynchronyState.currentPlayerFullIDArray[DAT_TribesState.tribes[tribeID].owner] != -1
+                    || DAT_TribesState.tribes[tribeID].attackWave != attackID) {
                     continue;
                 }
-                int const aliveStatus = MACRO_CALL_MEMBER(
-                    Map::Units::TribesState_Func::getTribeAliveStatus, DAT_TribesState::ptr)(tribeID);
+                int const aliveStatus = DAT_TribesState.getTribeAliveStatus(tribeID);
                 if (aliveStatus < 50) {
                     ++living;
                 } else {

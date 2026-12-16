@@ -19,7 +19,7 @@ namespace UI {
         {
             // darkens the box, both ends included, on the pencil surface; black pixels stay black
             // bytes from the end of one row of the box to the start of the next
-            int const lineJump = DAT_PencilRenderCore::instance.horizontalByteSize - 2 + (drawX - drawXEnd) * 2;
+            int const lineJump = DAT_PencilRenderCore.horizontalByteSize - 2 + (drawX - drawXEnd) * 2;
             // strengths above 32 count down again: 33 is 31, 64 and above are 0
             if (blendStrengthUnk > 64) {
                 blendStrengthUnk = 64;
@@ -28,20 +28,20 @@ namespace UI {
                 blendStrengthUnk = 64 - blendStrengthUnk;
             }
             // built on first use: the full-strength table's last entry is 0 until then
-            if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::InitBlendFilterArraysUnk)();
+            if (DAT_BlendFilterArrays[32][31][0] == 0) {
+                OpenSHC::UI::Drawing::InitBlendFilterArraysUnk();
             }
             // the strength's table row; MSVC gives it the parameter's stack slot, as in the original
-            short* const blendTable = DAT_BlendFilterArrays::instance[blendStrengthUnk][0];
-            if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_555) {
+            short* const blendTable = DAT_BlendFilterArrays[blendStrengthUnk][0];
+            if (DAT_WindowAndDirectDraw.colorBitMode == OpenSHC::Rendering::RGB_555) {
                 // clang-format off
                 __asm {
-                    mov edi, DAT_PencilRenderCore::instance.surfacePtr
+                    mov edi, DAT_PencilRenderCore.surfacePtr
                     mov eax, drawX
                     add eax, eax
                     add edi, eax
                     mov eax, drawY
-                    mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+                    mov edx, DAT_PencilRenderCore.horizontalByteSize
                     mul edx
                     add edi, eax
                 row_555:
@@ -79,12 +79,12 @@ namespace UI {
             } else {
                 // clang-format off
                 __asm {
-                    mov edi, DAT_PencilRenderCore::instance.surfacePtr
+                    mov edi, DAT_PencilRenderCore.surfacePtr
                     mov eax, drawX
                     add eax, eax
                     add edi, eax
                     mov eax, drawY
-                    mov edx, DAT_PencilRenderCore::instance.horizontalByteSize
+                    mov edx, DAT_PencilRenderCore.horizontalByteSize
                     mul edx
                     add edi, eax
                 row_565:

@@ -25,37 +25,32 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00465DB0
         void BuildingAndStatusMenu::SetStorageMarketFailState(StorageMarketFailStateEnum state, ResourceType resource)
         {
-            BuildingType const _building
-                = MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingStorageTypeForResourceType,
-                    DAT_BuildingsState::ptr)(resource);
-            int const _playerSlot = DAT_GameSynchronyState::instance.currentPlayerSlotID;
+            BuildingType const _building = DAT_BuildingsState.getBuildingStorageTypeForResourceType(resource);
+            int const _playerSlot = DAT_GameSynchronyState.currentPlayerSlotID;
             DWORD const _currentTime = timeGetTime();
-            DAT_GameState::instance.playerDataArray[_playerSlot].timeStorageMarketFailState = _currentTime;
+            DAT_GameState.playerDataArray[_playerSlot].timeStorageMarketFailState = _currentTime;
             if (state == SMFS_NO_STORAGE_BUILDING) {
                 if (_building == OpenSHC::Map::Buildings::BT_STOCKPILE) {
-                    DAT_GameState::instance.playerDataArray[_playerSlot].storageMarketFailState = SMFS_NO_STOCKPILE;
+                    DAT_GameState.playerDataArray[_playerSlot].storageMarketFailState = SMFS_NO_STOCKPILE;
                 }
                 if (_building == OpenSHC::Map::Buildings::BT_GRANARY) {
-                    DAT_GameState::instance.playerDataArray[_playerSlot].storageMarketFailState = SMFS_NO_GRANARY;
+                    DAT_GameState.playerDataArray[_playerSlot].storageMarketFailState = SMFS_NO_GRANARY;
                 }
                 if (_building == OpenSHC::Map::Buildings::BT_ARMORY) {
-                    DAT_GameState::instance.playerDataArray[_playerSlot].storageMarketFailState = SMFS_NO_ARMORY;
+                    DAT_GameState.playerDataArray[_playerSlot].storageMarketFailState = SMFS_NO_ARMORY;
                 }
             } else if (state == SMFS_NO_STORAGE_SPACE) {
                 if (_building == OpenSHC::Map::Buildings::BT_STOCKPILE) {
-                    DAT_GameState::instance.playerDataArray[_playerSlot].storageMarketFailState
-                        = SMFS_NO_SPACE_IN_STOCKPILE;
+                    DAT_GameState.playerDataArray[_playerSlot].storageMarketFailState = SMFS_NO_SPACE_IN_STOCKPILE;
                 }
                 if (_building == OpenSHC::Map::Buildings::BT_GRANARY) {
-                    DAT_GameState::instance.playerDataArray[_playerSlot].storageMarketFailState
-                        = SMFS_NO_SPACE_IN_GRANARY;
+                    DAT_GameState.playerDataArray[_playerSlot].storageMarketFailState = SMFS_NO_SPACE_IN_GRANARY;
                 }
                 if (_building == OpenSHC::Map::Buildings::BT_ARMORY) {
-                    DAT_GameState::instance.playerDataArray[_playerSlot].storageMarketFailState
-                        = SMFS_NO_SPACE_IN_ARMORY;
+                    DAT_GameState.playerDataArray[_playerSlot].storageMarketFailState = SMFS_NO_SPACE_IN_ARMORY;
                 }
             } else {
-                DAT_GameState::instance.playerDataArray[_playerSlot].storageMarketFailState = state;
+                DAT_GameState.playerDataArray[_playerSlot].storageMarketFailState = state;
             }
         }
 

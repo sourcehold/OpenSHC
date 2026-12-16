@@ -23,40 +23,32 @@ namespace UI {
         void GameStartEnterName::MenuView_GameStartEnterName_DoEveryFrame()
         {
             // == TRUE as in the original, which compares with 1 (truthiness: quick_diff 0.9375 -> 0.8542)
-            if (DAT_GameCore::instance.isNameEntryActive == TRUE) {
+            if (DAT_GameCore.isNameEntryActive == TRUE) {
                 return;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::drawGfxOnFlaggedSurface,
-                DAT_TextureRenderCoreObject::ptr)(0,
-                (DAT_WindowAndDirectDraw::instance.resolutionX
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].width)
-                    / 2,
-                (DAT_WindowAndDirectDraw::instance.resolutionY
-                    - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
-                    / 2);
+            DAT_TextureRenderCoreObject.drawGfxOnFlaggedSurface(0,
+                (DAT_WindowAndDirectDraw.resolutionX - DAT_TextureRenderCoreObject.loadedGfxArray[0].width) / 2,
+                (DAT_WindowAndDirectDraw.resolutionY - DAT_TextureRenderCoreObject.loadedGfxArray[0].height) / 2);
             // the original tests the flag again after the draw call; nothing sets it there, so this branch does not run
-            if (DAT_GameCore::instance.isNameEntryActive == TRUE) {
+            if (DAT_GameCore.isNameEntryActive == TRUE) {
                 // after a second, once draggingStopped is set or on a right click, back to the main menu
                 DWORD const now = timeGetTime();
-                if (now - DAT_GameCore::instance.nameEntryStartTime <= 1000 && !DAT_MouseState::instance.draggingStopped
-                    && !DAT_MouseState::instance.rightClickStop) {
+                if (now - DAT_GameCore.nameEntryStartTime <= 1000 && !DAT_MouseState.draggingStopped
+                    && !DAT_MouseState.rightClickStop) {
                     return;
                 }
             } else {
                 // return pressed: close the dialog and go to the main menu
                 // read, cleared, then tested (testing the field itself: quick_diff 0.9375 -> 0.9053)
-                dword const returnPressed = DAT_UserTextHandlerState::instance.returnPressed;
-                DAT_UserTextHandlerState::instance.returnPressed = 0;
+                dword const returnPressed = DAT_UserTextHandlerState.returnPressed;
+                DAT_UserTextHandlerState.returnPressed = 0;
                 if (returnPressed == 0) {
                     return;
                 }
-                MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
-                    DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
-                MACRO_CALL_MEMBER(OpenSHC::Text::UserTextHandler_Func::resetToTextIndex, DAT_UserTextHandlerState::ptr)(
-                    OpenSHC::Text::TAIT_NINE__FILTER_B);
+                DAT_MenuModalComposition1.activateModalDialog(OpenSHC::UI::Enums::MMT_NONE, FALSE);
+                DAT_UserTextHandlerState.resetToTextIndex(OpenSHC::Text::TAIT_NINE__FILTER_B);
             }
-            MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
+            DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
         }
 
     }

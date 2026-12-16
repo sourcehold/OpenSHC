@@ -29,7 +29,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A4470
         void PathFindingState::computeAIZoneLayer(int attackedPlayerID, int canReachKeep, int param_3)
         {
-            if (DAT_GameState::instance.playerDataArray[attackedPlayerID]
+            if (DAT_GameState.playerDataArray[attackedPlayerID]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_KEEP]
                     .id
                 == 0) {
@@ -39,57 +39,50 @@ namespace Map {
             this->searchQueue.readIndex = 0;
             this->searchQueue.writeIndex = 1;
             // the campfire tile in front of the keep
-            this->searchQueue.yQueue[0] = DAT_GameState::instance.playerDataArray[attackedPlayerID]
+            this->searchQueue.yQueue[0] = DAT_GameState.playerDataArray[attackedPlayerID]
                                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                                               .yEntry;
-            this->searchQueue.tilesQueue[0] = DAT_GameState::instance.playerDataArray[attackedPlayerID]
+            this->searchQueue.tilesQueue[0] = DAT_GameState.playerDataArray[attackedPlayerID]
                                                   .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                                                   .xEntry
-                + DAT_ViewportRenderState::instance
-                      .translationMatrix[DAT_GameState::instance.playerDataArray[attackedPlayerID]
+                + DAT_ViewportRenderState
+                      .translationMatrix[DAT_GameState.playerDataArray[attackedPlayerID]
                               .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                               .yEntry]
                       .addXgetTile;
-            DAT_TileMapState::instance.AIZoneLayer[this->searchQueue.tilesQueue[0]]
-                = (byte)this->searchQueue.currentDistance;
+            DAT_TileMapState.AIZoneLayer[this->searchQueue.tilesQueue[0]] = (byte)this->searchQueue.currentDistance;
             int parity = 0;
             BOOLEnum full = FALSE;
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(1);
+            DAT_BuildingsState.updatePathLinkageTileMap(1);
             while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                 this->searchQueue.previousReadIndex = this->searchQueue.readIndex;
                 while (this->searchQueue.readIndex != this->searchQueue.writeIndex) {
                     int const y = this->searchQueue.yQueue[this->searchQueue.readIndex];
                     int const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                     for (int direction = 0; direction < 8; ++direction) {
-                        int const neighbour
-                            = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tile;
-                        if ((char)DAT_TileMapState::instance.AIZoneLayer[neighbour] > 0) {
+                        int const neighbour = DAT_TileMapState.directionTranslationMatrix[y][direction] + tile;
+                        if ((char)DAT_TileMapState.AIZoneLayer[neighbour] > 0) {
                             continue;
                         }
-                        if (DAT_TileMapState::instance.PathConnectionLayer[neighbour] == 0) {
+                        if (DAT_TileMapState.PathConnectionLayer[neighbour] == 0) {
                             continue;
                         }
-                        if ((DAT_TileMapState::instance.PathLinkageLayer[tile]
-                                & DAT_ClimbLogicDefinedData::instance.BitFlagHelperForPathLinkage[direction])
+                        if ((DAT_TileMapState.PathLinkageLayer[tile]
+                                & DAT_ClimbLogicDefinedData.BitFlagHelperForPathLinkage[direction])
                             == 0) {
-                            if (DAT_TileMapState::instance.BuildingLayer[neighbour] == 0) {
+                            if (DAT_TileMapState.BuildingLayer[neighbour] == 0) {
                                 continue;
                             }
                             BuildingTypeShort const buildingType
-                                = DAT_BuildingsState::instance
-                                      .buildings[DAT_TileMapState::instance.BuildingLayer[neighbour]]
-                                      .buildingType;
+                                = DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[neighbour]].buildingType;
                             if (buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSELARGE
                                 && buildingType != OpenSHC::Map::Buildings::BT_GATEHOUSESMALL) {
                                 continue;
                             }
                         }
-                        DAT_TileMapState::instance.AIZoneLayer[neighbour] = 1;
+                        DAT_TileMapState.AIZoneLayer[neighbour] = 1;
                         this->searchQueue.yQueue[this->searchQueue.writeIndex]
-                            = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[direction]
-                                  .short_.yOffset
-                            + y;
+                            = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[direction].short_.yOffset + y;
                         this->searchQueue.tilesQueue[this->searchQueue.writeIndex] = neighbour;
                         this->searchQueue.writeIndex++;
                         if (this->searchQueue.writeIndex >= 80400) {
@@ -118,40 +111,34 @@ namespace Map {
                 while (this->searchQueue.readIndex != this->searchQueue.nextWriteIndex) {
                     int const tile = this->searchQueue.tilesQueue[this->searchQueue.readIndex];
                     int const y = this->searchQueue.yQueue[this->searchQueue.readIndex];
-                    this->searchQueue.currentDistance = (char)DAT_TileMapState::instance.AIZoneLayer[tile] + 1;
+                    this->searchQueue.currentDistance = (char)DAT_TileMapState.AIZoneLayer[tile] + 1;
                     for (int direction = 0; direction < 8; ++direction) {
-                        int const neighbour
-                            = DAT_TileMapState::instance.directionTranslationMatrix[y][direction] + tile;
-                        if ((char)DAT_TileMapState::instance.AIZoneLayer[neighbour] > 0) {
+                        int const neighbour = DAT_TileMapState.directionTranslationMatrix[y][direction] + tile;
+                        if ((char)DAT_TileMapState.AIZoneLayer[neighbour] > 0) {
                             continue;
                         }
-                        uint const logic = DAT_TileMapState::instance.LogicLayer[neighbour];
+                        uint const logic = DAT_TileMapState.LogicLayer[neighbour];
                         if ((logic & (LogicHelpers::L_SEA | LogicHelpers::L_BORDER | LogicHelpers::L_BORDER_EDGE))
                             != 0) {
                             continue;
                         }
-                        if (DAT_TileMapState::instance.BuildingLayer[neighbour] != 0
-                            && DAT_BuildingsState::instance
-                                    .buildings[DAT_TileMapState::instance.BuildingLayer[neighbour]]
-                                    .unknownFlag4
+                        if (DAT_TileMapState.BuildingLayer[neighbour] != 0
+                            && DAT_BuildingsState.buildings[DAT_TileMapState.BuildingLayer[neighbour]].unknownFlag4
                                 != 0) {
                             continue;
                         }
                         if ((logic & LogicHelpers::L_WALL_OR_GATEHOUSE) != 0) {
                             // walls and gatehouses
-                            DAT_TileMapState::instance.AIZoneLayer[neighbour]
-                                = (byte)this->searchQueue.currentDistance + 6;
+                            DAT_TileMapState.AIZoneLayer[neighbour] = (byte)this->searchQueue.currentDistance + 6;
                         } else if ((logic & LogicHelpers::L_MOAT) != 0) {
                             // moat
                             if (parity == 0) {
-                                DAT_TileMapState::instance.AIZoneLayer[neighbour]
-                                    = (byte)this->searchQueue.currentDistance;
+                                DAT_TileMapState.AIZoneLayer[neighbour] = (byte)this->searchQueue.currentDistance;
                             } else {
-                                DAT_TileMapState::instance.AIZoneLayer[neighbour]
-                                    = (byte)this->searchQueue.currentDistance - 1;
+                                DAT_TileMapState.AIZoneLayer[neighbour] = (byte)this->searchQueue.currentDistance - 1;
                             }
                         } else {
-                            DAT_TileMapState::instance.AIZoneLayer[neighbour] = (byte)this->searchQueue.currentDistance;
+                            DAT_TileMapState.AIZoneLayer[neighbour] = (byte)this->searchQueue.currentDistance;
                         }
                     }
                     this->searchQueue.readIndex++;
@@ -164,8 +151,7 @@ namespace Map {
                     parity = 0;
                 }
             }
-            MACRO_CALL_MEMBER(
-                OpenSHC::Map::Buildings::BuildingsState_Func::updatePathLinkageTileMap, DAT_BuildingsState::ptr)(0);
+            DAT_BuildingsState.updatePathLinkageTileMap(0);
         }
 
     }

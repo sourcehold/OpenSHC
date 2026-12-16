@@ -27,25 +27,23 @@ namespace UI {
         int fontSize = 16;
         BGR24 color = 0;
         TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-        int y = DAT_MenuHandlerState::instance.y + 468;
-        int x = DAT_MenuHandlerState::instance.x + 25;
+        int y = DAT_MenuHandlerState.y + 468;
+        int x = DAT_MenuHandlerState.x + 25;
         // "The Marketplace"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_TRADEPOST, 0),
-            x, y, alignment, color, fontSize, keepOffsetX, blendStrength);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_TRADEPOST, 0), x, y,
+            alignment, color, fontSize, keepOffsetX, blendStrength);
         blendStrength = 0;
         keepOffsetX = FALSE;
         fontSize = 18;
         color = 0;
         alignment = OpenSHC::Text::TTA_CENTER;
-        y = DAT_MenuHandlerState::instance.y + 572;
-        x = DAT_MenuHandlerState::instance.x + 267;
+        y = DAT_MenuHandlerState.y + 572;
+        x = DAT_MenuHandlerState.x + 267;
         // "Choose a goods type to trade"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_TRADEPOST, 19),
-            x, y, alignment, color, fontSize, keepOffsetX, blendStrength);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_TRADEPOST, 19), x, y,
+            alignment, color, fontSize, keepOffsetX, blendStrength);
     }
 
 }

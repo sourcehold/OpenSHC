@@ -17,36 +17,31 @@ namespace AI {
     void AIVState::aiPlaceFlag(int playerID)
     {
         Map::Entities::EntityType const flagType
-            = (Map::Entities::EntityType)DAT_AICState::instance
-                  .aics[DAT_GameState::instance.playerDataArray[playerID].aiType - 1]
-                  .flagType;
-        if (DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlotLocationCount[AIVUT_FLAG] <= 0) {
+            = (Map::Entities::EntityType)DAT_AICState.aics[DAT_GameState.playerDataArray[playerID].aiType - 1].flagType;
+        if (DAT_GameState.playerDataArray[playerID].aivUnitLocationSlotLocationCount[AIVUT_FLAG] <= 0) {
             return;
         }
         for (int i = 0; i < 10; ++i) {
-            int const tile = DAT_GameState::instance.playerDataArray[playerID].aivUnitLocationSlots[AIVUT_FLAG][i];
+            int const tile = DAT_GameState.playerDataArray[playerID].aivUnitLocationSlots[AIVUT_FLAG][i];
             if (tile <= 0) {
                 continue;
             }
-            int const entityID = DAT_TileMapState::instance.EntityLayer[tile];
-            if (entityID != 0 && DAT_EntityState::instance.entityArray[entityID].entityType == flagType) {
+            int const entityID = DAT_TileMapState.EntityLayer[tile];
+            if (entityID != 0 && DAT_EntityState.entityArray[entityID].entityType == flagType) {
                 continue;
             }
-            int const height
-                = MACRO_CALL_MEMBER(Map::TileMapState_Func::getTotalHeightAt, DAT_TileMapState::ptr)(tile, playerID);
+            int const height = DAT_TileMapState.getTotalHeightAt(tile, playerID);
             if (height <= 0) {
                 continue;
             }
-            MACRO_CALL_MEMBER(Map::Entities::EntityState_Func::spawnProjectileEntity, DAT_EntityState::ptr)(0, playerID,
-                playerID,
+            DAT_EntityState.spawnProjectileEntity(0, playerID, playerID,
                 (tile
-                    - DAT_ViewportRenderState::instance
-                        .translationMatrix[DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile]]
+                    - DAT_ViewportRenderState
+                        .translationMatrix[DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile]]
                         .addXgetTile)
                         * 8
                     + 4,
-                DAT_ViewportRenderState::instance.tileTranslationMatrix_YComponent[tile] * 8 + 4, height, 0, 0, 0,
-                flagType, 0);
+                DAT_ViewportRenderState.tileTranslationMatrix_YComponent[tile] * 8 + 4, height, 0, 0, 0, flagType, 0);
         }
     }
 

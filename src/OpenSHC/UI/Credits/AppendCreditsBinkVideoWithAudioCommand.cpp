@@ -10,14 +10,13 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DAB80
         void AppendCreditsBinkVideoWithAudioCommand(char* fileName, int binkObjIndex, int noLoop, int volume)
         {
-            if (DAT_UnknownBinkCount::instance < countof(DAT_ARRAY_00eb9b68::instance)) {
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].commandType = 13;
-                strcpy(DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].binkFileName, fileName);
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].binkObjIndex = binkObjIndex;
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].flagLoopCount
-                    = (SoundFlagsAndLoopCount)(1 - noLoop);
-                DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkCount::instance].volume = volume;
-                DAT_UnknownBinkCount::instance += 1;
+            if (DAT_UnknownBinkCount < countof(DAT_ARRAY_00eb9b68)) {
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].commandType = 13;
+                strcpy(DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].binkFileName, fileName);
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].binkObjIndex = binkObjIndex;
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].flagLoopCount = (SoundFlagsAndLoopCount)(1 - noLoop);
+                DAT_ARRAY_00eb9b68[DAT_UnknownBinkCount].volume = volume;
+                DAT_UnknownBinkCount += 1;
             }
         }
 

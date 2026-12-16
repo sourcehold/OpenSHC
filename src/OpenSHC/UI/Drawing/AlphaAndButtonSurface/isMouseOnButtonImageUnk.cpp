@@ -27,54 +27,49 @@ namespace UI {
         BOOLEnum AlphaAndButtonSurface::isMouseOnButtonImageUnk()
         {
             ushort* const surface = this->surfacePtr;
-            if (DAT_CurrentButtonPictureInGm::instance >= 0) {
-                int const imageIndex = GMFirstPictureIndex::instance[DAT_UIButtonDefinedData::instance
-                                               .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                               .gmId_0x0]
-                    + DAT_CurrentButtonPictureInGm::instance - 1;
-                int const width = DAT_GMImageHeaders::instance.imh[imageIndex].width;
+            if (DAT_CurrentButtonPictureInGm >= 0) {
+                int const imageIndex
+                    = GMFirstPictureIndex[DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
+                              .gmId_0x0]
+                    + DAT_CurrentButtonPictureInGm - 1;
+                int const width = DAT_GMImageHeaders.imh[imageIndex].width;
                 this->currentImageWidth = width;
-                MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ShortValue, DAT_LowLevelMemory::ptr)(
-                    DAT_GMImageHeaders::instance.imh[imageIndex].height * width * sizeof(ushort),
-                    COL_MAGENTA::instance.shortValue, surface);
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                    = OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA;
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
-                    DAT_TextureRenderCoreObject::ptr)((OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
-                                                          .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                                          .gmId_0x0,
-                    DAT_CurrentButtonPictureInGm::instance, 0, 0);
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-                return surface[(DAT_MouseState::instance.screenSpaceY - DAT_ButtonY::instance) * this->currentImageWidth
-                           - DAT_ButtonX::instance + DAT_MouseState::instance.screenSpaceX]
-                    != (ushort)COL_MAGENTA::instance.shortValue;
+                DAT_LowLevelMemory.fillMemory_ShortValue(
+                    DAT_GMImageHeaders.imh[imageIndex].height * width * sizeof(ushort), COL_MAGENTA.shortValue,
+                    surface);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA;
+                DAT_TextureRenderCoreObject.renderGM(
+                    (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
+                        .gmId_0x0,
+                    DAT_CurrentButtonPictureInGm, 0, 0);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                return surface[(DAT_MouseState.screenSpaceY - DAT_ButtonY) * this->currentImageWidth - DAT_ButtonX
+                           + DAT_MouseState.screenSpaceX]
+                    != (ushort)COL_MAGENTA.shortValue;
             }
             // A negative picture number means the alpha image of the button.
-            DAT_CurrentButtonPictureInGm::instance = -DAT_CurrentButtonPictureInGm::instance;
-            int const imageIndex = GMFirstPictureIndex::instance[DAT_UIButtonDefinedData::instance
-                                           .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                                           .alphaGmIdUnk_0xc]
-                + DAT_CurrentButtonPictureInGm::instance - 1;
-            int const width = DAT_GMImageHeaders::instance.imh[imageIndex].width;
+            DAT_CurrentButtonPictureInGm = -DAT_CurrentButtonPictureInGm;
+            int const imageIndex
+                = GMFirstPictureIndex[DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
+                          .alphaGmIdUnk_0xc]
+                + DAT_CurrentButtonPictureInGm - 1;
+            int const width = DAT_GMImageHeaders.imh[imageIndex].width;
             this->currentImageWidth = width;
             // this->surfacePtr again, though surface holds it: the original reads the field again for this fill
             // (surface here loses the match)
-            MACRO_CALL_MEMBER(OpenSHC::IO::LowLevelMemory_Func::fillMemory_ShortValue, DAT_LowLevelMemory::ptr)(
-                DAT_GMImageHeaders::instance.imh[imageIndex].height * width * sizeof(ushort),
-                COL_MAGENTA::instance.shortValue, this->surfacePtr);
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue
-                = OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData::instance
-                    .ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
+            DAT_LowLevelMemory.fillMemory_ShortValue(DAT_GMImageHeaders.imh[imageIndex].height * width * sizeof(ushort),
+                COL_MAGENTA.shortValue, this->surfacePtr);
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_BUTTON_AND_ALPHA;
+            DAT_TextureRenderCoreObject.renderGM(
+                (OpenSHC::DE::SHCDE::eGM)DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex]
                     .alphaGmIdUnk_0xc,
-                DAT_CurrentButtonPictureInGm::instance, 0, 0);
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            POINT const mouseOnButton = { DAT_MouseState::instance.screenSpaceX - DAT_ButtonX::instance,
-                DAT_MouseState::instance.screenSpaceY - DAT_ButtonY::instance };
+                DAT_CurrentButtonPictureInGm, 0, 0);
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            POINT const mouseOnButton
+                = { DAT_MouseState.screenSpaceX - DAT_ButtonX, DAT_MouseState.screenSpaceY - DAT_ButtonY };
             ushort const pixel = surface[this->currentImageWidth * mouseOnButton.y + mouseOnButton.x];
             char const alpha = pixel & 0x1f;
-            if (pixel != (ushort)COL_MAGENTA::instance.shortValue && alpha >= 31) {
+            if (pixel != (ushort)COL_MAGENTA.shortValue && alpha >= 31) {
                 return TRUE;
             }
             return FALSE;

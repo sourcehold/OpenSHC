@@ -11,13 +11,11 @@
 #include "OpenSHC/Map/Units/UnitTypeInt.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x006181E0
-// StructResolver::Instance<int,6390240>::instance
+// OpenSHC::DAT_UnitTypeGroups
 
 namespace OpenSHC {
 
 using OpenSHC::Map::Units::UnitTypeInt;
 
-MACRO_STRUCT_RESOLVER(UnitTypeInt[3][9], false, Address::SHC_3BB0A8C1_0x006181E0) DAT_UnitTypeGroups;
+extern UnitTypeInt DAT_UnitTypeGroups[3][9];
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x006181E0);

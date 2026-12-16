@@ -20,17 +20,16 @@ namespace UI {
         void __cdecl TriggerInvasion::MenuItemActionHandler_TriggerInvasion_Main(int param_1, ...)
         {
             int textIndex = 0;
-            MACRO_CALL_MEMBER(Map::MapPropertiesState_Func::sumInvasionEventUnitCount, DAT_MapPropertiesState::ptr)();
-            int* countPtr = &DAT_MapPropertiesState::instance.invasionEventContent.unitCountsPerUnitType[param_1];
+            DAT_MapPropertiesState.sumInvasionEventUnitCount();
+            int* countPtr = &DAT_MapPropertiesState.invasionEventContent.unitCountsPerUnitType[param_1];
             // the slider maximum is a min() of the unit limit and the room left below 500 units: written as the
             // expanded macro (both operands repeated), which gives the original's register choice
-            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::setSliderParameters, DAT_MenuModalComposition2::ptr)(0,
-                DAT_MissionAestheticsDefinedData::instance.InvasionUnitLimits[param_1]
-                        < *countPtr - (int)DAT_MapPropertiesState::instance.DAT_InvasionEventItemUnitCountSum + 500
-                    ? DAT_MissionAestheticsDefinedData::instance.InvasionUnitLimits[param_1]
-                    : *countPtr - (int)DAT_MapPropertiesState::instance.DAT_InvasionEventItemUnitCountSum + 500,
-                *countPtr, (undefined*)countPtr,
-                (Util::FunctionTypes::NoArgCallback*)MACRO_CALL(Global_Func::DoNothing));
+            DAT_MenuModalComposition2.setSliderParameters(0,
+                DAT_MissionAestheticsDefinedData.InvasionUnitLimits[param_1]
+                        < *countPtr - (int)DAT_MapPropertiesState.DAT_InvasionEventItemUnitCountSum + 500
+                    ? DAT_MissionAestheticsDefinedData.InvasionUnitLimits[param_1]
+                    : *countPtr - (int)DAT_MapPropertiesState.DAT_InvasionEventItemUnitCountSum + 500,
+                *countPtr, (undefined*)countPtr, (Util::FunctionTypes::NoArgCallback*)Global::DoNothing);
 
             switch (param_1) {
             case 0:
@@ -107,10 +106,10 @@ namespace UI {
                 break;
             }
 
-            DAT_MenuModalComposition2::instance.textGroup = DE::SHCDE::TEXT_SCENARIO;
-            DAT_MenuModalComposition2::instance.textIndex = textIndex;
-            MACRO_CALL_MEMBER(UI::MenuModalComposition_Func::setExtraActiveModalDialog, DAT_MenuModalComposition2::ptr)(
-                UI::Enums::MMT_OVERLAY_SLIDER, DAT_ButtonX::instance - 62, DAT_ButtonY::instance + 25);
+            DAT_MenuModalComposition2.textGroup = DE::SHCDE::TEXT_SCENARIO;
+            DAT_MenuModalComposition2.textIndex = textIndex;
+            DAT_MenuModalComposition2.setExtraActiveModalDialog(
+                UI::Enums::MMT_OVERLAY_SLIDER, DAT_ButtonX - 62, DAT_ButtonY + 25);
         }
 
     } // namespace MenuItems

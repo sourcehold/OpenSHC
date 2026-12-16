@@ -10,18 +10,16 @@ namespace Synchrony {
     {
         // the original reads some fields through the global instance rather than this, so they stay that way
         for (int provider = 0; provider < 10; ++provider) {
-            DAT_GameSynchronyState::instance.providerNames[provider] = NULL;
-            DAT_GameSynchronyState::instance.guids[provider] = NULL;
+            DAT_GameSynchronyState.providerNames[provider] = NULL;
+            DAT_GameSynchronyState.guids[provider] = NULL;
         }
         this->DPLAYX_Connection = NULL;
-        DAT_GameSynchronyState::instance.scrollBarItemOffset = 0;
-        DAT_GameSynchronyState::instance.selectedProviderIndex = 0;
-        DAT_GameSynchronyState::instance.modemScrollBarOffset = 0;
-        DAT_GameSynchronyState::instance.modemScrollbarIndex = 0;
-        MACRO_CALL_MEMBER(
-            Synchrony::GameSynchronyState_Func::invokeDirectPlayEnumConnections, DAT_GameSynchronyState::ptr)();
-        MACRO_CALL_MEMBER(
-            Synchrony::GameSynchronyState_Func::createDirectPlayInterfaceModem, DAT_GameSynchronyState::ptr)();
+        DAT_GameSynchronyState.scrollBarItemOffset = 0;
+        DAT_GameSynchronyState.selectedProviderIndex = 0;
+        DAT_GameSynchronyState.modemScrollBarOffset = 0;
+        DAT_GameSynchronyState.modemScrollbarIndex = 0;
+        DAT_GameSynchronyState.invokeDirectPlayEnumConnections();
+        DAT_GameSynchronyState.createDirectPlayInterfaceModem();
         this->hasHostAddress[0] = FALSE;
         this->hasHostAddress[1] = FALSE;
         WSADATA wsaData;
@@ -39,7 +37,7 @@ namespace Synchrony {
             }
             WSACleanup();
         }
-        MACRO_CALL_MEMBER(Synchrony::GameSynchronyState_Func::setupSkirmishLobby, DAT_GameSynchronyState::ptr)();
+        DAT_GameSynchronyState.setupSkirmishLobby();
         for (int player = 0; player < 9; ++player) {
             this->connectionLagInfoArray[player].mapTimeInTicks = 0;
             this->connectionLagInfoArray[player].subtractedMapTicks = 0;

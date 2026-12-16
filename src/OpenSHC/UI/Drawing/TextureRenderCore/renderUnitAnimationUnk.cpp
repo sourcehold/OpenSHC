@@ -31,45 +31,42 @@ namespace UI {
             // c2 orders these stack slots by a hash of the names, so the names are picked to give the original's frame
             short* playerPalette;
             int heightEnd;
-            void** repeatHandlers = PTR_ARRAY_00c9a490::instance;
+            void** repeatHandlers = PTR_ARRAY_00c9a490;
             int rowPitch;
             int heightBegin;
-            void** streamLabels = PTR_ARRAY_Unknown_UnitGMHeights::instance;
+            void** streamLabels = PTR_ARRAY_Unknown_UnitGMHeights;
             int rowJump;
             if (height <= 0) {
                 return;
             }
-            if (DAT_RenderedUnitOwner::instance == 1) {
-                DAT_RenderedUnitOwner::instance = 4;
-            } else if (DAT_RenderedUnitOwner::instance == 4) {
-                DAT_RenderedUnitOwner::instance = 1;
+            if (DAT_RenderedUnitOwner == 1) {
+                DAT_RenderedUnitOwner = 4;
+            } else if (DAT_RenderedUnitOwner == 4) {
+                DAT_RenderedUnitOwner = 1;
             }
             // Row 0 plus 256 per colour: indexing the row directly scales by 512 in one shift, the original does not
             if (this->mbr_0x10 != 0) {
-                playerPalette
-                    = this->gmFileHeaderColorpaletteArray[DAT_CurrentlyRenderedSpriteID::instance].colorPalette[0]
-                    + DAT_RenderedUnitOwner::instance * 256;
+                playerPalette = this->gmFileHeaderColorpaletteArray[DAT_CurrentlyRenderedSpriteID].colorPalette[0]
+                    + DAT_RenderedUnitOwner * 256;
             } else {
-                playerPalette
-                    = this->gmFileHeaderColorpaletteArray[DAT_CurrentlyRenderedSpriteID::instance].colorPalette[0]
-                    + DAT_BlendingDefinedData::instance.PlayerSlotUnitColor[DAT_RenderedUnitOwner::instance] * 256;
+                playerPalette = this->gmFileHeaderColorpaletteArray[DAT_CurrentlyRenderedSpriteID].colorPalette[0]
+                    + DAT_BlendingDefinedData.PlayerSlotUnitColor[DAT_RenderedUnitOwner] * 256;
             }
             if (this->colorPaletteOverride != 0) {
                 playerPalette = (short*)this->colorPaletteOverride;
             }
-            if (!DAT_TextureRenderCoreObject::instance.isZoom2) {
+            if (!DAT_TextureRenderCoreObject.isZoom2) {
                 if (this->drawBufferChoiceValue != OpenSHC::Rendering::Enums::RT_SCREEN_MENU) {
-                    DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                        = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                    DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                     rowJump = 4056 * 2;
                     rowPitch = 4056 * 2;
                     heightBegin = this->mapGameSurfaceHeightRange.start;
                     heightEnd = this->mapGameSurfaceHeightRange.end;
                 } else {
-                    DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                        = DAT_WindowAndDirectDraw::instance.surfacePointer_screenMenu;
-                    rowJump = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
-                    rowPitch = DAT_WindowAndDirectDraw::instance.byteSizeOfOneHorizontalLine;
+                    DAT_TextureRenderCoreObject.currentRenderSurface
+                        = DAT_WindowAndDirectDraw.surfacePointer_screenMenu;
+                    rowJump = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
+                    rowPitch = DAT_WindowAndDirectDraw.byteSizeOfOneHorizontalLine;
                     heightBegin = this->screenMenuSurfaceHeightRange.start;
                     heightEnd = this->screenMenuSurfaceHeightRange.end;
                 }
@@ -88,7 +85,7 @@ namespace UI {
                     je init_handlers
                 handlers_ready:
                     mov esi, imageAddress
-                    mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                    mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                     mov eax, xPosition
                     cmp eax, 0
                     jl done
@@ -169,11 +166,11 @@ namespace UI {
                     shl ebx, 0x10
                     add eax, ebx
                     add esi, 1
-                    jmp dword ptr [ecx*4 + PTR_ARRAY_00c9a490::instance]
+                    jmp dword ptr [ecx*4 + PTR_ARRAY_00c9a490]
                 stream:
                     mov ebx, 0
                     mov eax, 0
-                    jmp dword ptr [ecx*4 + PTR_ARRAY_Unknown_UnitGMHeights::instance]
+                    jmp dword ptr [ecx*4 + PTR_ARRAY_Unknown_UnitGMHeights]
                 stream_1:
                     mov al, byte ptr [esi]
                     mov cx, word ptr [edx + eax*2]
@@ -2393,8 +2390,7 @@ namespace UI {
                 int column;
                 // The zoomed-out loops draw only even columns
                 int const startColumnParity = xPosition & 1;
-                DAT_TextureRenderCoreObject::instance.currentRenderSurface
-                    = DAT_WindowAndDirectDraw::instance.surfacePointer_mapGame;
+                DAT_TextureRenderCoreObject.currentRenderSurface = DAT_WindowAndDirectDraw.surfacePointer_mapGame;
                 rowJump = 4056 * 2;
                 rowPitch = 4056 * 2;
                 heightBegin = this->mapGameSurfaceHeightRange.start;
@@ -2407,7 +2403,7 @@ namespace UI {
                 // clang-format off
                 __asm {
                     mov esi, imageAddress
-                    mov edi, DAT_TextureRenderCoreObject::instance.currentRenderSurface
+                    mov edi, DAT_TextureRenderCoreObject.currentRenderSurface
                     mov eax, xPosition
                     cmp eax, 0
                     jl done_zoomed

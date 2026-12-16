@@ -23,24 +23,22 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0051CCB0
         void TroopValueState::assignMacemenAndKnightsNotFromPlayer1ToTribes()
         {
-            int const playerID = DAT_TroopValueState::instance.attackInfo.pitchRelatedPlayerID;
+            int const playerID = DAT_TroopValueState.attackInfo.pitchRelatedPlayerID;
             int macemenCount = 0;
             int knightCount = 0;
-            for (int unitID = 1; unitID < DAT_UnitsState::instance.maxUnitCount; unitID++) {
-                if (DAT_UnitsState::instance.units[unitID].logicalState == Map::Units::ULS_INVISIBLE
-                    || !MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
-                        DAT_UnitsState::instance.units[unitID].owner)) {
+            for (int unitID = 1; unitID < DAT_UnitsState.maxUnitCount; unitID++) {
+                if (DAT_UnitsState.units[unitID].logicalState == Map::Units::ULS_INVISIBLE
+                    || !this->getPlayerNot1AndHasKeep(DAT_UnitsState.units[unitID].owner)) {
                     continue;
                 }
-                if (DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_E_MACE) {
+                if (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_E_MACE) {
                     macemenCount++;
-                } else if (DAT_UnitsState::instance.units[unitID].unitType == Map::Units::UT_E_KNIGHT) {
+                } else if (DAT_UnitsState.units[unitID].unitType == Map::Units::UT_E_KNIGHT) {
                     knightCount++;
                 } else {
                     continue;
                 }
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
-                    unitID, DAT_UnitsState::instance.units[unitID].tribeID);
+                DAT_TribesState.removeUnitFromTribe(unitID, DAT_UnitsState.units[unitID].tribeID);
             }
             int macemenLimit;
             if (macemenCount > 40) {
@@ -59,41 +57,37 @@ namespace Map {
                 knightLimit = 2;
             }
             if (macemenCount <= 0) {
-                DAT_TroopValueState::instance.attackInfo.macemenTribeCount = 0;
+                DAT_TroopValueState.attackInfo.macemenTribeCount = 0;
             } else if (macemenCount <= macemenLimit) {
-                DAT_TroopValueState::instance.attackInfo.macemenTribeCount = 1;
+                DAT_TroopValueState.attackInfo.macemenTribeCount = 1;
             } else {
-                DAT_TroopValueState::instance.attackInfo.macemenTribeCount = macemenCount / macemenLimit + 1;
-                if (DAT_TroopValueState::instance.attackInfo.macemenTribeCount > 100) {
-                    DAT_TroopValueState::instance.attackInfo.macemenTribeCount = 100;
+                DAT_TroopValueState.attackInfo.macemenTribeCount = macemenCount / macemenLimit + 1;
+                if (DAT_TroopValueState.attackInfo.macemenTribeCount > 100) {
+                    DAT_TroopValueState.attackInfo.macemenTribeCount = 100;
                 }
             }
             if (knightCount <= 0) {
-                DAT_TroopValueState::instance.attackInfo.knightTribeCount = 0;
+                DAT_TroopValueState.attackInfo.knightTribeCount = 0;
             } else if (knightCount <= knightLimit) {
-                DAT_TroopValueState::instance.attackInfo.knightTribeCount = 1;
+                DAT_TroopValueState.attackInfo.knightTribeCount = 1;
             } else {
-                DAT_TroopValueState::instance.attackInfo.knightTribeCount = knightCount / knightLimit + 1;
-                if (DAT_TroopValueState::instance.attackInfo.knightTribeCount > 100) {
-                    DAT_TroopValueState::instance.attackInfo.knightTribeCount = 100;
+                DAT_TroopValueState.attackInfo.knightTribeCount = knightCount / knightLimit + 1;
+                if (DAT_TroopValueState.attackInfo.knightTribeCount > 100) {
+                    DAT_TroopValueState.attackInfo.knightTribeCount = 100;
                 }
             }
             int macemenUnitID = 0;
             int tribeIndex;
-            for (tribeIndex = 0; tribeIndex < DAT_TroopValueState::instance.attackInfo.macemenTribeCount;
-                tribeIndex++) {
-                int const tribeID
-                    = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(playerID, 0);
-                DAT_TroopValueState::instance.attackInfo.macemenTribeArray[tribeIndex] = tribeID;
-                DAT_TribesState::instance.tribes[tribeID].tribeType = AI::Tribes::AITT_MACEMEN;
+            for (tribeIndex = 0; tribeIndex < DAT_TroopValueState.attackInfo.macemenTribeCount; tribeIndex++) {
+                int const tribeID = DAT_TribesState.createTribe(playerID, 0);
+                DAT_TroopValueState.attackInfo.macemenTribeArray[tribeIndex] = tribeID;
+                DAT_TribesState.tribes[tribeID].tribeType = AI::Tribes::AITT_MACEMEN;
                 for (int assigned = 0; assigned < macemenLimit;) {
                     macemenUnitID++;
-                    if (DAT_UnitsState::instance.units[macemenUnitID].logicalState != Map::Units::ULS_INVISIBLE
-                        && MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
-                            DAT_UnitsState::instance.units[macemenUnitID].owner)
-                        && DAT_UnitsState::instance.units[macemenUnitID].unitType == Map::Units::UT_E_MACE) {
-                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
-                            macemenUnitID, tribeID);
+                    if (DAT_UnitsState.units[macemenUnitID].logicalState != Map::Units::ULS_INVISIBLE
+                        && this->getPlayerNot1AndHasKeep(DAT_UnitsState.units[macemenUnitID].owner)
+                        && DAT_UnitsState.units[macemenUnitID].unitType == Map::Units::UT_E_MACE) {
+                        DAT_TribesState.addUnitToTribe(macemenUnitID, tribeID);
                         macemenCount--;
                         if (macemenCount <= 0) {
                             break;
@@ -106,19 +100,16 @@ namespace Map {
                 }
             }
             int knightUnitID = 0;
-            for (tribeIndex = 0; tribeIndex < DAT_TroopValueState::instance.attackInfo.knightTribeCount; tribeIndex++) {
-                int const tribeID
-                    = MACRO_CALL_MEMBER(Map::Units::TribesState_Func::createTribe, DAT_TribesState::ptr)(playerID, 0);
-                DAT_TroopValueState::instance.attackInfo.knightTribeArray[tribeIndex] = tribeID;
-                DAT_TribesState::instance.tribes[tribeID].tribeType = AI::Tribes::AITT_KNIGHTS;
+            for (tribeIndex = 0; tribeIndex < DAT_TroopValueState.attackInfo.knightTribeCount; tribeIndex++) {
+                int const tribeID = DAT_TribesState.createTribe(playerID, 0);
+                DAT_TroopValueState.attackInfo.knightTribeArray[tribeIndex] = tribeID;
+                DAT_TribesState.tribes[tribeID].tribeType = AI::Tribes::AITT_KNIGHTS;
                 for (int assigned = 0; assigned < knightLimit;) {
                     knightUnitID++;
-                    if (DAT_UnitsState::instance.units[knightUnitID].logicalState != Map::Units::ULS_INVISIBLE
-                        && MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getPlayerNot1AndHasKeep, this)(
-                            DAT_UnitsState::instance.units[knightUnitID].owner)
-                        && DAT_UnitsState::instance.units[knightUnitID].unitType == Map::Units::UT_E_KNIGHT) {
-                        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(
-                            knightUnitID, tribeID);
+                    if (DAT_UnitsState.units[knightUnitID].logicalState != Map::Units::ULS_INVISIBLE
+                        && this->getPlayerNot1AndHasKeep(DAT_UnitsState.units[knightUnitID].owner)
+                        && DAT_UnitsState.units[knightUnitID].unitType == Map::Units::UT_E_KNIGHT) {
+                        DAT_TribesState.addUnitToTribe(knightUnitID, tribeID);
                         knightCount--;
                         if (knightCount <= 0) {
                             return;

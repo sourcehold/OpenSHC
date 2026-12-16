@@ -12,14 +12,11 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00408250
     void Entities::VersionUpgradeFirst25Entities()
     {
-        for (DAT_CurrentEntityID::instance = 1; (int)DAT_CurrentEntityID::instance < 25;
-            ++DAT_CurrentEntityID::instance) {
-            int entityID = DAT_CurrentEntityID::instance;
-            if (DAT_EntityState::instance.entityArray[entityID].logicalState == 2) {
-                MACRO_CALL_MEMBER(Entities::EntityState_Func::removeEntityFromTileLinkedList, DAT_EntityState::ptr)(
-                    entityID);
-                MACRO_CALL_MEMBER(Entities::EntityState_Func::processEntityHitBuildingOrUnit, DAT_EntityState::ptr)(
-                    entityID);
+        for (DAT_CurrentEntityID = 1; (int)DAT_CurrentEntityID < 25; ++DAT_CurrentEntityID) {
+            int entityID = DAT_CurrentEntityID;
+            if (DAT_EntityState.entityArray[entityID].logicalState == 2) {
+                DAT_EntityState.removeEntityFromTileLinkedList(entityID);
+                DAT_EntityState.processEntityHitBuildingOrUnit(entityID);
             }
         }
     }

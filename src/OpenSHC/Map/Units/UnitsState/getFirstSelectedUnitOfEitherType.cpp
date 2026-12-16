@@ -12,26 +12,25 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x005362F0
         uint UnitsState::getFirstSelectedUnitOfEitherType(int unitType_1, int unitType_2)
         {
-            int _currentPlayerSlotID = DAT_GameSynchronyState::instance.currentPlayerSlotID;
-            for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                ++DAT_CurrentUnitSlotID::instance) {
-                if (this->units[DAT_CurrentUnitSlotID::instance].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
+            int _currentPlayerSlotID = DAT_GameSynchronyState.currentPlayerSlotID;
+            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].dying) {
+                if (this->units[DAT_CurrentUnitSlotID].dying) {
                     continue;
                 }
-                if (!this->units[DAT_CurrentUnitSlotID::instance].isSelected) {
+                if (!this->units[DAT_CurrentUnitSlotID].isSelected) {
                     continue;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].owner != _currentPlayerSlotID) {
+                if (this->units[DAT_CurrentUnitSlotID].owner != _currentPlayerSlotID) {
                     return 0;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].unitType == unitType_1) {
-                    return DAT_CurrentUnitSlotID::instance;
+                if (this->units[DAT_CurrentUnitSlotID].unitType == unitType_1) {
+                    return DAT_CurrentUnitSlotID;
                 }
-                if (this->units[DAT_CurrentUnitSlotID::instance].unitType == unitType_2) {
-                    return DAT_CurrentUnitSlotID::instance;
+                if (this->units[DAT_CurrentUnitSlotID].unitType == unitType_2) {
+                    return DAT_CurrentUnitSlotID;
                 }
             }
             return 0;

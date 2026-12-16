@@ -15,7 +15,7 @@ namespace UI {
         int interval = this->scrollAccelerationInterval;
         int maxDistance = (int)this->scrollDistanceLimit * 2 / 3;
         // the held keys scroll too, while no dialog is open
-        if (DAT_MenuTextInputState::instance.currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU) {
+        if (DAT_MenuTextInputState.currentModalDialog == OpenSHC::UI::Enums::MMT_NO_MENU) {
             if (this->rightKeyDown_0x18) {
                 this->scrollRight = TRUE;
             }

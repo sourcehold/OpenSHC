@@ -23,21 +23,19 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0042DE20
         void Unused::MenuItemRenderFunction_UnusedOldTitleMenu_ExitButton(int unused, ...)
         {
-            if (DAT_ButtonCurrentlyInteracting::instance) {
-                DAT_TextManagerObject::instance.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
-                DAT_PencilRenderCore::instance.otherColorUnk_0x0 = COL_BLACK::instance.shortValue;
+            if (DAT_ButtonCurrentlyInteracting) {
+                DAT_TextManagerObject.textColor = OpenSHC::Rendering::Colors::COL_0000FF;
+                DAT_PencilRenderCore.otherColorUnk_0x0 = COL_BLACK.shortValue;
             } else {
-                DAT_TextManagerObject::instance.textColor = 0;
-                DAT_PencilRenderCore::instance.otherColorUnk_0x0 = COL_WHITE::instance.shortValue;
+                DAT_TextManagerObject.textColor = 0;
+                DAT_PencilRenderCore.otherColorUnk_0x0 = COL_WHITE.shortValue;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawColorBox, DAT_PencilRenderCore::ptr)(
-                DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonX::instance + DAT_ButtonW::instance,
-                DAT_ButtonY::instance + DAT_ButtonH::instance, DAT_PencilRenderCore::instance.otherColorUnk_0x0);
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
+            DAT_PencilRenderCore.drawColorBox(DAT_ButtonX, DAT_ButtonY, DAT_ButtonX + DAT_ButtonW,
+                DAT_ButtonY + DAT_ButtonH, DAT_PencilRenderCore.otherColorUnk_0x0);
+            DAT_TextManagerObject.renderTextToScreen(
                 // "Exit"
-                s_Exit_005a22d0, DAT_ButtonX::instance, DAT_ButtonY::instance + 6,
-                (OpenSHC::Text::TextAlignment)DAT_ButtonW::instance, DAT_TextManagerObject::instance.textColor, 17,
-                FALSE, 0);
+                s_Exit_005a22d0, DAT_ButtonX, DAT_ButtonY + 6, (OpenSHC::Text::TextAlignment)DAT_ButtonW,
+                DAT_TextManagerObject.textColor, 17, FALSE, 0);
         }
 
     }

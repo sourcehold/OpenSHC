@@ -20,10 +20,10 @@ namespace Audio {
             if (flagsAndLoopCount & FLAG_SOUND_UNKNOWN_FLAG_2) {
                 this->streamFlagsUnkAndLoopCount_0x34[sndStreamIndex] = 1;
             }
-            MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, this)(sndStreamIndex);
+            this->endSoundStream(sndStreamIndex);
 
-            if (!this->soundActiveUnk_0x0 || DAT_WindowAndDirectDraw::ptr->isNotProcessingInputEvents
-                || !DAT_WindowAndDirectDraw::ptr->gameFocused || this->streamActiveUnk_0x20[sndStreamIndex]) {
+            if (!this->soundActiveUnk_0x0 || DAT_WindowAndDirectDraw.isNotProcessingInputEvents
+                || !DAT_WindowAndDirectDraw.gameFocused || this->streamActiveUnk_0x20[sndStreamIndex]) {
                 return;
             }
 
@@ -36,14 +36,14 @@ namespace Audio {
                     (this->streamVolume[sndStreamIndex] * this->streamFileVolumeNextUnk_0x48[sndStreamIndex]) / 100);
                 this->streamFileVolumeCurrentUnk_0x5c[sndStreamIndex]
                     = this->streamFileVolumeNextUnk_0x48[sndStreamIndex];
-                this->musicSampleFileHandleUnk_0x174 = MACRO_CALL(OS_Func::_ucrt_open)(filename, _O_BINARY, 0);
+                this->musicSampleFileHandleUnk_0x174 = OS::_ucrt_open(filename, _O_BINARY, 0);
                 this->streamFlagsUnkAndLoopCount_0x34[sndStreamIndex] = flagsAndLoopCount;
                 this->mbr_0x188 = 0;
                 if (this->musicSampleFileHandleUnk_0x174 == -1) {
                     return;
                 }
-                MACRO_CALL_MEMBER(SoundSystem_Func::playMusicUnk, this)();
-                MACRO_CALL_MEMBER(SoundSystem_Func::playMusicUnk, this)();
+                this->playMusicUnk();
+                this->playMusicUnk();
                 this->streamActiveUnk_0x20[sndStreamIndex] = true;
                 return;
             }

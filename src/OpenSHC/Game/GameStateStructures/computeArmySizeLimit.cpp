@@ -11,19 +11,19 @@ namespace Game {
     // FUNCTION: STRONGHOLDCRUSADER 0x00459D80
     void GameStateStructures::computeArmySizeLimit()
     {
-        if (DAT_GameSynchronyState::instance.currentGameMode == GM_SOLITARY) {
+        if (DAT_GameSynchronyState.currentGameMode == GM_SOLITARY) {
             this->mapAndTime.armySizeLimit = 10000;
             return;
         }
         int livingPlayers = 0;
         for (int playerID = 1; playerID < 9; playerID += 1) {
-            if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[playerID] != -1) {
-                if (DAT_GameState::instance.playerDataArray[playerID].lordKilledByPlayerID == 0) {
+            if (DAT_GameSynchronyState.currentPlayerFullIDArray[playerID] != -1) {
+                if (DAT_GameState.playerDataArray[playerID].lordKilledByPlayerID == 0) {
                     ++livingPlayers;
                 }
 
-            } else if (DAT_GameSynchronyState::instance.currentAIArray[playerID] != 0) {
-                if (DAT_GameState::instance.playerDataArray[playerID].lordKilledByPlayerID == 0) {
+            } else if (DAT_GameSynchronyState.currentAIArray[playerID] != 0) {
+                if (DAT_GameState.playerDataArray[playerID].lordKilledByPlayerID == 0) {
                     ++livingPlayers;
                 }
             }

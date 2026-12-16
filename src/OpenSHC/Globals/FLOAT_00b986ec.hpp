@@ -9,11 +9,9 @@
 #pragma once
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00B986EC
-// StructResolver::Instance<float,12158700>::instance
+// OpenSHC::FLOAT_00b986ec
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(float, false, Address::SHC_3BB0A8C1_0x00B986EC) FLOAT_00b986ec;
+extern float FLOAT_00b986ec;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00B986EC);

@@ -25,28 +25,26 @@ namespace AI {
             }
 
             int const tribeID
-                = DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_PAT_Unk + i];
+                = DAT_GameState.playerDataArray[playerID].aiTribeIDs[OpenSHC::AI::Tribes::AITI_PAT_Unk + i];
             if (tribeID == 0
-                || DAT_TribesState::instance.tribes[tribeID].uid
-                    != DAT_GameState::instance.playerDataArray[playerID]
-                        .aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_PAT_Unk]) {
-                selectedTribeID = MACRO_CALL_MEMBER(
-                    OpenSHC::Map::Units::TribesState_Func::createTribeForPlayer, DAT_TribesState::ptr)(playerID);
+                || DAT_TribesState.tribes[tribeID].uid
+                    != DAT_GameState.playerDataArray[playerID].aiTribeUIDs[i + OpenSHC::AI::Tribes::AITI_PAT_Unk]) {
+                selectedTribeID = DAT_TribesState.createTribeForPlayer(playerID);
                 selectedIndex = i;
                 break;
             }
 
-            if (DAT_TribesState::instance.tribes[tribeID].size < lowestSize) {
-                lowestSize = DAT_TribesState::instance.tribes[tribeID].size;
+            if (DAT_TribesState.tribes[tribeID].size < lowestSize) {
+                lowestSize = DAT_TribesState.tribes[tribeID].size;
                 selectedTribeID = tribeID;
                 selectedIndex = i;
             }
         }
 
-        DAT_GameState::instance.playerDataArray[playerID].aiTribeIDs[selectedIndex + OpenSHC::AI::Tribes::AITI_PAT_Unk]
+        DAT_GameState.playerDataArray[playerID].aiTribeIDs[selectedIndex + OpenSHC::AI::Tribes::AITI_PAT_Unk]
             = selectedTribeID;
-        DAT_GameState::instance.playerDataArray[playerID].aiTribeUIDs[selectedIndex + OpenSHC::AI::Tribes::AITI_PAT_Unk]
-            = DAT_TribesState::instance.tribes[selectedTribeID].uid;
+        DAT_GameState.playerDataArray[playerID].aiTribeUIDs[selectedIndex + OpenSHC::AI::Tribes::AITI_PAT_Unk]
+            = DAT_TribesState.tribes[selectedTribeID].uid;
         return selectedTribeID;
     }
 }

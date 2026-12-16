@@ -9,9 +9,8 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00535150
         void UnitsState::deselectAllUnitsOneByOne()
         {
-            for (DAT_CurrentUnitSlotID::instance = 1; DAT_CurrentUnitSlotID::instance < this->maxUnitCount;
-                ++DAT_CurrentUnitSlotID::instance) {
-                this->units[DAT_CurrentUnitSlotID::instance].isSelected = 0;
+            for (DAT_CurrentUnitSlotID = 1; DAT_CurrentUnitSlotID < this->maxUnitCount; ++DAT_CurrentUnitSlotID) {
+                this->units[DAT_CurrentUnitSlotID].isSelected = 0;
             }
             this->totalUnitsInSelection = 0;
         }

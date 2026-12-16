@@ -46,10 +46,6 @@ Rules:
 - Preserve order
 - End with newline
 
-Never modify:
-
-`cmake/openshc-sources.txt`
-
 ---
 
 ## Completion

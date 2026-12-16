@@ -17,17 +17,17 @@ namespace Text {
         this->dialogWidth = dialogWidth;
         this->dialogHeight = dialogHeight;
 
-        int const contentX = this->dialogX + DAT_00df2964::instance;
-        int const contentY = this->dialogY + DAT_00df296c::instance;
-        int const contentHeight = this->dialogHeight - INT_00df2970::instance;
-        int const contentWidth = this->dialogWidth - INT_00df2968::instance;
+        int const contentX = this->dialogX + DAT_00df2964;
+        int const contentY = this->dialogY + DAT_00df296c;
+        int const contentHeight = this->dialogHeight - INT_00df2970;
+        int const contentWidth = this->dialogWidth - INT_00df2968;
         this->dialogContentX = contentX;
         this->dialogContentY = contentY;
         this->dialogContentWidth = contentWidth;
         this->dialogContentHeight = contentHeight;
 
-        this->helpContentScrollX = DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetX;
-        this->helpContentScrollY = DAT_ViewportRenderState::instance.viewportState.currentCameraOffsetY;
+        this->helpContentScrollX = DAT_ViewportRenderState.viewportState.currentCameraOffsetX;
+        this->helpContentScrollY = DAT_ViewportRenderState.viewportState.currentCameraOffsetY;
     }
 
 }

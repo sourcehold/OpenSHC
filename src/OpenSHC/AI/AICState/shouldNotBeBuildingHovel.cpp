@@ -14,24 +14,24 @@ namespace AI {
             return FALSE;
         }
 
-        int const populationCap = DAT_GameState::instance.playerDataArray[playerID].populationCap;
+        int const populationCap = DAT_GameState.playerDataArray[playerID].populationCap;
         if (populationCap <= 12) {
             return FALSE;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].currentPopulation < populationCap) {
+        if (DAT_GameState.playerDataArray[playerID].currentPopulation < populationCap) {
             return TRUE;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].previousAvailablePeasants >= 5) {
+        if (DAT_GameState.playerDataArray[playerID].previousAvailablePeasants >= 5) {
             return TRUE;
         }
 
-        if (DAT_GameState::instance.playerDataArray[playerID].averagePopulationGrowthUnk >= 5) {
+        if (DAT_GameState.playerDataArray[playerID].averagePopulationGrowthUnk >= 5) {
             return TRUE;
         }
 
-        return DAT_GameState::instance.playerDataArray[playerID].popularity < 5000;
+        return DAT_GameState.playerDataArray[playerID].popularity < 5000;
     }
 }
 }

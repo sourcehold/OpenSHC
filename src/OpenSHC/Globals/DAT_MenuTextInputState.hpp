@@ -11,13 +11,11 @@
 #include "OpenSHC/UI/MenuTextInputState.hpp"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x011265A8
-// StructResolver::Instance<OpenSHC::UI::MenuTextInputState,17982888>::instance
+// OpenSHC::DAT_MenuTextInputState
 
 namespace OpenSHC {
 
 using OpenSHC::UI::MenuTextInputState;
 
-MACRO_STRUCT_RESOLVER(MenuTextInputState, false, Address::SHC_3BB0A8C1_0x011265A8) DAT_MenuTextInputState;
+extern MenuTextInputState DAT_MenuTextInputState;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x011265A8);

@@ -22,7 +22,7 @@ namespace Game {
             return;
         }
         int lossValue;
-        switch (DAT_UnitsState::instance.units[unitID].unitType) {
+        switch (DAT_UnitsState.units[unitID].unitType) {
         case Map::Units::UT_S_CATAPULT:
         case Map::Units::UT_S_TREBUCHET:
         case Map::Units::UT_S_MANGONEL:
@@ -32,55 +32,49 @@ namespace Game {
         case Map::Units::UT_S_BALLISTA:
         case Map::Units::UT_S_FBALLISTA:
             this->playerDataArray[playerID].troopsLost
-                += DAT_UnitsState::instance.units[unitID]
-                       .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
-            lossValue = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
-                            DAT_TroopValueState::ptr)(Map::Units::UT_E_ENGINEER)
-                * DAT_UnitsState::instance.units[unitID]
-                      .digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
+                += DAT_UnitsState.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
+            lossValue = DAT_TroopValueState.getValueOfTroopType(Map::Units::UT_E_ENGINEER)
+                * DAT_UnitsState.units[unitID].digTileX__OR__countCurrentlyManningEnginers__OR__forCowsRandomBelow300;
             break;
         default:
             ++this->playerDataArray[playerID].troopsLost;
-            lossValue = MACRO_CALL_MEMBER(Map::Units::TroopValueState_Func::getValueOfTroopType,
-                DAT_TroopValueState::ptr)((Map::Units::UnitType)DAT_UnitsState::instance.units[unitID].unitType);
+            lossValue
+                = DAT_TroopValueState.getValueOfTroopType((Map::Units::UnitType)DAT_UnitsState.units[unitID].unitType);
         }
         this->playerDataArray[playerID].weightedLosses += lossValue;
         if (lossValue > 0) {
-            if (playerID == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                MACRO_CALL(OpenSHC::Audio::SFX_Func::ProcessUnitLossData)(
-                    -lossValue, DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID);
+            if (playerID == DAT_GameSynchronyState.currentPlayerSlotID) {
+                OpenSHC::Audio::SFX::ProcessUnitLossData(
+                    -lossValue, DAT_UnitsState.units[unitID].lastEncounteredEnemyPlayerID);
             }
-            if (DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID
-                == DAT_GameSynchronyState::instance.currentPlayerSlotID) {
-                MACRO_CALL(OpenSHC::Audio::SFX_Func::ProcessUnitValueLoss)(lossValue);
+            if (DAT_UnitsState.units[unitID].lastEncounteredEnemyPlayerID
+                == DAT_GameSynchronyState.currentPlayerSlotID) {
+                OpenSHC::Audio::SFX::ProcessUnitValueLoss(lossValue);
             }
         }
-        if (DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID != 0) {
+        if (DAT_UnitsState.units[unitID].lastEncounteredEnemyPlayerID != 0) {
             this->playerDataArray[playerID].lastlastEncounteredEnemyPlayerID
-                = DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID;
-            if (DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID >= 2
-                && DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID <= 5) {
+                = DAT_UnitsState.units[unitID].lastEncounteredEnemyPlayerID;
+            if (DAT_UnitsState.units[unitID].lastEncounteredEnemyPlayerID >= 2
+                && DAT_UnitsState.units[unitID].lastEncounteredEnemyPlayerID <= 5) {
                 this->playerDataArray[playerID]
-                    .lostUnitToEnemyPlayerFlags[DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID - 2]
-                    = 1;
+                    .lostUnitToEnemyPlayerFlags[DAT_UnitsState.units[unitID].lastEncounteredEnemyPlayerID - 2] = 1;
             }
         }
-        if (DAT_GameSynchronyState::instance.currentGameMode != GM_SOLITARY) {
-            int const enemyPlayerID = DAT_UnitsState::instance.units[unitID].lastEncounteredEnemyPlayerID;
-            DAT_GameSynchronyState::instance.finalResults.finalKillMatrix[enemyPlayerID][playerID]++;
-            if (DAT_GameState::instance.mapAndTime.playerTeams[enemyPlayerID]
-                != DAT_GameState::instance.mapAndTime.playerTeams[playerID]) {
-                if (DAT_UnitsState::instance.units[unitID].field_0x442 != 0) {
-                    DAT_GameSynchronyState::instance.finalResults.finalTroopsKilledWeighted[enemyPlayerID]
-                        += lossValue / 4;
+        if (DAT_GameSynchronyState.currentGameMode != GM_SOLITARY) {
+            int const enemyPlayerID = DAT_UnitsState.units[unitID].lastEncounteredEnemyPlayerID;
+            DAT_GameSynchronyState.finalResults.finalKillMatrix[enemyPlayerID][playerID]++;
+            if (DAT_GameState.mapAndTime.playerTeams[enemyPlayerID] != DAT_GameState.mapAndTime.playerTeams[playerID]) {
+                if (DAT_UnitsState.units[unitID].field_0x442 != 0) {
+                    DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[enemyPlayerID] += lossValue / 4;
                 } else {
-                    DAT_GameSynchronyState::instance.finalResults.finalTroopsKilledWeighted[enemyPlayerID] += lossValue;
+                    DAT_GameSynchronyState.finalResults.finalTroopsKilledWeighted[enemyPlayerID] += lossValue;
                 }
             }
-            DAT_GameState::instance.playerDataArray[playerID].attackedByPlayer[enemyPlayerID].unitsLost++;
+            DAT_GameState.playerDataArray[playerID].attackedByPlayer[enemyPlayerID].unitsLost++;
         }
-        if (DAT_UnitsState::instance.units[unitID].isSelected != 0) {
-            DAT_GameCore::instance.countdown = 1;
+        if (DAT_UnitsState.units[unitID].isSelected != 0) {
+            DAT_GameCore.countdown = 1;
         }
     }
 

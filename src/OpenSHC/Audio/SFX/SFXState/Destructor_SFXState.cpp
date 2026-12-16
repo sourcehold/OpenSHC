@@ -12,7 +12,7 @@ namespace Audio {
             if (!this->DAT_SoundFileNameArrayMemoryPointer) {
                 return;
             }
-            MACRO_CALL(OS_Func::_free_base)(this->DAT_SoundFileNameArrayMemoryPointer);
+            OS::_free_base(this->DAT_SoundFileNameArrayMemoryPointer);
         }
 
     }

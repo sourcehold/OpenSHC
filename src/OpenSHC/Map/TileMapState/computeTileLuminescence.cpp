@@ -79,8 +79,7 @@ namespace Map {
         int rayY = y;
         int stage = 0;
         if ((logic & L_TREE) != 0) {
-            stage = MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
-                &DAT_LandscapeState::instance)(this->OrganismLayer[tile]);
+            stage = DAT_LandscapeState.getTreeGrowthTargetStage(this->OrganismLayer[tile]);
         } else if ((logic & L_TREE_VARIATION) != 0) {
             stage = 5;
         }
@@ -91,28 +90,21 @@ namespace Map {
         int rayTile = tile;
         for (int i = 0; i < 5; i++) {
             rayTile += this->directionTranslationMatrix[rayY][diagonal];
-            rayY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
+            rayY += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
             if ((this->LogicLayer[rayTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 break;
             }
             if ((this->LogicLayer[rayTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                 int building = this->BuildingLayer[rayTile];
-                if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag3,
-                        &DAT_BuildingsState::instance)(building)
-                    == 0) {
+                if (DAT_BuildingsState.getBuildingFlag3(building) == 0) {
                     high = this->HeightLayer[rayTile]
-                        + max(16,
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                &DAT_BuildingsState::instance)(building));
+                        + max(16, DAT_BuildingsState.getBuildingHeightForBuildingID(building));
                 }
             } else {
                 high = this->HeightLayer[rayTile];
             }
             if ((this->LogicLayer[rayTile] & L_TREE) != 0) {
-                high += MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
-                            &DAT_LandscapeState::instance)(this->OrganismLayer[rayTile])
-                    * 7;
+                high += DAT_LandscapeState.getTreeGrowthTargetStage(this->OrganismLayer[rayTile]) * 7;
             } else if ((this->LogicLayer[rayTile] & L_TREE_VARIATION) != 0) {
                 high += 40;
             }
@@ -139,29 +131,22 @@ namespace Map {
         }
 
         int alongTile = this->directionTranslationMatrix[y][along] + tile;
-        int alongY = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[along].int_.yOffset + y;
+        int alongY = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[along].int_.yOffset + y;
         for (int reach = 4; reach > -1; reach--) {
             if ((this->LogicLayer[alongTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 break;
             }
             if ((this->LogicLayer[alongTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                 int building = this->BuildingLayer[alongTile];
-                if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag3,
-                        &DAT_BuildingsState::instance)(building)
-                    == 0) {
+                if (DAT_BuildingsState.getBuildingFlag3(building) == 0) {
                     high = this->HeightLayer[alongTile]
-                        + max(16,
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                &DAT_BuildingsState::instance)(building));
+                        + max(16, DAT_BuildingsState.getBuildingHeightForBuildingID(building));
                 }
             } else {
                 high = this->HeightLayer[alongTile];
             }
             if ((this->LogicLayer[alongTile] & L_TREE) != 0) {
-                high += MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
-                            &DAT_LandscapeState::instance)(this->OrganismLayer[alongTile])
-                    * 7;
+                high += DAT_LandscapeState.getTreeGrowthTargetStage(this->OrganismLayer[alongTile]) * 7;
             } else if ((this->LogicLayer[alongTile] & L_TREE_VARIATION) != 0) {
                 high += 40;
             }
@@ -182,33 +167,26 @@ namespace Map {
                 alongShade = lit;
             }
             alongTile += this->directionTranslationMatrix[alongY][diagonal];
-            alongY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
+            alongY += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
         }
 
         int acrossTile = this->directionTranslationMatrix[y][across] + tile;
-        int acrossY = DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[across].int_.yOffset + y;
+        int acrossY = DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[across].int_.yOffset + y;
         for (int reach = 4; reach > -1; reach--) {
             if ((this->LogicLayer[acrossTile] & (L_BORDER | L_BORDER_EDGE)) != 0) {
                 break;
             }
             if ((this->LogicLayer[acrossTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                 int building = this->BuildingLayer[acrossTile];
-                if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag3,
-                        &DAT_BuildingsState::instance)(building)
-                    == 0) {
+                if (DAT_BuildingsState.getBuildingFlag3(building) == 0) {
                     high = this->HeightLayer[acrossTile]
-                        + max(16,
-                            MACRO_CALL_MEMBER(
-                                OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                &DAT_BuildingsState::instance)(building));
+                        + max(16, DAT_BuildingsState.getBuildingHeightForBuildingID(building));
                 }
             } else {
                 high = this->HeightLayer[acrossTile];
             }
             if ((this->LogicLayer[acrossTile] & L_TREE) != 0) {
-                high += MACRO_CALL_MEMBER(OpenSHC::Map::LandscapeState_Func::getTreeGrowthTargetStage,
-                            &DAT_LandscapeState::instance)(this->OrganismLayer[acrossTile])
-                    * 7;
+                high += DAT_LandscapeState.getTreeGrowthTargetStage(this->OrganismLayer[acrossTile]) * 7;
             } else if ((this->LogicLayer[acrossTile] & L_TREE_VARIATION) != 0) {
                 high += 40;
             }
@@ -229,7 +207,7 @@ namespace Map {
                 acrossShade = lit;
             }
             acrossTile += this->directionTranslationMatrix[acrossY][diagonal];
-            acrossY += DAT_TerrainDefinedData::instance.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
+            acrossY += DAT_TerrainDefinedData.clockwiseCardinalTranslationMatrix[diagonal].int_.yOffset;
         }
 
         if (acrossShade + alongShade - 4 > shade - 2) {
@@ -243,14 +221,9 @@ namespace Map {
             } else {
                 if ((this->LogicLayer[diagonalTile] & (L_BUILDING | L_KEEP_NON_MANOR_HOUSE)) != 0) {
                     int building = this->BuildingLayer[diagonalTile];
-                    if (MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingFlag3,
-                            &DAT_BuildingsState::instance)(building)
-                        == 0) {
+                    if (DAT_BuildingsState.getBuildingFlag3(building) == 0) {
                         high = this->HeightLayer[diagonalTile]
-                            + max(16,
-                                MACRO_CALL_MEMBER(
-                                    OpenSHC::Map::Buildings::BuildingsState_Func::getBuildingHeightForBuildingID,
-                                    &DAT_BuildingsState::instance)(building));
+                            + max(16, DAT_BuildingsState.getBuildingHeightForBuildingID(building));
                     }
                 } else {
                     high = this->HeightLayer[diagonalTile];

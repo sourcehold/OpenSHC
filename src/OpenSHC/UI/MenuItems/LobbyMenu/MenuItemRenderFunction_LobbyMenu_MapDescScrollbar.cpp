@@ -24,16 +24,15 @@ namespace UI {
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapDescScrollbar(
             int unused, int thumbYPos, int sliderValue, int thumbHeight, BOOLEnum isDragged)
         {
-            if (DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_ROUNDTABLE
-                && DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_BASIC_AI_LORD_SELECT
-                && DAT_MenuModalComposition1::instance.activeModalDialogID != UI::Enums::MMT_EXTENDED_AI_LORD_SELECT) {
-                if (MACRO_CALL(UI::Helpers_Func::AModalDialogIsActiveButIsNotQuitting)()) {
+            if (DAT_MenuModalComposition1.activeModalDialogID != UI::Enums::MMT_ROUNDTABLE
+                && DAT_MenuModalComposition1.activeModalDialogID != UI::Enums::MMT_BASIC_AI_LORD_SELECT
+                && DAT_MenuModalComposition1.activeModalDialogID != UI::Enums::MMT_EXTENDED_AI_LORD_SELECT) {
+                if (UI::Helpers::AModalDialogIsActiveButIsNotQuitting()) {
                     return;
                 }
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-                MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawScrollbar, DAT_PencilRenderCore::ptr)(
-                    DAT_ButtonX::instance, DAT_ButtonY::instance, DAT_ButtonH::instance, thumbYPos, isDragged,
-                    thumbHeight, DAT_ButtonBackgroundBlendStrength::instance);
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_PencilRenderCore.drawScrollbar(DAT_ButtonX, DAT_ButtonY, DAT_ButtonH, thumbYPos, isDragged,
+                    thumbHeight, DAT_ButtonBackgroundBlendStrength);
             }
         }
 

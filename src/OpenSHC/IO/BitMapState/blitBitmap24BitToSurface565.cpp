@@ -16,7 +16,7 @@ namespace IO {
                 unsigned short blue = ((unsigned char*)(this->address + this->stride24bit * y + x * 3))[0] >> 3;
 
                 unsigned short green = ((unsigned char*)(this->address + this->stride24bit * y + x * 3))[1];
-                if (this->mbr_0x18 == 0 && DAT_WindowAndDirectDraw::instance.colorBitMode == Rendering::RGB_565) {
+                if (this->mbr_0x18 == 0 && DAT_WindowAndDirectDraw.colorBitMode == Rendering::RGB_565) {
                     green >>= 2;
                 } else {
                     green >>= 3;
@@ -24,18 +24,18 @@ namespace IO {
                 green <<= 5;
 
                 unsigned short red = ((unsigned char*)(this->address + this->stride24bit * y + x * 3))[2] >> 3;
-                if (this->mbr_0x18 == 0 && DAT_WindowAndDirectDraw::instance.colorBitMode == Rendering::RGB_565) {
+                if (this->mbr_0x18 == 0 && DAT_WindowAndDirectDraw.colorBitMode == Rendering::RGB_565) {
                     red <<= 11;
                 } else {
                     red <<= 10;
                 }
 
                 unsigned short pixel565 = red + green + blue;
-                if (DAT_WindowAndDirectDraw::instance.colorBitMode != Rendering::RGB_565 || this->mbr_0x18 != 0) {
+                if (DAT_WindowAndDirectDraw.colorBitMode != Rendering::RGB_565 || this->mbr_0x18 != 0) {
                     pixel565 |= 0x8000;
                     // magenta with the alpha bit set, the colour key
                     if (pixel565 == 0xfc1f) {
-                        pixel565 = COL_MAGENTA::instance.shortValue;
+                        pixel565 = COL_MAGENTA.shortValue;
                     }
                 }
                 *this->surface = pixel565;

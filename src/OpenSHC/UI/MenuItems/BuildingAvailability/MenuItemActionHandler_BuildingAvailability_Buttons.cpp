@@ -18,34 +18,30 @@ namespace UI {
             {
                 // Buttons from 1000 toggle a row, from 2000 open the row's own menu.
                 if (action >= 1000 && action < 2000) {
-                    DAT_MapPropertiesState::instance.buildingAvailability[DAT_MissionAestheticsDefinedData::instance
-                            .BuildingAvailabilityStructIndexForNameArray[DAT_MapPropertiesState::instance
-                                                                             .DAT_BuildingAvailabilityScrollbarOffset
-                                + action - 1000]] ^= 1;
+                    DAT_MapPropertiesState.buildingAvailability[DAT_MissionAestheticsDefinedData
+                            .BuildingAvailabilityStructIndexForNameArray
+                                [DAT_MapPropertiesState.DAT_BuildingAvailabilityScrollbarOffset + action - 1000]] ^= 1;
                     return;
                 }
                 if (action >= 2000 && action < 3000) {
                     // The row's mapper picks the menu; this case order gives the order of the code blocks.
-                    switch (DAT_MissionAestheticsDefinedData::instance
-                            .BuildingNameRelatedStructArray[DAT_MissionAestheticsDefinedData::instance
+                    switch (DAT_MissionAestheticsDefinedData
+                            .BuildingNameRelatedStructArray[DAT_MissionAestheticsDefinedData
                                     .BuildingAvailabilityStructIndexForNameArray
-                                        [DAT_MapPropertiesState::instance.DAT_BuildingAvailabilityScrollbarOffset
-                                            + action - 2000]]
+                                        [DAT_MapPropertiesState.DAT_BuildingAvailabilityScrollbarOffset + action
+                                            - 2000]]
                             .field_0x4[0]
                             .identifier1) {
                     case Map::M_MAPPER_BARRACKS_EURO:
-                        MACRO_CALL_MEMBER(MenuModalComposition_Func::activateModalDialog,
-                            DAT_MenuModalComposition1::ptr)(Enums::MMT_DISABLE_ARAB_TROOPS, FALSE);
+                        DAT_MenuModalComposition1.activateModalDialog(Enums::MMT_DISABLE_ARAB_TROOPS, FALSE);
                         break;
                     case Map::M_MAPPER_BARRACKS_ARAB:
-                        MACRO_CALL_MEMBER(MenuModalComposition_Func::activateModalDialog,
-                            DAT_MenuModalComposition1::ptr)(Enums::MMT_DISABLE_EURO_TROOPS, FALSE);
+                        DAT_MenuModalComposition1.activateModalDialog(Enums::MMT_DISABLE_EURO_TROOPS, FALSE);
                         break;
                     case Map::M_MAPPER_FLETCHER:
                     case Map::M_MAPPER_POLETURNER:
                     case Map::M_MAPPER_BLACKSMITH:
-                        MACRO_CALL_MEMBER(MenuModalComposition_Func::activateModalDialog,
-                            DAT_MenuModalComposition1::ptr)(Enums::MMT_DISABLE_WEAPON, FALSE);
+                        DAT_MenuModalComposition1.activateModalDialog(Enums::MMT_DISABLE_WEAPON, FALSE);
                         break;
                     }
                     return;
@@ -55,19 +51,18 @@ namespace UI {
                 switch (action) {
                 case -2:
                     // The row count is compared as a signed number.
-                    if (DAT_MapPropertiesState::instance.DAT_BuildingAvailabilityScrollbarOffset
-                        < (int)DAT_MapPropertiesState::instance.buildingAvailabilityRowCount - 19) {
-                        ++DAT_MapPropertiesState::instance.DAT_BuildingAvailabilityScrollbarOffset;
+                    if (DAT_MapPropertiesState.DAT_BuildingAvailabilityScrollbarOffset
+                        < (int)DAT_MapPropertiesState.buildingAvailabilityRowCount - 19) {
+                        ++DAT_MapPropertiesState.DAT_BuildingAvailabilityScrollbarOffset;
                     }
                     break;
                 case -1:
-                    if (DAT_MapPropertiesState::instance.DAT_BuildingAvailabilityScrollbarOffset > 0) {
-                        --DAT_MapPropertiesState::instance.DAT_BuildingAvailabilityScrollbarOffset;
+                    if (DAT_MapPropertiesState.DAT_BuildingAvailabilityScrollbarOffset > 0) {
+                        --DAT_MapPropertiesState.DAT_BuildingAvailabilityScrollbarOffset;
                     }
                     break;
                 case 37:
-                    MACRO_CALL_MEMBER(MenuModalComposition_Func::activateModalDialog, DAT_MenuModalComposition1::ptr)(
-                        Enums::MMT_NONE, FALSE);
+                    DAT_MenuModalComposition1.activateModalDialog(Enums::MMT_NONE, FALSE);
                     break;
                 }
             }

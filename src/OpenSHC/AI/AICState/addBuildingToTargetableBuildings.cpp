@@ -12,18 +12,18 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CDA50
     void AICState::addBuildingToTargetableBuildings(int buildingID)
     {
-        int const owner = DAT_BuildingsState::instance.buildings[buildingID].owner;
-        if (DAT_GameSynchronyState::instance.currentGameMode == Game::GM_SOLITARY)
+        int const owner = DAT_BuildingsState.buildings[buildingID].owner;
+        if (DAT_GameSynchronyState.currentGameMode == Game::GM_SOLITARY)
             return;
-        if (DAT_GameState::instance.playerDataArray[owner].top100TargetableBuildingsTracker >= 100)
+        if (DAT_GameState.playerDataArray[owner].top100TargetableBuildingsTracker >= 100)
             return;
-        if (DAT_BuildingsState::instance.buildings[buildingID].fireDuration != 0)
+        if (DAT_BuildingsState.buildings[buildingID].fireDuration != 0)
             return;
 
-        DAT_GameState::instance.playerDataArray[owner]
-            .top100TargetableBuildings[DAT_GameState::instance.playerDataArray[owner].top100TargetableBuildingsTracker]
+        DAT_GameState.playerDataArray[owner]
+            .top100TargetableBuildings[DAT_GameState.playerDataArray[owner].top100TargetableBuildingsTracker]
             = buildingID;
-        DAT_GameState::instance.playerDataArray[owner].top100TargetableBuildingsTracker++;
+        DAT_GameState.playerDataArray[owner].top100TargetableBuildingsTracker++;
     }
 
 }

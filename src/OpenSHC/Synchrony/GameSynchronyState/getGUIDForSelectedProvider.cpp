@@ -9,7 +9,7 @@ namespace Synchrony {
     void GameSynchronyState::getGUIDForSelectedProvider(GUID* guid)
     {
         if (this->useTCPIP) {
-            *guid = GUID_DPSPGUID_TCPIP::instance;
+            *guid = GUID_DPSPGUID_TCPIP;
             return;
         }
         *guid = *this->guids[this->selectedProviderIndex + this->scrollBarItemOffset];

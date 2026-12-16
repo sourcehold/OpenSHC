@@ -14,10 +14,9 @@ namespace Map {
             for (int buildingID = 1; buildingID < this->maxBuildingsCount; ++buildingID) {
                 if (this->buildings[buildingID].owner == playerID
                     && this->buildings[buildingID].buildingType == BT_GRANARY) {
-                    for (int space = MACRO_CALL_MEMBER(BuildingsState_Func::getResourceCountThatCanBeDeposited, this)(
-                             buildingID, resourceType, 250);
+                    for (int space = this->getResourceCountThatCanBeDeposited(buildingID, resourceType, 250);
                         space != 0; --space) {
-                        MACRO_CALL_MEMBER(BuildingsState_Func::addResourceToStockpile, DAT_BuildingsState::ptr)(
+                        DAT_BuildingsState.addResourceToStockpile(
                             buildingID, this->buildings[buildingID].uid, resourceType, 1, 250, 1);
                         amount -= 1;
                         if (amount == 0) {

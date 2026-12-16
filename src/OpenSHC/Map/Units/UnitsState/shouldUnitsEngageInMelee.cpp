@@ -70,8 +70,8 @@ namespace Map {
                     if (this->units[unitID_2].isStalked != 0) {
                         return TRUE;
                     }
-                    if (DAT_GameState::instance.mapAndTime.playerTeams[this->units[unitID_1].displayColorPlayerID]
-                        == DAT_GameState::instance.mapAndTime.playerTeams[this->units[unitID_2].owner]) {
+                    if (DAT_GameState.mapAndTime.playerTeams[this->units[unitID_1].displayColorPlayerID]
+                        == DAT_GameState.mapAndTime.playerTeams[this->units[unitID_2].owner]) {
                         return TRUE;
                     }
                     return FALSE;
@@ -96,8 +96,8 @@ namespace Map {
                     return FALSE;
                 }
                 if (_type2 == OpenSHC::Map::Units::UT_CAGEDOG) {
-                    if (DAT_GameState::instance.mapAndTime.playerTeams[this->units[unitID_2].displayColorPlayerID]
-                        == DAT_GameState::instance.mapAndTime.playerTeams[this->units[unitID_1].owner]) {
+                    if (DAT_GameState.mapAndTime.playerTeams[this->units[unitID_2].displayColorPlayerID]
+                        == DAT_GameState.mapAndTime.playerTeams[this->units[unitID_1].owner]) {
                         return TRUE;
                     }
                     return FALSE;
@@ -108,9 +108,9 @@ namespace Map {
                 }
                 return _type2 != OpenSHC::Map::Units::UT_HUNTERDOG;
             }
-            if (DAT_GameState::instance.mapAndTime.skirmishNoRushTicks == 0
-                || DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
-                || DAT_GameSynchronyState::instance.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
+            if (DAT_GameState.mapAndTime.skirmishNoRushTicks == 0
+                || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER
+                || DAT_GameSynchronyState.currentGameMode == OpenSHC::Game::GM_SOLITARY) {
                 return FALSE;
             }
             return TRUE;

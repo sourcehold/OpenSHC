@@ -16,35 +16,33 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00518180
         void TroopValueState::initializeAttackWaveSlot(int waveIndex, int signpostNumber)
         {
-            DAT_TroopValueState::instance.attackInfo.value3Array01[waveIndex] = Map::Enums::AWS_GATHERING;
-            DAT_TroopValueState::instance.attackInfo.attackWaveTicker[waveIndex] = 0;
+            DAT_TroopValueState.attackInfo.value3Array01[waveIndex] = Map::Enums::AWS_GATHERING;
+            DAT_TroopValueState.attackInfo.attackWaveTicker[waveIndex] = 0;
             // through a reference: written on the array directly, the store moves into the call set-up
-            int& someInt2 = DAT_TroopValueState::instance.attackInfo.someIntArray2[waveIndex - 1];
+            int& someInt2 = DAT_TroopValueState.attackInfo.someIntArray2[waveIndex - 1];
             someInt2 = 0;
-            MACRO_CALL_MEMBER(IO::LowLevelMemory_Func::fillMemory_ByteValue, DAT_LowLevelMemory::ptr)(
-                sizeof(DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[waveIndex]), 0,
-                &DAT_TroopValueState::instance.attackInfo.someSinglePlayerScore[waveIndex]);
-            DAT_TroopValueState::instance.attackInfo.aiTickPhase = 0;
-            DAT_TroopValueState::instance.attackInfo.counter = 16;
-            DAT_TroopValueState::instance.attackInfo.archerPointCountPrev = -1;
-            DAT_TroopValueState::instance.attackInfo.delayedWaveAssignmentCount = 0;
-            DAT_TroopValueState::instance.attackInfo.buildingDamageEventCount = 0;
-            DAT_TroopValueState::instance.attackInfo.enemyUnitsInsideCastleCount = 0;
-            for (int player = 0; player < countof(DAT_TroopValueState::instance.attackInfo.playerInfo); ++player) {
-                DAT_TroopValueState::instance.attackInfo.playerInfo[player].field22_0x3ea4 = 0;
-                DAT_TroopValueState::instance.attackInfo.playerInfo[player].field_0x3ea8 = 0;
+            DAT_LowLevelMemory.fillMemory_ByteValue(
+                sizeof(DAT_TroopValueState.attackInfo.someSinglePlayerScore[waveIndex]), 0,
+                &DAT_TroopValueState.attackInfo.someSinglePlayerScore[waveIndex]);
+            DAT_TroopValueState.attackInfo.aiTickPhase = 0;
+            DAT_TroopValueState.attackInfo.counter = 16;
+            DAT_TroopValueState.attackInfo.archerPointCountPrev = -1;
+            DAT_TroopValueState.attackInfo.delayedWaveAssignmentCount = 0;
+            DAT_TroopValueState.attackInfo.buildingDamageEventCount = 0;
+            DAT_TroopValueState.attackInfo.enemyUnitsInsideCastleCount = 0;
+            for (int player = 0; player < countof(DAT_TroopValueState.attackInfo.playerInfo); ++player) {
+                DAT_TroopValueState.attackInfo.playerInfo[player].field22_0x3ea4 = 0;
+                DAT_TroopValueState.attackInfo.playerInfo[player].field_0x3ea8 = 0;
             }
-            int randomSignpost = MACRO_CALL_MEMBER(
-                Game::GameStateStructures_Func::pickRandomAccessibleSignpostEntry, DAT_GameState::ptr)();
-            int activeSignposts
-                = MACRO_CALL_MEMBER(Game::GameStateStructures_Func::countActiveSignposts, DAT_GameState::ptr)();
+            int randomSignpost = DAT_GameState.pickRandomAccessibleSignpostEntry();
+            int activeSignposts = DAT_GameState.countActiveSignposts();
             if (signpostNumber <= activeSignposts && signpostNumber != 0) {
-                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[waveIndex] = signpostNumber - 1;
+                DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[waveIndex] = signpostNumber - 1;
             } else {
-                DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[waveIndex] = randomSignpost;
+                DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[waveIndex] = randomSignpost;
             }
-            DAT_TroopValueState::instance.attackInfo.field_0x469d4
-                = DAT_TroopValueState::instance.attackInfo.unknownSignpostRelatedArray[waveIndex];
+            DAT_TroopValueState.attackInfo.field_0x469d4
+                = DAT_TroopValueState.attackInfo.unknownSignpostRelatedArray[waveIndex];
         }
 
     }

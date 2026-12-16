@@ -32,29 +32,26 @@ namespace UI {
         int fontSizeOrWidth = 16;
         BGR24 color = 0;
         TextAlignment alignment = OpenSHC::Text::TTA_LEFT;
-        int y = DAT_MenuHandlerState::instance.y + 467;
-        int x = DAT_MenuHandlerState::instance.x + 25;
+        int y = DAT_MenuHandlerState.y + 467;
+        int x = DAT_MenuHandlerState.x + 25;
         // "Engineer's Guild"
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_ENGINEERS_GUILD, 0),
-            x, y, alignment, color, fontSizeOrWidth, keepOffsetX, blendStrengthOrFontSize);
-        MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::CheckIfEnoughGoldForLadderman)();
-        if (DAT_EnoughGoldForRequestedUnit::instance == FALSE) {
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_ENGINEERS_GUILD, 0), x, y,
+            alignment, color, fontSizeOrWidth, keepOffsetX, blendStrengthOrFontSize);
+        OpenSHC::UI::MenuItems::BuildingAndStatusMenu::CheckIfEnoughGoldForLadderman();
+        if (DAT_EnoughGoldForRequestedUnit == FALSE) {
             int blendStrength = 0;
             blendStrengthOrFontSize = 17;
             uint color2 = 0;
             fontSizeOrWidth = 400;
-            y = DAT_MenuHandlerState::instance.y + 508;
-            x = DAT_MenuHandlerState::instance.x + 90;
+            y = DAT_MenuHandlerState.y + 508;
+            x = DAT_MenuHandlerState.x + 90;
             // "You do not have enough gold for apprentices"
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderMultilineText5Unk, DAT_TextManagerObject::ptr)(
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                    DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_IN_ENGINEERS_GUILD, 1),
-                x, y, fontSizeOrWidth, color2, blendStrengthOrFontSize, blendStrength);
+            DAT_TextManagerObject.renderMultilineText5Unk(
+                DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_IN_ENGINEERS_GUILD, 1), x,
+                y, fontSizeOrWidth, color2, blendStrengthOrFontSize, blendStrength);
         }
-        MACRO_CALL_MEMBER(OpenSHC::Map::Buildings::BuildingsState_Func::createEntityForAssemblyPointsForActiveTabType,
-            DAT_BuildingsState::ptr)();
+        DAT_BuildingsState.createEntityForAssemblyPointsForActiveTabType();
     }
 
 }

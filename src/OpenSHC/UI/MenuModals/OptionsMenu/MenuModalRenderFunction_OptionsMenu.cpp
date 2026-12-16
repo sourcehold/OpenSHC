@@ -14,8 +14,8 @@ namespace UI {
             void MenuModalRenderFunction_OptionsMenu(int x, int y, int width, int height)
             {
                 // "Game Options"
-                MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawHeaderTextBanner,
-                    DAT_PencilRenderCore::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 1, x, y, width, height);
+                DAT_PencilRenderCore.drawHeaderTextBanner(
+                    OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, 1, x, y, width, height);
             }
 
         }

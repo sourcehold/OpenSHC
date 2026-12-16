@@ -18,64 +18,60 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004CACB0
     void AICState::setTargetForTribeBasedOnTargetChoiceLogic(int owner, int tribe)
     {
-        if (DAT_GameState::instance.playerDataArray[owner].aiType == 0) {
+        if (DAT_GameState.playerDataArray[owner].aiType == 0) {
             return;
         }
 
-        int const aicIndex = DAT_GameState::instance.playerDataArray[owner].aiType - 1;
+        int const aicIndex = DAT_GameState.playerDataArray[owner].aiType - 1;
 
         int targetPlayer = 0;
         int minDistance = 10000;
         int maxGold = 0;
         int minPoints = 1000000;
-        int const ownerKeepX = DAT_GameState::instance.playerDataArray[owner]
+        int const ownerKeepX = DAT_GameState.playerDataArray[owner]
                                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                                    .xEntry;
-        int const ownerKeepY = DAT_GameState::instance.playerDataArray[owner]
+        int const ownerKeepY = DAT_GameState.playerDataArray[owner]
                                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                                    .yEntry;
-        for (int player = 1; player < countof(DAT_GameState::instance.mapAndTime.playerTeams); player++) {
-            if (DAT_GameState::instance.mapAndTime.playerTeams[player]
-                == DAT_GameState::instance.mapAndTime.playerTeams[owner]) {
+        for (int player = 1; player < countof(DAT_GameState.mapAndTime.playerTeams); player++) {
+            if (DAT_GameState.mapAndTime.playerTeams[player] == DAT_GameState.mapAndTime.playerTeams[owner]) {
                 continue;
             }
-            if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(player)
-                == 0) {
+            if (DAT_UnitsState.getAliveLordForPlayer(player) == 0) {
                 continue;
             }
 
-            MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                DAT_DirectionAlgorithmState::ptr)(DAT_GameState::instance.playerDataArray[player]
-                                                      .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
-                                                      .xEntry,
-                DAT_GameState::instance.playerDataArray[player]
+            DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
+                DAT_GameState.playerDataArray[player]
+                    .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
+                    .xEntry,
+                DAT_GameState.playerDataArray[player]
                     .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                     .yEntry,
                 ownerKeepX, ownerKeepY);
 
             if (this->aics[aicIndex].TargetChoice == AIC::AITC_PLAYER) {
-                if (DAT_GameSynchronyState::instance.currentPlayerFullIDArray[player] != -1
-                    && DAT_DirectionAlgorithmState::instance.distanceHigh <= minDistance) {
-                    minDistance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                if (DAT_GameSynchronyState.currentPlayerFullIDArray[player] != -1
+                    && DAT_DirectionAlgorithmState.distanceHigh <= minDistance) {
+                    minDistance = DAT_DirectionAlgorithmState.distanceHigh;
                     targetPlayer = player;
                 }
             } else if (this->aics[aicIndex].TargetChoice == AIC::AITC_CLOSEST) {
-                if (DAT_DirectionAlgorithmState::instance.distanceHigh <= minDistance) {
-                    minDistance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                if (DAT_DirectionAlgorithmState.distanceHigh <= minDistance) {
+                    minDistance = DAT_DirectionAlgorithmState.distanceHigh;
                     targetPlayer = player;
                 }
             } else if (this->aics[aicIndex].TargetChoice == AIC::AITC_GOLD) {
-                if (DAT_GameState::instance.playerDataArray[player].currentResources[Game::Resources::RT_GOLD]
-                    >= maxGold) {
-                    maxGold
-                        = DAT_GameState::instance.playerDataArray[player].currentResources[Game::Resources::RT_GOLD];
+                if (DAT_GameState.playerDataArray[player].currentResources[Game::Resources::RT_GOLD] >= maxGold) {
+                    maxGold = DAT_GameState.playerDataArray[player].currentResources[Game::Resources::RT_GOLD];
                     targetPlayer = player;
                 }
             } else if (this->aics[aicIndex].TargetChoice == AIC::AITC_BALANCED) {
-                int const points = DAT_GameState::instance.playerDataArray[player].currentPopulation * 5
-                    + DAT_GameState::instance.playerDataArray[player].totalTroopValue
-                    + DAT_GameState::instance.playerDataArray[player].currentResources[Game::Resources::RT_GOLD] / 100
-                    + DAT_DirectionAlgorithmState::instance.distanceHigh * 2;
+                int const points = DAT_GameState.playerDataArray[player].currentPopulation * 5
+                    + DAT_GameState.playerDataArray[player].totalTroopValue
+                    + DAT_GameState.playerDataArray[player].currentResources[Game::Resources::RT_GOLD] / 100
+                    + DAT_DirectionAlgorithmState.distanceHigh * 2;
                 if (points <= minPoints) {
                     minPoints = points;
                     targetPlayer = player;
@@ -85,27 +81,24 @@ namespace AI {
 
         if (targetPlayer == 0) {
             // Fallback: pick the closest enemy with a living lord
-            for (int player = 1; player < countof(DAT_GameState::instance.mapAndTime.playerTeams); player++) {
-                if (DAT_GameState::instance.mapAndTime.playerTeams[player]
-                    == DAT_GameState::instance.mapAndTime.playerTeams[owner]) {
+            for (int player = 1; player < countof(DAT_GameState.mapAndTime.playerTeams); player++) {
+                if (DAT_GameState.mapAndTime.playerTeams[player] == DAT_GameState.mapAndTime.playerTeams[owner]) {
                     continue;
                 }
-                if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getAliveLordForPlayer, DAT_UnitsState::ptr)(player)
-                    == 0) {
+                if (DAT_UnitsState.getAliveLordForPlayer(player) == 0) {
                     continue;
                 }
 
-                MACRO_CALL_MEMBER(Map::Navigation::DirectionAlgorithmState_Func::setAxisBasedDistanceResult,
-                    DAT_DirectionAlgorithmState::ptr)(
-                    DAT_GameState::instance.playerDataArray[player]
+                DAT_DirectionAlgorithmState.setAxisBasedDistanceResult(
+                    DAT_GameState.playerDataArray[player]
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                         .xEntry,
-                    DAT_GameState::instance.playerDataArray[player]
+                    DAT_GameState.playerDataArray[player]
                         .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_CAMPGROUND]
                         .yEntry,
                     ownerKeepX, ownerKeepY);
-                if (DAT_DirectionAlgorithmState::instance.distanceHigh <= minDistance) {
-                    minDistance = DAT_DirectionAlgorithmState::instance.distanceHigh;
+                if (DAT_DirectionAlgorithmState.distanceHigh <= minDistance) {
+                    minDistance = DAT_DirectionAlgorithmState.distanceHigh;
                     targetPlayer = player;
                 }
             }
@@ -115,7 +108,7 @@ namespace AI {
             }
         }
 
-        DAT_TribesState::instance.tribes[tribe].targetPlayer_outpost = targetPlayer;
+        DAT_TribesState.tribes[tribe].targetPlayer_outpost = targetPlayer;
     }
 
 }

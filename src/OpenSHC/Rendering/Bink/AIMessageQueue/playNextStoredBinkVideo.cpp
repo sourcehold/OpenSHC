@@ -8,7 +8,7 @@ namespace Rendering {
         void AIMessageQueue::playNextStoredBinkVideo()
         {
             if (this->messagePlaying_0x0) {
-                MACRO_CALL_MEMBER(AIMessageQueue_Func::playNextStoredAIMessage, this)();
+                this->playNextStoredAIMessage();
             }
             this->storedMessages_0x924 = 0;
         }

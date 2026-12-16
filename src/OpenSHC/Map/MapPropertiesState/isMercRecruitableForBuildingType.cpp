@@ -12,7 +12,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004BB0B0
     int MapPropertiesState::isMercRecruitableForBuildingType(int buildingType)
     {
-        if (DAT_GameCore::instance.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
+        if (DAT_GameCore.gameMode_2 == OpenSHC::Game::GM_EDITOR) {
             return 1;
         }
         return this->buildingAvailabilityArray2[buildingType];

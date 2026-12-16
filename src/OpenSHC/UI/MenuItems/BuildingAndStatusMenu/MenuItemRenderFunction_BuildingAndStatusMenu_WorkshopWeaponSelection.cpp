@@ -30,57 +30,51 @@ namespace UI {
                 // One arm per weapon: a single combined condition goes on testing the other weapons and loses the
                 // match.
                 if (weapon == Game::Resources::RT_CROSSBOW) {
-                    if (!DAT_GameCore::instance.xbowProducible_logic) {
-                        DAT_ButtonUnknownZero::instance = 1;
+                    if (!DAT_GameCore.xbowProducible_logic) {
+                        DAT_ButtonUnknownZero = 1;
                         return;
                     }
                 } else if (weapon == Game::Resources::RT_PIKE) {
-                    if (!DAT_GameCore::instance.pikeProducible_logic) {
-                        DAT_ButtonUnknownZero::instance = 1;
+                    if (!DAT_GameCore.pikeProducible_logic) {
+                        DAT_ButtonUnknownZero = 1;
                         return;
                     }
                 } else if (weapon == Game::Resources::RT_SWORD) {
-                    if (!DAT_GameCore::instance.swordProducible_logic) {
-                        DAT_ButtonUnknownZero::instance = 1;
+                    if (!DAT_GameCore.swordProducible_logic) {
+                        DAT_ButtonUnknownZero = 1;
                         return;
                     }
                 } else if (weapon == Game::Resources::RT_BOW) {
-                    if (!DAT_GameCore::instance.bowProducible_logic) {
-                        DAT_ButtonUnknownZero::instance = 1;
+                    if (!DAT_GameCore.bowProducible_logic) {
+                        DAT_ButtonUnknownZero = 1;
                         return;
                     }
                 } else if (weapon == Game::Resources::RT_SPEAR) {
-                    if (!DAT_GameCore::instance.spearProducible_logic) {
-                        DAT_ButtonUnknownZero::instance = 1;
+                    if (!DAT_GameCore.spearProducible_logic) {
+                        DAT_ButtonUnknownZero = 1;
                         return;
                     }
                 } else if (weapon == Game::Resources::RT_MACE) {
-                    if (!DAT_GameCore::instance.maceProducible_logic) {
-                        DAT_ButtonUnknownZero::instance = 1;
+                    if (!DAT_GameCore.maceProducible_logic) {
+                        DAT_ButtonUnknownZero = 1;
                         return;
                     }
                 }
-                DAT_ButtonUnknownZero::instance = 0;
+                DAT_ButtonUnknownZero = 0;
                 // The weapon the workshop makes now shows its pressed picture.
-                if (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
-                        .weaponRelated
-                    == weapon) {
+                if (DAT_GameState.playerDataArray[DAT_GameSynchronyState.currentPlayerSlotID].weaponRelated == weapon) {
                     pictureOffset = 1;
                 }
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
                 ButtonGmData* const buttonGmData
-                    = &DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance];
-                MACRO_CALL_MEMBER(Drawing::TextureRenderCore_Func::renderGM, DAT_TextureRenderCoreObject::ptr)(
-                    (DE::SHCDE::eGM)buttonGmData->gmId_0x0,
-                    MACRO_CALL_MEMBER(Drawing::ButtonGmData_Func::getPictureNumberInGm, buttonGmData)(
-                        DAT_ButtonCurrentlyInteracting::instance)
-                        + pictureOffset,
-                    DAT_ButtonX::instance, DAT_ButtonY::instance);
-                DAT_CurrentButtonPictureInGm::instance
-                    = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                          .pictureInGm_0x4
+                    = &DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex];
+                DAT_TextureRenderCoreObject.renderGM((DE::SHCDE::eGM)buttonGmData->gmId_0x0,
+                    buttonGmData->getPictureNumberInGm(DAT_ButtonCurrentlyInteracting) + pictureOffset, DAT_ButtonX,
+                    DAT_ButtonY);
+                DAT_CurrentButtonPictureInGm
+                    = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4
                     + pictureOffset;
-                DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+                DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
             }
 
         }

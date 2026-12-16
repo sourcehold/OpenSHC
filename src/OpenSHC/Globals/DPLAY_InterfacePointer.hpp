@@ -11,11 +11,9 @@
 #include "dplay.h"
 
 // GLOBAL: STRONGHOLDCRUSADER 0x00DF3D18
-// StructResolver::Instance<IDirectPlay4 *,14630168>::instance
+// OpenSHC::DPLAY_InterfacePointer
 
 namespace OpenSHC {
 
-MACRO_STRUCT_RESOLVER(IDirectPlay4*, false, Address::SHC_3BB0A8C1_0x00DF3D18) DPLAY_InterfacePointer;
+extern IDirectPlay4* DPLAY_InterfacePointer;
 } // namespace OpenSHC
-
-MACRO_STRUCT_INSTANCE(Address::SHC_3BB0A8C1_0x00DF3D18);

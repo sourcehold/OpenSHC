@@ -15,7 +15,7 @@ namespace Audio {
 
             for (int i = 0; i < 5; ++i) {
                 this->streamFlagsUnkAndLoopCount_0x34[i] &= ~FLAG_SOUND_UNINTERRUPTABLE;
-                MACRO_CALL_MEMBER(SoundSystem_Func::endSoundStream, this)((SHC_SoundStream)i);
+                this->endSoundStream((SHC_SoundStream)i);
             }
 
             for (int i = 1; i < 32; ++i) {

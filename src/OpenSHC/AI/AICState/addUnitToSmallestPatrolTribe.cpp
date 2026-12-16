@@ -13,15 +13,14 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D2730
     void AICState::addUnitToSmallestPatrolTribe(int unitID)
     {
-        int const owner = DAT_UnitsState::instance.units[unitID].owner;
-        if (DAT_GameState::instance.playerDataArray[owner].aiType == AITA_NULL)
+        int const owner = DAT_UnitsState.units[unitID].owner;
+        if (DAT_GameState.playerDataArray[owner].aiType == AITA_NULL)
             return;
-        int const aicIndex = DAT_GameState::instance.playerDataArray[owner].aiType - 1;
+        int const aicIndex = DAT_GameState.playerDataArray[owner].aiType - 1;
 
-        DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType = 4;
-        int const tribeID = MACRO_CALL_MEMBER(AICState_Func::getSmallestPatrolTribe, this)(
-            owner, this->aics[aicIndex].OuterPatrolGroupsCount);
-        MACRO_CALL_MEMBER(Map::Units::TribesState_Func::addUnitToTribe, DAT_TribesState::ptr)(unitID, tribeID);
+        DAT_UnitsState.units[unitID].aiUnitBehaviourType = 4;
+        int const tribeID = this->getSmallestPatrolTribe(owner, this->aics[aicIndex].OuterPatrolGroupsCount);
+        DAT_TribesState.addUnitToTribe(unitID, tribeID);
     }
 }
 }

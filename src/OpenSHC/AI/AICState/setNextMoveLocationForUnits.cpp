@@ -17,21 +17,19 @@ namespace AI {
     void AICState::setNextMoveLocationForUnits(int playerID)
     {
         int const organismID
-            = DAT_TileMapState::instance.OrganismLayer
-                  [DAT_ViewportRenderState::instance
-                          .translationMatrix[DAT_GameState::instance.playerDataArray[playerID].shortestDistanceY]
-                          .addXgetTile
-                      + DAT_GameState::instance.playerDataArray[playerID].shortestDistanceX];
+            = DAT_TileMapState
+                  .OrganismLayer[DAT_ViewportRenderState
+                                     .translationMatrix[DAT_GameState.playerDataArray[playerID].shortestDistanceY]
+                                     .addXgetTile
+                      + DAT_GameState.playerDataArray[playerID].shortestDistanceX];
         if (organismID != 0) {
-            MACRO_CALL_MEMBER(Map::LandscapeState_Func::removeTree, DAT_LandscapeState::ptr)(organismID);
+            DAT_LandscapeState.removeTree(organismID);
         }
 
-        MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::findLinkageBasedPathOrWalkRadius,
-            DAT_PathFindingState::ptr)(DAT_GameState::instance.playerDataArray[playerID].shortestDistanceX,
-            DAT_GameState::instance.playerDataArray[playerID].shortestDistanceY, -1, -1, 4000, FALSE);
-        MACRO_CALL_MEMBER(Map::Navigation::PathFindingState_Func::setDestinationPairsBasedOnPreviousSearch,
-            DAT_PathFindingState::ptr)(
-            playerID - 1, DAT_GameState::instance.playerDataArray[playerID].attackedPlayerID);
+        DAT_PathFindingState.findLinkageBasedPathOrWalkRadius(DAT_GameState.playerDataArray[playerID].shortestDistanceX,
+            DAT_GameState.playerDataArray[playerID].shortestDistanceY, -1, -1, 4000, FALSE);
+        DAT_PathFindingState.setDestinationPairsBasedOnPreviousSearch(
+            playerID - 1, DAT_GameState.playerDataArray[playerID].attackedPlayerID);
     }
 
 }

@@ -12,8 +12,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00455250
         void TextureRenderCore::transformUncompressedImageWithMarkerUnkToRGB565(int imageIndex)
         {
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::transformRawWithMarkerUnkToRGB555To565,
-                this)(DAT_GMImageOffsets::instance[imageIndex], DAT_GMImageSizes::instance[imageIndex]);
+            this->transformRawWithMarkerUnkToRGB555To565(DAT_GMImageOffsets[imageIndex], DAT_GMImageSizes[imageIndex]);
         }
 
     }

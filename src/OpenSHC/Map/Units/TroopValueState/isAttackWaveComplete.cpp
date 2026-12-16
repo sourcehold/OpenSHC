@@ -14,9 +14,9 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x00518350
         BOOLEnum TroopValueState::isAttackWaveComplete()
         {
-            for (int i = 0; i < countof(DAT_TroopValueState::instance.attackInfo.nof_tribes); ++i) {
-                if (DAT_TroopValueState::instance.attackInfo.nof_tribes[i] != 0
-                    && DAT_TroopValueState::instance.attackInfo.value3Array01[i] != Map::Enums::AWS_ENDED) {
+            for (int i = 0; i < countof(DAT_TroopValueState.attackInfo.nof_tribes); ++i) {
+                if (DAT_TroopValueState.attackInfo.nof_tribes[i] != 0
+                    && DAT_TroopValueState.attackInfo.value3Array01[i] != Map::Enums::AWS_ENDED) {
                     return FALSE;
                 }
             }

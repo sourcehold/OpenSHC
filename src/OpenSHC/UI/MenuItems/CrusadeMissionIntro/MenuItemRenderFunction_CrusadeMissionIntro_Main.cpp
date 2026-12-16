@@ -19,26 +19,26 @@ namespace UI {
         {
             // the trail is finished once its progress reaches its length: 20, 30 and 50 missions
             BOOLEnum trailComplete = FALSE;
-            DAT_ButtonUnknownZero::instance = FALSE;
-            if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_EXTREME) {
-                if (DAT_GameCore::instance.extremeTrailProgress >= 20) {
+            DAT_ButtonUnknownZero = FALSE;
+            if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_EXTREME) {
+                if (DAT_GameCore.extremeTrailProgress >= 20) {
                     trailComplete = TRUE;
                 }
-            } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
-                if (DAT_GameCore::instance.warchestTrailProgress >= 30) {
+            } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_WARCHEST) {
+                if (DAT_GameCore.warchestTrailProgress >= 30) {
                     trailComplete = TRUE;
                 }
-            } else if (DAT_GameCore::instance.currentTrailType == OpenSHC::Game::TT_FIRST_EDITION) {
-                if (DAT_GameCore::instance.skirmishTrailProgress >= 50) {
+            } else if (DAT_GameCore.currentTrailType == OpenSHC::Game::TT_FIRST_EDITION) {
+                if (DAT_GameCore.skirmishTrailProgress >= 50) {
                     trailComplete = TRUE;
                 }
             }
             if (button == 10 && trailComplete) {
-                DAT_ButtonUnknownZero::instance = TRUE;
-                DAT_ButtonCurrentlyInteracting::instance = FALSE;
+                DAT_ButtonUnknownZero = TRUE;
+                DAT_ButtonCurrentlyInteracting = FALSE;
             }
-            MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
-                    MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+            OpenSHC::UI::MenuItems::General::
+                MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
         }
 
     }

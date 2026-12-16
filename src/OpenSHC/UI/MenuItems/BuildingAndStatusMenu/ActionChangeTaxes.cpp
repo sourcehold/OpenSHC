@@ -9,7 +9,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x00465800
         void BuildingAndStatusMenu::ActionChangeTaxes(int playerID, int taxesSetting)
         {
-            DAT_GameState::instance.playerDataArray[playerID].taxesSetting = taxesSetting;
+            DAT_GameState.playerDataArray[playerID].taxesSetting = taxesSetting;
         }
 
     }

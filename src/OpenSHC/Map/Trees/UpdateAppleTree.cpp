@@ -10,129 +10,124 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F26C0
     void Trees::UpdateAppleTree()
     {
-        if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stage < 6) {
-            DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stageTracker += 1;
-            if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stageTracker
-                >= DAT_OrganismDefinedData::instance
-                    .TreeStageLevels[TT_TREE_APPLE]
-                                    [DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stage + 1]) {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stageTracker = 0;
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stage += 1;
-                if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stage > 5) {
-                    DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stage = 0;
+        if (DAT_LandscapeState.trees[DAT_CurrentTreeID].stage < 6) {
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].stageTracker += 1;
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].stageTracker >= DAT_OrganismDefinedData
+                    .TreeStageLevels[TT_TREE_APPLE][DAT_LandscapeState.trees[DAT_CurrentTreeID].stage + 1]) {
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].stageTracker = 0;
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].stage += 1;
+                if (DAT_LandscapeState.trees[DAT_CurrentTreeID].stage > 5) {
+                    DAT_LandscapeState.trees[DAT_CurrentTreeID].stage = 0;
                 }
             }
-            int const color = DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].rng1 & 7;
-            DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = color;
-            if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stage == 0
-                && DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stageTracker < 250) {
+            int const color = DAT_LandscapeState.trees[DAT_CurrentTreeID].rng1 & 7;
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = color;
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].stage == 0
+                && DAT_LandscapeState.trees[DAT_CurrentTreeID].stageTracker < 250) {
                 if (color == 0) {
-                    DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 2;
+                    DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 2;
                 } else if (color == 1) {
-                    DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 4;
+                    DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 4;
                 } else if (color == 3) {
-                    DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 5;
+                    DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 5;
                 } else {
-                    DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 7;
+                    DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 7;
                 }
-            } else if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stage == 5) {
+            } else if (DAT_LandscapeState.trees[DAT_CurrentTreeID].stage == 5) {
                 if (color == 0) {
-                    DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 2;
+                    DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 2;
                 } else if (color == 1) {
-                    DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 4;
+                    DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 4;
                 } else if (color == 3) {
-                    DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 5;
+                    DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 5;
                 } else {
-                    DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 7;
+                    DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 7;
                 }
             } else if (color == 2) {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 0;
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 0;
             } else if (color == 4) {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 1;
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 1;
             } else if (color == 5) {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 3;
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 3;
             } else {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 6;
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 6;
             }
         } else {
-            DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].appleTreeColorVariation = 0;
-            DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stageTracker += 1;
-            if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stageTracker > 1200) {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].state = 3;
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].appleTreeColorVariation = 0;
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].stageTracker += 1;
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].stageTracker > 1200) {
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].state = 3;
             }
         }
-        if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].flag) {
-            if ((char)DAT_OrganismDefinedData::instance
-                    .Tree_1_B[DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex]
+        if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
+            if ((char)DAT_OrganismDefinedData.Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                 <= 0) {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex = 0;
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].flag
-                    = DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].one == 2;
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex = 0;
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].flag = DAT_LandscapeState.trees[DAT_CurrentTreeID].one == 2;
             }
-        } else if ((char)DAT_OrganismDefinedData::instance
-                       .Tree_1_A[DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex]
+        } else if ((char)
+                       DAT_OrganismDefinedData.Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
             <= 0) {
-            DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex = 0;
-            DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].flag
-                = DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].one == 2;
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex = 0;
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].flag = DAT_LandscapeState.trees[DAT_CurrentTreeID].one == 2;
         }
-        switch (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].stage) {
+        switch (DAT_LandscapeState.trees[DAT_CurrentTreeID].stage) {
         case 0:
         case 6:
-            if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].flag) {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameUnk
-                    = (char)DAT_OrganismDefinedData::instance.Tree_1_B
-                          [DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex];
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                    = (char)DAT_OrganismDefinedData
+                          .Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex];
             } else {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameUnk
-                    = (char)DAT_OrganismDefinedData::instance.Tree_1_A
-                          [DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex];
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                    = (char)DAT_OrganismDefinedData
+                          .Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex];
             }
             break;
         case 1:
-            if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].flag) {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameUnk
-                    = (char)DAT_OrganismDefinedData::instance
-                          .Tree_1_B[DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex]
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                    = (char)DAT_OrganismDefinedData
+                          .Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 25;
             } else {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameUnk
-                    = (char)DAT_OrganismDefinedData::instance
-                          .Tree_1_A[DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex]
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                    = (char)DAT_OrganismDefinedData
+                          .Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 25;
             }
             break;
         case 2:
         case 4:
         case 5:
-            if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].flag) {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameUnk
-                    = (char)DAT_OrganismDefinedData::instance
-                          .Tree_1_B[DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex]
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                    = (char)DAT_OrganismDefinedData
+                          .Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 75;
             } else {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameUnk
-                    = (char)DAT_OrganismDefinedData::instance
-                          .Tree_1_A[DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex]
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                    = (char)DAT_OrganismDefinedData
+                          .Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 75;
             }
             break;
         case 3:
-            if (DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].flag) {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameUnk
-                    = (char)DAT_OrganismDefinedData::instance
-                          .Tree_1_B[DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex]
+            if (DAT_LandscapeState.trees[DAT_CurrentTreeID].flag) {
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                    = (char)DAT_OrganismDefinedData
+                          .Tree_1_B[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 50;
             } else {
-                DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameUnk
-                    = (char)DAT_OrganismDefinedData::instance
-                          .Tree_1_A[DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameIndex]
+                DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk
+                    = (char)DAT_OrganismDefinedData
+                          .Tree_1_A[DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameIndex]
                     + 50;
             }
             break;
         }
-        if (DAT_LandscapeState::instance.field_0x0 != 0) {
-            DAT_LandscapeState::instance.trees[DAT_CurrentTreeID::instance].animationFrameUnk = 0;
+        if (DAT_LandscapeState.field_0x0 != 0) {
+            DAT_LandscapeState.trees[DAT_CurrentTreeID].animationFrameUnk = 0;
         }
     }
 

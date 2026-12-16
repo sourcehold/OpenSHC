@@ -15,9 +15,9 @@ namespace Audio {
                 this->DAT_SoundStructures[i].samplePan = 64;
             }
             this->DAT_SFXCounter1 = 0;
-            MACRO_CALL_MEMBER(SFXState_Func::Constructor_SFXState_resetAmbientEventCounters, this)();
+            this->Constructor_SFXState_resetAmbientEventCounters();
             this->highestSFXCounter = 0;
-            MACRO_CALL(Audio_Func::ResetGreatestLordGenieSpeechState)();
+            Audio::ResetGreatestLordGenieSpeechState();
         }
 
         // FUNCTION: STRONGHOLDCRUSADER 0x0044A050

@@ -11,26 +11,23 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D1950
     void AICState::aiRegisterTribeAndAssignTarget(int tribeID, int tribeUID)
     {
-        if (DAT_TribesState::instance.tribes[tribeID].size > 0) {
-            if (DAT_GameState::instance.playerDataArray[DAT_TribesState::instance.tribes[tribeID].owner].aiType
-                == OpenSHC::AI::AIT_NULL)
+        if (DAT_TribesState.tribes[tribeID].size > 0) {
+            if (DAT_GameState.playerDataArray[DAT_TribesState.tribes[tribeID].owner].aiType == OpenSHC::AI::AIT_NULL)
                 return;
 
             for (int i = 0; i < countof(this->tribeIDArray); i++) {
                 int existingTribeID = this->tribeIDArray[i];
-                if (existingTribeID != 0
-                    && DAT_TribesState::instance.tribes[existingTribeID].uid == this->tribeUIDArray[i])
+                if (existingTribeID != 0 && DAT_TribesState.tribes[existingTribeID].uid == this->tribeUIDArray[i])
                     continue;
 
                 this->tribeIDArray[i] = tribeID;
                 this->tribeUIDArray[i] = tribeUID;
-                MACRO_CALL_MEMBER(OpenSHC::AI::AICState_Func::setTargetForTribeBasedOnTargetChoiceLogic, this)(
-                    DAT_TribesState::instance.tribes[tribeID].owner, tribeID);
+                this->setTargetForTribeBasedOnTargetChoiceLogic(DAT_TribesState.tribes[tribeID].owner, tribeID);
                 return;
             }
             return;
         }
-        DAT_TribesState::instance.tribes[tribeID].tribeState = 3;
+        DAT_TribesState.tribes[tribeID].tribeState = 3;
     }
 
 }

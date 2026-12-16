@@ -29,8 +29,7 @@ namespace UI {
         void SelectCrusade::MenuItemActionHandler_SelectCrusade_Main(int buttonID, ...)
         {
             if (buttonID == -1) {
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_MAIN_MENU, 0);
                 return;
             }
             if (buttonID != 1 && buttonID != 3 && buttonID != 4) {
@@ -38,44 +37,37 @@ namespace UI {
                     return;
                 }
                 // button 2: custom skirmish
-                DAT_GameCore::instance.isSkirmishTrail = FALSE;
-                DAT_GameSynchronyState::instance.field_0x106ee4 = 1;
-                DAT_GameCore::instance.menuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
-                MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                    OpenSHC::UI::Enums::MVT_LOBBY_MENU, 0);
-                MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::InitSkirmishLobbyData)();
-                Menu_LobbyMenu::instance.thousand = 0;
-                MACRO_CALL_MEMBER(
-                    OpenSHC::Synchrony::GameSynchronyState_Func::setupSkirmishLobby, DAT_GameSynchronyState::ptr)();
-                DAT_GameSynchronyState::instance.isHost = TRUE;
-                DAT_GameSynchronyState::instance.currentGameMode = OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER;
-                DAT_GameSynchronyState::instance.DPLAYX_ReceivedPlayerID = 1;
-                DAT_GameCore::instance.gameMode_2 = OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER;
-                MACRO_CALL(OpenSHC::OS_Func::_memset)(DAT_GameSynchronyState::instance.DAT_PlayerNames, 0,
-                    sizeof(DAT_GameSynchronyState::instance.DAT_PlayerNames));
+                DAT_GameCore.isSkirmishTrail = FALSE;
+                DAT_GameSynchronyState.field_0x106ee4 = 1;
+                DAT_GameCore.menuTabToSwitchTo.tabType = OpenSHC::UI::Enums::BASMTT_NONE;
+                DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_LOBBY_MENU, 0);
+                OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData();
+                Menu_LobbyMenu.thousand = 0;
+                DAT_GameSynchronyState.setupSkirmishLobby();
+                DAT_GameSynchronyState.isHost = TRUE;
+                DAT_GameSynchronyState.currentGameMode = OpenSHC::Game::GM_SKIRMISH_SINGLE_PLAYER;
+                DAT_GameSynchronyState.DPLAYX_ReceivedPlayerID = 1;
+                DAT_GameCore.gameMode_2 = OpenSHC::Game::GM_SKIRMISH_AND_MULTIPLAYER;
+                OpenSHC::OS::_memset(
+                    DAT_GameSynchronyState.DAT_PlayerNames, 0, sizeof(DAT_GameSynchronyState.DAT_PlayerNames));
                 // the player's name
-                strcpy(DAT_GameSynchronyState::instance.DAT_PlayerNames[1],
-                    MACRO_CALL_MEMBER(
-                        OpenSHC::Text::UserTextHandler_Func::getTextArrayPointer, DAT_UserTextHandlerState::ptr)(0));
-                DAT_GameSynchronyState::instance.currentPlayerSlotID = 0;
-                MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::queueCommand,
-                    DAT_GameSynchronyState::ptr)(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
-                for (int slot = 0; slot < countof(DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue);
-                    ++slot) {
-                    DAT_GameSynchronyState::instance.DAT_PlayerSlotArraySomeValue[slot] = 1;
+                strcpy(DAT_GameSynchronyState.DAT_PlayerNames[1], DAT_UserTextHandlerState.getTextArrayPointer(0));
+                DAT_GameSynchronyState.currentPlayerSlotID = 0;
+                DAT_GameSynchronyState.queueCommand(OpenSHC::Synchrony::GCT_ASK_FOR_SLOT_ASSIGNMENT);
+                for (int slot = 0; slot < countof(DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue); ++slot) {
+                    DAT_GameSynchronyState.DAT_PlayerSlotArraySomeValue[slot] = 1;
                 }
                 return;
             }
-            DAT_GameCore::instance.gameSuspended = 0;
+            DAT_GameCore.gameSuspended = 0;
             if (buttonID == 4) {
-                DAT_GameCore::instance.currentTrailType = OpenSHC::Game::TT_EXTREME;
+                DAT_GameCore.currentTrailType = OpenSHC::Game::TT_EXTREME;
             } else if (buttonID == 3) {
-                DAT_GameCore::instance.currentTrailType = OpenSHC::Game::TT_WARCHEST;
+                DAT_GameCore.currentTrailType = OpenSHC::Game::TT_WARCHEST;
             } else {
-                DAT_GameCore::instance.currentTrailType = OpenSHC::Game::TT_FIRST_EDITION;
+                DAT_GameCore.currentTrailType = OpenSHC::Game::TT_FIRST_EDITION;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Game::GameCore_Func::switchToMenuView, DAT_GameCore::ptr)(
-                OpenSHC::UI::Enums::MVT_CRUSADE_MAP, 0);
+            DAT_GameCore.switchToMenuView(OpenSHC::UI::Enums::MVT_CRUSADE_MAP, 0);
         }
 
     }

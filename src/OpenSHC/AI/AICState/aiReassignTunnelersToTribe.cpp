@@ -13,22 +13,21 @@ namespace AI {
     // FUNCTION: STRONGHOLDCRUSADER 0x004D40B0
     void AICState::aiReassignTunnelersToTribe(int playerID)
     {
-        for (int unitID = 1; unitID < DAT_UnitsState::instance.maxUnitCount; unitID++) {
-            if (DAT_UnitsState::instance.units[unitID].logicalState != Map::Units::ULS_NORMAL)
+        for (int unitID = 1; unitID < DAT_UnitsState.maxUnitCount; unitID++) {
+            if (DAT_UnitsState.units[unitID].logicalState != Map::Units::ULS_NORMAL)
                 continue;
-            if (DAT_UnitsState::instance.units[unitID].owner != playerID)
+            if (DAT_UnitsState.units[unitID].owner != playerID)
                 continue;
-            if (DAT_UnitsState::instance.units[unitID].dying != 0)
+            if (DAT_UnitsState.units[unitID].dying != 0)
                 continue;
-            if (DAT_UnitsState::instance.units[unitID].unitType != Map::Units::UT_TUNNELER)
+            if (DAT_UnitsState.units[unitID].unitType != Map::Units::UT_TUNNELER)
                 continue;
-            if (DAT_UnitsState::instance.units[unitID].aiUnitBehaviourType != OpenSHC::AI::AIUBT_TUNNELING)
+            if (DAT_UnitsState.units[unitID].aiUnitBehaviourType != OpenSHC::AI::AIUBT_TUNNELING)
                 continue;
 
-            if (DAT_UnitsState::instance.units[unitID].tribeID != 0)
-                MACRO_CALL_MEMBER(Map::Units::TribesState_Func::removeUnitFromTribe, DAT_TribesState::ptr)(
-                    unitID, DAT_UnitsState::instance.units[unitID].tribeID);
-            MACRO_CALL_MEMBER(AICState_Func::addUnitToItsTribe, this)(unitID, 15);
+            if (DAT_UnitsState.units[unitID].tribeID != 0)
+                DAT_TribesState.removeUnitFromTribe(unitID, DAT_UnitsState.units[unitID].tribeID);
+            this->addUnitToItsTribe(unitID, 15);
         }
     }
 }

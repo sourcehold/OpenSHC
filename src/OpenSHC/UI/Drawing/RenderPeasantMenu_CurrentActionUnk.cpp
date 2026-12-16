@@ -18,58 +18,49 @@ namespace UI {
     void Drawing::RenderPeasantMenu_CurrentActionUnk(int unitID, int xPos, int yPos)
     {
         ResourceType resource;
-        int const actionText
-            = MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::getUnitStateTextParameterAndResourceType,
-                DAT_UnitsState::ptr)(unitID, &resource);
+        int const actionText = DAT_UnitsState.getUnitStateTextParameterAndResourceType(unitID, &resource);
         if (actionText <= 0) {
             return;
         }
         if (actionText == 10) {
             if (resource > 0) {
                 // "Taking"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 101),
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 101),
                     xPos, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GOODS, resource),
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GOODS, resource),
                     xPos + 5, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 102),
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 102),
                     xPos + 10, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
                 return;
             }
         } else if (actionText == 6) {
             if (resource > 0) {
                 // "Returning with"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 100),
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 100),
                     xPos, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GOODS, resource),
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_GOODS, resource),
                     xPos + 5, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE, 0);
                 return;
             }
         } else if (actionText == 9) {
             if (resource > 0) {
                 // "Going to get"
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 103),
+                DAT_TextManagerObject.renderTextToScreen(
+                    DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, 103),
                     xPos, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderText2, DAT_TextManagerObject::ptr)(
+                DAT_TextManagerObject.renderText2(
                     OpenSHC::DE::SHCDE::TEXT_GOODS, resource, xPos + 5, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, TRUE);
                 return;
             }
         }
-        MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, actionText),
-            xPos, yPos, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
+        DAT_TextManagerObject.renderTextToScreen(
+            DAT_TextManagerObject.getTextStringInGroupAtOffset(OpenSHC::DE::SHCDE::TEXT_UNIT_ACTIONS, actionText), xPos,
+            yPos, OpenSHC::Text::TTA_LEFT, 0, 18, FALSE, 0);
     }
 
 }

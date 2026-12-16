@@ -13,7 +13,7 @@ namespace Map {
             this->units[unitID].movementCooldown = 0;
             this->units[unitID].movementRelated = 8;
             this->units[unitID].unknownTestAgainst0_2 = 1;
-            MACRO_CALL_MEMBER(OpenSHC::Map::Units::UnitsState_Func::setupUnitSharingCurrentTilePosition, this)(unitID);
+            this->setupUnitSharingCurrentTilePosition(unitID);
         }
 
     }

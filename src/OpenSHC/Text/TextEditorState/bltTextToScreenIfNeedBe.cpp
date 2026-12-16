@@ -11,16 +11,15 @@ namespace Text {
     // FUNCTION: STRONGHOLDCRUSADER 0x0045D690
     void TextEditorState::bltTextToScreenIfNeedBe()
     {
-        if (!DAT_TextEditorState::instance.field_0x23960) {
+        if (!DAT_TextEditorState.field_0x23960) {
             return;
         }
         if (this->savedMenuViewType == UI::Enums::MVT_MAP_EDITOR_LANDSCAPING
             || this->savedMenuViewType == UI::Enums::MVT_BUILD_MENU
             || this->savedMenuViewType == UI::Enums::MVT_BUILDING_AND_STATUS_MENU) {
-            MACRO_CALL_MEMBER(UI::Drawing::WindowAndDirectDraw_Func::bltMapGameSurfaceToScreenMenuSurfaceComplete,
-                DAT_WindowAndDirectDraw::ptr)();
+            DAT_WindowAndDirectDraw.bltMapGameSurfaceToScreenMenuSurfaceComplete();
         }
-        DAT_TextEditorState::instance.field_0x23960 = FALSE;
+        DAT_TextEditorState.field_0x23960 = FALSE;
     }
 
 }

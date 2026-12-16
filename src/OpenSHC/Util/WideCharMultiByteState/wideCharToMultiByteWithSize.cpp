@@ -9,8 +9,8 @@ namespace Util {
     int WideCharMultiByteState::wideCharToMultiByteWithSize(
         LPSTR lpMultiByteStr, LPWSTR lpWideCharStr, int numOfSymbols)
     {
-        int const _numOfBytesWritten = WideCharToMultiByte(DAT_TextManagerObject::instance.codePage, NULL,
-            lpWideCharStr, numOfSymbols, lpMultiByteStr, numOfSymbols, NULL, NULL);
+        int const _numOfBytesWritten = WideCharToMultiByte(DAT_TextManagerObject.codePage, NULL, lpWideCharStr,
+            numOfSymbols, lpMultiByteStr, numOfSymbols, NULL, NULL);
         lpMultiByteStr[numOfSymbols] = '\0';
         return _numOfBytesWritten;
     }

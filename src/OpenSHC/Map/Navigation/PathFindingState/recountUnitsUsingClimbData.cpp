@@ -24,13 +24,13 @@ namespace Map {
                 if (unitID != 0) {
                     int* const slotUnitUID = &this->climbData[climbDataID].unitUIDs[slot];
                     int const unitUID = *slotUnitUID;
-                    if (DAT_UnitsState::instance.units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
+                    if (DAT_UnitsState.units[unitID].logicalState != OpenSHC::Map::Units::ULS_NORMAL) {
                         *slotUnitID = 0;
                         *slotUnitUID = 0;
-                    } else if (DAT_UnitsState::instance.units[unitID].uid != unitUID) {
+                    } else if (DAT_UnitsState.units[unitID].uid != unitUID) {
                         *slotUnitID = 0;
                         *slotUnitUID = 0;
-                    } else if (DAT_UnitsState::instance.units[unitID].climbDataID != climbDataID) {
+                    } else if (DAT_UnitsState.units[unitID].climbDataID != climbDataID) {
                         *slotUnitID = 0;
                         *slotUnitUID = 0;
                     } else {

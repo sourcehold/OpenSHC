@@ -16,15 +16,15 @@ namespace Game {
         for (int playerID = 1; playerID < 9; ++playerID) {
             this->playerDataArray[playerID].availableHorses = 0;
         }
-        for (int buildingID = 1; buildingID < DAT_BuildingsState::instance.maxBuildingsCount; ++buildingID) {
-            if (DAT_BuildingsState::instance.buildings[buildingID].logicalState != (BuildingLogicalState)0
-                && DAT_BuildingsState::instance.buildings[buildingID].logicalState != Map::Buildings::BLS_REMOVE
-                && DAT_BuildingsState::instance.buildings[buildingID].buildingType == Map::Buildings::BT_STABLES) {
+        for (int buildingID = 1; buildingID < DAT_BuildingsState.maxBuildingsCount; ++buildingID) {
+            if (DAT_BuildingsState.buildings[buildingID].logicalState != (BuildingLogicalState)0
+                && DAT_BuildingsState.buildings[buildingID].logicalState != Map::Buildings::BLS_REMOVE
+                && DAT_BuildingsState.buildings[buildingID].buildingType == Map::Buildings::BT_STABLES) {
                 // number of animals - number of animals in use (horses)
-                this->playerDataArray[DAT_BuildingsState::instance.buildings[buildingID].owner].availableHorses
-                    = this->playerDataArray[DAT_BuildingsState::instance.buildings[buildingID].owner].availableHorses
-                    + (DAT_BuildingsState::instance.buildings[buildingID].numberOfAnimals
-                        - DAT_BuildingsState::instance.buildings[buildingID].randomOutpostField);
+                this->playerDataArray[DAT_BuildingsState.buildings[buildingID].owner].availableHorses
+                    = this->playerDataArray[DAT_BuildingsState.buildings[buildingID].owner].availableHorses
+                    + (DAT_BuildingsState.buildings[buildingID].numberOfAnimals
+                        - DAT_BuildingsState.buildings[buildingID].randomOutpostField);
             }
         }
     }

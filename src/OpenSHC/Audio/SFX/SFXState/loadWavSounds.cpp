@@ -39,8 +39,7 @@ namespace Audio {
                     if (!strcmp(variation, s_Null_wav_005a4cf8))
                         break;
 
-                    int soundID = MACRO_CALL_MEMBER(
-                        MSS::SoundSystem_Func::loadSoundFileAndGetIndex, DAT_SoundSystemState::ptr)(variation);
+                    int soundID = DAT_SoundSystemState.loadSoundFileAndGetIndex(variation);
 
                     if (soundID < 0)
                         break;
@@ -59,11 +58,9 @@ namespace Audio {
                 ++soundStructure2Index;
                 int loadingBar = soundStructure2Index * 80;
 
-                IO::Graphics::GmID currentGmId
-                    = (IO::Graphics::GmID)(loadingBar / 270 + DAT_LoadingBarProgress::instance);
+                IO::Graphics::GmID currentGmId = (IO::Graphics::GmID)(loadingBar / 270 + DAT_LoadingBarProgress);
 
-                MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::drawLoadingBarUnk,
-                    DAT_TextureRenderCoreObject::ptr)(currentGmId, DAT_LoadingBarProgress::instance + 180);
+                DAT_TextureRenderCoreObject.drawLoadingBarUnk(currentGmId, DAT_LoadingBarProgress + 180);
             }
         }
 

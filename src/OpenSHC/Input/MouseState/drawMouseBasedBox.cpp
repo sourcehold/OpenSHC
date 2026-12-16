@@ -13,11 +13,11 @@ namespace Input {
     // FUNCTION: STRONGHOLDCRUSADER 0x00472A90
     void MouseState::drawMouseBasedBox()
     {
-        if (!DAT_MouseState::instance.selectionBoxState) {
+        if (!DAT_MouseState.selectionBoxState) {
             return;
         }
-        if (!DAT_MouseState::instance.leftClickState && !DAT_MouseState::instance.draggingStopped) {
-            MACRO_CALL_MEMBER(MouseState_Func::resetMouseCursorState, this)();
+        if (!DAT_MouseState.leftClickState && !DAT_MouseState.draggingStopped) {
+            this->resetMouseCursorState();
             return;
         }
         int const left = this->previousSelectionBox.left;
@@ -25,14 +25,12 @@ namespace Input {
         int const top = this->previousSelectionBox.top;
         int const bottom = this->previousSelectionBox.bottom;
 
-        DAT_PencilRenderCore::instance.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
-        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-            left, top, right, bottom, COL_BLACK::instance.shortValue);
+        DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_MAP_GAME;
+        DAT_PencilRenderCore.drawBorderBox(left, top, right, bottom, COL_BLACK.shortValue);
 
-        MACRO_CALL_MEMBER(UI::Drawing::PencilRenderCore_Func::drawBorderBox, DAT_PencilRenderCore::ptr)(
-            left + 1, top + 1, right - 1, bottom - 1, COL_WHITE::instance.shortValue);
+        DAT_PencilRenderCore.drawBorderBox(left + 1, top + 1, right - 1, bottom - 1, COL_WHITE.shortValue);
 
-        DAT_PencilRenderCore::instance.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
+        DAT_PencilRenderCore.surfaceTarget = Rendering::Enums::RT_SCREEN_MENU;
     }
 
 }

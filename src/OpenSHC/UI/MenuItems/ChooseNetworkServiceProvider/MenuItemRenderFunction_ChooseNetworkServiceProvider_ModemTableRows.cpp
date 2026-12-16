@@ -22,26 +22,22 @@ namespace UI {
         void ChooseNetworkServiceProvider::MenuItemRenderFunction_ChooseNetworkServiceProvider_ModemTableRows(
             int row, ...)
         {
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawTableCellBackground,
-                DAT_PencilRenderCore::ptr)(row == DAT_GameSynchronyState::instance.modemScrollbarIndex, row, 0);
-            DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
-            if (DAT_GameSynchronyState::instance.modemScrollBarOffset + row
-                >= DAT_GameSynchronyState::instance.modemScrollbarCount) {
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
+            DAT_PencilRenderCore.drawTableCellBackground(row == DAT_GameSynchronyState.modemScrollbarIndex, row, 0);
+            DAT_TextureRenderCoreObject.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;
+            if (DAT_GameSynchronyState.modemScrollBarOffset + row >= DAT_GameSynchronyState.modemScrollbarCount) {
                 return;
             }
             // set in both branches: a preset colour overridden in one costs two instructions
             uint color;
-            if (row == DAT_GameSynchronyState::instance.modemScrollbarIndex
-                || DAT_ButtonCurrentlyInteracting::instance) {
+            if (row == DAT_GameSynchronyState.modemScrollbarIndex || DAT_ButtonCurrentlyInteracting) {
                 color = OpenSHC::Rendering::Colors::COL_CCFAFF;
             } else {
                 color = OpenSHC::Rendering::Colors::COL_C2F0EB;
             }
-            MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                DAT_GameSynchronyState::instance
-                    .stringPointerArray[DAT_GameSynchronyState::instance.modemScrollBarOffset + row],
-                DAT_ButtonX::instance + 8, DAT_ButtonY::instance + 4, OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);
+            DAT_TextManagerObject.renderTextToScreen(
+                DAT_GameSynchronyState.stringPointerArray[DAT_GameSynchronyState.modemScrollBarOffset + row],
+                DAT_ButtonX + 8, DAT_ButtonY + 4, OpenSHC::Text::TTA_LEFT, color, 18, FALSE, 0);
         }
 
     }

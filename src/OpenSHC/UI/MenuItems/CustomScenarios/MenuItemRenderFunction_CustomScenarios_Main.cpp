@@ -29,73 +29,66 @@ namespace UI {
             void MenuItemRenderFunction_CustomScenarios_Main(int button, ...)
             {
                 // 1 while a dialog is open over the menu
-                if (DAT_UnknownGFXIndex::instance == 1) {
+                if (DAT_UnknownGFXIndex == 1) {
                     return;
                 }
                 // Buttons 1 to 4 play a sound when the mouse comes onto them; 5 is Back.
-                if (button != 5 && !DAT_ButtonCurrentlyInteracting::instance) {
-                    if (button == INT_00b95abc::instance) {
-                        INT_00b95abc::instance = -1;
+                if (button != 5 && !DAT_ButtonCurrentlyInteracting) {
+                    if (button == INT_00b95abc) {
+                        INT_00b95abc = -1;
                     }
                     // under this flag buttons 1 to 4 use button picture 353, as MainMenu_Main does
-                    if (DAT_TextureRenderCoreObject::instance.unknownSfxAndGmRelatedFlag && button < 5) {
-                        DAT_CurrentButtonGmDataIndex::instance = 353;
+                    if (DAT_TextureRenderCoreObject.unknownSfxAndGmRelatedFlag && button < 5) {
+                        DAT_CurrentButtonGmDataIndex = 353;
                     }
-                    MACRO_CALL(General_Func::
-                            MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
+                    General::
+                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
                 } else {
                     // under this flag buttons 1 to 4 use button picture 353, as MainMenu_Main does
-                    if (DAT_TextureRenderCoreObject::instance.unknownSfxAndGmRelatedFlag && button < 5) {
-                        DAT_CurrentButtonGmDataIndex::instance = 353;
+                    if (DAT_TextureRenderCoreObject.unknownSfxAndGmRelatedFlag && button < 5) {
+                        DAT_CurrentButtonGmDataIndex = 353;
                     }
-                    MACRO_CALL(General_Func::
-                            MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
-                    DAT_CurrentButtonPictureInGm::instance
-                        = DAT_UIButtonDefinedData::instance.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex::instance]
-                              .pictureInGm_0x4;
+                    General::
+                        MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface();
+                    DAT_CurrentButtonPictureInGm
+                        = DAT_UIButtonDefinedData.ButtonGmDataArray[DAT_CurrentButtonGmDataIndex].pictureInGm_0x4;
                     if (button < 5) {
-                        if (INT_00b95abc::instance != button) {
-                            MACRO_CALL_MEMBER(Audio::SFX::SFXState_Func::setUpSFXToPlayUnk, DAT_SFXState::ptr)(
-                                Audio::SFX::SEID_UNKNOWN_0x92);
+                        if (INT_00b95abc != button) {
+                            DAT_SFXState.setUpSFXToPlayUnk(Audio::SFX::SEID_UNKNOWN_0x92);
                         }
-                        INT_00b95abc::instance = button;
+                        INT_00b95abc = button;
                     }
                 }
                 if (button == 4) {
                     // y before x: x first, or both written in the call, loses the match
-                    int const textY = DAT_ButtonY::instance + 19;
-                    int const textX = DAT_ButtonX::instance + 26;
+                    int const textY = DAT_ButtonY + 19;
+                    int const textX = DAT_ButtonX + 26;
                     // "Play a Map"
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SHC_STANDALONE, 0),
-                        textX, textY, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
+                    DAT_TextManagerObject.renderInGameTextWithShadow(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SHC_STANDALONE, 0), textX,
+                        textY, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
                     return;
                 }
                 if (button == 2) {
                     // y before x: x first, or both written in the call, loses the match
-                    int const textY = DAT_ButtonY::instance + 19;
-                    int const textX = DAT_ButtonX::instance + 26;
+                    int const textY = DAT_ButtonY + 19;
+                    int const textX = DAT_ButtonX + 26;
                     // "New Map"
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderInGameTextWithShadow, DAT_TextManagerObject::ptr)(
-                        MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset,
-                            DAT_TextManagerObject::ptr)(DE::SHCDE::TEXT_SHC_STANDALONE, 1),
-                        textX, textY, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
+                    DAT_TextManagerObject.renderInGameTextWithShadow(
+                        DAT_TextManagerObject.getTextStringInGroupAtOffset(DE::SHCDE::TEXT_SHC_STANDALONE, 1), textX,
+                        textY, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE, 0);
                     return;
                 }
                 if (button < 5) {
                     // "Load a Map" (button 1) or "New Crusader Map" (3)
                     // the same call twice, as the original has it: one call loses the match
-                    if (!DAT_ButtonCurrentlyInteracting::instance) {
-                        MACRO_CALL_MEMBER(Text::TextManager_Func::renderText, DAT_TextManagerObject::ptr)(
-                            DE::SHCDE::TEXT_MAP_TITLES, button - 1, DAT_ButtonX::instance + 26,
-                            DAT_ButtonY::instance + 19, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17,
-                            FALSE);
+                    if (!DAT_ButtonCurrentlyInteracting) {
+                        DAT_TextManagerObject.renderText(DE::SHCDE::TEXT_MAP_TITLES, button - 1, DAT_ButtonX + 26,
+                            DAT_ButtonY + 19, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE);
                         return;
                     }
-                    MACRO_CALL_MEMBER(Text::TextManager_Func::renderText, DAT_TextManagerObject::ptr)(
-                        DE::SHCDE::TEXT_MAP_TITLES, button - 1, DAT_ButtonX::instance + 26, DAT_ButtonY::instance + 19,
-                        Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE);
+                    DAT_TextManagerObject.renderText(DE::SHCDE::TEXT_MAP_TITLES, button - 1, DAT_ButtonX + 26,
+                        DAT_ButtonY + 19, Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_C2F0EB, 0, 17, FALSE);
                 }
             }
 

@@ -31,22 +31,19 @@ namespace UI {
                 textNumInGroup = 27; // "Name"
                 break;
             }
-            MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawTableCellBackground,
-                DAT_PencilRenderCore::ptr)(FALSE, 1, 0);
+            DAT_PencilRenderCore.drawTableCellBackground(FALSE, 1, 0);
             // one call per hover state, the two the same: the form that compiles to the original's code
-            if (!DAT_ButtonCurrentlyInteracting::instance) {
-                int const textY = DAT_ButtonY::instance + 3;
-                int const textX = DAT_ButtonX::instance + 8;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textNumInGroup),
+            if (!DAT_ButtonCurrentlyInteracting) {
+                int const textY = DAT_ButtonY + 3;
+                int const textX = DAT_ButtonX + 8;
+                DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                             OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textNumInGroup),
                     textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
             } else {
-                int const textY = DAT_ButtonY::instance + 3;
-                int const textX = DAT_ButtonX::instance + 8;
-                MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
-                    MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
-                        DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textNumInGroup),
+                int const textY = DAT_ButtonY + 3;
+                int const textX = DAT_ButtonX + 8;
+                DAT_TextManagerObject.renderTextToScreen(DAT_TextManagerObject.getTextStringInGroupAtOffset(
+                                                             OpenSHC::DE::SHCDE::TEXT_GAME_OPTIONS, textNumInGroup),
                     textX, textY, OpenSHC::Text::TTA_LEFT, OpenSHC::Rendering::Colors::COL_CCFAFF, 18, FALSE, 0);
             }
         }

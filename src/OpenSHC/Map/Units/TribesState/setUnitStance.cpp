@@ -14,7 +14,7 @@ namespace Map {
         void TribesState::setUnitStance(int tribeID, UnitStanceEnum unitStance)
         {
             this->tribes[tribeID].unitStance = unitStance;
-            DAT_GameCore::instance.countdown = 1;
+            DAT_GameCore.countdown = 1;
         }
 
     }
