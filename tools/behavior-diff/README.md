@@ -84,6 +84,8 @@ each function, with what differed.
 `-j` sets how many functions are tested at once; the default is one per core. Each worker holds about 1.6 GB
 (mostly unicorn's translation buffer), so lower it on a machine with less than 2 GB per core. A run that hits the
 instruction budget on one side only is repeated with four times the budget before it counts as a difference.
+A run that generates more than 128 MB of memory, following generated pointers around a loop, has run out of
+budget in the same way and counts as a timeout.
 
 ## Checking the harness itself
 

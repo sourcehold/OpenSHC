@@ -83,6 +83,7 @@ SDK_LIBS = ROOT / "MSVC1400-SP1" / "VC" / "PlatformSDK" / "Lib"
 
 PAGE = 0x1000
 GRANULE = 0x10000  # generated memory is mapped this much at a time
+MAX_GENERATED = 0x8000000  # a run that generates more than this has run out of budget, like a timeout
 MASK = 0xFFFFFFFF
 
 # Address space layout. Nothing here overlaps the executable (0x00400000-0x02491000) or the DLL.
@@ -476,6 +477,7 @@ class Run:
         self.interrupt: int | None = None
         self.blocks: set[tuple[int, int]] = set()
         self.mapped: set[int] = set()
+        self.generated = 0  # bytes of generated memory mapped so far
         self.jump_from: int | None = None
         self.fetch_fault: int | None = None
         self.calls: list[tuple] = []  # (callee, arguments) of every call compared, in order
@@ -539,6 +541,11 @@ class Run:
     def _on_unmapped(self, uc, access, address, size, value, data):  # pylint: disable=unused-argument
         # Generate a whole granule at once, minus any page already there (an image page, or
         # the start of the stack): fewer, larger regions keep unicorn fast.
+        if self.generated >= MAX_GENERATED:
+            # A loop following generated pointers can touch gigabytes before the instruction
+            # budget ends it, and every page is kept for the comparison.
+            uc.emu_stop()
+            return False
         granule = address & ~(GRANULE - 1)
         run = []
         for p in range(granule, granule + GRANULE, PAGE):
@@ -556,6 +563,7 @@ class Run:
         uc.mem_map(pages[0], PAGE * len(pages), UC_PROT_READ | UC_PROT_WRITE)
         uc.mem_write(pages[0], b"".join(self.world.fresh_page(self.gen, p) for p in pages))
         self.mapped.update(pages)
+        self.generated += PAGE * len(pages)
 
     def _on_protected(self, uc, access, address, size, value, data):  # pylint: disable=unused-argument
         if access != UC_MEM_WRITE_PROT:
@@ -685,6 +693,8 @@ class Run:
             self.jump_from = ret
             stop = ("jump", self.fetch_fault, self._argument(uc.reg_read(UC_X86_REG_ECX)),
                     tuple(self._argument(a) for a in args))
+        elif self.generated >= MAX_GENERATED:
+            stop = ("timeout",)
         elif error is not None:
             stop = ("cpu", str(error))
         else:
@@ -719,6 +729,23 @@ def same_value(world: World, orig: int, ours: int) -> bool:
     return orig == world.canonical(ours)
 
 
+def canonical_pointers(world: World, pa: bytes, pb: bytes) -> bytes:
+    """Our page with each pointer to one of our copies replaced by the original's address, where
+    the original's page holds exactly that. A packed struct can keep a pointer at any alignment
+    (the title string of an OPENFILENAME at 0x0123fe1a), so every offset around a difference is
+    tried, not only the aligned words."""
+    wa = np.frombuffer(pa, dtype="<u4")
+    wb = np.frombuffer(pb, dtype="<u4")
+    out = bytearray(pb)
+    for i in np.nonzero(wa != wb)[0]:
+        for off in range(max(4 * int(i) - 3, 0), min(4 * int(i) + 4, PAGE - 3)):
+            value = int.from_bytes(pb[off : off + 4], "little")
+            orig = world.canonical(value)
+            if orig != value and pa[off : off + 4] == orig.to_bytes(4, "little"):
+                out[off : off + 4] = pa[off : off + 4]
+    return bytes(out)
+
+
 def compare(world: World, gen: Generator, func: Function, a: Outcome, b: Outcome, inputs: Inputs) -> list[str]:
     differences = []
     if a.calls != b.calls:
@@ -751,6 +778,7 @@ def compare(world: World, gen: Generator, func: Function, a: Outcome, b: Outcome
         pb = b.pages.get(page) or initial_page(world, gen, page)
         if pa == pb:
             continue
+        pb = canonical_pointers(world, pa, pb)
         wa = np.frombuffer(pa, dtype="<u4")
         wb = np.frombuffer(pb, dtype="<u4")
         for i in np.nonzero(wa != wb)[0]:
@@ -771,7 +799,8 @@ def describe(stop: tuple) -> str:
     if kind == "jump":
         return f"calls non-code {stop[1]:#x} (this {stop[2]}, args {stop[3]})"
     if kind == "fault":
-        return f"{stop[1]} fault at {stop[2]:#x}"
+        # a write to read-only memory completes its block, so it has no single address
+        return f"{stop[1]} fault" + (f" at {stop[2]:#x}" if len(stop) > 2 else "")
     if kind == "interrupt":
         return f"interrupt {stop[1]}"
     return " ".join(str(x) for x in stop)

@@ -118,8 +118,14 @@ def main() -> int:
     with open(args.out, "w", encoding="utf-8") as out, ProcessPoolExecutor(
         args.jobs, initializer=_init, initargs=(args.matches, args.inputs, args.budget)
     ) as pool:
-        for done in as_completed([pool.submit(_check, f, args.per_function) for f in functions]):
-            result = done.result()
+        futures = {pool.submit(_check, f, args.per_function): f for f in functions}
+        for done in as_completed(futures):
+            try:
+                result = done.result()
+            except Exception as e:  # pylint: disable=broad-except
+                # report it and go on: leaving the loop would wait for every other function unseen
+                print(f"{futures[done].orig:#x} failed: {e!r} {futures[done].name}", flush=True)
+                continue
             out.write(json.dumps(result) + "\n")
             out.flush()
             rows = result["mutants"]
