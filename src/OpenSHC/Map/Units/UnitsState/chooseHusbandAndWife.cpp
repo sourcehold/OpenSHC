@@ -81,18 +81,18 @@ namespace Map {
             SEC_RNG.nextRandomNumber1();
             /* the eight most recent couples live in the pair array at 0x00EE0FE8 */
             for (int i = 0; i < 8; ++i) {
-                if (_husband == (&DAT_00ee0fe8)[i * 2] && _wife == (&DAT_00ee0fe8)[i * 2 + 1]) {
+                if (_husband == DAT_00ee0fe8[i * 2] && _wife == DAT_00ee0fe8[i * 2 + 1]) {
                     return FALSE;
                 }
             }
             *husbandID = _husband;
             *wifeID = _wife;
             for (int i = 7; i > 0; --i) {
-                (&DAT_00ee0fe8)[i * 2] = (&DAT_00ee0fe8)[(i - 1) * 2];
-                (&DAT_00ee0fe8)[i * 2 + 1] = (&DAT_00ee0fe8)[(i - 1) * 2 + 1];
+                DAT_00ee0fe8[i * 2] = DAT_00ee0fe8[(i - 1) * 2];
+                DAT_00ee0fe8[i * 2 + 1] = DAT_00ee0fe8[(i - 1) * 2 + 1];
             }
-            (&DAT_00ee0fe8)[0] = _husband;
-            (&DAT_00ee0fe8)[1] = _wife;
+            DAT_00ee0fe8[0] = _husband;
+            DAT_00ee0fe8[1] = _wife;
             DAT_00ee102c = _husband;
             DAT_00ee1028 = _wife;
             return TRUE;
