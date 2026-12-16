@@ -1,6 +1,5 @@
-#include "../Helpers.func.hpp"
+#include "../ProgressBarBox.func.hpp"
 
-#include "OpenSHC/UI/MenuItems/ProgressBarBox.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
@@ -9,12 +8,12 @@
 
 namespace OpenSHC {
 namespace UI {
-    namespace Helpers {
+    namespace MenuItems {
 
         using OpenSHC::UI::Enums::MenuModalType;
 
         // FUNCTION: STRONGHOLDCRUSADER 0x00495800
-        void ShowProgressBarSaveLoadDialog(int isSaving)
+        void ProgressBarBox::ShowProgressBarSaveLoadDialog(int isSaving)
         {
             DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = (isSaving != 0 ? 14 : 0) + 32;
             MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog2,

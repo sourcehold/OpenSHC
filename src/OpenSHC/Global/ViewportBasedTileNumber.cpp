@@ -1,4 +1,4 @@
-#include "../Rendering.func.hpp"
+#include "../Global.func.hpp"
 
 #include "OpenSHC/Globals/DAT_TileMapState.hpp"
 #include "OpenSHC/Globals/DAT_ViewportRenderState.hpp"
@@ -6,7 +6,7 @@
 namespace OpenSHC {
 
 // FUNCTION: STRONGHOLDCRUSADER 0x004B2A60
-int Rendering::ViewportBasedTileNumber()
+int Global::ViewportBasedTileNumber()
 {
     // The four orientations' tables are 80400 entries apart; the original adds 8 here and takes it off again
     // in the index below, so both stay.

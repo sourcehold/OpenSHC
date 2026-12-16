@@ -17,6 +17,8 @@ namespace Game {
 
         void __cdecl SetupSkirmishMode(int skirmishTrailMission);
 
+        void __cdecl LoadSkirmishCampaignData(int missionID);
+
         void __cdecl StoreLocalTime();
 
         BOOLEnum __cdecl StoreCurrentGameIntoTemporarySKMasterEntry(int score);

@@ -1,6 +1,5 @@
-#include "../Rendering.func.hpp"
+#include "../Drawing.func.hpp"
 
-#include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/Rendering/ColorMode.hpp"
 
 #include "OpenSHC/Globals/COL_BLACK.hpp"
@@ -24,14 +23,14 @@
 #include "OpenSHC/Globals/DAT_WindowAndDirectDraw.hpp"
 
 namespace OpenSHC {
-namespace Rendering {
+namespace UI {
 
     // FUNCTION: STRONGHOLDCRUSADER 0x00467890
-    void InitializeColors()
+    void Drawing::InitializeColors()
     {
         COL_BLUE::instance.shortValue = 31;
         COL_BLACK::instance.shortValue = 0;
-        if (DAT_WindowAndDirectDraw::instance.colorBitMode == RGB_555) {
+        if (DAT_WindowAndDirectDraw::instance.colorBitMode == OpenSHC::Rendering::RGB_555) {
             COL_RED::instance.shortValue = (short)64512;
             COL_LIME::instance.shortValue = 992;
             COL_DARK_GREEN::instance.shortValue = 480;

@@ -37,16 +37,8 @@ namespace Synchrony_Func {
     VersionUpgradeOldSection1124;
 
     MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00495840, &OpenSHC::Synchrony::ProgressBarRelated)
-    ProgressBarRelated;
-
-    MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004AEA10, &OpenSHC::Synchrony::SyncPlayerGroupArrays)
     SyncPlayerGroupArrays;
-
-    MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int missionID), false, Address::SHC_3BB0A8C1_0x004C6B20,
-        &OpenSHC::Synchrony::LoadSkirmishCampaignData)
-    LoadSkirmishCampaignData;
 
 } // namespace Synchrony_Func
 } // namespace OpenSHC

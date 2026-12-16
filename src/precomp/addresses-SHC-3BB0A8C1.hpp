@@ -22211,11 +22211,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00466D10 = 0x00466D10,
     // label: SetEnoughGoldForRequestedUnitToTrueUnk
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00466E00 = 0x00466E00,
     // label: DisableMercPostPortraits
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/BuildingAndStatusMenu
     // type: function
     SHC_3BB0A8C1_0x00466E10 = 0x00466E10,
     // label: MenuItemActionHandler_BuildingAndStatusMenu_EngineerAndMonkPortraits
@@ -22291,7 +22291,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00467850 = 0x00467850,
     // label: InitializeColors
-    // location: OpenSHC/Rendering
+    // location: OpenSHC/UI/Drawing
     // type: function
     SHC_3BB0A8C1_0x00467890 = 0x00467890,
     // label: Constructor_WindowAndDirectDraw
@@ -27155,7 +27155,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x00492FD0 = 0x00492FD0,
     // label: SetupPreviewMinimapDataUnk
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuModals/LoadMap
     // type: function
     SHC_3BB0A8C1_0x00493050 = 0x00493050,
     // label: MenuModalRenderFunction_SaveMap
@@ -27873,11 +27873,11 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004954A0 = 0x004954A0,
     // label: ShowProgressBarSaveLoadDialog
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/ProgressBarBox
     // type: function
     SHC_3BB0A8C1_0x00495800 = 0x00495800,
     // label: ProgressBarRelated
-    // location: OpenSHC/Synchrony
+    // location: OpenSHC/UI/MenuItems/ProgressBarBox
     // type: function
     SHC_3BB0A8C1_0x00495840 = 0x00495840,
     // label: MenuItemActionHandler_OnlineVoteQuitAndQuitGame_Main
@@ -29617,7 +29617,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004ABCE0 = 0x004ABCE0,
     // label: MenuModalRenderFunction_TutorialBox_Thunk
-    // location: OpenSHC/UI/MenuModals/TutorialBox
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004ABD10 = 0x004ABD10,
     // label: MenuModalRenderFunction_Chat
@@ -29923,7 +29923,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004AE720 = 0x004AE720,
     // label: ClearLobbyHoveredAI
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/UI/MenuItems/AiLordSelect
     // type: function
     SHC_3BB0A8C1_0x004AE7C0 = 0x004AE7C0,
     // label: MenuItemActionHandler_AiLordSelect_Main
@@ -30157,7 +30157,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004B2820 = 0x004B2820,
     // label: ViewportBasedTileNumber
-    // location: OpenSHC/Rendering
+    // location: OpenSHC/Global
     // type: function
     SHC_3BB0A8C1_0x004B2A60 = 0x004B2A60,
     // label: WindowMsgProcessingFunc
@@ -34531,7 +34531,7 @@ enum {
     // type: /byte
     SHC_3BB0A8C1_0x004BCB9E = 0x004BCB9E,
     // label: MenuModalRenderFunction_TutorialBox
-    // location: OpenSHC/UI/MenuModals/TutorialBox
+    // location: OpenSHC/UI/Tutorial
     // type: function
     SHC_3BB0A8C1_0x004BCBA0 = 0x004BCBA0,
     // label: MenuItemActionHandler_TutorialBox_Main
@@ -38589,7 +38589,7 @@ enum {
     // type: function
     SHC_3BB0A8C1_0x004C68D0 = 0x004C68D0,
     // label: LoadSkirmishCampaignData
-    // location: OpenSHC/Synchrony
+    // location: OpenSHC/Game/Skirmish
     // type: function
     SHC_3BB0A8C1_0x004C6B20 = 0x004C6B20,
     // type: function
@@ -74362,7 +74362,7 @@ enum {
     // type: /byte
     SHC_3BB0A8C1_0x0057B9BE = 0x0057B9BE,
     // label: PlayJokeVideoBasedOnCurrentTimeAndPlayTime
-    // location: OpenSHC/UI/Helpers
+    // location: OpenSHC/Global
     // type: function
     SHC_3BB0A8C1_0x0057B9C0 = 0x0057B9C0,
     // label: WinMain

@@ -18,6 +18,10 @@ namespace UI {
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int x, int y, int width, int height), false,
+            Address::SHC_3BB0A8C1_0x004ABD10, &OpenSHC::UI::Tutorial::MenuModalRenderFunction_TutorialBox_Thunk)
+        MenuModalRenderFunction_TutorialBox_Thunk;
+
         MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(char* param_1), false, Address::SHC_3BB0A8C1_0x004BC5B0,
             &OpenSHC::UI::Tutorial::FileExists)
         FileExists;
@@ -57,6 +61,10 @@ namespace UI {
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x004BC910,
             &OpenSHC::UI::Tutorial::RenderTutorialFloatForUIElement)
         RenderTutorialFloatForUIElement;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int x, int y, int width, int height), false,
+            Address::SHC_3BB0A8C1_0x004BCBA0, &OpenSHC::UI::Tutorial::MenuModalRenderFunction_TutorialBox)
+        MenuModalRenderFunction_TutorialBox;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BD1B0,
             &OpenSHC::UI::Tutorial::UpdateTutorialStepAndProgress)

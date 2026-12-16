@@ -36,9 +36,17 @@ namespace Global_Func {
     MACRO_FUNCTION_RESOLVER(byte(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0046F570, &OpenSHC::Global::TestOSVersion)
     TestOSVersion;
 
+    MACRO_FUNCTION_RESOLVER(
+        int(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004B2A60, &OpenSHC::Global::ViewportBasedTileNumber)
+    ViewportBasedTileNumber;
+
     MACRO_FUNCTION_RESOLVER(LRESULT(__stdcall*)(HWND windowHandle, UINT message, WPARAM wParam, LPARAM lParam), false,
         Address::SHC_3BB0A8C1_0x004B2AE0, &OpenSHC::Global::WindowMsgProcessingFunc)
     WindowMsgProcessingFunc;
+
+    MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0057B9C0,
+        &OpenSHC::Global::PlayJokeVideoBasedOnCurrentTimeAndPlayTime)
+    PlayJokeVideoBasedOnCurrentTimeAndPlayTime;
 
     MACRO_FUNCTION_RESOLVER(
         int(__stdcall*)(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nShowCmd), false,

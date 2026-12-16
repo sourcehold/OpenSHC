@@ -175,6 +175,10 @@ namespace UI {
 
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_TunnelerPortrait(int param_1, ...);
 
+            void __cdecl SetEnoughGoldForRequestedUnitToTrueUnk();
+
+            void __cdecl DisableMercPostPortraits();
+
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_EngineerAndMonkPortraits(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_TunnelerPortrait(int param_1, ...);

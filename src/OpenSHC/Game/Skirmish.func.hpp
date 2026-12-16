@@ -20,6 +20,10 @@ namespace Game {
             &OpenSHC::Game::Skirmish::SetupSkirmishMode)
         SetupSkirmishMode;
 
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int missionID), false, Address::SHC_3BB0A8C1_0x004C6B20,
+            &OpenSHC::Game::Skirmish::LoadSkirmishCampaignData)
+        LoadSkirmishCampaignData;
+
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004C6CD0, &OpenSHC::Game::Skirmish::StoreLocalTime)
         StoreLocalTime;

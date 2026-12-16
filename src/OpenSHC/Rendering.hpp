@@ -17,9 +17,5 @@ namespace Rendering {
 
     void __cdecl BlitMapImageWithVerticalClipAndYOffset();
 
-    void __cdecl InitializeColors();
-
-    int __cdecl ViewportBasedTileNumber();
-
 } // namespace Rendering
 } // namespace OpenSHC

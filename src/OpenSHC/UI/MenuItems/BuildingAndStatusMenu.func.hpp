@@ -371,6 +371,14 @@ namespace UI {
                     MenuItemRenderFunction_BuildingAndStatusMenu_TunnelerPortrait)
             MenuItemRenderFunction_BuildingAndStatusMenu_TunnelerPortrait;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00466E00,
+                &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::SetEnoughGoldForRequestedUnitToTrueUnk)
+            SetEnoughGoldForRequestedUnitToTrueUnk;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00466E10,
+                &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::DisableMercPostPortraits)
+            DisableMercPostPortraits;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00466E20,
                 &OpenSHC::UI::MenuItems::BuildingAndStatusMenu::
                     MenuItemActionHandler_BuildingAndStatusMenu_EngineerAndMonkPortraits)

@@ -888,7 +888,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .id;
                 if (_buildingID) {
                     DAT_GameCore::instance.viewportFocusBeforeKeepHotkey
-                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                        = MACRO_CALL(OpenSHC::Global_Func::ViewportBasedTileNumber)();
                     _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
@@ -933,7 +933,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .id;
                 if (_buildingID) {
                     DAT_GameCore::instance.viewportFocusBeforeMarketHotkey
-                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                        = MACRO_CALL(OpenSHC::Global_Func::ViewportBasedTileNumber)();
                     _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
@@ -1010,7 +1010,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .id;
                 if (_buildingID) {
                     DAT_GameCore::instance.viewportFocusBeforeBarracksHotkey
-                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                        = MACRO_CALL(OpenSHC::Global_Func::ViewportBasedTileNumber)();
                     _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
@@ -1055,7 +1055,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .id;
                 if (_buildingID) {
                     DAT_GameCore::instance.viewportFocusBeforeEngineersGuildHotkey
-                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                        = MACRO_CALL(OpenSHC::Global_Func::ViewportBasedTileNumber)();
                     _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
@@ -1136,7 +1136,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .buildingEntryInfos[OpenSHC::Game::Player::Enums::BEIE_TUNNELERSGUILD]
                           .id;
                 if (_buildingID) {
-                    DAT_GameCore::instance.field_0x2364 = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                    DAT_GameCore::instance.field_0x2364 = MACRO_CALL(OpenSHC::Global_Func::ViewportBasedTileNumber)();
                     _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
@@ -1181,7 +1181,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .id;
                 if (_buildingID) {
                     DAT_GameCore::instance.viewportFocusBeforeMercenaryHotkey
-                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                        = MACRO_CALL(OpenSHC::Global_Func::ViewportBasedTileNumber)();
                     _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
@@ -1226,7 +1226,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .id;
                 if (_buildingID) {
                     DAT_GameCore::instance.viewportFocusBeforeGranaryHotkey
-                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                        = MACRO_CALL(OpenSHC::Global_Func::ViewportBasedTileNumber)();
                     _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
@@ -1272,7 +1272,7 @@ LRESULT __stdcall Global::WindowMsgProcessingFunc(HWND windowHandle, UINT messag
                           .id;
                 if (_buildingID) {
                     DAT_GameCore::instance.viewportFocusBeforeArmoryHotkey
-                        = MACRO_CALL(Rendering_Func::ViewportBasedTileNumber)();
+                        = MACRO_CALL(OpenSHC::Global_Func::ViewportBasedTileNumber)();
                     _buildingY = DAT_BuildingsState::instance.buildings[_buildingID].y;
                     _buildingX = DAT_BuildingsState::instance.buildings[_buildingID].x;
                     MACRO_CALL_MEMBER(Rendering::ViewportRenderState_Func::focusOnCoordinate,
