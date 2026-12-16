@@ -542,42 +542,48 @@
 
 namespace OpenSHC {
 
-_GUID GUID_IID_IDirectPlay4;
-_GUID GUID_IID_IDirectPlay4A;
-_GUID GUID_CLSID_DirectPlay;
-_GUID GUID_DPSPGUID_IPX;
-_GUID GUID_DPSPGUID_TCPIP;
-_GUID GUID_DPSPGUID_MODEM;
-_GUID IID_IDirectDraw7;
-_GUID GUID_IID_IDirectPlayLobby3;
-_GUID GUID_CLSID_DirectPlayLobby;
-_GUID GUID_DPAID_ServiceProvider;
-_GUID GUID_DPAID_Phone;
-_GUID GUID_DPAID_Modem;
-_GUID GUID_DPAID_INet;
-_GUID GUID_APP;
-_GUID GUID_NULL;
+_GUID GUID_IID_IDirectPlay4 = { 0x0AB1C530, 0x4745, 0x11D1, { 0xA7, 0xA1, 0x00, 0x00, 0xF8, 0x03, 0xAB, 0xFC } };
+_GUID GUID_IID_IDirectPlay4A = { 0x0AB1C531, 0x4745, 0x11D1, { 0xA7, 0xA1, 0x00, 0x00, 0xF8, 0x03, 0xAB, 0xFC } };
+_GUID GUID_CLSID_DirectPlay = { 0xD1EB6D20, 0x8923, 0x11D0, { 0x9D, 0x97, 0x00, 0xA0, 0xC9, 0x0A, 0x43, 0xCB } };
+_GUID GUID_DPSPGUID_IPX = { 0x685BC400, 0x9D2C, 0x11CF, { 0xA9, 0xCD, 0x00, 0xAA, 0x00, 0x68, 0x86, 0xE3 } };
+_GUID GUID_DPSPGUID_TCPIP = { 0x36E95EE0, 0x8577, 0x11CF, { 0x96, 0x0C, 0x00, 0x80, 0xC7, 0x53, 0x4E, 0x82 } };
+_GUID GUID_DPSPGUID_MODEM = { 0x44EAA760, 0xCB68, 0x11CF, { 0x9C, 0x4E, 0x00, 0xA0, 0xC9, 0x05, 0x42, 0x5E } };
+_GUID IID_IDirectDraw7 = { 0x15E65EC0, 0x3B9C, 0x11D2, { 0xB9, 0x2F, 0x00, 0x60, 0x97, 0x97, 0xEA, 0x5B } };
+_GUID GUID_IID_IDirectPlayLobby3 = { 0x2DB72490, 0x652C, 0x11D1, { 0xA7, 0xA8, 0x00, 0x00, 0xF8, 0x03, 0xAB, 0xFC } };
+_GUID GUID_CLSID_DirectPlayLobby = { 0x2FE8F810, 0xB2A5, 0x11D0, { 0xA7, 0x87, 0x00, 0x00, 0xF8, 0x03, 0xAB, 0xFC } };
+_GUID GUID_DPAID_ServiceProvider = { 0x07D916C0, 0xE0AF, 0x11CF, { 0x9C, 0x4E, 0x00, 0xA0, 0xC9, 0x05, 0x42, 0x5E } };
+_GUID GUID_DPAID_Phone = { 0x78EC89A0, 0xE0AF, 0x11CF, { 0x9C, 0x4E, 0x00, 0xA0, 0xC9, 0x05, 0x42, 0x5E } };
+_GUID GUID_DPAID_Modem = { 0xF6DCC200, 0xA2FE, 0x11D0, { 0x9C, 0x4F, 0x00, 0xA0, 0xC9, 0x05, 0x42, 0x5E } };
+_GUID GUID_DPAID_INet = { 0xC4A54DA0, 0xE0AF, 0x11CF, { 0x9C, 0x4E, 0x00, 0xA0, 0xC9, 0x05, 0x42, 0x5E } };
+_GUID GUID_APP = { 0x1D5E2F48, 0xE8C0, 0x49E5, { 0xAE, 0xD8, 0xB1, 0x24, 0xDA, 0x9E, 0x30, 0x59 } };
+_GUID GUID_NULL = { 0x00000000, 0x0000, 0x0000, { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } };
 OpenSHC::Map::Entities::EntityDefinedData DAT_EntityDefinedData;
 pointer PTR_005b7968;
 pointer PTR_005b7970;
 OpenSHC::Map::Buildings::BuildingDefinedData DAT_BuildingDefinedData;
 pointer PTR_005c2a68;
 OpenSHC::Game::RenderingDefinedData DAT_RenderingDefinedData;
-OpenSHC::Game::Resources::ResourceTypeInt DAT_StockpileMenuResourceTypes[8];
-int DAT_StockpileMenuResourceIcons[8];
-OpenSHC::UI::Position DAT_StockpileIconsPositionNudges[8];
-int DAT_ArmoryMenuResourceTypes[8];
-int DAT_ArmoryMenuResourceIcons[8];
-OpenSHC::UI::Position DAT_ArmoryIconsPositionNudges[8];
-int DAT_MarketStonksOrder[20];
-OpenSHC::Game::Resources::ResourceTypeInt DAT_FoodTypes[8];
-int DAT_RawResourceTypes[4];
-int DAT_ARRAY_00618050[8];
-OpenSHC::UI::Position DAT_ARRAY_00618070[25];
-int DAT_PopularityMessageLayout[7][3];
-int DAT_ARRAY_0061818c[21];
-OpenSHC::Map::Units::UnitTypeInt DAT_UnitTypeGroups[3][9];
-int INT_0061824c;
+OpenSHC::Game::Resources::ResourceTypeInt DAT_StockpileMenuResourceTypes[8] = { 2, 3, 4, 6, 7, 9, 14, 16 };
+int DAT_StockpileMenuResourceIcons[8] = { 46, 48, 50, 54, 58, 60, 70, 74 };
+OpenSHC::UI::Position DAT_StockpileIconsPositionNudges[8]
+    = { { 0, 0 }, { -1, 0 }, { -3, 0 }, { -5, 0 }, { 0, -5 }, { 8, -5 }, { 4, 0 }, { 0, -5 } };
+int DAT_ArmoryMenuResourceTypes[8] = { 17, 19, 21, 18, 20, 22, 23, 24 };
+int DAT_ArmoryMenuResourceIcons[8] = { 76, 80, 84, 78, 82, 86, 88, 90 };
+OpenSHC::UI::Position DAT_ArmoryIconsPositionNudges[8]
+    = { { 0, 0 }, { 0, 0 }, { -2, 0 }, { -4, 4 }, { -2, 0 }, { -2, 0 }, { 4, 0 }, { -4, 0 } };
+int DAT_MarketStonksOrder[20] = { 12, 11, 13, 3, 2, 4, 19, 17, 21, 23, 14, 9, 10, 0, 6, 7, 18, 20, 22, 24 };
+OpenSHC::Game::Resources::ResourceTypeInt DAT_FoodTypes[8] = { 12, 11, 13, 3, 14, 9, 16, 10 };
+int DAT_RawResourceTypes[4] = { 2, 4, 6, 7 };
+int DAT_ARRAY_00618050[8] = { 19, 17, 21, 23, 18, 20, 22, 24 };
+OpenSHC::UI::Position DAT_ARRAY_00618070[25] = { { 0, 0 }, { 0, 0 }, { 20, 5 }, { 5, 10 }, { 4, 2 }, { 0, 0 },
+    { 15, 10 }, { 10, 0 }, { 0, 0 }, { 20, -5 }, { 5, 10 }, { 20, 15 }, { 20, 15 }, { 20, 12 }, { 15, 5 }, { 0, 0 },
+    { 10, 0 }, { 10, 7 }, { 15, 10 }, { 20, 0 }, { 15, 0 }, { 15, 0 }, { 15, 0 }, { 15, 0 }, { 10, 3 } };
+int DAT_PopularityMessageLayout[7][3] = { { 0, 355, 523 }, { 0, 355, 547 }, { 1, 193, 475 }, { 1, 193, 499 },
+    { 1, 193, 523 }, { 1, 193, 547 }, { 1, 355, 475 } };
+int DAT_ARRAY_0061818c[21] = { 12, 11, 10, 13, 66, 64, 62, 68, 2, 0, 0, 0, -4, 0, -4, 0, 2, 1, 0, 3, 0 };
+OpenSHC::Map::Units::UnitTypeInt DAT_UnitTypeGroups[3][9] = { { 22, 24, 26, 23, 25, 27, 28, 30, 37 },
+    { 29, 60, 59, 58, 39, 40, 41, 61, 5 }, { 70, 71, 72, 73, 74, 75, 76, 77, 77 } };
+int INT_0061824c = -1;
 OpenSHC::Audio::Speech::SpeechDefinedData DAT_SpeechDefinedData;
 pointer PTR_00ab5718;
 OpenSHC::Rendering::BlendingDefinedData DAT_BlendingDefinedData;
@@ -587,8 +593,10 @@ pointer PTR_00ab9168;
 OpenSHC::UI::UserHelpDefinedData DAT_UserHelpDefinedData;
 pointer PTR_00b333a8;
 OpenSHC::UI::UIButtonDefinedData DAT_UIButtonDefinedData;
-char DAT_WavEuropeanUnitRecruitment[7][32];
-char DAT_WavArabianUnitRecruitment[7][32];
+char DAT_WavEuropeanUnitRecruitment[7][32]
+    = { "arch_s2.wav", "cross_s1.wav", "spear_s1.wav", "pike_s1.wav", "mace_s2.wav", "sword_s2.wav", "knight_s4.wav" };
+char DAT_WavArabianUnitRecruitment[7][32] = { "abow_s3.wav", "aslave_m3.wav", "asling_s2.wav", "aassasin_s3.wav",
+    "ahorse_s1.wav", "asword_s3.wav", "agrenadier_s6.wav" };
 pointer PTR_00b37cb8;
 OpenSHC::UI::TextInputDefinedData DAT_TextInputDefinedData;
 OpenSHC::Audio::SFX::SFXDefinedData DAT_SFXDefinedData;
@@ -598,9 +606,9 @@ pointer PTR_00b39074;
 pointer PTR_00b39078;
 OpenSHC::Map::Units::Climbing::ClimbLogicDefinedData DAT_ClimbLogicDefinedData;
 pointer PTR_00b39338;
-OpenSHC::UI::GreatestLordDefinedData DAT_GreatestLordDefinedData;
+OpenSHC::UI::GreatestLordDefinedData DAT_GreatestLordDefinedData = { -1 };
 pointer PTR_00b39340;
-OpenSHC::UI::ShortcutDefinedData DAT_ShortcutDefinedData;
+OpenSHC::UI::ShortcutDefinedData DAT_ShortcutDefinedData = { 1, 1, "TRIBLADE2002" };
 pointer PTR_00b39360;
 OpenSHC::UI::MiniMap::MiniMapDefinedData DAT_MiniMapDefinedData;
 pointer PTR_00b39628;
@@ -621,7 +629,7 @@ pointer PTR_00b48f50;
 OpenSHC::Map::TerrainDefinedData DAT_TerrainDefinedData;
 pointer PTR_00b4c700;
 OpenSHC::AI::AttackInfo::AttackInfoDefinedData DAT_AttackInfoDefinedData;
-int INT_ARRAY_00b4d0f0[9];
+int INT_ARRAY_00b4d0f0[9] = { 2, 3, 4, 4, 1, 0, 0, 0, 2 };
 pointer PTR_00b4d138;
 OpenSHC::UI::UnitSelectionDefinedData DAT_UnitSelectionDefinedData;
 pointer PTR_00b4df40;
