@@ -1,0 +1,831 @@
+address	size	section	name	type	constructed	init	users	units	spans	owner	owner_function	evidence
+005a6e20	16	rdata	GUID_IID_IDirectPlay4	_GUID	0		2	8:2	10:1	piece 22	0047d6a0	own
+005a6e30	16	rdata	GUID_IID_IDirectPlay4A	_GUID	0		1	8:1	10:1	piece 22	0047d6a0	own-unit
+005a6e40	16	rdata	GUID_CLSID_DirectPlay	_GUID	0		2	8:2	10:1	piece 22	0047d6a0	own
+005a6e50	16	rdata	GUID_DPSPGUID_IPX	_GUID	0		3	8:3		piece 22	0047d6a0	own
+005a6e60	16	rdata	GUID_DPSPGUID_TCPIP	_GUID	0		4	8:4		piece 22	0047d6a0	own
+005a6e70	16	rdata	GUID_DPSPGUID_MODEM	_GUID	0		4	8:4	10:1	piece 22	0047d6a0	own
+005a6e80	16	rdata	IID_IDirectDraw7	_GUID	0		1	7:1	9:1	piece 22	0047d6a0	fallback-outlier
+005a6e90	16	rdata	GUID_IID_IDirectPlayLobby3	_GUID	0		1	8:1	10:1	piece 22	0047d6a0	own-unit
+005a6ea0	16	rdata	GUID_CLSID_DirectPlayLobby	_GUID	0		1	8:1	10:1	piece 22	0047d6a0	own-unit
+005a6eb0	16	rdata	GUID_DPAID_ServiceProvider	_GUID	0		1	8:1		piece 22	0047d6a0	own
+005a6ec0	16	rdata	GUID_DPAID_Phone	_GUID	0		1	8:1		piece 22	0047d6a0	own
+005a6ed0	16	rdata	GUID_DPAID_Modem	_GUID	0		2	8:2		piece 22	0047d6a0	own
+005a6ee0	16	rdata	GUID_DPAID_INet	_GUID	0		1	8:1		piece 22	0047d6a0	own
+005a6ef0	16	rdata	GUID_APP	_GUID	0		6	8:6	10:1	piece 22	0047d6a0	own
+005ac12c	16	rdata	GUID_NULL	_GUID	0		2	8:2	10:1	piece 49	0057be10	fallback-outlier
+005b6004	6500	data	DAT_EntityDefinedData	EntityDefinedData	0		22	1:20,16:1,18:1	1:8,19:1	piece 0	00402660	fallback-aggregate
+005b7968	4	data	PTR_005b7968	pointer	0		0			span 1	00402bd0	fallback-boundary
+005b7970	4	data	PTR_005b7970	pointer	0		0			span 1	00402bd0	fallback-boundary
+005b7974	45300	data	DAT_BuildingDefinedData	BuildingDefinedData	0		140	2:99,7:4,9:8,13:3,15:8,18:18	2:94,9:4,13:2,14:1,16:5,17:1,19:16	span 2	00409370	own
+005c2a68	4	data	PTR_005c2a68	pointer	0		1	2:1	3:1	span 2	00409370	own-unit
+005c2a6c	349284	data	DAT_RenderingDefinedData	RenderingDefinedData	0		31	2:10,3:1,7:1,8:3,10:7,11:1,12:1,13:2,14:3,15:1,18:1	2:1,3:4,9:1,10:3,11:3,12:1,17:1	piece 4	004274f0	fallback-aggregate
+00617ed0	32	data	DAT_StockpileMenuResourceTypes	ResourceTypeInt[8]	0		2	2:2	3:2	span 3	00434340	own
+00617ef0	32	data	DAT_StockpileMenuResourceIcons	int[8]	0		2	2:2	3:2	span 3	00434340	own
+00617f10	64	data	DAT_StockpileIconsPositionNudges	Position[8]	0		2	2:2	3:2	span 3	00434340	own
+00617f50	32	data	DAT_ArmoryMenuResourceTypes	int[8]	0		4	2:4	3:4	span 3	00434340	own
+00617f70	32	data	DAT_ArmoryMenuResourceIcons	int[8]	0		2	2:2	3:2	span 3	00434340	own
+00617f90	64	data	DAT_ArmoryIconsPositionNudges	Position[8]	0		2	2:2	3:2	span 3	00434340	own
+00617fd0	80	data	DAT_MarketStonksOrder	int[20]	0		3	2:3	3:3	span 3	00434340	own
+00618020	32	data	DAT_FoodTypes	ResourceTypeInt[8]	0		1	2:1	3:1	span 3	00434340	own
+00618040	16	data	DAT_RawResourceTypes	int[4]	0		2	2:2	3:2	span 3	00434340	own
+00618050	32	data	DAT_ARRAY_00618050	int[8]	0		2	2:2	3:2	span 3	00434340	own
+00618070	200	data	DAT_ARRAY_00618070	Position[25]	0		2	2:2	3:2	span 3	00434340	own
+00618138	84	data	DAT_PopularityMessageLayout	int[7][3]	0		1	2:1	3:1	span 3	00434340	own
+0061818c	84	data	DAT_ARRAY_0061818c	int[21]	0		1	2:1	3:1	span 3	00434340	own
+006181e0	108	data	DAT_UnitTypeGroups	UnitTypeInt[3][9]	0		1	2:1		span 3	00434340	own-unit
+0061824c	4	data	INT_0061824c	int	0		1	2:1	3:1	span 3	00434340	own
+00618254	4838596	data	DAT_SpeechDefinedData	SpeechDefinedData	0		38	2:7,3:9,5:1,6:1,8:1,9:4,10:3,11:3,14:4,17:1,18:4	3:1,4:4,7:1,8:1,11:2,19:3	piece 9	0044bce0	fallback-aggregate
+00ab5718	4	data	PTR_00ab5718	pointer	0		0			piece 9	0044bce0	fallback-boundary
+00ab571c	14068	data	DAT_BlendingDefinedData	BlendingDefinedData	0		30	2:7,3:5,7:1,8:4,9:1,10:7,11:1,12:1,13:3	3:2,5:5,9:1,10:4,11:3,12:1	span 5	0044cae0	own
+00ab8e10	4	data	PTR_00ab8e10	pointer	0		0			span 5	0044cae0	fallback-boundary
+00ab8e14	852	data	DAT_TroopDefinedData	TroopDefinedData	0		10	4:4,6:4,14:1,18:1	6:1,8:2	span 6	00458940	own
+00ab9168	4	data	PTR_00ab9168	pointer	0		0			span 6	00458940	fallback-boundary
+00ab916c	500284	data	DAT_UserHelpDefinedData	UserHelpDefinedData	0		13	4:5,5:8	7:8	span 7	0045da20	fallback-aggregate
+00b333a8	4	data	PTR_00b333a8	pointer	0		0			span 7	0045da20	fallback-boundary
+00b333ac	18252	data	DAT_UIButtonDefinedData	UIButtonDefinedData	0		35	2:11,5:1,6:19,10:1,13:2,14:1	8:19	piece 16	00462ff0	fallback-aggregate
+00b37af8	224	data	DAT_WavEuropeanUnitRecruitment	char[7][32]	0		1	6:1		piece 18	004672f0	own
+00b37bd8	224	data	DAT_WavArabianUnitRecruitment	char[7][32]	0		1	6:1		piece 18	004672f0	own
+00b37cb8	4	data	PTR_00b37cb8	pointer	0		0			piece 18	004672f0	fallback-boundary
+00b37cbc	1844	data	DAT_TextInputDefinedData	TextInputDefinedData	0		12	6:4,7:8	9:8	span 9	0046a850	own
+00b3868c	1260	data	DAT_SFXDefinedData	SFXDefinedData	0		11	8:11		piece 22	0047d6a0	own
+00b38b78	4	data	PTR_00b38b78	pointer	0		0			piece 22	0047d6a0	fallback-boundary
+00b38b7c	1272	data	DAT_ProtocolDefinedData	ProtocolDefinedData	0		8	8:8	10:7	span 10	0047e5b0	own
+00b39074	4	data	PTR_00b39074	pointer	0		0			span 10	0047e5b0	fallback-boundary
+00b39078	4	data	PTR_00b39078	pointer	0		0			span 10	0047e5b0	fallback-boundary
+00b3907c	700	data	DAT_ClimbLogicDefinedData	ClimbLogicDefinedData	0		32	9:30,15:1,18:1	16:1,19:1	piece 25	004a9680	own
+00b39338	4	data	PTR_00b39338	pointer	0		0			piece 25	004a9680	fallback-boundary
+00b3933c	4	data	DAT_GreatestLordDefinedData	GreatestLordDefinedData	0		4	2:1,10:3	3:1,11:1	piece 28	004b2ae0	fallback-boundary
+00b39340	4	data	PTR_00b39340	pointer	0		0			piece 25	004a9680	fallback-boundary
+00b39344	28	data	DAT_ShortcutDefinedData	ShortcutDefinedData	0		1	10:1		piece 28	004b2ae0	own
+00b39360	4	data	PTR_00b39360	pointer	0		0			piece 28	004b2ae0	between
+00b39364	708	data	DAT_MiniMapDefinedData	MiniMapDefinedData	0		4	10:3,11:1		piece 28	004b2ae0	fallback-aggregate
+00b39628	4	data	PTR_00b39628	pointer	0		0			piece 29	004bd1b0	between
+00b3962c	21764	data	DAT_MissionAestheticsDefinedData	MissionAestheticsDefinedData	0		29	10:2,11:27		piece 29	004bd1b0	own
+00b3eb30	4	data	PTR_00b3eb30	pointer	0		0			piece 29	004bd1b0	between
+00b3eb34	16412	data	DAT_SkirmishDefinedData	SkirmishDefinedData	0		36	2:1,11:13,12:21,18:1	2:1,12:5,19:1	piece 29	004bd1b0	fallback-aggregate
+00b42b50	4	data	PTR_00b42b50	pointer	0		0			span 12	004d12a0	fallback-boundary
+00b42b54	5828	data	DAT_MissionDefinedData	MissionDefinedData	0		17	2:1,13:16	3:1	piece 33	004e0a50	own
+00b44218	4	data	PTR_00b44218	pointer	0		0			piece 33	004e0a50	fallback-boundary
+00b4421c	7940	data	DAT_MapRenderDefinedData	MapRenderDefinedData	0		3	13:3	13:3	span 13	004e2600	own
+00b46120	4	data	PTR_00b46120	pointer	0		0			span 13	004e2600	between
+00b46124	7404	data	DAT_AIVDefinedData	AIVDefinedData	0		8	13:8	14:3	span 14	004eee10	fallback-aggregate
+00b47e10	4	data	PTR_00b47e10	pointer	0		0			span 14	004eee10	fallback-boundary
+00b47e14	4300	data	DAT_OrganismDefinedData	OrganismDefinedData	0		13	14:13	15:12	span 15	004f1be0	own
+00b48ee0	4	data	PTR_00b48ee0	pointer	0		0			span 15	004f1be0	fallback-boundary
+00b48ee4	108	data	DAT_UIDragDropDefinedData	UIDragDropDefinedData	0		27	2:8,4:1,7:2,9:3,10:1,14:2,15:7,18:3	3:5,6:1,9:2,16:7,19:2	piece 39	004f6210	own
+00b48f50	4	data	PTR_00b48f50	pointer	0		0			piece 39	004f6210	fallback-boundary
+00b48f54	14252	data	DAT_TerrainDefinedData	TerrainDefinedData	0		145	2:1,9:68,13:8,15:53,16:1,18:14	2:1,14:2,16:48,18:9,19:4	span 16	004f6c60	own
+00b4c700	4	data	PTR_00b4c700	pointer	0		0			span 16	004f6c60	between
+00b4c704	2540	data	DAT_AttackInfoDefinedData	AttackInfoDefinedData	0		12	2:4,15:3,16:3,17:1,18:1	2:4,17:1,19:1	piece 41	0051b710	fallback-aggregate
+00b4d0f0	36	data	INT_ARRAY_00b4d0f0	int[9]	0		1	15:1		piece 41	0051b710	own
+00b4d138	4	data	PTR_00b4d138	pointer	0		0			piece 41	0051b710	fallback-boundary
+00b4d13c	3588	data	DAT_UnitSelectionDefinedData	UnitSelectionDefinedData	0		8	17:8		piece 45	00522410	own
+00b4df40	4	data	PTR_00b4df40	pointer	0		0			piece 45	00522410	between
+00b4df48	4	data	PTR_00b4df48	pointer	0		0			piece 45	00522410	fallback-boundary
+00b4df4c	74348	data	DAT_UnitPropertiesDefinedData	UnitPropertiesDefinedData	0		93	6:2,13:1,15:1,18:89	8:2,13:1,16:1,19:85	span 19	0052f070	own
+00b601b8	4	data	PTR_00b601b8	pointer	0		0			span 19	0052f070	fallback-boundary
+00b601bc	208972	data	DAT_MapDefinedData	MapDefinedData	0		23	2:11,8:1,9:2,10:3,11:2,13:1,14:1,18:2	3:6,10:1,13:1	piece 49	0057be10	own
+00b941c0	8	data	DOUBLE_00b941c0	double	0		1	1:1	1:1	piece 49	0057be10	fallback-outlier
+00b94220	4	data	MSVC_SecurityCookie	undefined4	0		149	2:16,3:7,5:3,6:1,7:48,8:35,9:7,10:6,11:8,12:3,13:8,15:2,17:3,18:2	3:5,4:5,5:1,7:3,9:48,10:24,11:3,12:1,13:1,16:1,19:1	piece 49	0057be10	fallback-boundary
+00b94224	4	data	MSVC_SecurityCookie_Inverse	undefined4	0		0			piece 49	0057be10	fallback-boundary
+00b95780	4	bss	DAT_CurrentEntityID	int	0		35	1:35	1:8	piece 0	00402660	own
+00b95788	4	bss	DAT_CurrentBuildingID	int	0		81	2:81	2:76	span 2	00409370	own
+00b9578c	444	bss	UNK_Unused_00b9578c	byte[444]	0		0			span 2	00409370	between
+00b95948	4	bss	DAT_SFX_Interval_Campfire	undefined4	0		1	2:1	2:1	span 2	00409370	own
+00b95950	4	bss	INT_00b95950	int	0		3	2:3		piece 4	004274f0	own
+00b95954	4	bss	INT_00b95954	int	0		6	2:3,7:1,8:1,13:1	9:1	piece 4	004274f0	between
+00b95958	4	bss	INT_00b95958	int	0		3	2:3	3:1	piece 4	004274f0	own
+00b9595c	4	bss	DAT_UnknownGFXIndex	int	0		11	2:11		piece 4	004274f0	own
+00b95960	4	bss	INT_00b95960	int	0		3	2:3	3:1	piece 4	004274f0	own
+00b95964	4	bss	DAT_MainMenuSwingSwordBool	int	0		3	2:3		piece 4	004274f0	own
+00b95968	336	bss	DAT_SiegeInformationArray_2	int[4][7][3]	0		3	2:3		piece 4	004274f0	own
+00b95ab8	4	bss	INT_00b95ab8	int	0		5	2:5	3:2	piece 4	004274f0	own
+00b95abc	4	bss	INT_00b95abc	int	0		11	2:11		piece 4	004274f0	own
+00b95ac0	4	bss	TIME_IntroVideo_Prepare	DWORD	0		2	2:2		piece 4	004274f0	own
+00b95ac4	4	bss	DAT_MapEditorProperties_ClickedButton	int	0		3	2:3		piece 4	004274f0	own
+00b95ac8	84	bss	DAT_SiegeInformationArray	int[7][3]	0		4	2:4	3:1	piece 4	004274f0	own
+00b95b1c	4	bss	DWORD_00b95b1c	DWORD	0		8	2:8	3:2	piece 4	004274f0	own
+00b95b28	4	bss	DAT_HighlightedSkirmishType	int	0		3	2:3		piece 4	004274f0	own
+00b95b2c	4	bss	INT_00b95b2c	int	0		2	2:2		piece 4	004274f0	own
+00b95b34	4	bss	INT_00b95b34	int	0		1	2:1		piece 4	004274f0	own
+00b95b38	4	bss	DAT_MapMissionType	undefined4	0		11	2:10,13:1	3:2	piece 4	004274f0	between
+00b95b3c	4	bss	DAT_00b95b3c	undefined4	0		2	2:2		piece 4	004274f0	own
+00b95b40	36	bss	DAT_AIVPlacementFit	int[9]	0		2	2:1,10:1	3:1	piece 4	004274f0	between
+00b95b64	4	bss	INT_00b95b64	int	0		8	2:4,9:4	3:1	piece 4	004274f0	between
+00b95b68	4	bss	DAT_00b95b68	undefined4	0		3	2:3	3:2	piece 4	004274f0	own
+00b95b6c	4	bss	DAT_00b95b6c	undefined4	0		2	2:2	3:2	piece 4	004274f0	own-unit
+00b95b70	4	bss	DAT_00b95b70	undefined4	0		2	2:2		piece 4	004274f0	own
+00b95b74	4	bss	INT_00b95b74	int	0		9	2:9	3:4	piece 4	004274f0	own
+00b95b78	1004	bss	DAT_MapNameCache	char[1004]	0		2	2:2	3:1	piece 4	004274f0	own
+00b95f64	4	bss	INT_00b95f64	int	0		1	2:1	3:1	piece 4	004274f0	own-unit
+00b95f68	4	bss	INT_00b95f68	int	0		7	2:7	3:2	piece 4	004274f0	own
+00b95f6c	4	bss	INT_00b95f6c	int	0		3	2:3		piece 4	004274f0	own
+00b95f70	320	bss	DAT_UnitTypeRelatedCounter	int[80]	0		2	2:2	3:1	piece 4	004274f0	own
+00b960b0	4	bss	INT_00b960b0	int	0		3	2:2,8:1	3:1,10:1	piece 4	004274f0	between
+00b960b4	4	bss	DAT_SiegeRemainingPoints	undefined4	0		4	2:4	3:1	piece 4	004274f0	own
+00b960b8	16	bss	INT_ARRAY_00b960b8	int[4]	0		3	2:3		piece 4	004274f0	own
+00b960c8	4	bss	DAT_SH1_SiegeAdvancedMode	int	0		6	2:5,17:1	3:1	piece 4	004274f0	between
+00b960cc	4	bss	INT_00b960cc	int	0		1	2:1		piece 4	004274f0	own
+00b960d0	4	bss	INT_00b960d0	int	0		2	2:2		piece 4	004274f0	own
+00b960d4	4	bss	INT_00b960d4	int	0		2	2:2		piece 4	004274f0	own
+00b960d8	4	bss	DAT_IntroTimestamp	dword	0		4	2:4		piece 4	004274f0	own
+00b960dc	4	bss	DAT_00b960dc	undefined4	0		15	2:15	3:4	piece 4	004274f0	own
+00b960e0	4	bss	INT_00b960e0	int	0		3	2:3		piece 4	004274f0	own
+00b960e4	4	bss	INT_00b960e4	int	0		7	2:6,9:1	3:2	piece 4	004274f0	between
+00b960e8	4	bss	DAT_ButtonBackgroundBlendStrength	int	0		23	2:20,8:1,10:1,13:1	10:1	piece 4	004274f0	between
+00b960ec	4	bss	INT_00b960ec	int	0		3	2:3	3:1	piece 4	004274f0	own
+00b960f0	4	bss	INT_00b960f0	int	0		6	2:6	3:2	piece 4	004274f0	own
+00b960f4	4	bss	DAT_00b960f4	int	0		11	2:11	3:4	piece 4	004274f0	own
+00b960f8	4	bss	DAT_00b960f8	undefined4	0		5	2:5	3:2	piece 4	004274f0	own
+00b960fc	4	bss	INT_00b960fc	int	0		2	2:2		piece 4	004274f0	own
+00b96100	4	bss	INT_00b96100	int	0		3	2:3		piece 4	004274f0	own
+00b96108	4	bss	DAT_00b96108	undefined4	0		2	2:2	3:1	piece 4	004274f0	own
+00b9610c	4	bss	DAT_00b9610c	undefined4	0		2	2:2		piece 4	004274f0	own
+00b96110	4	bss	DAT_00b96110	undefined4	0		2	2:2	3:2	piece 4	004274f0	own-unit
+00b96114	4	bss	DAT_IntroTransitionStep	undefined4	0		2	2:2		piece 4	004274f0	own
+00b96118	4	bss	DAT_IntroBlendStrength	int	0		3	2:3		piece 4	004274f0	own
+00b9611c	4	bss	DAT_IntroStep	int	0		3	2:3		piece 4	004274f0	own
+00b96120	4	bss	INT_00b96120	int	0		3	2:3	3:3	piece 4	004274f0	own-unit
+00b96124	4	bss	INT_00b96124	int	0		2	2:2	3:2	piece 4	004274f0	own-unit
+00b96128	68	bss	Menu_SelectCrusade	Menu	0	0059aba0	0			piece 4	004274f0	between
+00b96170	68	bss	Menu_DisplayAiLordMessage	Menu	0	0059af10	0			piece 4	004274f0	between
+00b961b8	68	bss	Menu_GreatestLord	Menu	0	0059aed0	0			piece 4	004274f0	between
+00b96200	68	bss	Menu_AlliesSendGoods	Menu	0	0059aec0	0			piece 4	004274f0	between
+00b96248	68	bss	Menu_UnusedEconomicMissionSelect	Menu	0	0059ab00	0			piece 4	004274f0	between
+00b96290	68	bss	Menu_SaveMap	Menu	0	0059ae20	0			piece 4	004274f0	between
+00b962d8	68	bss	Menu_EnterTitleOnGameStart	Menu	0	0059adf0	0			piece 4	004274f0	between
+00b96320	68	bss	Menu_MissionFinishedTransition	Menu	0	0059ad10	0			piece 4	004274f0	between
+00b96368	68	bss	Menu_NewInvasion	Menu	0	0059b040	0			piece 4	004274f0	between
+00b963ac	24	bss	MenuView_NewMapMaptype	MenuView	0	0059a4c0	0			piece 4	004274f0	between
+00b963c4	24	bss	MenuView_LobbyMenu	MenuView	0	0059a2e0	0			piece 4	004274f0	between
+00b963e0	68	bss	Menu_TriggerEvent	Menu	0	0059b100	0			piece 4	004274f0	between
+00b96428	68	bss	Menu_ScenarioDescription	Menu	0	0059acc0	0			piece 4	004274f0	between
+00b96470	68	bss	Menu_UnusedSelectRandomNumberOfEnemies	Menu	0	0059ab80	0			piece 4	004274f0	between
+00b964b8	68	bss	Menu_BuildMenu	Menu	0	0059ad60	0			piece 4	004274f0	between
+00b964fc	24	bss	MenuView_Unknown61ReturnToSkrimishMenuUnk	MenuView	0	0059a340	0			piece 4	004274f0	between
+00b96518	68	bss	Menu_UnusedChooseGameType	Menu	0	0059ac50	0			piece 4	004274f0	between
+00b96560	68	bss	Menu_ExtendedAiLordSelect	Menu	0	0059abc0	0			piece 4	004274f0	between
+00b965a8	68	bss	Menu_CrusadeMap	Menu	0	0059ace0	0			piece 4	004274f0	between
+00b965f0	68	bss	Menu_MainMenu	Menu	0	0059aaa0	0			piece 4	004274f0	between
+00b96634	24	bss	MenuView_HistoricMissionIntro	MenuView	0	0059a8b0	0			piece 4	004274f0	between
+00b96650	68	bss	Menu_DisableWeapon	Menu	0	0059b0d0	0			piece 4	004274f0	between
+00b96698	68	bss	Menu_MapDescriptionEditor	Menu	0	0059af90	0			piece 4	004274f0	between
+00b966dc	24	bss	MenuView_Unknown21	MenuView	0	0059a2b0	0			piece 4	004274f0	between
+00b966f4	24	bss	MenuView_MissionFinishedTransition	MenuView	0	0059a640	0			piece 4	004274f0	between
+00b9670c	24	bss	MenuView_RankingGames	MenuView	0	0059aa00	0			piece 4	004274f0	between
+00b96728	68	bss	Menu_IdentityOptions	Menu	0	0059ade0	0			piece 4	004274f0	between
+00b9676c	24	bss	MenuView_MainMenu	MenuView	0	0059a730	0			piece 4	004274f0	between
+00b96788	68	bss	Menu_UnusedChooseMessageBox	Menu	0	0059b000	0			piece 4	004274f0	between
+00b967d0	68	bss	Menu_SkirmishPlayOptions	Menu	0	0059ab50	0			piece 4	004274f0	between
+00b96818	68	bss	Menu_SendMapTo	Menu	0	0059ab60	0			piece 4	004274f0	between
+00b96860	68	bss	Menu_BuildingHelpText	Menu	0	0059af50	0			piece 4	004274f0	between
+00b968a8	68	bss	Menu_SkirmishConnectionOptions	Menu	0	0059ab40	0			piece 4	004274f0	between
+00b968ec	24	bss	MenuView_SingleplayerMapChoice	MenuView	0	0059a370	0			piece 4	004274f0	between
+00b96908	68	bss	Menu_UnusedChooseAvailableKeeps	Menu	0	0059ac40	0			piece 4	004274f0	between
+00b96950	68	bss	Menu_StartGoods	Menu	0	0059b020	0			piece 4	004274f0	between
+00b96994	24	bss	MenuView_CustomScenarios	MenuView	0	0059a7c0	0			piece 4	004274f0	between
+00b969b0	68	bss	Menu_InGameHelpText	Menu	0	0059af60	0			piece 4	004274f0	between
+00b969f4	24	bss	MenuView_UnusedDemoBuyItScreen	MenuView	0	0059a820	0			piece 4	004274f0	between
+00b96a0c	24	bss	MenuView_HistoricMissionSelect	MenuView	0	0059a1c0	0			piece 4	004274f0	between
+00b96a28	68	bss	Menu_PauseMenuOptions	Menu	0	0059ad90	0			piece 4	004274f0	between
+00b96a70	68	bss	Menu_HistoricCampaignSelect	Menu	0	0059aab0	0			piece 4	004274f0	between
+00b96ab8	68	bss	Menu_UnusedSiegeAttackingForceUnk	Menu	0	0059b030	0			piece 4	004274f0	between
+00b96afc	24	bss	MenuView_GameLost	MenuView	0	0059a670	0			piece 4	004274f0	between
+00b96b18	68	bss	Menu_GameplayOptions	Menu	0	0059adb0	0			piece 4	004274f0	between
+00b96b5c	24	bss	MenuView_MpConnection	MenuView	0	0059a280	0			piece 4	004274f0	between
+00b96b78	68	bss	Menu_NewEventCondition	Menu	0	0059b070	0			piece 4	004274f0	between
+00b96bc0	68	bss	Menu_Unknown27CampaignUnk	Menu	0	0059ac80	0			piece 4	004274f0	between
+00b96c08	68	bss	Menu_UnusedWinCondition	Menu	0	0059abf0	0			piece 4	004274f0	between
+00b96c50	68	bss	Menu_IntroVideo	Menu	0	0059aa80	0			piece 4	004274f0	between
+00b96c98	68	bss	Menu_BuildingAndStatusMenu	Menu	0	0059ad70	0			piece 4	004274f0	between
+00b96ce0	68	bss	Menu_SingleplayerMapChoice	Menu	0	0059ac00	1	2:1		piece 4	004274f0	own-unit
+00b96d28	68	bss	Menu_SoundOptions	Menu	0	0059add0	0			piece 4	004274f0	between
+00b96d70	68	bss	Menu_MapEditorLandscaping	Menu	0	0059afe0	0			piece 4	004274f0	between
+00b96db8	68	bss	Menu_HistoricMissionSelect	Menu	0	0059aaf0	0			piece 4	004274f0	between
+00b96dfc	24	bss	MenuView_UnusedChooseGameType	MenuView	0	0059a550	0			piece 4	004274f0	between
+00b96e14	24	bss	MenuView_UnusedSomeMissionStartUnk	MenuView	0	0059a220	0			piece 4	004274f0	between
+00b96e2c	24	bss	MenuView_Unknown33	MenuView	0	0059a310	0			piece 4	004274f0	between
+00b96e44	24	bss	MenuView_UnusedExtremeAd	MenuView	0	0059a6a0	0			piece 4	004274f0	between
+00b96e60	68	bss	Menu_TraderSettings	Menu	0	0059b010	0			piece 4	004274f0	between
+00b96ea4	24	bss	MenuView_CampaignUnk	MenuView	0	0059a5e0	0			piece 4	004274f0	between
+00b96ec0	68	bss	Menu_UnusedCreateTimedMessageEvent	Menu	0	0059b050	0			piece 4	004274f0	between
+00b96f04	24	bss	MenuView_HistoricCampaignIntro	MenuView	0	0059a8e0	0			piece 4	004274f0	between
+00b96f20	68	bss	Menu_TriggerEventSlider	Menu	0	0059b110	0			piece 4	004274f0	between
+00b96f64	24	bss	MenuView_IntroLogos	MenuView	0	0059a190	0			piece 4	004274f0	between
+00b96f80	68	bss	Menu_UnusedExtremeAd	Menu	0	0059ac90	0			piece 4	004274f0	between
+00b96fc8	68	bss	Menu_Allies	Menu	0	0059ae90	0			piece 4	004274f0	between
+00b97010	68	bss	Menu_NewMapMaptype	Menu	0	0059ac20	0			piece 4	004274f0	between
+00b97058	68	bss	Menu_TutorialBoxWithLeave	Menu	0	0059af30	0			piece 4	004274f0	between
+00b970a0	68	bss	Menu_TriggerInvasion	Menu	0	0059b0e0	0			piece 4	004274f0	between
+00b970e8	68	bss	Menu_OnlineQuitGame	Menu	0	0059aee0	0			piece 4	004274f0	between
+00b9712c	24	bss	MenuView_SelectCrusade	MenuView	0	0059a970	0			piece 4	004274f0	between
+00b97148	68	bss	Menu_MapEditorProperties	Menu	0	0059ac10	0			piece 4	004274f0	between
+00b97190	68	bss	Menu_GameLostUnk	Menu	0	0059ad20	0			piece 4	004274f0	between
+00b971d4	24	bss	MenuView_HistoricCampaignSelect	MenuView	0	0059a760	0			piece 4	004274f0	between
+00b971f0	68	bss	Menu_PauseMenu	Menu	0	0059ad80	0			piece 4	004274f0	between
+00b97238	68	bss	Menu_EditorMapTypeQuickChange	Menu	0	0059afb0	0			piece 4	004274f0	between
+00b97280	68	bss	Menu_UnusedCreateSiege	Menu	0	0059ac60	0			piece 4	004274f0	between
+00b972c8	68	bss	Menu_NewEventAction	Menu	0	0059b080	0			piece 4	004274f0	between
+00b97310	68	bss	Menu_HistoricCampaignOutroAndMissionIntro	Menu	0	0059acb0	0			piece 4	004274f0	between
+00b97358	68	bss	Menu_AlliesRequestGoods	Menu	0	0059aeb0	0			piece 4	004274f0	between
+00b9739c	24	bss	MenuView_MapEditorLandscaping	MenuView	0	0059a3d0	0			piece 4	004274f0	between
+00b973b8	68	bss	Menu_TacticalPowerBar	Menu	0	0059ae60	0			piece 4	004274f0	between
+00b97400	68	bss	Menu_DisableArabTroops	Menu	0	0059b0c0	0			piece 4	004274f0	between
+00b97444	24	bss	MenuView_UnusedHelpTextEditor	MenuView	0	0059a460	0			piece 4	004274f0	between
+00b9745c	24	bss	MenuView_ScenarioDescription	MenuView	0	0059a610	0			piece 4	004274f0	between
+00b97478	68	bss	Menu_LobbyMenu	Menu	0	0059ab30	6	2:2,8:4		piece 4	004274f0	between
+00b974bc	24	bss	DAT_00b974bc	MenuView	0	0059a170	0			piece 4	004274f0	between
+00b974d4	24	bss	MenuView_Credits	MenuView	0	0059a7f0	0			piece 4	004274f0	between
+00b974f0	68	bss	Menu_DebugModals	Menu	0	0059af00	0			piece 4	004274f0	between
+00b97538	68	bss	Menu_NewMapMapsize	Menu	0	0059ac30	0			piece 4	004274f0	between
+00b97580	68	bss	Menu_UnusedEconomicGametypeSelect	Menu	0	0059aac0	0			piece 4	004274f0	between
+00b975c8	68	bss	Menu_CrusadeEndscreen	Menu	0	0059ad00	0			piece 4	004274f0	between
+00b9760c	24	bss	MenuView_Unknown49DoesNothingUnk	MenuView	0	0059a3a0	0			piece 4	004274f0	between
+00b97624	24	bss	MenuView_GameStartEnterName	MenuView	0	0059a700	0			piece 4	004274f0	between
+00b97640	68	bss	Menu_CustomScenarios	Menu	0	0059aad0	0			piece 4	004274f0	between
+00b97688	68	bss	Menu_LoadMap	Menu	0	0059ae10	0			piece 4	004274f0	between
+00b976d0	68	bss	Menu_QuitDialog	Menu	0	0059ae40	0			piece 4	004274f0	between
+00b97714	24	bss	MenuView_UnusedOldTitleMenu	MenuView	0	0059a250	0			piece 4	004274f0	between
+00b9772c	24	bss	MenuView_BuildMenu	MenuView	0	0059a400	0			piece 4	004274f0	between
+00b97748	68	bss	Menu_DeleteGameRecord	Menu	0	0059ae50	0			piece 4	004274f0	between
+00b9778c	24	bss	MenuView_UnusedEconomicMissionSelect	MenuView	0	0059a1f0	0			piece 4	004274f0	between
+00b977a8	68	bss	Menu_UnusedSetName	Menu	0	0059ab10	0			piece 4	004274f0	between
+00b977f0	68	bss	Menu_ChooseNetworkServiceProvider	Menu	0	0059ad30	0			piece 4	004274f0	between
+00b97838	68	bss	Menu_Chat	Menu	0	0059ae80	0			piece 4	004274f0	between
+00b97880	68	bss	Menu_UnusedCreateMessageEvent	Menu	0	0059b090	0			piece 4	004274f0	between
+00b978c4	24	bss	MenuView_NewMapMapsize	MenuView	0	0059a4f0	0			piece 4	004274f0	between
+00b978e0	68	bss	Menu_RankingGames	Menu	0	0059acf0	0			piece 4	004274f0	between
+00b97928	68	bss	Menu_NewEvent	Menu	0	0059b060	0			piece 4	004274f0	between
+00b97970	68	bss	Menu_BasicAiLordSelect	Menu	0	0059abb0	0			piece 4	004274f0	between
+00b979b4	24	bss	MenuView_UnusedEconomicGametypeSelect	MenuView	0	0059a790	0			piece 4	004274f0	between
+00b979d0	68	bss	Menu_StartEnterName	Menu	0	0059aa90	0			piece 4	004274f0	between
+00b97a14	24	bss	MenuView_UnusedChooseAvailableKeeps	MenuView	0	0059a520	0			piece 4	004274f0	between
+00b97a2c	24	bss	MenuView_UnusedSelectRandomNumberOfEnemies	MenuView	0	0059a940	0			piece 4	004274f0	between
+00b97a48	68	bss	Menu_AlliesOrder	Menu	0	0059aea0	0			piece 4	004274f0	between
+00b97a90	68	bss	Menu_OnlineVoteQuitGame	Menu	0	0059aef0	0			piece 4	004274f0	between
+00b97ad8	68	bss	Menu_YesNoDialog	Menu	0	0059ae30	0			piece 4	004274f0	between
+00b97b20	68	bss	Menu_UnusedOldTitleMenu	Menu	0	0059ab20	0			piece 4	004274f0	between
+00b97b68	68	bss	Menu_Credits	Menu	0	0059af80	0			piece 4	004274f0	between
+00b97bb0	68	bss	Menu_TutorialBox	Menu	0	0059af20	0			piece 4	004274f0	between
+00b97bf8	68	bss	Menu_BuildingAvailability	Menu	0	0059b0a0	0			piece 4	004274f0	between
+00b97c40	68	bss	Menu_Empty11	Menu	0	0059afd0	0			piece 4	004274f0	between
+00b97c88	68	bss	Menu_WaitingForHost	Menu	0	0059ad50	0			piece 4	004274f0	between
+00b97ccc	24	bss	MenuView_IntroVideo	MenuView	0	0059a850	0			piece 4	004274f0	between
+00b97ce8	68	bss	Menu_VideoOptions	Menu	0	0059adc0	0			piece 4	004274f0	between
+00b97d30	68	bss	Menu_Roundtable	Menu	0	0059abd0	0			piece 4	004274f0	between
+00b97d74	24	bss	MenuView_CrusadeMap	MenuView	0	0059a9d0	0			piece 4	004274f0	between
+00b97d8c	24	bss	MenuView_UnusedCreateSiege	MenuView	0	0059a580	0			piece 4	004274f0	between
+00b97da4	24	bss	MenuView_HistoricMissionPicture	MenuView	0	0059a880	0			piece 4	004274f0	between
+00b97dc0	68	bss	Menu_MainMenuOptions	Menu	0	0059ada0	0			piece 4	004274f0	between
+00b97e08	68	bss	Menu_IntroLogos	Menu	0	0059aa70	0			piece 4	004274f0	between
+00b97e50	68	bss	Menu_ChooseRandomNumberOfEnemies	Menu	0	0059ab90	0			piece 4	004274f0	between
+00b97e98	68	bss	Menu_NetworkOptions	Menu	0	0059ae00	0			piece 4	004274f0	between
+00b97edc	24	bss	MenuView_Unknown26_CampaignRelatedUnk	MenuView	0	0059a5b0	0			piece 4	004274f0	between
+00b97ef8	68	bss	Menu_ProgressBarBox	Menu	0	0059ae70	0			piece 4	004274f0	between
+00b97f3c	24	bss	MenuView_BuildingAndStatusMenu	MenuView	0	0059a430	0			piece 4	004274f0	between
+00b97f58	68	bss	Menu_UnusedDemoBuyItScreen	Menu	0	0059afa0	0			piece 4	004274f0	between
+00b97fa0	68	bss	Menu_TriggerEventOrInvasion	Menu	0	0059b0f0	0			piece 4	004274f0	between
+00b97fe4	24	bss	MenuView_HistoricCampaignOutro	MenuView	0	0059a910	0			piece 4	004274f0	between
+00b98000	68	bss	Menu_DisplayScenarioHelpText	Menu	0	0059af70	0			piece 4	004274f0	between
+00b98044	24	bss	MenuView_EditScenario	MenuView	0	0059a6d0	0			piece 4	004274f0	between
+00b98060	68	bss	Menu_Empty10	Menu	0	0059afc0	0			piece 4	004274f0	between
+00b980a8	68	bss	Menu_UnusedHelpTextEditor	Menu	0	0059af40	1	5:1	7:1	piece 4	004274f0	init-order
+00b980f0	68	bss	Menu_ReceiveMapFrom	Menu	0	0059ab70	0			piece 4	004274f0	between
+00b98134	24	bss	MenuView_MapEditorProperties	MenuView	0	0059a490	0			piece 4	004274f0	between
+00b9814c	24	bss	MenuView_CrusadeMissionIntro	MenuView	0	0059a9a0	0			piece 4	004274f0	between
+00b98168	68	bss	Menu_Unknown_ManyThings	Menu	0	0059aa60	0			piece 4	004274f0	between
+00b981b0	68	bss	Menu_UnusedSomeMissionStartUnk	Menu	0	0059aae0	0			piece 4	004274f0	between
+00b981f8	68	bss	Menu_Unknown26CampaignRelatedUnk	Menu	0	0059ac70	0			piece 4	004274f0	between
+00b98240	68	bss	Menu_CrusadeMissionIntro	Menu	0	0059acd0	0			piece 4	004274f0	between
+00b98288	68	bss	Menu_OverlaySlider	Menu	0	0059abe0	3	10:3		piece 4	004274f0	init-order
+00b982d0	68	bss	Menu_EditScenario	Menu	0	0059aff0	0			piece 4	004274f0	between
+00b98318	68	bss	Menu_DisableEuroTroops	Menu	0	0059b0b0	0			piece 4	004274f0	between
+00b98360	68	bss	Menu_HistoricCampaignIntroAndMissionPicture	Menu	0	0059aca0	0			piece 4	004274f0	between
+00b983a4	24	bss	MenuView_CrusadeEndscreen	MenuView	0	0059aa30	0			piece 4	004274f0	between
+00b983c0	68	bss	Menu_FindingNetworkSessions	Menu	0	0059ad40	0			piece 4	004274f0	between
+00b98404	4	bss	BOOLEnum_00b98404	BOOLEnum	0		1	2:1		piece 4	004274f0	own
+00b98408	4	bss	BOOL_WasInteracting	BOOLEnum	0		1	2:1		piece 4	004274f0	own
+00b9840c	4	bss	INT_00b9840c	int	0		1	2:1		piece 4	004274f0	own
+00b98410	4	bss	DWORD_00b98410	DWORD	0		1	2:1		piece 4	004274f0	own
+00b98414	4	bss	BOOLEnum_00b98414	BOOLEnum	0		1	2:1	3:1	span 3	00434340	own
+00b98418	4	bss	TIME_PreviousClick	DWORD	0		1	2:1	3:1	span 3	00434340	own
+00b9841c	4	bss	DAT_00b9841c	undefined4	0		1	2:1	3:1	span 3	00434340	own
+00b98420	4	bss	DAT_00b98420	undefined4	0		1	2:1	3:1	span 3	00434340	own
+00b98424	4	bss	DAT_00b98424	undefined4	0		1	2:1	3:1	span 3	00434340	own
+00b98428	4	bss	DAT_00b98428	int	0		1	2:1	3:1	span 3	00434340	own
+00b9842c	4	bss	DAT_00b9842c	int	0		1	2:1	3:1	span 3	00434340	own
+00b98430	4	bss	DAT_00b98430	int	0		1	2:1	3:1	span 3	00434340	own
+00b98434	4	bss	DAT_WifeUnitType	UnitTypeInt	0		1	2:1	3:1	span 3	00434340	own
+00b98438	4	bss	DAT_HusbandUnitType	UnitTypeInt	0		1	2:1	3:1	span 3	00434340	own
+00b9843c	4	bss	DAT_00b9843c	undefined4	0		1	2:1	3:1	span 3	00434340	own
+00b98440	4	bss	DAT_HusbandID	undefined4	0		1	2:1	3:1	span 3	00434340	own
+00b98444	4	bss	DAT_WifeID	undefined4	0		1	2:1	3:1	span 3	00434340	own
+00b98448	4	bss	DAT_00b98448	int	0		1	2:1	3:1	span 3	00434340	own
+00b9844c	4	bss	INT_00b9844c	int	0		1	2:1	3:1	span 3	00434340	own
+00b98450	4	bss	DAT_00b98450	undefined4	0		1	2:1	3:1	span 3	00434340	own
+00b98454	4	bss	DAT_00b98454	undefined4	0		1	2:1	3:1	span 3	00434340	own
+00b98458	4	bss	INT_00b98458	int	0		1	2:1	3:1	span 3	00434340	own
+00b9845c	4	bss	DAT_00b9845c	int	0		1	2:1		piece 6	00447fa0	own
+00b98460	36	bss	DAT_UnitValueLossesPerEnemyPlayer	int[9]	0		3	3:3	4:2	piece 7	00449c40	own
+00b98484	4	bss	INT_00b98484	int	0		1	3:1	4:1	span 4	0044a050	own
+00b98488	360	bss	Dat_UnitValueLossesHistoryPerEnemyPlayer	int[9][10]	0		2	3:2	4:1	span 4	0044a050	own
+00b985f0	40	bss	DAT_SFXAmbientEventCountersRescaled	int[10]	0		2	3:2		span 4	0044a050	own-unit
+00b98618	4	bss	DWORD_KeepEnclosementTimer	dword	0		1	3:1	4:1	span 4	0044a050	own
+00b9861c	20	bss	DAT_DestroyedBuildingsCountHistory	int[5]	0		3	3:3	4:2	span 4	0044a050	own
+00b98630	40	bss	DAT_CurrentPlayerUnitLossesHistory	int[10]	0		2	3:2	4:1	span 4	0044a050	own
+00b98658	4	bss	DAT_CurrentPlayerUnitLosses	int	0		3	3:3	4:2	span 4	0044a050	own
+00b9865c	4	bss	DAT_IsKeepEnclosed	undefined4	0		2	3:2	4:1	span 4	0044a050	own
+00b98660	4	bss	DAT_KeepEnclosementCooldown	dword	0		2	3:2	4:1	span 4	0044a050	own
+00b98664	4	bss	INT_00b98664	int	0		2	3:2	4:1	span 4	0044a050	own
+00b98668	4	bss	DAT_CurrentPlayerRanking	int	0		2	3:2	4:1	span 4	0044a050	own
+00b9866c	4	bss	DWORD_LatestPLayerStatusMessageTime	dword	0		2	3:2	4:1	span 4	0044a050	own
+00b98670	40	bss	DAT_TotalUnitValueLossesEnemyHistory	int[10]	0		2	3:2	4:1	span 4	0044a050	own
+00b98698	4	bss	INT_00b98698	int	0		1	3:1	4:1	span 4	0044a050	own
+00b9869c	4	bss	DAT_00b9869c	undefined4	0		1	3:1		span 4	0044a050	own-unit
+00b986a0	64	bss	DAT_LastSpeechSFXFilename	char[64]	0		6	3:6	4:5	span 4	0044a050	own
+00b986e0	4	bss	DAT_VictoryMusicVariation	int	0		1	3:1	4:1	span 4	0044a050	own
+00b986e4	4	bss	DAT_SFX_Cooldown_WeAreUnderAttack	DWORD	0		1	3:1	4:1	span 4	0044a050	own
+00b986e8	4	bss	FLOAT_00b986e8	float	0		1	3:1		piece 9	0044bce0	own
+00b986ec	4	bss	FLOAT_00b986ec	float	0		1	3:1		piece 9	0044bce0	own
+00b986f0	4	bss	DAT_00b986f0	undefined4	0		1	3:1		piece 9	0044bce0	own
+00b986f4	4	bss	DAT_GL_Counter	int	0		1	3:1		piece 9	0044bce0	own
+00b986f8	4	bss	FLOAT_00b986f8	float	0		1	3:1		piece 9	0044bce0	own
+00b986fc	4	bss	DAT_SFXFadeState	SFXFadeStateInt	0		1	3:1		piece 9	0044bce0	own
+00b98700	4	bss	DAT_SFXFadeDeltaAccumulator	float	0		1	3:1		piece 9	0044bce0	own
+00b98704	4	bss	FLOAT_00b98704	float	0		1	3:1		piece 9	0044bce0	own
+00b98708	4	bss	FLOAT_00b98708	float	0		1	3:1		piece 9	0044bce0	own
+00b9870c	4	bss	BOOLEnum_00b9870c	BOOLEnum	0		1	3:1		piece 9	0044bce0	own
+00b98710	128	bss	PTR_ARRAY_Unknown_UnitGMHeights	pointer[32]	0		9	1:1,2:1,3:3,6:1,11:3	5:2	piece 9	0044bce0	fallback-boundary
+00b98790	1056000	bss	DAT_GMImageHeaders	ImageHeaders	0		129	2:32,3:9,5:3,6:7,7:6,8:7,9:13,10:17,11:22,12:1,13:9,14:2,18:1	3:4,5:3,7:2,8:3,9:4,10:1,11:10,12:1,13:3	piece 9	0044bce0	fallback-boundary
+00c9a490	128	bss	PTR_ARRAY_00c9a490	pointer[32]	0		2	3:2	5:2	span 5	0044cae0	own
+00c9a510	128	bss	TGX_RepeatRunHandlers	pointer[32]	0		2	3:2	5:2	span 5	0044cae0	own
+00c9a590	464000	bss	DAT_GMImageSizes	int[116000]	0		113	2:22,3:5,5:2,6:2,7:1,8:10,9:14,10:20,11:24,13:12,14:1	3:1,5:3,7:2,8:2,9:1,10:2,11:3,13:2	span 5	0044cae0	between
+00d0ba10	464000	bss	DAT_GMImageOffsets	int[116000]	0		16	3:14,13:2	5:7,13:2	span 5	0044cae0	between
+00d7ce90	960	bss	GMFirstPictureIndex	int[240]	0		44	1:1,2:10,3:6,5:1,6:5,7:5,11:4,13:3,14:1,15:8	2:4,3:4,8:1,9:3,13:3,16:8	span 5	0044cae0	between
+00d7d250	128	bss	TGX_StreamRunHandlers	pointer[32]	0		2	3:2	5:2	span 5	0044cae0	own
+00d7d2d0	4	bss	DAT_LoadingBarProgress	uint	0		4	2:1,3:2,7:1	9:1	span 5	0044cae0	between
+00d7d2d8	16896	bss	DAT_BlendFilterArrays	short[33][64][4]	0		7	3:7	5:7	span 5	0044cae0	own
+00d814d8	464000	bss	DAT_PictureNumToGmIDArray_UNUSED	int[116000]	0		3	3:2,18:1	5:1	span 5	0044cae0	between
+00df2958	4	bss	TIME_LastVisualLoadingBarUpdate	dword	0		1	3:1		span 5	0044cae0	own-unit
+00df295c	4	bss	DAT_RotateMapOrPullDownTerrain	undefined4	0		2	4:1,15:1	16:1	span 6	00458940	fallback-boundary
+00df2960	4	bss	DAT_CounterFoodWarningInterval	int	0		1	4:1	6:1	span 6	00458940	own
+00df2964	4	bss	DAT_00df2964	undefined4	0		6	4:1,5:5	7:5	span 6	00458940	fallback-boundary
+00df2968	4	bss	INT_00df2968	int	0		6	4:1,5:5	7:5	span 6	00458940	fallback-boundary
+00df296c	4	bss	DAT_00df296c	undefined4	0		6	4:1,5:5	7:5	span 6	00458940	fallback-boundary
+00df2970	4	bss	INT_00df2970	int	0		6	4:1,5:5	7:5	span 6	00458940	fallback-boundary
+00df2978	512	bss	HLP_WCHAR_Buffer	wchar_t[256]	0		1	4:1		piece 14	0045d200	own
+00df2b78	2000	bss	DAT_ARRAY_00df2b78	wchar_t[1000]	0		1	4:1		piece 14	0045d200	own
+00df3348	4	bss	DAT_00df3348	undefined4	0		1	5:1	7:1	span 7	0045da20	own
+00df334c	4	bss	DAT_00df334c	undefined4	0		1	5:1	7:1	span 7	0045da20	own
+00df3350	4	bss	INT_00df3350	int	0		4	6:4	8:4	span 8	004630b0	own
+00df3354	4	bss	DAT_DisableMercPostPortraits	int	0		2	6:2	8:1	span 8	004630b0	own
+00df3358	4	bss	DAT_EnoughGoldForRequestedUnit	BOOLEnum	0		14	2:4,6:10	3:4,8:7	span 8	004630b0	between
+00df335c	4	bss	INT_00df335c	int	0		1	6:1	8:1	span 8	004630b0	own
+00df3360	4	bss	INT_00df3360	int	0		1	6:1	8:1	span 8	004630b0	own
+00df3364	4	bss	DWORD_00df3364	DWORD	0		1	6:1		piece 18	004672f0	own
+00df3368	4	bss	INT_00df3368	int	0		1	6:1		piece 18	004672f0	own
+00df336c	4	bss	DWORD_00df336c	DWORD	0		1	6:1		piece 18	004672f0	own
+00df3370	4	bss	DWORD_00df3370	DWORD	0		1	6:1		piece 18	004672f0	own
+00df3374	4	bss	DAT_00df3374	undefined4	0		1	6:1		piece 18	004672f0	own
+00df3378	4	bss	DWORD_00df3378	DWORD	0		1	6:1		piece 18	004672f0	own
+00df337c	4	bss	TIME_ClickedMercUnitTypeMoment	DWORD	0		1	6:1		piece 18	004672f0	own
+00df3380	4	bss	DAT_ClickedMercUnitType	UnitTypeInt	0		1	6:1		piece 18	004672f0	own
+00df3384	4	bss	TIME_MercPostAudio	DWORD	0		1	6:1		piece 18	004672f0	own
+00df3388	4	bss	TIME_PreviousQuery	undefined4	0		2	7:2	9:2	span 9	0046a850	own
+00df338c	2	bss	COL_WHITE	ColorUnion	0		14	2:4,3:1,5:1,6:1,7:1,10:2,13:2,14:1,17:1	7:1,9:1,11:2	span 9	0046a850	between
+00df3390	2	bss	COL_MODERATE_GREEN	ColorUnion	0		2	6:1,17:1		span 9	0046a850	between
+00df3394	4	bss	FLOAT_Between1And5	float	0		10	7:2,13:8	9:2	span 9	0046a850	between
+00df3398	4	bss	DAT_HasNoQueryPerformanceFrequency	BOOLEnum	0		2	7:2	9:2	span 9	0046a850	own
+00df339c	2	bss	COL_BLUE	ColorUnion	0		7	2:1,6:1,10:1,11:3,17:1	11:1	span 9	0046a850	between
+00df33a0	2	bss	COL_MAGENTA	ColorUnion	0		17	2:5,3:5,6:2,7:2,10:1,13:2	3:1,5:4,8:1,9:2,11:1,13:2	span 9	0046a850	between
+00df33a4	2	bss	COL_VIVID_BLUE	ColorUnion	0		3	6:1,10:1,17:1	11:1	span 9	0046a850	between
+00df33a8	2	bss	COL_DARK_GRAYISH_GREEN	ColorUnion	0		1	6:1		span 9	0046a850	fallback-outlier
+00df33ac	4	bss	DAT_00df33ac	undefined4	0		1	7:1	9:1	span 9	0046a850	own
+00df33b0	2	bss	COL_DARK_CYAN_GREY	ColorUnion	0		4	4:1,6:1,10:1,17:1	11:1	span 9	0046a850	between
+00df33b4	2	bss	COL_VERY_SOFT_YELLOW	ColorUnion	0		22	2:5,5:1,6:1,8:2,9:4,10:4,11:1,13:4	7:1,11:1	span 9	0046a850	between
+00df33b8	4	bss	FLOAT_Between1and0dot2	float	0		2	7:2	9:2	span 9	0046a850	own
+00df33bc	2	bss	COL_DARK_LIME	ColorUnion	0		17	2:1,5:1,6:1,8:1,9:3,10:7,11:3	7:1,11:3	span 9	0046a850	between
+00df33c0	2	bss	COL_DARK_RED	ColorUnion	0		2	3:1,6:1		span 9	0046a850	between
+00df33c4	2	bss	COL_RED	ColorUnion	0		4	2:1,6:1,10:1,17:1	3:1,11:1	span 9	0046a850	between
+00df33c8	4	bss	TIME_QueryMargin	undefined4	0		2	7:2	9:2	span 9	0046a850	own
+00df33cc	2	bss	COL_LIME	ColorUnion	0		4	2:1,6:1,10:1,17:1	3:1,11:1	span 9	0046a850	between
+00df33d0	2	bss	COL_BLACK	ColorUnion	0		61	1:1,2:27,4:1,5:1,6:2,7:1,9:1,10:8,12:1,13:16,17:1,18:1	3:3,7:1,8:1,9:1,11:4,13:1	span 9	0046a850	between
+00df33d4	2	bss	COL_BRIGHT_YELLOW	ColorUnion	0		2	6:1,17:1		span 9	0046a850	between
+00df33d8	2	bss	COL_GREYISH_YELLOW	ColorUnion	0		9	4:1,6:1,9:2,10:2,11:2,14:1		span 9	0046a850	between
+00df33dc	2	bss	COL_VERY_DARK_GREY	ColorUnion	0		4	4:1,6:1,10:1,17:1	11:1	span 9	0046a850	between
+00df33e0	2	bss	COL_DARK_GREEN	ColorUnion	0		2	6:1,17:1		span 9	0046a850	between
+00df33e8	8	bss	DAT_PerformanceCounterFrequency	_LARGE_INTEGER	0		2	7:2	9:2	span 9	0046a850	own
+00df33f0	2	bss	COL_LIGHT_GREY	ColorUnion	0		1	6:1		span 9	0046a850	fallback-outlier
+00df33f8	1000	bss	DAT_CurrentResourceCoreName	char[1000]	0		1	7:1	9:1	span 9	0046a850	own
+00df37e0	4	bss	LIB_00df37e0	undefined4	0		5	7:5	9:5	span 9	0046a850	own
+00df37e4	4	bss	LIB_00df37e4	undefined4	0		1	7:1	9:1	span 9	0046a850	own
+00df37e8	4	bss	LIB_00df37e8	undefined4	0		1	7:1	9:1	span 9	0046a850	own
+00df37ec	4	bss	LIB_00df37ec	undefined4	0		1	7:1	9:1	span 9	0046a850	own
+00df37f0	136	bss	DAT_SoundEffectsHelperData1	SoundEffectsHelperData1	0		19	7:2,8:16,9:1	9:1	piece 22	0047d6a0	fallback-boundary
+00df3878	1184	bss	DAT_SkirmishLobbySetupStructureLongMapName	SkirmishLobbySetupStructureLongName	0		2	7:1,8:1	9:1,10:1	span 9	0046a850	fallback-boundary
+00df3d18	4	bss	DPLAY_InterfacePointer	IDirectPlay4*	0		1	8:1		piece 22	0047d6a0	own
+00df3d1c	16	bss	DPLAY_CurrentSessionGUID	_GUID	0		3	8:3		piece 22	0047d6a0	own
+00df3d2c	1004	bss	UNK_Unused_00df3d2c	byte[1004]	0		0			piece 22	0047d6a0	between
+00df4118	264	bss	SEC_SkirmishLobbySetupStructure	SkirmishLobbySetupStructure	0		6	2:2,8:1,9:1,13:2	3:2,10:1	piece 22	0047d6a0	between
+00df4220	4	bss	UI_NetworkSessionsShadeLogic	undefined4	0		1	8:1		piece 22	0047d6a0	own
+00df4224	4	bss	TIME_EnumerateSessionsMoment	DWORD	0		1	8:1	10:1	span 10	0047e5b0	own
+00df4228	4	bss	DAT_MillisecCarry	int	0		1	8:1	10:1	span 10	0047e5b0	own
+00df422c	4	bss	UI_MissionModeIntent	BOOLEnum	0		2	9:2		piece 25	004a9680	own
+00df4230	4	bss	TIME_IdentityOptions	DWORD	0		1	9:1		piece 25	004a9680	own
+00df4234	4	bss	TIME_LoadSaveBar	DWORD	0		1	9:1		piece 25	004a9680	own
+00df4238	4	bss	DAT_CurrentClimbDataID	int	0		6	9:6		piece 25	004a9680	own
+00df423c	4	bss	DAT_00df423c	undefined4	0		3	10:3		piece 26	004ac7a0	own
+00df4240	4	bss	DAT_00df4240	undefined4	0		2	10:2		piece 26	004ac7a0	own
+00df4244	4	bss	INT_00df4244	int	0		1	10:1		piece 26	004ac7a0	own
+00df4248	4	bss	DAT_LobbyAddAICurrentlyHoveredAI	undefined4	0		4	10:4	11:1	piece 26	004ac7a0	own
+00df424c	28	bss	DAT_RequestedGoodsByWhoArray	int[7]	0		6	10:6	11:3	piece 26	004ac7a0	own
+00df4268	4	bss	DAT_CurrentFramerate	int	0		2	2:1,10:1	11:1	piece 26	004ac7a0	between
+00df426c	24	bss	DAT_SomeTeamMemberPlayerIDArray	int[6]	0		5	10:5	11:3	piece 26	004ac7a0	own
+00df4284	4	bss	DAT_00df4284	undefined4	0		2	10:2	11:2	piece 26	004ac7a0	own-unit
+00df4288	4	bss	DAT_00df4288	undefined4	0		3	10:3	11:1	piece 26	004ac7a0	own
+00df428c	4	bss	DAT_SentOrRequestedGoodsAmount	int	0		3	10:3	11:2	piece 26	004ac7a0	own
+00df4290	4	bss	DAT_00df4290	undefined4	0		2	10:2	11:2	piece 26	004ac7a0	own-unit
+00df4294	4	bss	DAT_EnemyArrayIndex	int	0		3	10:3	11:1	piece 26	004ac7a0	own
+00df4298	4	bss	DAT_00df4298	undefined4	0		2	10:2		piece 26	004ac7a0	own
+00df429c	4	bss	DAT_AlliesCount	int	0		4	10:4	11:1	piece 26	004ac7a0	own
+00df42a0	4	bss	BOOL_RelatedToInitialGranaryAndKeepPlacement	BOOLEnum	0		2	10:2	11:2	piece 26	004ac7a0	own-unit
+00df42a4	4	bss	DAT_ModalMenuArrayPointerToStackTop	MenuModal*	0		3	9:3		piece 26	004ac7a0	fallback-outlier
+00df42a8	4	bss	DAT_LastTeamMemberIndex	undefined4	0		5	10:5	11:3	piece 26	004ac7a0	own
+00df42ac	4	bss	DAT_Time_Allies1	undefined4	0		1	10:1		piece 26	004ac7a0	own
+00df42b0	4	bss	DAT_00df42b0	undefined4	0		2	10:2		piece 26	004ac7a0	own
+00df42b4	4	bss	DAT_PointerToDisplayElementStackTop	DisplayElement*	0		3	10:3	11:2	piece 26	004ac7a0	own
+00df42b8	40	bss	MenuModal_NewInvasion	MenuModal	0	0059ba20	0			piece 26	004ac7a0	between
+00df42e0	40	bss	MenuModal_DeleteGameRecord	MenuModal	0	0059c300	0			piece 26	004ac7a0	between
+00df4308	36	bss	InGameWinDefeatWindowDisplayElement	DisplayElement	0	0059c540	0			piece 26	004ac7a0	between
+00df432c	40	bss	MenuModal_AlliesOrder	MenuModal	0	0059c1c0	0			piece 26	004ac7a0	between
+00df4354	40	bss	MenuModal_NewEvent	MenuModal	0	0059baa0	0			piece 26	004ac7a0	between
+00df437c	36	bss	DebugNumbersDisplayElement	DisplayElement	0	0059c4c0	0			piece 26	004ac7a0	between
+00df43a0	36	bss	ResourceMissing1DisplayElement	DisplayElement	0	0059c480	0			piece 26	004ac7a0	between
+00df43c4	36	bss	PlayerPingUnkDisplayElement22	DisplayElement	0	0059c5e0	0			piece 26	004ac7a0	between
+00df43e8	40	bss	MenuModal_DebugDataCurrentPlayerData	MenuModal	0	0059b1a0	0			piece 26	004ac7a0	between
+00df4410	40	bss	MenuModal_InGameHelpText	MenuModal	0	0059b760	0			piece 26	004ac7a0	between
+00df4438	40	bss	MenuModal_UnusedSetName	MenuModal	0	0059b8e0	0			piece 26	004ac7a0	between
+00df4460	40	bss	MenuModal_WaitingForHost	MenuModal	0	0059b8a0	0			piece 26	004ac7a0	between
+00df4488	36	bss	KeepAndGranaryPlacementInfoDisplayElement	DisplayElement	0	0059c5a0	0			piece 26	004ac7a0	between
+00df44ac	40	bss	MenuModal_TutorialBox	MenuModal	0	0059bca0	0			piece 26	004ac7a0	between
+00df44d4	40	bss	MenuModal_NewEventAction	MenuModal	0	0059bb20	0			piece 26	004ac7a0	between
+00df44fc	40	bss	MenuModal_MapDescriptionEditor	MenuModal	0	0059b7a0	0			piece 26	004ac7a0	between
+00df4524	40	bss	MenuModal_StartGoods	MenuModal	0	0059b9a0	0			piece 26	004ac7a0	between
+00df454c	40	bss	MenuModal_EnterTitleOnGameStart	MenuModal	0	0059b6a0	0			piece 26	004ac7a0	between
+00df4574	36	bss	InGameChatDisplayElement	DisplayElement	0	0059c460	0			piece 26	004ac7a0	between
+00df4598	36	bss	PlayerInfoOnHoverDisplayElement	DisplayElement	0	0059c5c0	0			piece 26	004ac7a0	between
+00df45bc	40	bss	MenuModal_OnlineQuitGame	MenuModal	0	0059bea0	0			piece 26	004ac7a0	between
+00df45e4	40	bss	MenuModal_BuildingHelpText	MenuModal	0	0059b720	0			piece 26	004ac7a0	between
+00df460c	36	bss	MissionWinDefeatBannerDisplayElement	DisplayElement	0	0059c560	0			piece 26	004ac7a0	between
+00df4630	40	bss	MenuModal_IdentityOptions	MenuModal	0	0059b660	0			piece 26	004ac7a0	between
+00df4658	40	bss	MenuModal_CreditsScroll	MenuModal	0	0059bda0	0			piece 26	004ac7a0	between
+00df4680	40	bss	MenuModal_ChooseNetworkServiceProvider	MenuModal	0	0059b7e0	0			piece 26	004ac7a0	between
+00df46a8	40	bss	MenuModal_VideoOptions	MenuModal	0	0059b3e0	0			piece 26	004ac7a0	between
+00df46d0	40	bss	MenuModal_ExtendedAiLordSelect	MenuModal	0	0059c0f0	0			piece 26	004ac7a0	between
+00df46f8	40	bss	MenuModal_AlliesRequestGoods	MenuModal	0	0059c200	0			piece 26	004ac7a0	between
+00df4720	40	bss	MenuModal_TriggerInvasion	MenuModal	0	0059bf20	0			piece 26	004ac7a0	between
+00df4748	40	bss	MenuModal_DisableArabTroops	MenuModal	0	0059bc20	0			piece 26	004ac7a0	between
+00df4770	36	bss	GamePausedTextDisplayElement	DisplayElement	0	0059c600	0			piece 26	004ac7a0	between
+00df4794	40	bss	MenuModal_BasicAiLordSelect	MenuModal	0	0059c0a0	0			piece 26	004ac7a0	between
+00df47bc	40	bss	MenuModal_MainMenuOptions	MenuModal	0	0059b5e0	0			piece 26	004ac7a0	between
+00df47e4	40	bss	MenuModal_SkirmishPlayOptions	MenuModal	0	0059be60	0			piece 26	004ac7a0	between
+00df480c	36	bss	TimeUntilVictoryDisplayElement	DisplayElement	0	0059c660	0			piece 26	004ac7a0	between
+00df4830	40	bss	MenuModal_DebugDataUnitData	MenuModal	0	0059b220	0			piece 26	004ac7a0	between
+00df4858	40	bss	MenuModal_DebugDataZoneDataUnk	MenuModal	0	0059b260	0			piece 26	004ac7a0	between
+00df4880	40	bss	MenuModal_OverlaySlider	MenuModal	0	0059b120	0			piece 26	004ac7a0	between
+00df48a8	36	bss	UnknownDisplayElement0	DisplayElement	0	0059c3c0	0			piece 26	004ac7a0	between
+00df48cc	40	bss	MenuModal_PauseMenuOptions	MenuModal	0	0059b5a0	0			piece 26	004ac7a0	between
+00df48f4	40	bss	MenuModal_TraderSettings	MenuModal	0	0059b960	0			piece 26	004ac7a0	between
+00df491c	40	bss	MenuModal_AlliesSendGoods	MenuModal	0	0059c280	0			piece 26	004ac7a0	between
+00df4944	36	bss	UnknownDisplayElement7	DisplayElement	0	0059c4e0	0			piece 26	004ac7a0	between
+00df4968	40	bss	MenuModal_Roundtable	MenuModal	0	0059c140	0			piece 26	004ac7a0	between
+00df4990	40	bss	MenuModal_DebugDataAivStateUnk	MenuModal	0	0059c380	0			piece 26	004ac7a0	between
+00df49b8	40	bss	MenuModal_DebugDataNetwork	MenuModal	0	0059b2a0	0			piece 26	004ac7a0	between
+00df49e0	40	bss	MenuModal_YesNoDialog	MenuModal	0	0059b520	0			piece 26	004ac7a0	between
+00df4a08	40	bss	MenuModal_ChooseRandomNumberOfEnemies	MenuModal	0	0059c2c0	0			piece 26	004ac7a0	between
+00df4a30	36	bss	TimeUntilDefeatDisplayElement	DisplayElement	0	0059c6a0	0			piece 26	004ac7a0	between
+00df4a54	40	bss	MenuModal_DebugDataSplitInfo	MenuModal	0	0059b320	0			piece 26	004ac7a0	between
+00df4a7c	40	bss	MenuModal_ReceiveMapFrom	MenuModal	0	0059c060	0			piece 26	004ac7a0	between
+00df4aa4	36	bss	PeopleLeftToPlaceDisplayElement	DisplayElement	0	0059c6e0	0			piece 26	004ac7a0	between
+00df4ac8	40	bss	MenuModal_EditorMapTypeQuickChange	MenuModal	0	0059bde0	0			piece 26	004ac7a0	between
+00df4af0	40	bss	MenuModal_GreatestLord	MenuModal	0	0059c240	0			piece 26	004ac7a0	between
+00df4b18	36	bss	UnknownDisplayElement18	DisplayElement	0	0059c400	0			piece 26	004ac7a0	between
+00df4b3c	36	bss	NoTreeGrowthTextDisplayElement	DisplayElement	0	0059c520	0			piece 26	004ac7a0	between
+00df4b60	40	bss	MenuModal_LoadMap	MenuModal	0	0059b4a0	0			piece 26	004ac7a0	between
+00df4b88	40	bss	MenuModal_TriggerEventOrInvasion	MenuModal	0	0059bfa0	0			piece 26	004ac7a0	between
+00df4bb0	40	bss	MenuModal_SaveMap	MenuModal	0	0059b4e0	0			piece 26	004ac7a0	between
+00df4bd8	40	bss	MenuModal_TriggerEventSlider	MenuModal	0	0059bfe0	0			piece 26	004ac7a0	between
+00df4c00	40	bss	MenuModal_DebugDataMapData	MenuModal	0	0059b360	0			piece 26	004ac7a0	between
+00df4c28	36	bss	ConnectAndPathLinkageInfoTextDisplayElement	DisplayElement	0	0059c440	0			piece 26	004ac7a0	between
+00df4c4c	40	bss	MenuModal_NetworkOptions	MenuModal	0	0059b460	0			piece 26	004ac7a0	between
+00df4c74	36	bss	ResourceMissing2DisplayElement	DisplayElement	0	0059c4a0	0			piece 26	004ac7a0	between
+00df4c98	36	bss	GameSpeedTextDisplayElement	DisplayElement	0	0059c620	0			piece 26	004ac7a0	between
+00df4cbc	36	bss	SomeMissionNumberUnkDisplayElement9	DisplayElement	0	0059c500	0			piece 26	004ac7a0	between
+00df4ce0	40	bss	MenuModal_SkirmishConnectionOptions	MenuModal	0	0059be20	0			piece 26	004ac7a0	between
+00df4d08	40	bss	MenuModal_ProgressBarBox	MenuModal	0	0059b6e0	0			piece 26	004ac7a0	between
+00df4d30	40	bss	MenuModal_DebugDataAiInfo	MenuModal	0	0059b1e0	0			piece 26	004ac7a0	between
+00df4d58	40	bss	MenuModal_DisableEuroTroops	MenuModal	0	0059bbe0	0			piece 26	004ac7a0	between
+00df4d80	40	bss	MenuModal_UnusedCreateTimedMessageEvent	MenuModal	0	0059ba60	0			piece 26	004ac7a0	between
+00df4da8	40	bss	MenuModal_UnusedSiegeAttackingForceUnk	MenuModal	0	0059b9e0	0			piece 26	004ac7a0	between
+00df4dd0	40	bss	MenuModal_DisableWeapon	MenuModal	0	0059bc60	0			piece 26	004ac7a0	between
+00df4df8	40	bss	MenuModal_DebugDataMousePointing	MenuModal	0	0059b2e0	0			piece 26	004ac7a0	between
+00df4e20	40	bss	MenuModal_DisplayAiLordMessage	MenuModal	0	0059b860	0			piece 26	004ac7a0	between
+00df4e48	40	bss	MenuModal_DisplayScenarioHelpText	MenuModal	0	0059bd20	0			piece 26	004ac7a0	between
+00df4e70	40	bss	MenuModal_SendMapTo	MenuModal	0	0059c020	0			piece 26	004ac7a0	between
+00df4e98	36	bss	InGameStartingGoodsCounterDisplayElement	DisplayElement	0	0059c420	0			piece 26	004ac7a0	between
+00df4ebc	40	bss	MenuModal_FindingNetworkSessions	MenuModal	0	0059b820	0			piece 26	004ac7a0	between
+00df4ee4	36	bss	SomeMultiplayerInfoUnkDisplayElement19	DisplayElement	0	0059c580	0			piece 26	004ac7a0	between
+00df4f08	40	bss	MenuModal_NewEventCondition	MenuModal	0	0059bae0	0			piece 26	004ac7a0	between
+00df4f30	40	bss	MenuModal_TriggerEvent	MenuModal	0	0059bf60	0			piece 26	004ac7a0	between
+00df4f58	40	bss	MenuModal_UnusedChooseMessageBox	MenuModal	0	0059b920	0			piece 26	004ac7a0	between
+00df4f80	40	bss	MenuModal_SoundOptions	MenuModal	0	0059b420	0			piece 26	004ac7a0	between
+00df4fa8	36	bss	SomeMultiplayerInfoUnkDisplayElement28	DisplayElement	0	0059c6c0	0			piece 26	004ac7a0	between
+00df4fcc	40	bss	MenuModal_OnlineVoteQuitGame	MenuModal	0	0059bee0	0			piece 26	004ac7a0	between
+00df4ff4	40	bss	MenuModal_QuitDialog	MenuModal	0	0059b560	0			piece 26	004ac7a0	between
+00df501c	40	bss	MenuModal_Allies	MenuModal	0	0059c180	0			piece 26	004ac7a0	between
+00df5044	40	bss	MenuModal_GameplayOptions	MenuModal	0	0059b620	0			piece 26	004ac7a0	between
+00df506c	40	bss	MenuModal_Chat	MenuModal	0	0059bd60	0			piece 26	004ac7a0	between
+00df5094	40	bss	MenuModal_BuildingAvailability	MenuModal	0	0059bba0	0			piece 26	004ac7a0	between
+00df50bc	40	bss	MenuModal_TutorialBoxWithLeave	MenuModal	0	0059bce0	0			piece 26	004ac7a0	between
+00df50e4	36	bss	UnknownDisplayElement25	DisplayElement	0	0059c640	0			piece 26	004ac7a0	between
+00df5108	40	bss	MenuModa_TacticalPowerBar	MenuModal	0	0059c340	0			piece 26	004ac7a0	between
+00df5130	40	bss	MenuModal_UnusedCreateMessageEvent	MenuModal	0	0059bb60	0			piece 26	004ac7a0	between
+00df5158	36	bss	NoRushDisplayElementUnk	DisplayElement	0	0059c680	0			piece 26	004ac7a0	between
+00df517c	36	bss	BottomLeftDateDisplayElement	DisplayElement	0	0059c3e0	0			piece 26	004ac7a0	between
+00df51a0	40	bss	MenuModal_UnusedWinCondition	MenuModal	0	0059b160	1	10:1		piece 26	004ac7a0	own
+00df51c8	40	bss	MenuModal_PauseMenu	MenuModal	0	0059b3a0	0			piece 26	004ac7a0	between
+00df51f0	4	bss	DAT_00df51f0	undefined4	0		1	10:1		piece 26	004ac7a0	own
+00df51f4	4	bss	DAT_00df51f4	undefined4	0		2	10:2	11:1	piece 26	004ac7a0	own
+00df51f8	4	bss	DAT_00df51f8	undefined4	0		2	10:2	11:1	piece 26	004ac7a0	own
+00df51fc	4	bss	DAT_00df51fc	undefined4	0		2	10:2	11:1	piece 26	004ac7a0	own
+00df5200	4	bss	DAT_00df5200	undefined4	0		2	10:2	11:1	piece 26	004ac7a0	own
+00df5208	400	bss	DAT_TickRateBuffer	int[100]	0		1	10:1	11:1	span 11	004af630	own
+00df5398	400	bss	DAT_GameLoopDurationBuffer	int[100]	0		1	10:1	11:1	span 11	004af630	own
+00df5528	4	bss	INT_GameLoopTimeDataIndex	int	0		1	10:1	11:1	span 11	004af630	own
+00df552c	4	bss	INT_00df552c	int	0		2	10:2	11:2	span 11	004af630	own
+00df5530	4	bss	DAT_00df5530	undefined4	0		1	10:1	11:1	span 11	004af630	own
+00df5534	4	bss	DWORD_00df5534	DWORD	0		1	10:1		piece 28	004b2ae0	own
+00df5538	4	bss	DAT_00df5538	undefined4	0		1	10:1		piece 28	004b2ae0	own
+00df553c	4	bss	DAT_CheatCodeStringTrackerIndex	int	0		1	10:1		piece 28	004b2ae0	own
+00df5540	4	bss	DAT_00df5540	undefined4	0		6	11:6		piece 29	004bd1b0	own
+00df5544	4	bss	DAT_00df5544	undefined4	0		3	11:3		piece 29	004bd1b0	own
+00df5548	4	bss	DWORD_00df5548	DWORD	0		2	11:2		piece 29	004bd1b0	own
+00df554c	4	bss	DAT_DisableTutorialRestrictions	BOOLEnum	0		4	11:4		piece 29	004bd1b0	own
+00df5550	4	bss	DAT_TutorialCurrentStep	int	0		6	11:6		piece 29	004bd1b0	own
+00df5554	4	bss	INT_00df5554	int	0		2	11:2		piece 29	004bd1b0	own
+00df5558	4	bss	DAT_00df5558	int	0		7	11:7		piece 29	004bd1b0	own
+00df555c	4	bss	DAT_00df555c	int	0		4	11:4		piece 29	004bd1b0	own
+00df5560	4	bss	DAT_00df5560	undefined4	0		6	11:6		piece 29	004bd1b0	own
+00df5564	4	bss	INT_00df5564	int	0		4	11:4		piece 29	004bd1b0	own
+00df5568	4	bss	DWORD_00df5568	DWORD	0		2	11:2		piece 29	004bd1b0	own
+00df556c	4	bss	DAT_00df556c	int	0		3	11:3		piece 29	004bd1b0	own
+00df5570	4	bss	DAT_FileDoesntExist	BOOLEnum	0		2	11:2		piece 29	004bd1b0	own
+00df5574	4	bss	INT_00df5574	int	0		3	11:3		piece 29	004bd1b0	own
+00df5578	4	bss	TUT_RotateMapHappened	int	0		3	11:3		piece 29	004bd1b0	own
+00df557c	4	bss	INT_00df557c	int	0		3	11:3		piece 29	004bd1b0	own
+00df5580	4	bss	INT_00df5580	int	0		3	11:3		piece 29	004bd1b0	own
+00df5584	4	bss	INT_00df5584	int	0		3	11:3		piece 29	004bd1b0	own
+00df5588	4	bss	DAT_00df5588	undefined4	0		3	11:3		piece 29	004bd1b0	own
+00df558c	4	bss	DAT_00df558c	undefined4	0		3	11:3		piece 29	004bd1b0	own
+00df5590	4	bss	INT_00df5590	int	0		3	11:3		piece 29	004bd1b0	own
+00df5594	4	bss	DAT_CopyOfScenarioGold	int	0		4	11:4		piece 29	004bd1b0	own
+00df5598	128	bss	INT_ARRAY_00df5598	int[32]	0		2	11:2		piece 29	004bd1b0	own
+00df5638	4	bss	DAT_UnknownTime_01	undefined4	0		2	11:2		piece 29	004bd1b0	own
+00df563c	4	bss	INT_00df563c	int	0		1	11:1		piece 29	004bd1b0	own
+00df5640	4	bss	INT_00df5640	int	0		1	11:1		piece 29	004bd1b0	own
+00df5644	4	bss	INT_00df5644	int	0		1	11:1		piece 29	004bd1b0	own
+00df5648	4	bss	INT_00df5648	int	0		1	11:1		piece 29	004bd1b0	own
+00df564c	4	bss	DWORD_00df564c	DWORD	0		1	11:1		piece 29	004bd1b0	own
+00df5650	4	bss	INT_00df5650	int	0		1	11:1		piece 29	004bd1b0	own
+00df5654	4	bss	INT_00df5654	int	0		1	11:1		piece 29	004bd1b0	own
+00df5658	3056	bss	DAT_SkMasterDataEntry	SkMasterDataEntry	0		3	11:1,12:2	12:1	piece 30	004d0830	fallback-boundary
+00df6248	764008	bss	DAT_SkMasters2Data	SkMasters2Data	0		8	12:4,13:4		piece 30	004d0830	fallback-boundary
+00eb0ab0	64	bss	CHAR_ARRAY_00eb0ab0	char[64]	0		2	11:1,13:1		piece 29	004bd1b0	fallback-boundary
+00eb0af0	36	bss	INT_ARRAY_00eb0af0	int[9]	0		1	12:1		piece 30	004d0830	own
+00eb0b18	4	bss	TIME_LastThanksBikPlaybackTime	DWORD	0		2	2:1,12:1		piece 30	004d0830	fallback-boundary
+00eb0b20	4	bss	DAT_00eb0b20	undefined4	0		8	13:8		piece 33	004e0a50	own
+00eb0b24	4	bss	INT_00eb0b24	int	0		3	13:3		piece 33	004e0a50	own
+00eb0b28	768	bss	INT_ARRAY_00eb0b28	int[48][4]	0		1	13:1		piece 33	004e0a50	own
+00eb0e28	4	bss	INT_00eb0e28	int	0		1	13:1		piece 33	004e0a50	own
+00eb0e2c	4	bss	FLOAT_00eb0e2c	float	0		3	13:3		piece 33	004e0a50	own
+00eb0e30	4	bss	INT_00eb0e30	int	0		2	13:2		piece 33	004e0a50	own
+00eb0e3c	4	bss	DAT_RenderRelatedY	undefined4	0		2	13:2		piece 33	004e0a50	own
+00eb0e40	4	bss	DAT_00eb0e40	int	0		3	13:3		piece 33	004e0a50	own
+00eb0e44	1	bss	CHAR_00eb0e44	char	0		6	12:1,13:5		piece 33	004e0a50	between
+00eb0e48	1000	bss	INT_ARRAY_00eb0e48	int[250]	0		1	13:1		piece 33	004e0a50	own
+00eb1230	4	bss	INT_00eb1230	int	0		2	13:2		piece 33	004e0a50	own
+00eb1234	4	bss	DAT_00eb1234	undefined4	0		2	13:2		piece 33	004e0a50	own
+00eb1238	160	bss	INT_ARRAY_00eb1238	int[40]	0		2	13:2		piece 33	004e0a50	own
+00eb12d8	33792	bss	DAT_ArrayOfStoredMenuStrings	char[33][1024]	0		10	13:10		piece 33	004e0a50	own
+00eb96d8	1000	bss	INT_ARRAY_00eb96d8	int[250]	0		4	13:4		piece 33	004e0a50	own
+00eb9ac0	4	bss	INT_00eb9ac0	int	0		2	13:2		piece 33	004e0a50	own
+00eb9ac4	4	bss	DWORD_00eb9ac4	dword	0		4	13:4		piece 33	004e0a50	own
+00eb9ac8	32	bss	CHAR_ARRAY_00eb9ac8	char[32]	0		2	13:2		piece 33	004e0a50	own
+00eb9ae8	4	bss	INT_00eb9ae8	int	0		3	13:3		piece 33	004e0a50	own
+00eb9af0	4	bss	DAT_UnknownBinkIndex	int	0		7	13:7		piece 33	004e0a50	own
+00eb9af4	4	bss	DAT_00eb9af4	undefined4	0		2	13:2		piece 33	004e0a50	own
+00eb9af8	4	bss	DAT_00eb9af8	undefined4	0		4	12:1,13:3		piece 33	004e0a50	between
+00eb9afc	16	bss	INT_ARRAY_00eb9afc	int[4]	0		1	13:1		piece 33	004e0a50	own
+00eb9b0c	4	bss	DAT_00eb9b0c	undefined4	0		0			piece 33	004e0a50	between
+00eb9b1c	4	bss	FLOAT_00eb9b1c	float	0		2	13:2		piece 33	004e0a50	own
+00eb9b20	4	bss	INT_00eb9b20	int	0		2	13:2		piece 33	004e0a50	own
+00eb9b24	4	bss	INT_00eb9b24	int	0		2	13:2		piece 33	004e0a50	own
+00eb9b28	4	bss	DAT_00eb9b28	undefined4	0		3	13:3		piece 33	004e0a50	own
+00eb9b2c	4	bss	DAT_00eb9b2c	undefined4	0		3	13:3		piece 33	004e0a50	own
+00eb9b30	4	bss	DAT_00eb9b30	undefined4	0		3	13:3		piece 33	004e0a50	own
+00eb9b34	4	bss	DAT_00eb9b34	undefined4	0		3	13:3		piece 33	004e0a50	own
+00eb9b38	4	bss	DAT_00eb9b38	undefined4	0		3	13:3		piece 33	004e0a50	own
+00eb9b3c	4	bss	DAT_00eb9b3c	undefined4	0		3	13:3		piece 33	004e0a50	own
+00eb9b40	4	bss	DAT_00eb9b40	undefined4	0		3	13:3		piece 33	004e0a50	own
+00eb9b44	4	bss	INT_00eb9b44	int	0		1	13:1		piece 33	004e0a50	own
+00eb9b48	4	bss	INT_00eb9b48	int	0		3	13:3		piece 33	004e0a50	own
+00eb9b4c	4	bss	INT_00eb9b4c	int	0		1	13:1		piece 33	004e0a50	own
+00eb9b50	4	bss	DAT_UnknownBinkCount	int	0		21	13:21		piece 33	004e0a50	own
+00eb9b58	4	bss	DAT_StoredGameMode	int	0		2	13:2		piece 33	004e0a50	own
+00eb9b60	4	bss	INT_00eb9b60	int	0		5	13:5		piece 33	004e0a50	own
+00eb9b64	4	bss	DAT_FinalResultsOrderByColumn	int	0		5	12:1,13:4		piece 33	004e0a50	between
+00eb9b68	26496	bss	DAT_ARRAY_00eb9b68	CreditsRelatedStructure2[288]	0		17	13:17		piece 33	004e0a50	own
+00ec02e8	4	bss	INT_00ec02e8	int	0		2	13:2		piece 33	004e0a50	own
+00ec02ec	4	bss	DAT_NumberOfStoredMenuStrings	int	0		9	13:9		piece 33	004e0a50	own
+00ec02f4	84	bss	DAT_00ec02f4	CampaignInfoSubStructure1	0		1	13:1		piece 33	004e0a50	own
+00ec0348	1248	bss	DAT_ARRAY_00ec0348	CreditsRelatedStructure[24]	0		8	13:8		piece 33	004e0a50	own
+00ec0828	4	bss	INT_00ec0828	int	0		9	13:9		piece 33	004e0a50	own
+00ec082c	4	bss	INT_00ec082c	int	0		6	12:1,13:5		piece 33	004e0a50	between
+00ec0830	4	bss	DAT_CurrentMenuID_3	int	0		3	7:1,13:2	9:1	piece 33	004e0a50	between
+00ec0834	4	bss	FLOAT_00ec0834	float	0		8	13:8		piece 33	004e0a50	own
+00ec0838	4	bss	INT_00ec0838	int	0		1	13:1		piece 33	004e0a50	own
+00ec083c	4	bss	FLOAT_00ec083c	float	0		2	13:2		piece 33	004e0a50	own
+00ec0840	73200	bss	DAT_ARRAY_00ec0840	GFXRelatedBuffer1[600]	0		2	13:2		piece 33	004e0a50	own
+00ed2630	160	bss	INT_ARRAY_00ed2630	int[40]	0		3	13:3		piece 33	004e0a50	own
+00ed26d0	168	bss	DAT_ARRAY_00ed26d0	XYPair[21]	0		6	13:6		piece 33	004e0a50	own
+00ed2778	4	bss	INT_00ed2778	int	0		1	13:1		piece 33	004e0a50	own
+00ed277c	4	bss	INT_00ed277c	int	0		2	13:2		piece 33	004e0a50	own
+00ed2780	4	bss	DAT_00ed2780	undefined4	0		8	13:8		piece 33	004e0a50	own
+00ed2784	4	bss	DAT_00ed2784	int	0		2	13:2		piece 33	004e0a50	own
+00ed2788	4	bss	DAT_00ed2788	undefined4	0		2	13:2		piece 33	004e0a50	own
+00ed278c	4	bss	DAT_00ed278c	undefined4	0		2	13:2		piece 33	004e0a50	own
+00ed2790	4	bss	INT_00ed2790	int	0		1	13:1		piece 33	004e0a50	own
+00ed2794	4	bss	DAT_00ed2794	undefined4	0		3	13:3		piece 33	004e0a50	own
+00ed2798	4	bss	DAT_00ed2798	ScenarioDescriptionPageInt	0		4	13:4		piece 33	004e0a50	own
+00ed279c	4	bss	BOOLEnum_00ed279c	BOOLEnum	0		5	12:1,13:4		piece 33	004e0a50	between
+00ed27a0	4	bss	DAT_00ed27a0	undefined4	0		3	13:3		piece 33	004e0a50	own
+00ed27a4	4	bss	INT_00ed27a4	int	0		5	13:5		piece 33	004e0a50	own
+00ed27a8	4	bss	DWORD_00ed27a8	dword	0		3	13:3		piece 33	004e0a50	own
+00ed27b0	4	bss	INT_00ed27b0	int	0		1	13:1		piece 33	004e0a50	own
+00ed27b4	4	bss	DWORD_00ed27b4	DWORD	0		4	12:1,13:3		piece 33	004e0a50	between
+00ed27b8	4	bss	INT_00ed27b8	int	0		2	13:2		piece 33	004e0a50	own
+00ed27bc	4	bss	INT_00ed27bc	int	0		4	13:4		piece 33	004e0a50	own
+00ed27c0	4	bss	DAT_SkirmishTrailRelated1	int	0		3	13:3		piece 33	004e0a50	own
+00ed27c4	4	bss	INT_00ed27c4	int	0		4	13:4		piece 33	004e0a50	own
+00ed27c8	40	bss	DAT_MissionScores	int[10]	0		2	13:2		piece 33	004e0a50	own
+00ed27f0	1000	bss	INT_ARRAY_00ed27f0	int[250]	0		3	13:3		piece 33	004e0a50	own
+00ed2bd8	4	bss	DAT_00ed2bd8	undefined4	0		3	13:3		piece 33	004e0a50	own
+00ed2bdc	4	bss	INT_00ed2bdc	int	0		3	13:3		piece 33	004e0a50	own
+00ed2be0	1000	bss	INT_ARRAY_00ed2be0	int[250]	0		2	13:2		piece 33	004e0a50	own
+00ed2fc8	160	bss	INT_ARRAY_00ed2fc8	int[40]	0		2	13:2		piece 33	004e0a50	own
+00ed3068	4	bss	INT_00ed3068	int	0		1	13:1		piece 33	004e0a50	own
+00ed306c	4	bss	DAT_RenderRelatedX	undefined4	0		2	13:2		piece 33	004e0a50	own
+00ed3070	160	bss	INT_ARRAY_00ed3070	int[40]	0		2	13:2		piece 33	004e0a50	own
+00ed3110	4	bss	INT_00ed3110	int	0		2	13:2		piece 33	004e0a50	own
+00ed3114	4	bss	INT_00ed3114	int	0		1	13:1		piece 33	004e0a50	own
+00ed3118	4	bss	DAT_00ed3118	undefined4	0		1	13:1		piece 33	004e0a50	own
+00ed311c	4	bss	DWORD_00ed311c	dword	0		3	13:3		piece 33	004e0a50	own
+00ed3120	4	bss	INT_00ed3120	int	0		4	13:4		piece 33	004e0a50	own
+00ed3124	4	bss	DAT_00ed3124	undefined4	0		6	13:6		piece 33	004e0a50	own
+00ed3128	1	bss	DAT_TacticalPowersHelpTextDisplayBool	bool	0		4	13:4		piece 33	004e0a50	own
+00ed312c	4	bss	FLOAT_00ed312c	float	0		1	13:1		piece 33	004e0a50	own
+00ed3130	4	bss	INT_00ed3130	int	0		1	13:1		piece 33	004e0a50	own
+00ed3134	4	bss	INT_00ed3134	int	0		1	13:1		piece 33	004e0a50	own
+00ed3138	4	bss	DWORD_00ed3138	dword	0		1	13:1		piece 33	004e0a50	own
+00ed313c	4	bss	BOOLEnum_00ed313c	BOOLEnum	0		1	13:1		piece 33	004e0a50	own
+00ed3140	4	bss	INT_00ed3140	int	0		1	13:1		piece 33	004e0a50	own
+00ed3144	4	bss	INT_00ed3144	int	0		1	13:1		piece 33	004e0a50	own
+00ed3148	4	bss	DAT_00ed3148	undefined4	0		1	13:1	13:1	span 13	004e2600	own
+00ed314c	4	bss	INT_00ed314c	int	0		1	13:1	13:1	span 13	004e2600	own
+00ed3154	4	bss	INT_00ed3154	int	0		5	3:4,13:1	5:4,13:1	span 13	004e2600	between
+00ed3158	4	bss	DAT_RenderedUnitOwner	int	0		11	2:1,3:2,9:1,13:7	3:1,5:2,13:6	span 13	004e2600	between
+00ed315c	4	bss	INT_00ed315c	int	0		1	13:1	13:1	span 13	004e2600	own
+00ed3160	4	bss	DAT_RenderMap_DrawSomeY	int	0		5	3:4,13:1	5:4,13:1	span 13	004e2600	between
+00ed3164	4	bss	DAT_RenderMap_YOffset	int	0		5	3:4,13:1	5:4,13:1	span 13	004e2600	between
+00ed3168	4	bss	DAT_RenderMap_ImageID	int	0		1	13:1	13:1	span 13	004e2600	own
+00ed316c	4	bss	DAT_RenderMap_SecondBlitImageIndex	undefined4	0		3	3:2,13:1	5:2,13:1	span 13	004e2600	fallback-boundary
+00ed3170	4	bss	DAT_RenderMap_RowsLeft	int	0		3	3:2,13:1	5:2,13:1	span 13	004e2600	fallback-boundary
+00ed3174	4	bss	DAT_GmImageAddressToBeRendered	int	0		6	3:4,13:2	5:4,13:2	span 13	004e2600	fallback-boundary
+00ed3178	4	bss	DAT_RenderMap_DrawSomeX	int	0		5	3:4,13:1	5:4,13:1	span 13	004e2600	fallback-boundary
+00ed317c	4	bss	DAT_RenderMap_WhatToDraw	undefined4	0		3	3:2,13:1	5:2,13:1	span 13	004e2600	fallback-boundary
+00ed3180	4	bss	DAT_CurrentlyRenderedSpriteID	int	0		11	2:1,3:2,9:1,13:7	3:1,5:2,13:6	span 13	004e2600	fallback-boundary
+00ed3198	4	bss	DAT_CurrentRockID	int	0		17	14:17	15:17	span 15	004f1be0	own
+00ed319c	4	bss	DAT_CurrentTreeID	int	0		11	14:11	15:10	span 15	004f1be0	own
+00ed31a0	4	bss	DAT_00ed31a0	undefined4	0		2	14:2	15:1	span 15	004f1be0	own
+00ed31a4	4	bss	DAT_MenuView_TriggerPrepare	BOOLEnum	0		6	2:1,5:1,7:1,11:1,13:1,14:1	3:1,7:1,9:1	span 15	004f1be0	fallback-boundary
+00ed31a8	4	bss	DAT_ButtonX	int	0		154	2:43,5:2,6:27,8:10,9:16,10:14,11:32,13:7,14:3	3:7,7:2,8:25,10:2,11:2	span 15	004f1be0	fallback-boundary
+00ed31ac	4	bss	DAT_ButtonY	int	0		154	2:43,5:2,6:27,8:10,9:16,10:14,11:32,13:7,14:3	3:7,7:2,8:25,10:2,11:2	span 15	004f1be0	fallback-boundary
+00ed31b0	4	bss	DAT_ButtonW	int	0		76	2:20,5:1,6:7,8:3,9:12,10:7,11:23,13:1,14:2	3:2,7:1,8:6,10:1,11:2	span 15	004f1be0	fallback-boundary
+00ed31b4	4	bss	DAT_ButtonH	int	0		37	2:11,5:2,6:2,8:2,9:4,10:7,11:7,13:1,14:1	7:2,8:2,11:2	span 15	004f1be0	fallback-boundary
+00ed31b8	4	bss	DAT_ButtonCurrentlyInteracting	BOOLEnum	0		121	2:33,5:1,6:24,8:8,9:12,10:11,11:24,13:6,14:2	3:3,7:1,8:22,10:2,11:1	span 15	004f1be0	fallback-boundary
+00ed31bc	4	bss	DAT_CurrentButtonGmDataIndex	undefined4	0		38	2:14,6:19,10:1,13:2,14:2	3:3,8:19	span 15	004f1be0	fallback-boundary
+00ed31c0	4	bss	DAT_CurrentButtonPictureInGm	int	0		30	2:8,6:19,13:1,14:2	8:19	span 15	004f1be0	fallback-boundary
+00ed31c4	4	bss	DAT_ButtonBlendStrength	int	0		6	6:4,13:1,14:1	8:4	span 15	004f1be0	fallback-boundary
+00ed31c8	4	bss	DAT_StopHandlingMenuItems	undefined4	0		11	2:7,11:2,13:1,14:1	3:4	span 15	004f1be0	fallback-boundary
+00ed31cc	4	bss	DAT_ButtonUnknownZero	BOOLEnum	0		44	2:17,6:11,8:2,10:5,11:4,13:4,14:1	3:5,8:11,10:1	span 15	004f1be0	fallback-boundary
+00ed31d0	4	bss	DAT_00ed31d0	undefined4	0		2	2:1,14:1		span 15	004f1be0	fallback-boundary
+00ed31d4	4	bss	BOOL_CurrentMenuClickState	BOOLEnum	0		4	2:2,6:1,14:1		span 15	004f1be0	fallback-boundary
+00ed31d8	4	bss	DAT_MenuViewStackTop	MenuView*	0		3	14:3		piece 39	004f6210	own
+00ed31dc	4	bss	DAT_TextRelatedTime	DWORD	0		1	14:1		piece 39	004f6210	own
+00ed31e0	56784	bss	DAT_BuildingSizeIndexMapping	BuildingSizeIndexMapping[14][169]	0		2	15:2	16:2	span 16	004f6c60	own
+00ee0fb0	4	bss	DAT_CurrentTribeID	int	0		7	16:1,17:6		piece 45	00522410	fallback-boundary
+00ee0fb4	4	bss	DAT_00ee0fb4	undefined4	0		1	17:1		piece 45	00522410	own
+00ee0fb8	4	bss	DAT_Tribe_HighestID	int	0		1	17:1		piece 45	00522410	own
+00ee0fbc	4	bss	DAT_UnitHasBecomeIdle	BOOLEnum	0		64	18:64	19:62	span 18	0052c570	own
+00ee0fc4	4	bss	DAT_UpdateUnitsTracker	undefined4	0		1	18:1		span 18	0052c570	own-unit
+00ee0fc8	4	bss	DAT_CurrentUnitSlotID	int	0		121	18:121	19:118	span 18	0052c570	own
+00ee0fcc	4	bss	DWORD_00ee0fcc	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee0fd0	4	bss	BOOLEnum_00ee0fd0	BOOLEnum	0		1	18:1	19:1	span 19	0052f070	own
+00ee0fd4	4	bss	DWORD_00ee0fd4	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee0fd8	4	bss	BOOLEnum_00ee0fd8	BOOLEnum	0		1	18:1	19:1	span 19	0052f070	own
+00ee0fdc	4	bss	DWORD_00ee0fdc	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee0fe0	4	bss	BOOLEnum_00ee0fe0	BOOLEnum	0		1	18:1	19:1	span 19	0052f070	own
+00ee0fe8	64	bss	DAT_00ee0fe8	uint[16]	0		1	18:1	19:1	span 19	0052f070	own
+00ee1028	4	bss	DAT_00ee1028	undefined4	0		1	18:1	19:1	span 19	0052f070	own
+00ee102c	4	bss	DAT_00ee102c	undefined4	0		1	18:1	19:1	span 19	0052f070	own
+00ee1030	4	bss	DAT_00ee1030	undefined4	0		1	18:1	19:1	span 19	0052f070	own
+00ee1034	4	bss	DAT_00ee1034	undefined4	0		1	18:1	19:1	span 19	0052f070	own
+00ee1038	4	bss	INT_00ee1038	int	0		1	18:1	19:1	span 19	0052f070	own
+00ee103c	4	bss	TIME_LastGhostSoundMoment	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee1040	4	bss	TIME_LastSiegeTowerWarningMoment	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee1044	4	bss	DWORD_00ee1044	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee1048	4	bss	DWORD_00ee1048	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee104c	4	bss	DWORD_00ee104c	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee1050	4	bss	DWORD_00ee1050	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee1054	4	bss	DWORD_00ee1054	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee1058	4	bss	DWORD_00ee1058	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee105c	4	bss	DWORD_00ee105c	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee1060	4	bss	DWORD_00ee1060	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee1064	4	bss	DWORD_00ee1064	DWORD	0		1	18:1	19:1	span 19	0052f070	own
+00ee1068	4	bss	TIME_Sum_1	uint	0		2	18:2		piece 49	0057be10	own
+00ee106c	36	bss	DAT_BottomLeftTextDisplayState	BottomLeftTextDisplayState	0		24	2:7,7:1,10:1,13:1,14:3,15:11	3:5,9:1,11:1,13:1,16:11	piece 49	0057be10	between
+00ee1090	4	bss	DAT_00ee1090	undefined4	0		2	2:1,14:1	3:1	piece 49	0057be10	between
+00ee1094	4	bss	DAT_00ee1094	undefined4	0		2	2:1,14:1	3:1	piece 49	0057be10	between
+00ee1098	1	bss	DAT_MissingResourceState	MissingResourceState	0		8	2:1,4:1,6:4,10:2	3:1,8:2,11:2	piece 49	0057be10	between
+00ee1099	1	bss	DAT_WideCharMultiByteState	WideCharMultiByteState	0		25	5:5,7:7,8:11,9:2	7:5,9:7,10:9	piece 49	0057be10	between
+00ee109a	2	bss	DAT_SettingsFileState	SettingsFileState	0		3	7:2,18:1	9:2	piece 49	0057be10	between
+00ee109c	4	bss	TIME_2	int	0		1	18:1		piece 49	0057be10	own
+00ee10a0	2352	bss	DAT_VideoBikQueue	AIMessageQueue	0		42	2:3,8:1,9:2,10:5,11:6,12:23,13:2	3:2,10:1	piece 49	0057be10	between
+00ee19d0	2432	bss	DAT_WallAndPitchState	WallAndPitchState	0		14	2:4,4:1,6:1,8:3,9:1,15:4	2:1,3:3,8:1,10:3,16:3	piece 49	0057be10	between
+00ee2350	68	bss	FLAG_JokeAIMessageArray	BOOLEnum[17]	0		2	18:2		piece 49	0057be10	own
+00ee2394	4	bss	TIME_ReceivedMessage_1	uint	0		2	18:2		piece 49	0057be10	own
+00ee2398	4	bss	TIME_ReceivedMessage_2	uint	0		4	2:1,7:1,11:1,18:1	3:1,9:1	piece 49	0057be10	between
+00ee239c	8	bss	DAT_InsertKeyState	InsertKeyState	0	0059c7c0	2	7:1,10:1	9:1	piece 49	0057be10	between
+00ee23bc	20	bss	DAT_DirectionAlgorithmState	DirectionAlgorithmState	0	0059c900	98	1:8,2:13,7:2,8:2,9:8,11:1,12:5,13:3,14:3,15:16,17:1,18:36	1:3,2:11,3:2,9:2,10:2,12:2,13:2,15:2,16:4,17:2,19:36	piece 49	0057be10	between
+00ee23d8	262416	bss	DAT_WildlifeState	WildlifeState	0	0059cae0	14	2:2,4:1,8:2,10:2,15:1,16:1,17:5	3:1,10:2,16:1	piece 49	0057be10	between
+00f224e8	24	bss	DAT_ModifierKeyState	ModifierKeyState	0	0059c780	7	2:4,7:1,10:1,18:1	3:3,9:1	piece 49	0057be10	between
+00f22500	36496	bss	DAT_SFXState	SFXState	0	0059c9d0	203	1:6,2:49,3:3,4:7,6:9,7:1,8:16,9:4,10:6,11:3,12:1,13:10,14:4,15:3,16:9,17:2,18:70	1:4,2:24,3:14,4:1,6:5,8:4,9:1,10:2,11:3,13:1,15:1,19:67	piece 49	0057be10	between
+00f2b390	64	bss	DAT_MenuHandlerState	MenuHandlerState	0	0059ca10	157	1:1,2:127,3:2,6:1,7:3,9:2,10:1,11:4,12:1,13:9,14:5,18:1	3:93,5:1,8:1,9:3,13:1	piece 49	0057be10	between
+00f2b3d0	5100	bss	FilePackagerObj	FilePackager	0	0059c960	18	2:5,7:2,8:1,9:3,11:2,13:4,15:1	3:5,9:2,10:1,14:1,16:1	piece 49	0057be10	between
+00f2c7bc	16	bss	AlphaAndButtonSurfaceObj	AlphaAndButtonSurface	0	0059c9f0	64	2:10,3:6,5:1,6:1,8:5,9:11,10:5,11:22,13:1,14:2	3:1,5:5,7:1,8:1,10:2,11:1	piece 49	0057be10	between
+00f2c7d0	480	bss	DAT_HoveredState	HoveredState	0	0059cca0	4	2:1,4:1,15:1,18:1	3:1,16:1	piece 49	0057be10	between
+00f2c9b0	628	bss	DAT_MouseState	MouseState	0	0059c760	104	2:30,4:1,5:1,6:3,7:8,8:6,9:12,10:13,11:4,13:19,14:2,18:5	3:15,7:1,8:1,9:8,10:2,11:5,13:1,19:4	piece 49	0057be10	between
+00f2cc24	20	bss	DAT_DecoderState	DecoderState	0	0059c980	7	7:5,8:2	9:5,10:2	piece 49	0057be10	between
+00f2cc38	440064	bss	DAT_LandscapeState	LandscapeState	0	0059cc00	82	1:5,2:1,3:1,4:3,8:3,9:2,11:2,12:3,13:2,14:29,15:23,17:3,18:5	1:3,2:1,6:1,10:3,13:1,15:29,16:21,19:4	piece 49	0057be10	between
+00f98338	484	bss	DAT_WindowAndDirectDraw	WindowAndDirectDraw	0	0059c720	190	1:1,2:68,3:27,4:2,5:1,6:7,7:12,8:2,9:8,10:15,11:6,12:1,13:36,14:2,15:1,18:1	3:15,5:24,6:1,7:1,9:12,11:5,13:4,16:1	piece 49	0057be10	between
+00f98520	1630344	bss	DAT_BuildingsState	BuildingsState	0	0059cba0	589	1:6,2:198,3:7,4:27,5:1,6:26,7:7,8:12,9:41,10:7,11:26,12:13,13:22,14:5,15:90,17:6,18:95	1:5,2:138,3:42,6:12,7:1,8:24,9:7,10:12,11:2,12:7,13:7,14:9,15:1,16:68,17:9,19:88	piece 49	0057be10	between
+011265a8	6184	bss	DAT_MenuTextInputState	MenuTextInputState	0	0059cc40	106	2:49,6:2,7:1,8:7,9:31,10:5,11:4,12:1,13:6	3:10,8:1,9:1,10:7,11:1	piece 49	0057be10	between
+01127dd0	12940	bss	DAT_SoundSystemState	SoundSystem	0	0059cc90	76	1:4,2:5,3:13,4:3,7:3,8:10,9:7,10:2,11:7,12:1,13:13,15:2,16:2,18:4	3:3,4:7,6:2,9:3,10:3,19:2	piece 49	0057be10	between
+0112b05c	16	bss	DAT_UnknownStopwatch	Stopwatch	0	0059c940	3	10:1,16:2	11:1	piece 49	0057be10	between
+0112b070	72	bss	DAT_ScrollingHandler	ScrollingHandler	0	0059c7a0	14	2:4,6:1,7:1,9:4,10:1,13:1,14:1,18:1	3:3,9:1,13:1	piece 49	0057be10	between
+0112b0b8	605172	bss	DAT_GameState	GameStateStructures	0	0059cc20	764	1:6,2:189,3:14,4:19,6:43,7:5,8:29,9:33,10:22,11:84,12:100,13:38,14:7,15:52,16:7,17:18,18:98	1:1,2:112,3:44,4:2,5:3,6:13,8:38,9:5,10:25,11:7,12:27,13:3,14:9,15:5,16:29,17:9,18:3,19:89	piece 49	0057be10	between
+011becb0	1152	bss	DAT_BitMapState	BitMapState	0	0059c8e0	2	8:1,18:1	10:1	piece 49	0057be10	between
+011bf130	1034132	bss	DAT_ResourceManager	ResourceManager	0	0059c8c0	66	1:1,2:14,3:6,5:3,7:11,8:9,9:12,10:1,11:3,12:2,13:3,18:1	3:7,5:5,7:3,9:11,10:9,11:1	piece 49	0057be10	between
+012bb8c8	837232	bss	DAT_PathFindingState	PathFindingState	0	0059cb00	245	1:2,2:37,3:6,4:10,6:2,8:11,9:19,10:1,11:5,12:10,14:9,15:84,16:2,17:10,18:37	1:1,2:25,3:5,6:2,8:2,10:11,12:2,15:7,16:54,17:13,18:1,19:34	piece 49	0057be10	between
+01387f38	2926564	bss	DAT_UnitsState	UnitsState	0	0059cb20	519	1:6,2:79,3:5,4:19,5:1,6:9,7:3,8:18,9:23,10:6,11:27,12:48,13:6,14:2,15:60,16:11,17:63,18:133	1:2,2:49,3:27,6:10,7:1,8:5,9:3,10:18,11:1,12:12,13:4,15:1,16:14,17:20,18:2,19:128	piece 49	0057be10	between
+0165271c	16	bss	DAT_GameLoopStopwatch	Stopwatch	0	0059c920	3	8:1,10:1,18:1	10:1,11:1	piece 49	0057be10	between
+0165272c	20	bss	DAT_LowLevelMemory	LowLevelMemory	0	0059c880	182	1:4,2:11,3:6,5:1,6:1,7:19,8:18,9:63,11:3,12:3,13:7,14:5,15:19,16:4,17:9,18:9	1:3,2:10,3:1,5:1,7:1,8:1,9:19,10:18,12:1,14:1,15:4,16:10,17:2,18:1,19:6	piece 49	0057be10	between
+01652740	4372	bss	DAT_UserTextHandlerState	UserTextHandler	0	0059c800	70	2:20,5:7,8:13,9:16,10:2,11:11,15:1	3:4,7:7,10:7,16:1	piece 49	0057be10	between
+01653858	83616	bss	DAT_MapPropertiesState	MapPropertiesState	0	0059ccb0	134	2:21,3:1,4:7,6:3,7:8,9:3,10:9,11:59,13:9,15:8,16:3,17:2,18:1	2:2,3:7,4:1,6:4,8:3,9:8,11:2,13:2,16:2,17:3,19:1	piece 49	0057be10	between
+01667ef8	124	bss	DAT_MenuModalComposition3	MenuModalComposition	0	0059caa0	15	2:5,8:1,9:2,11:3,12:1,13:2,18:1	3:1,10:1	piece 49	0057be10	between
+01667f78	1029072	bss	DAT_TribesState	TribesState	0	0059cb60	217	2:11,4:6,6:1,8:6,9:10,10:1,11:27,12:51,15:39,16:7,17:7,18:51	2:3,3:7,6:3,8:1,10:6,12:17,16:2,17:13,18:2,19:45	piece 49	0057be10	between
+01763348	1062760	bss	DAT_TroopValueState	TroopValueState	0	0059cb80	164	2:11,3:2,4:5,8:3,9:8,10:1,11:9,12:10,15:73,16:10,17:6,18:26	2:7,3:3,6:1,12:2,16:1,17:19,18:3,19:21	piece 49	0057be10	between
+01866ab0	748656	bss	DAT_AIVState	AIVState	0	0059cbc0	25	2:4,4:1,8:7,11:4,12:1,13:5,15:2,18:1	3:1,10:7,12:1,14:2,16:2	piece 49	0057be10	between
+0191d720	66	bss	DAT_PencilRenderCore	PencilRenderCore	0	0059c7e0	185	1:1,2:55,3:3,4:2,5:4,6:6,7:5,8:9,9:22,10:40,11:14,12:1,13:19,14:2,17:1,18:1	3:4,5:1,7:4,8:1,9:5,10:2,11:9,13:1	piece 49	0057be10	between
+0191d768	1090072	bss	DAT_GameSynchronyState	GameSynchronyState	0	0059ccd0	751	1:5,2:165,3:15,4:24,6:41,7:10,8:178,9:21,10:37,11:21,12:25,13:26,14:2,15:43,16:8,17:14,18:116	1:2,2:59,3:56,4:2,6:14,8:36,9:10,10:149,11:12,12:4,13:5,15:1,16:29,17:5,18:3,19:106	piece 49	0057be10	between
+01a27980	64	bss	DAT_WindowInformation	WindowInformation	0	0059c740	1	7:1	9:1	piece 49	0057be10	init-order
+01a279c0	40016	bss	SEC_RNG	RNG	0	0059c860	118	1:10,2:20,3:2,4:6,7:1,8:9,9:3,10:2,11:7,12:7,13:2,14:4,15:7,17:6,18:32	1:8,2:13,3:4,6:4,9:1,10:3,11:1,12:3,15:3,16:3,17:3,18:2,19:28	piece 49	0057be10	between
+01a31610	400376	bss	DAT_MinimapViewState	MinimapViewState	0	0059ca40	58	2:20,4:2,7:3,8:8,9:4,10:3,11:2,13:2,15:11,18:3	2:1,3:2,6:1,9:3,10:8,13:1,16:10,19:2	piece 49	0057be10	between
+01a93208	5589640	bss	DAT_TileMapState	TileMapState	0	0059cac0	566	1:21,2:139,3:5,4:16,6:3,7:2,8:26,9:102,10:10,11:20,12:10,13:28,14:12,15:71,16:2,17:15,18:84	1:13,2:101,3:18,6:3,8:1,9:2,10:26,11:1,12:4,13:13,14:7,15:10,16:44,17:12,18:1,19:78	piece 49	0057be10	between
+01fe7c90	124	bss	DAT_MenuModalComposition1	MenuModalComposition	0	0059ca60	132	2:54,5:6,6:1,7:1,8:15,9:10,10:14,11:19,12:1,13:6,14:4,18:1	3:6,7:6,8:1,9:1,10:10,11:10,13:1	piece 49	0057be10	between
+01fe7d10	9088	bss	DAT_GameCore	GameCore	0	0059c8a0	515	1:5,2:153,3:13,4:16,5:2,6:15,7:16,8:59,9:18,10:34,11:22,12:8,13:46,14:9,15:45,16:5,17:16,18:33	1:2,2:37,3:34,4:5,6:8,7:2,8:12,9:16,10:37,11:13,12:4,13:6,15:3,16:34,17:4,19:28	piece 49	0057be10	between
+01fea090	1496196	bss	DAT_TextureRenderCoreObject	TextureRenderCore	0	0059c9a0	285	1:3,2:108,3:18,4:4,5:3,6:27,7:13,8:13,9:3,10:14,11:24,13:42,14:5,15:3,17:1,18:4	3:24,5:15,6:1,7:3,8:21,9:12,10:8,11:4,13:8,15:2,16:3,19:3	piece 49	0057be10	between
+02157518	96	bss	DAT_BinkControlState	BinkControlClass	0	0059cc80	30	2:9,7:4,8:2,9:1,10:1,11:5,12:1,13:6,18:1	3:3,9:4	piece 49	0057be10	between
+02157578	356980	bss	DAT_TextManagerObject	TextManager	0	0059c820	340	2:148,3:2,4:2,5:3,6:9,7:15,8:26,9:19,10:48,11:31,12:2,13:27,14:3,15:1,17:1,18:3	3:97,6:1,7:3,8:5,9:14,10:15,11:20,12:1,13:2,19:2	piece 49	0057be10	between
+021ae7ec	1004	bss	UNK_UnusedTextLocation1	byte[1004]	0		0			piece 49	0057be10	between
+021aebd8	1699848	bss	DAT_ViewportRenderState	ViewportRenderState	0	0059ca20	446	1:8,2:62,3:6,4:7,6:3,7:7,8:9,9:98,10:17,11:8,12:11,13:10,14:5,15:128,16:1,17:15,18:51	1:8,2:43,3:13,5:1,6:4,9:7,10:9,11:4,12:5,13:3,14:3,15:3,16:99,17:10,18:3,19:44	piece 49	0057be10	between
+0234dbe0	10016	bss	UNK_UnusedClass1Location	UnusedClass1	0	0059c840	0			piece 49	0057be10	between
+02350300	706024	bss	DAT_EntityState	EntityState	0	0059cb40	98	1:36,2:10,4:6,8:5,9:7,13:3,14:1,15:14,17:2,18:14	1:10,2:7,3:3,6:2,10:5,13:1,15:1,16:9,17:3,19:13	piece 49	0057be10	between
+023fc8e8	28048	bss	DAT_AICState	AICState	0	0059cbe0	81	2:51,3:3,4:2,7:1,9:1,10:6,11:1,13:6,15:3,17:1,18:6	2:47,3:3,6:2,9:1,11:1,14:1,16:1,19:4	piece 49	0057be10	between
+02403678	124	bss	DAT_MenuModalComposition2	MenuModalComposition	0	0059ca80	30	2:5,8:1,9:3,10:5,11:12,12:1,13:2,18:1	3:1,10:1,11:3	piece 49	0057be10	between
+024036f8	1024	bss	UNK_UnknownClassLocation2	UnknownClass1	0	0059c700	0			piece 49	0057be10	between
+02403af8	145780	bss	DAT_TextEditorState	TextEditorState	0	0059cc60	25	2:10,4:1,5:6,6:2,9:1,10:4,13:1	3:6,7:6,8:2,11:1	piece 49	0057be10	between
+0242746c	4	bss	DWORD_0242746c	DWORD	0		1	18:1		piece 49	0057be10	own
+02427470	4	bss	BOOLEnum_02427470	BOOLEnum	0		1	18:1		piece 49	0057be10	own
+02427474	4	bss	DAT_RenderMiniMapOrBinkFlag	BOOLEnum	0		1	18:1		piece 49	0057be10	own
