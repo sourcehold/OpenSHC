@@ -31,20 +31,19 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x0046FA70
         BOOLEnum WindowAndDirectDraw::initializeDirectDraw()
         {
+            // Not in the original: Windows 8 and later (TestOSVersion) refuse 16-bit display modes unless the
+            // compatibility database applies its DWM8And16Bit shim, and asking for one is what makes the Program
+            // Compatibility Assistant apply it for good, which on a multi-monitor setup can show the game on another
+            // monitor than the one with its window and cursor. So there the display runs at 32 bits from the start:
+            // the game keeps drawing into RGB565 offscreen surfaces, and DirectDraw converts them when they are blitted
+            // to the backbuffer. Only the default driver converts; the emulation-only DirectDraw the original creates
+            // there fails those blits with DDERR_UNSUPPORTED.
+            BOOL const displayIs32Bit = OpenSHC::Global::TestOSVersion();
             if (this->pointerToIDirectDrawInterface == NULL) {
-                // Both creates are checked: the emulation-only branch jumps to the same result test.
-                HRESULT result;
-                if (OpenSHC::Global::TestOSVersion()) {
-                    result
-                        = DirectDrawCreate((GUID*)DDCREATE_EMULATIONONLY, &this->pointerToIDirectDrawInterface, NULL);
-                    this->NOTSelfBufferOrWindowMode_0xf8 = TRUE;
-                } else {
-                    result = DirectDrawCreate(NULL, &this->pointerToIDirectDrawInterface, NULL);
-                    this->NOTSelfBufferOrWindowMode_0xf8 = TRUE;
-                }
-                if (result != DD_OK) {
+                if (DirectDrawCreate(NULL, &this->pointerToIDirectDrawInterface, NULL) != DD_OK) {
                     return FALSE;
                 }
+                this->NOTSelfBufferOrWindowMode_0xf8 = TRUE;
             }
 
             DDCAPS caps;
@@ -79,35 +78,15 @@ namespace UI {
                 this->setupPreferredScreenResolution();
             }
 
-            // Not in the original: Windows 8 and later refuse 16-bit display modes (DDERR_UNSUPPORTED) unless the
-            // compatibility database applies its DWM8And16Bit shim to the executable. Without it the display runs at
-            // 32 bits, the game keeps drawing into RGB565 offscreen surfaces, and DirectDraw converts them when they
-            // are blitted to the backbuffer. Only the default driver converts; the emulation-only DirectDraw chosen
-            // above fails those blits with DDERR_UNSUPPORTED, so the fallback recreates the interface first.
-            BOOL displayIs32Bit = FALSE;
             if (this->runGameAsExclusiveFullscreen) {
                 if (this->pointerToIDirectDrawInterface->SetCooperativeLevel(
                         this->windowHandle, DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE | DDSCL_ALLOWREBOOT)
-                    != DD_OK) {
+                        != DD_OK
+                    || this->pointerToIDirectDrawInterface->SetDisplayMode(
+                           this->resolutionX, this->resolutionY, displayIs32Bit ? 32 : 16)
+                        != DD_OK) {
                     this->releaseSurfacesAndDirectDraw(TRUE);
                     return FALSE;
-                }
-                if (this->pointerToIDirectDrawInterface->SetDisplayMode(this->resolutionX, this->resolutionY, 16)
-                    != DD_OK) {
-                    this->releaseSurfacesAndDirectDraw(TRUE);
-                    if (DirectDrawCreate(NULL, &this->pointerToIDirectDrawInterface, NULL) != DD_OK) {
-                        this->pointerToIDirectDrawInterface = NULL;
-                        return FALSE;
-                    }
-                    if (this->pointerToIDirectDrawInterface->SetCooperativeLevel(
-                            this->windowHandle, DDSCL_FULLSCREEN | DDSCL_EXCLUSIVE | DDSCL_ALLOWREBOOT)
-                            != DD_OK
-                        || this->pointerToIDirectDrawInterface->SetDisplayMode(this->resolutionX, this->resolutionY, 32)
-                            != DD_OK) {
-                        this->releaseSurfacesAndDirectDraw(TRUE);
-                        return FALSE;
-                    }
-                    displayIs32Bit = TRUE;
                 }
             } else if (this->pointerToIDirectDrawInterface->SetCooperativeLevel(this->windowHandle, DDSCL_NORMAL)
                 != DD_OK) {
