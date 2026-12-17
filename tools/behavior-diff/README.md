@@ -100,46 +100,43 @@ catches. Only mutants on code the inputs actually reach are counted.
 python tools\behavior-diff\mutation_check.py matches.json --from behavior-diff.jsonl --per-function 6 -j 6
 ```
 
+A mutation check worker holds between 1.5 and 4.5 GB, more than a behaviour diff worker; set `-j` to match.
+
 Some mutants cannot be caught by any test. In `RenderDebugNumbersDisplayElement`, both inverted branches it
 missed sit in the loop that computes a maximum the function never reads. Most of the other misses move a map
 bound by one (`cmp x, 399`), which only an input exactly on the edge would show. The rate is therefore a
 lower bound.
 
-## Pilot results
+## Results
 
-25 functions spread evenly over the score range of the 141 below 100%, 32 inputs each. One of them,
-`_DllMainCRTStartup`, is runtime library code and was skipped. "Reached" is the share of each side's instructions
-that at least one input executed. The original's share is a lower bound, because its function sizes are estimated
-from the next known function, padding included.
+Every function below 100% in the status file, 140 of them (`_DllMainCRTStartup`, runtime library code, is left
+out), 64 inputs each, against the build of this branch's base commit: **none differs**. The per-function table is
+in [RESULTS.md](RESULTS.md).
 
-| Function | Match | 32 inputs | Reached, original / ours |
-|---|--:|---|--:|
-| `UpdateKillingPit` (0x41e650) | 52.9% | same | 64% / 63% |
-| `UpdateGranary` (0x415110) | 60.9% | same | 88% / 91% |
-| `updatePathLinkageLayerAtTileForSomeLogicalReason` (0x499dc0) | 67.1% | same | 81% / 80% |
-| `processHelpRichTextTokens` (0x45fdc0) | 70.4% | same | 15% / 15% |
-| `RenderGreatestLordScreen` (0x4d5810) | 74.1% | same | 64% / 64% |
-| `UpdateSiegeTowerBuilding` (0x41fc90) | 77.0% | same | 69% / 72% |
-| `RenderDebugNumbersDisplayElement` (0x4af860) | 80.6% | same | 93% / 99% |
-| `isTribePathToDestinationClear` (0x524ca0) | 82.6% | same | 62% / 72% |
-| `computeBuildingCategoryEntryPointAndDestroyEarlierBuilding` (0x456fd0) | 84.8% | same | 60% / 64% |
-| `takeScreenshot` (0x479540) | 86.8% | same | 8% / 8% |
-| `RenderBuildingMenu_ChapelAndChurch` (0x43c1e0) | 89.1% | same | 20% / 20% |
-| `processEntityHitBuildingOrUnit` (0x407190) | 90.9% | same | 14% / 14% |
-| `RenderPlayerInfoOnHoverDisplayElement` (0x4b0390) | 92.2% | same | 50% / 52% |
-| `UpdateOutpostBuilding` (0x411540) | 93.0% | same | 40% / 42% |
-| `placeRock` (0x4fb4d0) | 93.5% | same | 77% / 78% |
-| `findFreeTileNearby` (0x5371f0) | 94.7% | same | 25% / 25% |
-| `updateAmbientSoundStream` (0x44bce0) | 95.5% | same | 47% / 48% |
-| `processEntityDamageToUnit` (0x531920) | 96.3% | same | 32% / 35% |
-| `createCompoundAddressBasedOnSelectedProvider` (0x47d6a0) | 97.2% | same | 42% / 42% |
-| `MenuItemActionHandler_NewEventAction_Main` (0x4b9c00) | 97.4% | same | 6% / 6% |
-| `MenuView_CampaignUnk_Prepare` (0x4dcc90) | 98.2% | same | 64% / 67% |
-| `moveTribeToNearbyClearTile` (0x52a640) | 98.4% | same | 80% / 100% |
-| `UpdateTower4` (0x41eda0) | 99.0% | same | 83% / 85% |
-| `resetVariousCountsAndStatisticsAndStartGoodsAndResources` (0x455e10) | 99.3% | same | 85% / 92% |
+- 8135 of the 8960 inputs were compared. The others ran out of the instruction budget (2 million) on both sides,
+  and an input that ends that way is not compared.
+- On 83 functions all 64 inputs were compared.
+- The inputs reached a median of 56% of the original's instructions: at least 25% on 107 functions, at least 50%
+  on 76, at least 75% on 36.
+- The run took 6.3 hours of CPU time.
 
-Each artifact the pilot exposed was a harness problem, and was fixed before this run:
+Three functions ran out of budget on every input. They were run again with a budget of 30 million instructions,
+8 inputs each, and were the same on every input that finished: `setTileSystemMemoryLookupArrays` (0x4e2050) on 8
+of 8, `drawMinimap` (0x4b66c0) on 4 of 8 and `loadMap` (0x4c62c0) on 3 of 8.
+
+The mutation check ran on the 137 functions with at least one compared input, 6 mutants each, 32 inputs:
+**323 of 505** mutants on reached code were caught (64%), and 303 more were on code no input reached. No
+function failed, and no function differed before it was mutated. By kind:
+
+- an inverted conditional jump was caught 285 times out of 341 (84%). The misses gather in a few functions: 4 in
+  `determineBuildingPlacementRotation`, 3 each in `sortAttackInfoTribeIDArrayBasedOn` and
+  `locatePlayerKeepPositionsOnMinimap`, at most 2 anywhere else;
+- a compared constant moved by one was caught 38 times out of 164 (23%). Such a change only alters the result
+  for a value equal to the constant or next to it. Moving a test against 0 to 1 was caught 21 times out of 33; a
+  move of any other constant, such as a map bound (`cmp edi, 0x18f`), 17 times out of 131.
+
+Before this run, a pilot of 25 functions spread over the score range, 32 inputs each, was the same on all of
+them. Each artifact it exposed was a harness problem, and was fixed before the full run:
 
 - A callee's direct calls to our own functions ran our code where the original runs its own. These calls are now
   redirected to the original.
@@ -151,5 +148,19 @@ Each artifact the pilot exposed was a harness problem, and was fixed before this
 - Our resolver thunk for a member function with a `float` parameter calls the original one level deeper. It is now
   recognised as a thunk.
 
-Mutation check on the first 17 of these functions (it was cut short for memory; 6 mutants each, 32 inputs):
-**42 of 64** mutants on reached code were caught, and 38 more mutants were on code no input reached.
+The full run exposed two more, also fixed:
+
+- A pointer stored unaligned in a packed struct was not translated: `MenuItemActionHandler_TextEditor_Buttons`
+  differed only in which copy of the title string the `OPENFILENAME` at 0x0123fe1a pointed at. A pointer to one
+  of our copies is now translated at any alignment.
+- Runs that follow generated pointers around a loop mapped gigabytes of memory (`drawMinimap` reached 9 GB). A run
+  is now capped at 128 MB of generated memory and counts as a timeout when it reaches that.
+
+## Related tools
+
+- `tools/reimplementation-helper/batch/orig_emulate.py` (from #241) runs one original function under unicorn and
+  dumps what it wrote. It is meant for functions that fill a table, to compare against a model of the rewrite.
+- #219 checked one function (`computeHash`, 980 cases) with a unicorn harness that was kept local.
+
+This tool differs in that it runs both sides, over every function below 100%, with their callees and their calls
+into Windows, and compares the calls and the memory writes rather than one output.
