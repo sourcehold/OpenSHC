@@ -229,6 +229,26 @@ set_target_properties(OpenSHC.exe PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_B
 target_compile_definitions(OpenSHC.exe PRIVATE OPEN_SHC_EXE)
 target_precompile_headers(OpenSHC.exe PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${PCH_FILE}>)
 
+# The exe needs the original's resources: MouseState::loadAndSetCursor loads the static cursors 104, 105 and 114 from
+# its own module, and without them the game shows no cursor. cmake/extract-original-resources.py copies every resource
+# but the manifest (cursors, icons, dialogs, version info) out of the original executable into a .res file the linker
+# takes as an object, so no game data is committed.
+set(ORIGINAL_EXE "${CRUSADER_DIR}/Stronghold Crusader.exe")
+if(EXISTS "${ORIGINAL_EXE}")
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    set(ORIGINAL_RESOURCES "${CMAKE_BINARY_DIR}/original-resources.res")
+    add_custom_command(OUTPUT "${ORIGINAL_RESOURCES}"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/extract-original-resources.py"
+            "${ORIGINAL_EXE}" "${ORIGINAL_RESOURCES}"
+        DEPENDS "${ORIGINAL_EXE}" "${CMAKE_SOURCE_DIR}/cmake/extract-original-resources.py"
+        COMMENT "Extracting the resources of the original executable"
+        VERBATIM)
+    set_source_files_properties("${ORIGINAL_RESOURCES}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
+    target_sources(OpenSHC.exe PRIVATE "${ORIGINAL_RESOURCES}")
+else()
+    message(WARNING "${ORIGINAL_EXE} not found: OpenSHC.exe is built without the original's resources (no cursor)")
+endif()
+
 
 
 # Create custom target that pulls in the required dependencies to run the exe
