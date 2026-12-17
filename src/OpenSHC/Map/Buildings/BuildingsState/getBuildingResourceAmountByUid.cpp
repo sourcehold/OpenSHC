@@ -6,7 +6,7 @@ namespace Map {
 
         // inline: the functions that see this body load `this` again behind a call of it, as the original does
         // FUNCTION: STRONGHOLDCRUSADER 0x00409330
-        inline int BuildingsState::getBuildingResourceAmountByUid(
+        HEADER_INLINE int BuildingsState::getBuildingResourceAmountByUid(
             int buildingID, int buildingUID, ResourceType resourceType)
         {
             if (this->buildings[buildingID].uid != buildingUID) {

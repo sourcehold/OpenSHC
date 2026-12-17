@@ -167,6 +167,8 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|Rel
         message(FATAL_ERROR "cmake/function-visibility-units.py failed")
     endif()
     include("${VISIBILITY_DIR}/units.cmake")
+    # HEADER_INLINE (src/precomp/CompileMacros.h) is `inline` only when the units are built.
+    add_compile_definitions(OPENSHC_FUNCTION_VISIBILITY_UNITS)
     if(OPENSHC_VISIBILITY_MEMBER_FILES)
         list(REMOVE_ITEM OPENSHC_SOURCES ${OPENSHC_VISIBILITY_MEMBER_FILES})
         list(REMOVE_ITEM COMPILER_FLAG_GL_FILES ${OPENSHC_VISIBILITY_MEMBER_FILES})

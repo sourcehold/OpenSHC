@@ -32,7 +32,9 @@ Manifest syntax, one name per line (fully qualified, as the definition in the .c
   no group gets a wrapper of its own with the include. The header function's .cpp also stays in the normal source
   list, so it is still built when no wrapper includes it.
 - That is only legal C++ when the definition is `inline`: the definition line after the FUNCTION marker must say
-  `inline`, otherwise the generator stops with an error. A header function cannot be a caller with unit-mates.
+  `HEADER_INLINE` (src/precomp/CompileMacros.h), otherwise the generator stops with an error. The macro is `inline`
+  when the units are built; without them (Debug builds) the .cpp is the only definition and must emit the function.
+  A header function cannot be a caller with unit-mates.
 
 A manifest without `inline` lines and comments means what it meant before header functions existed, and gives the
 same wrappers and units.cmake.
@@ -105,10 +107,11 @@ def defined_names(text):
 
 
 def is_inline_definition(text, name):
-    """True when the definition of NAME in TEXT (the line after its FUNCTION marker) is declared `inline`."""
+    """True when the definition of NAME in TEXT (the line after its FUNCTION marker) is declared `HEADER_INLINE` (or
+    `inline`)."""
     for _, n, prefix in marked_functions(text):
         if n == name:
-            return re.search(r'\binline\b', prefix) is not None
+            return re.search(r'\b(HEADER_INLINE|inline)\b', prefix) is not None
     return False
 
 
@@ -232,8 +235,8 @@ def main(argv):
     # Header functions must be defined `inline`, and are never grouped.
     not_inline = sorted(h for h in headers if h in where and not is_inline_definition(read(os.path.join(root, where[h])), h))
     if not_inline:
-        sys.exit('function-visibility: header functions must be defined `inline` in their .cpp (the definition line '
-                 'after the FUNCTION marker), or a wrapper that includes them would define them twice: %s'
+        sys.exit('function-visibility: header functions must be defined `HEADER_INLINE` in their .cpp (the definition '
+                 'line after the FUNCTION marker), or a wrapper that includes them would define them twice: %s'
                  % '; '.join('%s (%s)' % (h, where[h]) for h in not_inline))
     bad_callers = sorted(set(c for c, callees in entries if c in headers and any(n not in headers for n, _ in callees)))
     if bad_callers:
