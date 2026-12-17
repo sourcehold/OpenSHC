@@ -103,8 +103,9 @@ def globals_table():
 
 def probe_sizes(rows):
     """sizeof() of every global, from one compile of the bundled cl.exe (the sizes land in a /FA listing)."""
+    import shutil
     import tempfile
-    tc = os.path.join(ROOT, 'MSVC1400-SP1')
+    tc =os.path.join(ROOT, 'MSVC1400-SP1')
     work = tempfile.mkdtemp(dir=os.path.join(ROOT, 'build-RelWithDebInfo') if os.path.isdir(
         os.path.join(ROOT, 'build-RelWithDebInfo')) else None)
     src = ['#include "precomp/pch.h"'] + ['#include "OpenSHC/Globals/%s"' % r['file'] for r in rows]
@@ -118,13 +119,19 @@ def probe_sizes(rows):
          os.path.join(ROOT, 'src', 'precomp')] +
         [os.path.join(ROOT, 'dependencies', p) for p in ('recreated/include', 'DXSDK_Aug2007/include', 'pklib',
                                                          'ucp3/include', 'lua/include')])
-    r = subprocess.run([os.path.join(tc, 'VC', 'bin', 'cl.exe'), '/nologo', '/c', '/EHsc', '/DOPEN_SHC_DLL',
-                        '/DREIMPLEMENTED_CRT=0', '/FAs', '/Fasizes.asm', '/Fosizes.obj', 'sizes.cpp'],
-                       cwd=work, env=env, capture_output=True, text=True)
-    if r.returncode:
-        sys.exit('data_design: the sizeof probe did not compile:\n' + r.stdout[-3000:])
-    asm = io.open(os.path.join(work, 'sizes.asm'), errors='replace').read()
-    vals = [int(v, 16) for v in re.findall(r'\bDD\s+([0-9a-fA-F]+)H', asm[asm.index('_probe_sizes'):])][:len(rows)]
+    try:
+        r = subprocess.run([os.path.join(tc, 'VC', 'bin', 'cl.exe'), '/nologo', '/c', '/EHsc', '/DOPEN_SHC_DLL',
+                            '/DREIMPLEMENTED_CRT=0', '/FAs', '/Fasizes.asm', '/Fosizes.obj', 'sizes.cpp'],
+                           cwd=work, env=env, capture_output=True, text=True)
+        if r.returncode:
+            sys.exit('data_design: the sizeof probe did not compile:\n' + r.stdout[-3000:])
+        asm = io.open(os.path.join(work, 'sizes.asm'), errors='replace').read()
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    # From the table's own definition: `PUBLIC _probe_sizes` comes first, and the constants of the precompiled
+    # header (std::_Iosb's DD lines) can lie between the two.
+    table = re.search(r'^_probe_sizes\s', asm, re.M)
+    vals = [int(v, 16) for v in re.findall(r'\bDD\s+([0-9a-fA-F]+)H', asm[table.start():])][:len(rows)]
     return vals
 
 
