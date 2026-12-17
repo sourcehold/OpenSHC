@@ -21,26 +21,26 @@ namespace Game {
     // SIZE: 0x000016C4
     typedef struct MissionDefinedData {
 
-        char** field_0x0; // 0x00000000 length: 4
-        char** field_0x4; // 0x00000004 length: 4
-        char** field_0x8; // 0x00000008 length: 4
-        char** field_0xc; // 0x0000000C length: 4
-        char** field_0x10; // 0x00000010 length: 4
-        char** field_0x14; // 0x00000014 length: 4
-        char** field_0x18; // 0x00000018 length: 4
-        char** field_0x1c; // 0x0000001C length: 4
-        char** field_0x20; // 0x00000020 length: 4
+        char* field_0x0; // 0x00000000 length: 4
+        char* field_0x4; // 0x00000004 length: 4
+        char* field_0x8; // 0x00000008 length: 4
+        char* field_0xc; // 0x0000000C length: 4
+        char* field_0x10; // 0x00000010 length: 4
+        char* field_0x14; // 0x00000014 length: 4
+        char* field_0x18; // 0x00000018 length: 4
+        char* field_0x1c; // 0x0000001C length: 4
+        char* field_0x20; // 0x00000020 length: 4
         undefined1 padding_0x24[4]; // 0x00000024 length: 4
         CampaignInfoStruct1 field_0x28; // 0x00000028 length: 88
         int field_0x80[461]; // 0x00000080 length: 1844
-        char** field_0x7b4; // 0x000007B4 length: 4
-        char** field_0x7b8; // 0x000007B8 length: 4
-        char** field_0x7bc; // 0x000007BC length: 4
-        char** field_0x7c0; // 0x000007C0 length: 4
-        char** field_0x7c4; // 0x000007C4 length: 4
-        char** field_0x7c8; // 0x000007C8 length: 4
-        char** field_0x7cc; // 0x000007CC length: 4
-        char** field_0x7d0; // 0x000007D0 length: 4
+        char* field_0x7b4; // 0x000007B4 length: 4
+        char* field_0x7b8; // 0x000007B8 length: 4
+        char* field_0x7bc; // 0x000007BC length: 4
+        char* field_0x7c0; // 0x000007C0 length: 4
+        char* field_0x7c4; // 0x000007C4 length: 4
+        char* field_0x7c8; // 0x000007C8 length: 4
+        char* field_0x7cc; // 0x000007CC length: 4
+        char* field_0x7d0; // 0x000007D0 length: 4
         int GreatestLordTextEntries[18][2]; // 0x000007D4 length: 144
         char MissionSpeechFileNames[20][32]; // 0x00000864 length: 640
         int field_0xae4[5]; // 0x00000AE4 length: 20
