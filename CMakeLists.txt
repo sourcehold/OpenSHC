@@ -107,7 +107,7 @@ set(PCH_FILE ${CMAKE_SOURCE_DIR}/src/precomp/pch.h)
 # Include openshc source files or local alternative
 # cmake/openshc-sources.txt lists every source file in link order, which is the original's address order: the functions
 # are laid out as in the original, and the dynamic initializers of the globals run in the original's order, which they
-# depend on. cmake/generate-openshc-sources.py writes the list.
+# depend on (docs/wiki/initialization-order.md). cmake/generate-openshc-sources.py writes the list.
 set(OPENSHC_SOURCES_FILE "${CMAKE_SOURCE_DIR}/cmake/openshc-sources.txt")
 set(OPENSHC_SOURCES_FILE_LOCAL "${CMAKE_SOURCE_DIR}/cmake/openshc-sources.txt.local")
 if(EXISTS "${OPENSHC_SOURCES_FILE_LOCAL}")

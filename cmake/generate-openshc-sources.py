@@ -12,7 +12,7 @@ in the original's order. Files without a marker, the definitions of globals, go 
 The order also keeps the dynamic initializers of the globals in the original's order, which matters: initializers
 run in link order, and later ones use what earlier ones set up (GameSynchronyState's constructor fills the face
 bitmaps that DAT_TextureRenderCoreObject's constructor allocates). The files under Global/Init that define them each
-carry the initializer's SYNTHETIC marker.
+carry the initializer's SYNTHETIC marker. docs/wiki/initialization-order.md has the details, also for other compilers.
 
 The output depends only on the source tree, so running the script twice gives a byte-identical file.
 """
