@@ -25,10 +25,6 @@ namespace UI {
             &OpenSHC::UI::GreatestLord::GetLowestRankedAlivePlayer)
         GetLowestRankedAlivePlayer;
 
-        MACRO_FUNCTION_RESOLVER(int(__cdecl*)(int playerID), false, Address::SHC_3BB0A8C1_0x004D5780,
-            &OpenSHC::UI::GreatestLord::ComputeSkMasterScore)
-        ComputeSkMasterScore;
-
     } // namespace GreatestLord_Func
 } // namespace UI
 } // namespace OpenSHC

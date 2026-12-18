@@ -51,14 +51,6 @@ namespace UI {
                 &OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_UnitActionButtons)
             MenuItemActionHandler_BuildMenu_UnitActionButtons;
 
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x004668F0,
-                &OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_BuildingIcons)
-            MenuItemRenderFunction_BuildMenu_BuildingIcons;
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00466920,
-                &OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton)
-            MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton;
-
         } // namespace BuildMenu_Func
     } // namespace MenuItems
 } // namespace UI

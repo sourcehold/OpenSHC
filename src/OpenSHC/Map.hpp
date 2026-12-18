@@ -11,8 +11,6 @@
 namespace OpenSHC {
 namespace Map {
 
-    void __cdecl ResetSomeValuesFunctionUnk();
-
     void __cdecl UpgradeMapLogicToVersion_125();
 
     void __cdecl UpgradeMapLogicToVersion_Unknown1();

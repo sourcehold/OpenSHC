@@ -14,9 +14,21 @@ namespace UI {
     namespace MenuViews {
         namespace General_Func {
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00424BD0,
+                &OpenSHC::UI::MenuViews::General::LoadTGX_shc_back)
+            LoadTGX_shc_back;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00424BE0,
+                &OpenSHC::UI::MenuViews::General::DrawOuterMenuBorder)
+            DrawOuterMenuBorder;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00425F60,
                 &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_BlackBoxDefaultBorderAndPicture)
             MenuView_General_DoInitial_BlackBoxDefaultBorderAndPicture;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00427180,
+                &OpenSHC::UI::MenuViews::General::MainMenu_Unknown21_Prepare)
+            MainMenu_Unknown21_Prepare;
 
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004271E0,
                 &OpenSHC::UI::MenuViews::General::MenuView_General_DoEveryFrame_FirstGfxCentered)
@@ -33,18 +45,6 @@ namespace UI {
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00430100,
                 &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_ScreenToBlack)
             MenuView_General_DoInitial_ScreenToBlack;
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004B8050,
-                &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_OnlySetMenuXY)
-            MenuView_General_DoInitial_OnlySetMenuXY;
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004DB5C0,
-                &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_BlackBorderAndGfx)
-            MenuView_General_DoInitial_BlackBorderAndGfx;
-
-            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004DD750,
-                &OpenSHC::UI::MenuViews::General::MenuView_General_DoInitial_CrusadeAndRankMenu)
-            MenuView_General_DoInitial_CrusadeAndRankMenu;
 
         } // namespace General_Func
     } // namespace MenuViews

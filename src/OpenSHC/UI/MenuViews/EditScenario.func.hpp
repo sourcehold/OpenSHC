@@ -14,9 +14,17 @@ namespace UI {
     namespace MenuViews {
         namespace EditScenario_Func {
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004B8050,
+                &OpenSHC::UI::MenuViews::EditScenario::MenuView_General_DoInitial_OnlySetMenuXY)
+            MenuView_General_DoInitial_OnlySetMenuXY;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004B8080,
                 &OpenSHC::UI::MenuViews::EditScenario::MenuView_EditScenario_DoEveryFrame)
             MenuView_EditScenario_DoEveryFrame;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int textNumInGroup), false, Address::SHC_3BB0A8C1_0x004BA910,
+                &OpenSHC::UI::MenuViews::EditScenario::RenderScenarioButtonWithText)
+            RenderScenarioButtonWithText;
 
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004BEC10,
                 &OpenSHC::UI::MenuViews::EditScenario::MenuView_EditScenario_Prepare)

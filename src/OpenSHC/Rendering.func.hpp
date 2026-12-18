@@ -13,6 +13,14 @@ namespace OpenSHC {
 namespace Rendering_Func {
 
     MACRO_FUNCTION_RESOLVER(
+        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0044E510, &OpenSHC::Rendering::InitBlendFilterArraysUnk)
+    InitBlendFilterArraysUnk;
+
+    MACRO_FUNCTION_RESOLVER(
+        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00452900, &OpenSHC::Rendering::RenderTerrainTilesCenterPiece)
+    RenderTerrainTilesCenterPiece;
+
+    MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x00453600, &OpenSHC::Rendering::ApplyBlending)
     ApplyBlending;
 

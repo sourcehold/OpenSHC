@@ -13,6 +13,8 @@ namespace UI {
     namespace MenuItems {
         namespace CrusadeMap {
 
+            void __cdecl MenuItemRenderFunction_General_CrusadeMapAndEndscreen(int param_1, ...);
+
             void __cdecl MenuItemActionHandler_CrusadeMap_Main(int param_1, ...);
 
         } // namespace CrusadeMap

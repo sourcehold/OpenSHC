@@ -26,6 +26,10 @@ namespace UI {
                 &OpenSHC::UI::MenuItems::AiLordSelect::MenuItemRenderFunction_AiLordSelect_Main)
             MenuItemRenderFunction_AiLordSelect_Main;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004AEA10,
+                &OpenSHC::UI::MenuItems::AiLordSelect::SyncPlayerGroupArrays)
+            SyncPlayerGroupArrays;
+
         } // namespace AiLordSelect_Func
     } // namespace MenuItems
 } // namespace UI

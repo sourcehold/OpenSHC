@@ -13,7 +13,11 @@ namespace UI {
     namespace MenuViews {
         namespace EditScenario {
 
+            void __cdecl MenuView_General_DoInitial_OnlySetMenuXY();
+
             void __cdecl MenuView_EditScenario_DoEveryFrame();
+
+            void __cdecl RenderScenarioButtonWithText(int textNumInGroup);
 
             void __cdecl MenuView_EditScenario_Prepare();
 

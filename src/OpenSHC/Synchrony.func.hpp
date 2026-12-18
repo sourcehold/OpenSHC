@@ -36,9 +36,5 @@ namespace Synchrony_Func {
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00486AD0, &OpenSHC::Synchrony::VersionUpgradeOldSection1124)
     VersionUpgradeOldSection1124;
 
-    MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004AEA10, &OpenSHC::Synchrony::SyncPlayerGroupArrays)
-    SyncPlayerGroupArrays;
-
 } // namespace Synchrony_Func
 } // namespace OpenSHC

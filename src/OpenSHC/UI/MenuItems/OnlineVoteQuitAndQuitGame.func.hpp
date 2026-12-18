@@ -19,6 +19,11 @@ namespace UI {
                     MenuItemRenderFunction_OnlineVoteQuitAndQuitGame_Main)
             MenuItemRenderFunction_OnlineVoteQuitAndQuitGame_Main;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00494950,
+                &OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
+                    MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)
+            MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00495860,
                 &OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame::
                     MenuItemActionHandler_OnlineVoteQuitAndQuitGame_Main)

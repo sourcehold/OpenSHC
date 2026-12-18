@@ -31,10 +31,6 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_BuildMenu_UnitActionButtons(int param_1, ...);
 
-            void __cdecl MenuItemRenderFunction_BuildMenu_BuildingIcons(int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton(int param_1, ...);
-
         } // namespace BuildMenu
     } // namespace MenuItems
 } // namespace UI

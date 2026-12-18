@@ -13,8 +13,6 @@ namespace UI {
     namespace MenuItems {
         namespace ChooseRandomNumberOfEnemies {
 
-            void __cdecl MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main(int param_1, ...);
-
             void __cdecl MenuItemActionHandler_ChooseRandomNumberOfEnemies_Main(int param_1, ...);
 
         } // namespace ChooseRandomNumberOfEnemies

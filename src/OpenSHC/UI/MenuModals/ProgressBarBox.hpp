@@ -15,6 +15,8 @@ namespace UI {
 
             void __cdecl MenuModalRenderFunction_ProgressBarBox(int x, int y, int width, int height);
 
+            void __cdecl RenderLoadAndSaveBar(int progressValueUnk);
+
         } // namespace ProgressBarBox
     } // namespace MenuModals
 } // namespace UI

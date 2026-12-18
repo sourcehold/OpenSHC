@@ -28,7 +28,5 @@ namespace Synchrony {
 
     void __cdecl VersionUpgradeOldSection1124();
 
-    void __cdecl SyncPlayerGroupArrays();
-
 } // namespace Synchrony
 } // namespace OpenSHC

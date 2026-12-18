@@ -145,6 +145,10 @@ namespace UI {
             &OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Cathedral)
         RenderBuildingMenu_Cathedral;
 
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int unitID, int xPos, int yPos), false, Address::SHC_3BB0A8C1_0x0043CC30,
+            &OpenSHC::UI::BuildingMenus::RenderPeasantMenu_CurrentActionUnk)
+        RenderPeasantMenu_CurrentActionUnk;
+
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0043CDB0,
             &OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace)
         RenderBuildingMenu_Marketplace;

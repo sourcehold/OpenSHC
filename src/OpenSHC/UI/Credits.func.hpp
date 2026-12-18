@@ -11,12 +11,14 @@
 #include "OpenSHC/Audio/MSS/SoundFlagsAndLoopCount.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStreamInt.hpp"
 #include "OpenSHC/UI/Credits.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace UI {
     namespace Credits_Func {
 
         using OpenSHC::Audio::MSS::SoundFlagsAndLoopCount;
         using OpenSHC::Audio::MSS::enums::SHC_SoundStreamInt;
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(undefined4 param_1), false, Address::SHC_3BB0A8C1_0x004D9270,
             &OpenSHC::UI::Credits::SetActiveCreditsSequenceIndex)
@@ -33,6 +35,11 @@ namespace UI {
         MACRO_FUNCTION_RESOLVER(
             void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004DA300, &OpenSHC::UI::Credits::ResetCredits)
         ResetCredits;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int loadedMenuStringIndex, int xPos, int yPos, int maxWidth, uint color,
+                                    int fontSize, BOOLEnum isSingleLine),
+            false, Address::SHC_3BB0A8C1_0x004DA670, &OpenSHC::UI::Credits::DrawLoadedMenuStringHelper)
+        DrawLoadedMenuStringHelper;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(SHC_SoundStreamInt param_1, int param_2), false,
             Address::SHC_3BB0A8C1_0x004DA7A0, &OpenSHC::UI::Credits::AppendCreditsSoundEntry)
@@ -111,6 +118,14 @@ namespace UI {
                                     int param_7, int someY, int param_9),
             false, Address::SHC_3BB0A8C1_0x004DAE90, &OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_2)
         InsertElementIntoArrayAt_ec0348_2;
+
+        MACRO_FUNCTION_RESOLVER(
+            void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004DAFB0, &OpenSHC::UI::Credits::RenderTextPageProgressBar)
+        RenderTextPageProgressBar;
+
+        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x004DB0D0,
+            &OpenSHC::UI::Credits::DisplayFullScreenTextPage)
+        DisplayFullScreenTextPage;
 
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(float param_1), false, Address::SHC_3BB0A8C1_0x004DB390,
             &OpenSHC::UI::Credits::RenderScrollingCreditsTextFrame)

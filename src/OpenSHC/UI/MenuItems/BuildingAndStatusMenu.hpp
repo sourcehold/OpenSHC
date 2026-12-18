@@ -28,43 +28,6 @@ namespace UI {
             using OpenSHC::Map::Units::UnitType;
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback();
-
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Countdown();
-
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_BuildingHelpTextButton();
-
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_BuildingHelpTextButton(int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_BarracksAndMercenaryPostHelpText(
-                int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextUpperRight(int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextDownRight(int param_1, ...);
-
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons(int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_StatusMainMenuButtons(int param_1, ...);
-
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_PopularityMenuSwitchButtonUnk();
-
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_PopularityMenuSwitchButton(int param_1, ...);
-
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_DisableFoodType(int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_DisableFoodType(int foodType, ...);
-
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_ArmySwitchButton();
-
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusSwitchButton();
-
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusReturn(int param_1, ...);
-
-            void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_ReturnToBuildMenu(int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus(int param_1, ...);
-
             void __cdecl MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Min1();
 
             void __cdecl MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability(int param_1, ...);

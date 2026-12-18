@@ -17,6 +17,10 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            MACRO_FUNCTION_RESOLVER(BOOLEnum(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00427210,
+                &OpenSHC::UI::MenuItems::LobbyMenu::AModalDialogIsActiveButIsNotQuitting)
+            AModalDialogIsActiveButIsNotQuitting;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004274F0,
                 &OpenSHC::UI::MenuItems::LobbyMenu::InitSkirmishLobbyData)
             InitSkirmishLobbyData;
@@ -60,6 +64,10 @@ namespace UI {
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00429630,
                 &OpenSHC::UI::MenuItems::LobbyMenu::QueueChangeGameIntensityOrBalance)
             QueueChangeGameIntensityOrBalance;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00429650,
+                &OpenSHC::UI::MenuItems::LobbyMenu::CallbackSetMultiplayerSpeedLevel)
+            CallbackSetMultiplayerSpeedLevel;
 
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00429710,
                 &OpenSHC::UI::MenuItems::LobbyMenu::SetupSkirmishBalanceAndOrIntensity)
@@ -120,6 +128,10 @@ namespace UI {
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00440E50,
                 &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons)
             MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004410D0,
+                &OpenSHC::UI::MenuItems::LobbyMenu::DisplayMapDescriptionAndAllocatePlayersToSlots)
+            DisplayMapDescriptionAndAllocatePlayersToSlots;
 
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00442640,
                 &OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick)

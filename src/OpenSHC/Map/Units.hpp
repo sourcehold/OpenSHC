@@ -17,14 +17,6 @@ namespace Map {
         using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        int __cdecl FindFirstOpponentWithKeep();
-
-        void __cdecl UpgradeMapTribesStateVersionTo_142();
-
-        void __cdecl UpgradeMapTribesStateVersionTo_Unknown1();
-
-        void __cdecl UpgradeMapTribesStateVersionTo_Unknown2();
-
         void __cdecl UpdateLaddermanSetClimbData(int unitID);
 
         void __cdecl DetachLadderman(int unitID);

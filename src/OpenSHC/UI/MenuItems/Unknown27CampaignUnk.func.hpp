@@ -18,6 +18,10 @@ namespace UI {
                 &OpenSHC::UI::MenuItems::Unknown27CampaignUnk::MenuItemActionHandler_Unknown27CampaignUnk_Main)
             MenuItemActionHandler_Unknown27CampaignUnk_Main;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004D6F60,
+                &OpenSHC::UI::MenuItems::Unknown27CampaignUnk::ParseCampaignMapHotspotBitmap)
+            ParseCampaignMapHotspotBitmap;
+
         } // namespace Unknown27CampaignUnk_Func
     } // namespace MenuItems
 } // namespace UI

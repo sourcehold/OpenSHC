@@ -17,6 +17,18 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0042C190,
+                &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::ClearSiegeInformationArray2)
+            ClearSiegeInformationArray2;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x0042C1E0,
+                &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeUnitsComputation)
+            SomeSiegeUnitsComputation;
+
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1), false, Address::SHC_3BB0A8C1_0x0042C540,
+                &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::SomeSiegeRelatedCopying)
+            SomeSiegeRelatedCopying;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x0042D140,
                 &OpenSHC::UI::MenuItems::SinglePlayerMapChoice::
                     MenuItemRenderFunction_SingleplayerMapChoice_ButtonsAndHands)

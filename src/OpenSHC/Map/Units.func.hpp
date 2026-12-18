@@ -18,22 +18,6 @@ namespace Map {
         using OpenSHC::Map::Units::States::UnitState;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        MACRO_FUNCTION_RESOLVER(
-            int(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0051BE20, &OpenSHC::Map::Units::FindFirstOpponentWithKeep)
-        FindFirstOpponentWithKeep;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00523E00,
-            &OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_142)
-        UpgradeMapTribesStateVersionTo_142;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00523E30,
-            &OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_Unknown1)
-        UpgradeMapTribesStateVersionTo_Unknown1;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00523EB0,
-            &OpenSHC::Map::Units::UpgradeMapTribesStateVersionTo_Unknown2)
-        UpgradeMapTribesStateVersionTo_Unknown2;
-
         MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int unitID), false, Address::SHC_3BB0A8C1_0x00530720,
             &OpenSHC::Map::Units::UpdateLaddermanSetClimbData)
         UpdateLaddermanSetClimbData;

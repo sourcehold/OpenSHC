@@ -22,19 +22,6 @@ namespace UI {
         using OpenSHC::UI::Enums::DisplayElementID;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int posX, int posY, DWORD tileType), false,
-            Address::SHC_3BB0A8C1_0x00433BC0,
-            &OpenSHC::UI::DisplayElements::RenderConnectAndPathLinkageInfoTextDisplayElement)
-        RenderConnectAndPathLinkageInfoTextDisplayElement;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int posX, int posY, DWORD elementState), false,
-            Address::SHC_3BB0A8C1_0x00433D00, &OpenSHC::UI::DisplayElements::RenderBottomLeftDateDisplayElement)
-        RenderBottomLeftDateDisplayElement;
-
-        MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int posX, int posY, DWORD elementState), false,
-            Address::SHC_3BB0A8C1_0x00433DA0, &OpenSHC::UI::DisplayElements::RenderStartingGoodDisplayElement)
-        RenderStartingGoodDisplayElement;
-
         MACRO_FUNCTION_RESOLVER(DisplayElement*(__cdecl*)(int elementID), false, Address::SHC_3BB0A8C1_0x004AF630,
             &OpenSHC::UI::DisplayElements::FindDisplayElementWithID)
         FindDisplayElementWithID;

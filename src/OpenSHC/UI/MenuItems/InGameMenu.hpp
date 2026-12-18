@@ -8,14 +8,21 @@
 
 #pragma once
 
+#include "OpenSHC/Map/Buildings/BuildingFailReasonEnum.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace UI {
     namespace MenuItems {
         namespace InGameMenu {
 
+            using OpenSHC::Map::Buildings::BuildingFailReasonEnum;
+            using OpenSHC::WindowsHelper::Enums::BOOLEnum;
+
             void __cdecl MenuItemActionHandler_InGameMenu_UnknownBinkRelated(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_InGameMenu_ProcessScribeAnimationChange(int param_1, ...);
+
+            void __cdecl SetTaxesSetting_unknown(int taxesSettingUnk);
 
             void __cdecl MenuItemActionHandler_InGameMenu_ViewToKeeps(int param_1, ...);
 
@@ -23,27 +30,25 @@ namespace UI {
 
             void __cdecl MenuItemActionHandler_InGameMenu_MiniMapInteraction(int param_1, ...);
 
+            void __cdecl SetTribesPatrolButtonPressed(BOOLEnum param_1);
+
             void __cdecl MenuItemActionHandler_InGameMenu_PeasantBuildAndRightClickMenuSelection(int param_1, ...);
+
+            BOOLEnum __cdecl SomeUnitAndViewportCheck(int unitID);
 
             void __cdecl MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk(int param_1, ...);
 
+            void __cdecl HandleWallTerrainMouseDrag();
+
             void __cdecl MenuItemActionHandler_InGameMenu_TriggerPlaceWallCommand();
+
+            void __cdecl PlayPlacementWarning(BuildingFailReasonEnum param_1);
 
             void __cdecl MenuItemActionHandler_InGameMenu_RightClickMenuAndMaybeResets(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_InGameMenu_MainButtons(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand(int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_InGameMenu_MainButtons(int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_InGameMenu_MapEventIconUnk(int param_1, ...);
-
-            void __cdecl MenuItemActionHandler_InGameMenu_MapEventIconUnk(int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_InGameMenu_KeepEnclosedSymbol(int param_1, ...);
-
-            void __cdecl MenuItemRenderFunction_InGameMenu_BikMessagePlayerShield(int param_1, ...);
 
         } // namespace InGameMenu
     } // namespace MenuItems

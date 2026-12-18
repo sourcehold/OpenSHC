@@ -17,8 +17,6 @@ namespace UI {
         using OpenSHC::Map::Buildings::BuildingType;
         using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
-        void __cdecl MenuModalRenderFunction_TutorialBox_Thunk(int x, int y, int width, int height);
-
         BOOLEnum __cdecl FileExists(char* param_1);
 
         void __cdecl InitTutorialStepTransition(int param_1);

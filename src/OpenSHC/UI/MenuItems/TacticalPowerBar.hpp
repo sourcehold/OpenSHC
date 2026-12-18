@@ -13,6 +13,8 @@ namespace UI {
     namespace MenuItems {
         namespace TacticalPowerBar {
 
+            void __cdecl TacticalPowersFill();
+
             void __cdecl MenuItemRenderFunction_TacticalPowerBar_Main(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_TacticalPowerBar_Main(int param_1, ...);

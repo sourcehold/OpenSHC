@@ -13,10 +13,6 @@ namespace OpenSHC {
 namespace Map_Func {
 
     MACRO_FUNCTION_RESOLVER(
-        void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x00431990, &OpenSHC::Map::ResetSomeValuesFunctionUnk)
-    ResetSomeValuesFunctionUnk;
-
-    MACRO_FUNCTION_RESOLVER(
         void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x005011C0, &OpenSHC::Map::UpgradeMapLogicToVersion_125)
     UpgradeMapLogicToVersion_125;
 

@@ -16,6 +16,8 @@ namespace UI {
 
             using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
+            BOOLEnum __cdecl AModalDialogIsActiveButIsNotQuitting();
+
             void __cdecl InitSkirmishLobbyData();
 
             void __cdecl MenuItemRenderFunction_LobbyMenu_MapSelectHeader(int param_1, ...);
@@ -37,6 +39,8 @@ namespace UI {
                 int param_1, int thumbYPos, int param_3, int thumbHeight, BOOLEnum isDragged);
 
             void __cdecl QueueChangeGameIntensityOrBalance();
+
+            void __cdecl CallbackSetMultiplayerSpeedLevel();
 
             void __cdecl SetupSkirmishBalanceAndOrIntensity();
 
@@ -67,6 +71,8 @@ namespace UI {
             void __cdecl MenuItemActionHandler_LobbyMenu_MapSelectHeader(int param_1, ...);
 
             void __cdecl MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons(int param_1, ...);
+
+            void __cdecl DisplayMapDescriptionAndAllocatePlayersToSlots();
 
             void __cdecl MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick(int param_1, ...);
 

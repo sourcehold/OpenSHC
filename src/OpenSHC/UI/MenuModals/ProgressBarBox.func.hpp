@@ -19,6 +19,10 @@ namespace UI {
                 &OpenSHC::UI::MenuModals::ProgressBarBox::MenuModalRenderFunction_ProgressBarBox)
             MenuModalRenderFunction_ProgressBarBox;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int progressValueUnk), false, Address::SHC_3BB0A8C1_0x00493690,
+                &OpenSHC::UI::MenuModals::ProgressBarBox::RenderLoadAndSaveBar)
+            RenderLoadAndSaveBar;
+
         } // namespace ProgressBarBox_Func
     } // namespace MenuModals
 } // namespace UI

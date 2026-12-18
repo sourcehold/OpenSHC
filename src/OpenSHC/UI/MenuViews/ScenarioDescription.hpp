@@ -13,6 +13,8 @@ namespace UI {
     namespace MenuViews {
         namespace ScenarioDescription {
 
+            int __cdecl RenderMissionObjectivesUnk();
+
             void __cdecl MenuView_ScenarioDescription_Prepare();
 
             void __cdecl MenuView_ScenarioDescription_DoInitial();

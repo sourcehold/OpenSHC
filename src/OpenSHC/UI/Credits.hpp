@@ -10,12 +10,14 @@
 
 #include "OpenSHC/Audio/MSS/SoundFlagsAndLoopCount.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStreamInt.hpp"
+#include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
 namespace OpenSHC {
 namespace UI {
     namespace Credits {
 
         using OpenSHC::Audio::MSS::SoundFlagsAndLoopCount;
         using OpenSHC::Audio::MSS::enums::SHC_SoundStreamInt;
+        using OpenSHC::WindowsHelper::Enums::BOOLEnum;
 
         void __cdecl SetActiveCreditsSequenceIndex(undefined4 param_1);
 
@@ -24,6 +26,9 @@ namespace UI {
         void __cdecl EndCreditsSegmentAndAdvanceToNext();
 
         void __cdecl ResetCredits();
+
+        void __cdecl DrawLoadedMenuStringHelper(int loadedMenuStringIndex, int xPos, int yPos, int maxWidth, uint color,
+            int fontSize, BOOLEnum isSingleLine);
 
         void __cdecl AppendCreditsSoundEntry(SHC_SoundStreamInt param_1, int param_2);
 
@@ -67,6 +72,10 @@ namespace UI {
 
         void __cdecl InsertElementIntoArrayAt_ec0348_2(int param_1, int xSpace, int param_3, int param_4, int ySpace,
             int someX, int param_7, int someY, int param_9);
+
+        void __cdecl RenderTextPageProgressBar();
+
+        void __cdecl DisplayFullScreenTextPage(int param_1);
 
         void __cdecl RenderScrollingCreditsTextFrame(float param_1);
 

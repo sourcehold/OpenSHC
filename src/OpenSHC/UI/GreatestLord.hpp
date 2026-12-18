@@ -18,8 +18,6 @@ namespace UI {
 
         int __cdecl GetLowestRankedAlivePlayer();
 
-        int __cdecl ComputeSkMasterScore(int playerID);
-
     } // namespace GreatestLord
 } // namespace UI
 } // namespace OpenSHC

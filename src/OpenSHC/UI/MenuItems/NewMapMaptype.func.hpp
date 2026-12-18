@@ -14,6 +14,10 @@ namespace UI {
     namespace MenuItems {
         namespace NewMapMaptype_Func {
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x0042F010,
+                &OpenSHC::UI::MenuItems::NewMapMaptype::InitializeBasicMap)
+            InitializeBasicMap;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x0042F140,
                 &OpenSHC::UI::MenuItems::NewMapMaptype::MenuItemRenderFunction_NewMapMaptype_Buttons)
             MenuItemRenderFunction_NewMapMaptype_Buttons;

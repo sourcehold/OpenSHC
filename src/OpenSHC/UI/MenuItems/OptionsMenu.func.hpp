@@ -22,6 +22,10 @@ namespace UI {
                 &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemRenderFunction_OptionsMenu_SubOptionsButtons)
             MenuItemRenderFunction_OptionsMenu_SubOptionsButtons;
 
+            MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x004934F0,
+                &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemRenderFunction_General_GameOptionsTextButton)
+            MenuItemRenderFunction_General_GameOptionsTextButton;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(int param_1, ...), false, Address::SHC_3BB0A8C1_0x00493BD0,
                 &OpenSHC::UI::MenuItems::OptionsMenu::MenuItemActionHandler_OptionsMenu_SubOptionsButtons)
             MenuItemActionHandler_OptionsMenu_SubOptionsButtons;

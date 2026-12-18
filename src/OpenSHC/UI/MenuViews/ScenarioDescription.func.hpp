@@ -14,6 +14,10 @@ namespace UI {
     namespace MenuViews {
         namespace ScenarioDescription_Func {
 
+            MACRO_FUNCTION_RESOLVER(int(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004D76A0,
+                &OpenSHC::UI::MenuViews::ScenarioDescription::RenderMissionObjectivesUnk)
+            RenderMissionObjectivesUnk;
+
             MACRO_FUNCTION_RESOLVER(void(__cdecl*)(), false, Address::SHC_3BB0A8C1_0x004DD100,
                 &OpenSHC::UI::MenuViews::ScenarioDescription::MenuView_ScenarioDescription_Prepare)
             MenuView_ScenarioDescription_Prepare;
