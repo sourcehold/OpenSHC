@@ -1,14 +1,16 @@
-"""Copy the original executable's resources into a .res file for the exe's linker.
+"""Write the resources of OpenSHC.exe into a .res file for its linker.
 
-    python cmake/extract-original-resources.py ORIGINAL_EXE OUT_RES
+    python cmake/make-exe-resources.py OUT_RES ICON [ORIGINAL_EXE]
 
-Called by CMakeLists.txt when OpenSHC.exe is built. The game loads some of its resources from its own module, for
-example the static cursors 104, 105 and 114 in MouseState::loadAndSetCursor, so the exe needs them as well. They are
-read from the original executable in _original at build time instead of being committed.
+Called by CMakeLists.txt when OpenSHC.exe is built. ICON (an .ico file) becomes the icon group 101, which Explorer shows
+for the exe and WinMain gives the game window. The game loads other resources from its own module too, for example the
+static cursors 104, 105 and 114 in MouseState::loadAndSetCursor, so when ORIGINAL_EXE is given its resources are copied
+as well. They are read from the original executable in _original at build time instead of being committed.
 
-Every resource is copied except the manifest, which the linker writes for us. The .res file has the layout rc.exe
-writes: an empty first entry, then per resource a header (data size, header size, type, name, flags, language) and
-the data, each padded to a DWORD. OUT_RES is only rewritten when its contents change.
+Of the original's resources all are copied but its icons, which ICON replaces, and its manifest, which the linker
+writes for us. The .res file has the layout rc.exe writes: an empty first entry, then per resource a header (data
+size, header size, type, name, flags, language) and the data, each padded to a DWORD. OUT_RES is only rewritten when
+its contents change.
 """
 import os
 import struct
@@ -16,10 +18,13 @@ import sys
 
 RT_CURSOR = 1
 RT_ICON = 3
+RT_GROUP_ICON = 14
 RT_MANIFEST = 24
 # MOVEABLE | PURE | DISCARDABLE, and MOVEABLE | DISCARDABLE for the images, as rc.exe sets them
 FLAGS_DEFAULT = 0x1030
 FLAGS_IMAGE = 0x1010
+ICON_GROUP = 101
+LANGUAGE = 1033  # en-US, the language of the original's resources
 
 
 class Image:
@@ -88,25 +93,44 @@ def entry(type_id, name, language, flags, payload):
     return header + pad(payload)
 
 
+def icon_entries(path):
+    """The RT_ICON entries and the RT_GROUP_ICON entry for the .ico file at PATH, as group ICON_GROUP."""
+    with open(path, 'rb') as f:
+        data = f.read()
+    reserved, kind, count = struct.unpack_from('<HHH', data, 0)
+    if reserved != 0 or kind != 1:
+        raise ValueError('%s is not an .ico file' % path)
+    images = []
+    group = struct.pack('<HHH', 0, 1, count)
+    for i in range(count):
+        width, height, colors, zero, planes, bits, size, offset = struct.unpack_from('<BBBBHHII', data, 6 + 16 * i)
+        # a group entry is a directory entry with the image's resource id in place of its file offset
+        group += struct.pack('<BBBBHHIH', width, height, colors, zero, planes, bits, size, i + 1)
+        images.append(entry(RT_ICON, i + 1, LANGUAGE, FLAGS_IMAGE, data[offset:offset + size]))
+    return images + [entry(RT_GROUP_ICON, ICON_GROUP, LANGUAGE, FLAGS_DEFAULT, group)]
+
+
 def main(argv):
-    if len(argv) != 3:
+    if len(argv) not in (3, 4):
         sys.exit(__doc__)
-    image = Image(argv[1])
-    blob = entry(0, 0, 0, 0, b'')
-    count = 0
-    for type_id, name, language, payload in resources(image):
-        if type_id == RT_MANIFEST:
-            continue
-        flags = FLAGS_IMAGE if type_id in (RT_CURSOR, RT_ICON) else FLAGS_DEFAULT
-        blob += entry(type_id, name, language, flags, payload)
-        count += 1
-    if os.path.exists(argv[2]):
-        with open(argv[2], 'rb') as f:
+    entries = icon_entries(argv[2])
+    copied = 0
+    if len(argv) == 4:
+        for type_id, name, language, payload in resources(Image(argv[3])):
+            if type_id in (RT_ICON, RT_GROUP_ICON, RT_MANIFEST):
+                continue
+            flags = FLAGS_IMAGE if type_id == RT_CURSOR else FLAGS_DEFAULT
+            entries.append(entry(type_id, name, language, flags, payload))
+            copied += 1
+    blob = entry(0, 0, 0, 0, b'') + b''.join(entries)
+    if os.path.exists(argv[1]):
+        with open(argv[1], 'rb') as f:
             if f.read() == blob:
                 return
-    with open(argv[2], 'wb') as f:
+    with open(argv[1], 'wb') as f:
         f.write(blob)
-    print('extract-original-resources: %d resources from %s' % (count, argv[1]))
+    origin = ' and %d resources from %s' % (copied, argv[3]) if copied else ''
+    print('make-exe-resources: the icon from %s%s' % (argv[2], origin))
 
 
 if __name__ == '__main__':
