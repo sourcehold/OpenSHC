@@ -192,6 +192,31 @@ set_target_properties(OpenSHC.exe PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_B
 target_compile_definitions(OpenSHC.exe PRIVATE OPEN_SHC_EXE)
 target_precompile_headers(OpenSHC.exe PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${PCH_FILE}>)
 
+# The exe's resources. cmake/make-exe-resources.py writes src/resources/OpenSHC.ico as the icon group 101, which
+# Explorer shows for the exe and WinMain gives the game window, into a .res file the linker takes as an object. The
+# exe also needs the original's other resources: MouseState::loadAndSetCursor loads the static cursors 104, 105 and 114
+# from its own module, and without them the game shows no cursor. So when the original executable is there, the script
+# copies every resource of it but the icons and the manifest (cursors, dialogs, version info), and no game data is
+# committed.
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+set(EXE_ICON "${CMAKE_SOURCE_DIR}/src/resources/OpenSHC.ico")
+set(EXE_RESOURCES "${CMAKE_BINARY_DIR}/exe-resources.res")
+set(ORIGINAL_EXE "${CRUSADER_DIR}/Stronghold Crusader.exe")
+if(EXISTS "${ORIGINAL_EXE}")
+    set(ORIGINAL_EXE_ARGUMENT "${ORIGINAL_EXE}")
+else()
+    set(ORIGINAL_EXE_ARGUMENT)
+    message(WARNING "${ORIGINAL_EXE} not found: OpenSHC.exe is built without the original's resources (no cursor)")
+endif()
+add_custom_command(OUTPUT "${EXE_RESOURCES}"
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/make-exe-resources.py"
+        "${EXE_RESOURCES}" "${EXE_ICON}" ${ORIGINAL_EXE_ARGUMENT}
+    DEPENDS "${CMAKE_SOURCE_DIR}/cmake/make-exe-resources.py" "${EXE_ICON}" ${ORIGINAL_EXE_ARGUMENT}
+    COMMENT "Writing the resources of OpenSHC.exe"
+    VERBATIM)
+set_source_files_properties("${EXE_RESOURCES}" PROPERTIES EXTERNAL_OBJECT TRUE GENERATED TRUE)
+target_sources(OpenSHC.exe PRIVATE "${EXE_RESOURCES}")
+
 
 
 # Create custom target that prepares the exe for running from its build folder with the game folder as working
