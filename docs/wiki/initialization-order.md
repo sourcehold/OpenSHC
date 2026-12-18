@@ -8,9 +8,11 @@ when changing the source list or the build, and above all when porting the code 
 ## What depends on the order
 
 The original calls its 305 dynamic initializers (the compiler-generated functions that construct a global with a
-constructor) in address order. Its table of them, from `0x0059E314` in `.rdata`, lists them sorted by address, with a
-few entries of the C and C++ runtime libraries (such as their lock and locale set-up) before and after them. The destructors they register with `atexit` (170 of them) run in
-reverse order at exit.
+constructor) in address order. `__cinit` calls them from a table in `.rdata` that runs from `__xc_a` (`0x0059E318`)
+to `__xc_z` (`0x0059E7F0`). It holds the 305 sorted by address, after three initializers of the C++ runtime library
+(its locks) and before a fourth (its locale). The C runtime's own initializers and terminators follow in separate
+tables (`__xi_a` to `__xi_z`, `__xp_a` to `__xp_z`). The destructors the 305 register with `atexit` (170 of them) run
+in reverse order at exit.
 
 One dependency that breaks the game when the order changes:
 
@@ -62,8 +64,10 @@ DAT_TextureRenderCoreObject (0x0059C9A0, Constructor_TextureRenderingCore.cpp.ob
 way round
 ```
 
-It also lists the initializers it cannot check because their file has no marker. At the moment those are seven
-globals in `src/OpenSHC/Globals/Globals.cpp`, which is linked last.
+It also lists the initializers of our code that have no `SYNTHETIC` marker. The original's table has no slot left
+for them, so each is one the original does not have. The usual cause is a class that declares a destructor where the
+original's had none: even an empty `~CLASS() {}` is not trivial, so every global of that class gets an initializer
+that registers the destructor with `atexit`, where the original's global was only zero-initialized.
 
 ## Porting to another compiler or linker
 

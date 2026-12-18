@@ -9,8 +9,9 @@ initializer table, __xc_a and __xc_z, and the symbol and object file of every fu
 An entry that is an incremental-linking thunk (Debug builds) is followed to its function.
 
 Exits 1 when two marked initializers run in the wrong order, and deletes EXE so that the next build links and checks
-again. Initializers without a marker are listed but cannot be checked. A build of a partial source list is checked
-for the initializers it has.
+again. Initializers of our code without a marker are listed: the original's table has exactly its 305 marked ones
+and four of the C++ runtime library, so these are initializers the original does not have. A build of a partial
+source list is checked for the initializers it has.
 """
 import io
 import os
@@ -106,7 +107,7 @@ def main(argv):
 
     wrong = [(a, b) for a, b in zip(order, order[1:]) if b[0] < a[0]]
     if unmarked:
-        print('check-init-order: %d initializers have no SYNTHETIC marker and are not checked: %s'
+        print('check-init-order: %d initializers are not in the original (no SYNTHETIC marker): %s'
               % (len(unmarked), ', '.join(unmarked)))
     if not wrong:
         print('check-init-order: %d of %d marked initializers, in the original\'s order'
