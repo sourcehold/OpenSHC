@@ -26,7 +26,6 @@ namespace Util {
 
     public:
         WideCharMultiByteState() {};
-        ~WideCharMultiByteState() {};
 
         int wideCharToMultiByteComplete(LPSTR charOut, LPCWSTR wideCharIn);
 

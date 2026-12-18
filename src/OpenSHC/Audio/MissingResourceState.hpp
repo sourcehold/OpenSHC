@@ -28,7 +28,6 @@ namespace Audio {
 
     public:
         MissingResourceState() {};
-        ~MissingResourceState() {};
 
         void playResourceLackSFX(int resourceTextElement, ResourceLackSFX resourceType);
 

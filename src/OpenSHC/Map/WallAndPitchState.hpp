@@ -37,7 +37,6 @@ namespace Map {
 
     public:
         WallAndPitchState() {};
-        ~WallAndPitchState() {};
 
         void startBuildingDestructionConfirmation(int buildingID);
 

@@ -24,7 +24,6 @@ namespace IO {
 
     public:
         SettingsFileState() {};
-        ~SettingsFileState() {};
 
         void readUserConfig();
 

@@ -51,7 +51,6 @@ namespace Game {
 
         public:
             SkirmishLobbySetupStructure() {};
-            ~SkirmishLobbySetupStructure() {};
 
             void commitSkirmishSettings();
 
