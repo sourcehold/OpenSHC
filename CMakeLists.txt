@@ -120,50 +120,28 @@ include_directories(
 # Include precomp header
 set(PCH_FILE ${CMAKE_SOURCE_DIR}/src/precomp/pch.h)
 
-# Include every openshc source file, or the local list instead
+# Include openshc source files or local alternative
+# cmake/openshc-sources.txt lists every source file in link order; the files under Global/Init are ordered by their
+# dynamic initializer, which the original runs in address order. cmake/generate-openshc-sources.py writes the list.
+set(OPENSHC_SOURCES_FILE "${CMAKE_SOURCE_DIR}/cmake/openshc-sources.txt")
 set(OPENSHC_SOURCES_FILE_LOCAL "${CMAKE_SOURCE_DIR}/cmake/openshc-sources.txt.local")
 if(EXISTS "${OPENSHC_SOURCES_FILE_LOCAL}")
     message(STATUS "WARNING: Found and using openshc-sources.txt.local")
     file_dependent_read_list("${OPENSHC_SOURCES_FILE_LOCAL}" OPENSHC_SOURCES)
 else()
-    file(GLOB_RECURSE OPENSHC_SOURCES RELATIVE "${CMAKE_SOURCE_DIR}" CONFIGURE_DEPENDS
-        "${CMAKE_SOURCE_DIR}/src/OpenSHC/*.cpp")
+    file_dependent_read_list("${OPENSHC_SOURCES_FILE}" OPENSHC_SOURCES)
     file_add_depends("${OPENSHC_SOURCES_FILE_LOCAL}") # Add to notice if it comes into existence
-endif()
-
-# The original runs the dynamic initializers of its globals in address order, and later ones use what earlier ones
-# set up: GameSynchronyState's constructor fills the face bitmaps that DAT_TextureRenderCoreObject's constructor
-# allocates. Initializers run in link order, so the files under Global/Init, which define them, are linked in the order of their
-# first SYNTHETIC marker (the dynamic initializer) instead of alphabetically. Files without one go last.
-set(INIT_SOURCES_KEYED)
-foreach(SOURCE ${OPENSHC_SOURCES})
-    if(SOURCE MATCHES "^src/OpenSHC/Global/Init/")
-        file_add_depends("${CMAKE_SOURCE_DIR}/${SOURCE}")
-        file(STRINGS "${CMAKE_SOURCE_DIR}/${SOURCE}" INIT_MARKERS REGEX "^// SYNTHETIC: STRONGHOLDCRUSADER 0x")
-        if(INIT_MARKERS)
-            list(GET INIT_MARKERS 0 INIT_KEY)
-            string(REGEX REPLACE "^.* 0x" "" INIT_KEY "${INIT_KEY}")
-            string(TOUPPER "${INIT_KEY}" INIT_KEY)
-        else()
-            set(INIT_KEY "FFFFFFFF")
+    # Warn about source files the list misses or no longer has; the build itself only uses the list
+    find_package(Python3 COMPONENTS Interpreter)
+    if(Python3_FOUND)
+        execute_process(
+            COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/cmake/generate-openshc-sources.py" --check
+            RESULT_VARIABLE OPENSHC_SOURCES_CHECK
+        )
+        if(NOT OPENSHC_SOURCES_CHECK EQUAL 0)
+            message(WARNING "cmake/openshc-sources.txt is out of date; run python cmake/generate-openshc-sources.py")
         endif()
-        list(APPEND INIT_SOURCES_KEYED "${INIT_KEY}|${SOURCE}")
     endif()
-endforeach()
-if(INIT_SOURCES_KEYED)
-    list(SORT INIT_SOURCES_KEYED)
-    list(TRANSFORM INIT_SOURCES_KEYED REPLACE "^[^|]*\\|" "")
-    # The sorted files take the place of the first of them, so the rest of the link order stays as it was.
-    set(SOURCES_IN_ORDER)
-    foreach(SOURCE ${OPENSHC_SOURCES})
-        if(NOT SOURCE MATCHES "^src/OpenSHC/Global/Init/")
-            list(APPEND SOURCES_IN_ORDER "${SOURCE}")
-        elseif(INIT_SOURCES_KEYED)
-            list(APPEND SOURCES_IN_ORDER ${INIT_SOURCES_KEYED})
-            set(INIT_SOURCES_KEYED)
-        endif()
-    endforeach()
-    set(OPENSHC_SOURCES ${SOURCES_IN_ORDER})
 endif()
 
 # Set per file compiler flags, such as /GL
