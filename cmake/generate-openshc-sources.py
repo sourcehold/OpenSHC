@@ -5,13 +5,14 @@
                                                         generated (nothing is written)
     options: --out FILE    write (or check) FILE instead of cmake/openshc-sources.txt
 
-Lists every src/OpenSHC/**/*.cpp, one path per line relative to the repository root, in link order:
-  - all files in path order (byte order);
-  - except the files under src/OpenSHC/Global/Init. The original runs the dynamic initializers of its globals in
-    address order, and later ones use what earlier ones set up: GameSynchronyState's constructor fills the face
-    bitmaps that DAT_TextureRenderCoreObject's constructor allocates. Initializers run in link order, so these files
-    are ordered by their first SYNTHETIC marker (the dynamic initializer) instead of by path; files without one go
-    last. Together they take the place of the first of them, so the rest of the order stays as it was.
+Lists every src/OpenSHC/**/*.cpp, one path per line relative to the repository root, in link order: the order of
+the lowest address among each file's markers (FUNCTION, SYNTHETIC, STUB, ...), so the linker lays the functions out
+in the original's order. Files without a marker, the definitions of globals, go last in path order.
+
+The order also keeps the dynamic initializers of the globals in the original's order, which matters: initializers
+run in link order, and later ones use what earlier ones set up (GameSynchronyState's constructor fills the face
+bitmaps that DAT_TextureRenderCoreObject's constructor allocates). The files under Global/Init that define them each
+carry the initializer's SYNTHETIC marker.
 
 The output depends only on the source tree, so running the script twice gives a byte-identical file.
 """
@@ -21,8 +22,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_DIR = 'src/OpenSHC'
-INIT_DIR = 'src/OpenSHC/Global/Init/'
-SYNTHETIC = re.compile(r'^// SYNTHETIC: STRONGHOLDCRUSADER 0x([0-9A-Fa-f]+)')
+MARKER = re.compile(r'^\s*// [A-Z]+: STRONGHOLDCRUSADER 0x([0-9A-Fa-f]+)', re.M)
 
 
 def find_sources():
@@ -34,27 +34,11 @@ def find_sources():
     return sorted(sources)
 
 
-def init_key(source):
-    """The address of the first SYNTHETIC marker, upper case, or FFFFFFFF without one."""
+def address_key(source):
+    """The lowest marker address of the file, after every address when it has none; ties in path order."""
     with open(os.path.join(ROOT, source), encoding='utf-8') as f:
-        for line in f:
-            match = SYNTHETIC.match(line)
-            if match:
-                return match.group(1).upper()
-    return 'FFFFFFFF'
-
-
-def order_sources(sources):
-    init = sorted(source for source in sources if source.startswith(INIT_DIR))
-    init.sort(key=lambda source: init_key(source) + '|' + source)
-    ordered = []
-    for source in sources:
-        if not source.startswith(INIT_DIR):
-            ordered.append(source)
-        elif init:
-            ordered.extend(init)
-            init = []
-    return ordered
+        addresses = [int(a, 16) for a in MARKER.findall(f.read())]
+    return (min(addresses) if addresses else 1 << 32, source)
 
 
 def main(argv):
@@ -71,7 +55,7 @@ def main(argv):
             print(__doc__)
             return 2
 
-    text = ''.join(source + '\n' for source in order_sources(find_sources()))
+    text = ''.join(source + '\n' for source in sorted(find_sources(), key=address_key))
     if not check:
         with open(out, 'w', encoding='utf-8', newline='\n') as f:
             f.write(text)

@@ -121,8 +121,9 @@ include_directories(
 set(PCH_FILE ${CMAKE_SOURCE_DIR}/src/precomp/pch.h)
 
 # Include openshc source files or local alternative
-# cmake/openshc-sources.txt lists every source file in link order; the files under Global/Init are ordered by their
-# dynamic initializer, which the original runs in address order. cmake/generate-openshc-sources.py writes the list.
+# cmake/openshc-sources.txt lists every source file in link order, which is the original's address order: the functions
+# are laid out as in the original, and the dynamic initializers of the globals run in the original's order, which they
+# depend on. cmake/generate-openshc-sources.py writes the list.
 set(OPENSHC_SOURCES_FILE "${CMAKE_SOURCE_DIR}/cmake/openshc-sources.txt")
 set(OPENSHC_SOURCES_FILE_LOCAL "${CMAKE_SOURCE_DIR}/cmake/openshc-sources.txt.local")
 if(EXISTS "${OPENSHC_SOURCES_FILE_LOCAL}")
@@ -157,7 +158,8 @@ file_dependent_read_list("${CMAKE_SOURCE_DIR}/cmake/compiler-flags-gl.txt" COMPI
 # On by default in release builds: compile each caller of cmake/function-visibility.txt in one translation unit
 # with the callees whose bodies it must see, instead of relying on /GL. cmake/function-visibility-units.py groups
 # the listed functions and writes one wrapper .cpp per group that #includes its members. The wrappers replace their
-# members in the build, and the members leave the /GL list; the wrappers themselves are built without /GL.
+# members in the build, each in the place of its first member, and the members leave the /GL list; the wrappers
+# themselves are built without /GL.
 # cmake/data-visibility.txt does the same for globals: a global's .cpp joins the unit of the functions listed under it.
 # Debug builds keep one file per function, so breakpoints and edits stay on the members' own files.
 option(OPENSHC_FUNCTION_VISIBILITY_UNITS "Build the function-visibility.txt groups as wrapper units, not /GL" ON)
@@ -183,10 +185,9 @@ if(OPENSHC_FUNCTION_VISIBILITY_UNITS AND CMAKE_BUILD_TYPE MATCHES "^(Release|Rel
     # HEADER_INLINE (src/precomp/CompileMacros.h) is `inline` only when the units are built.
     add_compile_definitions(OPENSHC_FUNCTION_VISIBILITY_UNITS)
     if(OPENSHC_VISIBILITY_MEMBER_FILES)
-        list(REMOVE_ITEM OPENSHC_SOURCES ${OPENSHC_VISIBILITY_MEMBER_FILES})
         list(REMOVE_ITEM COMPILER_FLAG_GL_FILES ${OPENSHC_VISIBILITY_MEMBER_FILES})
     endif()
-    list(APPEND OPENSHC_SOURCES ${OPENSHC_VISIBILITY_UNIT_FILES})
+    set(OPENSHC_SOURCES ${OPENSHC_VISIBILITY_SOURCES_IN_ORDER})
     # A wrapper of a large unit can exceed the 65,279 sections of a COFF object (C1128); /bigobj only changes the
     # object file format, not the code.
     if(OPENSHC_VISIBILITY_UNIT_FILES)

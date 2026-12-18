@@ -39,9 +39,14 @@ Manifest syntax, one name per line (fully qualified, as the definition in the .c
 A manifest without `inline` lines and comments means what it meant before header functions existed, and gives the
 same wrappers and units.cmake.
 
-units.cmake sets OPENSHC_VISIBILITY_UNIT_FILES (the wrappers) and OPENSHC_VISIBILITY_MEMBER_FILES (the sources they
-replace, spelled as in SOURCES_LIST). Only sources in the build are grouped; an entry whose caller or callee is not
-in the build simply has no effect.
+units.cmake sets OPENSHC_VISIBILITY_UNIT_FILES (the wrappers), OPENSHC_VISIBILITY_MEMBER_FILES (the sources they
+replace, spelled as in SOURCES_LIST) and OPENSHC_VISIBILITY_SOURCES_IN_ORDER (SOURCES_LIST with each wrapper in the
+place of its first member, so the link order stays that of the list). Only sources in the build are grouped; an
+entry whose caller or callee is not in the build simply has no effect.
+
+A wrapper includes its members in the order of SOURCES_LIST, which is the original's address order, except that the
+definitions of globals (cmake/data-visibility.txt) come first. Both choices change the code of some members: a
+global defined after the function that uses it lost 6 points on two slider render functions.
 
 Two things would break a wrapper:
 - a .cpp included twice: groups are formed over files, not functions, so a file that defines several listed
@@ -300,10 +305,11 @@ def main(argv):
 
     if not os.path.isdir(out_dir):
         os.makedirs(out_dir)
-    units, members = [], []
+    units, members, unit_groups = [], [], []
     order = dict((s, i) for i, s in enumerate(sources))
     with_headers = with_data = 0
-    for g in sorted((sorted(g, key=order.get) for g in groups.values()), key=lambda g: order[g[0]]):
+    for g in sorted((sorted(g, key=lambda f: (f not in data_files, order[f])) for g in groups.values()),
+                    key=lambda g: min(order[f] for f in g)):
         included = sorted(set(h for f in g for h in sees.get(f, ())), key=order.get)
         seen, clash = {}, []
         for f in included + g:
@@ -325,11 +331,25 @@ def main(argv):
         if not os.path.exists(path) or read(path) != text:  # unchanged wrappers keep their timestamps
             io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
         units.append(path)
+        unit_groups.append(g)
         with_data += any(f in data_files for f in g)
         members.extend(g)
     with io.open(os.path.join(out_dir, 'units.cmake'), 'w', encoding='utf-8', newline='\n') as o:
         o.write('set(OPENSHC_VISIBILITY_UNIT_FILES\n%s)\n' % ''.join('    "%s"\n' % u for u in units))
         o.write('set(OPENSHC_VISIBILITY_MEMBER_FILES\n%s)\n' % ''.join('    "%s"\n' % m for m in members))
+        unit_of = {}
+        for u, g in zip(units, unit_groups):
+            for f in g:
+                unit_of[f] = u
+        in_order, placed = [], set()
+        for s in sources:
+            u = unit_of.get(s)
+            if u is None:
+                in_order.append(s)
+            elif u not in placed:
+                in_order.append(u)
+                placed.add(u)
+        o.write('set(OPENSHC_VISIBILITY_SOURCES_IN_ORDER\n%s)\n' % ''.join('    "%s"\n' % s for s in in_order))
     print('function-visibility: %d units holding %d source files' % (len(units), len(members)))
     if headers:
         print('function-visibility: %d header functions (%d in this build), included by %d units'
