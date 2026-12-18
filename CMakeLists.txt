@@ -220,6 +220,20 @@ if(COMPILER_FLAG_GL_FILES)
     set_source_files_properties(${COMPILER_FLAG_GL_FILES} PROPERTIES COMPILE_OPTIONS /GL)
 endif()
 
+# Changes that are not in the original but let the game run on current Windows, such as the 32-bit display on
+# Windows 8 and later in initializeDirectDraw. The code keeps the original in the #else branch of each
+# #ifdef OPENSHC_COMPATIBILITY, so builds compared with the original leave the option off. It is on by default only in
+# Debug builds, which are for running the game; the other build types are what reccmp measures.
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    set(OPENSHC_COMPATIBILITY_DEFAULT ON)
+else()
+    set(OPENSHC_COMPATIBILITY_DEFAULT OFF)
+endif()
+option(OPENSHC_COMPATIBILITY "Build the changes that let the game run on current Windows" ${OPENSHC_COMPATIBILITY_DEFAULT})
+if(OPENSHC_COMPATIBILITY)
+    add_compile_definitions(OPENSHC_COMPATIBILITY)
+endif()
+
 
 
 # Create the OpenSHC.exe target, should not require the game

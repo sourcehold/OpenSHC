@@ -11,9 +11,13 @@ namespace UI {
         DWORD const width = displayDesc->dwWidth;
         DWORD const height = displayDesc->dwHeight;
         DWORD const bitCount = displayDesc->ddpfPixelFormat.dwRGBBitCount;
+#ifdef OPENSHC_COMPATIBILITY
         // Not in the original: 32-bit modes count too, because initializeDirectDraw sets those on Windows 8 and later,
         // which offers no 16-bit modes.
         if (bitCount == 15 || bitCount == 16 || bitCount == 32) {
+#else
+        if (bitCount == 15 || bitCount == 16) {
+#endif
             if (width == 800 && height == 600) {
                 DAT_WindowAndDirectDraw.resolutionSupported_0x68.fields._800x600 = TRUE;
             } else if (width == 1024 && height == 768) {
