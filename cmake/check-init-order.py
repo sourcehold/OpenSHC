@@ -6,13 +6,17 @@ Called by CMakeLists.txt after OpenSHC.exe is linked. The original runs them in 
 (docs/wiki/initialization-order.md). The address of each comes from the SYNTHETIC marker above its
 "dynamic initializer for" line in src/OpenSHC. The linker's map file (MAP, written by /MAP) gives the bounds of the
 initializer table, __xc_a and __xc_z, and the symbol and object file of every function; EXE gives the table's entries.
-An entry that is an incremental-linking thunk (Debug builds) is followed to its function.
+An entry that is an incremental-linking thunk is followed to its function. A Debug build's map lists no static
+symbols, so it does not name the initializers; such an entry is named by the global it constructs instead, the
+public data symbol its first `mov ecx, <address>` loads, and one that loads none is the library's own when the
+public function before it belongs to a library.
 
 Exits 1 when two marked initializers run in the wrong order, and deletes EXE so that the next build links and checks
 again. Initializers of our code without a marker are listed: the original's table has exactly its 305 marked ones
 and four of the C++ runtime library, so these are initializers the original does not have. A build of a partial
 source list is checked for the initializers it has.
 """
+import bisect
 import io
 import os
 import re
@@ -56,6 +60,22 @@ def read_map(path):
     return symbols
 
 
+def constructed_global(code, symbols):
+    """(name, object file) of the public global an unnamed initializer loads with mov ecx, imm32 (B9), or None.
+
+    A Debug initializer keeps its frame pointer, so only the code up to its pop ebp / ret (5D C3) is searched; a
+    lone C3 can be a byte of an address.
+    """
+    end = code.find(b'\x5D\xC3')
+    code = code if end < 0 else code[:end]
+    for i in range(len(code) - 4):
+        if code[i] == 0xB9:
+            found = symbols.get(struct.unpack_from('<I', code, i + 1)[0])
+            if found is not None and not found[0].startswith('??__'):
+                return found
+    return None
+
+
 def read_table(exe, start, end):
     """The nonzero dwords between the table bounds, as virtual addresses, and a reader of bytes at an address."""
     data = io.open(exe, 'rb').read()
@@ -92,12 +112,24 @@ def main(argv):
         sys.exit('check-init-order: no ___xc_a / ___xc_z in %s' % map_file)
     entries, at = read_table(exe, bounds['___xc_a'], bounds['___xc_z'])
 
-    order, unmarked = [], []
+    addresses = sorted(symbols)
+    order, unmarked, unnamed = [], [], []
     for entry in entries:
         address = entry
         if address not in symbols and at(address, 1) == b'\xE9':  # an incremental-linking thunk: jmp rel32
             address = address + 5 + struct.unpack('<i', at(address + 1, 4))[0]
-        name, obj = symbols.get(address, ('0x%08X' % address, '?'))
+        if address not in symbols:
+            constructed = constructed_global(at(address, 256), symbols)
+            if constructed is None:
+                preceding = bisect.bisect_right(addresses, address) - 1
+                if preceding >= 0 and ':' in symbols[addresses[preceding]][1]:
+                    continue  # a static initializer inside a library's code, after a public function of that library
+                unnamed.append('0x%08X' % address)
+                continue
+            if '@std@@' in constructed[0]:
+                continue  # a C++ library global, such as a facet's id, instantiated in one of our objects
+            symbols[address] = ('??__E' + constructed[0], constructed[1])
+        name, obj = symbols[address]
         if not name.startswith('??__E') or ':' in obj:
             continue  # the C and C++ runtime's own initializers, from objects in its libraries (LIB:OBJ)
         if obj in marked:
@@ -106,6 +138,9 @@ def main(argv):
             unmarked.append('%s (%s)' % (name, obj))
 
     wrong = [(a, b) for a, b in zip(order, order[1:]) if b[0] < a[0]]
+    if unnamed:
+        print('check-init-order: %d initializers could not be named and are not checked: %s'
+              % (len(unnamed), ', '.join(unnamed)))
     if unmarked:
         print('check-init-order: %d initializers are not in the original (no SYNTHETIC marker): %s'
               % (len(unmarked), ', '.join(unmarked)))
