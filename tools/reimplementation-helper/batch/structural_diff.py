@@ -31,7 +31,7 @@ it says "we emit two `xor` the original does not" rather than giving a ratio. Ch
 
 Both instruction streams are complete, and come from the code itself via `asm_streams.py` - the
 original disassembled from `_original/`, ours from a `/FA` compile. They deliberately do NOT
-come from `reccmp/dll/diff.json`, which holds only the diff view and therefore keeps *less* of a
+come from `reccmp/exe/diff.json`, which holds only the diff view and therefore keeps *less* of a
 function the better it matches: `aiCreateSiegeUnits` at 99.7% leaves 22 lines per side behind,
 against a real body of 322 instructions. An earlier version of this script read those lines, and
 its figures for well-matching functions were meaningless. Only `raw` still comes from reccmp.

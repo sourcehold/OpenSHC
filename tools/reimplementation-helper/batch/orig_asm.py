@@ -8,7 +8,7 @@ small gap. It is the wrong tool when you need to read the original on its own:
     original's own jump targets and fall-through order, which the interleaving hides.
 
 This prints just the original side, in address order, so it can be read or grepped like a listing.
-It needs no Ghidra connection - it reuses `reccmp/dll/diff.json` from the last
+It needs no Ghidra connection - it reuses `reccmp/exe/diff.json` from the last
 `reccmp_report.py --run` - so it also works when the Ghidra MCP server is down.
 
 usage:

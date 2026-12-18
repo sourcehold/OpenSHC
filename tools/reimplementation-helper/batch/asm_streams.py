@@ -1,6 +1,6 @@
 """The two instruction streams for one function, both complete.
 
-`reccmp/dll/diff.json` is **not** a source of whole functions, and anything that counts or
+`reccmp/exe/diff.json` is **not** a source of whole functions, and anything that counts or
 compares instructions must not read it. It stores the diff view - changed blocks plus a little
 context - so the better a function matches, the less of it is there:
 

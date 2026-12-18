@@ -1,4 +1,4 @@
-"""Build OpenSHC.dll with the object compiles run in parallel, then link through build.bat.
+"""Build OpenSHC.exe (or $OPENSHC_TARGET) with the object compiles run in parallel, then link through build.bat.
 
 usage: build_parallel.py [-j N] [--max N] [--no-link] [--no-configure] [--dry-run] [filter...]
 
@@ -8,7 +8,7 @@ that work concurrently and then hands the result back to the normal build:
 
   1. configure with the RelWithDebInfo preset, exactly as build.bat does;
   2. build the precompiled header, which every other object depends on;
-  3. compile every out-of-date object of the OpenSHC.dll target, -j at a time;
+  3. compile every out-of-date object of the target, -j at a time;
   4. run build_quiet.py, which assembles the .asm, links, and gives the verdict.
 
 It is not a second build system. Step 3 replays the command nmake would have run for each

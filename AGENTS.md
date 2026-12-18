@@ -139,12 +139,12 @@ The rewriting scripts take a path filter and default to a dry run. Read the diff
 `syntax_check.py` on what you touched: reviewing a diff catches a wrong transformation but not a rewrite that leaves
 the surrounding text unparseable, and `/Zs` finds that in seconds instead of a full build.
 
-**`build.bat` exits 0 even when compilation failed**, which leaves the previous DLL and the previous `diff.json` in
+**`build.bat` exits 0 even when compilation failed**, which leaves the previous exe and the previous `diff.json` in
 place, so every reccmp number then describes the code as it was before the edit. An "unchanged" percentage is the
 symptom. `build_quiet.py` now exits non-zero on `BUILD_FAIL` so `build && report` stops, and `load_diff()` warns when a
 source file is newer than `diff.json`; `reccmp_report.py` also warns when the last run covers only part of the build
 list, which is what `try_styles.py` leaves behind while it narrows the list to one function. `try_styles.py` now
-restores the list *and* rebuilds before exiting, because restoring the list alone is not enough - the DLL is still
+restores the list *and* rebuilds before exiting, because restoring the list alone is not enough - the exe is still
 the narrowed one, so `diff.json` keeps reporting a single function at the last variant's score and `--run` cannot
 repair it. That rebuild costs a few minutes per invocation and is worth paying.
 
@@ -155,7 +155,7 @@ unverified.
 
 `orig_asm.py NAME` prints the **original** instruction stream of one function from the last reccmp run, rather than the
 interleaved diff `reccmp_report.py diff` gives you. Use it when the diff comes back truncated, or when you need the
-original's own jump targets and fall-through order to reconstruct control flow. It reads `reccmp/dll/diff.json`, so it
+original's own jump targets and fall-through order to reconstruct control flow. It reads `reccmp/exe/diff.json`, so it
 works with no Ghidra connection.
 
 reccmp cuts the original's stream at the length of *our* function, so when ours is shorter the original's tail is
@@ -512,7 +512,7 @@ When a relevant skill exists, prefer it over this document, as it contains more 
 
 If you discover undocumented conventions, missing workflows, or repeated guidance, suggest updates to this guide or the relevant skill.
 
-- **`reccmp_report.py --run` does not build.** It only re-runs reccmp over the DLL that is already
+- **`reccmp_report.py --run` does not build.** It only re-runs reccmp over the exe that is already
   on disk, so a source edit measured with `--run` alone scores the *previous* build. Run
   `build_quiet.py` (check for `BUILD_OK`) first, every time. A suspiciously bit-identical diff -
   same percentages and the same `(file.cpp:NN)` line numbers as before the edit - is the symptom.

@@ -20,7 +20,7 @@ At each iteration, perform the next phase only if the previous one succeeded.
 Run:
 
 ```powershell
-.\build --wrap-quiet RelWithDebInfo OpenSHC.dll > $null 2>&1
+.\build --wrap-quiet RelWithDebInfo OpenSHC.exe > $null 2>&1
 ```
 
 If the build fails:
@@ -28,7 +28,7 @@ If the build fails:
 - Offer to rerun with verbose output:
 
 ```powershell
-.\build RelWithDebInfo OpenSHC.dll
+.\build RelWithDebInfo OpenSHC.exe
 ```
 
 ### Compare
@@ -41,7 +41,7 @@ Extract the hexadecimal address from the function comment:
 Run:
 
 ```powershell
-$env:PYTHONIOENCODING="utf-8"; reccmp/dll/run --wrap-quiet reccmp-reccmp --target STRONGHOLDCRUSADER --verbose <address> 2>$null
+$env:PYTHONIOENCODING="utf-8"; reccmp/exe/run --wrap-quiet reccmp-reccmp --target STRONGHOLDCRUSADER --verbose <address> 2>$null
 ```
 
 If the comparison fails or produces no output:

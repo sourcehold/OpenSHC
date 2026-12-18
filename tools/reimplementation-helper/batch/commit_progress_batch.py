@@ -4,7 +4,7 @@ usage: commit_progress_batch.py PREFIX... [FunctionName=remark ...] [--dry-run]
 
 PREFIX is relative to src/OpenSHC (e.g. "Map/" or "UI/Helpers"). Only files that
 differ from HEAD (or are untracked) are committed. Uses the current
-reccmp/dll/diff.json, so run reccmp first (reccmp_report.py --run pct).
+reccmp/exe/diff.json, so run reccmp first (reccmp_report.py --run pct).
 
 Progress: 100% "Reimplemented" when the function matches or only call targets
 differ (normalized 100%), otherwise the reccmp % with the given remark

@@ -2,7 +2,7 @@
 
 usage: orig_body.py (FILE.cpp | 0xADDRESS) [--count] [--end 0xADDR] [--raw]
 
-`orig_asm.py` prints the original stream as recorded in `reccmp/dll/diff.json`, and that
+`orig_asm.py` prints the original stream as recorded in `reccmp/exe/diff.json`, and that
 stream is **not the whole function**: reccmp reads our function's byte length from our PDB and
 dumps that many bytes from the original's address, so whenever our code is shorter in bytes the
 original is clipped. `aiGiveRaidInstructions` is clipped 42 bytes early and ends mid-call-setup

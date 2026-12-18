@@ -137,7 +137,7 @@ def main():
             member_of[m.replace(ROOT + '/', '')] = w.replace('\\', '/')
     commands = {}
     for e in json.load(open(ROOT + '/build-RelWithDebInfo/compile_commands.json')):
-        if 'OpenSHC.dll.dir' in e['command']:
+        if 'OpenSHC.exe.dir' in e['command']:
             commands[e['file'].replace('\\', '/')] = e
 
     tus = {}

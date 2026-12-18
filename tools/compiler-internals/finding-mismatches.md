@@ -407,7 +407,7 @@ python tools/reimplementation-helper/batch/reccmp_report.py --run pct
 
 Two traps worth repeating:
 
-* **Do not read instruction streams out of `reccmp/dll/diff.json`.** It stores only the diff
+* **Do not read instruction streams out of `reccmp/exe/diff.json`.** It stores only the diff
   *view*, so the better a function matches the less of it is in there - a function at 99.7%
   leaves 22 lines behind out of 322 instructions. `structural_diff.py` used to read it and its
   numbers for good functions were meaningless. Both streams now come from the code itself.

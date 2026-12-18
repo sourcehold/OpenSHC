@@ -1,4 +1,4 @@
-"""Build OpenSHC.dll (or $OPENSHC_TARGET) and print only compiler and cmake errors (full log: build-RelWithDebInfo/batch/build.log).
+"""Build OpenSHC.exe (or $OPENSHC_TARGET) and print only compiler and cmake errors (full log: build-RelWithDebInfo/batch/build.log).
 
 usage: build_quiet.py [--keep-going] [--max N]
 
@@ -120,5 +120,5 @@ if CONFIGURE_FAILED_RE.search(text):
 failed = failing(text)
 print("BUILD_FAIL" if failed else "BUILD_OK")
 # exit non-zero so `build_quiet.py && reccmp_report.py ...` stops here: a failed build
-# leaves the previous DLL in place and reccmp would happily report on the old code
+# leaves the previous exe in place and reccmp would happily report on the old code
 raise SystemExit(1 if failed else 0)

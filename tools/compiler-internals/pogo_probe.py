@@ -40,7 +40,7 @@ def compile_once(src, out, patch_to=None, around=None):
     out.mkdir(parents=True, exist_ok=True)
     import json
     cc = json.loads(common.read_text(common.BUILD_DIR / 'compile_commands.json'))
-    base = [e for e in cc if 'OpenSHC.dll.dir' in e['command']
+    base = [e for e in cc if 'OpenSHC.exe.dir' in e['command']
             and '/src/OpenSHC/' in e['file'].replace(BS, '/')][0]
     o = str(out).replace(BS, '/')
     cmd = re.sub(r'/Fo\S+', lambda _m: '/Fo%s/p.obj /FA /Fa%s/p.asm' % (o, o), base['command'])

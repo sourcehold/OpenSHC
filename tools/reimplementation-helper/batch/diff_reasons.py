@@ -15,7 +15,7 @@ rebuild, and the next one appears. Differences that are only register names, onl
 target, or only prologue housekeeping are skipped, since the source cannot address those
 (see the batch README).
 
-Needs a current reccmp/dll/diff.json (reccmp_report.py --run ...).
+Needs a current reccmp/exe/diff.json (reccmp_report.py --run ...).
 """
 
 import difflib

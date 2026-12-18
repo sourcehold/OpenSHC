@@ -24,9 +24,9 @@ BUILD_DIR = Path("build-RelWithDebInfo")
 # scratch directory inside the (git-ignored) build directory
 TMP = BUILD_DIR / "batch"
 TMP.mkdir(parents=True, exist_ok=True)
-# override with OPENSHC_TARGET=OpenSHC.exe to build and compare the executable instead of the DLL
-TARGET = os.environ.get("OPENSHC_TARGET", "OpenSHC.dll")
-RECCMP_DIR = Path("reccmp/exe" if TARGET == "OpenSHC.exe" else "reccmp/dll")
+# override with OPENSHC_TARGET=<target> to build a different target; reccmp compares the executable
+TARGET = os.environ.get("OPENSHC_TARGET", "OpenSHC.exe")
+RECCMP_DIR = Path("reccmp/exe")
 DIFF_JSON = RECCMP_DIR / "diff.json"
 
 FUNCTION_RE = re.compile(r"//\s*FUNCTION:\s*STRONGHOLDCRUSADER\s+(0x[0-9A-Fa-f]+)")

@@ -96,22 +96,6 @@ add_library(pklib ${PKLIB_SOURCES})
 include_directories(${CMAKE_SOURCE_DIR}/dependencies/pklib)
 link_libraries(pklib)
 
-# Handle lua and ucp3 dynamic libs for DLL target
-# TODO?: Would it make any sense at this stage to only add them to the dll?
-include_directories(
-    ${CMAKE_SOURCE_DIR}/dependencies/ucp3/include
-    ${CMAKE_SOURCE_DIR}/dependencies/lua/include
-)
-link_directories(
-    ${CMAKE_SOURCE_DIR}/dependencies/ucp3/lib
-    ${CMAKE_SOURCE_DIR}/dependencies/lua/lib
-)
-link_libraries(
-    ucp3
-    lua
-)
-
-
 # Make src/ a valid include directory
 include_directories(
     ${CMAKE_SOURCE_DIR}/src
@@ -210,22 +194,17 @@ target_precompile_headers(OpenSHC.exe PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${PCH_FI
 
 
 
-# Create custom target that pulls in the required dependencies to run the exe
-# NOTE: There seems to be an issue with our naming here, causing the depends to look for "OpenSHC.exe.exe" instead
-add_custom_target(OpenSHC.exe.runnable DEPENDS OpenSHC.exe.exe)
-
-# Checks if a binkw32_real is present and uses this instead
+# Create custom target that prepares the exe for running from its build folder with the game folder as working
+# directory (see .vscode/launch.json). The game reads its data relative to the working directory, and Windows finds
+# binkw32.dll and Mss32.dll there too, so the exe is not copied into the game folder. It must not be: with UCP3
+# installed, the game folder's binkw32.dll is UCP's loader and the original is binkw32_real.dll, so the exe would load
+# UCP. The exe's own folder is searched first, so the original binkw32 is copied next to it in that case.
+add_custom_target(OpenSHC.exe.debug)
+add_dependencies(OpenSHC.exe.debug OpenSHC.exe)
 file_add_depends("${CRUSADER_DIR}/binkw32_real.dll")
 if(EXISTS "${CRUSADER_DIR}/binkw32_real.dll")
-   target_file_copy_if_different(OpenSHC.exe.runnable "${CRUSADER_DIR}/binkw32_real.dll" "$<TARGET_FILE_DIR:OpenSHC.exe>/binkw32.dll")
-else()
-   target_file_copy_if_different(OpenSHC.exe.runnable "${CRUSADER_DIR}/binkw32.dll" "$<TARGET_FILE_DIR:OpenSHC.exe>/binkw32.dll")
+   target_file_copy_if_different(OpenSHC.exe.debug "${CRUSADER_DIR}/binkw32_real.dll" "$<TARGET_FILE_DIR:OpenSHC.exe>/binkw32.dll")
 endif()
-target_file_copy_if_different(OpenSHC.exe.runnable "${CRUSADER_DIR}/Mss32.dll" "$<TARGET_FILE_DIR:OpenSHC.exe>/Mss32.dll")
-
-# shfolder is a normal windows lib, however, the game needs to work with the games version, so we still copy it
-# it should be checked later if the compiler emits a shfolder.dll on its own or if it statically links, which we do not want
-target_file_copy_if_different(OpenSHC.exe.runnable "${CRUSADER_DIR}/shfolder.dll" "$<TARGET_FILE_DIR:OpenSHC.exe>/shfolder.dll")
 
 
 
@@ -235,6 +214,17 @@ set_target_properties(OpenSHC.dll PROPERTIES OUTPUT_NAME ${OPEN_SHC_NAME})
 set_target_properties(OpenSHC.dll PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/DLL")
 target_compile_definitions(OpenSHC.dll PRIVATE OPEN_SHC_DLL)
 target_precompile_headers(OpenSHC.dll PRIVATE $<$<COMPILE_LANGUAGE:CXX>:${PCH_FILE}>)
+
+# The DLL is a UCP module, so it alone uses the ucp3 and lua libraries
+target_include_directories(OpenSHC.dll PRIVATE
+    ${CMAKE_SOURCE_DIR}/dependencies/ucp3/include
+    ${CMAKE_SOURCE_DIR}/dependencies/lua/include
+)
+target_link_directories(OpenSHC.dll PRIVATE
+    ${CMAKE_SOURCE_DIR}/dependencies/ucp3/lib
+    ${CMAKE_SOURCE_DIR}/dependencies/lua/lib
+)
+target_link_libraries(OpenSHC.dll PRIVATE ucp3 lua)
 
 # Create custom target that deploys the DLL and the required UCP files to the modules folder
 add_custom_target(OpenSHC.dll.deploy DEPENDS OpenSHC.dll)

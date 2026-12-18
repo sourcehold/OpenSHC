@@ -35,7 +35,7 @@ block and only when both sides have the same number of that kind of line, like `
 the streams drift the n-th line is no longer the same instruction. Confirm every hit against
 `reccmp_report.py diff` before editing.
 
---run re-runs reccmp first (otherwise reccmp/dll/diff.json from the last run is used).
+--run re-runs reccmp first (otherwise reccmp/exe/diff.json from the last run is used).
 """
 
 import re

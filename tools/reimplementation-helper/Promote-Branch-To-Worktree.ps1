@@ -23,14 +23,14 @@ pushd "$Path"
 
 git submodule update --init --recursive
 
-reccmp\dll\setup.bat
+reccmp\exe\setup.bat
 
 git push --set-upstream origin $Branch
 
 .\tools\reimplementation-control\Enable-Reimplemented-Data.ps1
 
-.\build.bat RelWithDebInfo OpenSHC.dll
+.\build.bat RelWithDebInfo OpenSHC.exe
 
-reccmp/dll/run.bat reccmp-reccmp --target STRONGHOLDCRUSADER
+reccmp/exe/run.bat reccmp-reccmp --target STRONGHOLDCRUSADER
 
 popd
