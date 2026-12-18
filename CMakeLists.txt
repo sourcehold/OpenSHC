@@ -222,12 +222,12 @@ endif()
 
 # Changes that are not in the original but let the game run on current Windows, such as the 32-bit display on
 # Windows 8 and later in initializeDirectDraw. The code keeps the original in the #else branch of each
-# #ifdef OPENSHC_COMPATIBILITY, so builds compared with the original leave the option off. It is on by default only in
-# Debug builds, which are for running the game; the other build types are what reccmp measures.
-if(CMAKE_BUILD_TYPE STREQUAL "Debug")
-    set(OPENSHC_COMPATIBILITY_DEFAULT ON)
-else()
+# #ifdef OPENSHC_COMPATIBILITY, so builds compared with the original leave the option off. It is off by default only in
+# RelWithDebInfo builds, which are what reccmp measures; Debug and Release builds are for running the game.
+if(CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
     set(OPENSHC_COMPATIBILITY_DEFAULT OFF)
+else()
+    set(OPENSHC_COMPATIBILITY_DEFAULT ON)
 endif()
 option(OPENSHC_COMPATIBILITY "Build the changes that let the game run on current Windows" ${OPENSHC_COMPATIBILITY_DEFAULT})
 if(OPENSHC_COMPATIBILITY)
