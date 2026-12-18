@@ -1,5 +1,6 @@
 #include "../TextureRenderCore.func.hpp"
 
+#include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/Rendering/ColorMode.hpp"
 
@@ -29,7 +30,7 @@ namespace UI {
             }
             // built on first use: the full-strength table's last entry is 0 until then
             if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::InitBlendFilterArraysUnk)();
+                MACRO_CALL(OpenSHC::Rendering_Func::InitBlendFilterArraysUnk)();
             }
             // the strength's table row; MSVC gives it the parameter's stack slot, as in the original
             short* const blendTable = DAT_BlendFilterArrays::instance[blendStrengthUnk][0];

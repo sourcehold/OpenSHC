@@ -6,7 +6,8 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -57,9 +58,9 @@ namespace UI {
             if (!MACRO_CALL(OpenSHC::Util::Timing_Func::TicksSinceCounterStart)()) {
                 return;
             }
-            MACRO_CALL(UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
-            MACRO_CALL(UI::Drawing_Func::DrawOuterMenuBorder)();
-            MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
+            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
+            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::DrawOuterMenuBorder)();
+            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(0, 0, 0);
             if (DAT_00ed2794::instance && (int)(now - DAT_00ed2794::instance) > 1500) {
                 int const missionIndex = DAT_GameCore::instance.missionNumber1to20 - 1;
                 DAT_00ed2794::instance = 0;
@@ -74,7 +75,7 @@ namespace UI {
                 INT_00ed3130::instance = timeGetTime();
             }
             if (frame < 26) {
-                MACRO_CALL(UI::Drawing_Func::RenderGfxHelperUnk)(
+                MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(
                     DAT_MissionDefinedData::instance.ScenarioDescriptionSpriteIDs[frame] + 1, 0, 0);
             }
             if (INT_00ed27bc::instance == 1) {
@@ -89,11 +90,12 @@ namespace UI {
                 textOffset = 40;
             } else {
                 if (DAT_00ed2798::instance == UI::Enums::SDP_BRIEFING) {
-                    textOffset = MACRO_CALL(UI::Drawing_Func::RenderMissionObjectivesUnk)()
+                    textOffset
+                        = MACRO_CALL(OpenSHC::UI::MenuViews::ScenarioDescription_Func::RenderMissionObjectivesUnk)()
                         - DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight - 30;
                 }
                 if (DAT_00ed2798::instance == UI::Enums::SDP_OBJECTIVES) {
-                    MACRO_CALL(UI::Drawing_Func::RenderMissionObjectivesUnk)();
+                    MACRO_CALL(OpenSHC::UI::MenuViews::ScenarioDescription_Func::RenderMissionObjectivesUnk)();
                     return;
                 }
                 if (DAT_00ed2798::instance == UI::Enums::SDP_HINTS) {

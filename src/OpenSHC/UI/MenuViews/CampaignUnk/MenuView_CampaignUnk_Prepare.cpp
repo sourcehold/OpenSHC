@@ -2,7 +2,9 @@
 
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Unknown27CampaignUnk.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -28,10 +30,10 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DCC90
         void CampaignUnk::MenuView_CampaignUnk_Prepare()
         {
-            MACRO_CALL(UI::Helpers_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
+            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::ColorEntireScreen)(COL_BLACK::instance.shortValue);
             // INT_00ed3110: set by ParseCampaignMapHotspotBitmap, so the hotspot picture is read only once
             if (!INT_00ed3110::instance) {
-                MACRO_CALL(UI::Helpers_Func::ParseCampaignMapHotspotBitmap)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::Unknown27CampaignUnk_Func::ParseCampaignMapHotspotBitmap)();
             }
             INT_00ed27b0::instance = 0;
             INT_00eb9b4c::instance = 0;
@@ -122,7 +124,7 @@ namespace UI {
                 s_map_snake_tgx_005ab23c);
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                 s_map_wolf_tgx_005ab22c);
-            MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
+            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
             MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
         }
 

@@ -47,7 +47,7 @@ void Rendering::ApplyBlending(int blendLevel)
         source += DAT_GMImageOffsets::instance[DAT_GmImageAddressToBeRendered::instance];
         // Built on first use: the full-strength table's last entry is 0 until then.
         if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-            MACRO_CALL(UI::Drawing_Func::InitBlendFilterArraysUnk)();
+            MACRO_CALL(OpenSHC::Rendering_Func::InitBlendFilterArraysUnk)();
         }
         destinationTable = DAT_BlendFilterArrays::instance[blendLevel][0];
         sourceTable = DAT_BlendFilterArrays::instance[32 - blendLevel][0];
@@ -203,7 +203,7 @@ void Rendering::ApplyBlending(int blendLevel)
     source += DAT_GMImageOffsets::instance[DAT_GmImageAddressToBeRendered::instance];
     // Built on first use: the full-strength table's last entry is 0 until then.
     if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-        MACRO_CALL(UI::Drawing_Func::InitBlendFilterArraysUnk)();
+        MACRO_CALL(OpenSHC::Rendering_Func::InitBlendFilterArraysUnk)();
     }
     destinationTable = DAT_BlendFilterArrays::instance[blendLevel][0];
     sourceTable = DAT_BlendFilterArrays::instance[32 - blendLevel][0];

@@ -1,4 +1,5 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
+#include "OpenSHC/UI/MenuViews/InGamePanel.func.hpp"
 #include "OpenSHC/DE/SHCDE/eOnScreenText.hpp"
 #include "OpenSHC/UI/Enums/DisplayElementPositionModifier.hpp"
 
@@ -10,7 +11,7 @@ template <>
 OpenSHC::UI::DisplayElement
     StructResolver::ConstructedInstance<OpenSHC::UI::DisplayElement, Address::SHC_3BB0A8C1_0x00DF517C>::instance(
         OpenSHC::DE::SHCDE::OST_DATE, 4, 424, 0,
-        OpenSHC::UI::DisplayElements_Func::RenderBottomLeftDateDisplayElement::get(),
+        OpenSHC::UI::MenuViews::InGamePanel_Func::RenderBottomLeftDateDisplayElement::get(),
         (OpenSHC::UI::Enums::DisplayElementPositionModifier)6);
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059C3E0

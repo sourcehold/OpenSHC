@@ -3,6 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -169,7 +170,7 @@ namespace UI {
                 return;
             }
             if (button == 103) {
-                MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
+                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                 return;
             }

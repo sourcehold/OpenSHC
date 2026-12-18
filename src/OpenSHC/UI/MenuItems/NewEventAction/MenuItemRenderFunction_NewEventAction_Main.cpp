@@ -5,6 +5,7 @@
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuViews/EditScenario.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/ScenarioEvents/Enums/ScenarioEventType.hpp"
@@ -40,13 +41,13 @@ namespace UI {
             switch (button) {
             // 38 to 40 show "Select Message" (text 40), each for one message action
             case 37:
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(button);
+                MACRO_CALL(OpenSHC::UI::MenuViews::EditScenario_Func::RenderScenarioButtonWithText)(button);
                 return;
             case 38:
                 if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
                         .data.scenario.scenarioEventType
                     == OpenSHC::Game::ScenarioEvents::Enums::SET_LOSE_AND_MESSAGE) {
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(button + 2);
+                    MACRO_CALL(OpenSHC::UI::MenuViews::EditScenario_Func::RenderScenarioButtonWithText)(button + 2);
                     return;
                 }
                 DAT_ButtonUnknownZero::instance = TRUE;
@@ -55,7 +56,7 @@ namespace UI {
                 if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
                         .data.scenario.scenarioEventType
                     == OpenSHC::Game::ScenarioEvents::Enums::SET_WIN_AND_MESSAGE) {
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(button + 1);
+                    MACRO_CALL(OpenSHC::UI::MenuViews::EditScenario_Func::RenderScenarioButtonWithText)(button + 1);
                     return;
                 }
                 DAT_ButtonUnknownZero::instance = TRUE;
@@ -64,7 +65,7 @@ namespace UI {
                 if (DAT_MapPropertiesState::instance.scenarioEvents[DAT_MapPropertiesState::instance.currentEventID]
                         .data.scenario.scenarioEventType
                     == OpenSHC::Game::ScenarioEvents::Enums::SET_MESSAGE) {
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderScenarioButtonWithText)(button);
+                    MACRO_CALL(OpenSHC::UI::MenuViews::EditScenario_Func::RenderScenarioButtonWithText)(button);
                     return;
                 }
                 DAT_ButtonUnknownZero::instance = TRUE;

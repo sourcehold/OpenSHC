@@ -1,7 +1,6 @@
 #include "../LobbyMenu.func.hpp"
 
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
 #include "OpenSHC/UI/Enums/MenuModalType.hpp"
 
@@ -22,7 +21,7 @@ namespace UI {
         void LobbyMenu::MenuItemRenderFunction_LobbyMenu_MapSelectScrollbar(
             int unused, int thumbYPos, int sliderValue, int thumbHeight, BOOLEnum isDragged)
         {
-            if (MACRO_CALL(OpenSHC::UI::Helpers_Func::AModalDialogIsActiveButIsNotQuitting)()) {
+            if (MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::AModalDialogIsActiveButIsNotQuitting)()) {
                 return;
             }
             if (DAT_MenuModalComposition1::instance.activeModalDialogID == OpenSHC::UI::Enums::MMT_ROUNDTABLE

@@ -299,13 +299,13 @@ OpenSHC::Map::Buildings::BuildingsState::convertCommandBuildingTypeToBuildingTyp
     OpenSHC::Map::Buildings::BuildingsState::checkBuildingsNeedPeasants
     OpenSHC::Map::Buildings::BuildingsState::spreadFireRandomlyToBuildings
 # span 3: 151 functions with a .cpp, 0 without
-OpenSHC::UI::Helpers::SetTribesPatrolButtonPressed
+OpenSHC::UI::MenuItems::InGameMenu::SetTribesPatrolButtonPressed
     OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_PeasantBuildAndRightClickMenuSelection
-    OpenSHC::UI::Helpers::SomeUnitAndViewportCheck
+    OpenSHC::UI::MenuItems::InGameMenu::SomeUnitAndViewportCheck
     OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_UnitSelectionAndControlsUnk
-    OpenSHC::UI::Helpers::HandleWallTerrainMouseDrag
+    OpenSHC::UI::MenuItems::InGameMenu::HandleWallTerrainMouseDrag
     OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceWallCommand
-    OpenSHC::UI::Helpers::PlayPlacementWarning
+    OpenSHC::UI::MenuItems::InGameMenu::PlayPlacementWarning
     OpenSHC::UI::Actions::PlaceUnit
     OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_DeleteAction
     OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_RightClickMenuAndMaybeResets
@@ -314,16 +314,16 @@ OpenSHC::UI::Helpers::SetTribesPatrolButtonPressed
     OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_CurrentlySelectedTroopsDeselectHelper
     OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_CurrentlySelectedTroops
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_WorkshopWeaponProduction
-    OpenSHC::UI::Helpers::HandleBuildingSelectionSpeech
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::HandleBuildingSelectionSpeech
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_StopBuildingOrPeasantBinkPlayback
     OpenSHC::UI::MenuViews::BuildingAndStatusMenu::MenuView_BuildingAndStatusMenu_DoInitial
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Countdown
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_BuildingHelpTextButton
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingHelpTextButton
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_BarracksAndMercenaryPostHelpText
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Countdown
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_BuildingHelpTextButton
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingHelpTextButton
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BarracksAndMercenaryPostHelpText
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_RecruitingBuilding
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextUpperRight
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextDownRight
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextUpperRight
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_AvailablePeasantsTextDownRight
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Keep
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Inn
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Granary
@@ -355,7 +355,7 @@ OpenSHC::UI::Helpers::SetTribesPatrolButtonPressed
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Engineersguild
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Tunnelersguild
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Cathedral
-    OpenSHC::UI::Drawing::RenderPeasantMenu_CurrentActionUnk
+    OpenSHC::UI::BuildingMenus::RenderPeasantMenu_CurrentActionUnk
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace_Stonks
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Marketplace_Food
@@ -400,52 +400,52 @@ OpenSHC::UI::Helpers::SetTribesPatrolButtonPressed
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Siegetent_BatteringRam
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Siegetent_Shield
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_RenderTowerAndGateHealth
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_StatusMainMenuButtons
-    OpenSHC::UI::Helpers::SomePopularityRelatedComputation
-    OpenSHC::UI::Helpers::SomeFearFactorComputation
-    OpenSHC::UI::Helpers::SomeGoldRelatedComputation
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_StatusMenuButtons
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_StatusMainMenuButtons
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomePopularityRelatedComputation
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomeFearFactorComputation
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::SomeGoldRelatedComputation
     OpenSHC::UI::StatusMenus::RenderStatusMenu_Popularity
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_PopularityMenuSwitchButtonUnk
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_PopularityMenuSwitchButton
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_PopularityMenuSwitchButtonUnk
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_PopularityMenuSwitchButton
     OpenSHC::UI::StatusMenus::RenderStatusMenu_FearFactor
     OpenSHC::UI::StatusMenus::RenderStatusMenu_Population
     OpenSHC::UI::StatusMenus::RenderStatusMenu_Food
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_DisableFoodType
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_DisableFoodType
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_ArmySwitchButton
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusSwitchButton
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusReturn
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_DisableFoodType
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_DisableFoodType
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_ArmySwitchButton
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusSwitchButton
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_ArmyStatusReturn
     OpenSHC::UI::StatusMenus::RenderStatusMenu_Resources
     OpenSHC::UI::StatusMenus::RenderStatusMenu_Religion
     OpenSHC::UI::StatusMenus::RenderStatusMenu_Weapons
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_ReturnToBuildMenu
-    OpenSHC::UI::Helpers::CountPlayerUnitsByType
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemActionHandler_BuildingAndStatusMenu_ReturnToBuildMenu
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::CountPlayerUnitsByType
     OpenSHC::UI::MenuViews::UnusedHelpTextEditor::MenuView_UnusedHelpTextEditor_Prepare
     OpenSHC::UI::MenuViews::UnusedHelpTextEditor::MenuView_UnusedHelpTextEditor_DoEveryFrame
     OpenSHC::UI::MenuItems::General::MenuItemFunction_General_Unknown
-    OpenSHC::UI::MenuItems::Unused::MenuItemActionHandler_UnusedOldTitleMenu_General
-    OpenSHC::UI::Helpers::SetCursorDependingOnProgramState
+    OpenSHC::UI::MenuItems::UnusedOldTitleMenu::MenuItemActionHandler_UnusedOldTitleMenu_General
+    OpenSHC::UI::MenuItems::General::SetCursorDependingOnProgramState
     OpenSHC::UI::MenuViews::GameStartEnterName::MenuView_GameStartEnterName_Prepare
     OpenSHC::UI::MenuViews::GameStartEnterName::MenuView_GameStartEnterName_DoInitial
     OpenSHC::UI::MenuItems::CustomScenarios::MenuItemActionHandler_CustomScenarios_Main
     OpenSHC::UI::MenuViews::Unknown61ReturnToSkrimishMenuUnk::MenuView_Unknown61ReturnToSkrimishMenuUnk_Prepare
     OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_MapSelectHeader
     OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_PlayerListAndNpcButtons
-    OpenSHC::UI::Drawing::DisplayMapDescriptionAndAllocatePlayersToSlots
+    OpenSHC::UI::MenuItems::LobbyMenu::DisplayMapDescriptionAndAllocatePlayersToSlots
     OpenSHC::UI::Actions::LaunchSkirmishGame
     OpenSHC::UI::MenuItems::LobbyMenu::MenuItemActionHandler_LobbyMenu_LobbyscreenStartButtonClick
     OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemActionHandler_SingleplayerMapChoice_MapTable
     OpenSHC::UI::MenuItems::SinglePlayerMapChoice::MenuItemActionHandler_SingleplayerMapChoice_Scrollbar
     OpenSHC::UI::MenuItems::MapEditorProperties::MenuItemActionHandler_MapEditorProperties_MainButtons
-    OpenSHC::UI::MenuItems::Unused::MenuItemActionHandler_UnusedCreateSiege_SiegeThat
+    OpenSHC::UI::MenuItems::UnusedCreateSiege::MenuItemActionHandler_UnusedCreateSiege_SiegeThat
     OpenSHC::UI::MenuItems::MapEditorLandscaping::MenuItemActionHandler_MapEditorLandscaping_QueueCommandCallback
     OpenSHC::UI::MenuItems::General::MenuItemActionHandler_General_ToolbarButtonPressed
     OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_MainButtons
     OpenSHC::UI::MenuItems::InGameMenu::MenuItemActionHandler_InGameMenu_TriggerPlaceBuildingCommand
     OpenSHC::UI::MenuItems::BuildMenu::MenuItemActionHandler_BuildMenu_UnitActionButtons
     OpenSHC::UI::MenuViews::BuildingAndStatusMenu::MenuView_BuildingAndStatusMenu_Prepare
-    OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus
+    OpenSHC::UI::MenuItems::BuildingAndStatusPanel::MenuItemRenderFunction_BuildingAndStatusMenu_BuildingWorkStatus
     OpenSHC::UI::StatusMenus::RenderStatusMenu_Chimp
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Gatehouse
     OpenSHC::UI::BuildingMenus::RenderBuildingMenu_Tower
@@ -485,7 +485,7 @@ OpenSHC::UI::Drawing::TextureRenderCore::transformTileObjectToRGB565
     OpenSHC::UI::Drawing::TextureRenderCore::renderFacesSmallUnk
     OpenSHC::UI::Drawing::TextureRenderCore::drawBitmapFaceWithBlendUnk
     OpenSHC::UI::Drawing::TextureRenderCore::renderFunctionResponsibleForManyGameObjects
-    OpenSHC::UI::Drawing::InitBlendFilterArraysUnk
+    OpenSHC::Rendering::InitBlendFilterArraysUnk
     OpenSHC::UI::Drawing::TextureRenderCore::renderInterfaceOrBuildingOccupationArea
     OpenSHC::UI::Drawing::TextureRenderCore::renderBlendedBlackBox
     OpenSHC::UI::Drawing::TextureRenderCore::renderGmWithPreparedAlphaMask
@@ -493,7 +493,7 @@ OpenSHC::UI::Drawing::TextureRenderCore::transformTileObjectToRGB565
     OpenSHC::UI::Drawing::TextureRenderCore::renderTgxWithColorAndBlendingUnk
     OpenSHC::UI::Drawing::TextureRenderCore::renderUnitAnimationUnk
     OpenSHC::UI::Drawing::TextureRenderCore::renderUnitAnimationWithBlendingUnk
-    OpenSHC::UI::Drawing::RenderTerrainTilesCenterPiece
+    OpenSHC::Rendering::RenderTerrainTilesCenterPiece
     OpenSHC::Rendering::ApplyBlending
     OpenSHC::Rendering::BlitMapImageWithVerticalClip
     OpenSHC::Rendering::BlitMapImageWithVerticalClipAndYOffset
@@ -601,14 +601,14 @@ OpenSHC::UI::Drawing::ButtonGmData::getPictureNumberInGm
     OpenSHC::UI::Drawing::AlphaAndButtonSurface::openBuildingStatusMenuForBuildingID
     OpenSHC::UI::Drawing::AlphaAndButtonSurface::selectUnitAndOpenStatusMenu
     OpenSHC::UI::Drawing::AlphaAndButtonSurface::renderBasicButton
-    OpenSHC::UI::MenuItems::General::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface
-    OpenSHC::UI::Drawing::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk
-    OpenSHC::UI::Drawing::RenderButtonImageWithBlending
-    OpenSHC::UI::MenuItems::ChooseRandomNumberOfEnemies::MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main
-    OpenSHC::UI::Drawing::RenderCurrentButtonOnScreenMenu
-    OpenSHC::UI::Drawing::RenderCurrentButtonToScreenMenuWithBlendingUnk
-    OpenSHC::UI::MenuItems::InGameMenu::MenuItemRenderFunction_InGameMenu_MainButtons
-    OpenSHC::UI::MenuItems::MapEditorLandscaping::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons
+    OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface
+    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentNotActiveButtonWithPossibleAlphaTexOnCurrentSurfaceUnk
+    OpenSHC::UI::MenuItems::ButtonRenderers::RenderButtonImageWithBlending
+    OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_ChooseRandomNumberOfEnemies_Main
+    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonOnScreenMenu
+    OpenSHC::UI::MenuItems::ButtonRenderers::RenderCurrentButtonToScreenMenuWithBlendingUnk
+    OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_InGameMenu_MainButtons
+    OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_MapEditorLandscaping_GeneralButtons
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_Unknown_Min1
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_BarracksWeaponAvailability
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_UnknownMin1Unk
@@ -656,8 +656,8 @@ OpenSHC::UI::Drawing::ButtonGmData::getPictureNumberInGm
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_OutpostUnitSelection
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_OutpostSliderSize
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_OutpostSliderDelay
-    OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_BuildingIcons
-    OpenSHC::UI::MenuItems::BuildMenu::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton
+    OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingIcons
+    OpenSHC::UI::MenuItems::ButtonRenderers::MenuItemRenderFunction_BuildMenu_BuildingSubcategoryButton
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemActionHandler_BuildingAndStatusMenu_BarrackUnitPortraits
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_MercenaryPostPortraits
     OpenSHC::UI::MenuItems::BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_EngineerAndMonkPortraits
@@ -1052,8 +1052,8 @@ OpenSHC::UI::DisplayElements::FindDisplayElementWithID
     OpenSHC::UI::DisplayElements::RenderPeopleLeftToPlaceDisplayElement
     OpenSHC::UI::MenuModalComposition::renderMenuModal
     OpenSHC::UI::MenuItems::OverlaySlider::MenuItemActionHandler_OverlaySlider_Deselect
-    OpenSHC::UI::MenuItems::Unused::MenuItemActionHandler_UnusedWinCondition_DeselectUnk
-    OpenSHC::UI::MenuItems::Unused::MenuItemActionHandler_UnusedWinCondition_Options
+    OpenSHC::UI::MenuItems::UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_DeselectUnk
+    OpenSHC::UI::MenuItems::UnusedWinCondition::MenuItemActionHandler_UnusedWinCondition_Options
     OpenSHC::UI::MenuItems::SendReceiveMap::MenuItemActionHandler_SendReceiveMap_Main
     OpenSHC::UI::MenuItems::Allies::MenuItemActionHandler_Allies_Main
     OpenSHC::UI::MenuItems::AlliesOrder::MenuItemActionHandler_AlliesOrder_Main
@@ -1396,7 +1396,7 @@ OpenSHC::Map::TileMapState::setupLogicalMapBorders
     OpenSHC::Map::TileMapState::clearBuildingFromTerrain
 # span 17: 32 functions with a .cpp, 0 without
 OpenSHC::Map::Units::TroopValueState::getPlayerNot1AndHasKeep
-    OpenSHC::Map::Units::FindFirstOpponentWithKeep
+    OpenSHC::Map::Units::TroopValue::FindFirstOpponentWithKeep
     OpenSHC::Map::Units::TroopValueState::registerSpottedEnemyTile
     OpenSHC::Map::Units::TroopValueState::shouldLightPitchBasedOnTroopValue
     OpenSHC::Map::Units::TroopValueState::giveLightPitchInstructionToUnitClosestToPitch

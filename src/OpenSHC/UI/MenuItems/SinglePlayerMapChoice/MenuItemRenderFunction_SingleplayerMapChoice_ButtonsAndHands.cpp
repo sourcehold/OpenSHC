@@ -4,6 +4,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -55,7 +56,8 @@ namespace UI {
             case 2:
                 // the blend strength goes through * 32 / 32, as the original computes it (shl 5, then a signed divide)
                 DAT_ButtonUnknownZero::instance = FALSE;
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(
+                    OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     (DAT_ButtonBackgroundBlendStrength::instance - 32) * 32 / 32 + 32);
                 break;
             case 69:
@@ -159,7 +161,8 @@ namespace UI {
                     factor = 16;
                     DAT_ButtonCurrentlyInteracting::instance = FALSE;
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
+                MACRO_CALL(
+                    OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderCurrentButtonToScreenMenuWithBlendingUnk)(
                     32 - (32 - DAT_ButtonBackgroundBlendStrength::instance) * factor / 32);
                 break;
             }

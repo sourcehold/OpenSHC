@@ -1,7 +1,7 @@
 #include "../CrusadeMap.func.hpp"
 
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/string-literals.hpp"
 
@@ -39,7 +39,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::loadGfxFile,
                         DAT_TextureRenderCoreObject::ptr)(s_skirmish_trail_tgx_005aafa4);
                 }
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();
+                MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
                 // each trail's progress stays within its 50, 30 and 20 missions
                 if (DAT_GameCore::instance.skirmishTrailProgress > 49) {
                     DAT_GameCore::instance.skirmishTrailProgress = 49;

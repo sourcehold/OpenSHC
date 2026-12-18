@@ -4,7 +4,6 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -39,7 +38,7 @@ namespace UI {
             if (DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_NONE
                 && DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_SEND_MAP_TO
                 && DAT_MenuModalComposition1::instance.activeModalDialogID != OpenSHC::UI::Enums::MMT_RECEIVE_MAP_FROM
-                && MACRO_CALL(OpenSHC::UI::Helpers_Func::AModalDialogIsActiveButIsNotQuitting)()) {
+                && MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::AModalDialogIsActiveButIsNotQuitting)()) {
                 return;
             }
             int const blend = DAT_ButtonBackgroundBlendStrength::instance - 32;

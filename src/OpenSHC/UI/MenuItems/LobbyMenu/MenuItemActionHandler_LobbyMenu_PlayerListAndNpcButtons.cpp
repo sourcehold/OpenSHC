@@ -1,9 +1,9 @@
 #include "../LobbyMenu.func.hpp"
 
 #include "OpenSHC/Audio/SFX/SFXState.func.hpp"
+#include "OpenSHC/Rendering/Bink.func.hpp"
 #include "OpenSHC/Synchrony.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/AiLordSelect.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/AI/AITypeA.hpp"
@@ -85,7 +85,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                         DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_NONE, FALSE);
                 }
-                MACRO_CALL(OpenSHC::Synchrony_Func::SyncPlayerGroupArrays)();
+                MACRO_CALL(OpenSHC::UI::MenuItems::AiLordSelect_Func::SyncPlayerGroupArrays)();
                 MACRO_CALL_MEMBER(OpenSHC::UI::MenuModalComposition_Func::activateModalDialog,
                     DAT_MenuModalComposition1::ptr)(OpenSHC::UI::Enums::MMT_ROUNDTABLE, FALSE);
                 MACRO_CALL_MEMBER(OpenSHC::Synchrony::GameSynchronyState_Func::reorderTeamsAndPositions,
@@ -144,7 +144,7 @@ namespace UI {
                 return;
             }
             // message 21: the lord's line when he is taken out of the lobby (22 is the one when he joins)
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::PlayAMessageFromAI)(
+            MACRO_CALL(OpenSHC::Rendering::Bink_Func::PlayAMessageFromAI)(
                 DAT_GameSynchronyState::instance.currentAIArray[playerID], 21);
             DAT_GameSynchronyState::instance.currentAIArray[playerID] = OpenSHC::AI::AITA_NULL;
             MACRO_CALL(OpenSHC::UI::MenuItems::LobbyMenu_Func::RemovePositionOfPlayer)(playerID);

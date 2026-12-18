@@ -11,7 +11,6 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Actions.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/HoveredState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eSFX.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -1055,12 +1054,13 @@ namespace UI {
                         MACRO_CALL_MEMBER(UI::BottomLeftTextDisplayState_Func::setBottomLeftTextDisplayText,
                             DAT_BottomLeftTextDisplayState::ptr)(1, DE::SHCDE::TEXT_PANEL_FEEDBACK,
                             DAT_TileMapState::instance.buildingPlacementFailReason, 0, 100, 6000);
-                        MACRO_CALL(UI::Helpers_Func::PlayPlacementWarning)((Map::Buildings::BuildingFailReasonEnum)
+                        MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::PlayPlacementWarning)(
+                            (Map::Buildings::BuildingFailReasonEnum)
                                 DAT_TileMapState::instance.buildingPlacementFailReason);
                         return;
                     }
                     if (DAT_TileMapState::instance.placementWarning != Map::Buildings::Enums::BPW_NONE) {
-                        MACRO_CALL(UI::Helpers_Func::PlayPlacementWarning)(
+                        MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::PlayPlacementWarning)(
                             (Map::Buildings::BuildingFailReasonEnum)(Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE1
                                 - DAT_TileMapState::instance.placementWarning));
                         return;
@@ -1069,7 +1069,7 @@ namespace UI {
                         && DAT_00b96110::instance != 0) {
                         return;
                     }
-                    MACRO_CALL(UI::Helpers_Func::PlayPlacementWarning)(
+                    MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::PlayPlacementWarning)(
                         Map::Buildings::BFRE_DEFAULT_CANT_PLACE_THAT_THERE1);
                     return;
                 }
@@ -1158,7 +1158,7 @@ namespace UI {
             case M_MAPPER_POND3_LARGE1:
             case M_MAPPER_POND4_LARGE2:
             case M_MAPPER_WELL:
-                MACRO_CALL(UI::Helpers_Func::SetTaxesSetting_unknown)(2);
+                MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTaxesSetting_unknown)(2);
                 break;
             case M_MAPPER_GALLOWS:
             case M_MAPPER_STOCKS:
@@ -1172,7 +1172,7 @@ namespace UI {
             case M_MAPPER_RACK_STRETCHING:
             case M_MAPPER_CHOPPING_BLOCK:
             case M_MAPPER_DUNKING_STOOL:
-                MACRO_CALL(UI::Helpers_Func::SetTaxesSetting_unknown)(3);
+                MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTaxesSetting_unknown)(3);
                 break;
             }
         }

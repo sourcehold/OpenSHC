@@ -9,7 +9,6 @@
 #include "OpenSHC/Rendering/Bink/BinkControlClass.func.hpp"
 #include "OpenSHC/Text/TextEditorState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/MapEditorLandscaping.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"

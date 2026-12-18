@@ -7,7 +7,8 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/CrusadeMissionIntro.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -44,7 +45,7 @@ namespace UI {
             if (!DAT_MissionDefinedData::instance.field_0xaf8) {
                 return;
             }
-            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGfxHelperUnk)(0, 0, 0);
+            MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGfxHelperUnk)(0, 0, 0);
             // the four are read before the tests, as the original does; the campaign data is loaded with them
             int const trailType = DAT_GameCore::instance.currentTrailType;
             int const extremeProgress = DAT_GameCore::instance.extremeTrailProgress;
@@ -119,7 +120,8 @@ namespace UI {
             int const previewX = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth + 568;
             int const previewY = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight + 10;
             if (!INT_00eb9ae8::instance) {
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::ReadMapHeaderFromFile)(CHAR_ARRAY_00eb0ab0::instance);
+                MACRO_CALL(OpenSHC::UI::MenuItems::CrusadeMissionIntro_Func::ReadMapHeaderFromFile)(
+                    CHAR_ARRAY_00eb0ab0::instance);
             }
             DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
             MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::PencilRenderCore_Func::drawBorderedBoxWithBlendedBackground,
@@ -440,7 +442,7 @@ namespace UI {
                     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGM,
                         DAT_TextureRenderCoreObject::ptr)(OpenSHC::DE::SHCDE::GM_INTERFACE_ICONS2, 665, listX, iconY);
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderPlayerAvatars)(id, avatarX, avatarY);
+                MACRO_CALL(OpenSHC::UI::MenuViews::CrusadeMissionIntro_Func::RenderPlayerAvatars)(id, avatarX, avatarY);
                 // the same test again after the avatar, as the original makes it
                 if (noLord[id]
                     && (int)DAT_GameCore::instance.mapTimeInTicks > (int)(DAT_GameCore::instance.section1127 + 200)) {

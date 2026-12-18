@@ -1,5 +1,6 @@
 #include "../CrusadeMissionIntro.func.hpp"
 
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -37,7 +38,7 @@ namespace UI {
                 DAT_ButtonUnknownZero::instance = TRUE;
                 DAT_ButtonCurrentlyInteracting::instance = FALSE;
             }
-            MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
+            MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
         }
 

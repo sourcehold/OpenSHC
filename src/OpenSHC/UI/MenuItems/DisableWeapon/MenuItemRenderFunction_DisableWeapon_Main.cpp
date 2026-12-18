@@ -3,6 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -37,7 +38,7 @@ namespace UI {
                         ++DAT_ButtonY::instance;
                         iconOffsetY = -1;
                     }
-                    MACRO_CALL(General_Func::
+                    MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                             MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                     // The weapons 0 to 5 get the disabled icon only while they cannot be made.
                     // Break to the icon, then return (the return first: quick_diff 0.8889 -> 0.7527)

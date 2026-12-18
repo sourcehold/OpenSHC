@@ -4,7 +4,8 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/InGameMenu.func.hpp"
+#include "OpenSHC/UI/MenuViews/InGamePanel.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -49,11 +50,11 @@ namespace UI {
             if (2000 < now - DAT_GameState::instance.playerDataArray[playerID].timeTaxesOrRationsChange) {
                 int rations = DAT_GameState::instance.playerDataArray[playerID].rationsSetting3;
                 if (rations == 4) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTaxesSetting_unknown)(2);
+                    MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTaxesSetting_unknown)(2);
                 } else if (rations == 0) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTaxesSetting_unknown)(3);
+                    MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTaxesSetting_unknown)(3);
                 } else {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTaxesSetting_unknown)(1);
+                    MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTaxesSetting_unknown)(1);
                 }
             }
             now = timeGetTime();
@@ -188,7 +189,7 @@ namespace UI {
                 popularity = -200;
             }
         }
-        MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
+        MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
             DAT_MenuHandlerState::instance.x + 520, DAT_MenuHandlerState::instance.y + 483, popularity, FALSE);
         int months = DAT_GameState::instance.playerDataArray[playerID].foodStorageLevel;
         if (months != -1) {
@@ -265,7 +266,7 @@ namespace UI {
         } else if (varieties == 4) {
             popularity = 75;
         }
-        MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
+        MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
             DAT_MenuHandlerState::instance.x + 60 + eatenWidth, DAT_MenuHandlerState::instance.y + 568, popularity,
             FALSE);
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_MAP_GAME;

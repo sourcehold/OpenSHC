@@ -342,7 +342,7 @@ namespace UI {
                 DAT_UnknownBinkIndex::instance++;
                 break;
             case 27:
-                MACRO_CALL(UI::Drawing_Func::DisplayFullScreenTextPage)(
+                MACRO_CALL(OpenSHC::UI::Credits_Func::DisplayFullScreenTextPage)(
                     DAT_ARRAY_00eb9b68::instance[DAT_UnknownBinkIndex::instance].soundStream);
                 DWORD_00eb9ac4::instance = 1;
                 DAT_UnknownBinkIndex::instance++;

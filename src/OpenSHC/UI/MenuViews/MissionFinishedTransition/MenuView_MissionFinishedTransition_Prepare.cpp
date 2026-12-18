@@ -10,9 +10,10 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Campaign.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/IO/FileResourceType.hpp"
@@ -170,10 +171,10 @@ namespace UI {
                 // the file name first, then the call (the name inside the call: quick_diff 0.9845 -> 0.9741)
                 char* const scoresFile = MACRO_CALL_MEMBER(
                     OpenSHC::IO::ResourceManager_Func::getFileNameOfCurrentActiveResource, DAT_ResourceManager::ptr)();
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::WriteMissionToScoresFile)(
+                MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::WriteMissionToScoresFile)(
                     scoresFile, DAT_MapPropertiesState::instance.missionScore);
             }
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::LoadTGX_shc_back)();
+            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
         }
 
     }

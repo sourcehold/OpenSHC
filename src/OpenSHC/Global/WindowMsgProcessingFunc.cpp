@@ -18,7 +18,6 @@
 #include "OpenSHC/UI/DisplayElements.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/IdentityOptions.func.hpp"
 #include "OpenSHC/UI/MenuItems/NewEventCondition.func.hpp"

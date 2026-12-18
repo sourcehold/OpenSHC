@@ -4,6 +4,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuViews/InGamePanel.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/IO/Graphics/GmID.hpp"
@@ -503,7 +504,7 @@ namespace UI {
                     = DAT_TextManagerObject::instance.currentXOffset_0x0 + DAT_ButtonX::instance + scroll + 28;
                 if (percentageX + 20 > DAT_TextManagerObject::instance.textClipMin
                     && percentageX < DAT_TextManagerObject::instance.textClipMax) {
-                    MACRO_CALL(Drawing_Func::TransformAndRenderPercentage)(
+                    MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
                         percentageX, DAT_ButtonY::instance, percentage, FALSE);
                 }
                 MACRO_CALL_MEMBER(

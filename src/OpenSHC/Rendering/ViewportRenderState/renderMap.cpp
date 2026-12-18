@@ -364,7 +364,7 @@ namespace Rendering {
                 if ((DAT_00ed3148::instance & (Map::LogicHelpers::L_BORDER | Map::LogicHelpers::L_BORDER_EDGE)) != 0) {
                     DAT_GmImageAddressToBeRendered::instance = GMFirstPictureIndex::instance[38] + 320;
                     DAT_RenderMap_YOffset::instance = 0;
-                    MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderTerrainTilesCenterPiece)();
+                    MACRO_CALL(OpenSHC::Rendering_Func::RenderTerrainTilesCenterPiece)();
                 } else {
                     /*
                       draw every tile
@@ -805,7 +805,7 @@ namespace Rendering {
                         *this->viewportState.ptrColor = COL_MAGENTA::instance.shortValue;
                     }
                     if (DAT_RenderMap_RowsLeft::instance != 255 && innerColumn
-                        && (MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderTerrainTilesCenterPiece)(), terrainDrawnUnk)) {
+                        && (MACRO_CALL(OpenSHC::Rendering_Func::RenderTerrainTilesCenterPiece)(), terrainDrawnUnk)) {
                         MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::TextureRenderCore_Func::renderGMWithBlending,
                             DAT_TextureRenderCoreObject::ptr)(OpenSHC::IO::Graphics::GID_FLOATS,
                             DAT_RenderMap_ImageID::instance, DAT_RenderMap_DrawSomeX::instance,

@@ -11,7 +11,9 @@
 #include "OpenSHC/UI/MenuItems/CustomScenarios.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MenuItems/MainMenu.func.hpp"
+#include "OpenSHC/UI/MenuItems/OnlineVoteQuitAndQuitGame.func.hpp"
 #include "OpenSHC/UI/MenuItems/SelectCrusade.func.hpp"
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/Audio/MSS/enums/SHC_SoundStream.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -60,7 +62,7 @@ namespace UI {
                             - DAT_TextureRenderCoreObject::instance.loadedGfxArray[0].height)
                             / 2);
                 }
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderGreatestLordScreen)();
+                MACRO_CALL(OpenSHC::UI::MenuViews::Campaign_Func::RenderGreatestLordScreen)();
             }
             // a flag, not a goto: the timed-out path skips the return below
             BOOLEnum waitedLongEnough = FALSE;
@@ -263,7 +265,7 @@ namespace UI {
                         OpenSHC::UI::Enums::MVT_RANKING_GAMES, 0);
                 } else {
                     DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 7;
-                    MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
+                    MACRO_CALL(OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame_Func::
                             MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(22);
                     if (DAT_GameSynchronyState::instance.isHost) {
                         MACRO_CALL_MEMBER(

@@ -4,6 +4,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuViews/InGamePanel.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
@@ -130,7 +131,7 @@ namespace UI {
         } else {
             yOrBonus = 200;
         }
-        MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
+        MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
             DAT_TextManagerObject::instance.currentXOffset_0x0 + 214 + DAT_MenuHandlerState::instance.x,
             DAT_MenuHandlerState::instance.y + 507, yOrBonus, TRUE);
         if (buildingIDOrAleCoverage < 25) {

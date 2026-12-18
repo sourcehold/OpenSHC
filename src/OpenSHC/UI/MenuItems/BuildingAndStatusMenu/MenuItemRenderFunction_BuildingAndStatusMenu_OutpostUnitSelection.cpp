@@ -1,6 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/Buildings/BuildingType.hpp"
@@ -43,7 +44,7 @@ namespace UI {
                     } else {
                         DAT_ButtonCurrentlyInteracting::instance = FALSE;
                     }
-                    MACRO_CALL(General_Func::
+                    MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                             MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                     // One call per colour pair (one call with colour locals: quick_diff 0.9206 -> 0.4615)
                     // The position in each branch (in the calls: quick_diff 0.9206 -> 0.8730)
@@ -65,7 +66,7 @@ namespace UI {
                 } else {
                     DAT_ButtonCurrentlyInteracting::instance = FALSE;
                 }
-                MACRO_CALL(General_Func::
+                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                 int const textY = DAT_ButtonY::instance + 7;
                 int const textX = DAT_ButtonW::instance / 2 + DAT_ButtonX::instance;

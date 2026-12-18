@@ -14,7 +14,6 @@
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
 #include "OpenSHC/UI/BottomLeftTextDisplayState.func.hpp"
 #include "OpenSHC/UI/DisplayElements.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
@@ -499,7 +498,7 @@ namespace UI {
                 if (DAT_MouseState::instance.leftClickStart) {
                     BOOLEnum_00b98414::instance = FALSE;
                     DAT_UnitsState::instance.someSelectedUnitID = -1;
-                    MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(FALSE);
+                    MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTribesPatrolButtonPressed)(FALSE);
                     if (DAT_TileMapState::instance.shiftRelated0or3 == 2) {
                         DAT_UnitsState::instance.lastSelectedUnitID = 0;
                         MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::deselectAllUnitsOneByOne, DAT_UnitsState::ptr)();
@@ -630,7 +629,9 @@ namespace UI {
                         MACRO_CALL_MEMBER(Input::MouseState_Func::setupHitBox, DAT_MouseState::ptr)(4, 4);
                         targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox,
                             DAT_UnitsState::ptr)(Map::Units::Selection::UHBF_ENEMY_TEAM);
-                        if (targetUnitID && MACRO_CALL(UI::Helpers_Func::SomeUnitAndViewportCheck)(targetUnitID)
+                        if (targetUnitID
+                            && MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SomeUnitAndViewportCheck)(
+                                targetUnitID)
                             && (!MACRO_CALL_MEMBER(
                                     Map::Units::UnitsState_Func::selectionContainsEngineersOnly, DAT_UnitsState::ptr)()
                                 || MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::selectionHasUnmannedSiegeEngine,
@@ -732,7 +733,8 @@ namespace UI {
                             targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox,
                                 DAT_UnitsState::ptr)(Map::Units::Selection::UHBF_OWN_SIEGE_ENGINE);
                             if (targetUnitID && !DAT_MinimapViewState::instance.minimapClickEnabled
-                                && MACRO_CALL(UI::Helpers_Func::SomeUnitAndViewportCheck)(targetUnitID)) {
+                                && MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SomeUnitAndViewportCheck)(
+                                    targetUnitID)) {
                                 DAT_TileMapState::instance.instructionTargetUnitID = targetUnitID;
                                 if (MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getRemainingRequiredEngineers,
                                         DAT_UnitsState::ptr)(targetUnitID)
@@ -823,7 +825,9 @@ namespace UI {
                                     targetUnitID = MACRO_CALL_MEMBER(Map::Units::UnitsState_Func::getUnitInHitBox,
                                         DAT_UnitsState::ptr)(Map::Units::Selection::UHBF_ENEMY_TEAM);
                                     if (!targetUnitID
-                                        || !MACRO_CALL(UI::Helpers_Func::SomeUnitAndViewportCheck)(targetUnitID)
+                                        || !MACRO_CALL(
+                                            OpenSHC::UI::MenuItems::InGameMenu_Func::SomeUnitAndViewportCheck)(
+                                            targetUnitID)
                                         || (MACRO_CALL_MEMBER(
                                                 Map::Units::UnitsState_Func::selectionContainsEngineersOnly,
                                                 DAT_UnitsState::ptr)()
@@ -2323,7 +2327,8 @@ namespace UI {
                                     }
                                     break;
                                 }
-                                MACRO_CALL(UI::Helpers_Func::SetTribesPatrolButtonPressed)(setRallying);
+                                MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTribesPatrolButtonPressed)(
+                                    setRallying);
                             }
                         }
                     }

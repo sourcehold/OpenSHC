@@ -1,5 +1,6 @@
 #include "../TextureRenderCore.func.hpp"
 
+#include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/IO/Graphics/TgxToken.hpp"
 #include "OpenSHC/Rendering/ColorMode.hpp"
@@ -51,7 +52,7 @@ namespace UI {
             }
             // The last filter entry is still zero until the filter arrays are built
             if (DAT_BlendFilterArrays::instance[32][31][0] == 0) {
-                MACRO_CALL(OpenSHC::UI::Drawing_Func::InitBlendFilterArraysUnk)();
+                MACRO_CALL(OpenSHC::Rendering_Func::InitBlendFilterArraysUnk)();
             }
             // The asm weighs the destination with one row and the drawn colour with the other
             short* const dstFilter = DAT_BlendFilterArrays::instance[blendStrengthUnk][0];

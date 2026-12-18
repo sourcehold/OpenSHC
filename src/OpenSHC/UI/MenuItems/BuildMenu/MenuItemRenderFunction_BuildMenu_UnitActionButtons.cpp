@@ -3,6 +3,7 @@
 #include "OpenSHC/Map/MapPropertiesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/Game/GameMode.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
@@ -45,7 +46,7 @@ namespace UI {
             case OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_376_PIC_325:
                 // == TRUE: a truth test loses the match
                 if (DAT_UnitsState::instance.hasEngineerSelected == TRUE) {
-                    MACRO_CALL(General_Func::
+                    MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                             MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                     return;
                 }
@@ -82,7 +83,7 @@ namespace UI {
                     return;
                 }
                 // written out behind one || test: a break or separate ifs lose the match
-                MACRO_CALL(General_Func::
+                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                 DAT_ButtonUnknownZero::instance = FALSE;
                 return;
@@ -102,7 +103,7 @@ namespace UI {
                     DAT_ButtonUnknownZero::instance = TRUE;
                     return;
                 }
-                MACRO_CALL(General_Func::
+                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber, DAT_TextManagerObject::ptr)(
                     DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
@@ -144,7 +145,7 @@ namespace UI {
                     != 0) {
                     DAT_CurrentButtonGmDataIndex::instance
                         = OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_375_PIC_323;
-                    MACRO_CALL(General_Func::
+                    MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                             MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                     MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderNumber, DAT_TextManagerObject::ptr)(
                         MACRO_CALL_MEMBER(
@@ -159,7 +160,7 @@ namespace UI {
                     DAT_CurrentButtonGmDataIndex::instance
                         = OpenSHC::Rendering::Enums::GDI_INTERFACE_ICONS_2_375_PIC_323;
                     // written out, not a break: a break here loses the match
-                    MACRO_CALL(General_Func::
+                    MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                             MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                     DAT_ButtonUnknownZero::instance = FALSE;
                     return;
@@ -172,7 +173,7 @@ namespace UI {
                     return;
                 }
                 // written out behind one || test, as in 218: a break or separate ifs lose the match
-                MACRO_CALL(General_Func::
+                MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                         MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
                 DAT_ButtonUnknownZero::instance = FALSE;
                 return;
@@ -269,7 +270,7 @@ namespace UI {
                 }
                 break;
             }
-            MACRO_CALL(General_Func::
+            MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
             DAT_ButtonUnknownZero::instance = FALSE;
         }

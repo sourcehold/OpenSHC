@@ -26,11 +26,13 @@
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/HoveredState.func.hpp"
 #include "OpenSHC/UI/Menu.func.hpp"
 #include "OpenSHC/UI/MenuHandlerState.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
+#include "OpenSHC/UI/MenuItems/TacticalPowerBar.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuViews.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/UI/ScrollingHandler.func.hpp"
 #include "OpenSHC/Util/Timing/Stopwatch.func.hpp"
@@ -145,7 +147,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
     MACRO_CALL_MEMBER(OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::createCrusaderWindow,
         DAT_WindowAndDirectDraw::ptr)(hInstance, s_Crusader_005a22b8, 101);
     DAT_MouseState::instance.waitCursorToggle = 1;
-    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetCursorDependingOnProgramState)();
+    MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::SetCursorDependingOnProgramState)();
     MACRO_CALL_MEMBER(
         OpenSHC::UI::Drawing::WindowAndDirectDraw_Func::prepareWindowAndDDraw_2Unk, DAT_WindowAndDirectDraw::ptr)(
         TRUE, (ScreenResolutionEnum)DAT_WindowAndDirectDraw::instance.currentGameResolution);
@@ -270,7 +272,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                         && DAT_WindowAndDirectDraw::instance.gameFocused) {
                         MACRO_CALL_MEMBER(OpenSHC::Input::MouseState_Func::updateMouseStateBasedOnCursorAndTime,
                             DAT_MouseState::ptr)();
-                        MACRO_CALL(OpenSHC::UI::Helpers_Func::SetCursorDependingOnProgramState)();
+                        MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::SetCursorDependingOnProgramState)();
                     }
                     DAT_GameCore::instance.gameTicksLastLoop = DAT_GameCore::instance.gameTicksThisLoop;
                     DAT_GameCore::instance.gameTicksThisLoop
@@ -298,7 +300,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                             DAT_GameSynchronyState::ptr)();
                         MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::processBinkFrames,
                             DAT_BinkControlState::ptr)();
-                        MACRO_CALL(OpenSHC::UI::Helpers_Func::TacticalPowersFill)();
+                        MACRO_CALL(OpenSHC::UI::MenuItems::TacticalPowerBar_Func::TacticalPowersFill)();
                         if (DAT_GameSynchronyState::instance.DAT_GameHalted) {
                             break;
                         }
@@ -376,7 +378,7 @@ int __stdcall Global::WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPST
                             }
                             MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::copyBinkToVideoBuffer,
                                 DAT_BinkControlState::ptr)(2);
-                            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderCurrentMenuView)();
+                            MACRO_CALL(OpenSHC::UI::MenuViews_Func::RenderCurrentMenuView)();
                             MACRO_CALL_MEMBER(OpenSHC::Rendering::Bink::BinkControlClass_Func::copyBinkToVideoBuffer,
                                 DAT_BinkControlState::ptr)(1);
                             renderCurrentMenu(DAT_MenuHandlerState::instance.currentMenu);

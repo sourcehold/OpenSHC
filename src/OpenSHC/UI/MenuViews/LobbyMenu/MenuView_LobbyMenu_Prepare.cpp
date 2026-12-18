@@ -2,8 +2,8 @@
 
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
 #include "OpenSHC/Text/TextArrayIndexType.hpp"
@@ -98,7 +98,7 @@ namespace UI {
             // "pick_opponent_large.tgx"
             MACRO_CALL_MEMBER(UI::Drawing::TextureRenderCore_Func::loadGfxFile, DAT_TextureRenderCoreObject::ptr)(
                 s_pick_opponent_large_tgx_005a214c);
-            MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
+            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
             int const borderHeight = DAT_WindowAndDirectDraw::instance.mainMenuBorderHeight;
             int const borderWidth = DAT_WindowAndDirectDraw::instance.mainMenuBorderWidth;
             Menu* const menu = DAT_MenuHandlerState::instance.currentMenu;

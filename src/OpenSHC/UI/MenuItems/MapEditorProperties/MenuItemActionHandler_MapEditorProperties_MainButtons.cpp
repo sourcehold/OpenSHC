@@ -11,6 +11,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/WindowAndDirectDraw.func.hpp"
 #include "OpenSHC/UI/MenuModalComposition.func.hpp"
+#include "OpenSHC/UI/MenuModals/ProgressBarBox.func.hpp"
 #include "OpenSHC/UI/MenuTextInputState.func.hpp"
 #include "OpenSHC/Game/GameMode2.hpp"
 #include "OpenSHC/Game/Resources/ResourceType.hpp"
@@ -146,7 +147,8 @@ namespace UI {
                 // "auto_backup_map.map"
                 MACRO_CALL_MEMBER(IO::ResourceManager_Func::resolveResourceFileName, DAT_ResourceManager::ptr)(
                     IO::FRT_MAPS, STR_AutoBackupMap);
-                FilePackagerObj::instance.loadAndSaveBarFunc = MACRO_CALL(UI::Drawing_Func::RenderLoadAndSaveBar);
+                FilePackagerObj::instance.loadAndSaveBarFunc
+                    = MACRO_CALL(OpenSHC::UI::MenuModals::ProgressBarBox_Func::RenderLoadAndSaveBar);
                 MACRO_CALL_MEMBER(IO::FilePackager_Func::writeMapOrSaveFile, FilePackagerObj::ptr)(
                     DAT_MapDefinedData::instance.MapSectionAddressArray);
                 if (DAT_MapPropertiesState::instance.SEC_U3_MapType2_1 == Map::MT_SIEGE) {

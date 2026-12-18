@@ -11,7 +11,7 @@ OpenSHC::UI::MenuView
     StructResolver::ConstructedInstance<OpenSHC::UI::MenuView, Address::SHC_3BB0A8C1_0x00B98044>::instance(
         OpenSHC::UI::Enums::MVT_EDIT_SCENARIO,
         OpenSHC::UI::MenuViews::EditScenario_Func::MenuView_EditScenario_Prepare::get(),
-        OpenSHC::UI::MenuViews::General_Func::MenuView_General_DoInitial_OnlySetMenuXY::get(),
+        OpenSHC::UI::MenuViews::EditScenario_Func::MenuView_General_DoInitial_OnlySetMenuXY::get(),
         OpenSHC::UI::MenuViews::EditScenario_Func::MenuView_EditScenario_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A6D0

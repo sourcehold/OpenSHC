@@ -6,8 +6,9 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
 #include "OpenSHC/UI/MenuItems/BuildingAndStatusMenu.func.hpp"
+#include "OpenSHC/UI/MenuItems/InGameMenu.func.hpp"
+#include "OpenSHC/UI/MenuViews/InGamePanel.func.hpp"
 #include "OpenSHC/Audio/SFX/SpeechEffectID.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
@@ -50,11 +51,11 @@ namespace UI {
             if (now - DAT_GameState::instance.playerDataArray[playerID].timeTaxesOrRationsChange > 2000) {
                 int const taxes = DAT_GameState::instance.playerDataArray[playerID].taxesSliderUI;
                 if (taxes < 3) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTaxesSetting_unknown)(2);
+                    MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTaxesSetting_unknown)(2);
                 } else if (taxes < 5) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTaxesSetting_unknown)(1);
+                    MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTaxesSetting_unknown)(1);
                 } else {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTaxesSetting_unknown)(3);
+                    MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTaxesSetting_unknown)(3);
                 }
             }
             now = timeGetTime();
@@ -236,7 +237,7 @@ namespace UI {
                 popularityEffect = 25;
             }
         }
-        MACRO_CALL(OpenSHC::UI::Drawing_Func::TransformAndRenderPercentage)(
+        MACRO_CALL(OpenSHC::UI::MenuViews::InGamePanel_Func::TransformAndRenderPercentage)(
             DAT_MenuHandlerState::instance.x + 460 + overhang, DAT_MenuHandlerState::instance.y + 567, popularityEffect,
             FALSE);
         MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusMenu_Func::ActionQueueChangeTaxes)();

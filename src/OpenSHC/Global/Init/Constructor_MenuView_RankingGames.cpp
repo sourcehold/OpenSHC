@@ -1,3 +1,4 @@
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/UI/MenuViews/RankingGames.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -11,7 +12,7 @@ OpenSHC::UI::MenuView
     StructResolver::ConstructedInstance<OpenSHC::UI::MenuView, Address::SHC_3BB0A8C1_0x00B9670C>::instance(
         OpenSHC::UI::Enums::MVT_RANKING_GAMES,
         OpenSHC::UI::MenuViews::RankingGames_Func::MenuView_RankingGames_Prepare::get(),
-        OpenSHC::UI::MenuViews::General_Func::MenuView_General_DoInitial_CrusadeAndRankMenu::get(),
+        OpenSHC::UI::MenuViews::Campaign_Func::MenuView_General_DoInitial_CrusadeAndRankMenu::get(),
         OpenSHC::UI::MenuViews::RankingGames_Func::MenuView_RankingGames_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059AA00

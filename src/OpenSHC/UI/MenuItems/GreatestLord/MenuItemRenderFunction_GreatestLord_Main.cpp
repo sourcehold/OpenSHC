@@ -3,6 +3,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/ButtonGmData.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 
 #include "OpenSHC/Globals/DAT_ButtonCurrentlyInteracting.hpp"
@@ -41,7 +42,7 @@ namespace UI {
                     DAT_ButtonX::instance, DAT_ButtonY::instance);
                 return;
             }
-            MACRO_CALL(OpenSHC::UI::Drawing_Func::RenderButtonImageWithBlending)();
+            MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::RenderButtonImageWithBlending)();
         }
 
     }

@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusPanel.func.hpp"
 #include "OpenSHC/DE/SHCDE/eGM.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/Units/UnitTypeInt.hpp"
@@ -39,7 +39,7 @@ namespace UI {
         // the head counts are recounted every 40 frames
         if (DAT_00b9845c::instance > 40) {
             DAT_00b9845c::instance = 0;
-            MACRO_CALL(OpenSHC::UI::Helpers_Func::CountPlayerUnitsByType)();
+            MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusPanel_Func::CountPlayerUnitsByType)();
         }
         DAT_TextureRenderCoreObject::instance.drawBufferChoiceValue = OpenSHC::Rendering::Enums::RT_SCREEN_MENU;
         // "Army"

@@ -1,6 +1,7 @@
 #include "../BuildingAndStatusMenu.func.hpp"
 
 #include "OpenSHC/Text/TextManager.func.hpp"
+#include "OpenSHC/UI/MenuItems/ButtonRenderers.func.hpp"
 #include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -18,7 +19,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004657B0
         void BuildingAndStatusMenu::MenuItemRenderFunction_BuildingAndStatusMenu_TaxArrowButtons(int action, ...)
         {
-            MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::
+            MACRO_CALL(OpenSHC::UI::MenuItems::ButtonRenderers_Func::
                     MenuItemRenderFunction_General_RenderCurrentButtonWithPossibleAlphaTexOnScreenMenuSurface)();
             if (action >= 0) {
                 int const textY = DAT_ButtonY::instance + 4;

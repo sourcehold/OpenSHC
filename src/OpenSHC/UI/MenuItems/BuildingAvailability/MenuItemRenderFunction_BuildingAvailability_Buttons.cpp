@@ -4,6 +4,7 @@
 #include "OpenSHC/UI/Drawing.func.hpp"
 #include "OpenSHC/UI/Drawing/AlphaAndButtonSurface.func.hpp"
 #include "OpenSHC/UI/Drawing/PencilRenderCore.func.hpp"
+#include "OpenSHC/UI/MenuViews/EditScenario.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Map/MappersEnum.hpp"
 #include "OpenSHC/Rendering/Colors/ColorsEnum.hpp"
@@ -123,7 +124,7 @@ namespace UI {
                         = OpenSHC::Rendering::Enums::RT_MAP_GAME;
                     return;
                 }
-                MACRO_CALL(Drawing_Func::RenderScenarioButtonWithText)(button);
+                MACRO_CALL(OpenSHC::UI::MenuViews::EditScenario_Func::RenderScenarioButtonWithText)(button);
             }
 
         }

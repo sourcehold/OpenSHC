@@ -3,7 +3,8 @@
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Campaign.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/string-literals.hpp"
@@ -23,7 +24,7 @@ namespace UI {
         // FUNCTION: STRONGHOLDCRUSADER 0x004DBAF0
         void HistoricCampaignIntro::MenuView_HistoricCampaignIntro_Prepare()
         {
-            MACRO_CALL(UI::Helpers_Func::PrepareHistoryBook)();
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::PrepareHistoryBook)();
             // the campaign's picture
             switch (DAT_GameCore::instance.historicCampaignNumber) {
             case 1:
@@ -49,13 +50,13 @@ namespace UI {
             }
             // the campaign's title and opening text, the first two of its six in TEXT_CAMPAIGN_INFO
             DAT_NumberOfStoredMenuStrings::instance = 0;
-            MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     DE::SHCDE::TEXT_CAMPAIGN_INFO, DAT_GameCore::instance.historicCampaignNumber * 6 - 5));
-            MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     DE::SHCDE::TEXT_CAMPAIGN_INFO, DAT_GameCore::instance.historicCampaignNumber * 6 - 4));
-            MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
+            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
             FLOAT_00ec0834::instance = 0.0;
             DAT_00ed2780::instance = 1;
             MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();

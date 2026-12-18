@@ -1,3 +1,4 @@
+#include "OpenSHC/UI/MenuViews/Campaign.func.hpp"
 #include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/UI/MenuViews/HistoricMissionIntro.func.hpp"
 #include "OpenSHC/UI/Enums/MenuViewType.hpp"
@@ -11,7 +12,7 @@ OpenSHC::UI::MenuView
     StructResolver::ConstructedInstance<OpenSHC::UI::MenuView, Address::SHC_3BB0A8C1_0x00B96634>::instance(
         OpenSHC::UI::Enums::MVT_HISTORIC_MISSION_INTRO,
         OpenSHC::UI::MenuViews::HistoricMissionIntro_Func::MenuView_HistoricMissionIntro_Prepare::get(),
-        OpenSHC::UI::MenuViews::General_Func::MenuView_General_DoInitial_BlackBorderAndGfx::get(),
+        OpenSHC::UI::MenuViews::Campaign_Func::MenuView_General_DoInitial_BlackBorderAndGfx::get(),
         OpenSHC::UI::MenuViews::HistoricMissionIntro_Func::MenuView_HistoricMissionIntro_DoEveryFrame::get());
 
 // SYNTHETIC: STRONGHOLDCRUSADER 0x0059A8B0

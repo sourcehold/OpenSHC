@@ -2,7 +2,7 @@
 
 #include "OpenSHC/Rendering.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/UnusedExtremeAd.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 
 #include "OpenSHC/Globals/DAT_00ed278c.hpp"
@@ -26,7 +26,7 @@ namespace UI {
                 MACRO_CALL(UI::Credits_Func::StopCreditsPlaybackAndSounds)();
             }
             if (DAT_MouseState::instance.leftClickStart
-                && MACRO_CALL(UI::Helpers_Func::FindCampaignMapHotspotAtMouse)() == 1) {
+                && MACRO_CALL(OpenSHC::UI::MenuItems::UnusedExtremeAd_Func::FindCampaignMapHotspotAtMouse)() == 1) {
                 MACRO_CALL(UI::Credits_Func::EndCreditsSegmentAndAdvanceToNext)();
                 ++DAT_00ed278c::instance;
                 if (DAT_00ed278c::instance == 3) {

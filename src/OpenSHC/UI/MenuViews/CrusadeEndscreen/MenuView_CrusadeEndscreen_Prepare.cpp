@@ -4,7 +4,8 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/UI/Credits.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/Campaign.func.hpp"
+#include "OpenSHC/UI/MenuViews/General.func.hpp"
 #include "OpenSHC/Util/Timing.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Game/TrailType.hpp"
@@ -58,23 +59,23 @@ namespace UI {
             DAT_NumberOfStoredMenuStrings::instance = 0;
             // the five texts are written out: a loop over them loses (quick_diff 0.9985 -> 0.9718)
             // "Congratulations!"
-            MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     DE::SHCDE::TEXT_SKTRAIL_WIN, 0));
             // "Many have set out..."
-            MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     DE::SHCDE::TEXT_SKTRAIL_WIN, 1));
             // "...but few will have survived this journey."
-            MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     DE::SHCDE::TEXT_SKTRAIL_WIN, 2));
             // "You have bested the Crusader Trail!"
-            MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     DE::SHCDE::TEXT_SKTRAIL_WIN, 3));
             // "You have bested the Crusader Extreme Trail!"
-            MACRO_CALL(UI::Helpers_Func::StoreStringInMenuStringArray)(
+            MACRO_CALL(OpenSHC::UI::MenuItems::Campaign_Func::StoreStringInMenuStringArray)(
                 MACRO_CALL_MEMBER(Text::TextManager_Func::getTextStringInGroupAtOffset, DAT_TextManagerObject::ptr)(
                     DE::SHCDE::TEXT_SKTRAIL_WIN, 4));
             MACRO_CALL(UI::Credits_Func::AppendCreditsSoundEntry)(1, 0);
@@ -269,7 +270,7 @@ namespace UI {
             MACRO_CALL(UI::Credits_Func::AppendCreditsSoundStreamCommand)(24, 0);
             MACRO_CALL(UI::Credits_Func::AppendCreditsClearImageCommand)();
             MACRO_CALL(OpenSHC::Util::Timing_Func::TicksStartCounter)();
-            MACRO_CALL(UI::Helpers_Func::LoadTGX_shc_back)();
+            MACRO_CALL(OpenSHC::UI::MenuViews::General_Func::LoadTGX_shc_back)();
         }
 
     }

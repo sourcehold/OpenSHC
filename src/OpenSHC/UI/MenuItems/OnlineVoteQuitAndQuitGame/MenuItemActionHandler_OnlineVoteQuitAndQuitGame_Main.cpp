@@ -25,9 +25,8 @@ namespace UI {
             case 1:
                 DAT_GameSynchronyState::instance.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
                 DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 7;
-                MACRO_CALL(
-                    OpenSHC::UI::MenuItems::General_Func::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(
-                    22);
+                MACRO_CALL(OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame_Func::
+                        MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(22);
                 break;
             case 2: {
                 // a vote needs someone else to answer it
@@ -57,9 +56,8 @@ namespace UI {
                 // than falling into case 1, for the match
                 DAT_GameSynchronyState::instance.currentGameMode = OpenSHC::Game::GM_MULTIPLAYER_END_OF_GAME;
                 DAT_MenuTextInputState::instance.DAT_MenuOptionsActionParameter = 7;
-                MACRO_CALL(
-                    OpenSHC::UI::MenuItems::General_Func::MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(
-                    22);
+                MACRO_CALL(OpenSHC::UI::MenuItems::OnlineVoteQuitAndQuitGame_Func::
+                        MenuItemActionHandler_General_LaunchOrQuitMultiplayerGameUnk)(22);
                 break;
             }
             case 4:

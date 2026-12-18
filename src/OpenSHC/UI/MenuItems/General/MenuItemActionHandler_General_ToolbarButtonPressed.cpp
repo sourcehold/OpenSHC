@@ -11,7 +11,7 @@
 #include "OpenSHC/Random/RNG.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
 #include "OpenSHC/Synchrony/GameSynchronyState.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/InGameMenu.func.hpp"
 #include "OpenSHC/UI/Tutorial.func.hpp"
 #include "OpenSHC/Audio/SFX/ResourceLackSFX.hpp"
 #include "OpenSHC/Audio/SFX/SoundEffectID.hpp"
@@ -129,11 +129,11 @@ namespace UI {
                     return;
                 }
                 if (DAT_TribesState::instance.patrolButtonPressed) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTribesPatrolButtonPressed)(FALSE);
+                    MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTribesPatrolButtonPressed)(FALSE);
                     DAT_TribesState::instance.rallyCount = 1;
                     return;
                 }
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTribesPatrolButtonPressed)(TRUE);
+                MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTribesPatrolButtonPressed)(TRUE);
                 DAT_TribesState::instance.rallyCount = 1;
                 return;
             // each building case has its own copy; MSVC merges them into the first, as the original has it
@@ -291,7 +291,7 @@ namespace UI {
                     DAT_StopHandlingMenuItems::instance = 0;
                     return;
                 }
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTribesPatrolButtonPressed)(FALSE);
+                MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTribesPatrolButtonPressed)(FALSE);
                 break;
             case OpenSHC::Map::M_MAPPER_GATE_WOOD1A:
             case OpenSHC::Map::M_MAPPER_GATE_WOOD1B:
@@ -332,7 +332,7 @@ namespace UI {
             case OpenSHC::Map::M_MAPPER_ARAB_BALLISTA:
                 if (MACRO_CALL_MEMBER(
                         OpenSHC::Map::Units::UnitsState_Func::returnFirstSelectedEngineer, DAT_UnitsState::ptr)()) {
-                    MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTribesPatrolButtonPressed)(FALSE);
+                    MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTribesPatrolButtonPressed)(FALSE);
                     break;
                 }
                 DAT_StopHandlingMenuItems::instance = 0;
@@ -373,7 +373,7 @@ namespace UI {
                         return;
                     }
                 }
-                MACRO_CALL(OpenSHC::UI::Helpers_Func::SetTribesPatrolButtonPressed)(FALSE);
+                MACRO_CALL(OpenSHC::UI::MenuItems::InGameMenu_Func::SetTribesPatrolButtonPressed)(FALSE);
                 DAT_UnitsState::instance.hasEngineerSelected = TRUE;
                 return;
             case OpenSHC::Map::M_MAPPER_BUILD_BACK:

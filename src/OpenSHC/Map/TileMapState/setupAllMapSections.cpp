@@ -11,6 +11,7 @@
 #include "OpenSHC/Map/Units/TribesState.func.hpp"
 #include "OpenSHC/Map/Units/UnitsState.func.hpp"
 #include "OpenSHC/Rendering/ViewportRenderState.func.hpp"
+#include "OpenSHC/UI/MenuItems/General.func.hpp"
 #include "OpenSHC/UI/MinimapViewState.func.hpp"
 #include "OpenSHC/Map/MapConstants.hpp"
 #include "OpenSHC/WindowsHelper/Enums/BOOLEnum.hpp"
@@ -131,7 +132,7 @@ namespace Map {
         MACRO_CALL_MEMBER(
             OpenSHC::UI::MinimapViewState_Func::setMapPropertyDependingOnMapSize, DAT_MinimapViewState::ptr)(0, 100);
         DAT_GameCore::instance.currentlyInGameUnk_0xa4 = FALSE;
-        MACRO_CALL(OpenSHC::Map_Func::ResetSomeValuesFunctionUnk)();
+        MACRO_CALL(OpenSHC::UI::MenuItems::General_Func::ResetSomeValuesFunctionUnk)();
     }
 
 }

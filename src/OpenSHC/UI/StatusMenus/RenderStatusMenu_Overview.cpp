@@ -3,7 +3,7 @@
 #include "OpenSHC/Text/TextManager.func.hpp"
 #include "OpenSHC/Text/UserTextHandler.func.hpp"
 #include "OpenSHC/UI/Drawing/TextureRenderCore.func.hpp"
-#include "OpenSHC/UI/Helpers.func.hpp"
+#include "OpenSHC/UI/MenuItems/BuildingAndStatusPanel.func.hpp"
 #include "OpenSHC/DE/SHCDE/eTextSections.hpp"
 #include "OpenSHC/Rendering/Colors/BGR24.hpp"
 #include "OpenSHC/Rendering/Enums/RenderTarget.hpp"
@@ -48,14 +48,16 @@ namespace UI {
                 (DAT_GameState::instance.playerDataArray[DAT_GameSynchronyState::instance.currentPlayerSlotID]
                                 .fearFactorLevel
                             != 0
-                        ? MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeFearFactorComputation)()
-                        : MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeGoldRelatedComputation)())),
+                        ? MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusPanel_Func::SomeFearFactorComputation)()
+                        : MACRO_CALL(
+                              OpenSHC::UI::MenuItems::BuildingAndStatusPanel_Func::SomeGoldRelatedComputation)())),
             19);
         width += MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 40),
             19);
-        int const widthPopularity = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomePopularityRelatedComputation)();
+        int const widthPopularity
+            = MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusPanel_Func::SomePopularityRelatedComputation)();
         width += 12
             + MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::computeTextWidth, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
@@ -66,14 +68,16 @@ namespace UI {
                 .fearFactorLevel
             != 0) {
             int const descY = DAT_MenuHandlerState::instance.y + 578;
-            int const description = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeFearFactorComputation)();
+            int const description
+                = MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusPanel_Func::SomeFearFactorComputation)();
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, description),
                 x, descY, OpenSHC::Text::TTA_LEFT, 0, 19, FALSE, 0);
         } else {
             int const descY = DAT_MenuHandlerState::instance.y + 578;
-            int const description = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomeGoldRelatedComputation)();
+            int const description
+                = MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusPanel_Func::SomeGoldRelatedComputation)();
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
                 MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                     DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, description),
@@ -86,7 +90,8 @@ namespace UI {
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, 40),
             x + 6, andY, OpenSHC::Text::TTA_LEFT, 0, 19, TRUE, 0);
         int const popY = DAT_MenuHandlerState::instance.y + 578;
-        int const popularity = MACRO_CALL(OpenSHC::UI::Helpers_Func::SomePopularityRelatedComputation)();
+        int const popularity
+            = MACRO_CALL(OpenSHC::UI::MenuItems::BuildingAndStatusPanel_Func::SomePopularityRelatedComputation)();
         MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::renderTextToScreen, DAT_TextManagerObject::ptr)(
             MACRO_CALL_MEMBER(OpenSHC::Text::TextManager_Func::getTextStringInGroupAtOffset,
                 DAT_TextManagerObject::ptr)(OpenSHC::DE::SHCDE::TEXT_PLAYER_DESC, popularity),
