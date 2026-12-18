@@ -1780,7 +1780,7 @@ OpenSHC::Map::Units::TroopValueState::recomputeAttackInfo
     OpenSHC::Map::Units::TroopValueState::getTileInTargetedBuildingTiles
 OpenSHC::Map::Entities::IgniteFireAtMiniTile
     OpenSHC::Map::Entities::EntityState::getFireEntityIDAtTile
-OpenSHC::Rendering::ProcessCreditsScriptCommands
+OpenSHC::UI::Credits::ProcessCreditsScriptCommands
     OpenSHC::UI::Credits::InsertElementIntoAnArrayAt_ec0348
     OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_3
     OpenSHC::UI::Credits::InsertElementIntoArrayAt_ec0348_2
@@ -1797,4 +1797,4 @@ OpenSHC::Text::TextManager::setupFontSizeClassObjects
 OpenSHC::Map::TileMapState::placeTree
     OpenSHC::Map::TileMapState::getTileForBrush
 OpenSHC::UI::Actions::LaunchSkirmishGame
-    OpenSHC::Synchrony::GetPlayerPosition
+    OpenSHC::UI::MenuItems::LobbyMenu::GetPlayerPosition
