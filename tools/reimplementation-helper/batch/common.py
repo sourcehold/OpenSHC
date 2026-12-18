@@ -20,7 +20,9 @@ os.chdir(ROOT)
 
 # override with OPENSHC_SOURCES_LIST=<file> to work on a different selection
 SOURCES_LIST = Path(os.environ.get("OPENSHC_SOURCES_LIST", "cmake/openshc-sources.txt.local"))
-BUILD_DIR = Path("build-RelWithDebInfo")
+# override with OPENSHC_PRESET=<preset> (Debug, Release) to build another CMakePresets.json preset
+PRESET = os.environ.get("OPENSHC_PRESET", "RelWithDebInfo")
+BUILD_DIR = Path("build-" + PRESET)
 # scratch directory inside the (git-ignored) build directory
 TMP = BUILD_DIR / "batch"
 TMP.mkdir(parents=True, exist_ok=True)

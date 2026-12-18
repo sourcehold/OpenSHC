@@ -6,7 +6,7 @@ The presets use the NMake Makefiles generator and nmake has no -j, so a full bui
 whole source list compiles one file at a time on one core. This script does the bulk of
 that work concurrently and then hands the result back to the normal build:
 
-  1. configure with the RelWithDebInfo preset, exactly as build.bat does;
+  1. configure with the RelWithDebInfo preset ($OPENSHC_PRESET), exactly as build.bat does;
   2. build the precompiled header, which every other object depends on;
   3. compile every out-of-date object of the target, -j at a time;
   4. run build_quiet.py, which assembles the .asm, links, and gives the verdict.
@@ -45,10 +45,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import common
-from common import BUILD_DIR, PDB_ERROR_RE, TMP, build_env, kill_pdb_server, win_cmd
+from common import BUILD_DIR, PDB_ERROR_RE, PRESET, TMP, build_env, kill_pdb_server, win_cmd
 
 HERE = Path(__file__).resolve().parent
-PRESET = "RelWithDebInfo"
 TARGET_DIR = BUILD_DIR / ("CMakeFiles/%s.dir" % common.TARGET)
 RSP_DIR = TMP / "rsp"
 WINDOWS = os.name == "nt"
@@ -207,7 +206,7 @@ def win_argv(argv):
 # ---------------------------------------------------------------- preset environment
 
 def preset_environment():
-    """The `environment` block of the RelWithDebInfo build preset, as the build sees it.
+    """The `environment` block of the build preset, as the build sees it.
 
     build.bat gets this from CMakePresets.json when it runs `cmake --build --preset`, so a
     compiler invoked directly - as this script does - has to set it up itself or cl.exe

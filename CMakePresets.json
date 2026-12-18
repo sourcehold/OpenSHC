@@ -54,6 +54,14 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "${presetName}"
       }
+    },
+    {
+      "name": "Release",
+      "inherits": "configure-base",
+      "description": "VS2005 NMake (Release) x86",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "${presetName}"
+      }
     }
   ],
   "buildPresets": [
@@ -82,6 +90,11 @@
       "name": "RelWithDebInfo",
       "inherits": "build-base",
       "configurePreset": "RelWithDebInfo"
+    },
+    {
+      "name": "Release",
+      "inherits": "build-base",
+      "configurePreset": "Release"
     }
   ]
 }
