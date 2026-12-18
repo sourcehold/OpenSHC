@@ -25865,7 +25865,7 @@ SHC_3BB0A8C1_0x004AE010 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AE070 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004AE0F0 | 89.1% | Mostly reimplemented
+SHC_3BB0A8C1_0x004AE0F0 | 89.6% | Mostly reimplemented
 
 SHC_3BB0A8C1_0x004AE4F0 | 0.0% | Pending
 
@@ -25897,7 +25897,7 @@ SHC_3BB0A8C1_0x004AEF5C | 0.0% | Pending
 
 SHC_3BB0A8C1_0x004AEF60 | 0.0% | Pending
 
-SHC_3BB0A8C1_0x004AEF70 | 99.5% | the lord's name arguments are read into locals before the call, as the original loads all five before its first push; left: the name index lea takes the variation as base and the first name as index and gets ecx by rotation (the original: first name as base, result in eax)
+SHC_3BB0A8C1_0x004AEF70 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004AF4C0 | 100.0% | Reimplemented
 
@@ -26919,7 +26919,7 @@ SHC_3BB0A8C1_0x004B6640 | 100.0% | Reimplemented
 
 SHC_3BB0A8C1_0x004B6680 | 100.0% | Reimplemented
 
-SHC_3BB0A8C1_0x004B66C0 | 98.3% | The siege engines' colour index folds the original's -8 into the table base, and two reloads at the first unit loop's back edge are swapped (a tie that moves with the declaration count)
+SHC_3BB0A8C1_0x004B66C0 | 99.9% | Two reloads at the first unit loop's back edge are swapped (a tie that moves with the declaration count)
 
 SHC_3BB0A8C1_0x004B6C20 | 0.0% | Pending
 
