@@ -172,19 +172,12 @@ namespace Map {
                 // projectiles need a start and a target tile on the map
                 uint tileY = microY / 8;
                 uint tileX = microX / 8;
-                if (tileX > MC_MAP_XY_LIMIT_MIN_1 || tileY > MC_MAP_XY_LIMIT_MIN_1
-                    || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+                if (!DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                     return 0;
                 }
                 tileY = targetY / 8;
                 tileX = targetX / 8;
-                if (tileX > MC_MAP_XY_LIMIT_MIN_1) {
-                    return 0;
-                }
-                if (tileY > MC_MAP_XY_LIMIT_MIN_1) {
-                    return 0;
-                }
-                if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+                if (!DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                     return 0;
                 }
             }

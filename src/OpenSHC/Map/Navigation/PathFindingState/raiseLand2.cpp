@@ -18,8 +18,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049A6D0
         void PathFindingState::raiseLand2(uint ySpace, uint y, int maxDistance)
         {
-            if (ySpace > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(ySpace, y)) {
                 return;
             }
             DAT_LowLevelMemory.fillMemory_ByteValue(

@@ -20,10 +20,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049E0D0
         void PathFindingState::updateUnitDeathHeatmapIn3SpacesAroundTile(uint x, uint y)
         {
-            if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return;
             }
             this->searchGeneration++;

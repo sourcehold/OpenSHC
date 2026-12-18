@@ -17,10 +17,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049B1D0
         void PathFindingState::pathFindingDeerAndLionsUnk(int originArea, uint destinationX, uint destinationY)
         {
-            if (destinationX > MC_MAP_XY_LIMIT_MIN_1 || destinationY > MC_MAP_XY_LIMIT_MIN_1) {
-                return;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[destinationY * MC_MAP_XY_LIMIT + destinationX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(destinationX, destinationY)) {
                 return;
             }
             this->climbX = destinationX;

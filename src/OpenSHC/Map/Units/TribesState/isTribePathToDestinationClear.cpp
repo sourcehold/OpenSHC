@@ -21,12 +21,10 @@ namespace Map {
         BOOLEnum TribesState::isTribePathToDestinationClear(int tribeID, uint fromX, uint fromY, uint destX, uint destY)
         {
             int unitSelectionIndex = 0;
-            if (fromX > 399 || fromY > 399
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[fromY * 400 + fromX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(fromX, fromY)) {
                 return 0;
             }
-            if (destX > 399 || destY > 399
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[destY * 400 + destX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(destX, destY)) {
                 return 0;
             }
             int const destTile = DAT_ViewportRenderState.translationMatrix[destY].addXgetTile + destX;

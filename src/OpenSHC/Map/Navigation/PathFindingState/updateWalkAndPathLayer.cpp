@@ -17,10 +17,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049AAD0
         void PathFindingState::updateWalkAndPathLayer(int param_1, uint xPosition, uint yPosition)
         {
-            if (xPosition > MC_MAP_XY_LIMIT_MIN_1 || yPosition > MC_MAP_XY_LIMIT_MIN_1) {
-                return;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[yPosition * MC_MAP_XY_LIMIT + xPosition] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(xPosition, yPosition)) {
                 return;
             }
             ++this->searchGeneration;

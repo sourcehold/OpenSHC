@@ -20,8 +20,7 @@ namespace Map {
             this->ALG_ResultTile = 0;
             this->ALG_ResultY = 0;
             this->ALG_ResultX = 0;
-            bool const onMap = unitX <= MC_MAP_XY_LIMIT_MIN_1 && unitY <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[unitY * MC_MAP_XY_LIMIT + unitX] != 0;
+            bool const onMap = DAT_ViewportRenderState.xyAreValid(unitX, unitY);
             if (!onMap) {
                 return 0;
             }

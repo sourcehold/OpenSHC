@@ -14,10 +14,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x005110B0
     int TileMapState::createMoatData(undefined4 playerID, uint x, uint y, int filled)
     {
-        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            return 0;
-        }
-        if (!DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x]) {
+        if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             return 0;
         }
 

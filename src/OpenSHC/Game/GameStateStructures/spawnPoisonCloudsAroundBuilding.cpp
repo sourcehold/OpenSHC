@@ -29,9 +29,7 @@ namespace Game {
             uint const xPosition = SEC_RNG.currentNumber2 % 30 - 15 + DAT_BuildingsState.buildings[buildingID].x;
             uint const yPosition = (SEC_RNG.currentNumber2 >> 8) % 30 - 15 + DAT_BuildingsState.buildings[buildingID].y;
             SEC_RNG.nextRandomNumber2();
-            if (xPosition > Map::MC_MAP_XY_LIMIT_MIN_1 || yPosition > Map::MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[yPosition * Map::MC_MAP_XY_LIMIT + xPosition]
-                    == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(xPosition, yPosition)) {
                 attemptsLeft--;
                 continue;
             }

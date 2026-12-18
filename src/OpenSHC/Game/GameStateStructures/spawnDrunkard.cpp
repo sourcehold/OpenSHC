@@ -20,8 +20,7 @@ namespace Game {
     {
         uint const entryX = DAT_BuildingsState.buildings[buildingID].buildingEntryX;
         uint const entryY = DAT_BuildingsState.buildings[buildingID].buildingEntryY;
-        if (entryX > Map::MC_MAP_XY_LIMIT_INCLUSIVE || entryY > Map::MC_MAP_XY_LIMIT_INCLUSIVE
-            || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[entryY * Map::MC_MAP_XY_LIMIT + entryX] == 0) {
+        if (!DAT_ViewportRenderState.xyAreValid(entryX, entryY)) {
             return;
         }
         int const playerID = DAT_BuildingsState.buildings[buildingID].owner;

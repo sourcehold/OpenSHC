@@ -36,8 +36,7 @@ namespace Map {
             uint _bestTile = 0;
             int _bestBridgeTile = 0;
             int _bestDistance = 10000;
-            if (targetX > MC_MAP_XY_LIMIT_INCLUSIVE || targetY > MC_MAP_XY_LIMIT_INCLUSIVE
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[targetY * MC_MAP_XY_LIMIT + targetX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(targetX, targetY)) {
                 return FALSE;
             }
             this->searchGeneration++;

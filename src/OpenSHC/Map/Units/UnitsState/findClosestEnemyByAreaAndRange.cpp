@@ -19,9 +19,7 @@ namespace Map {
         {
             int _bestScore = 10000;
             int _bestUnitID = 0;
-            if (x > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            } else if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             } else {
                 dword _areaOfOrigin
                     = DAT_TileMapState

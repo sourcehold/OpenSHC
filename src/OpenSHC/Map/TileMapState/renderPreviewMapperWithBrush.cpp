@@ -23,10 +23,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x00508A00
     void TileMapState::renderPreviewMapperWithBrush(uint x, uint y, MappersEnum mapper)
     {
-        if (x > MC_MAP_XY_LIMIT_INCLUSIVE || y > MC_MAP_XY_LIMIT_INCLUSIVE) {
-            return;
-        }
-        if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+        if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
             return;
         }
 

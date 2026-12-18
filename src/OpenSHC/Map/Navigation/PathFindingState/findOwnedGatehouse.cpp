@@ -19,10 +19,7 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x004A19B0
         dword PathFindingState::findOwnedGatehouse(int playerID, uint ySpace, uint y)
         {
-            if (ySpace > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1) {
-                return 0;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + ySpace] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(ySpace, y)) {
                 return 0;
             }
             this->calculations += 1;

@@ -39,8 +39,7 @@ namespace Map {
     void TileMapState::evaluateBuildingPlacementAtCursor(int playerID, uint x, uint y)
     {
         int moatTile = 0;
-        bool const valid = x <= MC_MAP_XY_LIMIT_INCLUSIVE && y <= MC_MAP_XY_LIMIT_INCLUSIVE
-            && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+        bool const valid = DAT_ViewportRenderState.xyAreValid(x, y);
         if (!valid) {
             this->buildingPlacementFail = BPFS_BLOCKED;
             return;

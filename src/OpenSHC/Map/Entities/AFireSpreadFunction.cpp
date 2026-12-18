@@ -26,7 +26,7 @@ namespace Map {
         y += DAT_EntityDefinedData.XYOffsetsInAllDirections[random & 0x3f][1];
         uint const tileX = x / 8;
         uint const tileY = y / 8;
-        if (tileX > 399 || tileY > 399 || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * 400 + tileX] == 0) {
+        if (!DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
             return;
         }
         int const tile = DAT_ViewportRenderState.translationMatrix[tileY].addXgetTile + tileX;

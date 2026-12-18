@@ -16,8 +16,7 @@ namespace Map {
     // FUNCTION: STRONGHOLDCRUSADER 0x004F3B90
     int LandscapeState::findTree(int playerID, uint unitXPosition, uint unitYPosition)
     {
-        bool const onMap = unitXPosition <= 399 && unitYPosition <= 399
-            && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[unitYPosition * 400 + unitXPosition] != 0;
+        bool const onMap = DAT_ViewportRenderState.xyAreValid(unitXPosition, unitYPosition);
         if (!onMap) {
             return 0;
         }

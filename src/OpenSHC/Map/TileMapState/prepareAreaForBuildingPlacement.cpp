@@ -36,13 +36,7 @@ namespace Map {
             this->getBuildingSizeIndexMappingData(index, buildingWidthOrHeight);
             uint const tileY = y + this->buildingY;
             uint const tileX = x + this->buildingX;
-            if (tileX > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return FALSE;
-            }
-            if (tileY > MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return FALSE;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[tileY * MC_MAP_XY_LIMIT + tileX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(tileX, tileY)) {
                 return FALSE;
             }
             int const tile

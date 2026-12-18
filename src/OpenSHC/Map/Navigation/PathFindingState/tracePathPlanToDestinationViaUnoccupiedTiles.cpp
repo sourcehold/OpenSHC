@@ -17,13 +17,11 @@ namespace Map {
         // FUNCTION: STRONGHOLDCRUSADER 0x0049A370
         BOOLEnum PathFindingState::tracePathPlanToDestinationViaUnoccupiedTiles(uint x, uint y, uint destX, uint destY)
         {
-            bool const onMap = x <= MC_MAP_XY_LIMIT_MIN_1 && y <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] != 0;
+            bool const onMap = DAT_ViewportRenderState.xyAreValid(x, y);
             if (!onMap) {
                 return FALSE;
             }
-            bool const targetOnMap = destX <= MC_MAP_XY_LIMIT_MIN_1 && destY <= MC_MAP_XY_LIMIT_MIN_1
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[destY * MC_MAP_XY_LIMIT + destX] != 0;
+            bool const targetOnMap = DAT_ViewportRenderState.xyAreValid(destX, destY);
             if (!targetOnMap) {
                 return FALSE;
             }

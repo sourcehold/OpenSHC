@@ -29,8 +29,7 @@ namespace Map {
         {
             int _startX = DAT_GameState.playerDataArray[playerID].someKeepRelatedX2;
             int _startY = DAT_GameState.playerDataArray[playerID].someKeepRelatedY2;
-            if (_startX < 0 || _startX > MC_MAP_XY_LIMIT_MIN_1 || _startY < 0 || _startY > MC_MAP_XY_LIMIT_MIN_1
-                || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[_startY * MC_MAP_XY_LIMIT + _startX] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(_startX, _startY)) {
                 return;
             }
             this->calculations += 1;

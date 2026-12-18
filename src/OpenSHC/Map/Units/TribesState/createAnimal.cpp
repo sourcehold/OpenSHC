@@ -31,13 +31,7 @@ namespace Map {
             if (tribeID <= 0) {
                 return 0;
             }
-            if (x > Map::MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return 0;
-            }
-            if (y > Map::MC_MAP_XY_LIMIT_INCLUSIVE) {
-                return 0;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * Map::MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return 0;
             }
             int const blockingTerrain = Map::LogicHelpers::L_SEA | Map::LogicHelpers::L_BORDER

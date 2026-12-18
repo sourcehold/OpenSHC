@@ -44,8 +44,7 @@ namespace Map {
             this->resultTile = 0;
             this->resultY = 0;
             this->resultX = 0;
-            if (ySpace <= 399 && y <= 399
-                && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * 400 + ySpace] != '\0') {
+            if (DAT_ViewportRenderState.xyAreValid(ySpace, y)) {
                 _yArray[0] = y;
                 _tileArray[0] = DAT_ViewportRenderState.translationMatrix[y].addXgetTile + ySpace;
                 if (brushTileIndex <= 0) {

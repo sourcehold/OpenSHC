@@ -1798,3 +1798,198 @@ OpenSHC::Map::TileMapState::placeTree
     OpenSHC::Map::TileMapState::getTileForBrush
 OpenSHC::UI::Actions::LaunchSkirmishGame
     OpenSHC::Synchrony::GetPlayerPosition
+# xyAreValid calls that replace hand-written copies of its body
+OpenSHC::Game::GameStateStructures::spawnDrunkard
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Game::GameStateStructures::spawnPoisonCloudsAroundBuilding
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Entities::AFireSpreadFunction
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Entities::SomeFireSpreadFunction
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Entities::EntityState::processEntityHitBuildingOrUnit
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Entities::EntityState::spawnProjectileEntity
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::LandscapeState::findTree
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::LandscapeState::setupBabyTreeLocation
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::algFindAttackAngle
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::algTunnelerFindTarget
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::budgetFloodFillOnCertainPathLayer
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::canNavigateFunctionReturnsArea
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::certainDamageToUnitsUnk
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::computeNextRallyPointDestination
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findAIZoneWithFlags
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findAppropriateLocationForSiegeTent
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findArcherRelatedAttackInfoIndex
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findBestAdjacentClimbTileToTarget
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findBestAttackTargetTileWithHeightAndOwner
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findBestAttackTileByPathCost
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findCrossAreaBridgeTileToTarget
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findDirectNeighbourWalkableTile
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findFreeTileOnDefensiveStructure
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findFurthestSeaTile
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findPathableTileWithoutUnitWithBuildingAtXY
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findPathUsingClimbingWithHeightMargin16
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findPositionForGivenClimbArea
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findSupportPointIndex
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::getTileInSquareBrush
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::isSignPostWithinDistance
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::isTileInRangeOfKeepRange
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::pathfindingForAttacksUnk
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::pathFindingWithBuildingsIncluded
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::raiseLand2
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::traceAndCommitPathPlan
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::tracePathPlanToDestinationViaUnoccupiedTiles
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::updateAIZoneWithFloodFill0x20
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::computeTileCliffEdgeFlags
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::evaluateBuildingPlacementAtCursor
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::isTileSuitableForBrushPlacement
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::renderWallDragPreview
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::setXYBasedOnMoatID
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::storeMinAndMaxHeightOfArea
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::updateMacroLayerRelated2
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::TribesState::findRecentOrSignpostSpawnLocation
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::TribesState::hasAvailableSpawnSlotForWildlifeOrMercs
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::TribesState::isTribePathToDestinationClear
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::TribesState::moveTribeToIndexedNearbyTile
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::TribesState::moveTribeToNearbyClearTile
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::TribesState::spawnRabbitAtFirstFreeSpawnPoint
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::UnitsState::setDestinationForUnit
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::WildlifeState::buildRallyPointPathForTribe
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::WildlifeState::findAndSetNewRallyPointForDeerAndLions
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::WildlifeState::updateWildlifeGrid
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::UI::Actions::PlaceUnit
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Entities::IgniteFireAtMiniTile
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::aggressiveStanceTargetBuildingAtRange
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::checkEnemyBuildingOrDefensiveStructureWithin12Tiles
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::commitUnitPathPlanUsingWalkLayer
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findLinkageBasedPathOrWalkRadius
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findMapBorderEdgeTileAndStoreInSignpostData
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findNeighbourTileThatCanServeAsClimbPointClosestToXY
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findNoTreeInRange
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findOwnedGatehouse
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findSomeSuitableLocationUnk
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findSuitableSpawnLocationUnk
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::findWalkableTileThatDoesNotContainUnit
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::isOpponentBuildingInRange
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::pathFindingDeerAndLionsUnk
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::pathFindingRelated
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::pathfindingRelated49ff20
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::pathFindingToAttackCastleIncludingMoat
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::pathPlanningForTribe
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::recomputeALGPathFindingTileMapUnk
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::setupBabyTreeLocationInfo
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::spreadAlgorithmForFlagsAndBraziersUnk
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::updateUnitDeathHeatmapIn3SpacesAroundTile
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::updateWalkAndPathLayer
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::createMoatData
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::getOrientationThatIsWallTowerOrGatehouse
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::placeRock
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::placeTree
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::prepareAreaForBuildingPlacement
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::propagateCliffEdgeFlagFromNeighbor
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::renderPreviewMapperWithBrush
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::TribesState::createAnimal
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::UnitsState::findClosestAnimalStoreResult
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Units::UnitsState::findClosestEnemyByAreaAndRange
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::calculatePathKeepAndWallsGatesNotAllowed
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::Navigation::PathFindingState::placeCommemoratingStatueAtGoodLocation
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::checkDrawbridgePlacement
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::eraseAreaWithBrush
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::findNearestValidDigTileNearTarget
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::placePitchDitch
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::Map::TileMapState::validateWallBuildPath
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::AI::AIVState::applyAIV
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid
+OpenSHC::AI::AIVState::computeAIVPlacementFit
+    inline OpenSHC::Rendering::ViewportRenderState::xyAreValid

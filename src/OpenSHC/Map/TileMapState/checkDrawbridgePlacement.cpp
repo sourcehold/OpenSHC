@@ -34,9 +34,7 @@ namespace Map {
                 buildings[count] = 0;
                 int const offsetY = DAT_TerrainDefinedData.drawBridgeOffsets[rotation][count].y + y;
                 int const offsetX = DAT_TerrainDefinedData.drawBridgeOffsets[rotation][count].x + x;
-                if (offsetX < 0 || offsetX > MC_MAP_XY_LIMIT_INCLUSIVE || offsetY < 0
-                    || offsetY > MC_MAP_XY_LIMIT_INCLUSIVE
-                    || !DAT_ViewportRenderState.DAT_BinaryTileMap400x400[offsetY * MC_MAP_XY_LIMIT + offsetX]) {
+                if (!DAT_ViewportRenderState.xyAreValid(offsetX, offsetY)) {
                     break;
                 }
                 int const tile = DAT_ViewportRenderState

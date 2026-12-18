@@ -21,8 +21,7 @@ namespace Map {
             for (int candidate = 0; candidate < countof(DAT_UnitSelectionDefinedData.field_0xcc4); ++candidate) {
                 uint const x1 = DAT_UnitSelectionDefinedData.field_0xcc4[candidate].x + x0;
                 uint const y1 = DAT_UnitSelectionDefinedData.field_0xcc4[candidate].y + y0;
-                if (x1 <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1 && y1 <= OpenSHC::Map::MC_MAP_XY_LIMIT_MIN_1
-                    && DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y1 * OpenSHC::Map::MC_MAP_XY_LIMIT + x1] != 0
+                if (DAT_ViewportRenderState.xyAreValid(x1, y1)
                     && this->isTribePathToDestinationClear(tribeID, x0, y0, x1, y1) != 0) {
                     this->giveTribeMoveInstruction(tribeID, x1, y1, 0, 0, Map::Units::Instructions::UMSE_0);
                     return;

@@ -26,10 +26,7 @@ namespace Map {
                 sizeof(DAT_TileMapState.CertainPathLayer), 0, &DAT_TileMapState.CertainPathLayer[0]);
             *out_y = 0;
             *out_x = 0;
-            if (x > MC_MAP_XY_LIMIT_MIN_1 || y > MC_MAP_XY_LIMIT_MIN_1) {
-                return false;
-            }
-            if (DAT_ViewportRenderState.DAT_BinaryTileMap400x400[y * MC_MAP_XY_LIMIT + x] == 0) {
+            if (!DAT_ViewportRenderState.xyAreValid(x, y)) {
                 return false;
             }
             ++this->searchGeneration;

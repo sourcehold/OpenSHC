@@ -109,8 +109,7 @@ namespace Map {
                         DAT_BuildingsState.setupBuildingEntrancesOffset(_size, 1, _ringIndex, 0);
                         uint const _y = _buildingY + DAT_BuildingsState.DAT_TempYOffset;
                         uint const _x = DAT_BuildingsState.DAT_TempXOffset + _buildingX;
-                        if (_x > MC_MAP_XY_LIMIT_INCLUSIVE || _y > MC_MAP_XY_LIMIT_INCLUSIVE
-                            || DAT_ViewportRenderState.DAT_BinaryTileMap400x400[_y * MC_MAP_XY_LIMIT + _x] == 0) {
+                        if (!DAT_ViewportRenderState.xyAreValid(_x, _y)) {
                             continue;
                         }
                         int const _tile = DAT_ViewportRenderState.translationMatrix[_y].addXgetTile
